@@ -2,11 +2,11 @@
 
 # Review packet: Earth and climate
 
-`earth-climate` · 18 published entries · Core family · 8 subdomains · data as of 2026-11-24 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`earth-climate` · 19 published entries · Core family · 8 subdomains · data as of 2026-11-28 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
-Everything below is generated from the catalogue's files. Verification status of the family's 18 entries: 18 `ai-drafted-unverified`. No reviewer has signed this family off yet (`reviewer_signoff: none`), so every entry in it is badged `curation_confidence: unreviewed` and no gap is asserted in its row (14-roadmap.md Phase 1, "The honest gate").
+Everything below is generated from the catalogue's files. Verification status of the family's 19 entries: 19 `ai-drafted-unverified`. No reviewer has signed this family off yet (`reviewer_signoff: none`), so every entry in it is badged `curation_confidence: unreviewed` and no gap is asserted in its row (14-roadmap.md Phase 1, "The honest gate").
 
 How to read an entry: each evidenced field shows its value, the curator's reason where one was given, the verbatim quote it rests on and the Source it is quoted from (S1, S2, ... in the entry's Sources table, with the URL and the archived copy). Code has checked that every quote is an exact substring of the stored extract of its Source; whether the quote supports the value is what a reviewer judges. Text that may name a person is not reproduced here (\[withheld: it may name a person; see the entry file\]); the entry file has it.
 
@@ -23,10 +23,10 @@ How to read an entry: each evidenced field shows its value, the curator's reason
 | ---: | --- | --- | --- | --- |
 | 1 | `weather-forecasting`<br>Weather forecasting | Predicting atmospheric state at a stated lead time, scored against observed weather. | 3 + 1 | has benchmarks |
 | 2 | `climate-projection`<br>Climate projection | Projecting climate variables over long horizons under stated emissions or forcing scenarios. | 2 + 0 | has benchmarks |
-| 3 | `remote-sensing`<br>Remote sensing | Extracting land, ocean or atmospheric information from satellite or airborne imagery. | 6 + 1 | has benchmarks |
+| 3 | `remote-sensing`<br>Remote sensing | Extracting land, ocean or atmospheric information from satellite or airborne imagery. | 7 + 1 | has benchmarks |
 | 4 | `geospatial-reasoning`<br>Geospatial reasoning | Answering questions that require reasoning over geographic location and spatial relationships. | 1 + 1 | has benchmarks |
 | 5 | `hazard-prediction`<br>Hazard prediction | Predicting natural hazards such as floods, wildfires, landslides or earthquakes. | 1 + 0 | has benchmarks |
-| 6 | `ecology-biodiversity`<br>Ecology biodiversity | Identifying species, or measuring or predicting their distribution and abundance, or the condition of an ecosystem. | 1 + 2 | has benchmarks |
+| 6 | `ecology-biodiversity`<br>Ecology biodiversity | Identifying species, or measuring or predicting their distribution and abundance, or the condition of an ecosystem. | 1 + 3 | has benchmarks |
 | 7 | `agriculture`<br>Agriculture | Predicting agricultural outcomes such as crop yield, disease incidence or soil condition. | 1 + 1 | has benchmarks |
 | 8 | `energy-systems`<br>Energy systems | Forecasting or optimising energy generation, demand or grid operation. | 3 + 0 | has benchmarks |
 
@@ -44,7 +44,7 @@ Your answer:
 
 How these were chosen, the same way every time: only fully classified entries (a primary domain, at least one capability, evaluation method and intended subject, a lifecycle, a data access and a reproducibility tier set), taken in rounds of one per primary subdomain so that they cover as many subdomains as possible, and within a round the entries with the most quoted evidence first (ties by id); then listed in subdomain order. An entry that is not fully classified is used only when fewer than ten are, and says what it lacks.
 
-Not in this packet (8): `buildingsbench`, `chaosbench`, `climatebench`, `digital-typhoon`, `geobench-vlm`, `sen1floods11`, `weatherbench-2`, `xbd`. `python scripts/review_packet.py --family earth-climate --all` renders every entry.
+Not in this packet (9): `buildingsbench`, `chaosbench`, `climatebench`, `digital-typhoon`, `geobench-vlm`, `pangaea`, `sen1floods11`, `weatherbench-2`, `xbd`. `python scripts/review_packet.py --family earth-climate --all` renders every entry.
 
 | # | Entry | Primary subdomain | Evidenced fields | Open review checks |
 | ---: | --- | --- | ---: | ---: |
@@ -2245,13 +2245,13 @@ Considered and rejected:
 | Formal & quantitative<br>`formal-quantitative-reasoning` | not-yet-surveyed | 0 / 0 | deductive-reasoning 0, quantitative-reasoning 0, constraint-satisfaction 0 |
 | Abstraction & analogy<br>`abstraction-and-analogy` | not-yet-surveyed | 0 / 0 | abstraction 0, inductive-reasoning 0, analogical-reasoning 0, compositional-generalization 0 |
 | Causal & experimental<br>`causal-and-experimental-inference` | has-benchmarks | 8 / 0 | abductive-reasoning 0, causal-reasoning 0, hypothesis-generation 0, experimental-design 0, scientific-prediction 8 |
-| Signal, space & time<br>`perception-space-time` | has-benchmarks | 8 / 3 | perception 8, grounding 1, spatial-reasoning 1, temporal-reasoning 2 |
+| Signal, space & time<br>`perception-space-time` | has-benchmarks | 9 / 4 | perception 9, grounding 1, spatial-reasoning 1, temporal-reasoning 2 |
 | Planning & search<br>`planning-and-search` | has-benchmarks | 2 / 1 | planning 0, search-exploration 0, optimization 2 |
 | Action & execution<br>`action-and-execution` | has-benchmarks | 2 / 1 | sensorimotor-control 0, tool-use 1, long-horizon-execution 1 |
 | Controlled generation<br>`controlled-generation` | has-benchmarks | 1 / 0 | generation-fidelity 1, creativity-novelty 0, instruction-following 0 |
 | Conduct & cooperation<br>`conduct-and-cooperation` | has-benchmarks | 0 / 1 | collaboration 0, communication 0, honesty 0, harm-avoidance 0 |
-| Learning & transfer<br>`learning-and-transfer` | has-benchmarks | 1 / 0 | sample-efficiency 1, continual-learning 0, transfer-learning 0 |
-| Shift & robustness<br>`robustness-and-stability` | has-benchmarks | 8 / 1 | distribution-shift-generalization 8, adversarial-robustness 1, reliability-consistency 0 |
+| Learning & transfer<br>`learning-and-transfer` | has-benchmarks | 2 / 1 | sample-efficiency 2, continual-learning 0, transfer-learning 0 |
+| Shift & robustness<br>`robustness-and-stability` | has-benchmarks | 8 / 2 | distribution-shift-generalization 8, adversarial-robustness 1, reliability-consistency 0 |
 | Uncertainty handling<br>`uncertainty-and-self-monitoring` | has-benchmarks | 4 / 0 | calibration-uncertainty 4, probabilistic-forecasting 0, self-correction 0 |
 | Autonomy & oversight<br>`autonomy-and-oversight` | not-yet-surveyed | 0 / 0 | autonomy 0, self-improvement 0, situational-awareness 0 |
 

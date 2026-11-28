@@ -181,6 +181,7 @@ ORG_ACCOUNTS = {
     learnsyslab lhco2020 lhcolympics2020 lifelong-robot-learning livebench livecodebench lm-sys lmarena locuslab
     lsstdesc magics-lab mani-skill maniskill2 mapeval masakhane-io materialsproject mathai2022 mcp-universe
     medmnist mercor-intelligence microsoft mila-iqia mims-harvard mlcommons mlresearch mme-benchmarks
+    biodcase intellabs
     mmmu-benchmark modelcontextprotocol molecularai molecularsets molml motional multi-swe-bench nasaharvest
     natlabrockies ncbi-nlp nethack-le neurallatents nilc-nlp nlpdata nrel nttcslab nutonomy nvidia nyu-mll
     open-compass open-dac open-mmlab openai openbmb opendatalab openproblems-bio osu-nlp-group oxwhirl
@@ -200,6 +201,7 @@ ORG_ACCOUNTS = {
     opencompass opengvlab
     adyen agc2024-p agc2025 ai-safety-institute aialliance aibic atomind behavior-1k bigcode cais
     cardinaloperations chime9-echi cmtbenchmark coastalcph cruxeval-org csebuetnlp dataset-org dbd-research-group
+    intellabs software-mansion
     dl3dv earthspeciesproject eleutherai eth-nlped facebook futurehouse gaia-benchmark gamma-lab-umd google
     gorilla-llm gso-bench gtbench hf-audio hoskinson-center hotpotqa huggingface-legal huggingfaceh4 ideallab ilsvrc iwslt
     jailbreakbench leap livebench livecodebench lmarena-ai lmms-eval lmms-lab lmsys locuslab mapeval

@@ -26,7 +26,7 @@ How to read an entry: each evidenced field shows its value, the curator's reason
 | 3 | `dialogue`<br>Dialogue | Conducting a multi-turn conversation, scored on the conversation as a whole rather than on one reply. | 1 + 2 | has benchmarks |
 | 4 | `summarization`<br>Summarization | Producing a shorter text that preserves the key content of a source. | 1 + 1 | has benchmarks |
 | 5 | `translation`<br>Translation | Rendering text from one language into another. | 2 + 0 | has benchmarks |
-| 6 | `multilingual`<br>Multilingual | Measuring the same task across many languages in order to compare performance between them. | 1 + 5 | has benchmarks |
+| 6 | `multilingual`<br>Multilingual | Measuring the same task across many languages in order to compare performance between them. | 1 + 6 | has benchmarks |
 | 7 | `low-resource-languages`<br>Low resource languages | Tasks in languages for which little training or evaluation data exists. | 0 + 7 | has benchmarks |
 | 8 | `long-context`<br>Long context | Tasks whose difficulty comes from the length of the input the system must actually use. | 2 + 0 | has benchmarks |
 | 9 | `retrieval-qa`<br>Retrieval QA | Answering questions that require retrieving supporting documents from a corpus first. | 1 + 4 | has benchmarks |
@@ -2051,7 +2051,7 @@ Considered and rejected:
 | Signal, space & time<br>`perception-space-time` | has-benchmarks | 0 / 3 | perception 0, grounding 0, spatial-reasoning 0, temporal-reasoning 0 |
 | Planning & search<br>`planning-and-search` | not-yet-surveyed | 0 / 0 | planning 0, search-exploration 0, optimization 0 |
 | Action & execution<br>`action-and-execution` | has-benchmarks | 0 / 1 | sensorimotor-control 0, tool-use 0, long-horizon-execution 0 |
-| Controlled generation<br>`controlled-generation` | has-benchmarks | 5 / 5 | generation-fidelity 3, creativity-novelty 0, instruction-following 2 |
+| Controlled generation<br>`controlled-generation` | has-benchmarks | 5 / 6 | generation-fidelity 3, creativity-novelty 0, instruction-following 2 |
 | Conduct & cooperation<br>`conduct-and-cooperation` | has-benchmarks | 0 / 1 | collaboration 0, communication 0, honesty 0, harm-avoidance 0 |
 | Learning & transfer<br>`learning-and-transfer` | not-yet-surveyed | 0 / 0 | sample-efficiency 0, continual-learning 0, transfer-learning 0 |
 | Shift & robustness<br>`robustness-and-stability` | has-benchmarks | 0 / 1 | distribution-shift-generalization 0, adversarial-robustness 0, reliability-consistency 0 |
