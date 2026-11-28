@@ -1,0 +1,616 @@
+# data/benchmarks/vision/tumtraf-v2x.yaml
+#
+# P1-S12 sweep follow-up: a new entry from the 2026-11-16 vision sweep's new-candidate finding.
+# Filled from the TUMTraf-V2X paper, arXiv 2403.01316 read as its v1 PDF (2024-03-02, the only version; CVPR 2024),
+# and its abstract page; the project page on the tum-traffic-dataset organisation's GitHub Pages; the dev-kit README
+# at main's head commit efa1963 (2026-04-24); the TUMTraf Dataset download page on innovation-mobility.com; the
+# DriveX workshop pages of CVPR 2025, ICCV 2025, CVPR 2026, IV 2026 and ECCV 2026, which ran the challenge rounds;
+# and the v1 PDF of arXiv 2606.12981 (June 2026), a DriveX 2026 entrant's report, with its abstract page. GitHub's API
+# supplied the dev-kit's head commit and licence metadata and the organisation's account type; none of those is a
+# quoted Source. Codabench's public API record of the 2026 competition (14044) answered a bot check (HTTP 302) and
+# was not read. Every quote below is checked by the quote-substring validator against those Sources' committed
+# extracts.
+#
+# The entry is the dataset's cooperative 3D detection benchmark: the dev kit's evaluation on the released splits and
+# the DriveX Grand Challenge track that scores it on Codabench. The DriveX rounds (CVPR 2025 to ECCV 2026) are
+# events, not editions: no source shows new evaluation data per round. The other seven tracks of the ECCV 2026
+# Grand Challenge (doScenes, MDrive, nuReasoning, HetroD, the two UrbanTwin Sim2Real LiDAR tracks and Mixed Signals)
+# use other datasets and are left out, as are the TUMTraf Dataset's other releases (A9, Intersection, Event, Syn,
+# VideoQA).
+
+id: tumtraf-v2x
+name: TUMTraf V2X Cooperative Perception Dataset
+aliases:
+  - TUMTraf-V2X
+  - TUMTraf V2X
+  - TUMTraf-V2X Challenge
+  - TUMTraf Dataset R4
+tagline: Roadside and vehicle lidar and cameras at a smart intersection, scored on cooperative 3D
+  detection in DriveX rounds.
+description: >
+  A cooperative (vehicle-to-infrastructure) perception dataset from the Technical University of Munich's
+  TUM Traffic Dataset project: eight scenes of 10 seconds recorded at an intersection by five roadside
+  sensors (a 64-layer Ouster lidar and four cameras) and four sensors on a test vehicle (a lidar, a camera,
+  RTK GNSS and an IMU), with 2,000 labelled point clouds, 5,000 labelled images and 30k 3D boxes with
+  track IDs in eight classes, including near-misses, traffic violations, overtaking and U-turns. The task
+  is cooperative 3D object detection (and tracking) from the fused roadside and vehicle sensors; the paper
+  splits the data 80/10/10 into train, validation and test sets and scores 3D mAP and BEV mAP with the
+  dev kit, with its CoopDet3D camera-lidar fusion model as the baseline. Since 2025 the DriveX workshop
+  has run challenge rounds on it, on EvalAI at CVPR 2025 and on Codabench in 2026, where a held-out split
+  of 50 frames is scored by a per-class precision-times-recall product. A DriveX 2026 entrant reported
+  that 44 of those 50 test frames appear with their labels in the released train and validation data.
+  The data is released after registration under a non-commercial licence.
+self_description:
+  source: src-tumtraf-v2x-project-page
+  quote: TUMTraf-V2X is the first high-quality real-world V2X dataset for the cooperative 3D object
+    detection and tracking task in autonomous driving.
+external_ids:
+  arxiv: '2403.01316'
+paper:
+  title: TUMTraf V2X Cooperative Perception Dataset
+  arxiv: '2403.01316'
+  version_read: v1
+  source: src-arxiv-2403-01316-v1
+released: 2024-03-02
+released_note: The paper's first and only arXiv version; the download page dates the dataset's R4
+  release to March 2024.
+released_source: src-arxiv-2403-01316
+released_quote: '[Submitted on 2 Mar 2024]'
+release_venue: CVPR 2024
+release_venue_source: src-drivex-cvpr2026-site
+release_venue_quote: booktitle={2024 IEEE/CVF Conference on Computer Vision and Pattern Recognition
+  (CVPR)}, title={TUMTraf V2X Cooperative Perception Dataset}
+
+# --- Taxonomy --------------------------------------------------------------------------------
+
+domain:
+  primary: vision/driving-perception-3d
+domain_basis:
+  reason: The score is 3D boxes of the road scene recovered from lidar point clouds and camera
+    images, from a vehicle's onboard sensors fused with roadside ones, which is the leaf nuscenes
+    sets for 3D perception of the road scene. The leaf's definition names vehicle-mounted sensors;
+    the roadside half of the input stretches it, which is logged as
+    taxonomy/_failures/2026-11-28-tumtraf-v2x-001.
+  source: src-arxiv-2403-01316-v1
+  quote: We propose CoopDet3D, a cooperative multi-modal fusion model, and TUMTraf-V2X, a perception
+    dataset, for the cooperative 3D object detection and tracking task.
+domain_considered_and_rejected:
+  - term: vision/detection
+    reason: Object instances are localised and labelled, but as 3D boxes from lidar and cameras,
+      while the leaf is defined within an image; nuscenes' near miss reads the same.
+  - term: vision/video-understanding
+    reason: The labels carry track IDs and the dev kit evaluates tracking, but the challenge's
+      Codabench scorer and the paper's benchmark score detections frame by frame.
+    source: src-arxiv-2606-12981-v1
+    quote: The Codabench benchmark used for the DriveX 2026 track scores submissions through a
+      per-class precision times recall product on a held-out test split of 50 scenes covering eight
+      object classes
+  - term: robotics-embodiment/autonomous-driving-planning
+    reason: Nothing drives; the score is perception of the scene, not a driving outcome.
+capability:
+  - perception
+capability_basis:
+  perception:
+    reason: Entrants recover 3D boxes with classes from raw lidar point clouds and camera images,
+      scored against the annotated boxes.
+    source: src-arxiv-2403-01316-v1
+    quote: Our dataset contains 2,000 labeled point clouds and 5,000 labeled images from five
+      roadside and four onboard sensors.
+capability_considered_and_rejected:
+  - term: spatial-reasoning
+    reason: Boxes are placed in 3D and matched by overlap, but that is geometry recovered from the
+      signal; no item turns on an inferred spatial relation.
+  - term: distribution-shift-generalization
+    reason: The splits are stratified samples of the same eight scenes; no shifted condition is
+      scored on its own.
+    source: src-arxiv-2403-01316-v1
+    quote: split the data into a train (80%), val. (10%), and test (10%) set
+
+evaluation_method:
+  - domain-metric
+evaluation_method_note: The paper reports 3D mAP (3D intersection, by the dev kit's evaluation
+  script) and BEV mAP (BEV centre distance, by the nuScenes protocol through BEVFusion), with Easy,
+  Moderate and Hard columns. The DriveX 2026 Codabench scorer reports a 3D mAP that its entrant
+  describes as a single-point precision-times-recall product per class over seven classes (emergency
+  vehicle has no test instances and is excluded).
+evaluation_method_basis:
+  reason: Detection mAP over box overlap is a detection-specific measure, which
+    evaluation-methods.yaml names as domain-metric's example.
+  source: src-arxiv-2403-01316-v1
+  quote: the 3D mAP measure considers the intersection in 3D, and the results are obtained using the
+    evaluation script of our TUM Traffic dataset Devkit
+evaluation_method_considered_and_rejected:
+  - term: classification-metric
+    reason: The Codabench score multiplies per-class precision and recall at one threshold, general
+      statistics, but they are computed over 3D box matches, so the number stays a detection
+      measure; a reviewer may read it the other way (review_checks).
+    source: src-arxiv-2606-12981-v1
+    quote: The Codabench metric is a single-point precision times recall product per class
+designed_for_subjects:
+  - task-specific-supervised-model
+designed_for_subjects_basis:
+  reason: The entrants are 3D detectors trained on the released train and validation splits and
+    scored as trained, from the paper's CoopDet3D baseline to the BEV-fusion detectors of the
+    challenge.
+  source: src-arxiv-2606-12981-v1
+  quote: Trained on the provided train and validation splits, the model reaches a 3D mAP of 0.85 on
+    the public Codabench test split.
+designed_for_subjects_considered_and_rejected:
+  - term: domain-specialist-model
+    reason: Driving perception is a general perception task, which the term's exclusion keeps with
+      task-specific-supervised-model, as for nuscenes.
+
+lifecycle: active
+lifecycle_basis:
+  reason: The DriveX workshop ran challenge rounds on the dataset at CVPR, IV and ECCV in 2026, and
+    an entrant's report on the 2026 track appeared in June 2026.
+  source: src-arxiv-2606-12981-v1
+  quote: Trained on the provided train and validation splits, the model reaches a 3D mAP of 0.85 on
+    the public Codabench test split.
+activity: between-rounds
+activity_note: The latest round, the ECCV 2026 Grand Challenge's Track 1, closed on 29 August 2026
+  and notified its participants on 1 September; no later round is announced on the pages read
+  (2026-11-28). Whether the Codabench competition still takes submissions could not be read
+  (curation.unreachable).
+activity_basis:
+  reason: The benchmark runs in workshop rounds, the last round has closed and been notified, and no
+    next round has a date.
+  source: src-drivex-eccv2026-site
+  quote: 'Submission Deadline: August 29, 2026 (23:59 PST) Notification to Participants: September 1,
+    2026'
+events:
+  - name: TUMTraf V2X challenge at the DriveX workshop, CVPR 2025, on EvalAI from 17 March to 26 May
+      2025
+    kind: workshop-challenge-on-the-benchmark
+    source: src-drivex-cvpr2025-site
+    quote: Competition Starts (Leaderboard opens on EvalAI) March 17, 2025 Competition Ends
+      (Leaderboard closes on EvalAI) May 26, 2025
+  - name: Challenges on the TUM Traffic datasets, TUMTraf V2X among them, at the 2nd DriveX
+      workshop, ICCV 2025
+    kind: workshop-challenge-on-the-benchmark
+    source: src-drivex-iccv2025-site
+    quote: We host multiple challenges based on our TUM Traffic Datasets, e.g. TUMTraf V2X
+      Cooperative Perception Dataset (CVPR'24)
+  - name: TUMTraf-V2X Challenge, DriveX Grand Challenge Track 1 at the CVPR 2026 workshop, 18
+      February to 8 May 2026
+    kind: workshop-challenge-on-the-benchmark
+    source: src-drivex-cvpr2026-site
+    quote: Track 1 TUMTraf-V2X Challenge Feb 18 - May 8
+  - name: TUMTraf-V2X track at the 5th DriveX workshop, IV 2026, 18 February to 1 May 2026
+    kind: workshop-challenge-on-the-benchmark
+    source: src-drivex-iv2026-site
+    quote: Feb 18 – May 1 TUMTraf-V2X Vehicle-to-infrastructure cooperative 3D detection and
+      tracking using the TUMTraf-V2X dataset.
+  - name: TUMTraf-V2X Challenge, DriveX Grand Challenge Track 1 at the 6th DriveX workshop, ECCV
+      2026, 1 to 29 August 2026
+    kind: workshop-challenge-on-the-benchmark
+    source: src-drivex-eccv2026-site
+    quote: Track 1 TUMTraf-V2X Challenge August 1 - 29, 2026
+
+# --- Admissibility (04 S5; 00 S6 A5) ---------------------------------------------------------
+
+learned_entrant_evidence:
+  - system: A camera and lidar BEV-fusion detector with a CenterPoint-style head (arXiv 2606.12981),
+      3D mAP 0.85 on the DriveX 2026 Codabench test split
+    source: src-arxiv-2606-12981-v1
+    observed_on: 2026-11-28
+    quote: Trained on the provided train and validation splits, the model reaches a 3D mAP of 0.85
+      on the public Codabench test split.
+  - system: CoopDet3D, the paper's cooperative camera-lidar fusion baseline
+    source: src-arxiv-2403-01316-v1
+    observed_on: 2026-11-28
+    quote: To benchmark the dataset, we propose CoopDet3D – a baseline model for cooperative
+      perception.
+evaluation_target: learned-system
+execution_mode: automated
+ground_truth_source: held-out-labels
+ground_truth_source_note: Annotated 3D boxes with classes and track IDs on the fused point cloud,
+  each annotator's work checked frame by frame by another; for the 2026 challenge, the labels of a
+  50-frame test split held on Codabench, 44 of whose frames are in the released train and validation
+  data.
+ground_truth_source_source: src-arxiv-2403-01316-v1
+ground_truth_source_quote: After labeling, each annotator checked the work of other annotators
+  manually frame-by-frame.
+reproducible_by_third_party: false
+reproducible_by_third_party_basis:
+  reason: The challenge's test labels are held on Codabench, so only its scorer produces the
+    official number; the dev kit's evaluation script runs anywhere on the released splits.
+  source: src-arxiv-2606-12981-v1
+  quote: The Codabench benchmark used for the DriveX 2026 track scores submissions through a
+    per-class precision times recall product on a held-out test split of 50 scenes covering eight
+    object classes
+
+task:
+  exists: true
+  input:
+    - the synchronised frames of one scene's roadside sensors (a 64-layer lidar and four cameras)
+      and the test vehicle's sensors (a lidar, a camera, GNSS and IMU), with calibration and a
+      registered infrastructure-plus- vehicle point cloud
+  output: 3D boxes with class, position, size and yaw for the objects in the scene, in the KITTI or
+    OpenLABEL format.
+  scoring: 3D mAP over the classes on the test split (the paper's dev-kit evaluation, beside BEV
+    mAP); on the DriveX 2026 Codabench track, a per-class precision-times-recall product averaged
+    over seven classes on 50 held-out frames.
+  metric_range:
+    - 0.0
+    - 1.0
+  source: src-arxiv-2403-01316-v1
+  quote: The accuracy is measured in terms of the mean average precision (mAP).
+
+# --- Data ------------------------------------------------------------------------------------
+
+data:
+  access: train-open-test-held-out
+  access_note: The released data sits behind registration on the TUMTraf Dataset site, a lesser
+    layer that the withheld challenge labels precede (ADR-0020's precedence, as for nuscenes).
+    Whether the 2024 release's own test split ships with labels was not checked, since the data was
+    not downloaded.
+  access_basis:
+    reason: Train and validation data are released with labels; the challenge's test labels are held
+      on Codabench.
+    source: src-innovation-mobility-tumtraf-dataset
+    quote: The TUMTraf Dataset is available for download upon registration.
+  refresh: static
+  refresh_basis:
+    reason: One release, R4 of March 2024, unchanged in the sources read; the DriveX rounds re-rank
+      entrants on the same dataset, which the term's exclusion of periodic-recompetition reads as
+      static.
+    source: src-innovation-mobility-tumtraf-dataset
+    quote: 'March 2024: In the R4 release TUMTraf V2X, a perception dataset, for the cooperative 3D object
+      detection and tracking task is introduced.'
+  data_provenance:
+    - real-world-instrument
+  data_provenance_note: Recorded by roadside and onboard lidars and cameras at a real intersection,
+    with faces and licence plates obfuscated by a YOLOv5 detector; the 3D boxes were labelled by
+    annotators who checked each other's work frame by frame, whose expertise no source describes, so
+    neither expert-authored nor crowd-authored is tagged.
+  data_provenance_source: src-arxiv-2403-01316-v1
+  data_provenance_quote: We record eight different scenes, each 10 sec. long, from vehicle and
+    infrastructure perspectives using nine sensors
+  contamination_risk: high
+  contamination_risk_note: >
+    The DriveX 2026 Codabench test split: an entrant found 44 of its 50 frames in the released train (40)
+    and validation (4) splits with their labels, so a model trained on the released data has seen 88%
+    of the test labels. The entrant oversampled those frames to reach 0.89 on the leaderboard, and injecting
+    the released labels reached 0.99 in an unpublished upload. Whether the organisers have since changed
+    the split is not known (the Codabench record could not be read).
+  contamination_risk_source: src-arxiv-2606-12981-v1
+  contamination_risk_quote: we observed that 44 of the 50 public test frames also appear, with their
+    labels, in the released train and validation data
+  contamination_evidence:
+    - source: src-arxiv-2606-12981-v1
+      stance: supports
+      quote: The three configurations score 0.85, 0.89 and 0.99 on the public Codabench test split,
+        respectively.
+  ceiling_anchor_type: theoretical-maximum
+  ceiling_anchor_type_note: mAP and the per-class precision-times-recall product are bounded at 1,
+    and injecting the released labels reached 0.99 on the Codabench split; no source reports a human
+    or measured ceiling.
+  dataset_licence: CC-BY-NC-ND-4.0
+  dataset_licence_note: The paper and the dev-kit README give CC BY-NC-ND 4.0 and the download terms
+    on innovation-mobility.com; the project page gives CC BY-NC-SA 4.0 (review_checks).
+  dataset_licence_source: src-github-tumtraf-devkit-readme
+  dataset_licence_quote: Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International
+    License (CC BY-NC-ND 4.0)
+  size:
+    - count: 2000
+      unit: labelled point clouds, with 5,000 labelled images
+      subset: the full dataset (R4)
+      source: src-arxiv-2403-01316-v1
+      quote: Our dataset contains 2,000 labeled point clouds and 5,000 labeled images from five
+        roadside and four onboard sensors.
+    - count: 30000
+      unit: 3D boxes with track IDs (about 30k)
+      subset: the full dataset (R4)
+      source: src-arxiv-2403-01316-v1
+      quote: It includes 30k 3D boxes with track IDs and precise GPS and IMU data.
+    - count: 8
+      unit: scenes of 10 seconds
+      subset: the full dataset (R4)
+      source: src-arxiv-2403-01316-v1
+      quote: We record eight different scenes, each 10 sec. long, from vehicle and infrastructure
+        perspectives using nine sensors
+    - count: 50
+      unit: held-out test frames
+      subset: the DriveX 2026 Codabench test split
+      source: src-arxiv-2606-12981-v1
+      quote: The Codabench benchmark used for the DriveX 2026 track scores submissions through a
+        per-class precision times recall product on a held-out test split of 50 scenes covering
+        eight object classes
+
+# --- Governance ------------------------------------------------------------------------------
+
+governance:
+  maintainer: The TUM Traffic Dataset team at the Technical University of Munich, with Fraunhofer
+    IVI; the DriveX workshop organisers run the challenge rounds
+  maintainer_basis:
+    reason: The paper's authors list the Technical University of Munich and Fraunhofer IVI, the
+      dataset, dev kit and project page sit in the tum-traffic-dataset GitHub organisation, and the
+      TUMTraf Dataset site distributes the data. The DriveX rounds are organised by a committee from
+      UCLA, TUM and other universities and companies.
+    source: src-arxiv-2403-01316-v1
+    quote: 1Technical University of Munich 2Fraunhofer IVI
+  maintainer_type: academic-lab
+  maintainer_type_note: The dataset, its splits and its evaluation script are held by the TUM group;
+    the challenge rounds run under a workshop whose organising committee changes, which would make
+    conference-workshop the reading if the rounds were taken as the benchmark (review_checks).
+  submission_process:
+    - held-out-server
+  submission_process_note: Entrants upload predictions on the test frames to Codabench (EvalAI in
+    2025), which scores them against the held labels. A 4-8 page report, code, weights and Docker
+    files are required for prizes, not for ranking, so publication-gated and open-source-gated are
+    not tagged. Outside the rounds, papers score the released splits with the dev kit.
+  submission_process_source: src-drivex-eccv2026-site
+  submission_process_quote: Teams should also submit a 4-8 page challenge report, the code, model
+    weights/checkpoints and docker files to be eligible for the prize.
+  independence_flags:
+    - flag: prize-sponsored-by-industry
+      source: src-drivex-cvpr2025-site
+      quote: We sincerely thank Qualcomm for their generous sponsorship of our workshop. Their
+        support enables us to recognize outstanding research through prestigious awards.
+  independence_flags_note: >
+    Qualcomm sponsored the 2025 workshop's awards; the 2026 rounds' prize pool ($2,000 for the ECCV Grand
+    Challenge, $500 to $200 for the TUMTraf track) names no sponsor in the sources read. The dataset's
+    authors are among the DriveX organisers, and CoopDet3D, their model, is the paper's baseline; whether
+    organiser rows are ranked on the Codabench board could not be read, so maintainer-competes-on-own-benchmark
+    is not set. Staff of NVIDIA, Motional and Google sit on the 2026 organising committee; none of them
+    is an evaluated party on this track. The held test labels would make the organisers the single evaluator,
+    but 44 of the 50 test frames are public with labels, so single-evaluator-private-test-set is not set.
+  independence_assessed: true
+  funding:
+    source: src-arxiv-2403-01316-v1
+    quote: This research was supported by the Federal Ministry of Education and Research in Germany
+      within the AUTOtech.agil project
+  funding_note: The paper and the project page acknowledge Germany's Federal Ministry of Education
+    and Research (AUTOtech.agil, grant 01IS22088U).
+  known_limitation:
+    source: src-arxiv-2606-12981-v1
+    quote: we observed that 44 of the 50 public test frames also appear, with their labels, in the
+      released train and validation data
+  known_limitation_note: The dataset is eight 10-second scenes at one intersection, so the train,
+    validation and test splits are samples of the same scenes, and the 2026 challenge's test frames
+    largely overlap the released training data.
+
+# --- Execution -------------------------------------------------------------------------------
+
+execution:
+  compute_tier_note: Left empty. Entrants train and run their own detectors; the 2026 entrant's
+    report trained on one H100 PCIe GPU for 120 epochs.
+  reproducibility_tier: not-independently-reproducible
+  reproducibility_tier_basis:
+    reason: The official challenge scores need the labels held on Codabench; validation scores and
+      the paper's splits can be scored by anyone with the dev kit.
+    source: src-arxiv-2606-12981-v1
+    quote: The Codabench benchmark used for the DriveX 2026 track scores submissions through a
+      per-class precision times recall product on a held-out test split of 50 scenes covering eight
+      object classes
+  reproducibility_blockers:
+    - private-test-set
+  reproducibility_blockers_note: The data needs registration and agreement to non-commercial terms,
+    which slows reproduction for research without forbidding it, so licence-restriction is not
+    tagged.
+  harness_availability: official-harness
+  harness: The TUM Traffic Dataset dev kit (src/eval/evaluation.py for 3D detection, with 2D
+    detection and tracking scripts), at github.com/tum-traffic-dataset/tum-traffic-dataset-dev-kit
+  harness_source: src-github-tumtraf-devkit-readme
+  harness_quote: Finally, some model evaluation scripts are provided to benchmark your models on the
+    TUMTraf Dataset.
+  submission_channel:
+    source: src-arxiv-2606-12981-v1
+    quote: this is the configuration uploaded to Codabench
+  submission_channel_note: Codabench competition 14044, linked from the ECCV 2026 DriveX page for
+    Track 1; its public record could not be read. The 2025 round ran on EvalAI (see history).
+  code_licence: MIT
+  code_licence_note: The dev-kit README and the paper; GitHub's licence metadata for the repository
+    also reports MIT (read 2026-11-28, not a quoted Source).
+  code_licence_source: src-github-tumtraf-devkit-readme
+  code_licence_quote: The TUM Traffic Dataset Development Kit scripts are released under MIT license
+    as found in the license file.
+  runnable_via:
+    - custom
+  maintainer_rerun_policy: unstated
+
+comparability:
+  # Beyond the fallback profile: which split and scorer (the paper's 80/10/10 test split with the dev kit's 3D mAP,
+  # or the 50-frame Codabench split with its precision-times-recall product), which sensor configuration (vehicle,
+  # infrastructure or cooperative; camera, lidar or both, as the paper's tables separate them), and whether the
+  # training used the released frames that overlap the Codabench test split.
+  material_extra:
+    - subset_used
+    - eligibility_track
+    - training_data_policy
+aggregation_policy: official-aggregate
+aggregation_policy_basis:
+  reason: The paper and the challenge rank by one mean over the classes (3D mAP), with per-class
+    results beside it.
+  source: src-arxiv-2403-01316-v1
+  quote: The accuracy is measured in terms of the mean average precision (mAP).
+
+liveness:
+  repo_last_commit: 2026-04-24
+  reproduction_script_present: true
+  last_checked: 2026-11-28
+
+homepage: https://tum-traffic-dataset.github.io/tumtraf-v2x/
+repository: https://github.com/tum-traffic-dataset/tum-traffic-dataset-dev-kit
+dataset_url: https://innovation-mobility.com/tumtraf-dataset
+leaderboard_url: https://www.codabench.org/competitions/14044
+
+versions:
+  - version: r4
+    label: The TUMTraf Dataset's R4 release, TUMTraf V2X
+    version_kind: revision
+    changes: The dataset of the paper (March 2024), eight scenes with 2,000 labelled point clouds
+      and 5,000 labelled images, split 80/10/10, with dev kit v1.0.0.
+    frozen: true
+    sources:
+      - src-innovation-mobility-tumtraf-dataset
+      - src-arxiv-2403-01316-v1
+      - src-github-tumtraf-devkit-readme
+
+subsets:
+  - id: tumtraf-v2x#drivex-codabench-test
+    label: DriveX 2026 cooperative 3D detection track, the Codabench test split
+    items: 50
+    scored_separately: true
+    evidence:
+      - source: src-arxiv-2606-12981-v1
+        quote: The Codabench benchmark used for the DriveX 2026 track scores submissions through a
+          per-class precision times recall product on a held-out test split of 50 scenes covering
+          eight object classes
+      - source: src-arxiv-2606-12981-v1
+        quote: The class emergency vehicle has zero ground-truth instances on the test split, and
+          predictions for it strictly hurt the metric, so it is excluded by the scorer.
+      - source: src-arxiv-2606-12981-v1
+        quote: This configuration was uploaded to our Codabench account for testing but was not
+          published on the leaderboard.
+    notes: The 50 held-out frames of the 2026 DriveX rounds, scored by a per-class
+      precision-times-recall product over seven classes. 44 of the frames are in the released train
+      and validation splits with their labels (data.contamination_risk). Whether the CVPR 2025 round
+      on EvalAI used the same split is not stated.
+
+lineage:
+  role: root
+lineage_note: No lineage edge. The TUMTraf Dataset's other releases (TUMTraf Intersection, used to
+  pretrain the paper's infrastructure backbone, and the A9, Event, Syn and VideoQA sets) are
+  separate datasets, none catalogued.
+
+history:
+  - event: channel-moved
+    field: execution.submission_channel
+    from: EvalAI, where the CVPR 2025 round's leaderboard ran
+    to: Codabench (competition 14044), where the 2026 rounds were scored
+    source: src-drivex-cvpr2025-site
+    quote: Competition Starts (Leaderboard opens on EvalAI) March 17, 2025 Competition Ends
+      (Leaderboard closes on EvalAI) May 26, 2025
+    note: Undated between the 2025 and 2026 rounds; the 2026 channel rests on the entrant's report
+      ("this is the configuration uploaded to Codabench", src-arxiv-2606-12981-v1) and the ECCV 2026
+      page's link.
+
+tags:
+  - cooperative-perception
+  - v2x
+  - 3d-object-detection
+  - lidar
+  - roadside-infrastructure
+  - autonomous-driving
+  - challenge
+
+# --- Curation --------------------------------------------------------------------------------
+
+curation:
+  added_by: agent (P1-S12 sweep follow-up)
+  added_on: 2026-11-28
+  last_verified: 2026-11-28
+  verification_status: ai-drafted-unverified
+  sources:
+    - src-arxiv-2403-01316-v1
+    - src-arxiv-2403-01316
+    - src-tumtraf-v2x-project-page
+    - src-github-tumtraf-devkit-readme
+    - src-innovation-mobility-tumtraf-dataset
+    - src-drivex-cvpr2025-site
+    - src-drivex-iccv2025-site
+    - src-drivex-cvpr2026-site
+    - src-drivex-iv2026-site
+    - src-drivex-eccv2026-site
+    - src-arxiv-2606-12981-v1
+    - src-arxiv-2606-12981
+  sources_note: >
+    The paper's v1 PDF (a DOI, not archived) read as text, with the affiliation line quoted with no window
+    and the other windows kept clear of the author block; its abstract page (a DOI) for the date and licence.
+    The project page, the dev-kit README and the five DriveX pages (GitHub Pages, no robots.txt) name
+    authors, organisers, speakers or contacts and are withheld from archiving, with those names outside
+    the extracts. The download page on innovation-mobility.com (robots.txt allows all paths) names no
+    one and is pending. The entrant's report (a DOI) is the evidence of current use and of the train/test
+    overlap; its title page's names and e-mail addresses are outside the windows.
+  confidence: medium
+  review_checks:
+    - check: Identity. The entry is the dataset's detection benchmark with the DriveX rounds as
+        events. If the organisers drew a new test split per round, the rounds would be editions
+        (versions) and refresh would be periodic-recompetition; no source read says which split each
+        round used. The TUMTraf Dataset's other releases are left out.
+      field: versions
+      source: src-drivex-iccv2025-site
+      quote: We host multiple challenges based on our TUM Traffic Datasets, e.g. TUMTraf V2X
+        Cooperative Perception Dataset (CVPR'24)
+    - check: Domain. driving-perception-3d is defined by vehicle-mounted sensors, and half of this
+        benchmark's input is roadside infrastructure; logged as 2026-11-28-tumtraf-v2x-001 with a
+        proposal to widen the leaf or add a cooperative-perception term.
+      field: domain
+    - check: contamination_risk high rests on one entrant's report of 44 of 50 Codabench test frames
+        in the released train and validation data. A reviewer may check whether the organisers
+        acknowledged or fixed it, and whether the leaderboard's scores are comparable at all.
+      field: data.contamination_risk
+      source: src-arxiv-2606-12981-v1
+      quote: we observed that 44 of the 50 public test frames also appear, with their labels, in the
+        released train and validation data
+    - check: The dataset licence differs between sources. The paper and the dev-kit README say CC
+        BY-NC-ND 4.0, the project page CC BY-NC-SA 4.0; the entry follows the first two.
+      field: data.dataset_licence
+      source: src-tumtraf-v2x-project-page
+      quote: The TUMTraf-V2X Cooperative Perception Dataset is licensed under CC BY-NC-SA 4.0.
+    - check: activity between-rounds assumes the Codabench competition no longer takes submissions;
+        its record could not be read. If it stays open, leaderboard-live-no-round applies. Re-check
+        for a 2027 DriveX round in spring 2027.
+      field: activity
+      source: src-drivex-eccv2026-site
+      quote: 'Submission Deadline: August 29, 2026 (23:59 PST) Notification to Participants: September
+        1, 2026'
+    - check: The Codabench score is described by an entrant as a per-class precision-times-recall
+        product, which differs from the paper's 3D mAP; the scoring program was not read.
+        domain-metric is kept, with classification-metric the alternative.
+      field: evaluation_method
+      source: src-arxiv-2606-12981-v1
+      quote: The Codabench metric is a single-point precision times recall product per class
+    - check: maintainer-competes-on-own-benchmark is not set. The dataset's authors organise the
+        DriveX rounds and their CoopDet3D is the baseline, but whether organiser rows are ranked on
+        the board could not be read.
+      field: governance.independence_flags
+      source: src-arxiv-2403-01316-v1
+      quote: To benchmark the dataset, we propose CoopDet3D – a baseline model for cooperative
+        perception.
+    - check: maintainer_type academic-lab follows the TUM group that holds the data, splits and
+        scorer; the rounds' organising committee changes by workshop, so conference-workshop is the
+        alternative.
+      field: governance.maintainer_type
+      source: src-drivex-cvpr2026-site
+      quote: 4th DriveX Workshop In conjunction with CVPR 2026
+    - check: The DriveX pages number their workshops inconsistently (the CVPR 2026 page says 4th,
+        the IV 2026 page 5th, the ECCV 2026 page 6th, after CVPR, ICCV and ITSC 2025). The ITSC 2025
+        page names no TUMTraf challenge, so it is not an event.
+      field: events
+      source: src-drivex-eccv2026-site
+      quote: Prior Editions CVPR 2025 ICCV 2025 ITSC 2025 IV 2026 CVPR 2026
+  unreachable:
+    - url: https://www.codabench.org/api/competitions/14044/
+      http_status: 302
+      consequence: Codabench answered with a bot-check redirect (an Anubis verification cookie),
+        which was not bypassed. The competition's phases and dates, participant and submission
+        counts, rules, scoring program and leaderboard rows were not read; the sweep's lead (83
+        participants, 747 submissions, a round ending on 2026-05-08) is unverified.
+  personal_data_excluded:
+    - source: src-arxiv-2403-01316-v1
+      what: the title page's author names and the cited authors in the references
+    - source: src-arxiv-2403-01316
+      what: the author line and the submitter's name
+    - source: src-tumtraf-v2x-project-page
+      what: the author list, the BibTeX block's names and the authors' personal links
+    - source: src-github-tumtraf-devkit-readme
+      what: the contact section's names and e-mail addresses and the citation blocks' authors
+    - source: src-drivex-cvpr2025-site
+      what: the organisers, programme committee and accepted papers' authors, and the contact e-mail
+        address
+    - source: src-drivex-iccv2025-site
+      what: the organisers, programme committee and accepted papers' authors
+    - source: src-drivex-cvpr2026-site
+      what: the organisers, speakers, accepted papers' authors and the BibTeX blocks' names
+    - source: src-drivex-iv2026-site
+      what: the organisers, speakers and accepted papers' authors
+    - source: src-drivex-eccv2026-site
+      what: the organisers, programme committee, speakers and their biographies, accepted papers'
+        authors and the sponsorship contact address
+    - source: src-arxiv-2606-12981-v1
+      what: the title page's author names and e-mail addresses
+    - source: src-arxiv-2606-12981
+      what: the author line and the submitter's name

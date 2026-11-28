@@ -1,0 +1,619 @@
+# data/benchmarks/vision/syn4d.yaml
+#
+# P1-S12 sweep follow-up: a new entry from the 2026-11-16 vision sweep's new-candidate finding.
+# Filled from the Syn4D paper, arXiv 2605.05207 read as its v2 PDF (2026-07-04), and its abstract page; the PhysAI
+# workshop's ECCV 2026 home and challenge pages; the public Kaggle page of the Track 1 competition (its served HTML
+# holds only the title); the two tracks' participant starter-kit READMEs at their head commits, 8883ad9 (Track 1,
+# 2026-07-09) and 4df1816 (Track 2, 2026-08-02); Hugging Face's API record of the Syn4D_Benchmark dataset (ungated,
+# read without an account) and the benchmark README in it, at revision 00b01d5; and the abstract page of arXiv
+# 2611.29293 (November 2026), a later paper that evaluates on Syn4D. GitHub's API supplied the starter kits' owners,
+# dates and licence metadata, and Hugging Face's API the dataset's account type; none of those is a quoted Source.
+# The starter kits and the evaluator sit in personal accounts, which appear only inside the URLs below. Every quote
+# below is checked by the quote-substring validator against those Sources' committed extracts.
+#
+# Identity: the sweep's candidate is the PhysAI Dynamic 4D Reconstruction Challenge (ECCV 2026). Its benchmark is
+# Syn4D's: the challenge's two Kaggle tracks score 3D point tracking and dynamic novel-view synthesis on Syn4D
+# sequences, the tasks the Syn4D paper introduces as benchmarks, and the Syn4D account released the 512-sequence
+# benchmark with its ground truth after the round. By 04 S4 the challenge is a dated run on that benchmark (an
+# event), and its two tracks are subsets, so the entry takes Syn4D's id, not the challenge's (review_checks). It is
+# the challenge's first and so far only round.
+
+id: syn4d
+name: Syn4D
+aliases:
+  - Syn4D Benchmark
+  - PhysAI Dynamic 4D Reconstruction Challenge
+  - Syn4D 3D Point-Tracking Challenge
+  - PhysAI Dynamic Video Novel View Synthesis
+tagline: Synthetic multiview dynamic scenes with dense 4D ground truth, scored on 3D point tracking,
+  depth, pose and novel views.
+description: >
+  A multiview synthetic dataset of dynamic scenes from the University of Oxford's Visual Geometry Group
+  (VGG), with Nanyang Technological University and Naver Labs Europe: 4.7K multiview video clips (1.4M
+  frames) rendered in Unreal Engine from Fab environments with animated Objaverse assets and Bedlam2 humans,
+  each with ground-truth camera motion, depth, dense 3D tracks and human pose, so that any pixel can be
+  unprojected into 3D at any time and camera. The paper uses it to train and evaluate 4D reconstruction,
+  3D point tracking, camera pose estimation, human pose and geometry-aware dynamic novel-view synthesis,
+  and introduces benchmarks and metrics for 3D tracking and dynamic NVS. The PhysAI workshop at ECCV 2026
+  ran a challenge on it in two Kaggle tracks (10 July to 10 August 2026): 3D point tracking, predicting
+  512 query points' 3D positions in the frame-0 camera at 32 frames of each of 128 sequences, scored by
+  APD over distance thresholds averaged over all and over moving points; and dynamic video novel-view
+  synthesis, rendering a target-camera video ranked by PSNR against hidden target views. After the round
+  a 512-sequence multi-task benchmark (tracking, depth and camera pose) was released on Hugging Face with
+  its ground truth, protocol, an evaluator and official baseline scores.
+self_description:
+  source: src-arxiv-2605-05207-v2
+  quote: Another unique property of Syn4D is its dense tracking annotations, which support new
+    benchmarks and evaluation metrics for 3D tracking.
+external_ids:
+  arxiv: '2605.05207'
+paper:
+  title: 'Syn4D: A Multiview Synthetic 4D Dataset'
+  arxiv: '2605.05207'
+  version_read: v2
+  source: src-arxiv-2605-05207-v2
+released: 2026-05-06
+released_note: The paper's first arXiv version; v2, read here, is of 2026-07-04. The challenge
+  opened on 2026-07-10 and the benchmark dataset on Hugging Face was created on 2026-07-09.
+released_source: src-arxiv-2605-05207
+released_quote: '[Submitted on 6 May 2026 (v1), last revised 4 Jul 2026 (this version, v2)]'
+
+# --- Taxonomy --------------------------------------------------------------------------------
+
+domain:
+  primary: vision/3d-reconstruction
+  secondary:
+    - vision/image-matching-correspondence
+    - vision/depth-geometry
+    - vision/novel-view-synthesis
+domain_basis:
+  reason: The headline task, the challenge's Track 1 and the benchmark's track score, recovers the
+    3D positions of query points across a dynamic video in metres, with camera motion to be handled
+    by the method, which is recovered geometry scored against ground truth. Following each point
+    through time is a correspondence (secondary), and the multi-task benchmark also scores per-pixel
+    depth (depth-geometry); Track 2 scores rendered novel views (novel-view-synthesis), carried by
+    its subset.
+  source: src-github-syn4d-kaggle-challenge-readme
+  quote: Your prediction is aligned to the ground truth with a **single global scale**
+domain_considered_and_rejected:
+  - term: vision/video-understanding
+    reason: The inputs are videos, but nothing recognised across them (an action, event or label) is
+      scored; the score is metric 3D geometry.
+  - term: vision/video-generation
+    reason: Track 2's output is a video, but it is scored against the hidden target-view video by
+      PSNR, a new view of the same scene, which novel-view-synthesis takes.
+    source: src-github-physai-nvs-bench-readme
+    quote: The Kaggle leaderboard ranks submissions by **mean dense-video PSNR** against hidden
+      target-view videos (**higher is better**).
+  - term: robotics-embodiment/manipulation
+    reason: The workshop frames the challenge as physical AI, but nothing is acted on; the scored
+      quantities are geometry and images.
+capability:
+  - perception
+capability_basis:
+  perception:
+    reason: Entrants recover 3D point trajectories, depth and camera pose from rendered video and
+      are scored against the renderer's ground truth.
+    source: src-github-syn4d-kaggle-challenge-readme
+    quote: Sequence score = `0.5 · APD(all points) + 0.5 · APD(dynamic points)`, where dynamic
+      points are those that move in the world.
+capability_considered_and_rejected:
+  - term: generation-fidelity
+    reason: Carried by Track 2 alone, which scores rendered views against hidden targets, as
+      capability_override.
+  - term: spatial-reasoning
+    reason: Positions are recovered in 3D, but from the signal; no item turns on an inferred spatial
+      relation.
+  - term: distribution-shift-generalization
+    reason: The benchmark's render variants (og, sim, mixed, mixed_no_bedlam) are scored together in
+      one mean, not as shifted conditions of their own.
+
+evaluation_method:
+  - domain-metric
+  - composite
+evaluation_method_note: >
+  Track 1 ranks by the mean over sequences of 0.5 APD over all points plus 0.5 APD over dynamic points,
+  APD being the fraction of points within 0.1, 0.3, 0.5 and 1.0 m after a single global scale alignment
+  (domain-metric, combined: composite). The multi-task benchmark reports EPE, depth AbsRel and delta1,
+  and camera ATE and RPE beside it (domain-metric). Track 2 ranks by mean dense-video PSNR against hidden
+  target views (domain-metric, as for ntire); SSIM, LPIPS, camera ATE/RPE, CLIP/FVD and VBench are local
+  diagnostics that do not change the rank.
+evaluation_method_basis:
+  reason: APD and EPE are the point-tracking field's measures, and the track score combines two APDs
+    with fixed weights.
+  source: src-arxiv-2605-05207-v2
+  quote: For 3D tracking, we use the Average Percentage of Points (APD) within a threshold and the
+    End-Point Error (EPE).
+evaluation_method_considered_and_rejected:
+  - term: numeric-tolerance-match
+    reason: APD counts points within distance thresholds, but over thousands of points per sequence
+      and averaged over four thresholds, a statistic of the whole track field rather than a
+      tolerance on one answer.
+  - term: model-derived-metric
+    reason: LPIPS, CLIP and FVD appear only as Track 2's local diagnostics; the Kaggle rank is PSNR.
+    source: src-github-physai-nvs-bench-readme
+    quote: SSIM, LPIPS, camera ATE/RPE, CLIP/FVD, and VBench are retained as diagnostic metrics in
+      the local evaluator; they do not change the Kaggle rank.
+designed_for_subjects:
+  - task-specific-supervised-model
+  - generative-media-model
+designed_for_subjects_basis:
+  reason: Track 1 and the multi-task benchmark score feed-forward 4D reconstruction and tracking
+    models (the baselines are Open-D4RT, 4RC, V-DPM, Any4D, TraceAnything, St4RTrack and
+    SpaTrackerV2) as trained; Track 2's entrants generate the target-view video, which the starter
+    kit's video-diffusion evaluator scores.
+  source: src-hf-syn4d-benchmark-readme
+  quote: All values are macro-averages over 512 sequences.
+designed_for_subjects_considered_and_rejected:
+  - term: classical-algorithm
+    reason: Optimisation pipelines could enter, but every baseline named is a learned model.
+
+lifecycle: active
+lifecycle_basis:
+  reason: The PhysAI challenge ran on the benchmark in July and August 2026, the benchmark and its
+    ground truth were released after it, and a November 2026 paper reports dynamic view synthesis
+    results on Syn4D.
+  source: src-arxiv-2611-29293
+  quote: our method improves dynamic view synthesis on Syn4D, dynamic Objaverse, and real-world
+    Stereo4D videos over baselines
+activity: unknown
+activity_note: The challenge's test deadline was 10 August 2026 and its results were announced on 20
+  August. The Kaggle pages are script-rendered and their served HTML holds only the title, so
+  whether the competitions still take late submissions could not be seen without Kaggle's API, which
+  was not used. Since the ground-truth release the benchmark can also be scored locally.
+activity_basis:
+  reason: The only submission route, the Kaggle competitions, could not be read, and no later round
+    is announced.
+  source: src-kaggle-phys-ai-4d-reconstruction
+  quote: PhysAI Dynamic 4D Reconstruction Challenge | Kaggle
+events:
+  - name: PhysAI Dynamic 4D Reconstruction Challenge at the 1st Workshop on Physical AI, ECCV 2026,
+      two Kaggle tracks from 10 July to 10 August 2026, results on 20 August, workshop on 9
+      September in Malmö
+    kind: workshop-challenge-on-the-benchmark
+    source: src-physai-eccv26-challenge
+    quote: Challenge site online · training data released July 10, 2026 Validation server opens July
+      10, 2026 Test submission deadline August 10, 2026
+
+# --- Admissibility (04 S5; 00 S6 A5) ---------------------------------------------------------
+
+learned_entrant_evidence:
+  - system: V-DPM, the highest official baseline on the 512-sequence benchmark (track score 0.4880)
+    source: src-hf-syn4d-benchmark-readme
+    observed_on: 2026-11-28
+    quote: '| V-DPM | 0.4880 | 0.5774 | 0.3757 | 1.6371 | 0.0891 | 0.9022 | 0.0375 | 0.0265 | 0.1693 |'
+  - system: Open-D4RT, the Track 1 starter baseline (about 0.32 on the Kaggle leaderboard)
+    source: src-github-syn4d-kaggle-challenge-readme
+    observed_on: 2026-11-28
+    quote: The baseline scores ≈ **0.32** on the leaderboard.
+evaluation_target: learned-system
+execution_mode: automated
+ground_truth_source: simulation
+ground_truth_source_basis:
+  reason: The ground truth is exported from the renderer (depth, camera poses and dense 3D tracks of
+    the rendered Unreal Engine scenes), not measured or annotated.
+  source: src-arxiv-2605-05207-v2
+  quote: We construct Syn4D procedurally using Unreal Engine, leveraging the large catalog of
+    high-quality 3D environments available through the Unreal Fab store.
+reproducible_by_third_party: true
+reproducible_by_third_party_basis:
+  reason: Since the release, the benchmark's inputs, tracking ground truth, depth, camera poses,
+    protocol and evaluator are public and ungated, so anyone can score the tracking, depth and pose
+    tasks; Track 2's target views stayed hidden as of its starter kit's last commit.
+  source: src-hf-syn4d-benchmark-readme
+  quote: This directory contains the portable ground-truth release and protocol metadata for the
+    512-sequence Syn4D benchmark.
+
+task:
+  exists: true
+  input:
+    - a 192-frame rendered video (1280×720) of a dynamic scene, with 512 query pixels in frame 0 and
+      the camera intrinsics
+  output: Each query point's 3D position (X, Y, Z in metres) in the frame-0 camera coordinates at
+    each of the 32 scored frames (0, 6, ..., 186).
+  scoring: Per sequence, predictions are aligned by one global scale, then scored as 0.5 APD over
+    all points plus 0.5 APD over moving points, APD averaging the fraction within 0.1, 0.3, 0.5 and
+    1.0 m; rows with undefined ground truth are dropped and the leaderboard is the mean over
+    sequences.
+  metric_range:
+    - 0.0
+    - 1.0
+  source: src-github-syn4d-kaggle-challenge-readme
+  quote: Leaderboard = mean over sequences, in [0, 1], higher is better.
+
+# --- Data ------------------------------------------------------------------------------------
+
+data:
+  access: fully-open
+  access_basis:
+    reason: The benchmark's model inputs and the task ground truth sit in an ungated Hugging Face
+      dataset.
+    source: src-hf-syn4d-benchmark-readme
+    quote: Model inputs and the remaining task ground truth are included under this directory's
+      `challenge_eval` subtree
+  access_by_phase:
+    during_edition: train-open-test-held-out. During the 2026 challenge the test inputs and queries
+      were public and the ground truth was not; entrants scored on Kaggle.
+    after_edition: fully-open for tracking, depth and camera pose, whose ground truth was released
+      with the 512-sequence benchmark on Hugging Face; Track 2's target views were still hidden at
+      its starter kit's last commit (2026-08-02).
+    note: The release is undated; Hugging Face's record was last changed on 2026-08-30, after the
+      round.
+  refresh: static
+  refresh_basis:
+    reason: One benchmark release, whose sequences are the challenge's; releasing their ground truth
+      changed access, not the items, task or scoring.
+    source: src-hf-syn4d-benchmark-readme
+    quote: 'There are 512 sequences: four variants (`mixed`, `mixed_no_bedlam`, `og`, and `sim`) times
+      eight scenes, eight base sequences, and two cameras.'
+  data_provenance:
+    - simulation-generated
+    - inherited-from-constituents
+  data_provenance_note: Rendered in Unreal Engine with physics-simulated objects (the sim variants),
+    and ground truth exported from the renderer (simulation-generated); the environments come from
+    the Unreal Fab store, the animated objects from Objaverse(XL) and the humans from Bedlam2
+    (inherited-from-constituents).
+  data_provenance_source: src-arxiv-2605-05207-v2
+  data_provenance_quote: For dynamic content, we extract 1,674 animated 3D assets from Objaverse(XL)
+    [23, 24] and 585 simulated dynamic humans from Bedlam2 [102].
+  contamination_risk: medium
+  contamination_risk_note: >
+    The benchmark's tracking, depth and pose ground truth has been public since the release after the
+    challenge, and the 4.7K-clip Syn4D training set is rendered from the same pipeline, environments and
+    assets, so later scores can come from models that saw the test sequences or their scenes. No source
+    assesses it, and the benchmark's sequences are not stated to be withheld from the training release.
+  contamination_risk_source: src-hf-syn4d-benchmark-readme
+  contamination_risk_quote: This directory contains the portable ground-truth release and protocol
+    metadata for the 512-sequence Syn4D benchmark.
+  contamination_evidence: []
+  ceiling_anchor_type: theoretical-maximum
+  ceiling_anchor_type_note: The track score is bounded at 1; the best official baseline reached
+    0.4880. Track 2's PSNR has no finite top.
+  ceiling_anchor_type_source: src-github-syn4d-kaggle-challenge-readme
+  ceiling_anchor_type_quote: Leaderboard = mean over sequences, in [0, 1], higher is better.
+  dataset_licence: null
+  dataset_licence_note: No licence was found in the paper, the Hugging Face record (no licence tag)
+    or the benchmark README; the source assets' own terms (Unreal Fab, Objaverse, Bedlam2) were not
+    read.
+  size:
+    - count: 512
+      unit: benchmark sequences (four render variants × eight scenes × eight base sequences × two
+        cameras)
+      subset: the multi-task benchmark release
+      source: src-hf-syn4d-benchmark-readme
+      quote: 'There are 512 sequences: four variants (`mixed`, `mixed_no_bedlam`, `og`, and `sim`) times
+        eight scenes, eight base sequences, and two cameras.'
+    - count: 128
+      unit: sequences with 512 query points each
+      subset: the 2026 challenge's Track 1
+      source: src-github-syn4d-kaggle-challenge-readme
+      quote: The benchmark contains **128 sequences**
+    - count: 128
+      unit: clips
+      subset: the 2026 challenge's Track 2
+      source: src-github-physai-nvs-bench-readme
+      quote: The official split contains 128 clips
+    - count: 4700
+      unit: multiview video clips (4.7K), 1.4M frames, the training dataset
+      subset: Syn4D
+      source: src-arxiv-2605-05207-v2
+      quote: Overall, Syn4D contains 4.7K multiview video clips, totaling 1.4M frames, with dense
+        geometry annotations.
+
+# --- Governance ------------------------------------------------------------------------------
+
+governance:
+  maintainer: The Syn4D authors, at the University of Oxford's Visual Geometry Group (VGG) with
+    Nanyang Technological University and Naver Labs Europe; the PhysAI workshop organisers ran the
+    2026 challenge
+  maintainer_basis:
+    reason: The paper's affiliations are VGG Oxford, NTU and Naver Labs Europe. The benchmark
+      dataset sits in a Hugging Face account named for the project, and the starter kits and
+      evaluator in personal GitHub accounts.
+    source: src-arxiv-2605-05207-v2
+    quote: 1 VGG, University of Oxford 2 Nanyang Technological University 3 Naver Labs Europe
+  maintainer_type: academic-lab
+  maintainer_type_note: The dataset, benchmark and evaluator come from one academic group; the
+    challenge ran at the workshop's first edition, so whether a re-forming committee governs it
+    (conference-workshop) cannot yet be seen.
+  submission_process:
+    - held-out-server
+  submission_process_note: In the 2026 round entrants uploaded predictions to Kaggle, which scored
+    them against hidden ground truth (held-out-server). A technical report on OpenReview was asked
+    of every team, but no source makes it a condition of ranking, so publication-gated is not
+    tagged; strong teams were invited to co-author the challenge's report. Since the release,
+    tracking, depth and pose can be scored locally with the evaluator.
+  submission_process_source: src-github-physai-nvs-bench-readme
+  submission_process_quote: Hidden target-view RGB, depth, annotations, and organizer solution files
+    are not public.
+  independence_flags: []
+  independence_flags_note: >
+    The winner's USD 2,000 award is supported by Ropedia; no source read says what Ropedia is, so prize-sponsored-by-industry
+    is not set (review_checks). Naver Labs Europe, a company, is among the paper's affiliations; no source
+    read ties an official baseline or an entrant to an organiser, so maintainer-competes-on-own-benchmark
+    is not set. The funding named in the paper is academic.
+  independence_assessed: true
+  funding:
+    source: src-arxiv-2605-05207-v2
+    quote: The authors of this work were supported by Clarendon Scholarship, NTU SUG-NAP,
+      NRF-NRFF17-2025-0009, ERC 101001212-UNION, and EPSRC EP/Z001811/1 SYN3D.
+  funding_note: A Clarendon scholarship, an NTU start-up grant, a Singapore NRF fellowship, an ERC
+    grant and an EPSRC grant.
+
+# --- Execution -------------------------------------------------------------------------------
+
+execution:
+  compute_tier: single-gpu
+  compute_tier_note: The Track 1 baseline takes about 5 seconds a sequence on one 16 GB GPU;
+    entrants' models vary.
+  compute_tier_source: src-github-syn4d-kaggle-challenge-readme
+  compute_tier_quote: predict all 128 sequences (~5 s/sequence on a 16 GB GPU)
+  reproducibility_tier: fully-automatable
+  reproducibility_tier_basis:
+    reason: With the ground truth released, the evaluator scores the tracking, depth and pose tasks
+      automatically from public files; Track 2's hidden targets remain organiser-scored.
+    source: src-hf-syn4d-benchmark-readme
+    quote: '`protocol.json`: task definitions, alignment rules, metrics, and aggregation;'
+  harness_availability: official-harness
+  harness: The Syn4D_benchmark evaluator and model adapters (the repository URL below), with
+    protocol.json; for the challenge, Track 1's metric.py ("the exact leaderboard code") and Track
+    2's vdm-nvs-bench.
+  harness_source: src-github-syn4d-kaggle-challenge-readme
+  harness_quote: 'Starter code and public data for the Syn4D 3D point-tracking competition: task specification,
+    the exact scoring metric, and a ready-to-run'
+  submission_channel:
+    source: src-kaggle-phys-ai-4d-reconstruction
+    quote: PhysAI Dynamic 4D Reconstruction Challenge | Kaggle
+  submission_channel_note: Two Kaggle competitions, phys-ai-dynamic-4-d-reconstruction-challenge
+    (Track 1) and phys-ai-dynamic-video-novel-view-synthesis (Track 2); only the first's public page
+    was fetched.
+  code_licence: null
+  code_licence_note: GitHub's licence metadata reports none for either starter kit (read
+    2026-11-28); Track 1 vendors Open-D4RT under Apache-2.0. The evaluator repository's licence was
+    not read.
+  runnable_via:
+    - custom
+  maintainer_rerun_policy: unstated
+
+comparability:
+  # Beyond the fallback profile: which split and task (the challenge's 128 Track 1 sequences on Kaggle, or the
+  # 512-sequence release scored locally; tracking, depth, pose or NVS), and whether the model was trained on Syn4D,
+  # whose training clips share the benchmark's rendering pipeline and assets (the paper's tables mark models trained
+  # on it).
+  material_extra:
+    - subset_used
+    - training_data_policy
+aggregation_policy: official-aggregate
+aggregation_policy_basis:
+  reason: Track 1's leaderboard is one mean over sequences of the combined APD score, and the
+    benchmark's baselines are macro-averages over the 512 sequences.
+  source: src-github-syn4d-kaggle-challenge-readme
+  quote: Leaderboard = mean over sequences, in [0, 1], higher is better.
+
+liveness:
+  repo_last_commit: 2026-08-02
+  reproduction_script_present: true
+  last_checked: 2026-11-28
+
+homepage: https://phys-ai-workshop.github.io/eccv26/challenge.html
+repository: https://github.com/jzr99/Syn4D_benchmark
+dataset_url: https://huggingface.co/datasets/Syn4D/Syn4D_Benchmark
+leaderboard_url: https://www.kaggle.com/competitions/phys-ai-dynamic-4-d-reconstruction-challenge
+
+versions:
+  - version: 2026-08
+    label: The 512-sequence multi-task benchmark release with its ground truth
+    version_kind: revision
+    changes: The challenge's sequences with tracking ground truth, depth EXRs, camera poses,
+      protocol, baselines and checksums on Hugging Face (dataset created 2026-07-09, last changed
+      2026-08-30). The 2026 challenge scored 128 of its sequences per track.
+    frozen: true
+    sources:
+      - src-hf-syn4d-benchmark-readme
+      - src-hf-api-syn4d-benchmark
+
+subsets:
+  - id: syn4d#3d-point-tracking
+    label: 3D point tracking (PhysAI 2026 Track 1, 4D Reconstruction and Tracking)
+    items: 128
+    scored_separately: true
+    evidence:
+      - source: src-physai-eccv26-challenge
+        quote: Participants reconstruct dynamic scenes and track points over time from an input
+          video, following the D4RT-style reconstruction and tracking setting.
+      - source: src-github-syn4d-kaggle-challenge-readme
+        quote: The benchmark contains **128 sequences**
+      - source: src-github-syn4d-kaggle-challenge-readme
+        quote: data/queries.csv`** — 512 query points per sequence.
+      - source: src-github-syn4d-kaggle-challenge-readme
+        quote: with moving humans and physics-simulated objects
+    notes: The challenge split, four render variants × four scenes (antiquity, dream, gothic,
+      office) × eight sequences, 512 queries each, on Kaggle; the headline task, also the multi-task
+      benchmark's track score over 512 sequences.
+  - id: syn4d#dynamic-nvs
+    label: Dynamic video novel view synthesis (PhysAI 2026 Track 2)
+    items: 128
+    scored_separately: true
+    domain_override:
+      primary: vision/novel-view-synthesis
+    capability_override:
+      - generation-fidelity
+    evidence:
+      - source: src-physai-eccv26-challenge
+        quote: Models generate a new-view video from an input video and a target camera trajectory,
+          following the camera-controlled dynamic rendering setting.
+      - source: src-github-physai-nvs-bench-readme
+        quote: It shares Syn4D sequence identities with the companion 3D point-tracking challenge,
+          but asks participants to synthesize a video from a requested novel camera view.
+      - source: src-github-physai-nvs-bench-readme
+        quote: The Kaggle leaderboard ranks submissions by **mean dense-video PSNR** against hidden
+          target-view videos (**higher is better**).
+      - source: src-arxiv-2605-05207-v2
+        quote: we also introduce a new task, benchmark, and evaluation metrics for geometry-aware
+          dynamic NVS, considering both the visual quality and geometric consistency of the
+          generated views
+    notes: Render camera 1's view of a clip from camera 0's video and the target trajectory, ranked
+      on Kaggle by mean dense-video PSNR over a downsampled 36×64 grid of seven frames; the target
+      views are hidden. A public set of five iPhone pairs serves for validation.
+  - id: syn4d#video-depth
+    label: Video depth (the multi-task benchmark)
+    items: 512
+    scored_separately: true
+    domain_override:
+      primary: vision/depth-geometry
+    evidence:
+      - source: src-hf-syn4d-benchmark-readme
+        quote: '| V-DPM | 0.4880 | 0.5774 | 0.3757 | 1.6371 | 0.0891 | 0.9022 | 0.0375 | 0.0265 | 0.1693
+          |'
+    notes: Depth AbsRel and delta1 against the 32 evaluated depth maps of each sequence, reported
+      beside the track score; not a challenge track.
+  - id: syn4d#camera-pose
+    label: Camera pose (the multi-task benchmark)
+    items: 512
+    scored_separately: true
+    evidence:
+      - source: src-hf-syn4d-benchmark-readme
+        quote: '| V-DPM | 0.4880 | 0.5774 | 0.3757 | 1.6371 | 0.0891 | 0.9022 | 0.0375 | 0.0265 | 0.1693
+          |'
+    notes: Pose ATE and RPE (translation and rotation) against the camera metadata, reported beside
+      the track score; not a challenge track.
+
+subsets_note: >
+  The two challenge tracks (Kaggle, 128 sequences each) and the multi-task benchmark's depth and camera-pose
+  tasks. The paper's Soviet and Warehouse dense-tracking test sets (50 sequences each) and its human-pose
+  evaluation are not recorded as subsets; the paper reports them, and no source makes them part of the
+  released benchmark.
+
+lineage:
+  role: root
+lineage_note: No lineage edge. The challenge is recorded as this benchmark's event, not as a
+  benchmark of its own; D4RT, whose setting Track 1 follows, is a method, not a benchmark.
+
+history:
+  - event: access-changed
+    field: data.access
+    from: test ground truth hidden, entrants scored on Kaggle (the 2026 challenge)
+    to: tracking, depth and camera-pose ground truth public on Hugging Face with the 512-sequence
+      release
+    source: src-hf-syn4d-benchmark-readme
+    quote: This directory contains the portable ground-truth release and protocol metadata for the
+      512-sequence Syn4D benchmark.
+    note: Undated. Hugging Face's record was last changed on 2026-08-30, after the 10 August
+      deadline; Track 2's target views were still hidden at its starter kit's last commit
+      (2026-08-02).
+
+tags:
+  - 4d-reconstruction
+  - 3d-point-tracking
+  - dynamic-scenes
+  - synthetic-data
+  - novel-view-synthesis
+  - challenge
+
+# --- Curation --------------------------------------------------------------------------------
+
+curation:
+  added_by: agent (P1-S12 sweep follow-up)
+  added_on: 2026-11-28
+  last_verified: 2026-11-28
+  verification_status: ai-drafted-unverified
+  sources:
+    - src-arxiv-2605-05207-v2
+    - src-arxiv-2605-05207
+    - src-physai-eccv26-challenge
+    - src-physai-eccv26-workshop
+    - src-kaggle-phys-ai-4d-reconstruction
+    - src-github-syn4d-kaggle-challenge-readme
+    - src-github-physai-nvs-bench-readme
+    - src-hf-api-syn4d-benchmark
+    - src-hf-syn4d-benchmark-readme
+    - src-arxiv-2611-29293
+  sources_note: >
+    The paper's v2 PDF (a DOI, not archived) read as text, with the affiliation and funding lines quoted
+    with no window and the other windows kept clear of the author block and the running heads that name
+    the first author; its abstract page (a DOI) for the dates and licence. The workshop and challenge
+    pages (GitHub Pages, no robots.txt) name organisers and speakers or give a personal contact address
+    and are withheld. kaggle.com serves no robots.txt (404); the competition page was read as served and
+    holds only its title, and Kaggle's API was not used. The two starter-kit READMEs sit in personal GitHub
+    accounts and the benchmark README names one in its body, so all three are withheld; Hugging Face's
+    API record names no person and is pending. The abstract page of arXiv 2611.29293 (a DOI) is the evidence
+    of current use.
+  confidence: low
+  review_checks:
+    - check: Identity. The sweep proposed an entry for the PhysAI Dynamic 4D Reconstruction
+        Challenge (id physai-4d-reconstruction). The challenge scores Syn4D's tasks on Syn4D
+        sequences from the same group, and the benchmark outlived the round as an open release, so
+        the entry takes the id syn4d with the challenge as its event and its tracks as subsets (04
+        S4). If the lead prefers the challenge as the entry, the id and name change and Syn4D
+        becomes the data source.
+      field: versions
+      source: src-github-physai-nvs-bench-readme
+      quote: It shares Syn4D sequence identities with the companion 3D point-tracking challenge, but
+        asks participants to synthesize a video from a requested novel camera view.
+    - check: The challenge page names its data only as the PhysAI dynamic benchmark; that it is
+        Syn4D's rests on the starter kits and the benchmark README. The sweep's participation
+        figures (27 teams, 411 submissions) and the competition's dates on Kaggle were not readable
+        from the public page and are not recorded.
+      field: events
+      source: src-physai-eccv26-challenge
+      quote: 'Both tracks use the PhysAI dynamic benchmark and share a common goal: robust physical-world
+        understanding from video.'
+    - check: activity unknown. The Kaggle competitions may still take late submissions, which only
+        their script-rendered pages or Kaggle's API would show. If they are closed, between-rounds
+        (a second edition planned) or no-submission-channel after the round (local scoring only)
+        would follow; re-check if the PhysAI workshop announces a 2027 edition.
+      field: activity
+      source: src-kaggle-phys-ai-4d-reconstruction
+      quote: PhysAI Dynamic 4D Reconstruction Challenge | Kaggle
+    - check: prize-sponsored-by-industry is not set because no source read says what Ropedia is; if
+        it is a company, the flag applies to the challenge's USD 2,000 award.
+      field: governance.independence_flags
+      source: src-physai-eccv26-challenge
+      quote: The challenge winner will receive a USD 2,000 award, supported by Ropedia.
+    - check: Domain primary 3d-reconstruction for 3D point tracking in metres with camera motion.
+        The leaf is defined on recovered scene geometry; image-matching-correspondence (tracking as
+        correspondence over time) is the alternative primary, kept secondary.
+      field: domain
+    - check: data.access fully-open with access_by_phase, because the tracking, depth and pose
+        ground truth was released after the round; Track 2's targets may still be hidden, which
+        would make that subset train-open-test-held-out. The release date is inferred from Hugging
+        Face's lastModified only.
+      field: data.access
+      source: src-github-physai-nvs-bench-readme
+      quote: Hidden target-view RGB, depth, annotations, and organizer solution files are not
+        public.
+    - check: contamination_risk medium. The benchmark's ground truth is public, and the Syn4D
+        training clips share its pipeline and assets; whether the benchmark scenes are excluded from
+        the training release was not found.
+      field: data.contamination_risk
+    - check: The Hugging Face account that holds the benchmark (Syn4D) is a user account named for
+        the project, not an organisation (organizations/Syn4D/overview answered 404); the starter
+        kits and evaluator are in personal GitHub accounts. maintainer_type academic-lab follows the
+        paper's affiliations.
+      field: governance.maintainer_type
+      source: src-hf-api-syn4d-benchmark
+      quote: '"id":"Syn4D/Syn4D_Benchmark","author":"Syn4D"'
+    - check: Evidence of use outside the authors rests on one abstract (arXiv 2611.29293); its
+        authors were not compared with the Syn4D authors, and its PDF was not read.
+      field: lifecycle
+      source: src-arxiv-2611-29293
+      quote: our method improves dynamic view synthesis on Syn4D, dynamic Objaverse, and real-world
+        Stereo4D videos over baselines
+  personal_data_excluded:
+    - source: src-arxiv-2605-05207-v2
+      what: the title page's author names, the running heads naming the first author and cited
+        authors' names
+    - source: src-arxiv-2605-05207
+      what: the author line and the submitter's name
+    - source: src-physai-eccv26-challenge
+      what: the contact e-mail address of a named organiser
+    - source: src-physai-eccv26-workshop
+      what: the speakers' and organisers' names
+    - source: src-github-syn4d-kaggle-challenge-readme
+      what: the personal account in the repository's URL and the personal accounts in its links
+    - source: src-github-physai-nvs-bench-readme
+      what: the personal accounts in the repository's URL and in its Hugging Face and GitHub links
+    - source: src-hf-syn4d-benchmark-readme
+      what: the personal GitHub account named in its body
+    - source: src-arxiv-2611-29293
+      what: the author line and the submitter's name

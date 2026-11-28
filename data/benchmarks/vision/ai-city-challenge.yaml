@@ -1,0 +1,889 @@
+# data/benchmarks/vision/ai-city-challenge.yaml
+#
+# P1-S12 sweep follow-up: a new entry from the 2026-11-16 vision sweep's new-candidate finding.
+# Filled from the 2026 summary paper, arXiv 2608.17044 read as its v1 PDF (2026-08-17, the only version), and its
+# abstract page; aicitychallenge.org's home page, its 2026 evaluation-system, track 1, track 3, track 4, winners and
+# awards pages, its dataset access page and its list of challenge summary papers; the JSON the 2026 leaderboard page
+# loads for Track 3's general board, read without an account; and Hugging Face's API record of the Track 3 dataset,
+# PhysicalAI-Traffic-Anomaly-Reasoning (ungated, read without an account). The 2026 Track 1 public board's JSON was
+# also read and is not a Source. Every quote below is checked by the quote-substring validator against those
+# Sources' committed extracts.
+#
+# The entry is the challenge series as one family (04 S4): its yearly editions since 2017 are versions, and the
+# 2026 edition's six tracks are subsets, with Track 3's two out-of-domain leaderboards (Tracks 7 and 8 on the
+# server) as children of Track 3. Each track whose scored quantity differs from the family's carries its own
+# domain_override; the language-in-the-loop tracks carry a multimodal leaf. Every edition has its own summary
+# paper and no paper defines the series, so `paper` is left empty.
+
+id: ai-city-challenge
+name: AI City Challenge
+aliases:
+  - NVIDIA AI City Challenge
+  - AI City Challenge Workshop
+tagline: Yearly challenge since 2017 on traffic, city and warehouse video, from multi-camera
+  tracking to anomaly reasoning.
+description: >
+  A challenge series on computer vision for intelligent transportation, smart cities and physical AI,
+  run since 2017 by an organising committee led from NVIDIA with university and industry partners. The
+  2017 and 2018 editions concerned vehicle detection, classification, tracking and counting in traffic-camera
+  video; later editions added city-scale multi-camera vehicle tracking and re-identification, traffic
+  anomaly detection, natural-language vehicle retrieval, naturalistic driving action recognition, retail
+  checkout, warehouse spatial reasoning and fisheye road-object detection. The editions were held with
+  the CVPR workshops from 2018 to 2024, with ICCV in 2025 and, as the 10th edition, with ECCV 2026. The
+  2026 edition had six primary tracks, scored on eight evaluation-server leaderboards. Track 1 tracks
+  people, robots and forklifts in 3D across synchronised warehouse cameras, trained on synthetic data
+  and tested on real video. Track 2 captions and answers questions about traffic-safety videos, again
+  trained on synthetic data. Track 3 asks one system to answer, explain and describe anomalous traffic
+  events, with two optional out-of-domain boards. Track 4 retrieves real pedestrian images from text that
+  describes appearance and behaviour. Track 5 generates future traffic video frames from history frames
+  and a text description. Track 6 trains detectors through a managed platform and tests them on images
+  from another city. Teams submit results to an evaluation server whose test labels stay hidden; a public
+  leaderboard holds the award-eligible entries, a general one all entries, and award candidates must hand
+  in code and a workshop paper. In 2026, 325 teams registered.
+self_description:
+  source: src-arxiv-2608-17044-v1
+  quote: The AI City Challenge is a recurring benchmark venue for computer vision systems deployed
+    in urban, transportation, and physical AI settings.
+released: null
+released_note: The first edition was held at IEEE SmartWorld 2017 in Santa Clara, as the
+  summary-papers page records, but no source read gives its date.
+released_source: src-aicitychallenge-summary-papers
+released_quote: booktitle = {Prof. SmartWorld}, address = {Santa Clara, CA, USA}, year = 2017
+
+# --- Taxonomy --------------------------------------------------------------------------------
+
+domain:
+  primary: vision/video-understanding
+  secondary:
+    - vision/detection
+    - vision/video-generation
+    - multimodal/video-language
+    - multimodal/cross-modal-retrieval
+  per_edition: true
+  per_edition_note: >
+    The secondary list is the union of the 2026 tracks' own leaves, each also carried by its subset's
+    domain_override: cross-city object detection (detection), generative traffic video forecasting (video-generation),
+    safety captioning and VQA and anomaly reasoning with its two out-of-domain boards (video-language),
+    and text-based person search (cross-modal-retrieval). Earlier editions' line-ups were read only from
+    the dataset access page's track names, not track by track.
+domain_basis:
+  reason: The series began with vehicle detection, classification and tracking in traffic video, and
+    its longest-running task, multi-camera tracking (of vehicles until 2022, of people and warehouse
+    objects since 2024), scores identities and boxes recovered across the frames of synchronised
+    camera streams, which is the video-understanding leaf, as for motchallenge. In 2026 five of the
+    eight boards cross into language and carry a multimodal domain_override.
+  source: src-arxiv-2608-17044-v1
+  quote: Since its 2017 start with vehicle detection, classification, and tracking
+domain_considered_and_rejected:
+  - term: vision/driving-perception-3d
+    reason: Track 1 recovers 3D boxes and identities, but from fixed warehouse cameras, not from
+      sensors on a vehicle, and the traffic tracks use roadside CCTV; the leaf is defined by
+      vehicle-mounted sensors.
+    source: src-arxiv-2608-17044-v1
+    quote: The hidden test set used real-world video in layouts that differ from the synthetic
+      training scenes, making the task a strict Sim2Real benchmark rather than a closed-world
+      tracking exercise.
+  - term: multimodal/visual-qa
+    reason: Track 2's VQA items are about video, not still images, which the narrower video-language
+      leaf takes.
+capability:
+  - perception
+capability_basis:
+  perception:
+    reason: The tracks score what was recovered from camera video or images (3D tracks with
+      identities, detections, retrieved pedestrians, answers and descriptions grounded in the clip)
+      against hidden labels.
+    source: src-arxiv-2608-17044-v1
+    quote: Across the tracks, the challenge combined classical perception metrics such as HOTA and
+      mAP with multimodal language, retrieval, generation, and reasoning metrics.
+capability_considered_and_rejected:
+  - term: distribution-shift-generalization
+    reason: The 2026 edition trains Tracks 1, 2 and 4 on synthetic data and tests on real video,
+      tests Track 6 on another city and adds two out-of-domain boards to Track 3, so those subsets
+      carry it as capability_override. Earlier editions were not read track by track, so the family
+      does not.
+    source: src-aicitychallenge-site
+    quote: This 10th edition of the Challenge introduces new reasoning-centric tasks, expanded
+      Sim2Real evaluation protocols, and six challenging tracks
+  - term: causal-reasoning
+    reason: Track 3 asks what caused each anomaly, but its answers are scored by BERTScore against
+      reference text, which measures similarity of wording, not a causal inference checked against
+      an intervention.
+  - term: generation-fidelity
+    reason: Carried by Track 5 alone, which scores generated frames, as capability_override.
+
+evaluation_method:
+  - domain-metric
+  - reference-metric
+  - model-derived-metric
+  - multiple-choice
+  - classification-metric
+  - composite
+evaluation_method_note: >
+  Each track keeps its own ranking metric; these are the methods of the 2026 tracks. Track 1 ranks by
+  3D HOTA, Track 4 by retrieval mAP and Track 6 by detection mAP, and Track 5 uses PSNR and SSIM (domain-metric).
+  Track 2's captions are scored by BLEU-4, METEOR, ROUGE-L and CIDEr (reference-metric) and its questions
+  by answer accuracy on multiple-choice items (multiple-choice), averaged into one score S2 (composite).
+  Track 3's TAR board scores yes/no items by accuracy (classification-metric), multiple-choice items by
+  letter accuracy (multiple-choice) and seven open-ended task types by BERTScore F1 with roberta-large
+  (model-derived-metric), averaged over nine task types (composite). Track 5's final score adds LPIPS,
+  CLIP-S, FID and FVD (model-derived-metric) to PSNR and SSIM (composite). The FETV board combines macro-F1
+  over twelve structured fields (classification-metric) with CIDEr and BERTScore on a caption (composite).
+evaluation_method_basis:
+  reason: The summary paper names classical perception metrics beside language, retrieval and
+    generation metrics, and every track names its own; the track pages give the formulas.
+  source: src-arxiv-2608-17044-v1
+  quote: Across the tracks, the challenge combined classical perception metrics such as HOTA and mAP
+    with multimodal language, retrieval, generation, and reasoning metrics.
+evaluation_method_considered_and_rejected:
+  - term: model-graded-judge
+    reason: The home page lists vision-language model scores among Track 5's metrics, but the
+      summary paper's metric list names CLIP-S, a fixed encoder, and no source describes a prompted
+      judge.
+    source: src-aicitychallenge-site
+    quote: Evaluation metrics include PSNR, SSIM, LPIPS, FVD, and vision-language model (VLM) scores
+      for safety-critical events.
+  - term: exact-match
+    reason: Yes/no and multiple-choice answers are extracted by regular expression and compared with
+      the key, which classification-metric and multiple-choice already record.
+  - term: numeric-tolerance-match
+    reason: FETV scores its time field with a 7-second tolerance, but as one field among twelve
+      inside a macro-F1, not as the headline.
+designed_for_subjects:
+  - task-specific-supervised-model
+  - generative-media-model
+designed_for_subjects_basis:
+  reason: Entrants train trackers, detectors, retrieval models and fine-tuned vision-language models
+    on each track's training data and are scored as trained; Track 5's entrants are video generators
+    adapted from world models and diffusion priors, scored on the frames they generate.
+  source: src-arxiv-2608-17044-v1
+  quote: The strongest systems used VLM backbones, but the accepted papers also show that
+    off-the-shelf prompting was rarely enough.
+designed_for_subjects_considered_and_rejected:
+  - term: instruction-tuned-model
+    reason: The organisers posted prompted vision-language models as Track 3 baselines, but the
+      competing entries fine-tune them or wrap them in pipelines, and the paper finds plain
+      prompting rarely enough.
+    source: src-aicity-eval-2026-leaderboard-general-3
+    quote: '"teamName":"Baseline","isBaseline":true'
+  - term: agent-scaffold
+    reason: Several Track 3 entries are agentic pipelines, but nothing in the protocol expects tool
+      use or a multi-turn loop; the submission is a file of answers.
+
+lifecycle: active
+lifecycle_basis:
+  reason: The 10th edition ran from April to July 2026 with 325 registered teams, more than in 2025,
+    and its results and papers were presented at ECCV 2026 on 8 September.
+  source: src-arxiv-2608-17044-v1
+  quote: The 2026 challenge registered 325 teams, compared with 245 in 2025, a growth of about 33%
+activity: leaderboard-live-no-round
+activity_note: The 2026 submissions closed on 10 July 2026 and the winners were announced on 8
+  September. No 2027 edition was announced on the pages read (2026-11-28).
+activity_basis:
+  reason: The series runs in yearly rounds and none is open, but the evaluation servers of the 2021
+    to 2025 editions remain open for registered teams, so a standing route to a scored result exists
+    between rounds.
+  source: src-aicitychallenge-dataset-access
+  quote: The evaluation servers for the following years remain open
+events:
+  - name: 10th AI City Challenge workshop at ECCV 2026, Malmö, 8 September 2026, with the winners
+      and the accepted papers
+    kind: workshop
+    source: src-aicitychallenge-2026-winners
+    quote: Congratulations to the winners and runners-up of the 10th AI City Challenge, announced at
+      the ECCV 2026 workshop on September 8, 2026.
+
+# --- Admissibility (04 S5; 00 S6 A5) ---------------------------------------------------------
+
+learned_entrant_evidence:
+  - system: EVA's geometry-aware multi-camera 3D tracker, first on the 2026 Track 1 board (3D HOTA
+      56.5)
+    source: src-arxiv-2608-17044-v1
+    observed_on: 2026-11-28
+    quote: EVA [66] led the public leaderboard among accepted papers with geometry-aware tracking.
+evaluation_target: learned-system
+execution_mode: automated
+ground_truth_source: held-out-labels
+ground_truth_source_note: Per track, the organisers' hidden labels on real test video and images (3D
+  tracks for Track 1, captions and answers for Track 2, the human-curated TAR-Bench answers for
+  Track 3, the matching gallery images for Track 4, the held-back future frames for Track 5 and the
+  boxes of the Hafnia benchmark for Track 6).
+reproducible_by_third_party: false
+reproducible_by_third_party_basis:
+  reason: The test labels stay with the organisers and Track 6's data never leaves the Hafnia
+    platform, so only the evaluation server produces the official scores; Track 3 publishes a scorer
+    that can be run on labelled validation data.
+  source: src-arxiv-2608-17044-v1
+  quote: which exposes managed training and benchmarking workflows without allowing direct
+    extraction of the full real-world traffic corpus
+
+task:
+  exists: true
+  input:
+    - per track, synchronised warehouse camera video with calibration (Track 1), traffic-safety
+      video (Track 2), CCTV, fisheye or dashcam clips with questions (Track 3), a text query and a
+      gallery of pedestrian images (Track 4), history frames with a text description of the future
+      (Track 5), or traffic-camera images (Track 6)
+  output: Per track, 3D boxes with class and cross-camera identity per frame, captions and answers,
+    answers and explanations, a ranked list of ten gallery images per query, generated future
+    frames, or 2D detections.
+  scoring: Each track on its own metric over its hidden test set, ranked separately on a public
+    board (award-eligible) and a general board; scores shown during the round use half of the test
+    data and are recomputed on the full set after the deadline.
+  source: src-aicitychallenge-2026-evaluation-system
+  quote: Results displayed during the competition are computed on a 50% subset of the test data.
+
+# --- Data ------------------------------------------------------------------------------------
+
+data:
+  access: train-open-test-held-out
+  access_note: Track 6's data is reached only through the Hafnia Training-as-a-Service platform,
+    which is private-test-server for that track. Track 3's test inputs are public with the answers
+    redacted. The past editions' datasets listed on the dataset page are now downloadable without a
+    request form; the others are no longer available. Submitting needs an evaluation-system account
+    from an institutional address, approved by the organisers.
+  access_basis:
+    reason: Training and validation data with labels are released for each track, and test inputs
+      are released for most, but the test labels are not; scores come only from the evaluation
+      server.
+    source: src-aicitychallenge-dataset-access
+    quote: AI City Challenge datasets are now available without requiring a data access request
+      form.
+  refresh: periodic-recompetition
+  refresh_basis:
+    reason: The series runs dated yearly editions whose line-up changes between them; Track 1's
+      warehouse tracking has been rebuilt each year since 2024 on new synthetic scenes, and Track 3
+      was new in 2026.
+    source: src-aicitychallenge-2026-track1
+    quote: Building on the 2025 edition, which introduced over 500 synthetic camera views generated
+      via NVIDIA Omniverse
+  data_provenance:
+    - simulation-generated
+    - model-generated
+    - real-world-instrument
+    - inherited-from-constituents
+  data_provenance_note: >
+    Track 1's training scenes are rendered with NVIDIA Isaac Sim and Omniverse, and Track 2's and Track
+    4's training sets are synthetic too (simulation-generated). Track 1 also uses Cosmos Transfer 2.5
+    to restyle synthetic video, and Track 3's 44,040 training annotations were written by Gemini 3.1 Pro
+    and Gemma-4 (model-generated). The test sets are real camera video and images (real-world-instrument),
+    and Track 3's training videos come from eight public datasets (inherited-from-constituents). Track
+    3's 960 test annotations are human-curated, and the PAB test set's real gallery images show pedestrians.
+  data_provenance_source: src-aicitychallenge-2026-track3
+  data_provenance_quote: Annotations were generated by a three-stage VLM auto-labeling pipeline
+    (Gemini 3.1 Pro for video captioning and structured event description; Gemma-4 for multi-task
+    Q&A with chain-of-thought reasoning).
+  contamination_risk: medium
+  contamination_risk_note: >
+    The test labels are withheld and award candidates hand in code that the track teams review. But Track
+    3's test clips are trimmed from 17 public YouTube videos and its inputs are released, Track 1 lets
+    teams train on the 2024 and 2025 data and external public data, and the general board allows private
+    data and models, so routes from web-scale pretraining to the test video are plausible. Track 4's near-ceiling
+    scores led the organisers to stress data-use checks. No source assesses contamination.
+  contamination_risk_source: src-aicitychallenge-2026-track3
+  contamination_risk_quote: Our in-domain TAR test set comprises 960 human-curated annotations
+    covering 80 short clips trimmed from 17 public YouTube videos
+  contamination_evidence: []
+  ceiling_anchor_type: theoretical-maximum
+  ceiling_anchor_type_note: 3D HOTA, mAP, accuracy and BERTScore F1 are bounded at 100% or 1, and
+    Track 4's winner reached an mAP of 99.30%. No source reports a human or measured ceiling; Track
+    5's PSNR and FVD have no finite top.
+  ceiling_anchor_type_source: src-arxiv-2608-17044-v1
+  ceiling_anchor_type_quote: Track 4 produced high retrieval scores, indicating rapid progress on
+    the PAB synthetic-to-real setting.
+  dataset_licence_note: Per track. The Track 1 data is under the Physical AI Smart Spaces licence
+    (CC BY 4.0) and the Track 3 TAR annotations are CC BY 4.0 on Hugging Face, with the source
+    videos under their own datasets' terms; the other tracks' licences were not read.
+  size:
+    - count: 8
+      unit: evaluation-server leaderboards (six primary tracks plus Track 3's two out-of-domain
+        boards)
+      subset: 2026 edition
+      source: src-arxiv-2608-17044-v1
+      quote: The 2026 AI City Challenge was organized around six primary challenge tracks and eight
+        evaluation-server leaderboards
+    - count: 960
+      unit: human-curated test annotations on 80 held-out clips (TAR-Bench)
+      subset: 2026 Track 3, TAR board
+      source: src-arxiv-2608-17044-v1
+      quote: TAR-Bench provides 960 human-curated annotations for 80 held-out clips.
+    - count: 1978
+      unit: text queries, against a gallery of 1,978 matching real pedestrian images and 34,795
+        distractors
+      subset: 2026 Track 4
+      source: src-aicitychallenge-2026-track4
+      quote: 'The new test set (name-masked test set) includes 1,978 query texts (normal text: abnormal
+        text = 1:1) and a gallery of real images.'
+    - count: 44040
+      unit: training annotations over 3,670 CCTV videos
+      subset: 2026 Track 3, TAR training set
+      source: src-aicitychallenge-2026-track3
+      quote: The training dataset consists of 44,040 annotations covering 3,670 CCTV transportation
+        videos (965 anomalous, 2,705 normal; ~26.1 hours total) sourced from eight public
+        open-source datasets.
+  submission_limit:
+    max_submissions: 20
+    period_days: 0
+    per: team and track over the 2026 round, counted across the public and general boards, and at
+      most five a day
+    source: src-aicitychallenge-2026-evaluation-system
+
+# --- Governance ------------------------------------------------------------------------------
+
+governance:
+  maintainer: The AI City Challenge organising committee, led from NVIDIA with university and
+    industry partners
+  maintainer_basis:
+    reason: The 2026 summary paper's affiliations are led by NVIDIA, with Santa Clara University,
+      the University at Albany, Iowa State University, Woven by Toyota, United Arab Emirates
+      University, Milestone Systems and others; tracks are run by their own teams (Track 6 by
+      Milestone's Project Hafnia with the Universidad Autónoma de Madrid), and the GitHub
+      organisation that holds the top teams' code is NVIDIA's challenge account.
+    source: src-arxiv-2608-17044-v1
+    quote: NVIDIA 2 Santa Clara University 3 University at Albany, SUNY 4 Iowa State University 5
+      Woven by Toyota
+  maintainer_type: conference-workshop
+  maintainer_type_note: NVIDIA leads the series, but each edition's tracks are organised by teams
+    that change with the tasks, under a CVPR, ICCV or ECCV workshop, which the term's inclusion test
+    sets above the holder. industry-lab is the alternative (review_checks).
+  maintainer_type_basis:
+    reason: The challenge is held each year as a workshop of a computer vision conference, and the
+      2026 tracks were organised by different groups, Track 6 by an outside company and university.
+    source: src-aicitychallenge-site
+    quote: organized by Milestone Project Hafnia and Universidad Autónoma de Madrid
+  submission_process:
+    - held-out-server
+  submission_process_note: >
+    Teams register on the evaluation system with an institutional e-mail address, wait for approval, and
+    upload result files that the server scores against hidden labels (held-out-server). Track 6 entrants
+    train and are benchmarked inside the Hafnia platform instead. Award candidates must hand in code,
+    trained models and a workshop paper, and the track teams review them before the winners are named
+    (Track 4's second place lost its award for lacking an eligible paper and code); since ranking on the
+    boards does not depend on it, publication-gated and open-source-gated are not tagged.
+  submission_process_source: src-aicitychallenge-2026-evaluation-system
+  submission_process_quote: Please note that submission privileges require administrator approval.
+  independence_flags:
+    - flag: prize-sponsored-by-industry
+      source: src-aicitychallenge-2026-awards
+      quote: Winners of all six challenge tracks will be awarded NVIDIA GPU technology.
+    - flag: single-evaluator-private-test-set
+      source: src-arxiv-2608-17044-v1
+      quote: After the deadline, final scores were recomputed on full hidden test sets and team
+        names were made public for the workshop summary.
+  independence_flags_note: >
+    NVIDIA leads the organising committee, provides the prizes (RTX 5080 cards and Jetson Orin Nano kits),
+    and builds Track 1's training data with its own simulation tools. The organisers' baseline rows on
+    the Track 3 board include models named Cosmos3-Super and Cosmos-Reason2 beside Qwen, Gemma and Gemini
+    models; no source read attributes those model names to an organiser, so maintainer-competes-on-own-benchmark
+    is not set (review_checks). Woven by Toyota and Milestone Systems staff co-organise tracks. The summary
+    paper's acknowledgements name IARPA support. The organisers hold the hidden test labels and the server
+    scores every entry.
+  independence_assessed: true
+  funding:
+    source: src-arxiv-2608-17044-v1
+    quote: Intelligence Advanced Research Projects Activity (IARPA)
+  funding_note: The summary paper acknowledges support from ODNI and IARPA (the Video LINCS
+    programme) for one author's work.
+
+# --- Execution -------------------------------------------------------------------------------
+
+execution:
+  reproducibility_tier: not-independently-reproducible
+  reproducibility_tier_basis:
+    reason: The official scores need the hidden test labels, which only the organisers hold, and
+      Track 6's benchmark never leaves the managed platform.
+    source: src-arxiv-2608-17044-v1
+    quote: After the deadline, final scores were recomputed on full hidden test sets and team names
+      were made public for the workshop summary.
+  reproducibility_blockers:
+    - private-test-set
+  harness_availability: official-harness
+  harness: Per track. The evaluation system at eval.aicitychallenge.org scores the uploads; Track 3
+    ships an evaluate.py validator and scorer with its Hugging Face dataset.
+  harness_source: src-aicitychallenge-2026-track3
+  harness_quote: submission validator + scorer
+  submission_channel:
+    source: src-aicitychallenge-2026-evaluation-system
+    quote: Maximum 5 submissions per track per day (Pacific Time). Maximum 20 submissions per track
+      throughout the challenge.
+  submission_channel_note: The 2026 evaluation system (eval.aicitychallenge.org/aicity2026), behind
+    an account the organisers approve; one server per edition since 2019, with the 2021 to 2025 ones
+    still open.
+  code_licence_note: Per track; no repository's licence was read.
+  runnable_via:
+    - custom
+  maintainer_rerun_policy: unstated
+
+comparability:
+  # Beyond the fallback profile: which edition and track (the line-up, data and metric change every year), which
+  # board (the public board admits only entries trained without private data or private pre-trained models, the
+  # general board anything), and the scoring state (the round's half-test-set scores, or the final full-set ones;
+  # Track 3's mean dropped temporal localisation on 2026-07-01).
+  material_extra:
+    - subset_used
+    - training_data_policy
+aggregation_policy: none-by-design
+aggregation_policy_note: Each track, and each of Track 3's three boards, names its own winners; no
+  ranking spans them.
+aggregation_policy_basis:
+  reason: Every track is ranked on its own board, and Track 3's three boards are not combined
+    either.
+  source: src-aicitychallenge-2026-track3
+  quote: Track 3 is organized around three separate leaderboards, each with its own submission and
+    scoring.
+
+liveness:
+  last_checked: 2026-11-28
+
+homepage: https://www.aicitychallenge.org/
+repository: https://github.com/NVIDIAAICITYCHALLENGE
+dataset_url: https://www.aicitychallenge.org/ai-city-challenge-dataset-access/
+leaderboard_url: https://eval.aicitychallenge.org/aicity2026/submission/leaderboard
+
+versions:
+  - version: '2017'
+    label: The NVIDIA AI City Challenge (IEEE SmartWorld 2017)
+    version_kind: edition
+    changes: The first edition, on vehicle detection, classification and tracking in traffic video.
+    breaking: true
+    superseded_by: '2018'
+    frozen: true
+    sources:
+      - src-aicitychallenge-summary-papers
+      - src-arxiv-2608-17044-v1
+  - version: '2018'
+    label: The 2018 NVIDIA AI City Challenge (CVPR 2018 workshops)
+    version_kind: edition
+    breaking: true
+    supersedes_version: '2017'
+    superseded_by: '2019'
+    frozen: true
+    sources:
+      - src-aicitychallenge-summary-papers
+  - version: '2019'
+    label: The 2019 AI City Challenge (CVPR 2019 workshops)
+    version_kind: edition
+    breaking: true
+    supersedes_version: '2018'
+    superseded_by: '2020'
+    frozen: true
+    sources:
+      - src-aicitychallenge-summary-papers
+  - version: '2020'
+    label: The 4th AI City Challenge (CVPR 2020 workshops)
+    version_kind: edition
+    breaking: true
+    supersedes_version: '2019'
+    superseded_by: '2021'
+    frozen: true
+    sources:
+      - src-aicitychallenge-summary-papers
+  - version: '2021'
+    label: The 5th AI City Challenge (CVPR 2021 workshops)
+    version_kind: edition
+    changes: Its multi-movement vehicle counting, city-scale vehicle re-identification and traffic
+      anomaly detection tracks are among the datasets still offered.
+    breaking: true
+    supersedes_version: '2020'
+    superseded_by: '2022'
+    frozen: true
+    sources:
+      - src-aicitychallenge-summary-papers
+      - src-aicitychallenge-dataset-access
+  - version: '2022'
+    label: The 6th AI City Challenge (CVPR 2022 workshops)
+    version_kind: edition
+    changes: Its Track 1 was city-scale multi-camera vehicle tracking.
+    breaking: true
+    supersedes_version: '2021'
+    superseded_by: '2023'
+    frozen: true
+    sources:
+      - src-aicitychallenge-summary-papers
+      - src-aicitychallenge-dataset-access
+  - version: '2023'
+    label: The 7th AI City Challenge (CVPR 2023 workshops)
+    version_kind: edition
+    changes: Its tracks included tracked-vehicle retrieval by natural-language description and
+      retail checkout product counting.
+    breaking: true
+    supersedes_version: '2022'
+    superseded_by: '2024'
+    frozen: true
+    sources:
+      - src-aicitychallenge-summary-papers
+      - src-aicitychallenge-dataset-access
+  - version: '2024'
+    label: The 8th AI City Challenge (CVPR 2024 workshops)
+    version_kind: edition
+    changes: Its tracks included multi-camera 3D perception, traffic safety description,
+      naturalistic driving action recognition and fisheye road object detection.
+    breaking: true
+    supersedes_version: '2023'
+    superseded_by: '2025'
+    frozen: true
+    sources:
+      - src-aicitychallenge-summary-papers
+      - src-aicitychallenge-dataset-access
+  - version: '2025'
+    label: The 9th AI City Challenge (ICCV 2025 workshops)
+    version_kind: edition
+    changes: Its tracks included multi-camera 3D perception on over 500 synthetic camera views,
+      traffic safety description, warehouse spatial intelligence and fisheye road object detection;
+      245 teams registered.
+    breaking: true
+    supersedes_version: '2024'
+    superseded_by: '2026'
+    frozen: true
+    sources:
+      - src-aicitychallenge-summary-papers
+      - src-aicitychallenge-dataset-access
+      - src-aicitychallenge-2026-track1
+  - version: '2026'
+    label: The 10th AI City Challenge (ECCV 2026 workshop)
+    version_kind: edition
+    released: 2026-04-20
+    changes: Six primary tracks on eight boards, most of them new or rebuilt around
+      synthetic-to-real transfer and language; Track 1 gained a real-world test set and RGB-only
+      inference, and traffic anomaly reasoning, text-based person anomaly search, generative traffic
+      video forecasting and cross-city detection were new. 325 teams registered; the workshop was on
+      8 September 2026.
+    breaking: true
+    supersedes_version: '2025'
+    frozen: true
+    sources:
+      - src-aicitychallenge-site
+      - src-arxiv-2608-17044-v1
+      - src-arxiv-2608-17044
+versions_note: The 2017 to 2025 editions are listed from the summary-papers page, with track names
+  for 2021 to 2025 from the dataset access page; their dates and full line-ups were not read and are
+  left empty.
+
+subsets:
+  - id: ai-city-challenge#2026-multi-camera-3d-perception
+    label: '2026, Track 1: Multi-Camera 3D Perception (Sim2Real)'
+    capability_override:
+      - perception
+      - distribution-shift-generalization
+    evidence:
+      - source: src-aicitychallenge-site
+        quote: Evaluation is based on 3D HOTA (Higher Order Tracking Accuracy).
+      - source: src-arxiv-2608-17044-v1
+        quote: The hidden test set used real-world video in layouts that differ from the synthetic
+          training scenes, making the task a strict Sim2Real benchmark rather than a closed-world
+          tracking exercise.
+      - source: src-aicitychallenge-2026-track1
+        quote: participants must develop models that rely solely on RGB inputs at inference time
+      - source: src-aicitychallenge-2026-track1
+        quote: Submissions demonstrating online tracking, relying only on past-frame information,
+          receive a +10% multiplicative bonus when determining the final winner and runner-up.
+    notes: People, robots, humanoids, forklifts and pallet trucks tracked in 3D across synchronised
+      warehouse cameras, trained on synthetic scenes and tested RGB-only on real video. Ranked by
+      raw 3D HOTA per class and scene, weighted by object count; online trackers get a 10% bonus for
+      the awards only.
+  - id: ai-city-challenge#2026-traffic-safety-captioning
+    label: '2026, Track 2: Transportation Safety Understanding and Captioning (Sim2Real)'
+    domain_override:
+      primary: multimodal/video-language
+    capability_override:
+      - perception
+      - distribution-shift-generalization
+    evidence:
+      - source: src-arxiv-2608-17044-v1
+        quote: Track 2 uses the Digital Twin WTS setting for synthetic-to-real traffic safety
+          understanding
+      - source: src-arxiv-2608-17044-v1
+        quote: The hidden test set uses real WTS videos, so the benchmark measures whether methods
+          can transfer from controlled synthetic scenes to real camera footage
+      - source: src-arxiv-2608-17044-v1
+        quote: The final score averaged caption and VQA components
+      - source: src-aicitychallenge-site
+        quote: Top-performing teams are required to submit Dockerized solutions for reproducibility
+          and deployment validation.
+    notes: Captions of pedestrian and vehicle behaviour per event phase and multiple-choice
+      questions about pedestrian-centric traffic-safety videos, trained on synthetic Digital Twin
+      WTS scenes and tested on real WTS video. S2 averages BLEU-4, METEOR, ROUGE-L and CIDEr with
+      VQA accuracy.
+  - id: ai-city-challenge#2026-anomalous-events
+    label: '2026, Track 3: Anomalous Events in Transportation'
+    domain_override:
+      primary: multimodal/video-language
+    capability_override:
+      - perception
+    evidence:
+      - source: src-arxiv-2608-17044-v1
+        quote: Track 3 introduces TAR (Traffic Anomaly Reasoning) and TAR-Bench for traffic anomaly
+          reasoning
+      - source: src-aicitychallenge-2026-track3
+        quote: Track 3 is organized around three separate leaderboards, each with its own submission
+          and scoring.
+    notes: One system detects, explains and describes anomalous events in transportation video,
+      through yes/no, multiple-choice and open-ended questions, causal linkage, scene and temporal
+      description and summarisation. Three boards scored separately, the in-domain TAR board and two
+      optional out-of-domain ones.
+  - id: ai-city-challenge#2026-tar
+    label: '2026, Track 3: Traffic Anomaly Reasoning (TAR), the in-domain board'
+    parent: ai-city-challenge#2026-anomalous-events
+    items: 960
+    domain_override:
+      primary: multimodal/video-language
+    capability_override:
+      - perception
+    evidence:
+      - source: src-aicitychallenge-2026-track3
+        quote: Our in-domain TAR test set comprises 960 human-curated annotations covering 80 short
+          clips trimmed from 17 public YouTube videos
+      - source: src-aicitychallenge-2026-track3
+        quote: The in-domain (TAR) overall score is now the unweighted mean over the remaining 9
+          task types.
+      - source: src-aicitychallenge-2026-track3
+        quote: BERTScore F1 (roberta-large, rescale_with_baseline=True)
+      - source: src-aicitychallenge-site
+        quote: the temporal_localization task is removed from the TAR leaderboard score
+    notes: TAR-Bench, 960 human-curated items on 80 real CCTV clips over 10 task types; trained on
+      44,040 VLM-written annotations of 3,670 public CCTV videos. The board's mean covers nine task
+      types since 2026-07-01, when temporal localisation was dropped.
+  - id: ai-city-challenge#2026-fetv
+    label: '2026, Track 3 out-of-domain: FishEye Traffic Violation (FETV), server Track 7'
+    parent: ai-city-challenge#2026-anomalous-events
+    items: 200
+    domain_override:
+      primary: multimodal/video-language
+    capability_override:
+      - perception
+      - distribution-shift-generalization
+    evidence:
+      - source: src-aicitychallenge-2026-track3
+        quote: The test set consists of 200 short video clips extracted from Fisheye8K source videos
+      - source: src-aicitychallenge-2026-track3
+        quote: Categorical fields are scored with macro-averaged F1.
+    notes: Twelve structured fields and a caption for each fisheye traffic-violation clip; macro-F1
+      over the fields weighted 0.5, CIDEr and BERTScore on the caption 0.25 each.
+  - id: ai-city-challenge#2026-psi-vqa
+    label: '2026, Track 3 out-of-domain: Egocentric Dashcam Pedestrian Intent (PSI VQA), server Track
+      8'
+    parent: ai-city-challenge#2026-anomalous-events
+    items: 40
+    domain_override:
+      primary: multimodal/video-language
+    capability_override:
+      - perception
+      - distribution-shift-generalization
+    evidence:
+      - source: src-aicitychallenge-2026-track3
+        quote: The test set consists of 40 egocentric dashcam video clips from the PSI 2.0 dataset
+    notes: Four sub-tasks on pedestrian crossing intent from the driver's view, reusing the
+      in-domain task types (yes/no, open QA, multiple choice, temporal localisation).
+  - id: ai-city-challenge#2026-text-person-search
+    label: '2026, Track 4: Text-Based Person Re-Identification (Sim2Real)'
+    items: 1978
+    domain_override:
+      primary: multimodal/cross-modal-retrieval
+    capability_override:
+      - grounding
+      - distribution-shift-generalization
+    evidence:
+      - source: src-arxiv-2608-17044-v1
+        quote: Track 4 uses the Pedestrian Anomaly Behavior (PAB) benchmark for text-based person
+          anomaly search
+      - source: src-arxiv-2608-17044-v1
+        quote: Participants retrieved real pedestrian images from natural-language descriptions that
+          mention both appearance and behavior.
+      - source: src-aicitychallenge-2026-track4
+        quote: The PAB training set consists of 1,013,605 synthetic images of normal and abnormal
+          behaviors.
+      - source: src-aicitychallenge-2026-track4
+        quote: The gallery contains 1,978 ground-truth pedestrian images corresponding to the
+          queries, along with 34,795 distractor images.
+      - source: src-aicitychallenge-site
+        quote: Accuracy is measured using mean Average Precision (mAP).
+    notes: Text-based person anomaly search, which the page calls text-based person
+      re-identification. Each text query describes a pedestrian's appearance and a routine or
+      anomalous action, and systems rank a gallery of real pedestrian images (1,978 targets and
+      34,795 distractors), returning the top ten; ranked by mAP. Trained on 1,013,605 synthetic
+      image-text pairs. The test images show real people; the page calls the new test set
+      name-masked.
+  - id: ai-city-challenge#2026-traffic-video-forecasting
+    label: '2026, Track 5: Generative Traffic Video Forecasting'
+    domain_override:
+      primary: vision/video-generation
+      secondary:
+        - multimodal/any-to-any-generation
+    capability_override:
+      - generation-fidelity
+    evidence:
+      - source: src-arxiv-2608-17044-v1
+        quote: Participants generated future frames conditioned on recent history frames and textual
+          descriptions of target future behavior.
+      - source: src-arxiv-2608-17044-v1
+        quote: and FID [19] and FVD [59] for distributional realism
+    notes: Future traffic frames generated from history frames and a text description of the target
+      behaviour, scored by PSNR, SSIM, LPIPS, CLIP-S, FID and FVD combined into one final score;
+      CLIP-S checks the frames against the text, hence the secondary leaf.
+  - id: ai-city-challenge#2026-cross-city-detection
+    label: '2026, Track 6: Cross-City Object Detection (Milestone Project Hafnia)'
+    domain_override:
+      primary: vision/detection
+    capability_override:
+      - perception
+      - distribution-shift-generalization
+    evidence:
+      - source: src-aicitychallenge-site
+        quote: organized by Milestone Project Hafnia and Universidad Autónoma de Madrid
+      - source: src-arxiv-2608-17044-v1
+        quote: which exposes managed training and benchmarking workflows without allowing direct
+          extraction of the full real-world traffic corpus
+    notes: Fine-grained detection of vehicles and people in real traffic-camera images, trained and
+      benchmarked inside the Hafnia platform on hidden source-city and target-city images, ranked by
+      detection mAP.
+
+subsets_note: >
+  The subsets are the 2026 edition's six primary tracks, each ranked on its own board, with Track 3's
+  in-domain TAR board and its two out-of-domain boards (server Tracks 7 and 8) as its children. Earlier
+  editions' tracks are not recorded as subsets. Tracks whose leaf differs from the family's carry a domain_override;
+  Track 1 inherits the family's video-understanding leaf.
+
+lineage:
+  role: root
+lineage_note: No lineage edge. Several tracks build on datasets with their own papers
+  (PhysicalAI-SmartSpaces, WTS, PAB, TAR, FETV, PSI 2.0), and TAR now has a NeurIPS 2026 datasets
+  paper; none is catalogued, and whether TAR-Bench is a variant of this entry or a benchmark of its
+  own is open (review_checks).
+
+tags:
+  - intelligent-transportation
+  - multi-camera-tracking
+  - sim2real
+  - video-question-answering
+  - person-retrieval
+  - challenge
+  - annual
+
+# --- Curation --------------------------------------------------------------------------------
+
+curation:
+  added_by: agent (P1-S12 sweep follow-up)
+  added_on: 2026-11-28
+  last_verified: 2026-11-28
+  verification_status: ai-drafted-unverified
+  sources:
+    - src-arxiv-2608-17044-v1
+    - src-arxiv-2608-17044
+    - src-aicitychallenge-site
+    - src-aicitychallenge-2026-evaluation-system
+    - src-aicitychallenge-dataset-access
+    - src-aicitychallenge-2026-track1
+    - src-aicitychallenge-2026-track3
+    - src-aicitychallenge-2026-track4
+    - src-aicitychallenge-2026-winners
+    - src-aicitychallenge-2026-awards
+    - src-aicitychallenge-summary-papers
+    - src-aicity-eval-2026-leaderboard-general-3
+    - src-hf-api-nvidia-traffic-anomaly-reasoning
+  sources_note: >
+    The summary paper's v1 PDF (a DOI, not archived) read as text, with its affiliation and funding lines
+    quoted with no window and every other window kept clear of the author block and the running heads
+    that name an author; its abstract page (a DOI) for the date and licence. aicitychallenge.org is WordPress
+    and was read as served, with scripts and styles stripped (robots.txt allows it, with a 10-second crawl
+    delay that was kept). The home page, the Track 1 and Track 3 pages, the winners page and the summary-papers
+    page name people or personal handles (the committee, cited authors, a dataset URL under a personal
+    account, team names that may be handles) and are withheld from archiving; the evaluation-system, dataset
+    access, Track 4 and awards pages carry only the challenge's shared contact address, kept outside the
+    extracts. The leaderboard rows load by script from eval.aicitychallenge.org, which serves no robots.txt;
+    the Track 3 general board's JSON was read without an account or token, and the Track 1 public board's
+    JSON was read but is not a Source.
+  confidence: medium
+  review_checks:
+    - check: Identity. The entry is the series as one family, with yearly editions as versions and
+        the 2026 tracks as subsets. Some tracks rest on datasets with their own papers and lives
+        (TAR, now a NeurIPS 2026 datasets paper; PAB; WTS; PhysicalAI-SmartSpaces), any of which
+        could become an entry with a lineage edge to this one.
+      field: versions
+      source: src-hf-api-nvidia-traffic-anomaly-reasoning
+      quote: TAR paper accepted to the NeurIPS 2026 Evaluations and Datasets Track!
+    - check: Domain primary is vision/video-understanding, from the series' history of tracking,
+        counting, re-identification and anomaly detection on video. In 2026 five of the eight boards
+        are multimodal (Tracks 2, 3, 7, 8 and 4), so a reader of the 2026 edition alone could make
+        multimodal/video-language the primary.
+      field: domain
+      source: src-arxiv-2608-17044-v1
+      quote: Since its 2017 start with vehicle detection, classification, and tracking
+    - check: Track 3's open-ended scoring. The track page and the board's JSON score open-ended
+        answers by BERTScore F1, while the summary paper says BLEU, METEOR, ROUGE and CIDEr; the
+        entry follows the page.
+      field: evaluation_method
+      source: src-arxiv-2608-17044-v1
+      quote: Closed-form tasks used accuracy-style scoring, while text-generation tasks used BLEU,
+        METEOR, ROUGE, and CIDEr
+    - check: Track 5's metrics. The home page lists vision-language model scores, the paper CLIP-S
+        beside PSNR, SSIM, LPIPS, FID and FVD, and the board has columns for PSNR, SSIM, LPIPS,
+        CLIP, FID and FVD. If a prompted VLM scores safety-critical events, model-graded-judge
+        applies; the Track 5 page was not read.
+      field: evaluation_method
+      source: src-aicitychallenge-site
+      quote: Evaluation metrics include PSNR, SSIM, LPIPS, FVD, and vision-language model (VLM)
+        scores for safety-critical events.
+    - check: The organisers' Track 3 baselines include Cosmos3-Super, Cosmos3-Nano and
+        Cosmos-Reason2 rows. No source read says whose models those are; if a reviewer confirms they
+        are an organiser's (NVIDIA's), the baseline rows ranked on the board would support
+        maintainer-competes-on-own-benchmark, as Motional's baseline rows do on nuscenes.
+      field: governance.independence_flags
+      source: src-aicity-eval-2026-leaderboard-general-3
+      quote: '"data":{"models_used":"Cosmos3-Super"}'
+    - check: maintainer_type conference-workshop rests on the re-forming track teams under a
+        conference workshop; NVIDIA has led the series since 2017 (its name was in the first two
+        titles) and runs the evaluation system, so industry-lab could be argued.
+      field: governance.maintainer_type
+      source: src-aicitychallenge-summary-papers
+      quote: title = {The 2018 NVIDIA AI City Challenge}, booktitle = {Proc. CVPR Workshops}
+    - check: activity leaderboard-live-no-round rests on the dataset page saying the 2021 to 2025
+        servers remain open; whether they still score new uploads, and whether the 2026 server does,
+        was not tested (no account was made). If they only display old results, between-rounds
+        applies. Re-check for a 2027 call in spring 2027.
+      field: activity
+      source: src-aicitychallenge-2026-evaluation-system
+      quote: 'Note: The 2021-2025 evaluation server remains available.'
+    - check: The winners page and the summary paper give different final numbers for some teams
+        (Track 1's runner-up 48.23 on the winners page, 52.01 in the paper and on the board; Track
+        5's winner 76.39 and 76.49), and the winners page labels Track 5's column mAP. The entry
+        quotes only Track 1's winner, on which they agree.
+      field: learned_entrant_evidence
+      source: src-aicitychallenge-2026-winners
+      quote: The results below reflect the final code, eligibility, and reproducibility reviews
+        completed by the track teams.
+    - check: Track 4 is text-based retrieval of real pedestrian images, which the challenge calls
+        person re-identification. The real gallery shows people; the page calls the new test set
+        name-masked, and no source read describes consent or the images' origin. A reviewer may want
+        a data-ethics note.
+      field: subsets
+      source: src-aicitychallenge-2026-track4
+      quote: 'The new test set (name-masked test set) includes 1,978 query texts (normal text: abnormal
+        text = 1:1) and a gallery of real images.'
+    - check: ceiling_anchor_type theoretical-maximum. Track 4's winner scored 99.30% mAP and the
+        Track 3 board's top yes/no accuracy is 1, so parts of the 2026 edition are near their
+        bounds; a saturation note per subset may be wanted.
+      field: data.ceiling_anchor_type
+      source: src-aicity-eval-2026-leaderboard-general-3
+      quote: '"bcq_accuracy":1,"mcq_accuracy":0.9625'
+    - check: The 2017 to 2025 editions are recorded from the summary-papers page only. Their summary
+        papers (CVPR and ICCV workshop proceedings) and the past challenge pages were not read, so
+        the earlier line-ups, dates and team counts are left empty.
+      field: versions
+  personal_data_excluded:
+    - source: src-arxiv-2608-17044-v1
+      what: the title page's author names, the running heads naming the first author, the
+        acknowledgements' named author and the cited authors in the references
+    - source: src-arxiv-2608-17044
+      what: the author line and the submitter's name
+    - source: src-aicitychallenge-site
+      what: the workshop and challenge committees' names and the contact address
+    - source: src-aicitychallenge-2026-track1
+      what: the cited author in the references and the contact address
+    - source: src-aicitychallenge-2026-track3
+      what: a source dataset's URL under a personal account and the contact address
+    - source: src-aicitychallenge-2026-winners
+      what: team names that may be personal handles and the paper titles beside them
+    - source: src-aicitychallenge-summary-papers
+      what: the citation blocks' author lists
+    - source: src-aicity-eval-2026-leaderboard-general-3
+      what: the team names of the board's rows, some of which may be personal handles
