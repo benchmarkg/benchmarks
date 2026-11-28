@@ -1,0 +1,864 @@
+# data/benchmarks/vision/vot.yaml
+#
+# P1-S12 sweep follow-up: a new entry from the 2026-11-16 vision sweep's new-candidate finding.
+# Filled from the VOTS2025 challenge results paper (ICCV 2025 workshops), read as the text of its CVF open-access
+# PDF; votchallenge.net's home page, challenges index, the VOT2022, VOTS2023 and VOTS2025 challenge pages, and the
+# VOTS2026 home, participation, dataset and leaderboards pages (the host serves no robots.txt); the public page of
+# the VOTS2026 Benchmark competition on eu.aihub.ml (a CodaLab instance; its robots.txt carries only a content-signal
+# preamble with no rules), read without signing in; the VOT toolkit README pinned to commit 21a34c6 in the
+# votchallenge organisation (GitHub API type Organization); the abstract page of the evaluation-methodology paper
+# (arXiv 1503.01313, TPAMI 2016); and two arXiv abstract pages as evidence of current use (HQ-SMem, 2507.18921; a
+# NeurIPS 2026 paper, 2610.15929). GitHub's API also supplied the toolkit's dates, releases and licence metadata;
+# none of those is a quoted Source. Every quote below is checked by the quote-substring validator against those
+# Sources' committed extracts.
+#
+# The entry is the VOT challenge series as one family (04 S4), held by the VOT initiative: VOT2013 to VOT2022 (the
+# bounding-box and short-term segmentation line) and VOTS2023 to VOTS2026 (segmentation tracking of one or more
+# targets) are yearly versions, the results paper calling VOTS2025 the thirteenth edition of the VOT challenges.
+# The sub-challenges (VOTS, VOTSt, VOTS-RT, VOTSp, VOTSr and the earlier short-term, long-term, real-time, RGB-D and
+# RGB-T tracks) are subsets. Whether VOTS should be its own benchmark is a review check. The VOTS2026 home page,
+# the participation page, the CodaLab page, the toolkit README and the results paper name people; their extracts
+# hold quotes only, and those Sources are withheld from archiving.
+
+id: vot
+name: VOT (Visual Object Tracking challenge)
+aliases:
+  - VOT
+  - VOT Challenge
+  - VOTS
+  - Visual Object Tracking and Segmentation challenge
+  - VOTS2023
+  - VOTS2024
+  - VOTS2025
+  - VOTS2026
+  - VOT2022
+  - VOT2020
+tagline: Yearly visual object tracking challenges since 2013, by segmentation since VOTS2023, on
+  sequestered ground truth.
+description: >
+  The challenge series of the VOT initiative, run every year since 2013 with a workshop at ICCV or ECCV,
+  on tracking an arbitrary object specified only in the first frame of a video. From VOT2013 to VOT2022
+  the main challenge was short-term tracking of one target, localised by a bounding box (and from 2020
+  also by a segmentation mask), on a dataset refreshed most years, with real-time (2017 on), long-term
+  (2018 on), RGB-D and RGB-T (2019-2020) and depth-only tracks beside it; trackers were scored for accuracy
+  and robustness with the VOT toolkit's protocol. VOTS2023 replaced that set-up with one segmentation-tracking
+  challenge on a new dataset of 144 sequences: one or more targets, given by masks in the first frame,
+  are tracked over short or long sequences in which they may leave and re-enter the view, and the primary
+  measure is tracking quality Q. VOTS2024 added VOTSt (objects that break apart or transform), VOTS2025
+  a real-time track, and VOTS2026, on a refreshed dataset, point tracking (VOTSp) and referring-expression
+  tracking (VOTSr). Entrants run the toolkit locally and upload raw results to an evaluation server holding
+  the sequestered ground truth, at most ten times per tracker; the challenge winners must release their
+  code, and the results papers are co-authored by the entrants that beat the baselines. After each challenge
+  the servers reopen as standing benchmarks. The series received the PAMI Mark Everingham Prize at ECCV
+  2026.
+self_description:
+  source: src-cvf-vots2025-iccvw-pdf
+  quote: The Visual Object Tracking (VOT) initiative was established over a decade ago to address
+    the lack of standardization in performance evaluation for visual object tracking.
+paper:
+  title: The Third Visual Object Tracking Segmentation VOTS2025 Challenge Results
+  source: src-cvf-vots2025-iccvw-pdf
+paper_note: The newest results paper (ICCV 2025 workshops), read as the CVF open-access PDF. Every
+  edition has its own results paper; the 2013-2022 reports and the VOTS2023 and VOTS2024 reports
+  were not read. No DOI was in any Source read. external_ids.arxiv is left empty, since the yearly
+  results papers are in the ICCV and ECCV workshop proceedings, not on arXiv, and the
+  evaluation-methodology paper (arXiv 1503.01313, TPAMI 2016) is not the benchmark's own paper.
+released: null
+released_note: Left empty. The challenges page says VOT2013 was the first challenge, presented at an
+  ICCV 2013 workshop, but gives no date, and the VOT2013 results paper and page were not read (see
+  review_checks).
+release_venue: ICCV 2013 workshops
+
+# --- Taxonomy --------------------------------------------------------------------------------
+
+domain:
+  primary: vision/video-understanding
+  secondary:
+    - vision/segmentation
+domain_basis:
+  reason: Every main challenge scores where the given targets are in each frame of a video, boxes or
+    masks kept on the right target across the sequence, against sequestered annotations; no language
+    is consumed or scored outside VOTSr. No vision leaf names tracking (logged with bench tag-gap,
+    beside MOTChallenge's open record); video-understanding, content recognised across a video's
+    temporal extent, is the nearest, as for MOTChallenge. Segmentation is secondary because since
+    VOTS2023 every target is a per-frame mask scored by overlap.
+  source: src-votchallenge-vots2026
+  quote: It requires tracking one or more targets simultaneously by segmentation over long or short
+    sequences, while the targets may disappear during tracking and reappear later in the video.
+domain_considered_and_rejected:
+  - term: multimodal/visual-grounding
+    reason: VOTSr2026 segments objects given a referring expression, but it is one sub-challenge of
+      2026, recorded as a subset with its own domain; the series is scored without language.
+    source: src-votchallenge-vots2026-participation
+    quote: The task is to segment an object throughout the video, specified by a referring
+      expression.
+  - term: vision/image-matching-correspondence
+    reason: VOTSp2026 tracks points, a correspondence task, recorded as a subset with its own
+      domain; every other challenge tracks whole objects.
+  - term: vision/detection
+    reason: Targets are localised per frame, but they are specified in the first frame, not detected
+      from a category, and the score is overlap and robustness along the sequence.
+capability:
+  - perception
+capability_basis:
+  perception:
+    reason: Every challenge scores what was recovered from the video, the target's box, mask or
+      points in each frame, against annotations held by the server.
+    source: src-cvf-vots2025-iccvw-pdf
+    quote: The VOTS primary performance measure is thus the tracking quality Q, which is related to
+      the area under the curve in the tracking quality plot.
+capability_considered_and_rejected:
+  - term: temporal-reasoning
+    reason: Targets must be followed through disappearances and re-detected, but the score is
+      recovered position and overlap per frame, not an inference about order or duration (as for
+      MOTChallenge).
+  - term: grounding
+    reason: Only VOTSr2026 binds a referring expression to a target; it is recorded on its subset,
+      not on the family.
+  - term: distribution-shift-generalization
+    reason: The targets are arbitrary objects specified by one example, and the dataset is refreshed
+      with sequences current trackers fail on, but no shifted condition is scored as a condition of
+      its own.
+    source: src-votchallenge-vots2026-participation
+    quote: The VOTS2026 competition dataset is derived from the VOTS2025 dataset by removing
+      sequences tackled well by the current state of the art, and adding new challenging sequences,
+      to widen the performance gap to sota.
+
+evaluation_method:
+  - domain-metric
+evaluation_method_note: >
+  Since VOTS2023 the primary measure is tracking quality Q, related to the area under the tracking quality
+  plot, with localisation accuracy (overlap on frames tracked successfully) and robustness (the share
+  of frames with a visible target that are tracked) as secondary measures, and the real-time tracks add
+  latency constraints. The VOT2013-2022 challenges ranked by accuracy and robustness measures defined
+  in the VOT methodology papers, which were not read beyond the TPAMI 2016 abstract.
+evaluation_method_basis:
+  reason: Tracking quality, accuracy and robustness are tracking measures defined within the field
+    and computed by the VOT toolkit on the server.
+  source: src-cvf-vots2025-iccvw-pdf
+  quote: The VOTS primary performance measure is thus the tracking quality Q, which is related to
+    the area under the curve in the tracking quality plot.
+evaluation_method_considered_and_rejected:
+  - term: composite
+    reason: Q, accuracy and robustness are reported side by side and the ranking uses Q alone; no
+      weighted combination of separately named metrics ranks the trackers.
+  - term: entrant-relative-ranking
+    reason: The 2014 methodology ranks trackers with statistical-significance tests among the
+      entrants, but the VOTS challenges rank by each tracker's own Q.
+    source: src-arxiv-1503-01313
+    quote: The ranking-based methodology addresses tracker equivalence in terms of statistical
+      significance and practical differences.
+designed_for_subjects:
+  - task-specific-supervised-model
+designed_for_subjects_basis:
+  reason: The entrants are trackers, today mostly built on video segmentation foundation models such
+    as SAM 2 with added memory or motion modules, trained on other datasets' training splits and
+    scored as run; the winner must release the code.
+  source: src-cvf-vots2025-iccvw-pdf
+  quote: DAM4SAM (Distractor-Aware Memory for SAM2) [51] is a memory-enhanced tracker built on top
+    of the SAM2.1 foundational video segmentation model.
+designed_for_subjects_considered_and_rejected:
+  - term: classical-algorithm
+    reason: Early VOT entrants included correlation-filter trackers, but these fit a model to the
+      target online, and the early reports that would show non-learned entrants were not read.
+    source: src-cvf-vots2025-iccvw-pdf
+    quote: Early versions of discriminative correlation filters like KCF [15] gained visibility in
+      VOT2014
+as_used:
+  - protocol: VOTS2024 and VOTSt2024 reported in a 2025 paper, as datasets beside other VOS
+      benchmarks.
+    split: VOTS2024 and VOTSt2024 (the standing benchmarks)
+    source: src-arxiv-2507-18921
+    quote: our method consistently ranks among the top two on VOTS and VOTSt 2024 datasets
+    note: Whether the scores came from the evaluation server is not stated in the abstract.
+  - protocol: VOT-LT2022, the last bounding-box long-term dataset, used in a 2026 paper beside other
+      long-term tracking benchmarks.
+    split: VOT-LT2022
+    source: src-arxiv-2610-15929
+    quote: long-term video object tracking benchmarks including LaSOT-ext, TNL2K, and VOT-LT2022
+    note: A NeurIPS 2026 paper (its abstract page's comment); the bounding-box datasets are still in
+      use after the series moved to segmentation.
+
+lifecycle: active
+lifecycle_basis:
+  reason: The VOTS2026 challenges ran from May to June 2026 with results at ECCV 2026, and 2025 and
+    2026 papers report on VOTS2024 and VOT-LT2022.
+  source: src-votchallenge-vots2026
+  quote: May 13, 2026 - All challenges open
+activity: leaderboard-live-no-round
+activity_note: The VOTS2026 deadline was 28 June 2026 and the winners were announced in July; the
+  VOTS2026 Benchmark competition on eu.aihub.ml has had a single open phase since 17 July 2026,
+  ending 15 May 2027 (read 2026-11-28). The other three 2026 servers and the VOTS2025 one were not
+  opened. No 2027 challenge is announced on the pages read.
+activity_basis:
+  reason: The series runs yearly challenges, none open now, and the VOTS2026 benchmark server takes
+    submissions in a standing phase, as the participation page said it would after the results.
+  source: src-aihub-competition-278
+  quote: Current Single Phase July 17, 2026, midnight UTC End Competition Ends May 15, 2027,
+    midnight UTC
+planned_end: 2027-05      # the CodaLab competition's end date; not announced as a closure
+events:
+  - name: VOT2013, the first challenge, at an ICCV 2013 workshop, with 27 trackers
+    kind: workshop-challenge-on-the-benchmark
+    source: src-votchallenge-challenges
+    quote: 27 single-target trackers submitted by 51 participants participated at the challenge.
+  - name: VOT2022 workshop, ECCV 2022, Tel Aviv, 24 October 2022
+    kind: workshop-challenge-on-the-benchmark
+    source: src-votchallenge-vot2022
+    quote: The results was presented at the VOT2022 workshop at ECCV2022 in Tel Aviv, Israel, 24th
+      October
+  - name: VOTS2023 workshop, ICCV 2023, Paris
+    kind: workshop-challenge-on-the-benchmark
+    source: src-votchallenge-challenges
+    quote: Results were presented at the ICCV2023 VOTS workshop.
+  - name: VOTS2025 workshop, ICCV 2025, Honolulu, 20 October 2025, with 32 submissions analysed
+    kind: workshop-challenge-on-the-benchmark
+    source: src-cvf-vots2025-iccvw-pdf
+    quote: The analysis of the results were presented at the ICCV VOTS2025 workshop on October 20th,
+      2025.
+  - name: VOTS2026 workshop, ECCV 2026, 9 September 2026, attended by about 70 people
+    kind: workshop-challenge-on-the-benchmark
+    source: src-votchallenge-home
+    quote: The VOTS2026 workshop was held on September 9, 2026
+  - name: PAMI Mark Everingham Prize to the VOT challenge series, ECCV 2026
+    kind: award
+    source: src-votchallenge-home
+    quote: The Visual Object Tracking (VOT) Challenge Series has received the PAMI Mark Everingham
+      Prize at ECCV 2026
+
+# --- Admissibility (04 S5; 00 S6 A5) ---------------------------------------------------------
+
+learned_entrant_evidence:
+  - system: DAM4SAM, a memory-extended SAM 2.1 tracker entered in VOTS2025
+    source: src-cvf-vots2025-iccvw-pdf
+    observed_on: 2026-11-28
+    quote: DAM4SAM (Distractor-Aware Memory for SAM2) [51] is a memory-enhanced tracker built on top
+      of the SAM2.1 foundational video segmentation model.
+evaluation_target: learned-system
+execution_mode: automated
+ground_truth_source: held-out-labels
+ground_truth_source_note: Segmentation masks of every target in every frame (bounding boxes in the
+  2013-2022 box tracks, points for VOTSp), with only the first frame's annotations public; the rest
+  stay on the evaluation server. The VOTSr dataset comes from a published referring-segmentation
+  dataset and the VOTSp one is curated from fifteen existing datasets.
+reproducible_by_third_party: true
+reproducible_by_third_party_basis:
+  reason: Anyone can run a tracker with the public toolkit and submit to the standing benchmark
+    servers, but only the server can score, since the ground truth is not released.
+  source: src-votchallenge-vots2026-participation
+  quote: Note that you cannot run evaluation locally on your computer for this dataset, since the
+    ground truth is only available on the evaluation server.
+
+task:
+  exists: true
+  input:
+    - a video sequence, frame by frame, through the toolkit's TraX protocol (VOTSr trackers read
+      frames and text directly)
+    - VOTS and VOTSt, the masks of one or more targets in the first frame; VOT2013-2022 box tracks,
+      one target's bounding box
+    - VOTSp, 2D points in the first frame; VOTSr, a referring expression
+    - real-time tracks, frames at a constant rate regardless of the tracker's latency
+  output: Per frame, a mask (or box, or point) for each target, or a report that the target is
+    absent, packed by the toolkit for upload.
+  scoring: Per sub-challenge on the server, against the sequestered annotations; VOTS ranks by
+    tracking quality Q, with accuracy and robustness beside it, and VOTS2026 trackers are scored on
+    the 2025 and 2026 datasets, the winner on the 2026 one.
+  source: src-votchallenge-vots2026-participation
+  quote: The task is to segment one or more objects, specified in the first frame of the video by a
+    segmentation mask.
+
+# --- Data ------------------------------------------------------------------------------------
+
+data:
+  access: train-open-test-held-out
+  access_note: The sequences are downloaded by the toolkit when a workspace is initialised; the
+    first frame's annotations come with them and the rest stay on the server. Development sets with
+    ground truth are public (a four-sequence VOTS set, VOTSt and VOTSr validation splits). The data
+    licences were not stated on the pages read.
+  access_basis:
+    reason: The test videos are released and the evaluation annotations, apart from the first frame,
+      are withheld.
+    source: src-cvf-vots2025-iccvw-pdf
+    quote: Only initialization frame annotations were public; ground truth for the remaining frames
+      was kept sequestered.
+  refresh: periodic-recompetition
+  refresh_basis:
+    reason: Each year's challenge is ranked on its own dated dataset, refreshed with sequences
+      current trackers fail on, although VOTS2024 and VOTS2025 reused the VOTS2023 dataset; the term
+      allows reuse within a family.
+    source: src-votchallenge-vots2026-participation
+    quote: The VOTS2026 competition dataset is derived from the VOTS2025 dataset by removing
+      sequences tackled well by the current state of the art, and adding new challenging sequences,
+      to widen the performance gap to sota.
+  data_provenance:
+    - inherited-from-constituents
+  data_provenance_note: VOTSt, VOTSr and VOTSp are built from datasets published by other groups (a
+    transforming-object VOS dataset, a referring-segmentation dataset and fifteen point-tracking and
+    animal or cell datasets). Where the VOT and VOTS main sequences come from and who annotated them
+    is in the results papers not read.
+  data_provenance_source: src-votchallenge-vots2026-participation
+  data_provenance_quote: 'The VOTSp2026 benchmark is curated from the following datasets: EgoPoints, RoboTAP,
+    AnimalTrack, BADJA, Cell Tracking Challenge'
+  contamination_risk: medium
+  contamination_risk_note: The ground truth is sequestered, submissions are capped at ten per
+    tracker a day apart, VOTS2026 participants saw only their 2025-dataset scores during the
+    challenge, and training on other datasets' validation and test splits is forbidden. But
+    VOTS2023, 2024 and 2025 shared one dataset with public videos, the older VOT datasets have been
+    reported on for years, and the foundation models trackers build on were trained on web-scale
+    video. No source assesses it.
+  contamination_risk_source: src-votchallenge-vots2026-participation
+  contamination_risk_quote: Validation and test splits of existing tracking datasets are NOT allowed
+    for training.
+  contamination_evidence: []
+  ceiling_anchor_type: theoretical-maximum
+  ceiling_anchor_type_note: Q, accuracy and robustness reach 1 at a perfect tracker; no source read
+    reports a human or annotation ceiling.
+  ceiling_anchor_type_source: src-cvf-vots2025-iccvw-pdf
+  ceiling_anchor_type_quote: The VOTS primary performance measure is thus the tracking quality Q,
+    which is related to the area under the curve in the tracking quality plot.
+  dataset_licence_note: Left empty. None of the pages, the README or the results paper read states a
+    licence for the sequences or annotations, and the toolkit's dataset descriptions were not read.
+    VOTSt, VOTSr and VOTSp inherit their source datasets' terms.
+  size:
+    - count: 144
+      unit: sequences with 341 targets (about 2,000 frames each on average)
+      subset: VOTS2023 dataset (used for VOTS2023, VOTS2024 and VOTS2025)
+      source: src-cvf-vots2025-iccvw-pdf
+      quote: The VOTS2023 dataset was employed, which is composed of 144 sequences, and contains 341
+        targets in total.
+    - count: 60
+      unit: sequences
+      subset: VOT2015 (re-annotated for VOT2016)
+      source: src-votchallenge-challenges
+      quote: The third challenge introduced a dataset of 60 challenging sequences
+    - count: 25
+      unit: sequences
+      subset: VOT2014
+      source: src-votchallenge-challenges
+      quote: new set of 25 sequences and an improved evaluation kit
+    - count: 16
+      unit: short videos
+      subset: VOT2013
+      source: src-votchallenge-challenges
+      quote: The first challenge introduced a new evaluation kit plus 16 well-known short videos.
+  size_note: The VOTS2026, VOTSt, VOTSp and VOTSr dataset sizes and the 2017-2022 dataset sizes were
+    not read.
+  submission_limit:
+    max_submissions: 10
+    period_days: 0
+    per: registered tracker and sub-challenge, at least 24 hours apart; registering a slightly
+      modified tracker to get more evaluations is prohibited
+    source: src-votchallenge-vots2026-participation
+
+# --- Governance ------------------------------------------------------------------------------
+
+governance:
+  maintainer: The VOT initiative, coordinated from the University of Ljubljana's Faculty of Computer
+    and Information Science, with a committee from the Czech Technical University, Linkoping
+    University, the University of Birmingham, the Toyota Research Institute and other institutions
+  maintainer_basis:
+    reason: The results paper calls itself the work of the VOT initiative and lists the University
+      of Ljubljana first among the organisers' affiliations; the challenges are sponsored by the
+      Faculty of Computer and Information Science there, the site is hosted by Slovenia's research
+      network, and the toolkit sits in the votchallenge organisation.
+    source: src-cvf-vots2025-iccvw-pdf
+    quote: 1University of Ljubljana, Slovenia 2Czech Technical University, Czech Republic 3Toyota
+      Research Institute, USA
+  maintainer_type: conference-workshop
+  maintainer_type_note: academic-lab was considered, since one Ljubljana-based group has coordinated
+    the series since 2013 and holds the toolkit and site. But each year's challenges are run by
+    committees named for the edition and sub-challenge (the VOTS2025 committee, the VOTSt2025
+    committee) under an ICCV or ECCV workshop, which the term's inclusion test puts first.
+  submission_process:
+    - held-out-server
+  submission_process_note: Entrants integrate the tracker with the toolkit, run it locally, register
+    it with a description questionnaire and short and long descriptions, and upload the packed raw
+    results to the sub-challenge's CodaLab server on eu.aihub.ml, receiving scores by e-mail. During
+    a challenge the leaderboard is hidden; it is published with the winners. Committee members may
+    enter but not win, and entrants beating the baselines are offered co-authorship of the results
+    paper.
+  submission_process_source: src-votchallenge-vots2026-participation
+  submission_process_quote: Submit the raw results to the server and receive an email with
+    performance scores.
+  independence_flags:
+    - flag: single-evaluator-private-test-set
+      source: src-cvf-vots2025-iccvw-pdf
+      quote: Only initialization frame annotations were public; ground truth for the remaining
+        frames was kept sequestered.
+  independence_flags_note: The organisers hold the evaluation annotations and score every entry. The
+    sponsors read are universities, Slovenia's research network and a Swedish research programme
+    (and in 2023 a company, Eyedea, for the workshop); no prize money is mentioned. The results
+    paper says committee members could enter but not win; maintainer-competes-on-own-benchmark is
+    not set because no source read ties a ranked entry to the organisers' lab by affiliation (see
+    review_checks).
+  independence_assessed: true
+  funding:
+    source: src-cvf-vots2025-iccvw-pdf
+    quote: 'This work was supported in part by the following research programs and projects: Slovenian
+      research agency research program P2-0214'
+  funding_note: The VOTS2025 paper's acknowledgement, which also names Slovenia's research network
+    (ARNES) and the Wallenberg AI, Autonomous Systems and Software Program; the challenge was
+    sponsored by the University of Ljubljana and the University of Birmingham.
+  known_limitation:
+    source: src-cvf-vots2025-iccvw-pdf
+    quote: could not be re-submitted to the same VOTS2025 sub-challenge, since the same dataset and
+      the evaluation protocol are used.
+  known_limitation_note: VOTS2024 and VOTS2025 used the VOTS2023 dataset, so trackers tuned against
+    the 2023-2025 server could not simply be re-entered; VOTS2026 refreshed the dataset and withheld
+    its scores until the results.
+
+# --- Execution -------------------------------------------------------------------------------
+
+execution:
+  reproducibility_tier: not-independently-reproducible
+  reproducibility_tier_basis:
+    reason: Scores come only from the organisers' evaluation servers, which hold the ground truth;
+      the toolkit can score only the development sets locally.
+    source: src-votchallenge-vots2026-participation
+    quote: Note that you cannot run evaluation locally on your computer for this dataset, since the
+      ground truth is only available on the evaluation server.
+  reproducibility_blockers:
+    - private-test-set
+  harness_availability: official-harness
+  harness: The VOT toolkit (Python package vot-toolkit; the Matlab toolkit is archived as
+    toolkit-legacy), which downloads the datasets, runs the tracker through TraX and packs the
+    results; the evaluation itself runs on the server
+  harness_source: src-github-votchallenge-toolkit-readme
+  harness_quote: This repository contains the official evaluation toolkit for the [Visual Object
+    Tracking (VOT) challenge](http://votchallenge.net/).
+  submission_channel:
+    source: src-votchallenge-vots2026-leaderboards
+    quote: 'VOTS2026 Benchmark: Registration form and Evaluation server'
+  submission_channel_note: One CodaLab competition per sub-challenge on eu.aihub.ml (VOTS2026
+    Benchmark is competition 278; VOTS2025's server is still listed), with a Google Forms
+    registration per challenge. The registration forms and the other servers were not opened.
+  code_licence: GPL-3.0
+  code_licence_note: The README's licence section (GPL version 3 or later) and GitHub's licence
+    metadata for votchallenge/toolkit (GPL-3.0, API read 2026-11-28); latest release v0.9.0
+    (2026-08-28).
+  code_licence_source: src-github-votchallenge-toolkit-readme
+  code_licence_quote: either version 3 of the License, or (at your option) any later version
+  runnable_via:
+    - custom
+  maintainer_rerun_policy: unstated
+
+comparability:
+  # Beyond the fallback profile: which edition's dataset and sub-challenge a number is on (VOTS2023, 2024 and 2025
+  # share a dataset; VOTS2026 scores on two; VOT2013-2022 box scores are on other datasets and measures), whether
+  # the tracker ran in the real-time setting, and what it was trained on (other datasets' validation and test
+  # splits are forbidden).
+  material_extra:
+    - subset_used
+    - training_data_policy
+    - eligibility_track
+aggregation_policy: official-aggregate
+aggregation_policy_note: Within a sub-challenge and dataset, Q ranks the trackers and decides the
+  winner; no score spans the sub-challenges or the years.
+aggregation_policy_basis:
+  reason: The results paper names Q as the measure that identifies the winner.
+  source: src-cvf-vots2025-iccvw-pdf
+  quote: The VOTS2025 challenge winner was identified as the tracker that obtained the top tracking
+    quality score Q among all valid submissions.
+secondary_axes:
+  - latency
+secondary_axes_basis:
+  reason: The real-time tracks (VOT-RT from 2017, VOTS-RT2025) feed frames at a fixed rate whatever
+    the tracker's latency, so slow trackers lose frames.
+  source: src-votchallenge-vots2025
+  quote: frames are given to the tracker in a constant frame-rate, regardless of the tracker latency
+
+liveness:
+  repo_last_commit: 2026-10-20
+  reproduction_script_present: true
+  last_checked: 2026-11-28
+
+homepage: https://www.votchallenge.net/
+repository: https://github.com/votchallenge/toolkit
+dataset_url: https://www.votchallenge.net/vots2026/dataset.html
+leaderboard_url: https://www.votchallenge.net/vots2026/leaderboards.html
+
+versions:
+  - version: vot2013
+    label: VOT2013
+    version_kind: edition
+    changes: The first challenge, a new evaluation kit and 16 well-known short videos; 27
+      single-target trackers from 51 participants, presented at an ICCV 2013 workshop.
+    breaking: true
+    superseded_by: vot2014
+    frozen: true
+    sources:
+      - src-votchallenge-challenges
+  - version: vot2014
+    label: VOT2014
+    version_kind: edition
+    changes: A new set of 25 sequences with improved annotations, tests of statistical significance
+      and an improved kit; ECCV 2014 workshop. The 2016 TPAMI methodology paper reports its 38
+      trackers.
+    breaking: true
+    supersedes_version: vot2013
+    superseded_by: vot2015
+    frozen: true
+    sources:
+      - src-votchallenge-challenges
+      - src-arxiv-1503-01313
+  - version: vot2015
+    label: VOT2015
+    version_kind: edition
+    changes: A dataset of 60 sequences chosen by a formalised selection methodology, and changes to
+      the evaluation methodology; ICCV 2015 workshop.
+    breaking: true
+    supersedes_version: vot2014
+    superseded_by: vot2016
+    frozen: true
+    sources:
+      - src-votchallenge-challenges
+  - version: vot2016
+    label: VOT2016
+    version_kind: revision
+    changes: The VOT2015 sequences with new annotations; ECCV 2016 workshop.
+    breaking: true
+    supersedes_version: vot2015
+    superseded_by: vot2017
+    frozen: true
+    sources:
+      - src-votchallenge-challenges
+  - version: vot2017
+    label: VOT2017
+    version_kind: edition
+    changes: A refreshed dataset and a real-time experiment, with the winner decided on a
+      sequestered dataset; ICCV 2017 workshop.
+    breaking: true
+    supersedes_version: vot2016
+    superseded_by: vot2018
+    frozen: true
+    sources:
+      - src-votchallenge-challenges
+  - version: vot2018
+    label: VOT2018
+    version_kind: edition
+    changes: Adds a long-term sub-challenge, VOT-LT2018; ECCV 2018 workshop.
+    breaking: true
+    supersedes_version: vot2017
+    superseded_by: vot2019
+    frozen: true
+    sources:
+      - src-votchallenge-challenges
+  - version: vot2019
+    label: VOT2019
+    version_kind: edition
+    changes: Short-term, long-term, real-time, RGB, RGB-T and RGB-D tracks; ICCV 2019 workshop.
+    breaking: true
+    supersedes_version: vot2018
+    superseded_by: vot2020
+    frozen: true
+    sources:
+      - src-votchallenge-challenges
+  - version: vot2020
+    label: VOT2020
+    version_kind: edition
+    changes: The same kinds of track as 2019; ECCV 2020 workshop. What changed in the data and
+      protocol is in its results paper, not read.
+    breaking: true
+    supersedes_version: vot2019
+    superseded_by: vot2021
+    frozen: true
+    sources:
+      - src-votchallenge-challenges
+  - version: vot2021
+    label: VOT2021
+    version_kind: edition
+    changes: Short-term, long-term, real-time, RGB and RGB-D tracks; ICCV 2021 workshop. Data
+      changes not read.
+    breaking: true
+    supersedes_version: vot2020
+    superseded_by: vot2022
+    frozen: true
+    sources:
+      - src-votchallenge-challenges
+  - version: vot2022
+    label: VOT2022
+    version_kind: edition
+    changes: A refreshed short-term segmentation-tracking dataset (VOT-STS2022) with a bounding-box
+      track on the same sequences, real-time variants of both, RGB-D and depth-only tracks and a new
+      long-term dataset (VOT-LT2022); the tenth challenge, at ECCV 2022 in Tel Aviv. The last of the
+      bounding-box line.
+    breaking: true
+    supersedes_version: vot2021
+    superseded_by: vots2023
+    frozen: true
+    sources:
+      - src-votchallenge-vot2022
+      - src-votchallenge-challenges
+  - version: vots2023
+    label: VOTS2023
+    version_kind: edition
+    changes: One challenge unifying single- and multi-target, short- and long-term tracking by
+      segmentation, on a new dataset of 144 sequences with 341 targets, a new protocol and measures
+      (tracking quality Q) and sequestered ground truth; ICCV 2023 workshop. Continually open for
+      post-challenge evaluation.
+    breaking: true
+    supersedes_version: vot2022
+    superseded_by: vots2024
+    frozen: true
+    sources:
+      - src-votchallenge-vots2023
+      - src-cvf-vots2025-iccvw-pdf
+  - version: vots2024
+    label: VOTS2024
+    version_kind: track-set
+    changes: The VOTS2023 dataset and protocol, with a new sub-challenge on objects undergoing
+      topological transformations (VOTSt2024); ECCV 2024 workshop.
+    breaking: false
+    supersedes_version: vots2023
+    superseded_by: vots2025
+    frozen: true
+    sources:
+      - src-votchallenge-challenges
+      - src-cvf-vots2025-iccvw-pdf
+  - version: vots2025
+    label: VOTS2025
+    version_kind: track-set
+    released: 2025-05-13
+    changes: The VOTS2023 dataset again, VOTSt2025, and a new real-time track (VOTS-RT2025); open 13
+      May to 22 June 2025, 32 submissions, results at the ICCV 2025 workshop on 20 October. Reopened
+      as benchmarks in July 2025.
+    breaking: false
+    supersedes_version: vots2024
+    superseded_by: vots2026
+    frozen: true
+    sources:
+      - src-votchallenge-vots2025
+      - src-cvf-vots2025-iccvw-pdf
+  - version: vots2026
+    label: VOTS2026
+    version_kind: edition
+    released: 2026-05-13
+    changes: A refreshed dataset (VOTS2025 minus sequences current trackers handle well, plus new
+      ones), scored together with the 2025 dataset; VOTSt2026, and new point-tracking (VOTSp2026)
+      and referring-tracking (VOTSr2026) challenges; deadline 28 June 2026, winners in July,
+      workshop at ECCV 2026 on 9 September. Reopened as a benchmark from 17 July 2026.
+    breaking: true
+    supersedes_version: vots2025
+    frozen: true
+    sources:
+      - src-votchallenge-vots2026
+      - src-votchallenge-vots2026-participation
+      - src-votchallenge-vots2026-dataset
+      - src-aihub-competition-278
+versions_note: Numbers on different editions are not comparable, except VOTS2023, VOTS2024 and
+  VOTS2025 on the main challenge, which share a dataset and protocol. Past editions stay open as
+  benchmarks.
+
+subsets:
+  - id: vot#vots
+    label: VOTS main challenge (multi-target segmentation tracking), 2023 on
+    evidence:
+      - source: src-votchallenge-vots2026
+        quote: Continuation of the VOTS2025 challenge with the task to track one or more general
+          targets over short-term or long-term sequences by segmentation.
+    notes: One or more targets given by first-frame masks, tracked over short or long sequences in
+      which they may disappear and reappear; ranked by Q.
+  - id: vot#votst
+    label: VOTSt (transforming objects), 2024 on
+    evidence:
+      - source: src-votchallenge-vots2026
+        quote: Continuation of the VOTSt2025 transformative object tracking challenge, which
+          considers general objects undergoing a topological transformation, such as vegetables cut
+          into pieces, machines disassembled, etc.
+    notes: One target that breaks apart or transforms, on a dataset from a published
+      transforming-object VOS paper, at 10 fps.
+  - id: vot#vots-rt
+    label: VOTS-RT (real-time segmentation tracking), 2025
+    evidence:
+      - source: src-votchallenge-vots2025
+        quote: frames are given to the tracker in a constant frame-rate, regardless of the tracker
+          latency
+    notes: The main challenge in a real-time setting, with latency-aware scoring.
+  - id: vot#votsp
+    label: VOTSp (point tracking), 2026
+    domain_override:
+      primary: vision/image-matching-correspondence
+      secondary:
+        - vision/video-understanding
+    evidence:
+      - source: src-votchallenge-vots2026-participation
+        quote: The task is to track several points throughout the video, each initialized by a 2D
+          coordinate in the first frame.
+    notes: Points initialised in the first frame and followed through the video, on a multi-domain
+      benchmark curated from fifteen datasets, none of which may be used for training.
+  - id: vot#votsr
+    label: VOTSr (referring tracking), 2026
+    domain_override:
+      primary: multimodal/visual-grounding
+      secondary:
+        - vision/segmentation
+    capability_override:
+      - grounding
+      - perception
+    evidence:
+      - source: src-votchallenge-vots2026-participation
+        quote: The task is to segment an object throughout the video, specified by a referring
+          expression.
+    notes: Masks of the object a referring expression describes, in every frame, on a dataset from a
+      published referring-segmentation paper; trackers run outside the toolkit and upload packed
+      masks.
+  - id: vot#vot-short-term
+    label: VOT short-term tracking (bounding box, and segmentation from 2020), 2013-2022
+    evidence:
+      - source: src-votchallenge-vot2022
+        quote: VOT-STB2022 bounding box tracking challenge (short-term, input RGB, target localized
+          by a bounding box)
+    notes: The main challenge until 2022, one target per sequence; VOT-STS2022 localised it by a
+      mask and VOT-STB2022 by a box on the same sequences.
+  - id: vot#vot-long-term
+    label: VOT long-term tracking (VOT-LT), 2018-2022
+    evidence:
+      - source: src-votchallenge-challenges
+        quote: The VOT2018 benchmark introduced a long-term subchallenge VOT-LT2018.
+    notes: One target in long sequences in which it may leave and re-enter the view, localised by a
+      box.
+  - id: vot#vot-real-time
+    label: VOT real-time tracking (VOT-RT), 2017-2022
+    evidence:
+      - source: src-votchallenge-challenges
+        quote: The VOT2017 benchmark introduced a refreshed a dataset and a real-time experiment.
+    notes: The short-term challenge run in real time; in 2022 as VOT-RTS2022 and VOT-RTB2022.
+  - id: vot#vot-rgbd
+    label: VOT RGB-D and depth-only tracking, 2019-2022
+    evidence:
+      - source: src-votchallenge-vot2022
+        quote: VOT-RGBD2022 tracking challenge (short term, input RGB+depth, target localized by a
+          bounding box)
+    notes: Long-term RGB-D tracking from 2019, short-term in 2022, with a depth-only track
+      (VOT-D2022).
+  - id: vot#vot-rgbt
+    label: VOT RGB-T tracking, 2019-2020
+    evidence:
+      - source: src-votchallenge-challenges
+        quote: The VOT2020 benchmark addresses short-term, long-term, real-time, RGB, RGBT and RGBD
+          trackers.
+    notes: RGB and thermal infrared input. The thermal-infrared challenges of 2015 and 2016
+      (VOT-TIR) appear only in the publications list, which was read but not cited.
+subsets_note: >
+  The subsets are the sub-challenges the challenge pages name. Each edition's sub-challenge has its own
+  dataset and server; the version tag and the subset together say what a number is on.
+
+lineage:
+  role: root
+lineage_note: VOTSt's, VOTSr's and VOTSp's datasets derive from other groups' published datasets,
+  and DAVIS, YouTube-VOS and MOSE (which the VOTS2025 paper names as related VOS benchmarks) are
+  separate benchmarks. The VOTS2023 split from bounding-box to segmentation tracking is kept inside
+  this family (see review_checks).
+
+tags:
+  - visual-object-tracking
+  - video-object-segmentation
+  - multi-target-tracking
+  - long-term-tracking
+  - point-tracking
+  - iccv-eccv-workshop-challenge
+  - codalab
+  - leaderboard
+
+# --- Curation --------------------------------------------------------------------------------
+
+curation:
+  added_by: agent (P1-S12 sweep follow-up)
+  added_on: 2026-11-28
+  last_verified: 2026-11-28
+  verification_status: ai-drafted-unverified
+  sources:
+    - src-cvf-vots2025-iccvw-pdf
+    - src-votchallenge-home
+    - src-votchallenge-challenges
+    - src-votchallenge-vot2022
+    - src-votchallenge-vots2023
+    - src-votchallenge-vots2025
+    - src-votchallenge-vots2026
+    - src-votchallenge-vots2026-participation
+    - src-votchallenge-vots2026-dataset
+    - src-votchallenge-vots2026-leaderboards
+    - src-aihub-competition-278
+    - src-github-votchallenge-toolkit-readme
+    - src-arxiv-1503-01313
+    - src-arxiv-2507-18921
+    - src-arxiv-2610-15929
+  sources_note: >
+    The VOTS2025 results paper read as the text of its CVF open-access PDF (withheld: it lists the authors
+    with their e-mail addresses), with quotes only in its extract. votchallenge.net serves no robots.txt
+    (404); its pages were read with scripts and styles stripped, and those naming nobody are pending archiving.
+    The VOTS2026 home page (it names the winners) and the participation page (it cites datasets by their
+    authors' names) are withheld. The eu.aihub.ml competition page names its organiser's account and the
+    leaderboard's usernames and is withheld; its robots.txt holds only a content-signal preamble. The
+    toolkit README is pinned to commit 21a34c6 (2026-10-20) and withheld because it names its developers.
+    Three arXiv abstract pages (DOIs). The publications page was read and not cited; the 2013-2024 results
+    papers, the other 2026 servers and the registration forms were not read.
+  confidence: medium
+  review_checks:
+    - check: Identity. VOT2013-2022 (single-target tracking scored on boxes, with accuracy and
+        robustness) and VOTS2023 onwards (multi-target segmentation tracking scored by Q) are filed
+        as one family, because the same initiative runs both, the site lists them as one series and
+        the VOTS2025 paper counts itself the thirteenth VOT challenge. 04 S4 would also allow VOTS
+        as its own benchmark linked by a successor edge, since its task, dataset and measures are
+        new; the bounding-box datasets (VOT-LT2022) are still reported separately.
+      field: versions
+      source: src-cvf-vots2025-iccvw-pdf
+      quote: In the thirteenth edition of the VOT challenges (and the third VOTS challenge edition)
+    - check: released is empty. The first challenge's date was not read (the VOT2013 results paper
+        and challenge page were not opened); a reviewer can source it from the VOT2013 report or the
+        ICCV 2013 workshop programme.
+      field: released
+      source: src-votchallenge-challenges
+      quote: The results were published in a joint paper presented at an ICCV2013 workshop which was
+        attended by over 70 researchers.
+    - check: domain.primary is vision/video-understanding for want of a tracking leaf (tag-gap
+        logged, beside MOTChallenge's open record proposing vision/multi-object-tracking; a single
+        tracking leaf would take VOT's single-target and VOTS's multi-target segmentation tracking
+        too).
+      field: domain
+    - check: maintainer-competes-on-own-benchmark is not set. The VOTS2025 paper says committee
+        members could take part but not win, and its appendix lists entries whose authors give the
+        organisers' faculty as their address; a reviewer should decide whether that is an
+        affiliation overlap under the 2026-11-18 rule (a shared university is not a shared lab).
+      field: governance.independence_flags
+      source: src-cvf-vots2025-iccvw-pdf
+      quote: The VOTS committee members could participate in the challenge, but could not compete
+        for the winner title.
+    - check: maintainer_type is conference-workshop, for the per-edition and per-sub-challenge
+        committees; academic-lab is the alternative, since one Ljubljana-based group has led every
+        edition and holds the toolkit, site and servers.
+      field: governance.maintainer_type
+      source: src-cvf-vots2025-iccvw-pdf
+      quote: The evaluation toolkit and the datasets were provided by the VOTS2025 organizers.
+    - check: The 2019-2021 versions are filed as editions on the challenges page's one-line
+        summaries alone; whether their short-term datasets changed (or were re-used, which would
+        make them track sets) is in their results papers, not read. vot2016 is a revision because
+        the page says the 60 sequences got new annotations.
+      field: versions
+      source: src-votchallenge-challenges
+      quote: The fourth challenge updated the dataset of 60 sequences with new annotations.
+    - check: activity rests on the VOTS2026 Benchmark server (competition 278), whose single phase
+        runs to 15 May 2027. Whether the VOTSt, VOTSp and VOTSr 2026 servers also reopened was not
+        checked. Re-check in May 2027, when that phase ends and a VOTS2027 call may appear.
+      field: activity
+      source: src-aihub-competition-278
+      quote: Current Single Phase July 17, 2026, midnight UTC End Competition Ends May 15, 2027,
+        midnight UTC
+    - check: The VOTS2026 pages disagree on the workshop venue. The header says ECCV 2026, Malmo,
+        Sweden, while the workshop report says it was held at ECCV 2026 in Copenhagen, Denmark; the
+        event row names neither city.
+      field: events
+      source: src-votchallenge-vots2026
+      quote: The VOTS2026 workshop was held on September 9, 2026, at ECCV2026 in Copenhagen,
+        Denmark.
+    - check: dataset_licence is empty. No page read states the sequences' licence; the toolkit's
+        dataset stack descriptions or the results papers may, and VOTSt, VOTSr and VOTSp inherit
+        their source datasets' terms.
+      field: data.dataset_licence
+    - check: VOTSr is recorded as a subset with multimodal/visual-grounding as its domain. If the
+        referring challenge continues as a separate benchmark, or if the referring-segmentation
+        dataset it draws on is catalogued, it may need its own entry and a lineage edge instead.
+      field: subsets
+      source: src-votchallenge-vots2026
+      quote: A new referring tracking challenge, with the task to segment objects in video based on
+        descriptions.
