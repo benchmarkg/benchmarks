@@ -1,0 +1,652 @@
+# data/benchmarks/vision/scenefun3d.yaml
+#
+# P1-S12 sweep follow-up: a new entry from the 2026-11-16 vision sweep's new-candidate finding.
+# Filled from the SceneFun3D paper (CVPR 2024), read as its CVF open-access PDF (the paper has no arXiv version);
+# the SceneFun3D documentation's benchmark guidelines, Task 1 and Task 2 pages, changelog and licence page (scripts
+# and styles stripped); the ARKitScenes repository's LICENSE; EvalAI's public API records of challenge 2466 (the
+# benchmark server), its phase list and its Task 1 test leaderboard, read unauthenticated with nothing joined or
+# accepted; the OpenSUN3D workshop pages for CVPR 2025, ICCV 2025, CVPR 2026 and ECCV 2026 and the CVPR 2024
+# challenge's Track 2 instructions; and the v1 PDF of the TopoField technical report (arXiv 2610.37218, October
+# 2026), evidence of current use. Every quote below is checked by the quote-substring validator against those
+# Sources' committed extracts.
+#
+# The entry is the SceneFun3D benchmark: the dataset's tasks scored on a hidden test set by a standing EvalAI server.
+# Its two server tasks are subsets, and the OpenSUN3D workshop challenges that ranked them (CVPR 2024 to ECCV 2026)
+# are events, not editions. The workshop's third track since ICCV 2025 runs on Articulate3D, a separate dataset with
+# its own server, and is not part of this entry.
+
+id: scenefun3d
+name: SceneFun3D
+aliases:
+  - SceneFun3D Benchmark
+  - SceneFun3D Benchmark Challenge
+tagline: Find the handles, knobs and buttons in laser-scanned rooms, or the ones a task description
+  needs; hidden test set.
+description: >
+  A dataset and benchmark of functional interactive elements (handles, knobs, buttons, switches, sockets)
+  in high-resolution laser scans of real indoor scenes, built on the Faro scans and iPad RGB-D captures
+  of Apple's ARKitScenes. Each element carries a 3D instance mask on the laser scan and one of nine affordance
+  labels (rotate, key press, tip push, hook pull, pinch pull, hook turn, foot push, plug in, unplug),
+  with a motion annotation and free-form task descriptions written by annotators, about a third of them
+  rephrased by a language model. The CVPR 2024 paper describes 710 scenes and three tasks; the public
+  release (October 2024) has 315 scenes, 85 of them a hidden test set drawn from ARKitScenes' validation
+  scenes. The benchmark server on EvalAI (since March 2025, on release 0.2.0) scores two tasks: functionality
+  segmentation, instance masks with an affordance label ranked by AP over IoU thresholds, and task-driven
+  affordance grounding, the masks of the elements a language task description refers to, ranked by AP
+  at 50% IoU. Motion estimation is not on the server. The OpenSUN3D workshop has run both tasks as challenge
+  tracks at CVPR 2025, ICCV 2025, CVPR 2026 and ECCV 2026 on the same server, after a CVPR 2024 grounding
+  track on part of the data, and the leaderboard stays open between rounds.
+self_description:
+  source: src-cvf-scenefun3d-pdf
+  quote: To this end, we introduce SceneFun3D, a large-scale dataset with more than 14.8k highly
+    accurate interaction annotations for 710 high-resolution realworld 3D indoor scenes.
+paper:
+  title: 'SceneFun3D: Fine-Grained Functionality and Affordance Understanding in 3D Scenes'
+  source: src-cvf-scenefun3d-pdf
+released: 2024-10-10
+released_note: The dataset's first public release, 0.1.0, as the changelog dates it. The paper
+  appeared at CVPR 2024 (June 2024), and a CVPR 2024 challenge track had already used part of the
+  data; the benchmark server opened on 2025-03-10 with release 0.2.0 (see versions).
+released_source: src-scenefun3d-docs-changelog
+released_quote: 0.1.0 October 10, 2024
+release_venue: CVPR 2024
+release_venue_source: src-cvf-scenefun3d-pdf
+release_venue_quote: This CVPR paper is the Open Access version, provided by the Computer Vision
+  Foundation.
+
+# --- Taxonomy --------------------------------------------------------------------------------
+
+domain:
+  primary: vision/segmentation
+  secondary:
+    - vision/detection
+    - multimodal/visual-grounding
+domain_basis:
+  reason: Functionality segmentation, the benchmark's first task and the first of the paper's three,
+    labels the instances of functional elements on a laser scan with affordance classes, a score of
+    what was recovered from the 3D signal, which is the vision family's inclusion test; two of the
+    three tasks involve no language. vision/segmentation is defined on images, and the scan is a 3D
+    signal; ADR-0020 keeps the leaf for 3D scene labelling with a note, as for scannet, and the gap
+    is logged (taxonomy/_failures/2026-11-28-scenefun3d-001). The instances are scored by AP at IoU
+    thresholds, the detection leaf's measure. Task-driven affordance grounding binds a language task
+    description to the elements it needs, which the vision family's exclusion sends to multimodal;
+    it is the secondary and its subset's primary.
+  source: src-scenefun3d-docs-task1
+  quote: 'TASK: Segment the functional interactive elements in a 3D scene.'
+domain_considered_and_rejected:
+  - term: robotics-embodiment/mobile-manipulation
+    reason: The benchmark is built for agents that will act on the elements, and its tasks are
+      phrased as what an agent needs to interact with, but nothing is acted on; the score is a mask
+      on a static scan, and the robotics family's inclusion test needs an outcome produced by
+      embodied action.
+    source: src-cvf-scenefun3d-pdf
+    quote: stimulate advancements in embodied AI, robotics and realistic human-scene interaction
+      modelling
+  - term: vision/3d-reconstruction
+    reason: The laser scans and iPad captures are given inputs; no task scores recovered geometry.
+  - term: vision/depth-geometry
+    reason: The paper's third task estimates motion parameters for each element, but it has no board
+      on the server ("Coming soon" in the documentation) and is not part of what is scored.
+capability:
+  - perception
+  - grounding
+capability_basis:
+  perception:
+    reason: Functionality segmentation scores instance masks and affordance labels recovered from
+      the laser scan and RGB-D frames against held-out annotations, with no language involved.
+    source: src-scenefun3d-docs-task1
+    quote: 'OUTPUT: Instance segmentation of the point cloud that corresponds to the vertices of the provided
+      laser scan, identifying the functional interactive elements along with predictions of affordance
+      labels.'
+  grounding:
+    reason: Task-driven affordance grounding scores whether a language task description was attached
+      to the right functional elements of the scene, and the benchmark names the task grounding.
+    source: src-scenefun3d-docs-task2
+    quote: 'TASK: Given a text-based description of a task, the aim is to localize and segment the functional
+      interactive elements that an agent needs to interact with to successfully accomplish the task.'
+capability_considered_and_rejected:
+  - term: spatial-reasoning
+    reason: Some task descriptions refer to an element through its relation to others (the paper's
+      examples include a remote on a table), but the score is mask overlap, and no source claims
+      spatial reasoning as what is measured.
+  - term: sensorimotor-control
+    reason: The motion annotations describe how to operate each element, but no task executes a
+      motion; motion estimation is not on the server.
+  - term: distribution-shift-generalization
+    reason: The grounding track is called open-vocabulary, but its test descriptions are of the same
+      kind as the training ones, written for the same nine affordance classes; no shifted test
+      condition is scored apart.
+
+evaluation_method:
+  - domain-metric
+evaluation_method_basis:
+  reason: Both tasks are scored as 3D instance segmentation, by mean average precision at IoU
+    thresholds of 0.25 and 0.50 (and over 0.5 to 0.95 for Task 1), detection and segmentation
+    measures named in domain-metric's own test, as for scannet.
+  source: src-scenefun3d-docs-task1
+  quote: Submissions are evaluated using the mean Average Precision at the IoU thresholds of 0.25
+    and 0.50, denoted as AP25 and AP50 respectively.
+evaluation_method_considered_and_rejected:
+  - term: classification-metric
+    reason: Task 1 predicts an affordance class per instance, but the class enters only through the
+      class-wise AP over masks, not as a separate classification score.
+designed_for_subjects:
+  - task-specific-supervised-model
+designed_for_subjects_basis:
+  reason: The paper's closed-set baselines are 3D instance segmentation networks (Mask3D and
+    SoftGroup) retrained on the training scenes, and the board's entrants include 3D backbones such
+    as Volt; the training and validation splits are released for that.
+  source: src-scenefun3d-docs-guidelines
+  quote: The SceneFun3D training and validation sets can be utilized to train and evaluate models
+    locally.
+designed_for_subjects_considered_and_rejected:
+  - term: instruction-tuned-model
+    reason: The grounding track is open-vocabulary and its entrants use pretrained vision-language
+      models inside a 3D segmentation pipeline (the paper adapts OpenMask3D and runs LERF
+      zero-shot), but the scored system is the pipeline that outputs masks, not a prompted model
+      answering in text.
+    source: src-cvf-scenefun3d-pdf
+    quote: We evaluate the zero-shot capabilities of LERF on our dataset.
+
+lifecycle: active
+lifecycle_basis:
+  reason: Results are still produced on the hidden test set. The Task 1 test board's newest rows are
+    from 2026-11-13, and a challenge team reported its October 2026 technical report as second place
+    at the ECCV 2026 round.
+  source: src-arxiv-2610-37218-v1
+  quote: TopoField achieved second place on the ECCV 2026 SceneFun3D Challenge.
+activity: leaderboard-live-no-round
+activity_note: The ECCV 2026 round's submissions closed on 2026-09-04 and its winners were named at
+  the workshop on 2026-09-08. No later OpenSUN3D round was announced on the pages read. Re-check the
+  OpenSUN3D site in early 2027, when the CVPR rounds have opened in January (2026) or March (2025).
+activity_basis:
+  reason: The benchmark runs workshop challenge rounds, none is open, and the standing EvalAI
+    server, whose test phases run to 2099, keeps taking test-set submissions from outside the
+    maintainers.
+  source: src-evalai-scenefun3d-2466-leaderboard-task1
+  quote: '"submission__submitted_at":"2026-11-13T12:22:23.930202Z"'
+  newest_submission: 2026-11-13
+events:
+  - name: OpenSUN3D 2nd workshop challenge, CVPR 2024, Track 2 (open-vocabulary 3D functionality
+      grounding), test phase 1 May to 14 June 2024, on EvalAI challenge 2262
+    kind: workshop-challenge    # on part of the data before its release, with its own server and test subset
+    source: src-opensun3d-cvpr24-track2
+    quote: For this challenge track, we use part of the SceneFun3D dataset.
+  - name: OpenSUN3D 4th workshop challenge, CVPR 2025 (Nashville, 12 June 2025), functionality
+      segmentation and open-vocabulary 3D affordance grounding
+    kind: workshop-challenge-on-the-benchmark    # the server's two tasks, ranked for a workshop
+    source: src-opensun3d-cvpr25
+    quote: 'Benchmark Submission Opens: March 10, 2025 Benchmark Submission Deadline: June 8, 2025'
+  - name: OpenSUN3D 5th workshop challenge, ICCV 2025 (Honolulu, 19 October 2025), Tracks 1 and 2 on
+      SceneFun3D beside Track 3 on Articulate3D
+    kind: workshop-challenge-on-the-benchmark
+    source: src-opensun3d-iccv25
+    quote: 'Submission Opens: June 25, 2025 Submission Deadline: October 14, 2025'
+  - name: OpenSUN3D 6th workshop challenge, CVPR 2026 (Denver, 3 June 2026), Tracks 1 and 2 on
+      SceneFun3D beside Track 3 on Articulate3D
+    kind: workshop-challenge-on-the-benchmark
+    source: src-opensun3d-cvpr26
+    quote: 'Challenge start: Jan 15, 2026 Submission deadline: May 29, 2026'
+  - name: OpenSUN3D 7th workshop challenge, ECCV 2026 (Malmö, 8 September 2026), Tracks 1 and 2 on
+      SceneFun3D beside Track 3 on Articulate3D
+    kind: workshop-challenge-on-the-benchmark
+    source: src-opensun3d-eccv2026
+    quote: 'Challenge start: June 15, 2026 Submission deadline: September 4, 2026 (AoE)'
+
+# --- Admissibility (04 S5; 00 S6 A5) ---------------------------------------------------------
+
+learned_entrant_evidence:
+  - system: Volt-B
+    source: src-evalai-scenefun3d-2466-leaderboard-task1
+    observed_on: 2026-11-28
+    quote: '"submission__submitted_at":"2026-05-26T00:01:49.203256Z","submission__method_name":"Volt-B"'
+    note: A Volume Transformer 3D backbone, on the Task 1 test board (22.7 AP).
+  - system: TopoField (a decoder on a Volt backbone)
+    source: src-arxiv-2610-37218-v1
+    observed_on: 2026-11-28
+    quote: We present TopoField, a deterministic decoder built on top of VOLT.
+evaluation_target: learned-system
+execution_mode: automated
+ground_truth_source: held-out-labels
+ground_truth_source_note: Annotators' instance masks, affordance labels and task-description links
+  on the laser scans of the 85 test scenes, which the maintainers hold. Elements whose geometry the
+  scan captures badly (transparent or reflective) are excluded from scoring.
+reproducible_by_third_party: true
+reproducible_by_third_party_basis:
+  reason: The training and validation data and the evaluation scripts are released, so anyone can
+    score the validation split locally, and any EvalAI user can submit test predictions; only the
+    maintainers can score the test split.
+  source: src-scenefun3d-docs-guidelines
+  quote: For evaluation on the validation set, we provide evaluation scripts in the SceneFun3D
+    toolkit for each task here.
+
+task:
+  exists: true
+  input:
+    - the Faro laser scan of an indoor scene, several RGB-D sequences captured with an iPad Pro and
+      their camera parameters
+    - for Task 2, a language description of a task in that scene (for example, open the fridge)
+  output: Instance masks over the laser scan's vertices, run-length encoded, each with a confidence
+    and, for Task 1, an affordance class out of nine.
+  scoring: Mean AP at IoU 0.25 and 0.50 over the hidden test scenes; Task 1 is ranked by AP averaged
+    over IoU 0.5 to 0.95, Task 2 by AP at IoU 0.5. Elements of transparent or reflective material
+    are excluded from evaluation. Only test-split submissions count.
+  source: src-scenefun3d-docs-guidelines
+  quote: Only test split submissions count towards official benchmarking.
+
+# --- Data ------------------------------------------------------------------------------------
+
+data:
+  access: train-open-test-held-out
+  access_note: The data is downloaded with the toolkit's downloader, and downloading means accepting
+    the ARKitScenes licence and terms as well; no application or approval is described. The test
+    scenes' scans and task descriptions are released without annotations.
+  access_basis:
+    reason: Training and validation annotations are released, and the test set's ground truth is
+      withheld; test scores come only from the server.
+    source: src-scenefun3d-docs-guidelines
+    quote: Benchmark results are evaluated on the hidden test set for which we do not provide the
+      ground-truth annotations.
+  refresh: versioned-releases
+  refresh_basis:
+    reason: The data changed in numbered, dated releases, 0.1.0 (October 2024) and 0.2.0 (March
+      2025), and the benchmark names the release it scores.
+    source: src-scenefun3d-docs-guidelines
+    quote: Currently, the benchmark is evaluated using version 0.2.0 of the dataset.
+  data_provenance:
+    - real-world-instrument
+    - model-generated
+  data_provenance_note: The scenes are ARKitScenes' Faro laser scans and iPad Pro video, registered
+    to one another by the SceneFun3D authors. Human annotators drew the element masks, chose the
+    affordance labels and wrote the task descriptions; the sources do not say who they were, so no
+    authorship term is tagged. Of the 17,133 descriptions, 6,220 are rephrasings by
+    gpt-3.5-turbo-instruct, checked in a verification phase (model-generated).
+  data_provenance_source: src-cvf-scenefun3d-pdf
+  data_provenance_quote: We construct a dataset of 710 scenes captured with a Faro laser scanner by
+    leveraging the ARKitScenes data assets
+  contamination_risk: medium
+  contamination_risk_note: The test annotations are withheld, test submissions are capped at one a
+    day and 30 in all, and the validation split is the place for tuning. But the 85 test scenes are
+    ARKitScenes' validation scenes, whose raw scans and video are public, and entrants pretrain 3D
+    backbones on several datasets at once (Volt, which several entries build on, is one), so a route
+    to the test scenes without their labels is plausible. No source assesses contamination.
+  contamination_risk_source: src-cvf-scenefun3d-pdf
+  contamination_risk_quote: Since the test set of ARKitScenes is not publicly available, we use the
+    scenes in its validation set as our test set.
+  contamination_evidence: []
+  ceiling_anchor_type: theoretical-maximum
+  ceiling_anchor_type_note: The ranking metrics are AP values bounded at 100, and no source reports
+    a human or measured ceiling.
+  dataset_licence: CC-BY-4.0, with the ARKitScenes licence and terms
+  dataset_licence_source: src-scenefun3d-docs-license
+  dataset_licence_quote: The SceneFun3D data assets are under the CC-BY-4.0 license.
+  upstream_licences: The scans are ARKitScenes', and downloading them means agreeing to ARKitScenes'
+    licence, terms and code of conduct; the licence in the ARKitScenes repository is Apple's
+    personal, non-commercial licence (written for "Apple Software"; see review_checks).
+  upstream_licences_source: src-github-arkitscenes-license
+  upstream_licences_quote: Apple grants you a personal, non-commercial, non-exclusive license
+  size:
+    - count: 85
+      unit: hidden test scenes
+      subset: the benchmark test set
+      source: src-scenefun3d-docs-changelog
+      quote: Initial release Dataset includes 315 scenes (200 training scenes, 30 validation scenes,
+        85 test scenes)
+    - count: 315
+      unit: released scenes (200 training, 30 validation, 85 test)
+      subset: release 0.1.0
+      source: src-scenefun3d-docs-changelog
+      quote: Initial release Dataset includes 315 scenes (200 training scenes, 30 validation scenes,
+        85 test scenes)
+    - count: 710
+      unit: scenes (545 training, 80 validation, 85 test)
+      subset: the paper's dataset
+      source: src-cvf-scenefun3d-pdf
+      quote: Overall, our dataset consists of 545, 80 and 85 scenes for training, validation and
+        testing respectively.
+    - count: 14867
+      unit: annotated functional interactive elements
+      subset: the paper's dataset
+      source: src-cvf-scenefun3d-pdf
+      quote: Our dataset offers the total of 14,867 annotations of functional interactive elements
+        along with their affordance class for 710 scenes.
+    - count: 17133
+      unit: language task descriptions, 6,220 of them model rephrasings
+      subset: the paper's dataset
+      source: src-cvf-scenefun3d-pdf
+      quote: After the automated rephrasing augmentation process, we receive 6,220 additional
+        descriptions, which results in the total of 17,133.
+  size_note: The release counts are 0.1.0's; the changelog does not say whether 0.2.0 changed them.
+    The number of test task descriptions in Task 2 is not stated in the sources read.
+  languages:
+    - English
+  submission_limit:
+    max_submissions: 1
+    period_days: 1
+    per: participant team, per test phase (also 15 a month and 30 in all)
+    source: src-evalai-scenefun3d-2466-phases
+
+# --- Governance ------------------------------------------------------------------------------
+
+governance:
+  maintainer: The SceneFun3D authors at ETH Zurich, with co-authors at Google, the Technical
+    University of Munich and Microsoft
+  maintainer_basis:
+    reason: The paper's authors list ETH Zurich first, with Google, TU Munich and Microsoft, and the
+      work was funded through ETH Zurich. The repository and the EvalAI host team sit in the
+      SceneFun3D organisation account (api.github.com/users/SceneFun3D reports an Organization). No
+      source names an institution as the dataset's holder.
+    source: src-cvf-scenefun3d-pdf
+    quote: This work is supported by a Career Seed Award funded by the ETH Zurich Foundation and
+      Innosuisse grant (48727.1 IP-ICT).
+  maintainer_type: academic-lab
+  maintainer_type_note: conference-workshop was considered. The rounds are OpenSUN3D workshop
+    challenges whose organiser lists change by edition, but the benchmark is a standing server held
+    by the dataset's authors, and ETH Zurich is among the organisers' affiliations (see
+    review_checks).
+  submission_process:
+    - held-out-server
+  submission_process_note: Entrants upload a zip of run-length-encoded masks per scene (and per
+    description, for Task 2) to EvalAI, which scores it against the hidden annotations; a
+    validation-split phase per task serves as a format check. Submissions need a method name.
+  submission_process_source: src-evalai-scenefun3d-2466
+  submission_process_quote: '"leaderboard_description":"The leaderboard for the SceneFun3D Benchmark Challenge
+    is shown below. Note that only submissions on the test splits are considered for official benchmarking."'
+  independence_flags:
+    - flag: single-evaluator-private-test-set
+      source: src-scenefun3d-docs-guidelines
+      quote: Benchmark results are evaluated on the hidden test set for which we do not provide the
+        ground-truth annotations.
+  independence_flags_note: >
+    The maintainers hold the test annotations and their server scores every entry. The funding named in
+    the paper (an ETH Zurich Foundation award and an Innosuisse grant) comes from no evaluated party.
+    The ECCV 2026 workshop page says it is supported by Huawei, and the ICCV 2025 round paid a prize per
+    winning team whose sponsor the page does not name in text; neither page ties a sponsor to a ranked
+    entry, so prize-sponsored-by-industry is not set. The boards list team and method names without affiliations,
+    so whether the maintainers' groups enter could not be checked by affiliation, and maintainer-competes-on-own-benchmark
+    is not set (review_checks).
+  independence_assessed: true
+  funding:
+    source: src-cvf-scenefun3d-pdf
+    quote: This work is supported by a Career Seed Award funded by the ETH Zurich Foundation and
+      Innosuisse grant (48727.1 IP-ICT).
+
+# --- Execution -------------------------------------------------------------------------------
+
+execution:
+  reproducibility_tier: not-independently-reproducible
+  reproducibility_tier_basis:
+    reason: The official scores are test-split results, which only the maintainers' server can
+      produce; validation scores can be computed by anyone with the released scripts.
+    source: src-scenefun3d-docs-guidelines
+    quote: Benchmark results are evaluated on the hidden test set for which we do not provide the
+      ground-truth annotations.
+  reproducibility_blockers:
+    - private-test-set
+  harness_availability: official-harness
+  harness: The SceneFun3D toolkit's evaluation modules, eval.functionality_segmentation and
+    eval.affordance_grounding, which score predictions in the submission format against prepared
+    ground truth
+  harness_source: src-scenefun3d-docs-task1
+  harness_quote: python -m eval.functionality_segmentation.evaluate --pred_dir
+  submission_channel:
+    source: src-scenefun3d-docs-guidelines
+    quote: The benchmark is hosted on EvalAI and can be found here.
+  submission_channel_note: EvalAI challenge 2466, the SceneFun3D Benchmark Challenge, reached
+    through an EvalAI account and a participant team; its test phases run from 2025-02-09 to
+    2099-12-31.
+  code_licence: MIT
+  code_licence_note: GitHub's licence metadata for SceneFun3D/scenefun3d reports MIT, read
+    2026-11-28; not a quoted Source.
+  code_licence_source: src-scenefun3d-docs-license
+  code_licence_quote: The SceneFun3D toolkit code is under the MIT license.
+  runnable_via:
+    - custom
+  maintainer_rerun_policy: unstated
+
+comparability:
+  # The (domain-metric, task-specific-supervised-model) pair resolves to the trained-model profile (subset_used,
+  # training_data_policy): which task and split (the hidden test split, or the validation split papers also report),
+  # and what the entrant was pretrained on (several 3D datasets at once, including ARKitScenes-derived data, for Volt
+  # and its successors).
+  material_extra: []
+aggregation_policy: none-by-design
+aggregation_policy_note: Each task is ranked on its own board by its own metric (AP for Task 1, AP
+  at IoU 0.5 for Task 2), and no score combines them; the workshop names winners per track.
+
+liveness:
+  repo_last_commit: 2025-04-17
+  leaderboard_last_updated: 2026-11-13
+  reproduction_script_present: true
+  last_checked: 2026-11-28
+
+homepage: https://scenefun3d.github.io/
+repository: https://github.com/SceneFun3D/scenefun3d
+dataset_url: https://scenefun3d.github.io/documentation/toolkit/data-downloader/
+leaderboard_url: https://eval.ai/web/challenges/challenge-page/2466/leaderboard
+api_url: https://eval.ai/api/challenges/challenge/2466/
+
+versions:
+  - version: 0.1.0
+    label: SceneFun3D 0.1.0, the first public release
+    version_kind: revision
+    released: 2024-10-10
+    items: 85
+    changes: 315 scenes (200 training, 30 validation, 85 test), the toolkit and the documentation;
+      no benchmark server yet.
+    superseded_by: 0.2.0
+    frozen: true
+    sources:
+      - src-scenefun3d-docs-changelog
+  - version: 0.2.0
+    label: SceneFun3D 0.2.0 and the EvalAI benchmark server
+    version_kind: revision
+    released: 2025-03-10
+    items: 85
+    changes: The benchmark submission portal on EvalAI, submission in run-length encoding, and fixes
+      to five data assets (two added image or depth folders, three corrected annotation or
+      description files). The benchmark is scored on this release.
+    supersedes_version: 0.1.0
+    frozen: true
+    sources:
+      - src-scenefun3d-docs-changelog
+      - src-scenefun3d-docs-guidelines
+      - src-opensun3d-cvpr25
+versions_note: The paper's 710-scene dataset (545, 80 and 85 scenes) is larger than either release
+  and is not modelled as a version; its 85 test scenes match the releases' count (review_checks).
+
+subsets:
+  - id: scenefun3d#functionality-segmentation
+    label: 'Task 1: Functionality segmentation'
+    scored_separately: true
+    domain_override:
+      primary: vision/segmentation
+      secondary:
+        - vision/detection
+    capability_override:
+      - perception
+    evidence:
+      - source: src-scenefun3d-docs-task1
+        quote: Submissions are ranked based on the AP metric.
+      - source: src-evalai-scenefun3d-2466-phases
+        quote: '"name":"Functionality Segmentation (test split)"'
+    notes: Instance masks of functional elements on the laser scan, each with one of nine affordance
+      classes and a confidence, ranked by AP over IoU 0.5 to 0.95, with AP50 and AP25 beside it.
+  - id: scenefun3d#task-driven-affordance-grounding
+    label: 'Task 2: Task-driven affordance grounding'
+    scored_separately: true
+    domain_override:
+      primary: multimodal/visual-grounding
+      secondary:
+        - vision/segmentation
+    capability_override:
+      - grounding
+      - perception
+    evidence:
+      - source: src-scenefun3d-docs-task2
+        quote: Submissions are ranked based on the AP50 metric.
+      - source: src-scenefun3d-docs-task2
+        quote: For the benchmark test set, we provide input language task descriptions without any
+          ground-truth annotations.
+      - source: src-evalai-scenefun3d-2466-phases
+        quote: '"name":"Task-Driven Affordance Grounding (test split)"'
+    notes: Masks of the elements a language task description needs, one or more per description,
+      with a confidence and no class, ranked by AP50 with AP25 beside it. The OpenSUN3D tracks call
+      it open-vocabulary 3D affordance grounding.
+
+lineage:
+  role: root
+lineage_note: No lineage edge. SceneFun3D annotates scans from ARKitScenes, Apple's dataset, which
+  the catalogue does not carry; its items (masks, affordance labels, descriptions) are new, so 04 S4
+  gives no fork or variant. Articulate3D, the OpenSUN3D challenge's third track since ICCV 2025, is
+  a separate dataset with its own challenge site and submission portal, not a derivative. The
+  OpenSUN3D ICCV 2023 challenge and the CVPR 2024 Track 1 (open-vocabulary 3D object instance search
+  on ARKitScenes) are a different task on other data.
+
+tags:
+  - affordance
+  - functional-interactive-elements
+  - 3d-instance-segmentation
+  - laser-scans
+  - open-vocabulary
+  - leaderboard
+  - challenge
+
+# --- Curation --------------------------------------------------------------------------------
+
+curation:
+  added_by: agent (P1-S12 sweep follow-up)
+  added_on: 2026-11-28
+  last_verified: 2026-11-28
+  verification_status: ai-drafted-unverified
+  sources:
+    - src-cvf-scenefun3d-pdf
+    - src-scenefun3d-docs-guidelines
+    - src-scenefun3d-docs-task1
+    - src-scenefun3d-docs-task2
+    - src-scenefun3d-docs-changelog
+    - src-scenefun3d-docs-license
+    - src-github-arkitscenes-license
+    - src-evalai-scenefun3d-2466
+    - src-evalai-scenefun3d-2466-phases
+    - src-evalai-scenefun3d-2466-leaderboard-task1
+    - src-opensun3d-cvpr24-track2
+    - src-opensun3d-cvpr25
+    - src-opensun3d-iccv25
+    - src-opensun3d-cvpr26
+    - src-opensun3d-eccv2026
+    - src-arxiv-2610-37218-v1
+  sources_note: >
+    The CVF open-access PDF (no DOI; withheld from archiving for its author block) read as text with narrow
+    windows; five documentation pages, the changelog withheld for contributors' handles; the ARKitScenes
+    LICENSE at the default branch; EvalAI's public API records of challenge 2466, its phases and its Task
+    1 test board, the challenge record and the board withheld for an account handle and team names; five
+    OpenSUN3D workshop pages, all withheld because they name organisers, speakers or winners; and the
+    TopoField report's v1 PDF (a DOI, not archived) as evidence of current use. The project page, the
+    documentation's home and data pages, the README and the Task 2 test board were read and are not Sources;
+    the EvalAI record of the CVPR 2024 Track 2 server (challenge 2262) was read for its dates.
+  confidence: medium
+  review_checks:
+    - check: domain.primary is vision/segmentation on Task 1 (two of the paper's three tasks have no
+        language), with multimodal/visual-grounding secondary and primary on the Task 2 subset. The
+        two server tasks are equal, and the CVPR 2024 round ran grounding alone; a reviewer who
+        reads affordance grounding as the benchmark's headline would make
+        multimodal/visual-grounding primary and the entry a multimodal one.
+      field: domain
+      source: src-cvf-scenefun3d-pdf
+      quote: However, there is no benchmark to assess and compare their visual affordance
+        understanding capability.
+    - check: vision/segmentation is defined on images and the masks are on a laser scan's vertices,
+        the same misfit as scannet; logged as taxonomy/_failures/2026-11-28-scenefun3d-001 for the
+        deferred vision/3d-scene-understanding proposal, which now has three benchmarks (scannet,
+        scannetpp, scenefun3d).
+      field: domain
+    - check: The events are the OpenSUN3D rounds on the standing server (CVPR 2025 to ECCV 2026),
+        plus the CVPR 2024 grounding track, which ran on part of the data before the release on its
+        own EvalAI challenge (2262) and test subset. That first round could be an edition rather
+        than an event; it is kept as an event because no score from it carries over.
+      field: events
+      source: src-opensun3d-cvpr24-track2
+      quote: For this challenge track, we use part of the SceneFun3D dataset.
+    - check: The paper's dataset has 710 scenes (545, 80, 85) and the 0.1.0 release 315 (200, 30,
+        85); whether the 85 test scenes are the same in both, and whether 0.2.0 changed any counts,
+        is not stated. The paper's baseline scores are on its own split.
+      field: data.size
+      source: src-scenefun3d-docs-changelog
+      quote: Initial release Dataset includes 315 scenes (200 training scenes, 30 validation scenes,
+        85 test scenes)
+    - check: The changelog dates 0.2.0 to March 10, 2024, before 0.1.0 (October 10, 2024); the
+        README, the documentation's news list and the CVPR 2025 page give March 10, 2025, which
+        versions uses.
+      field: versions
+      source: src-scenefun3d-docs-changelog
+      quote: 0.2.0 March 10, 2024
+    - check: Versions 0.1.0 and 0.2.0 are revisions (breaking false). 0.2.0 changed the submission
+        format and corrected a few annotation files, and no server scores existed on 0.1.0; if the
+        corrected files are test scenes, 0.2.0 is breaking.
+      field: versions
+      source: src-scenefun3d-docs-changelog
+      quote: Benchmark submission portal on EvalAI Updated benchmark instructions Changed submission
+        format to Run-Length Encoding (RLE) for improved efficiency.
+    - check: The ARKitScenes LICENSE is worded for "Apple Software" (personal, non-commercial);
+        whether it governs the scans SceneFun3D builds on, and so whether the data is effectively
+        non-commercial despite CC-BY-4.0 on the annotations, needs ARKitScenes' README or terms,
+        which were not read.
+      field: data.upstream_licences
+      source: src-github-arkitscenes-license
+      quote: Apple grants you a personal, non-commercial, non-exclusive license
+    - check: contamination_risk medium rests on the test scenes being ARKitScenes' public validation
+        scenes and on multi-dataset pretraining by entrants. Whether the pretraining sets used by
+        the Volt-based entries include ARKitScenes' validation scenes is not stated in the sources
+        read; low is the alternative if they do not.
+      field: data.contamination_risk
+      source: src-cvf-scenefun3d-pdf
+      quote: Since the test set of ARKitScenes is not publicly available, we use the scenes in its
+        validation set as our test set.
+    - check: Independence. ETH Zurich, the authors' institution, is among the OpenSUN3D organisers'
+        affiliations, the boards show no affiliations, and Huawei supports the ECCV 2026 workshop;
+        no flag beyond the private test set is set. A reviewer may check whether any ranked team is
+        the maintainers' own or a sponsor's, and who paid the ICCV 2025 prizes.
+      field: governance.independence_flags
+      source: src-opensun3d-eccv2026
+      quote: Proudly supported by Huawei
+    - check: maintainer_type academic-lab against conference-workshop. The rounds are OpenSUN3D
+        workshop challenges, but the server is the dataset authors' own, with tasks and test set
+        fixed between rounds.
+      field: governance.maintainer_type
+      source: src-evalai-scenefun3d-2466
+      quote: '"title":"SceneFun3D Benchmark Challenge"'
+    - check: Motion estimation, the paper's third task, is not a subset because the server has no
+        board for it ("Coming soon" in the documentation); add it when a board appears.
+      field: subsets
+      source: src-cvf-scenefun3d-pdf
+      quote: We leverage the SceneFun3D dataset to introduce benchmarks for the novel tasks of
+        functionality segmentation, task-driven affordance grounding and 3D motion estimation.
+    - check: activity is leaderboard-live-no-round as of 2026-11-28. Re-check the OpenSUN3D site in
+        early 2027 for a CVPR 2027 round (round-scheduled once dated, accepting-submissions while
+        open).
+      field: activity
+      source: src-evalai-scenefun3d-2466
+      quote: '"start_date":"2025-02-09T00:00:00Z","end_date":"2099-12-31T23:59:59Z"'
+  personal_data_excluded:
+    - source: src-cvf-scenefun3d-pdf
+      what: the author block, the acknowledgements' names and cited authors' names
+    - source: src-scenefun3d-docs-changelog
+      what: contributors' personal GitHub handles in the thanks
+    - source: src-evalai-scenefun3d-2466
+      what: the challenge creator's personal EvalAI account name
+    - source: src-evalai-scenefun3d-2466-leaderboard-task1
+      what: participant team names, some of them personal handles
+    - source: src-opensun3d-cvpr24-track2
+      what: an organiser's personal e-mail address in the contact link
+    - source: src-opensun3d-cvpr25
+      what: speakers' and organisers' names
+    - source: src-opensun3d-iccv25
+      what: speakers' and organisers' names
+    - source: src-opensun3d-cvpr26
+      what: speakers', organisers' and challenge winners' names
+    - source: src-opensun3d-eccv2026
+      what: speakers', organisers', paper authors' and challenge winners' names, and an organiser's
+        e-mail address
+    - source: src-arxiv-2610-37218-v1
+      what: the author block, the e-mail addresses and the title-page footnotes naming authors
