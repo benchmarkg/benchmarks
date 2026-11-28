@@ -1,0 +1,565 @@
+# data/benchmarks/medicine-health/topbrain.yaml
+#
+# P1-S12 sweep follow-up: a new entry from the 2026-11-16 medicine-health sweep's new-candidate finding.
+# Filled from medRxiv's JSON details record of the challenge preprint (doi 10.64898/2026.05.28.26354312; its page on
+# www.medrxiv.org answered HTTP 429, so only the record's abstract was read); the TopBrain 2025 home, Data,
+# Assessment, Participation Rules and Organizers pages on topbrain2025.grand-challenge.org and the TopBrain 2026
+# (version 2) home and Assessment pages on topbrain2026.grand-challenge.org, scripts and styles stripped; Zenodo's
+# record of the data release, v3 (21972006); the evaluation-metrics repository's README at commit 7d02e25
+# (2026-09-19); and the abstract page of a 2026 paper that tests on the TopBrain dataset (arXiv 2602.00391). The
+# leaderboards, which show participants' user names, the collaborating TopAneu challenge's pages beyond its home page
+# (opened for discovery only), the TopCoW papers and Grand Challenge's API, which its robots.txt disallows, were not
+# read. Every quote below is checked by the quote-substring validator against those Sources' committed extracts.
+
+id: topbrain
+name: TopBrain
+aliases:
+  - TopBrain 2025
+  - TopBrain2025
+  - TopBrain 2026
+  - TopBrain2026
+  - TopBrain version 2
+  - TopBrain Segmentation Challenge for Whole Brain Vessel Anatomy
+  - TopBrain Segmentation Challenge Version 2
+tagline: Multiclass segmentation of 40+ landmark brain arteries and veins in CTA and MRA (MICCAI
+  2025; version 2 in 2026).
+description: >
+  A Grand Challenge segmentation benchmark from the team behind the TopCoW challenge, a consortium led
+  from
+  the University of Zurich, held with MICCAI 2025 and run again in 2026 as TopBrain version 2. Systems
+  label every voxel of a brain CT or MR angiogram with one of over 40 landmark vessel classes, arteries
+  and veins, extending TopCoW's Circle of Willis labels to the whole brain: CTA has 40 labels and MRA
+  42,
+  34 of them shared. The data are 90 annotated volumes from 45 TopCoW patients with both modalities; 50
+  training volumes (25 patients) are on Zenodo under open-use terms that need permission for commercial
+  use, and the 20 test patients come from TopCoW's hidden internal test set. Entrants submit containers
+  that Grand Challenge runs on one T4 GPU, with one submission per final test phase. The 2025 edition
+  ran
+  a CTA and an MRA track scored by six equally weighted class-averaged metrics (Dice, clDice,
+  connected-component error, HD95, invalid-neighbour error and side-road vessel detection F1); fifteen
+  teams submitted, and the best, built on nnU-Net, reached about 80% Dice. Version 2 merges the
+  modalities into one track, adds six contamination metrics, two infraclinoid classes and a 36-class
+  track (TA36) shared with the TopAneu aneurysm challenge, and schedules tasks for veins and stenosis
+  from October to December 2026.
+self_description:
+  source: src-medrxiv-api-2026-05-28-26354312
+  quote: We present the TopBrain 2025 Challenge, the first benchmark for fine-grained multi-class
+    segmentation of the whole brain vasculature in both computed tomography angiography (CTA) and
+    magnetic resonance angiography (MRA).
+paper:
+  title: TopBrain Segmentation Challenge for Whole Brain Vessel Anatomy
+  doi: 10.64898/2026.05.28.26354312
+  version_read: null
+  source: src-medrxiv-api-2026-05-28-26354312
+paper_note: The medRxiv preprint (v1, 2026-05-30; no journal version in the record). Only the API
+  record's abstract was read; the preprint's page answered HTTP 429.
+released: 2025-07-30
+released_note: The first batch of training data; the second followed on 2025-08-14.
+released_source: src-gc-topbrain2025-home
+released_quote: 'Release of batch-1 of training data: July 30, 2025'
+release_venue: MICCAI 2025 (with the SWITCH workshop, 23 September 2025); version 2 in 2026
+
+# --- Taxonomy --------------------------------------------------------------------------------
+
+domain:
+  primary: medicine-health/medical-imaging-segmentation
+  secondary:
+    - vision/segmentation
+domain_basis:
+  reason: Systems delineate named vessel anatomies (arteries, veins, sinuses) in clinical CT and MR
+    angiograms and are scored as masks against reference annotations, which the leaf's inclusion
+    test takes although Dice and HD95 are vision metrics; vision/segmentation is secondary, as for
+    kits.
+  source: src-gc-topbrain2025-home
+  quote: The task is to segment 40+ vessel classes on a CTA or MRA scan.
+domain_considered_and_rejected:
+  - term: vision/medical-imaging-cv
+    reason: The challenge proposes topology-aware metrics, but its targets are clinically defined
+      vessel segments under a unified neuroanatomical scheme, which the term's exclusion test sends
+      to medicine-health.
+  - term: medicine-health/medical-imaging-diagnostic
+    reason: No finding or diagnosis is scored; the side-road vessel F1 scores whether a vessel class
+      is present in the mask, not a clinical finding. The stenosis tasks announced for late 2026
+      might be diagnostic, but their scoring was not read (review_checks).
+capability:
+  - perception
+capability_basis:
+  perception:
+    reason: The input is one angiogram and the score measures which vessel classes the predicted
+      mask recovers, where, and with what topology.
+    source: src-gc-topbrain2025-assessment
+    quote: Six evaluation metrics with equal weights for the multiclass segmentation task
+capability_considered_and_rejected:
+  - term: spatial-reasoning
+    reason: The invalid-neighbour error checks the anatomical adjacency of predicted classes, but it
+      scores the mask's plausibility; no item poses a spatial question.
+  - term: distribution-shift-generalization
+    reason: Training and test patients come from the same TopCoW data, and no test condition is
+      drawn from another site or device in the sources read.
+
+evaluation_method:
+  - domain-metric
+  - classification-metric
+  - composite
+evaluation_method_basis:
+  reason: Class-averaged Dice, clDice, HD95, the connected-component and invalid-neighbour errors
+    and (in 2026) the contamination metrics are segmentation metrics; the side-road vessel F1 is a
+    general detection statistic. The metrics are combined with equal weights (six in 2025, twelve in
+    2026), which is a combination of sub-scores from different methods (composite).
+  source: src-gc-topbrain2026-assessment
+  quote: Seven categories of evaluation metrics, in total 12 metrics with equal weights, for the
+    whole brain anatomical vessel segmentation task
+evaluation_method_considered_and_rejected:
+  - term: entrant-relative-ranking
+    reason: The pages read say the metrics have equal weights but not whether they are combined as
+      scores or as ranks against the other entrants; the summary paper's ranking passage was not
+      read (review_checks).
+  - term: human-expert-eval
+    reason: No expert judges a submission; the scoring is automatic against the reference masks.
+designed_for_subjects:
+  - domain-specialist-model
+designed_for_subjects_basis:
+  reason: Entrants are segmentation networks trained on the challenge's annotated angiograms for a
+    clinically defined task, which task-specific-supervised-model's exclusion test sends here.
+  source: src-medrxiv-api-2026-05-28-26354312
+  quote: The top-performing teams built on nnUNet with principled system design choices, achieving
+    around 80% Dice scores
+as_used:
+  - protocol: An external test set. A model trained on another dataset (dynamic 4D-CTA scans) is
+      scored on the TopBrain dataset by mean Dice per vascular region, with nothing submitted to the
+      challenge.
+    split: the TopBrain dataset's public volumes (which ones is not stated in the abstract)
+    source: src-arxiv-2602-00391
+    quote: a nnUNet model trained on our dataset can achieve significantly better segmentations
+      across all vascular regions, with an average mDC of 0.846 for arteries and 0.957 for veins in
+      the TopBrain dataset
+    note: arXiv 2602.00391 (January 2026, v3 February 2026).
+
+lifecycle: active
+lifecycle_basis:
+  reason: The challenge runs its second version in 2026, and a 2026 paper uses the TopBrain dataset
+    as a test set.
+  source: src-arxiv-2602-00391
+  quote: a nnUNet model trained on our dataset can achieve significantly better segmentations across
+    all vascular regions, with an average mDC of 0.846 for arteries and 0.957 for veins in the
+    TopBrain dataset
+activity: accepting-submissions
+activity_note: Version 2's home page (last updated 2026-09-20) schedules the veins and stenosis
+  tasks for October to the end of December 2026, and the site lists validation and final-test boards
+  for the V2 and TA36 tracks. The boards themselves were not opened, so which phase is open on
+  2026-11-28 was not seen; the sweep's listing record gave the final test phase an opening date of
+  2026-12-11, which no page read states.
+activity_basis:
+  reason: The 2026 round's scheduled window includes today.
+  source: src-gc-topbrain2026-home
+  quote: The tasks for veins and stenosis will take place from October through the end of December
+    2026.
+
+# --- Admissibility (04 S5; 00 S6 A5) ---------------------------------------------------------
+
+learned_entrant_evidence:
+  - system: The top TopBrain 2025 entries, nnU-Net-based segmentation networks submitted as
+      containers
+    source: src-medrxiv-api-2026-05-28-26354312
+    observed_on: 2026-11-28
+    quote: The top-performing teams built on nnUNet with principled system design choices, achieving
+      around 80% Dice scores
+  - system: An nnU-Net trained on dynamic 4D-CTA annotations and tested on the TopBrain dataset
+    source: src-arxiv-2602-00391
+    observed_on: 2026-11-28
+    quote: a nnUNet model trained on our dataset can achieve significantly better segmentations
+      across all vascular regions, with an average mDC of 0.846 for arteries and 0.957 for veins in
+      the TopBrain dataset
+evaluation_target: learned-system
+execution_mode: automated
+ground_truth_source: held-out-labels
+ground_truth_source_note: Voxel annotations under the challenge's unified vessel scheme; who drew
+  them is in the preprint's full text, which was not read. The test labels stay with the organisers.
+reproducible_by_third_party: false
+reproducible_by_third_party_basis:
+  reason: The test patients' images and labels were never released, and containers run on the
+    platform, so only the organisers can produce a test score.
+  source: src-gc-topbrain2025-data
+  quote: 'Test set: 20 patients (from the hidden TopCoW internal test set, not released to public)'
+
+task:
+  exists: true
+  input:
+    - one brain angiogram, CTA or MRA (single modality per case), as an image the container reads
+  output: A multiclass segmentation mask with one TopBrain vessel label per voxel (40 CTA or 42 MRA
+    classes in 2025; the version 2 label set, or the 36-class TA36 set, in 2026).
+  scoring: Six class-averaged metrics with equal weights in 2025 (Dice, clDice, error on the number
+    of connected components, HD95, error on the number of invalid neighbours, F1 for detecting
+    side-road vessels); in 2026 twelve, adding six contamination metrics.
+  tests_hidden_from_system: true
+  source: src-gc-topbrain2025-assessment
+  quote: Six evaluation metrics with equal weights for the multiclass segmentation task
+
+# --- Data ------------------------------------------------------------------------------------
+
+data:
+  access: private-test-server
+  access_note: The 50 training volumes and their labels download from Zenodo without an account,
+    agreeing to the terms by downloading. The 20 test patients' images and labels are kept by the
+    organisers; containers run on Grand Challenge, and the validation phase scores training images
+    chosen to test resource limits.
+  access_basis:
+    reason: The test images themselves, not only their labels, are withheld and come from TopCoW's
+      hidden internal test set.
+    source: src-gc-topbrain2025-data
+    quote: 'Test set: 20 patients (from the hidden TopCoW internal test set, not released to public)'
+  refresh: versioned-releases
+  refresh_note: Version 2 keeps the 2025 training data and adds labels to it under a labelled
+    version (v1 and v2 label folders), and its TA36 track scores the hidden TopBrain test set; no
+    new test patients are stated (review_checks).
+  refresh_source: src-gc-topbrain2026-home
+  refresh_quote: 'Task: Predict TopAneu 36-class vessel segmentation (TA36) on the hidden annotated TopBrain
+    test set.'
+  data_provenance:
+    - real-world-instrument
+  data_provenance_note: CT and MR angiograms of TopCoW patients with both modalities, re-annotated
+    from TopCoW's Circle of Willis labels to the whole brain. Who annotated them is in the
+    preprint's full text, which was not read, so expert-authored is not recorded.
+  data_provenance_source: src-gc-topbrain2025-data
+  data_provenance_quote: Training and test cases are from the TopCoW dataset that had a MRA and CTA
+    joint-modality pair for each patient.
+  contamination_risk: low
+  contamination_risk_note: The test patients' images have never been public (they come from TopCoW's
+    hidden internal test set), and inference runs on the platform. The training patients' images are
+    TopCoW's public ones, which is not a route to the test set.
+  contamination_evidence:
+    - source: src-gc-topbrain2025-data
+      stance: against
+      quote: 'Test set: 20 patients (from the hidden TopCoW internal test set, not released to public)'
+  ceiling_anchor_type: theoretical-maximum
+  ceiling_anchor_type_note: Dice, clDice and F1 are bounded at 1 and the error and contamination
+    counts at 0; HD95 has no upper bound. No inter-rater agreement was read.
+  dataset_licence: opendata.swiss terms "Open use. Must provide the source. Use for commercial
+    purposes requires permission of the data owner."
+  dataset_licence_note: The same terms on the 2025 Data page and the Zenodo record; a License.txt in
+    the archive was not opened.
+  dataset_licence_source: src-zenodo-21972006
+  dataset_licence_quote: Open use. Must provide the source. Use for commercial purposes requires
+    permission of the data owner.
+  size:
+    - count: 90
+      unit: annotated volumes (50 training, publicly released; 40 test)
+      subset: TopBrain 2025
+      source: src-medrxiv-api-2026-05-28-26354312
+      quote: introducing a dataset of 90 annotated volumes across 48 landmark vessel classes
+        spanning arterial and venous systems, of which 50 training volumes are publicly released
+    - count: 25
+      unit: training patients (a CTA and an MRA each)
+      subset: TopBrain 2025 training
+      source: src-gc-topbrain2025-data
+      quote: 'Training set: 25 patients (both images and annotations released)'
+    - count: 20
+      unit: test patients
+      subset: TopBrain 2025 test
+      source: src-gc-topbrain2025-data
+      quote: 'Test set: 20 patients (from the hidden TopCoW internal test set, not released to public)'
+    - count: 48
+      unit: landmark vessel classes over the two modalities
+      subset: TopBrain 2025
+      source: src-medrxiv-api-2026-05-28-26354312
+      quote: introducing a dataset of 90 annotated volumes across 48 landmark vessel classes
+        spanning arterial and venous systems, of which 50 training volumes are publicly released
+  size_note: The 40 test volumes are inferred from the 90 annotated and 50 training volumes and the
+    20 test patients with both modalities.
+  submission_limit:
+    max_submissions: 1
+    period_days: 0
+    per: team, per final test phase (2025); validation phases take a daily limit
+    source: src-gc-topbrain2025-rules
+  submission_limit_note: The 2026 limits were not read.
+  submission_limit_source: src-gc-topbrain2025-rules
+  submission_limit_quote: But final test phases only allow for one submission.
+
+# --- Governance ------------------------------------------------------------------------------
+
+governance:
+  maintainer: The TopBrain organisers, a consortium led from the University of Zurich (the team
+    behind the TopCoW challenge), with twelve partner institutions in Europe, the US and China
+  maintainer_basis:
+    reason: The 2025 Organizers page lists the University of Zurich first and twelve other
+      institutions, among them the German Cancer Research Center; the home page says the team ran
+      TopCoW. The repositories sit in the CoWBenchmark organisation account.
+    source: src-gc-topbrain2025-organizers
+    quote: University of Zurich (UZH), Switzerland
+  maintainer_type: consortium
+  maintainer_type_note: academic-lab was considered for the Zurich-led team, but the organisers span
+    thirteen institutions in seven countries.
+  submission_process:
+    - containerized-algorithm-submission
+    - held-out-server
+  submission_process_note: Teams submit Docker algorithms that run on Grand Challenge against the
+    hidden test set; the validation phase only checks that a container runs. Outside data are
+    allowed if disclosed. A questionnaire is the condition for co-authorship of the summary paper,
+    not for being scored.
+  submission_process_source: src-gc-topbrain2025-rules
+  submission_process_quote: for private test data during test phases (only one submission per phase)
+  independence_flags:
+    - flag: single-evaluator-private-test-set
+      source: src-gc-topbrain2025-data
+      quote: 'Test set: 20 patients (from the hidden TopCoW internal test set, not released to public)'
+  independence_flags_note: The organisers hold the test set and every score comes from the platform.
+    The rules let members of the organisers' research groups take part and appear on the leaderboard
+    without awards, and the 2025 award rule speaks of organiser teams; the leaderboards were not
+    read, so whether an organiser team entered or ranked is not shown and
+    maintainer-competes-on-own-benchmark is not set (review_checks). The TA36 baseline is the
+    organisers' own container, scored beside entrants. The challenge is funded by the Helmut Horten
+    Foundation.
+  independence_assessed: true
+  funding:
+    source: src-gc-topbrain2025-organizers
+    quote: The TopBrain challenge is supported by the Helmut Horten Foundation.
+  participation:
+    source: src-gc-topbrain2025-rules
+    quote: Members of the organizers' direct research groups can participate and their results can
+      be included in the publications and the leaderboard. However, they are not eligible for
+      awards.
+
+# --- Execution -------------------------------------------------------------------------------
+
+execution:
+  compute_tier: single-gpu
+  compute_tier_basis:
+    reason: Every official run is a container on Grand Challenge's inference setup of one T4 GPU,
+      with a time limit per image.
+    source: src-gc-topbrain2025-rules
+    quote: 1x NVIDIA T4 GPU with 16 GiB VRAM
+  reproducibility_tier: not-independently-reproducible
+  reproducibility_tier_basis:
+    reason: The official score needs the hidden test patients, which only the organisers hold.
+    source: src-gc-topbrain2025-data
+    quote: 'Test set: 20 patients (from the hidden TopCoW internal test set, not released to public)'
+  reproducibility_blockers:
+    - private-test-set
+  harness_availability: official-harness
+  harness: The topbrain25_eval package in CoWBenchmark/TopBrain_Eval_Metrics, which computes the
+    challenge metrics for the 2025 and 2026 editions
+  harness_note: Read, not run. The Assessment pages say the code used for the challenge evaluation
+    is synchronised to this repository.
+  harness_source: src-gc-topbrain2026-assessment
+  harness_quote: Whatever we use for the challenge evaluation will be released and synchronized to
+    the following repo in a transparent manner.
+  code_licence: null
+  code_licence_note: GitHub's licence metadata for the repository is empty and the README states
+    none (read 2026-11-28).
+  runnable_via:
+    - custom
+  maintainer_rerun_policy: unstated
+
+comparability:
+  # Beyond the fallback profile: which version and board (2025's CTA or MRA track, 2026's modality-agnostic V2
+  # track or its TA36 track, validation or final test), which label set (v1's 40 or 42 classes, v2's, or TA36's
+  # 36), and what the entrant was trained on (outside public and in-house data are allowed if disclosed).
+  material_extra:
+    - subset_used
+    - training_data_policy
+
+aggregation_policy: official-aggregate
+aggregation_policy_basis:
+  reason: The organisers combine the class-averaged metrics with equal weights (six in 2025, twelve
+    in 2026); no single metric is the headline.
+  source: src-gc-topbrain2026-assessment
+  quote: Seven categories of evaluation metrics, in total 12 metrics with equal weights, for the
+    whole brain anatomical vessel segmentation task
+
+liveness:
+  repo_last_commit: 2026-09-19
+  last_checked: 2026-11-28
+
+homepage: https://topbrain2026.grand-challenge.org/
+homepage_note: Version 2's site; the 2025 edition's is https://topbrain2025.grand-challenge.org/.
+repository: https://github.com/CoWBenchmark/TopBrain_Eval_Metrics
+dataset_url: https://zenodo.org/records/21972006
+leaderboard_url: null
+leaderboard_url_note: The leaderboards were not read; Grand Challenge leaderboards show
+  participants' user names.
+
+versions:
+  - version: v1
+    label: TopBrain 2025 (MICCAI 2025)
+    version_kind: revision
+    released: 2025-07-30
+    items: 90
+    changes: The first release, 25 training and 20 test patients from TopCoW with CTA and MRA, 40
+      CTA and 42 MRA vessel labels, two modality tracks and six equally weighted metrics; final test
+      phase 15-21 September 2025.
+    superseded_by: v2
+    frozen: true
+    sources:
+      - src-gc-topbrain2025-home
+      - src-gc-topbrain2025-data
+      - src-gc-topbrain2025-assessment
+      - src-medrxiv-api-2026-05-28-26354312
+  - version: v2
+    label: TopBrain version 2 (2026)
+    version_kind: revision
+    changes: The same training data relabelled under version 2 (two infraclinoid classes added, a
+      36-class TA36 set added in August 2026), one modality-agnostic track, twelve metrics with the
+      contamination metrics, the TA36 track on the hidden test set joint with TopAneu, and veins and
+      stenosis tasks for October to December 2026.
+    breaking: true
+    supersedes_version: v1
+    frozen: false
+    sources:
+      - src-gc-topbrain2026-home
+      - src-gc-topbrain2026-assessment
+      - src-zenodo-21972006
+
+subsets:
+  - id: topbrain#2025-cta
+    label: TopBrain 2025 CTA track
+    scored_separately: true
+    evidence:
+      - source: src-gc-topbrain2025-assessment
+        quote: There are two tracks for the multiclass segmentation task, one track for CTA modality
+          and one track for MRA modality.
+    notes: 40 classes, including six venous and sinus classes found only in CTA.
+  - id: topbrain#2025-mra
+    label: TopBrain 2025 MRA track
+    scored_separately: true
+    evidence:
+      - source: src-gc-topbrain2025-data
+        quote: CTA has 40 labels MRA has 42 labels CTA and MRA share 34 overlapping labels
+    notes: 42 classes, including eight external carotid classes found only in MRA.
+  - id: topbrain#v2-seg
+    label: TopBrain version 2 multiclass segmentation (CT and MR in one track)
+    scored_separately: true
+    evidence:
+      - source: src-gc-topbrain2026-assessment
+        quote: There is only 1 track for the multiclass segmentation task, for both CT and MR
+          modalities.
+    notes: Twelve equally weighted metrics.
+  - id: topbrain#ta36
+    label: TA36 track (36-class arteries, joint with TopAneu 2026)
+    scored_separately: true
+    evidence:
+      - source: src-gc-topbrain2026-home
+        quote: 'Task: Predict TopAneu 36-class vessel segmentation (TA36) on the hidden annotated TopBrain
+          test set.'
+      - source: src-zenodo-21972006
+        quote: Labels 1-34 retained from TopBrain v1 labels; in total 36 classes Unified labels for
+          both modalities (modality agnostic)
+    notes: Compared with the organisers' TopAneu vessel container as the baseline; the submission
+      phase aligned with TopAneu's final period.
+
+lineage:
+  role: root
+lineage_note: No lineage edge, because TopCoW is not catalogued. TopBrain is the same team's
+  successor to TopCoW (Circle of Willis segmentation, with its own papers), built on TopCoW's images
+  and inheriting its labels; under 04 S4 a separately named and cited challenge is its own
+  benchmark, so a TopCoW entry would take a lineage edge to this one. TopAneu 2026, an aneurysm
+  challenge whose vessel labels are TA36, is a separate benchmark too.
+
+tags:
+  - brain-vessels
+  - cerebrovascular
+  - cta
+  - mra
+  - segmentation
+  - topology
+  - challenge
+  - miccai
+
+# --- Curation --------------------------------------------------------------------------------
+
+curation:
+  added_by: agent (P1-S12 sweep follow-up)
+  added_on: 2026-11-28
+  last_verified: 2026-11-28
+  verification_status: ai-drafted-unverified
+  sources:
+    - src-medrxiv-api-2026-05-28-26354312
+    - src-gc-topbrain2025-home
+    - src-gc-topbrain2025-data
+    - src-gc-topbrain2025-assessment
+    - src-gc-topbrain2025-rules
+    - src-gc-topbrain2025-organizers
+    - src-gc-topbrain2026-home
+    - src-gc-topbrain2026-assessment
+    - src-zenodo-21972006
+    - src-github-topbrain-eval-metrics-readme
+    - src-arxiv-2602-00391
+  sources_note: >
+    medRxiv's API record and Zenodo's record (DOIs, not archived) read with windows that leave the
+    authors and contacts out; the abstract page of arXiv 2602.00391 (a DOI) for current use. Six Grand
+    Challenge pages are withheld from archiving because their citations, reading lists or organiser lists
+    name people, and so is the 2025 Participation Rules page, whose navigation carries an organiser's
+    personal address; the evaluation README (an organisation account) is archived.
+  confidence: medium
+  review_checks:
+    - check: One benchmark with two versions. Version 2 is recorded as a revision of the 2025 items,
+        because it relabels the same training data and its TA36 track scores the hidden TopBrain
+        test set; the site calls it a new edition, and if the V2 board or the veins and stenosis
+        tasks bring new test patients, edition is the right kind and refresh becomes
+        periodic-recompetition.
+      field: versions
+      source: src-gc-topbrain2026-home
+      quote: The 36-class vessel anatomy used by TopAneu consists of two infraclinoid vessel classes
+        introduced in the new edition, together with the 34 common artery labels used for both CTA
+        and MRA in the 2025 edition.
+    - check: activity accepting-submissions rests on the home page's October-to-December 2026
+        window; the boards were not opened, and the sweep's record of a final test phase opening on
+        2026-12-11 is not on any page read. Re-check after 2026-12-31, when the round should have
+        closed (results-pending, then between-rounds or leaderboard-live-no-round).
+      field: activity
+      source: src-gc-topbrain2026-home
+      quote: The tasks for veins and stenosis will take place from October through the end of
+        December 2026.
+    - check: The veins and stenosis tasks of late 2026 are announced in one sentence; their data,
+        output and metrics were not found. A stenosis task scored as a finding would add
+        medical-imaging-diagnostic as a secondary, or a subset with a domain_override.
+      field: domain
+      specialist: true
+    - check: maintainer-competes-on-own-benchmark is not set. The rules let organisers' research
+        groups compete without awards, and the 2025 award rule excludes organiser teams, which
+        implies some took part; twelve institutions co-organise, and the top entries built on
+        nnU-Net. Whether an organiser team entered or ranked needs the leaderboard or the paper,
+        neither read; the TA36 baseline is the organisers' own container.
+      field: governance.independence_flags
+      source: src-gc-topbrain2025-rules
+      quote: Top 3 teams (excluding the organizer teams) from each of the two tracks will be
+        publicly named
+    - check: entrant-relative-ranking is not tagged. The pages give equal weights to the metrics but
+        not whether they are averaged as values or as ranks; the summary paper's full text, which
+        would say, answered HTTP 429.
+      field: evaluation_method
+    - check: data_provenance lacks expert-authored, and ground_truth_source_note leaves the
+        annotators unnamed, because the preprint's methods were not read; TopCoW's annotation
+        protocol is the likely source.
+      field: data.data_provenance
+    - check: The 2026 version's training data on Zenodo are the 2025 patients with added labels; the
+        test-set counts for 2026 and its submission limits were not stated on the pages read.
+      field: data.size
+    - check: The as_used row reads arXiv 2602.00391's abstract only; which TopBrain volumes it
+        tested on (the public training set, presumably) is in its full text.
+      field: as_used
+  unreachable:
+    - url: https://www.medrxiv.org/content/10.64898/2026.05.28.26354312v1
+      http_status: 429
+      consequence: The preprint's full text was not read (Cloudflare error 1015, rate-limited); the
+        abstract and dates come from medRxiv's API record, and the annotation protocol and ranking
+        method stay unread.
+  personal_data_excluded:
+    - source: src-medrxiv-api-2026-05-28-26354312
+      what: The author list and the corresponding author's name and institution fields.
+    - source: src-gc-topbrain2026-home
+      what: The preprint citation's author names and an organiser's e-mail address in a mailto link.
+    - source: src-gc-topbrain2026-assessment
+      what: The Further Readings entry's author names.
+    - source: src-gc-topbrain2025-home
+      what: The citations' author names.
+    - source: src-gc-topbrain2025-data
+      what: The TopCoW BibTeX entry's author list.
+    - source: src-gc-topbrain2025-assessment
+      what: The Further Readings' author names.
+    - source: src-gc-topbrain2025-organizers
+      what: Every organiser's name and two organisers' e-mail addresses; the extract keeps only two
+        institution lines and the funding line.
+    - source: src-zenodo-21972006
+      what: The citations' author names and the two contacts' names and e-mail addresses.
+    - source: src-arxiv-2602-00391
+      what: The author list and the submitter line.
