@@ -2,11 +2,11 @@
 
 # Review packet: Vision
 
-`vision` · 22 published entries · 16 subdomains · data as of 2026-11-18 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`vision` · 32 published entries · 16 subdomains · data as of 2026-11-28 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
-Everything below is generated from the catalogue's files. Verification status of the family's 22 entries: 22 `ai-drafted-unverified`. No reviewer has signed this family off yet (`reviewer_signoff: none`), so every entry in it is badged `curation_confidence: unreviewed` and no gap is asserted in its row (14-roadmap.md Phase 1, "The honest gate").
+Everything below is generated from the catalogue's files. Verification status of the family's 32 entries: 32 `ai-drafted-unverified`. No reviewer has signed this family off yet (`reviewer_signoff: none`), so every entry in it is badged `curation_confidence: unreviewed` and no gap is asserted in its row (14-roadmap.md Phase 1, "The honest gate").
 
 How to read an entry: each evidenced field shows its value, the curator's reason where one was given, the verbatim quote it rests on and the Source it is quoted from (S1, S2, ... in the entry's Sources table, with the URL and the archived copy). Code has checked that every quote is an exact substring of the stored extract of its Source; whether the quote supports the value is what a reviewer judges. Text that may name a person is not reproduced here (\[withheld: it may name a person; see the entry file\]); the entry file has it.
 
@@ -22,20 +22,20 @@ How to read an entry: each evidenced field shows its value, the curator's reason
 | # | Subdomain | Definition | Entries (primary + secondary) | Page |
 | ---: | --- | --- | --- | --- |
 | 1 | `classification`<br>Classification | Assigning a whole image to one or more categories. | 1 + 12 | has benchmarks |
-| 2 | `detection`<br>Detection | Localising and labelling individual object instances within an image. | 1 + 12 | has benchmarks |
-| 3 | `segmentation`<br>Segmentation | Assigning a category label to every pixel or region of an image. | 4 + 18 | has benchmarks |
-| 4 | `video-understanding`<br>Video understanding | Recognising actions, events or content across the temporal extent of a video. | 2 + 4 | has benchmarks |
-| 5 | `3d-reconstruction`<br>3D reconstruction | Recovering the three-dimensional geometry of a scene or object from images. | 1 + 1 | has benchmarks |
-| 6 | `novel-view-synthesis`<br>Novel view synthesis | Rendering an unobserved viewpoint of a scene from a set of observed views, scored on the rendered image. | 1 + 0 | has benchmarks |
+| 2 | `detection`<br>Detection | Localising and labelling individual object instances within an image. | 2 + 16 | has benchmarks |
+| 3 | `segmentation`<br>Segmentation | Assigning a category label to every pixel or region of an image. | 6 + 21 | has benchmarks |
+| 4 | `video-understanding`<br>Video understanding | Recognising actions, events or content across the temporal extent of a video. | 4 + 5 | has benchmarks |
+| 5 | `3d-reconstruction`<br>3D reconstruction | Recovering the three-dimensional geometry of a scene or object from images. | 2 + 1 | has benchmarks |
+| 6 | `novel-view-synthesis`<br>Novel view synthesis | Rendering an unobserved viewpoint of a scene from a set of observed views, scored on the rendered image. | 2 + 1 | has benchmarks |
 | 7 | `multi-view-stereo`<br>Multi-view stereo | Recovering dense geometry specifically by matching pixels across multiple calibrated views. | 1 + 1 | has benchmarks |
-| 8 | `image-matching-correspondence`<br>Image matching correspondence | Finding corresponding points between two or more images of the same scene. | 2 + 3 | has benchmarks |
-| 9 | `image-restoration-enhancement`<br>Image restoration enhancement | Recovering a degraded image, scored against a reference copy of the undegraded original. | 1 + 3 | has benchmarks |
-| 10 | `depth-geometry`<br>Depth geometry | Estimating per-pixel depth or surface orientation from one or more images. | 2 + 3 | has benchmarks |
-| 11 | `driving-perception-3d`<br>3D driving perception | Perceiving the three-dimensional road scene from vehicle-mounted sensors. | 1 + 2 | has benchmarks |
+| 8 | `image-matching-correspondence`<br>Image matching correspondence | Finding corresponding points between two or more images of the same scene. | 2 + 4 | has benchmarks |
+| 9 | `image-restoration-enhancement`<br>Image restoration enhancement | Recovering a degraded image, scored against a reference copy of the undegraded original. | 2 + 3 | has benchmarks |
+| 10 | `depth-geometry`<br>Depth geometry | Estimating per-pixel depth or surface orientation from one or more images. | 2 + 4 | has benchmarks |
+| 11 | `driving-perception-3d`<br>3D driving perception | Perceiving the three-dimensional road scene from vehicle-mounted sensors. | 2 + 2 | has benchmarks |
 | 12 | `image-generation`<br>Image generation | Producing an image, scored on properties of the generated image itself. | 0 + 1 | has benchmarks |
-| 13 | `video-generation`<br>Video generation | Producing a video, scored on properties of the generated video itself. | 1 + 0 | has benchmarks |
-| 14 | `document-understanding`<br>Document understanding | Extracting structure and content from document images such as forms, tables and reports. | 1 + 2 | has benchmarks |
-| 15 | `ocr-handwriting`<br>OCR and handwriting | Transcribing printed or handwritten text in images into character sequences. | 2 + 2 | has benchmarks |
+| 13 | `video-generation`<br>Video generation | Producing a video, scored on properties of the generated video itself. | 1 + 1 | has benchmarks |
+| 14 | `document-understanding`<br>Document understanding | Extracting structure and content from document images such as forms, tables and reports. | 1 + 3 | has benchmarks |
+| 15 | `ocr-handwriting`<br>OCR and handwriting | Transcribing printed or handwritten text in images into character sequences. | 3 + 2 | has benchmarks |
 | 16 | `medical-imaging-cv`<br>Medical imaging (computer vision) | Computer-vision methods evaluated on medical images, where the benchmark's claim is the method rather than a clinical task. | 1 + 1 | has benchmarks |
 
 Your answer:
@@ -52,203 +52,233 @@ Your answer:
 
 How these were chosen, the same way every time: only fully classified entries (a primary domain, at least one capability, evaluation method and intended subject, a lifecycle, a data access and a reproducibility tier set), taken in rounds of one per primary subdomain so that they cover as many subdomains as possible, and within a round the entries with the most quoted evidence first (ties by id); then listed in subdomain order. An entry that is not fully classified is used only when fewer than ten are, and says what it lacks.
 
-Not in this packet (12): `cityscapes`, `coco`, `davis-vos`, `dl3dv`, `iam-handwriting`, `icdar2015-incidental-scene-text`, `image-matching-challenge`, `motchallenge`, `nyu-depth`, `scannet`, `tanks-and-temples`, `vbench`. `python scripts/review_packet.py --family vision --all` renders every entry.
+Not in this packet (22): `cityscapes`, `coco`, `davis-vos`, `dl3dv`, `iam-handwriting`, `icdar2015-incidental-scene-text`, `image-matching-challenge`, `imagenet`, `kinetics`, `lovif`, `mose`, `motchallenge`, `mpi-sintel`, `nyu-depth`, `omnidocbench`, `scannet`, `scenefun3d`, `syn4d`, `tanks-and-temples`, `tumtraf-v2x`, `vbench`, `vot`. `python scripts/review_packet.py --family vision --all` renders every entry.
 
 | # | Entry | Primary subdomain | Evidenced fields | Open review checks |
 | ---: | --- | --- | ---: | ---: |
-| 2.1 | [ImageNet](#21-imagenet-imagenet) | `classification` | 42 | 9 |
+| 2.1 | [BOP (Benchmark for 6D Object Pose Estimation)](#21-bop-benchmark-for-6d-object-pose-estimation-bop) | `detection` | 50 | 10 |
 | 2.2 | [ADE20K](#22-ade20k-ade20k) | `segmentation` | 49 | 12 |
-| 2.3 | [Kinetics](#23-kinetics-kinetics) | `video-understanding` | 53 | 10 |
-| 2.4 | [ETH3D](#24-eth3d-eth3d) | `multi-view-stereo` | 51 | 10 |
-| 2.5 | [MPI Sintel](#25-mpi-sintel-mpi-sintel) | `image-matching-correspondence` | 47 | 10 |
+| 2.3 | [AI City Challenge](#23-ai-city-challenge-ai-city-challenge) | `video-understanding` | 61 | 11 |
+| 2.4 | [ScanNet++](#24-scannet-scannetpp) | `novel-view-synthesis` | 51 | 9 |
+| 2.5 | [ETH3D](#25-eth3d-eth3d) | `multi-view-stereo` | 51 | 10 |
 | 2.6 | [NTIRE Challenges](#26-ntire-challenges-ntire) | `image-restoration-enhancement` | 91 | 11 |
 | 2.7 | [KITTI Vision Benchmark Suite](#27-kitti-vision-benchmark-suite-kitti) | `depth-geometry` | 61 | 10 |
 | 2.8 | [nuScenes](#28-nuscenes-nuscenes) | `driving-perception-3d` | 57 | 7 |
-| 2.9 | [OmniDocBench](#29-omnidocbench-omnidocbench) | `document-understanding` | 41 | 10 |
+| 2.9 | [MapText](#29-maptext-maptext) | `ocr-handwriting` | 51 | 10 |
 | 2.10 | [MedMNIST](#210-medmnist-medmnist) | `medical-imaging-cv` | 84 | 10 |
 
-### 2.1 ImageNet (imagenet)
+### 2.1 BOP (Benchmark for 6D Object Pose Estimation) (bop)
 
-`data/benchmarks/vision/imagenet.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-10-14
+`data/benchmarks/vision/bop.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-28 · last verified 2026-11-28
 
-*ILSVRC's 1,000-class image classification benchmark (ImageNet-1k), scored by top-1 and top-5 accuracy.*
+*6D pose of rigid objects in RGB-D images, with yearly challenges since 2017 and open boards ranked by average recall.*
 
-The ImageNet Large Scale Visual Recognition Challenge (ILSVRC) classification benchmark, run by the ImageNet team (Stanford, Princeton and collaborators) as a yearly challenge from 2010 to 2017. Its 2012 data, kept unchanged through 2017 and now called ImageNet-1k, is a 1,000-class subset of ImageNet: 1,281,167 training, 50,000 validation and 100,000 test photographs collected from Flickr and other search engines and labelled with the help of Amazon Mechanical Turk workers, one label per image. A system returns up to five class labels per image in descending order of confidence. From 2012 the challenge ranked by top-5 error, the share of images whose label is not among the five; top-1 error uses the first label alone. The test labels are withheld and scored by the maintainers' server at most twice a week, while the validation labels are released, and papers now report top-1 accuracy computed on their own (as\_used). One trained annotator's top-5 error on 1,500 test images was estimated at 5.1%. The same images carry a single-object localisation task (a subset here).
+A benchmark for estimating the 6D pose (3D rotation and translation) of rigid objects from images, created in 2017 and published at ECCV 2018. Each dataset gives 3D models of the objects, training images and real test images of cluttered scenes with ground-truth poses; at test time a method is given an image, and in the 6D localization task the identities and numbers of the visible object instances, and outputs a pose and confidence per instance. Poses are scored by three pose-error functions that treat indistinguishable (symmetric or occluded) poses as equivalent, VSD, MSSD and MSPD, as an average recall over thresholds, averaged over the seven BOP-Classic-Core datasets (AR\_C). The first release had eight datasets and scored one instance of one object per image; the 2019 challenge moved to any number of instances on seven core datasets, 2020 added photorealistic synthetic training images, 2022 added 2D detection and segmentation, 2023 objects unseen during training (onboarded from CAD models in five minutes on one GPU), 2024 6D detection, model-free onboarding from video and the AR/VR-oriented BOP-H3 datasets, and 2025 the multi-view BOP-Industrial datasets for bin picking. The online evaluation system holds the private test annotations and keeps its leaderboards open between challenges. The challenges are presented at the R6D workshops at ICCV and ECCV; the 2026 challenge moved to language-based 3D and 2D object grounding on a new benchmark, BOP-Refer.
 
 | Classification | |
 | --- | --- |
-| Primary domain | vision/classification |
-| Secondary domains | - |
+| Primary domain | vision/detection |
+| Secondary domains | vision/segmentation |
 | Capabilities | perception |
-| Evaluation methods | exact-match |
-| Designed for | task-specific-supervised-model |
+| Evaluation methods | domain-metric |
+| Designed for | task-specific-supervised-model, classical-algorithm |
 | Evaluation target · execution mode · ground truth | learned-system · automated · held-out-labels |
-| Lifecycle · activity | active · unknown |
+| Lifecycle · activity | active · leaderboard-live-no-round |
 | Data access · refresh · contamination risk | train-open-test-held-out · versioned-releases · medium |
 | Reproducibility tier · harness | not-independently-reproducible · official-harness |
 | Maintainer type · submission process | academic-lab · held-out-server |
-| Independence flags | funded-by-evaluated-party |
-| Licences: code · dataset | null · ImageNet terms of access: non-commercial research and educational use only |
-| Released | 2010-05-03 |
-| Links | homepage [www.image-net.org/](https://www.image-net.org/) · dataset [www.image-net.org/download.php](https://www.image-net.org/download.php) |
+| Independence flags | prize-sponsored-by-industry, single-evaluator-private-test-set |
+| Licences: code · dataset | MIT · mixed, per dataset (CC-BY-4.0, CC-BY-SA-4.0, CC-BY-NC-4.0, CC-BY-NC-SA-4.0, CC0-1.0, MIT) |
+| Released | 2018-08-24 |
+| Links | homepage [bop.felk.cvut.cz/home/](https://bop.felk.cvut.cz/home/) · repository github.com/\[personal account\]/bop\_toolkit (not linked: a personal account) · leaderboard [bop.felk.cvut.cz/leaderboards/](https://bop.felk.cvut.cz/leaderboards/) · dataset [bop.felk.cvut.cz/datasets/](https://bop.felk.cvut.cz/datasets/) |
 
 **Sources**
 
 | | Source | Type · publisher | URL | Archived copy |
 | --- | --- | --- | --- | --- |
-| S1 | `src-arxiv-1409-0575` | preprint · arXiv | [arxiv.org/abs/1409.0575](https://arxiv.org/abs/1409.0575) | none (not-required) |
-| S2 | `src-imagenet-ilsvrc2010` | documentation · Stanford Vision Lab, Stanford University, Princeton University | [www.image-net.org/challenges/LSVRC/2010/index.php](https://www.image-net.org/challenges/LSVRC/2010/index.php) | [capture 2026-10-14](https://web.archive.org/web/20261014093712/https://www.image-net.org/challenges/LSVRC/2010/index.php) |
-| S3 | `src-imagenet-ilsvrc2012` | documentation · Stanford Vision Lab, Stanford University, Princeton University | [www.image-net.org/challenges/LSVRC/2012/index.php](https://www.image-net.org/challenges/LSVRC/2012/index.php) | [capture 2026-10-03](https://web.archive.org/web/20261003033937/https://image-net.org/challenges/LSVRC/2012/index.php) |
-| S4 | `src-imagenet-ilsvrc2017` | documentation · Stanford Vision Lab, Stanford University, Princeton University | [www.image-net.org/challenges/LSVRC/2017/index.php](https://www.image-net.org/challenges/LSVRC/2017/index.php) | [capture 2026-10-14](https://web.archive.org/web/20261014093733/https://www.image-net.org/challenges/LSVRC/2017/index.php) |
-| S5 | `src-arxiv-1902-10811` | preprint · arXiv | [arxiv.org/abs/1902.10811](https://arxiv.org/abs/1902.10811) | none (not-required) |
-| S6 | `src-arxiv-1409-0575-v3` | preprint · arXiv | [arxiv.org/pdf/1409.0575v3](https://arxiv.org/pdf/1409.0575v3) | none (not-required) |
-| S7 | `src-arxiv-2602-08071-v1` | preprint · arXiv | [arxiv.org/pdf/2602.08071v1](https://arxiv.org/pdf/2602.08071v1) | none (not-required) |
-| S8 | `src-arxiv-2006-07159` | preprint · arXiv | [arxiv.org/abs/2006.07159](https://arxiv.org/abs/2006.07159) | none (not-required) |
-| S9 | `src-imagenet-download` | documentation · Stanford Vision Lab, Stanford University, Princeton University | [www.image-net.org/download.php](https://www.image-net.org/download.php) | [capture 2026-10-03](https://web.archive.org/web/20261003143600/https://www.image-net.org/download.php) |
-| S10 | `src-imagenet-lsvrc` | documentation · Stanford Vision Lab, Stanford University, Princeton University | [www.image-net.org/challenges/LSVRC/index.php](https://www.image-net.org/challenges/LSVRC/index.php) | [capture 2026-10-02](https://web.archive.org/web/20261002011141/https://www.image-net.org/challenges/LSVRC/index.php) |
-| S11 | `src-imagenet-about` | documentation · Stanford Vision Lab, Stanford University, Princeton University | [www.image-net.org/about.php](https://www.image-net.org/about.php) | [capture 2026-10-02](https://web.archive.org/web/20261002011134/https://www.image-net.org/about.php) |
-| S12 | `src-imagenet-update-2021` | documentation · Stanford Vision Lab, Stanford University, Princeton University | [www.image-net.org/update-mar-11-2021.php](https://www.image-net.org/update-mar-11-2021.php) | [capture 2026-10-04](https://web.archive.org/web/20261004020141/https://image-net.org/update-mar-11-2021.php) |
-| S13 | `src-imagenet-announcement-2015-06` | documentation · Stanford Vision Lab, Stanford University, Princeton University | [www.image-net.org/challenges/LSVRC/announcement-June-2-2015.php](https://www.image-net.org/challenges/LSVRC/announcement-June-2-2015.php) | [capture 2026-10-14](https://web.archive.org/web/20261014093550/https://www.image-net.org/challenges/LSVRC/announcement-June-2-2015.php) |
-| S14 | `src-hf-api-imagenet-1k` | dataset-card · Hugging Face | [huggingface.co/api/datasets/ILSVRC/imagenet-1k](https://huggingface.co/api/datasets/ILSVRC/imagenet-1k) | [capture 2026-10-14](https://web.archive.org/web/20261014093231/https://huggingface.co/api/datasets/ILSVRC/imagenet-1k) |
+| S1 | `src-arxiv-1808-08319-v1` | preprint · arXiv | [arxiv.org/pdf/1808.08319v1](https://arxiv.org/pdf/1808.08319v1) | none (not-required) |
+| S2 | `src-arxiv-1808-08319` | preprint · arXiv | [arxiv.org/abs/1808.08319](https://arxiv.org/abs/1808.08319) | none (not-required) |
+| S3 | `src-bop-home` | documentation · \[withheld: it may name a person; see the entry file\] | [bop.felk.cvut.cz/home/](https://bop.felk.cvut.cz/home/) | none (withheld) |
+| S4 | `src-bop-challenges` | documentation · \[withheld: it may name a person; see the entry file\] | [bop.felk.cvut.cz/challenges/](https://bop.felk.cvut.cz/challenges/) | none (withheld) |
+| S5 | `src-cmp-sixd-workshop-2026` | documentation · \[withheld: it may name a person; see the entry file\] | [cmp.felk.cvut.cz/sixd/workshop\_2026/](https://cmp.felk.cvut.cz/sixd/workshop_2026/) | none (withheld) |
+| S6 | `src-arxiv-2403-09799` | preprint · arXiv | [arxiv.org/abs/2403.09799](https://arxiv.org/abs/2403.09799) | none (not-required) |
+| S7 | `src-bop-tasks` | documentation · \[withheld: it may name a person; see the entry file\] | [bop.felk.cvut.cz/tasks/](https://bop.felk.cvut.cz/tasks/) | none (withheld) |
+| S8 | `src-arxiv-2009-07378` | preprint · arXiv | [arxiv.org/abs/2009.07378](https://arxiv.org/abs/2009.07378) | none (not-required) |
+| S9 | `src-arxiv-2611-34862` | preprint · arXiv | [arxiv.org/abs/2611.34862](https://arxiv.org/abs/2611.34862) | none (not-required) |
+| S10 | `src-arxiv-2601-06883` | preprint · arXiv | [arxiv.org/abs/2601.06883](https://arxiv.org/abs/2601.06883) | none (not-required) |
+| S11 | `src-bop-leaderboards` | leaderboard-page · \[withheld: it may name a person; see the entry file\] | [bop.felk.cvut.cz/leaderboards/](https://bop.felk.cvut.cz/leaderboards/) | none (withheld) |
+| S12 | `src-bop-challenge-2019` | documentation · \[withheld: it may name a person; see the entry file\] | [bop.felk.cvut.cz/challenges/bop-challenge-2019/](https://bop.felk.cvut.cz/challenges/bop-challenge-2019/) | none (withheld) |
+| S13 | `src-bop-challenge-sixd-2017` | documentation · \[withheld: it may name a person; see the entry file\] | [bop.felk.cvut.cz/challenges/sixd-challenge-2017/](https://bop.felk.cvut.cz/challenges/sixd-challenge-2017/) | [capture 2026-11-28](https://web.archive.org/web/20261128062354/https://bop.felk.cvut.cz/challenges/sixd-challenge-2017/) |
+| S14 | `src-arxiv-2504-02812-v4` | preprint · arXiv | [arxiv.org/pdf/2504.02812v4](https://arxiv.org/pdf/2504.02812v4) | none (not-required) |
+| S15 | `src-bop-datasets` | documentation · \[withheld: it may name a person; see the entry file\] | [bop.felk.cvut.cz/datasets/](https://bop.felk.cvut.cz/datasets/) | none (withheld) |
+| S16 | `src-github-bop-toolkit-readme` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/bop\_toolkit/cea62d651c7e395b2e1962b9749e4e89693c6ac4/README.md (not linked: a personal account) | none (withheld) |
+| S17 | `src-arxiv-2302-13075` | preprint · arXiv | [arxiv.org/abs/2302.13075](https://arxiv.org/abs/2302.13075) | none (not-required) |
+| S18 | `src-arxiv-2504-02812` | preprint · arXiv | [arxiv.org/abs/2504.02812](https://arxiv.org/abs/2504.02812) | none (not-required) |
 
-**Evidence** (42 quoted fields), by checklist area:
+**Evidence** (50 quoted fields), by checklist area:
 
-#### imagenet · Identity and id
+#### bop · Identity and id
 
-- `self_description` · [S1][imagenet-s1]
-  > The ImageNet Large Scale Visual Recognition Challenge is a benchmark in object category classification and detection on hundreds of object categories and millions of images.
-- `released` = 2010-05-03 · [S2][imagenet-s2]
-  > May 3, 2010: Training data, validation data and development kit are available for download!
-- `lineage.variants` = id imagenet-face-blurred; relation privacy variant with faces blurred, released by the maintainers in March 2021 · [S12][imagenet-s12]
-  > We first annotated faces in the images and then constructed a face-blurred version of ILSVRC.
-- `lineage.forks` = id imagenetv2; maintainer The ImageNetV2 authors (arXiv 1902.10811, 2019) · [S5][imagenet-s5]
-  > We build new test sets for the CIFAR-10 and ImageNet datasets.
-- `lineage.forks` = id imagenet-real; maintainer The authors of Are we done with ImageNet? (arXiv 2006.07159, 2020) · [S8][imagenet-s8]
-  > We therefore develop a significantly more robust procedure for collecting human annotations of the ImageNet validation set.
+- `self_description` · [S1][bop-s1]
+  > We propose a benchmark for 6D pose estimation of a rigid object from a single RGB-D input image.
+- `released` = 2018-08-24 · [S2][bop-s2]
+  > Submitted on 24 Aug 2018
 
-#### imagenet · Domain and capabilities
+#### bop · Domain and capabilities
 
-- `domain` = primary vision/classification · [S3][imagenet-s3]
-  - why: The headline task assigns each whole photograph to classes from a fixed set of 1,000, scored against its one ground-truth label.
-  > Task 1: Classification For each image, algorithms will produce a list of at most 5 object categories in the descending order of confidence.
-- `capability` = perception · [S3][imagenet-s3]
-  - why: The input is a photograph and the score is whether the object class recovered from it matches the label.
-  > The general goal is to identify the main objects present in images.
-- `evaluation_method` = exact-match · [S6][imagenet-s6]
-  - why: Each image has one ground-truth label, and a prediction is right or wrong. Top-1 asks whether the first label equals it and top-5 whether any of five does, and the score is the mean over images. Since 2012 there is no partial credit; the hierarchical cost of 2010 and 2011 was dropped.
-  > Thus, since ILSVRC2012 we have been exclusively using the top-5 metric which is the simplest and most suitable to the dataset
-- `designed_for_subjects` = task-specific-supervised-model · [S6][imagenet-s6]
-  - why: Entrants are classifiers trained on the benchmark's own training split and run on the test images as trained, from pipelines of hand-designed features and linear classifiers to the convolutional networks that won from 2012.
-  > Participants train their algorithms using the training images and then automatically annotate the test images.
+- `domain` = primary vision/detection; secondary vision/segmentation · [S3][bop-s3]
+  - why: What is scored is where each object instance is in a test image, its 6D pose in the camera frame (or, in the 2D tasks, its box or mask), against ground-truth annotations; no language is consumed or scored, and no action is taken. No vision leaf names object pose estimation (logged with bench tag-gap, beside COCO's open record for human pose); detection, localising and labelling individual object instances within an image, is the nearest, and BOP's own tasks are named 6D localization and 6D detection, with 2D detection scored by COCO's AP. segmentation is secondary for the 2D segmentation tasks of 2022 and 2023.
+  > The goal of BOP is to capture the state of the art in 6DoF object pose estimation and related tasks such as 2D object detection and segmentation.
+- `capability` = perception · [S1][bop-s1]
+  - why: Every task scores what was recovered from the test images, object poses, boxes or masks, against ground-truth annotations.
+  > Pose error eVSD is calculated only over the visible part of the model surface and thus the indistinguishable poses are treated as equivalent.
+- `evaluation_method` = domain-metric · [S7][bop-s7]
+  - why: VSD, MSSD and MSPD are pose-error functions defined within the field, and the recall and AP built on them are pose-estimation measures with no meaning outside it.
+  > The fraction of annotated object instances for which a correct pose is estimated is referred to as Recall.
+- `designed_for_subjects` = task-specific-supervised-model, classical-algorithm · [S8][bop-s8]
+  - why: The entrants are pose-estimation pipelines trained on the provided real or synthetic images (or, for unseen objects, on other objects and onboarded at test time) and scored as trained. Point-pair-feature methods, which need no training, led the first release and were still competitive in 2020.
+  > Methods based on deep neural networks have finally caught up with methods based on point pair features
+- `secondary_axes` = latency · [S11][bop-s11]
+  - why: The boards report the average time per image, and the challenges give a Best Fast Method award for methods under one second per image.
+  > The reported time is the average time to generate predictions for all objects in a single image (averaged over the datasets).
 
 Considered and rejected:
 
-- `domain` not `vision/detection` · [S4][imagenet-s4]
-  - why: The challenge's object detection task (200 fully labelled classes, from 2013) and video detection task used their own data and are not covered here. Single-object localisation on the same images is a subset, with detection as its own primary domain.
-  > Object localization for 1000 categories. Object detection for 200 fully labeled categories. Object detection from video for 30 fully labeled categories.
-- `capability` not `distribution-shift-generalization` · [S5][imagenet-s5]
-  - why: The validation and test images were collected and labelled like the training images. Test sets built to shift that distribution, such as ImageNetV2, are benchmarks of their own (lineage).
-  > We build new test sets for the CIFAR-10 and ImageNet datasets.
+- `domain` not `robotics-embodiment/manipulation` · [S4][bop-s4]
+  - why: Robotic grasping and bin picking motivate the task and the BOP-Industrial datasets, but no body acts and nothing is scored on a physical outcome; the robotics-embodiment family's inclusion test needs a scored outcome produced by embodied action.
+  > In 2025, we are introducing a new BOP-Industrial group of datasets that are specifically focused on robotic bin picking.
+- `domain` not `multimodal/visual-grounding` · [S5][bop-s5]
+  - why: The 2026 challenge grounds natural-language referring expressions in images, but on BOP-Refer, a benchmark of its own (see lineage\_note); no BOP task through 2025 takes language.
+  > This year the BOP challenge focuses on monocular 3D (and 2D) object grounding.
+- `capability` not `distribution-shift-generalization` · [S6][bop-s6]
+  - why: The unseen-object tasks (since 2023) test on objects not seen in training, but the target objects themselves change and are onboarded before testing, which the term's exclusion sends away as a changed task; and transfer-learning needs the transfer reported as such, which the boards do not.
+  > the 2023 challenge introduced new variants of these tasks focused on objects unseen during training
+- `capability` not `sample-efficiency` · [S7][bop-s7]
+  - why: Onboarding is capped at five minutes on one GPU, a time and compute budget, not a budget of samples or interactions that the score is read at.
+  > spend up to 5 minutes of the wall-clock time on a single computer with up to one GPU
+- `designed_for_subjects` not `instruction-tuned-model` · [S9][bop-s9]
+  - why: The 2026 challenge's BOP-Refer evaluates vision-language models, but that is a separate benchmark; no BOP task through 2025 is posed to a prompted model.
+  > Our systematic evaluation of 17 frontier VLMs across the major proprietary and open-weight families
 
-#### imagenet · Task and evaluation
+#### bop · Task and evaluation
 
-- `learned_entrant_evidence` = system SuperVision (winner of ILSVRC2012) · [S6][imagenet-s6]
-  > They trained a large, deep convolutional neural network on RGB values, with 60 million parameters
-- `learned_entrant_evidence` = system ViT-5-Base · [S7][imagenet-s7]
-  > On standard ImageNet-1k classification, a base-sized ViT-5 achieves 84.2% top-1 accuracy
-- `reproducible_by_third_party` = true · [S9][imagenet-s9]
-  - why: Anyone who registers and accepts the terms of access can download the 2012 data and score a classifier on the validation set; test-set scores need the maintainers' server.
-  > This dataset spans 1000 object classes and contains 1,281,167 training images, 50,000 validation images and 100,000 test images.
-- `task` = exists true; input one photograph collected from Flickr or another search engine; output Up to five of the 1,000 class labels in descending order of confidence (and, in the localisation subset, a bounding box for each).; scoring Top-5 error, the share of images whose ground-truth label is not among the five, ranked the challenge from 2012; top-1 error uses the first label only, and accuracy is one minus the error. One ground-truth label per image. · [S3][imagenet-s3]
-  > Task 1: Classification For each image, algorithms will produce a list of at most 5 object categories in the descending order of confidence.
-- `execution.reproducibility_tier` = not-independently-reproducible · [S6][imagenet-s6]
-  - why: The design's headline is test-set error, which only the maintainers can compute because they hold the test labels. The validation-set figures papers report now can be computed by anyone with the data (as\_used).
-  > In 2010, the test annotations were later released publicly; since then the test annotation have been kept hidden.
-- `execution.harness` = The ILSVRC development kit's evaluation software · [S3][imagenet-s3]
-  > June 15 2012: Development kit (training and validation data plus evaluation software) to be made available.
-- `execution.submission_channel` · [S10][imagenet-s10]
-  > The evaluation server can be used to evaluate image classification results on the test set of ILSVRC 2012-2017.
+- `learned_entrant_evidence` = system CosyPose, the top method of the 2020 challenge · [S8][bop-s8]
+  > Strong data augmentation was identified as a key component of the top-performing CosyPose method
+- `learned_entrant_evidence` = system Co-op, a 2024 method for model-based 6D localization of unseen objects · [S14][bop-s14]
+  > A more practical 2024 method for this task is Co-op \[33\], which takes only 0.8 s per image
+- `reproducible_by_third_party` = true · [S14][bop-s14]
+  - why: Anyone can run a method on the released test images and submit to the open evaluation system, whose scripts are public in the BOP toolkit; scores on datasets with public test annotations can also be computed locally.
+  > Evaluation scripts used by the system are publicly available in the BOP toolkit.
+- `task` = exists true; input one test image (RGB-D, RGB or monochrome by dataset; several views in the BOP-Industrial multi-view setup) with its camera parameters, 6D localization, the identities and number of visible instances of each target object; 6D and 2D detection, nothing beyond the image, model-based tasks, the objects' 3D mesh models; model-free tasks (2024 on), reference videos of the objects for onboarding, training images, real or physically based renderings, of the target objects (seen-object tasks) or of other objects (unseen-object tasks); output A CSV file per dataset with a pose estimate (3x3 rotation, 3x1 translation) and a confidence per object instance, with the run time per image; boxes or masks with confidences in COCO JSON for the 2D tasks.; scoring Per dataset, AR\_D, the mean of the average recalls under VSD, MSSD and MSPD, for 6D localization, or AP over MSSD and MSPD for 6D detection; the ranking value is the mean over a group's datasets (AR\_C on BOP-Classic-Core). Only the BOP'19 test subsets are evaluated, and a method must use one set of hyper-parameters across all objects and datasets. · [S12][bop-s12]
+  > The challenge is on the task of 6D localization of a varying number of instances of a varying number of objects in a single RGB-D image (the ViVo task).
+- `execution.reproducibility_tier` = not-independently-reproducible · [S14][bop-s14]
+  - why: Scores on the datasets with private test annotations, which include two of the seven core datasets and all of BOP-H3 and BOP-Industrial, come only from the maintainers' server, so the headline AR\_C cannot be recomputed by anyone else; per-dataset scores on the public-annotation datasets can be.
+  > Ground-truth annotations are publicly available only for training and validation images, and also for test images from BOP-Classic datasets that do not have validation images.
+- `execution.harness` = The BOP toolkit (bop\_toolkit\_lib), whose scripts the evaluation server runs (eval\_bop19\_pose.py and eval\_bop24\_pose.py for poses, eval\_bop22\_coco.py for 2D detection and segmentation), with renderers for the pose-error functions · S16
+  > A Python toolkit of the BOP benchmark for 6D object pose estimation
+- `execution.submission_channel` · [S1][bop-s1]
+  > An online evaluation system at bop.felk.cvut.cz that allows for continuous submission of new results and provides up-to-date leaderboards.
+- `aggregation_policy` = official-aggregate · [S7][bop-s7]
+  - why: The tasks page defines the overall accuracy on the core datasets as the average of the per-dataset scores, and the awards require all seven.
+  > The overall accuracy on the core datasets is measured by
 
-#### imagenet · Data and licence
+#### bop · Data and licence
 
-- `as_used` = protocol Top-1 accuracy, the first label only, where the challenge ranked by top-5 error. Models are trained on the 2012 training split, here from scratch, and compared at stated input resolutions (224 or 384 pixels). · [S7][imagenet-s7]
-  > On standard ImageNet-1k classification, a base-sized ViT-5 achieves 84.2% top-1 accuracy
-- `as_used` = protocol Accuracy computed by the authors on the 50,000-image validation set, whose labels are public, in place of the test set behind the maintainers' server.; split val · [S8][imagenet-s8]
-  > We therefore develop a significantly more robust procedure for collecting human annotations of the ImageNet validation set.
-- `data.access` = train-open-test-held-out · [S6][imagenet-s6]
-  - why: Training and validation images and labels and the test images are released; the test labels are withheld (apart from 2010's) and scored only by the maintainers.
-  > A set of test images is also released, with the manual annotations withheld.
-- `data.refresh` = versioned-releases · [S10][imagenet-s10]
-  - why: Each change came as a dated release. The class set and data changed in 2010, 2011 and 2012, the 2012 data stayed through 2017, and the 2012 test set was updated on a dated announcement in October 2019.
-  > October 10, 2019: The ILSVRC 2012 classification and localization test set has been updated.
-- `data.data_provenance` = web-scraped, crowd-authored · [S3][imagenet-s3]
-  > The validation and test data for this competition will consist of 150,000 photographs, collected from flickr and other search engines, hand labeled with the presence or absence of 1000 object categories.
-- `data.contamination_risk` = medium · [S3][imagenet-s3]
-  > The validation and test data for this competition are not contained in the ImageNet training data (we will remove any duplicates).
-- `data.ceiling_anchor_type` = expert-best · [S6][imagenet-s6]
-  - why: The paper measured human top-5 error with annotators trained on the 1,000 classes; the better of the two reached an estimated 5.1%.
-  > The human error was estimated to be 5.1%. Thus, annotator A1 achieves a performance superior to GoogLeNet
-- `data.dataset_licence` = ImageNet terms of access: non-commercial research and educational use only · [S9][imagenet-s9]
-  > Researcher shall use the Database only for non-commercial research and educational purposes.
-- `data.upstream_licences` = The photographs stay with their owners; ImageNet does not hold their copyright. · [S11][imagenet-s11]
-  > No, ImageNet does not own the copyright of the images.
-- `data.size` = count 100000; unit test images (labels withheld); subset ILSVRC 2012-2017 classification and localisation · [S9][imagenet-s9]
-  > This dataset spans 1000 object classes and contains 1,281,167 training images, 50,000 validation images and 100,000 test images.
-- `data.size` = count 50000; unit validation images (50 per class), labels released; subset ILSVRC 2012-2017 classification and localisation · [S9][imagenet-s9]
-  > This dataset spans 1000 object classes and contains 1,281,167 training images, 50,000 validation images and 100,000 test images.
-- `data.size` = count 1281167; unit training images; subset ILSVRC 2012-2017 classification and localisation · [S9][imagenet-s9]
-  > This dataset spans 1000 object classes and contains 1,281,167 training images, 50,000 validation images and 100,000 test images.
-- `data.size` = count 150000; unit test images; subset ILSVRC2010 · [S6][imagenet-s6]
-  > Test images (per class) 150,000 (150) 100,000 (100) 100,000 (100)
-- `subsets` = id imagenet#localization; label Classification with localisation (single-object localisation); items 100000; scored_separately true · [S3][imagenet-s3]
-  > Task 2: Classification with localization In this task, an algorithm will produce 5 class labels
-- `subsets` = id imagenet#localization; label Classification with localisation (single-object localisation); items 100000; scored_separately true · [S4][imagenet-s4]
-  > The data for the classification and localization tasks will remain unchanged from ILSVRC 2012
+- `as_used` = protocol Model-based 6D localization of unseen objects reported on the seven BOP-Classic-Core datasets, the protocol of the challenges' Track 1.; split BOP-Classic-Core test targets (BOP'19 subsets) · [S10][bop-s10]
+  > experiments on seven core datasets in the BOP challenge show that our method achieves comparable results
+- `data.access` = train-open-test-held-out · [S14][bop-s14]
+  - why: The headline groups' test inputs and the training material are released, while the test annotations of the datasets with validation images are held by the evaluation server.
+  > Private ground-truth annotations are only accessible by the BOP evaluation server.
+- `data.refresh` = versioned-releases · [S15][bop-s15]
+  - why: The core datasets and their BOP'19 test subsets have been fixed since 2019 and ranked on one shared leaderboard per task, while new dataset groups, tasks and training data arrived in dated challenge announcements; a claim can name its group, task and test-target file.
+  > BOP-Classic-Core: LM-O, T-LESS, ITODD, HB, YCB-V, IC-BIN, TUD-L (seven datasets used for BOP challenges since 2019)
+- `data.data_provenance` = real-world-instrument, inherited-from-constituents, synthetic-procedural · [S1][bop-s1]
+  > We collected six publicly available datasets
+- `data.contamination_risk` = medium · [S14][bop-s14]
+  > Not a single pixel of test images may have been used for training and onboarding
+- `data.ceiling_anchor_type` = theoretical-maximum · [S7][bop-s7]
+  > The fraction of annotated object instances for which a correct pose is estimated is referred to as Recall.
+- `data.dataset_licence` = mixed, per dataset (CC-BY-4.0, CC-BY-SA-4.0, CC-BY-NC-4.0, CC-BY-NC-SA-4.0, CC0-1.0, MIT) · [S15][bop-s15]
+  > license: CC0 1.0 Universal
+- `data.size` = count 132; unit objects in the seven core datasets, whose test images show 272K annotated instances (19K used for evaluation); subset BOP-Classic-Core · [S14][bop-s14]
+  > The seven datasets include test images showing 272K instances (19K used for the evaluation) of 132 objects
+- `data.size` = count 93; unit objects in three datasets, whose test images show 794K annotated instances (42K used for evaluation); subset BOP-H3 · [S14][bop-s14]
+  > These three datasets include test images showing 794K instances (42K used for the evaluation, which is 2 times more than in BOP-Classic-Core) of 93 unique objects.
+- `data.size` = count 89; unit objects with texture-mapped 3D models, in eight datasets with about 62K test RGB-D images; subset the 2017 release (the ECCV 2018 paper) · [S1][bop-s1]
+  > texture-mapped 3D models of 89 objects with a wide range of sizes, shapes and
+- `subsets` = id bop#bop-classic; label BOP-Classic (BOP-Classic-Core and BOP-Classic-Extra) · [S15][bop-s15]
+  > BOP-Classic-Core: LM-O, T-LESS, ITODD, HB, YCB-V, IC-BIN, TUD-L (seven datasets used for BOP challenges since 2019)
+- `subsets` = id bop#bop-classic; label BOP-Classic (BOP-Classic-Core and BOP-Classic-Extra) · [S14][bop-s14]
+  > The seven datasets include test images showing 272K instances (19K used for the evaluation) of 132 objects
+- `subsets` = id bop#bop-h3; label BOP-H3 (HOT3D, HOPEv2, HANDAL), 2024 on · [S14][bop-s14]
+  > These three datasets include test images showing 794K instances (42K used for the evaluation, which is 2 times more than in BOP-Classic-Core) of 93 unique objects.
+- `subsets` = id bop#bop-industrial; label BOP-Industrial (XYZ-IBD, ITODD-MV, IPD), 2025 on · [S4][bop-s4]
+  > In 2025, we are introducing a new BOP-Industrial group of datasets that are specifically focused on robotic bin picking.
+- `subsets` = id bop#bop-industrial; label BOP-Industrial (XYZ-IBD, ITODD-MV, IPD), 2025 on · [S5][bop-s5]
+  > In 2025, we added the BOP-Industrial datasets for industrial robotics, where multi-view clearly outperforms single-view.
 
-#### imagenet · Governance and independence
+#### bop · Governance and independence
 
-- `governance.maintainer` = The ImageNet team (Stanford Vision Lab, Stanford University and Princeton University) · [S11][imagenet-s11]
-  - why: The site, the dataset and its terms of access are Stanford's and Princeton's, and the senior research team is at the two universities. The challenge's organiser lists changed by edition around a core of the same researchers.
-  > \[withheld: it may name a person; see the entry file\]
-- `governance.submission_process` = held-out-server · [S6][imagenet-s6]
-  > These predicted annotations are submitted to the evaluation server.
-- `governance.independence_flags` = flag funded-by-evaluated-party · [S6][imagenet-s6]
-  > We thank Stanford University, UNC Chapel Hill, Google and Facebook for sponsoring the challenges
-- `governance.funding` · [S6][imagenet-s6]
-  > We thank Stanford University, UNC Chapel Hill, Google and Facebook for sponsoring the challenges
-- `governance.known_limitation` · [S8][imagenet-s8]
-  > Using these new labels, we reassess the accuracy of recently proposed ImageNet classifiers, and find their gains to be substantially smaller than those reported on the original labels.
+- `governance.maintainer` = \[withheld: it may name a person; see the entry file\] · [S1][bop-s1]
+  - why: The site and its evaluation system are on CTU's servers (bop.felk.cvut.cz), the paper's first affiliation is CTU in Prague, and the challenge pages list co-organisers from the other universities and companies, changing a little by edition.
+  > CTU in Prague, 2TU Dresden, 3Heidelberg University
+- `governance.submission_process` = held-out-server · [S4][bop-s4]
+  > After the submitted results are evaluated (by the online evaluation system), the authors can decide whether to make the scores visible to the public.
+- `governance.independence_flags` = flag prize-sponsored-by-industry · [S3][bop-s3]
+  > Reality Labs at Meta and Niantic donated $4000 in total for BOP Challenge 2022 award money.
+- `governance.independence_flags` = flag single-evaluator-private-test-set · [S14][bop-s14]
+  > Private ground-truth annotations are only accessible by the BOP evaluation server.
+- `governance.funding` · [S1][bop-s1]
+  > This work was supported by CTU student grant SGS17/185/OHK3/3T/13
+- `governance.known_limitation` · [S14][bop-s14]
+  > the 2D detection stage is consequently the main bottleneck of existing pipelines for 6D localization/detection of unseen objects
 
-#### imagenet · Lifecycle and activity
+#### bop · Lifecycle and activity
 
-- `lifecycle` = active · [S7][imagenet-s7]
-  - why: Results are still being produced; a February 2026 paper reports ImageNet-1k top-1 accuracy for its backbones and calls it the most widely used benchmark for them. The yearly challenge ended with ILSVRC 2017, which goes to activity (ADR-0019).
-  > As ImageNet-1k remains the most widely used benchmark for evaluating vision backbones
-- `activity` = unknown · [S4][imagenet-s4]
-  - why: Every route that would show the current state, the Kaggle competition and the test-set server, could not be read without an account.
-  > Jul 26, 2017: We are passing the baton to Kaggle. From now on, all three challenges(LOC-CLS, DET, VID) will be hosted on Kaggle!
-- `events` = name ILSVRC 2013 to ILSVRC 2017; kind Yearly challenges whose classification and localisation tasks reused the ILSVRC2012 data · [S9][imagenet-s9]
-  > The most highly-used subset of ImageNet is the ImageNet Large Scale Visual Recognition Challenge (ILSVRC) 2012-2017 image classification and localization dataset.
-- `history` = date 2017-07-26; event channel-moved; field execution.submission\_channel; from the ILSVRC challenge's submission server on image-net.org; to Kaggle (ImageNet Object Localization Challenge) · [S4][imagenet-s4]
-  > Jul 26, 2017: We are passing the baton to Kaggle. From now on, all three challenges(LOC-CLS, DET, VID) will be hosted on Kaggle!
+- `lifecycle` = active · [S11][bop-s11]
+  - why: Results are still produced. The default leaderboard (model-based 6D localization of unseen objects on BOP-Classic-Core) lists 88 methods, the newest submitted on 2026-11-26, and a January 2026 paper reports on the seven core datasets.
+  > 2026-11-24 SHARP-test RGB-D 0.757
+- `activity` = leaderboard-live-no-round · [S12][bop-s12]
+  - why: BOP runs yearly challenges, none of which is open on its pose tasks, and the standing leaderboards keep taking outside submissions, the newest dated 2026-11-26; the 2019 page says the submission form stays open to compare upcoming methods.
+  > the leaderboard is shared by all three editions and the submission form for this leaderboard stays open to allow comparison with upcoming methods
+- `events` = name SIXD Challenge 2017, with the 3rd R6D workshop (ICCV 2017); its results are in the ECCV 2018 paper; kind workshop-challenge-on-the-benchmark · [S13][bop-s13]
+  > The challenge results are included in the ECCV 2018 paper.
+- `events` = name BOP Challenge 2019, winners announced at the 5th R6D workshop, ICCV 2019, Seoul; kind workshop-challenge-on-the-benchmark · [S12][bop-s12]
+  > The winners of the BOP Challenge 2019 have been announced at the R6D workshop at ICCV 2019!
+- `events` = name BOP Challenge 2022, winners announced at the R6D workshop, ECCV 2022; kind workshop-challenge-on-the-benchmark · [S3][bop-s3]
+  > Winners of the BOP Challenge 2022 have been announced at the R6D workshop at ECCV 2022
+- `events` = name BOP Challenge 2023, winners announced at the R6D workshop, ICCV 2023; kind workshop-challenge-on-the-benchmark · [S3][bop-s3]
+  > Winners of the BOP Challenge 2023 have been announced at the R6D workshop at ICCV 2023
+- `events` = name BOP Challenge 2024, presented at the 9th R6D workshop, ECCV 2024 (submissions to 29 November 2024); kind workshop-challenge-on-the-benchmark · [S3][bop-s3]
+  > We are hosting the 9th Workshop on Recovering 6D Object Pose at ECCV 2024.
+- `events` = name BOP Challenge 2025, early-bird results at a CVPR 2025 workshop and the main results at the R6D workshop, ICCV 2025, Honolulu; kind workshop-challenge-on-the-benchmark · [S4][bop-s4]
+  > Main deadline: October 1, 2025 (11:59PM UTC) - Results will be presented on Oct 19/20, 2025 at the ICCV Workshop on
+- `events` = name 11th R6D workshop, ECCV 2026, Malmo, 8 September 2026, introducing the BOP Challenge 2026 on BOP-Refer; kind workshop · [S5][bop-s5]
+  > Organized at ECCV 2026, September 8, Malmö, Sweden
 
-**Open review checks** (9):
+**Open review checks** (10):
 
-1. (field `activity`) activity is unknown because the Kaggle competition (the 2017 page's successor channel) and the image-net.org test server (behind a login) could not be read. closed fits if the maintainers' 2017 handover ended the series and the server is a private scoring service; leaderboard-live-no-round fits if Kaggle's board still takes entries. · [S4][imagenet-s4]
-   > Jul 26, 2017: We are passing the baton to Kaggle. From now on, all three challenges(LOC-CLS, DET, VID) will be hosted on Kaggle!
-2. (field `lifecycle`) Saturation is derived and was not set. Are we done with ImageNet? (arXiv 2006.07159) finds the original labels nearing the end of their usefulness; whether claims now support headroom\_consumed \>= 0.95 on top-1 accuracy needs the claims the derivation reads. · [S8][imagenet-s8]
-   > indicating that their usefulness in evaluating vision models may be nearing an end
-3. (field `data.access`) The facets describe the design (test labels withheld, server-scored), so data.access is train-open-test-held-out and the tier not-independently-reproducible. If the validation set that papers use is taken as the headline, access becomes gated-registration (the copies read need a login or click-through; Kaggle's terms were not read) and the tier fully-automatable.
-4. (field `evaluation_method`) exact-match for top-5, where an image counts as right if any of five labels equals its one label; the term's inclusion test speaks of a response equal to the reference.
-5. (field `governance.independence_flags`) funded-by-evaluated-party rests on the paper's thanks to Google for sponsoring the challenges and on its team table placing GoogLeNet under Google, whose garbled text layer reads only as below; sponsorship of the challenges is read here as funding. · [S6][imagenet-s6]
-   > 43.9 Google
-6. (field `governance.maintainer_type`) maintainer\_type academic-lab or conference-workshop. Organiser lists changed by edition (2012 and 2017 differ), but the ImageNet group at Stanford and Princeton hosted every edition.
-7. (field `data.ceiling_anchor_type`) ceiling\_anchor\_type expert-best rests on one annotator who trained on the classes and whom the paper calls an expert annotator; crowd-best is the alternative if that is not a qualified domain expert. The anchor is top-5 error only. · [S6][imagenet-s6]
-   > Therefore, in evaluating the human accuracy we relied primarily on expert annotators
-8. (field `versions`) Identity. One entry for ILSVRC classification with the 2012 data as ImageNet-1k, the 2010 and 2011 editions as versions and localisation as a subset; DET and VID left out. The October 2019 test-set revision is recorded as non-breaking only by default, since no source says what changed.
-9. (field `homepage`) homepage and dataset\_url are on image-net.org, which accepted no connection on port 80 or 443, with or without www, at any attempt on 2026-11-16 (five tries over about three hours) or on 2026-11-27 (six rounds, 07:31 to 10:09 UTC). Nothing says the site moved, so the URLs stand, and the facts the image-net.org Sources back rest on their October extracts. curation.unreachable cannot record this, as it takes an HTTP status. Re-check the host before the entry is verified; if it is gone, the URLs and data.access\_note change.
+1. (field `lineage`) Identity. BOP-Refer, posted on 2026-11-25 by the same team and the benchmark of the 2026 challenge, is left out of the versions because it is a new, language-conditioned task (3D and 2D grounding of referring expressions), which 04 S4 does not count as an edition. A reviewer should decide whether it becomes its own entry (multimodal/visual-grounding, linked by a same-maintainer variant edge from bop) and allocate its id; its data sit at bop-benchmark/refer on Hugging Face. · [S9][bop-s9]
+   > We introduce BOP-Refer, the first benchmark for monocular 3D and 2D grounding of everyday and industrial objects sourced from 9 diverse BOP datasets.
+2. (field `activity`) The 2026 challenge's state is unclear. The workshop page (read 2026-11-28) gives the opening as TBA and the final deadline as 27 November 2026, yesterday, and says BOP-Refer is to be released soon, while the paper appeared on 25 November. Re-check the BOP challenges page in December 2026 for a 2026 page and a deadline; if the 2026 round is folded into BOP after all, activity may become accepting-submissions or results-pending. · [S5][bop-s5]
+   > BOP Challenge 2026 opening: TBA BOP Challenge 2026 final submission deadline: November 27, 2026
+3. (field `domain`) domain.primary is vision/detection for want of an object pose leaf (tag-gap logged, proposing vision/object-pose-estimation; COCO's open record proposes vision/pose-estimation for human keypoints, and one leaf could take both). vision/3d-reconstruction was the other candidate, if the 6D pose is read as recovered geometry. · [S1][bop-s1]
+   > The goal is to estimate the 6D pose of one of the instances of object o visible in image I.
+4. (field `versions`) The editions and track sets are this draft's call. 2020 (new PBR training images), 2022 (new 2D tasks) and 2023 (unseen-object tasks) are filed as track sets because the test sets and the seen-object board did not change; 2024 and 2025, which added dataset groups, as editions. 2023's unseen-object protocol could be argued an edition. · [S12][bop-s12]
+   > the leaderboard is shared by all three editions and the submission form for this leaderboard stays open to allow comparison with upcoming methods
+5. (field `versions`) The 2025 challenge's opening date disagrees between pages. The home page's news says it opened on 13 January 2025, the challenge page's dates say it opened on 1 February and its news says it was announced on 7 March; versions\[2025\].released is left empty. · [S4][bop-s4]
+   > Challenge Start: Feb 1, 2025 (11:59PM UTC) - BOP Challenge 2025 opened.
+6. (field `data.access`) data.access train-open-test-held-out rests on the private annotations of HB, ITODD, BOP-H3 and BOP-Industrial. For LM-O, T-LESS, TUD-L, IC-BIN and YCB-V the test annotations are public, so for those datasets fully-open would be accurate and contamination is easier. · [S14][bop-s14]
+   > Ground-truth annotations are publicly available only for training and validation images, and also for test images from BOP-Classic datasets that do not have validation images.
+7. (field `governance.independence_flags`) \[withheld: it may name a person; see the entry file\]
+8. (field `lifecycle`) lifecycle is active. The 2024 report says the classical seen-object task had been saturating by 2023, which moved the challenges to unseen objects; the seen-object board alone may be near saturation, which the family's lifecycle does not show. · [S14][bop-s14]
+   > In 2023, as the accuracy in this classical task had been saturating
+9. (field `capability`) capability is perception only. distribution-shift-generalization was weighed for the unseen-object and model-free tasks, scored apart from the seen-object ones; a reviewer may read the held-out objects as shifted inputs rather than a changed task. · [S6][bop-s6]
+   > methods were required to learn new objects during a short onboarding stage (max 5 minutes, 1 GPU) from provided 3D object models
+10. (field `lifecycle`) The leaderboard row count (88 methods on the default board) and the newest date (2026-11-26) are from the page as read on 2026-11-28; the sweep counted 87 on 2026-11-16. The page's latest submissions list names the submitting accounts and was kept out of the extract. · [S11][bop-s11]
+   > For each method, the date of the latest considered submission is reported.
 
-**Reviewer checklist** for `imagenet`:
+**Reviewer checklist** for `bop`:
 
 - [ ] Identity and id: the name, aliases, id, paper and release date are right, and this is one benchmark, not a family or an edition of another
 - [ ] Domain and capabilities: the primary and secondary subdomains, capabilities, evaluation methods and intended subjects fit, and no rejected term should have been kept
@@ -259,20 +289,23 @@ Considered and rejected:
 - [ ] Every open review check above is answered or resolved
 - [ ] Nothing here would embarrass the catalogue in front of a specialist
 
-[imagenet-s1]: https://arxiv.org/abs/1409.0575
-[imagenet-s2]: https://www.image-net.org/challenges/LSVRC/2010/index.php
-[imagenet-s3]: https://www.image-net.org/challenges/LSVRC/2012/index.php
-[imagenet-s4]: https://www.image-net.org/challenges/LSVRC/2017/index.php
-[imagenet-s5]: https://arxiv.org/abs/1902.10811
-[imagenet-s6]: https://arxiv.org/pdf/1409.0575v3
-[imagenet-s7]: https://arxiv.org/pdf/2602.08071v1
-[imagenet-s8]: https://arxiv.org/abs/2006.07159
-[imagenet-s9]: https://www.image-net.org/download.php
-[imagenet-s10]: https://www.image-net.org/challenges/LSVRC/index.php
-[imagenet-s11]: https://www.image-net.org/about.php
-[imagenet-s12]: https://www.image-net.org/update-mar-11-2021.php
-[imagenet-s13]: https://www.image-net.org/challenges/LSVRC/announcement-June-2-2015.php
-[imagenet-s14]: https://huggingface.co/api/datasets/ILSVRC/imagenet-1k
+[bop-s1]: https://arxiv.org/pdf/1808.08319v1
+[bop-s2]: https://arxiv.org/abs/1808.08319
+[bop-s3]: https://bop.felk.cvut.cz/home/
+[bop-s4]: https://bop.felk.cvut.cz/challenges/
+[bop-s5]: https://cmp.felk.cvut.cz/sixd/workshop_2026/
+[bop-s6]: https://arxiv.org/abs/2403.09799
+[bop-s7]: https://bop.felk.cvut.cz/tasks/
+[bop-s8]: https://arxiv.org/abs/2009.07378
+[bop-s9]: https://arxiv.org/abs/2611.34862
+[bop-s10]: https://arxiv.org/abs/2601.06883
+[bop-s11]: https://bop.felk.cvut.cz/leaderboards/
+[bop-s12]: https://bop.felk.cvut.cz/challenges/bop-challenge-2019/
+[bop-s13]: https://bop.felk.cvut.cz/challenges/sixd-challenge-2017/
+[bop-s14]: https://arxiv.org/pdf/2504.02812v4
+[bop-s15]: https://bop.felk.cvut.cz/datasets/
+[bop-s17]: https://arxiv.org/abs/2302.13075
+[bop-s18]: https://arxiv.org/abs/2504.02812
 
 ### 2.2 ADE20K (ade20k)
 
@@ -508,221 +541,236 @@ Considered and rejected:
 [ade20k-s14]: https://arxiv.org/abs/1608.05442
 [ade20k-s15]: https://ade20k.csail.mit.edu/
 
-### 2.3 Kinetics (kinetics)
+### 2.3 AI City Challenge (ai-city-challenge)
 
-`data/benchmarks/vision/kinetics.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-08 · last verified 2026-11-08
+`data/benchmarks/vision/ai-city-challenge.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-28 · last verified 2026-11-28
 
-*DeepMind's human action benchmark of 10-second YouTube clips in 400 to 700 classes, scored by top-1 and top-5 accuracy.*
+*Yearly challenge since 2017 on traffic, city and warehouse video, from multi-camera tracking to anomaly reasoning.*
 
-A series of human action video classification datasets from DeepMind, each a list of about ten-second clips cut from distinct YouTube videos and labelled with one action class after Amazon Mechanical Turk workers confirmed it. Kinetics-400 (2017) has 400 classes and 306,245 clips; Kinetics-600 (2018), 600 classes and 495,547 clips; Kinetics-700 (2019), 700 classes and 650,317 clips; and Kinetics-700-2020 replenished the rarest classes to at least 700 clips each. Each edition has train, validation and test splits, and the score is top-1 and top-5 accuracy on held-out clips; the ActivityNet challenge ran it as its trimmed-video task from 2017 to 2021, ranked by the mean of top-1 and top-5 error. The maintainers distribute YouTube identifiers and time spans, not videos, so clips vanish as videos are removed (about 3% a year). The Common Visual Data Foundation mirrors the videos. Papers mostly report top-1 accuracy on the Kinetics-400 validation split.
+\[withheld: it may name a person; see the entry file\]
 
 | Classification | |
 | --- | --- |
 | Primary domain | vision/video-understanding |
-| Secondary domains | - |
+| Secondary domains | vision/detection, vision/video-generation, multimodal/video-language, multimodal/cross-modal-retrieval |
 | Capabilities | perception |
-| Evaluation methods | exact-match |
-| Designed for | task-specific-supervised-model |
+| Evaluation methods | domain-metric, reference-metric, model-derived-metric, multiple-choice, classification-metric, composite |
+| Designed for | task-specific-supervised-model, generative-media-model |
 | Evaluation target · execution mode · ground truth | learned-system · automated · held-out-labels |
-| Lifecycle · activity | active · unknown |
-| Data access · refresh · contamination risk | fully-open · versioned-releases · medium |
-| Reproducibility tier · harness | fully-automatable · official-harness |
-| Maintainer type · submission process | industry-lab · held-out-server |
-| Independence flags | none |
-| Licences: code · dataset | MIT · CC-BY-4.0 |
-| Released | 2017-05-19 |
-| Links | homepage [www.deepmind.com/open-source/kinetics](https://www.deepmind.com/open-source/kinetics) · repository [github.com/activitynet/ActivityNet](https://github.com/activitynet/ActivityNet) · dataset [github.com/cvdfoundation/kinetics-dataset](https://github.com/cvdfoundation/kinetics-dataset) |
+| Lifecycle · activity | active · leaderboard-live-no-round |
+| Data access · refresh · contamination risk | train-open-test-held-out · periodic-recompetition · medium |
+| Reproducibility tier · harness | not-independently-reproducible · official-harness |
+| Maintainer type · submission process | conference-workshop · held-out-server |
+| Independence flags | prize-sponsored-by-industry, single-evaluator-private-test-set |
+| Licences: code · dataset | null · null |
+| Released | null |
+| Links | homepage [www.aicitychallenge.org/](https://www.aicitychallenge.org/) · repository [github.com/NVIDIAAICITYCHALLENGE](https://github.com/NVIDIAAICITYCHALLENGE) · leaderboard [eval.aicitychallenge.org/aicity2026/submission/leaderboard](https://eval.aicitychallenge.org/aicity2026/submission/leaderboard) · dataset [www.aicitychallenge.org/ai-city-challenge-dataset-access/](https://www.aicitychallenge.org/ai-city-challenge-dataset-access/) |
 
 **Sources**
 
 | | Source | Type · publisher | URL | Archived copy |
 | --- | --- | --- | --- | --- |
-| S1 | `src-arxiv-1705-06950` | preprint · arXiv | [arxiv.org/abs/1705.06950](https://arxiv.org/abs/1705.06950) | none (not-required) |
-| S2 | `src-deepmind-kinetics-page-wayback` | documentation · DeepMind | [www.deepmind.com/open-source/kinetics](https://www.deepmind.com/open-source/kinetics) | [capture 2023-09-21](https://web.archive.org/web/20230921125509/https://www.deepmind.com/open-source/kinetics) |
-| S3 | `src-activitynet-2019-kinetics-task` | documentation · ActivityNet Large Scale Activity Recognition Challenge | [activity-net.org/challenges/2019/tasks/guest\_kinetics.html](http://activity-net.org/challenges/2019/tasks/guest_kinetics.html) | none (withheld) |
-| S4 | `src-arxiv-1705-06950-v1` | preprint · arXiv | [arxiv.org/pdf/1705.06950v1](https://arxiv.org/pdf/1705.06950v1) | none (not-required) |
-| S5 | `src-arxiv-1907-06987-v2` | preprint · arXiv | [arxiv.org/pdf/1907.06987v2](https://arxiv.org/pdf/1907.06987v2) | none (not-required) |
-| S6 | `src-arxiv-2010-10864-v1` | preprint · arXiv | [arxiv.org/pdf/2010.10864v1](https://arxiv.org/pdf/2010.10864v1) | none (not-required) |
-| S7 | `src-activitynet-2021-kinetics-task` | documentation · ActivityNet Large Scale Activity Recognition Challenge | [activity-net.org/challenges/2021/tasks/guest\_kinetics.html](http://activity-net.org/challenges/2021/tasks/guest_kinetics.html) | none (withheld) |
-| S8 | `src-arxiv-1808-01340-v1` | preprint · arXiv | [arxiv.org/pdf/1808.01340v1](https://arxiv.org/pdf/1808.01340v1) | none (not-required) |
-| S9 | `src-arxiv-2611-05633-v1` | preprint · arXiv | [arxiv.org/pdf/2611.05633v1](https://arxiv.org/pdf/2611.05633v1) | none (not-required) |
-| S10 | `src-arxiv-2609-40347-v1` | preprint · arXiv | [arxiv.org/pdf/2609.40347v1](https://arxiv.org/pdf/2609.40347v1) | none (not-required) |
-| S11 | `src-activitynet-2020-kinetics-task` | documentation · ActivityNet Large Scale Activity Recognition Challenge | [activity-net.org/challenges/2020/tasks/guest\_kinetics.html](http://activity-net.org/challenges/2020/tasks/guest_kinetics.html) | none (withheld) |
-| S12 | `src-github-cvdf-kinetics-readme` | repository · GitHub | [raw.githubusercontent.com/cvdfoundation/kinetics-dataset/e6bea42025c7...](https://raw.githubusercontent.com/cvdfoundation/kinetics-dataset/e6bea42025c7249ca2ac9da30a1b34758f0476e8/README.md) | [capture 2026-11-09](https://web.archive.org/web/20261109011223/https://raw.githubusercontent.com/cvdfoundation/kinetics-dataset/e6bea42025c7249ca2ac9da30a1b34758f0476e8/README.md) |
-| S13 | `src-github-activitynet-kinetics-crawler-readme` | repository · GitHub | [raw.githubusercontent.com/activitynet/ActivityNet/82304fa9f4a7219421d...](https://raw.githubusercontent.com/activitynet/ActivityNet/82304fa9f4a7219421df13dae6347a445c4cf5bc/Crawler/Kinetics/README.md) | [capture 2026-11-09](https://web.archive.org/web/20261109011217/https://raw.githubusercontent.com/activitynet/ActivityNet/82304fa9f4a7219421df13dae6347a445c4cf5bc/Crawler/Kinetics/README.md) |
-| S14 | `src-s3-kinetics-700-2020-test-csv` | dataset-export · Common Visual Data Foundation (Amazon S3 bucket kinetics) | [s3.amazonaws.com/kinetics/700\_2020/annotations/test.csv](https://s3.amazonaws.com/kinetics/700_2020/annotations/test.csv) | [capture 2026-11-09](https://web.archive.org/web/20261109015759/https://s3.amazonaws.com/kinetics/700_2020/annotations/test.csv) |
-| S15 | `src-arxiv-1808-01340` | preprint · arXiv | [arxiv.org/abs/1808.01340](https://arxiv.org/abs/1808.01340) | none (not-required) |
-| S16 | `src-arxiv-1907-06987` | preprint · arXiv | [arxiv.org/abs/1907.06987](https://arxiv.org/abs/1907.06987) | none (not-required) |
-| S17 | `src-arxiv-2010-10864` | preprint · arXiv | [arxiv.org/abs/2010.10864](https://arxiv.org/abs/2010.10864) | none (not-required) |
-| S18 | `src-s3-kinetics-700-2020-readme` | documentation · Common Visual Data Foundation (Amazon S3 bucket kinetics) | [s3.amazonaws.com/kinetics/700\_2020/K700\_2020\_readme.txt](https://s3.amazonaws.com/kinetics/700_2020/K700_2020_readme.txt) | [capture 2026-11-09](https://web.archive.org/web/20261109015754/https://s3.amazonaws.com/kinetics/700_2020/K700_2020_readme.txt) |
-| S19 | `src-github-activitynet-get-kinetics-performance` | repository · GitHub | [raw.githubusercontent.com/activitynet/ActivityNet/82304fa9f4a7219421d...](https://raw.githubusercontent.com/activitynet/ActivityNet/82304fa9f4a7219421df13dae6347a445c4cf5bc/Evaluation/get_kinetics_performance.py) | [capture 2026-11-09](https://web.archive.org/web/20261109011213/https://raw.githubusercontent.com/activitynet/ActivityNet/82304fa9f4a7219421df13dae6347a445c4cf5bc/Evaluation/get_kinetics_performance.py) |
+| S1 | `src-arxiv-2608-17044-v1` | preprint · arXiv | [arxiv.org/pdf/2608.17044v1](https://arxiv.org/pdf/2608.17044v1) | none (not-required) |
+| S2 | `src-aicitychallenge-summary-papers` | documentation · AI City Challenge | [www.aicitychallenge.org/challenge-summary-papers/](https://www.aicitychallenge.org/challenge-summary-papers/) | none (withheld) |
+| S3 | `src-aicitychallenge-site` | documentation · AI City Challenge | [www.aicitychallenge.org/](https://www.aicitychallenge.org/) | none (withheld) |
+| S4 | `src-aicity-eval-2026-leaderboard-general-3` | leaderboard-page · AI City Challenge | [eval.aicitychallenge.org/aicity2026/submission/leaderboard/stats/gene...](https://eval.aicitychallenge.org/aicity2026/submission/leaderboard/stats/general/3) | none (withheld) |
+| S5 | `src-aicitychallenge-dataset-access` | documentation · AI City Challenge | [www.aicitychallenge.org/ai-city-challenge-dataset-access/](https://www.aicitychallenge.org/ai-city-challenge-dataset-access/) | [capture 2026-11-28](https://web.archive.org/web/20261128062324/https://www.aicitychallenge.org/ai-city-challenge-dataset-access/) |
+| S6 | `src-aicitychallenge-2026-winners` | leaderboard-page · AI City Challenge | [www.aicitychallenge.org/2026-challenge-winners/](https://www.aicitychallenge.org/2026-challenge-winners/) | none (withheld) |
+| S7 | `src-aicitychallenge-2026-evaluation-system` | documentation · AI City Challenge | [www.aicitychallenge.org/2026-evaluation-system/](https://www.aicitychallenge.org/2026-evaluation-system/) | [capture 2026-11-28](https://web.archive.org/web/20261128062237/https://www.aicitychallenge.org/2026-evaluation-system/) |
+| S8 | `src-aicitychallenge-2026-track1` | documentation · AI City Challenge | [www.aicitychallenge.org/2026-track1/](https://www.aicitychallenge.org/2026-track1/) | none (withheld) |
+| S9 | `src-aicitychallenge-2026-track3` | documentation · AI City Challenge | [www.aicitychallenge.org/2026-track3/](https://www.aicitychallenge.org/2026-track3/) | none (withheld) |
+| S10 | `src-aicitychallenge-2026-track4` | documentation · AI City Challenge | [www.aicitychallenge.org/2026-track4/](https://www.aicitychallenge.org/2026-track4/) | [capture 2026-11-28](https://web.archive.org/web/20261128062259/https://www.aicitychallenge.org/2026-track4/) |
+| S11 | `src-aicitychallenge-2026-awards` | documentation · AI City Challenge | [www.aicitychallenge.org/2026-challenge-awards/](https://www.aicitychallenge.org/2026-challenge-awards/) | [capture 2026-11-28](https://web.archive.org/web/20261128062155/https://www.aicitychallenge.org/2026-challenge-awards/) |
+| S12 | (id withheld) | dataset-card · Hugging Face | huggingface.co/api/datasets/\[personal account\]/PhysicalAI-Traffic-Anomaly-Reasoning (not linked: a personal account) | capture 2026-11-28 (not linked: the page is under a personal account) |
+| S13 | `src-arxiv-2608-17044` | preprint · arXiv | [arxiv.org/abs/2608.17044](https://arxiv.org/abs/2608.17044) | none (not-required) |
 
-**Evidence** (53 quoted fields), by checklist area:
+**Evidence** (61 quoted fields), by checklist area:
 
-#### kinetics · Identity and id
+#### ai-city-challenge · Identity and id
 
-- `self_description` · [S1][kinetics-s1]
-  > We describe the DeepMind Kinetics human action video dataset.
-- `released` = 2017-05-19 · [S1][kinetics-s1]
-  > Submitted on 19 May 2017
+- `self_description` · [S1][ai-city-challenge-s1]
+  > The AI City Challenge is a recurring benchmark venue for computer vision systems deployed in urban, transportation, and physical AI settings.
+- `released` = null · [S2][ai-city-challenge-s2]
+  > booktitle = {Prof. SmartWorld}, address = {Santa Clara, CA, USA}, year = 2017
 
-#### kinetics · Domain and capabilities
+#### ai-city-challenge · Domain and capabilities
 
-- `domain` = primary vision/video-understanding · [S2][kinetics-s2]
-  - why: Each item is a short video clip, and what is scored is the one action label recovered from it, with no language to correspond to. That is video-understanding's case (action recognition), and under 02 S11 rule 12 the class name is the label, not a text the clip is matched against.
-  > Each clip is human annotated with a single action class and lasts around 10 seconds.
-- `capability` = perception · [S4][kinetics-s4]
-  - why: The input is a raw video clip and the score is whether the human action recovered from it matches the clip's label.
-  > The dataset is focused on human actions (rather than activities or events).
-- `evaluation_method` = exact-match · [S4][kinetics-s4]
-  - why: Each clip has one ground-truth label and a prediction is right or wrong. Top-1 asks whether the first label equals it and top-5 whether any of five does, and the score is the mean over clips. The paper prefers top-5 because a clip can show actions it is not labelled with. The challenge averaged the top-1 and top-5 errors, one method at two values of k, which is not composite.
-  > a top-5 measure is more suitable than top-1
-- `designed_for_subjects` = task-specific-supervised-model · [S4][kinetics-s4]
-  - why: The entrants are video classifiers trained on the edition's own training split and run on its held-out clips; the release baselines are trained from scratch on it.
-  > For the experiments on the Kinetics dataset all three architectures are trained from scratch using Kinetics.
+- `domain` = primary vision/video-understanding; secondary vision/detection, vision/video-generation, multimodal/video-language, multimodal/cross-modal-retrieval; per_edition true · [S1][ai-city-challenge-s1]
+  - why: The series began with vehicle detection, classification and tracking in traffic video, and its longest-running task, multi-camera tracking (of vehicles until 2022, of people and warehouse objects since 2024), scores identities and boxes recovered across the frames of synchronised camera streams, which is the video-understanding leaf, as for motchallenge. In 2026 five of the eight boards cross into language and carry a multimodal domain\_override.
+  > Since its 2017 start with vehicle detection, classification, and tracking
+- `capability` = perception · [S1][ai-city-challenge-s1]
+  - why: The tracks score what was recovered from camera video or images (3D tracks with identities, detections, retrieved pedestrians, answers and descriptions grounded in the clip) against hidden labels.
+  > Across the tracks, the challenge combined classical perception metrics such as HOTA and mAP with multimodal language, retrieval, generation, and reasoning metrics.
+- `evaluation_method` = domain-metric, reference-metric, model-derived-metric, multiple-choice, classification-metric, composite · [S1][ai-city-challenge-s1]
+  - why: The summary paper names classical perception metrics beside language, retrieval and generation metrics, and every track names its own; the track pages give the formulas.
+  > Across the tracks, the challenge combined classical perception metrics such as HOTA and mAP with multimodal language, retrieval, generation, and reasoning metrics.
+- `designed_for_subjects` = task-specific-supervised-model, generative-media-model · [S1][ai-city-challenge-s1]
+  - why: Entrants train trackers, detectors, retrieval models and fine-tuned vision-language models on each track's training data and are scored as trained; Track 5's entrants are video generators adapted from world models and diffusion priors, scored on the frames they generate.
+  > The strongest systems used VLM backbones, but the accepted papers also show that off-the-shelf prompting was rarely enough.
 
 Considered and rejected:
 
-- `domain` not `multimodal/video-language` · [S3][kinetics-s3]
-  - why: No question, caption or description is scored against the video. The challenge's metric compares predicted class labels with the one ground-truth label, which video-language's own distinction leaves with vision/video-understanding.
-  > Please take into account that only 5 predictions are allowed per video.
-- `domain` not `audio-speech/audio-event-understanding` · [S4][kinetics-s4]
-  - why: The clips keep their soundtrack and the maintainers mention multimodal use, but the score is the human action class, not a sound event. Audio was allowed as an input in the 2021 challenge, which leaves it an input only.
-  > the clips also contain sound so the dataset can potentially be used for many purposes, including multi-modal analysis
-- `capability` not `temporal-reasoning` · [S5][kinetics-s5]
-  - why: Some classes need motion to tell apart, but correctness never depends on when things happened relative to one another. The maintainers say the collection favours actions that last the whole clip over ones with a beginning, middle and end.
-  > It is very well suited to continual actions that exist over the length of the video
-- `capability` not `transfer-learning` · [S6][kinetics-s6]
-  - why: Kinetics-pretrained models are carried to other video datasets, but that transfer is scored on those datasets. The maintainers' 2020 note only expects Kinetics to become a downstream task.
-  > Kinetics may eventually become, in turn, a good downstream task itself
-- `capability` not `distribution-shift-generalization` · [S7][kinetics-s7]
-  - why: The 2021 challenge's self-supervised track trained on a subset of classes to test out of domain generalisation, but that is one track (a subset), not the headline.
-  > to test for out of domain generalization
-- `evaluation_method` not `composite` · [S8][kinetics-s8]
-  - why: The challenge's ranking figure averages top-1 and top-5 error, both the same per-clip verdict at different k, which composite's exclusion test keeps out.
-  > The performance criterion used in the challenge is the average of Top-1 and Top-5 error.
+- `domain` not `vision/driving-perception-3d` · [S1][ai-city-challenge-s1]
+  - why: Track 1 recovers 3D boxes and identities, but from fixed warehouse cameras, not from sensors on a vehicle, and the traffic tracks use roadside CCTV; the leaf is defined by vehicle-mounted sensors.
+  > The hidden test set used real-world video in layouts that differ from the synthetic training scenes, making the task a strict Sim2Real benchmark rather than a closed-world tracking exercise.
+- `capability` not `distribution-shift-generalization` · [S3][ai-city-challenge-s3]
+  - why: The 2026 edition trains Tracks 1, 2 and 4 on synthetic data and tests on real video, tests Track 6 on another city and adds two out-of-domain boards to Track 3, so those subsets carry it as capability\_override. Earlier editions were not read track by track, so the family does not.
+  > This 10th edition of the Challenge introduces new reasoning-centric tasks, expanded Sim2Real evaluation protocols, and six challenging tracks
+- `evaluation_method` not `model-graded-judge` · [S3][ai-city-challenge-s3]
+  - why: The home page lists vision-language model scores among Track 5's metrics, but the summary paper's metric list names CLIP-S, a fixed encoder, and no source describes a prompted judge.
+  > Evaluation metrics include PSNR, SSIM, LPIPS, FVD, and vision-language model (VLM) scores for safety-critical events.
+- `designed_for_subjects` not `instruction-tuned-model` · [S4][ai-city-challenge-s4]
+  - why: The organisers posted prompted vision-language models as Track 3 baselines, but the competing entries fine-tune them or wrap them in pipelines, and the paper finds plain prompting rarely enough.
+  > "teamName":"Baseline","isBaseline":true
 
-#### kinetics · Task and evaluation
+#### ai-city-challenge · Task and evaluation
 
-- `learned_entrant_evidence` = system I3D (RGB), the maintainers' baseline on Kinetics-600 · [S8][kinetics-s8]
-  > As a baseline model we used I3D
-- `learned_entrant_evidence` = system JD AI Research's winning entry, Kinetics challenge 2019 · [S5][kinetics-s5]
-  > The top team was from JD AI Research and obtained 17.9% error
-- `learned_entrant_evidence` = system VideoMogaNet-L · [S9][kinetics-s9]
-  > VideoMogaNet-L reaches 81.3%, surpassing our baseline
-- `reproducible_by_third_party` = true · [S12][kinetics-s12]
-  - why: The clip lists and labels are public, the ActivityNet downloader fetches the clips from YouTube and CVDF mirrors two editions' videos, so anyone can train and score a classifier on a validation split, or on Kinetics-400's or -600's test split. A past paper's clip set cannot be rebuilt exactly, since clips have vanished since.
-  > CVDF currently hosts the videos in the Kinetics-400 and Kinetics-700-2020 datasets.
-- `task.task_distribution_drifts` = true · [S6][kinetics-s6]
-  > Building datasets of realistic videos from YouTube presents the challenge of dealing with video disappearance
-- `task` = exists true; input one clip of about 10 seconds from a YouTube video, at its own resolution and frame rate, with its soundtrack; output Up to five of the edition's action classes (400, 600 or 700), ranked by confidence.; scoring Top-1 and top-5 accuracy over the evaluation clips against each clip's one label; the challenge ranked by the mean of top-1 and top-5 error.; task_distribution_drifts true · [S3][kinetics-s3]
-  > and the winner of the challenge will be selected based on the average of these two errors
-- `execution.reproducibility_tier` = fully-automatable · [S13][kinetics-s13]
-  - why: The lists, labels and downloader are public and no human, physical or maintainer-only step enters a validation-split or Kinetics-400 test score.
-  > pip install --upgrade youtube-dl
-- `execution.harness` = ActivityNet Evaluation toolkit, the Python 2 scripts get\_kinetics\_performance.py and eval\_kinetics.py · [S3][kinetics-s3]
-  > The evaluation code used by the evaluation server can be found here
-- `execution.submission_channel` · [S3][kinetics-s3]
-  > The evaluation code used by the evaluation server can be found here
+- `learned_entrant_evidence` = system EVA's geometry-aware multi-camera 3D tracker, first on the 2026 Track 1 board (3D HOTA 56.5) · [S1][ai-city-challenge-s1]
+  > EVA \[66\] led the public leaderboard among accepted papers with geometry-aware tracking.
+- `reproducible_by_third_party` = false · [S1][ai-city-challenge-s1]
+  - why: The test labels stay with the organisers and Track 6's data never leaves the Hafnia platform, so only the evaluation server produces the official scores; Track 3 publishes a scorer that can be run on labelled validation data.
+  > which exposes managed training and benchmarking workflows without allowing direct extraction of the full real-world traffic corpus
+- `task` = exists true; input per track, synchronised warehouse camera video with calibration (Track 1), traffic-safety video (Track 2), CCTV, fisheye or dashcam clips with questions (Track 3), a text query and a gallery of pedestrian images (Track 4), history frames with a text description of the future (Track 5), or traffic-camera images (Track 6); output Per track, 3D boxes with class and cross-camera identity per frame, captions and answers, answers and explanations, a ranked list of ten gallery images per query, generated future frames, or 2D detections.; scoring Each track on its own metric over its hidden test set, ranked separately on a public board (award-eligible) and a general board; scores shown during the round use half of the test data and are recomputed on the full set after the deadline. · [S7][ai-city-challenge-s7]
+  > Results displayed during the competition are computed on a 50% subset of the test data.
+- `execution.reproducibility_tier` = not-independently-reproducible · [S1][ai-city-challenge-s1]
+  - why: The official scores need the hidden test labels, which only the organisers hold, and Track 6's benchmark never leaves the managed platform.
+  > After the deadline, final scores were recomputed on full hidden test sets and team names were made public for the workshop summary.
+- `execution.harness` = Per track. The evaluation system at eval.aicitychallenge.org scores the uploads; Track 3 ships an evaluate.py validator and scorer with its Hugging Face dataset. · [S9][ai-city-challenge-s9]
+  > submission validator + scorer
+- `execution.submission_channel` · [S7][ai-city-challenge-s7]
+  > Maximum 5 submissions per track per day (Pacific Time). Maximum 20 submissions per track throughout the challenge.
+- `aggregation_policy` = none-by-design · [S9][ai-city-challenge-s9]
+  - why: Every track is ranked on its own board, and Track 3's three boards are not combined either.
+  > Track 3 is organized around three separate leaderboards, each with its own submission and scoring.
 
-#### kinetics · Data and licence
+#### ai-city-challenge · Data and licence
 
-- `as_used` = protocol Top-1 accuracy on the Kinetics-400 validation split, the clips still downloadable, after training on the Kinetics-400 training split from ImageNet-1k initial weights, averaged over 4 x 3 test views.; split val · [S9][kinetics-s9]
-  > Kinetics-400 (K400) \[23\] comprises approximately 240k training videos and 20k validation videos across 400 action classes.
-- `as_used` = protocol Self-supervised pretraining on the Kinetics-400 training videos, then fine-tuning on its labels, with top-1 accuracy over 5 clips x 3 crops per video, averaged across two seeds. · [S10][kinetics-s10]
-  > Our VideoMSN is initialized from pretrained image ViT weights followed by pretraining and fine-tuning on Kinetics-400.
-- `data.access` = fully-open · [S8][kinetics-s8]
-  - why: For Kinetics-700 the maintainers point researchers to the public validation split, and Kinetics-400's and -600's test labels were released with the 2018 note, so every split behind a reported number downloads without an account.
-  > This publication coincides with the release of the test set annotations for both Kinetics-400 and Kinetics-600
-- `data.refresh` = versioned-releases · [S12][kinetics-s12]
-  - why: The data changed in named editions (400, 600, 700, 700-2020), and later corrections to the mirrored videos came as dated notes in the CVDF README.
-  > 4th of August 2021 -- replaced corrupted videos in the kinetics-700-2020 test set
-- `data.data_provenance` = web-scraped, crowd-authored · [S4][kinetics-s4]
-  > Videos are drawn from the YouTube corpus by matching video titles with the Kinetics actions list.
-- `data.contamination_risk` = medium · [S5][kinetics-s5]
-  > It is however not safe to train on Kinetics-700 and then evaluate on Kinetics-600
-- `data.ceiling_anchor_type` = none-known · [S4][kinetics-s4]
-  - why: The paper says clips are labelled for one action even where they show two, and moves to top-5 for that reason; it reports no human or ceiling figure.
-  > clips do not have complete (exhaustive) annotation
-- `data.dataset_licence` = CC-BY-4.0 · [S2][kinetics-s2]
-  > The kinetics dataset is licensed by Google Inc. under a Creative Commons Attribution 4.0 International License.
-- `data.size` = count 20000; unit validation clips (50 per class), labels released; subset Kinetics-400 · [S6][kinetics-s6]
-  > \# clips 246,245 20,000 40,000 392,622 30,000 60,000 545,317 35,000 70,000 545,793 34,256 67,858
-- `data.size` = count 40000; unit test clips (100 per class), labels released in 2018; subset Kinetics-400 · [S6][kinetics-s6]
-  > \# clips 246,245 20,000 40,000 392,622 30,000 60,000 545,317 35,000 70,000 545,793 34,256 67,858
-- `data.size` = count 306245; unit clips, each from a different YouTube video; subset Kinetics-400, all splits · [S4][kinetics-s4]
-  > The current version has 306,245 videos
-- `data.size` = count 495547; unit clips (392,622 training); subset Kinetics-600, all splits · [S8][kinetics-s8]
-  > around 50 392,622 495,547 600
-- `data.size` = count 650317; unit clips (545,317 training); subset Kinetics-700, all splits · [S5][kinetics-s5]
-  > 545,317 650,317 700
-- `data.size` = count 67858; unit test clips (labels not on the CVDF copy); subset Kinetics-700-2020 · [S6][kinetics-s6]
-  > \# clips 246,245 20,000 40,000 392,622 30,000 60,000 545,317 35,000 70,000 545,793 34,256 67,858
-- `data.size` = count 35400; unit test clips still on YouTube on 2020-10-14 (89%); subset Kinetics-400 · [S6][kinetics-s6]
-  > \# clips 14-10-2020 220,033 18,059 35,400
-- `subsets` = id kinetics#activitynet-challenge; label ActivityNet challenge Kinetics task (trimmed action recognition), 2017-2021; scored_separately true · [S3][kinetics-s3]
-  > Task A – Trimmed Action Recognition The goal
-- `subsets` = id kinetics#activitynet-challenge; label ActivityNet challenge Kinetics task (trimmed action recognition), 2017-2021; scored_separately true · [S3][kinetics-s3]
-  > and the winner of the challenge will be selected based on the average of these two errors
-- `subsets` = id kinetics#activitynet-challenge; label ActivityNet challenge Kinetics task (trimmed action recognition), 2017-2021; scored_separately true · [S8][kinetics-s8]
-  > The performance criterion used in the challenge is the average of Top-1 and Top-5 error.
-- `subsets` = id kinetics#challenge-2021-supervised; label Kinetics-700 Challenge 2021, supervised track; parent kinetics#activitynet-challenge; scored_separately true · [S7][kinetics-s7]
-  > We will then train ourselves a linear classifier on top of these feature vectors to determine top-1 and top-5 accuracy and decide on the winning model.
-- `subsets` = id kinetics#challenge-2021-supervised; label Kinetics-700 Challenge 2021, supervised track; parent kinetics#activitynet-challenge; scored_separately true · [S7][kinetics-s7]
-  > (no other modalities, and no external data)
-- `subsets` = id kinetics#challenge-2021-self-supervised; label Kinetics-700 Challenge 2021, self-supervised track; parent kinetics#activitynet-challenge; scored_separately true; capability_override perception, distribution-shift-generalization · [S7][kinetics-s7]
-  > to test for out of domain generalization
-- `subsets` = id kinetics#challenge-2021-self-supervised; label Kinetics-700 Challenge 2021, self-supervised track; parent kinetics#activitynet-challenge; scored_separately true; capability_override perception, distribution-shift-generalization · [S7][kinetics-s7]
-  > The Kinetics 2021 challenge will have two tracks: supervised and self-supervised classification.
+- `data.access` = train-open-test-held-out · [S5][ai-city-challenge-s5]
+  - why: Training and validation data with labels are released for each track, and test inputs are released for most, but the test labels are not; scores come only from the evaluation server.
+  > AI City Challenge datasets are now available without requiring a data access request form.
+- `data.refresh` = periodic-recompetition · [S8][ai-city-challenge-s8]
+  - why: The series runs dated yearly editions whose line-up changes between them; Track 1's warehouse tracking has been rebuilt each year since 2024 on new synthetic scenes, and Track 3 was new in 2026.
+  > \[withheld: it may name a person; see the entry file\]
+- `data.data_provenance` = simulation-generated, model-generated, real-world-instrument, inherited-from-constituents · [S9][ai-city-challenge-s9]
+  > Annotations were generated by a three-stage VLM auto-labeling pipeline (Gemini 3.1 Pro for video captioning and structured event description; Gemma-4 for multi-task Q&A with chain-of-thought reasoning).
+- `data.contamination_risk` = medium · [S9][ai-city-challenge-s9]
+  > Our in-domain TAR test set comprises 960 human-curated annotations covering 80 short clips trimmed from 17 public YouTube videos
+- `data.ceiling_anchor_type` = theoretical-maximum · [S1][ai-city-challenge-s1]
+  > Track 4 produced high retrieval scores, indicating rapid progress on the PAB synthetic-to-real setting.
+- `data.size` = count 8; unit evaluation-server leaderboards (six primary tracks plus Track 3's two out-of-domain boards); subset 2026 edition · [S1][ai-city-challenge-s1]
+  > The 2026 AI City Challenge was organized around six primary challenge tracks and eight evaluation-server leaderboards
+- `data.size` = count 960; unit human-curated test annotations on 80 held-out clips (TAR-Bench); subset 2026 Track 3, TAR board · [S1][ai-city-challenge-s1]
+  > TAR-Bench provides 960 human-curated annotations for 80 held-out clips.
+- `data.size` = count 1978; unit text queries, against a gallery of 1,978 matching real pedestrian images and 34,795 distractors; subset 2026 Track 4 · [S10][ai-city-challenge-s10]
+  > The new test set (name-masked test set) includes 1,978 query texts (normal text: abnormal text = 1:1) and a gallery of real images.
+- `data.size` = count 44040; unit training annotations over 3,670 CCTV videos; subset 2026 Track 3, TAR training set · [S9][ai-city-challenge-s9]
+  > The training dataset consists of 44,040 annotations covering 3,670 CCTV transportation videos (965 anomalous, 2,705 normal; \~26.1 hours total) sourced from eight public open-source datasets.
+- `subsets` = id ai-city-challenge#2026-multi-camera-3d-perception; label 2026, Track 1: Multi-Camera 3D Perception (Sim2Real); capability_override perception, distribution-shift-generalization · [S3][ai-city-challenge-s3]
+  > Evaluation is based on 3D HOTA (Higher Order Tracking Accuracy).
+- `subsets` = id ai-city-challenge#2026-multi-camera-3d-perception; label 2026, Track 1: Multi-Camera 3D Perception (Sim2Real); capability_override perception, distribution-shift-generalization · [S1][ai-city-challenge-s1]
+  > The hidden test set used real-world video in layouts that differ from the synthetic training scenes, making the task a strict Sim2Real benchmark rather than a closed-world tracking exercise.
+- `subsets` = id ai-city-challenge#2026-multi-camera-3d-perception; label 2026, Track 1: Multi-Camera 3D Perception (Sim2Real); capability_override perception, distribution-shift-generalization · [S8][ai-city-challenge-s8]
+  > participants must develop models that rely solely on RGB inputs at inference time
+- `subsets` = id ai-city-challenge#2026-multi-camera-3d-perception; label 2026, Track 1: Multi-Camera 3D Perception (Sim2Real); capability_override perception, distribution-shift-generalization · [S8][ai-city-challenge-s8]
+  > Submissions demonstrating online tracking, relying only on past-frame information, receive a +10% multiplicative bonus when determining the final winner and runner-up.
+- `subsets` = id ai-city-challenge#2026-traffic-safety-captioning; label 2026, Track 2: Transportation Safety Understanding and Captioning (Sim2Real); capability_override perception, distribution-shift-generalization · [S1][ai-city-challenge-s1]
+  > Track 2 uses the Digital Twin WTS setting for synthetic-to-real traffic safety understanding
+- `subsets` = id ai-city-challenge#2026-traffic-safety-captioning; label 2026, Track 2: Transportation Safety Understanding and Captioning (Sim2Real); capability_override perception, distribution-shift-generalization · [S1][ai-city-challenge-s1]
+  > The hidden test set uses real WTS videos, so the benchmark measures whether methods can transfer from controlled synthetic scenes to real camera footage
+- `subsets` = id ai-city-challenge#2026-traffic-safety-captioning; label 2026, Track 2: Transportation Safety Understanding and Captioning (Sim2Real); capability_override perception, distribution-shift-generalization · [S1][ai-city-challenge-s1]
+  > The final score averaged caption and VQA components
+- `subsets` = id ai-city-challenge#2026-traffic-safety-captioning; label 2026, Track 2: Transportation Safety Understanding and Captioning (Sim2Real); capability_override perception, distribution-shift-generalization · [S3][ai-city-challenge-s3]
+  > Top-performing teams are required to submit Dockerized solutions for reproducibility and deployment validation.
+- `subsets` = id ai-city-challenge#2026-anomalous-events; label 2026, Track 3: Anomalous Events in Transportation; capability_override perception · [S1][ai-city-challenge-s1]
+  > Track 3 introduces TAR (Traffic Anomaly Reasoning) and TAR-Bench for traffic anomaly reasoning
+- `subsets` = id ai-city-challenge#2026-anomalous-events; label 2026, Track 3: Anomalous Events in Transportation; capability_override perception · [S9][ai-city-challenge-s9]
+  > Track 3 is organized around three separate leaderboards, each with its own submission and scoring.
+- `subsets` = id ai-city-challenge#2026-tar; label 2026, Track 3: Traffic Anomaly Reasoning (TAR), the in-domain board; parent ai-city-challenge#2026-anomalous-events; items 960; capability_override perception · [S9][ai-city-challenge-s9]
+  > Our in-domain TAR test set comprises 960 human-curated annotations covering 80 short clips trimmed from 17 public YouTube videos
+- `subsets` = id ai-city-challenge#2026-tar; label 2026, Track 3: Traffic Anomaly Reasoning (TAR), the in-domain board; parent ai-city-challenge#2026-anomalous-events; items 960; capability_override perception · [S9][ai-city-challenge-s9]
+  > The in-domain (TAR) overall score is now the unweighted mean over the remaining 9 task types.
+- `subsets` = id ai-city-challenge#2026-tar; label 2026, Track 3: Traffic Anomaly Reasoning (TAR), the in-domain board; parent ai-city-challenge#2026-anomalous-events; items 960; capability_override perception · [S9][ai-city-challenge-s9]
+  > BERTScore F1 (roberta-large, rescale\_with\_baseline=True)
+- `subsets` = id ai-city-challenge#2026-tar; label 2026, Track 3: Traffic Anomaly Reasoning (TAR), the in-domain board; parent ai-city-challenge#2026-anomalous-events; items 960; capability_override perception · [S3][ai-city-challenge-s3]
+  > the temporal\_localization task is removed from the TAR leaderboard score
+- `subsets` = id ai-city-challenge#2026-fetv; label 2026, Track 3 out-of-domain: FishEye Traffic Violation (FETV), server Track 7; parent ai-city-challenge#2026-anomalous-events; items 200; capability_override perception, distribution-shift-generalization · [S9][ai-city-challenge-s9]
+  > The test set consists of 200 short video clips extracted from Fisheye8K source videos
+- `subsets` = id ai-city-challenge#2026-fetv; label 2026, Track 3 out-of-domain: FishEye Traffic Violation (FETV), server Track 7; parent ai-city-challenge#2026-anomalous-events; items 200; capability_override perception, distribution-shift-generalization · [S9][ai-city-challenge-s9]
+  > Categorical fields are scored with macro-averaged F1.
+- `subsets` = id ai-city-challenge#2026-psi-vqa; label 2026, Track 3 out-of-domain: Egocentric Dashcam Pedestrian Intent (PSI VQA), server Track 8; parent ai-city-challenge#2026-anomalous-events; items 40; capability_override perception, distribution-shift-generalization · [S9][ai-city-challenge-s9]
+  > The test set consists of 40 egocentric dashcam video clips from the PSI 2.0 dataset
+- `subsets` = id ai-city-challenge#2026-text-person-search; label 2026, Track 4: Text-Based Person Re-Identification (Sim2Real); items 1978; capability_override grounding, distribution-shift-generalization · [S1][ai-city-challenge-s1]
+  > Track 4 uses the Pedestrian Anomaly Behavior (PAB) benchmark for text-based person anomaly search
+- `subsets` = id ai-city-challenge#2026-text-person-search; label 2026, Track 4: Text-Based Person Re-Identification (Sim2Real); items 1978; capability_override grounding, distribution-shift-generalization · [S1][ai-city-challenge-s1]
+  > Participants retrieved real pedestrian images from natural-language descriptions that mention both appearance and behavior.
+- `subsets` = id ai-city-challenge#2026-text-person-search; label 2026, Track 4: Text-Based Person Re-Identification (Sim2Real); items 1978; capability_override grounding, distribution-shift-generalization · [S10][ai-city-challenge-s10]
+  > The PAB training set consists of 1,013,605 synthetic images of normal and abnormal behaviors.
+- `subsets` = id ai-city-challenge#2026-text-person-search; label 2026, Track 4: Text-Based Person Re-Identification (Sim2Real); items 1978; capability_override grounding, distribution-shift-generalization · [S10][ai-city-challenge-s10]
+  > The gallery contains 1,978 ground-truth pedestrian images corresponding to the queries, along with 34,795 distractor images.
+- `subsets` = id ai-city-challenge#2026-text-person-search; label 2026, Track 4: Text-Based Person Re-Identification (Sim2Real); items 1978; capability_override grounding, distribution-shift-generalization · [S3][ai-city-challenge-s3]
+  > Accuracy is measured using mean Average Precision (mAP).
+- `subsets` = id ai-city-challenge#2026-traffic-video-forecasting; label 2026, Track 5: Generative Traffic Video Forecasting; capability_override generation-fidelity · [S1][ai-city-challenge-s1]
+  > Participants generated future frames conditioned on recent history frames and textual descriptions of target future behavior.
+- `subsets` = id ai-city-challenge#2026-traffic-video-forecasting; label 2026, Track 5: Generative Traffic Video Forecasting; capability_override generation-fidelity · [S1][ai-city-challenge-s1]
+  > and FID \[19\] and FVD \[59\] for distributional realism
+- `subsets` = id ai-city-challenge#2026-cross-city-detection; label 2026, Track 6: Cross-City Object Detection (Milestone Project Hafnia); capability_override perception, distribution-shift-generalization · [S3][ai-city-challenge-s3]
+  > organized by Milestone Project Hafnia and Universidad Autónoma de Madrid
+- `subsets` = id ai-city-challenge#2026-cross-city-detection; label 2026, Track 6: Cross-City Object Detection (Milestone Project Hafnia); capability_override perception, distribution-shift-generalization · [S1][ai-city-challenge-s1]
+  > which exposes managed training and benchmarking workflows without allowing direct extraction of the full real-world traffic corpus
 
-#### kinetics · Governance and independence
+#### ai-city-challenge · Governance and independence
 
-- `governance.maintainer` = DeepMind (Google DeepMind) · [S4][kinetics-s4]
-  - why: The papers present it as DeepMind's dataset, DeepMind funded each edition's collection, and its open-source page distributed the lists and labels. The CVDF repository mirrors the videos and the ActivityNet repository hosts the downloader and scorer, but neither is said to maintain the editions.
-  > The collection of this dataset was funded by DeepMind.
-- `governance.submission_process` = held-out-server · [S8][kinetics-s8]
-  > and also created an additional held-out test set for the purpose of the Activity-Net Challenge
-- `governance.funding` · [S4][kinetics-s4]
-  > The collection of this dataset was funded by DeepMind.
-- `governance.known_limitation` · [S6][kinetics-s6]
-  > Building datasets of realistic videos from YouTube presents the challenge of dealing with video disappearance
+- `governance.maintainer` = \[withheld: it may name a person; see the entry file\] · [S1][ai-city-challenge-s1]
+  - why: \[withheld: it may name a person; see the entry file\]
+  > \[withheld: it may name a person; see the entry file\]
+- `governance.maintainer_type` = conference-workshop · [S3][ai-city-challenge-s3]
+  - why: The challenge is held each year as a workshop of a computer vision conference, and the 2026 tracks were organised by different groups, Track 6 by an outside company and university.
+  > organized by Milestone Project Hafnia and Universidad Autónoma de Madrid
+- `governance.submission_process` = held-out-server · [S7][ai-city-challenge-s7]
+  > Please note that submission privileges require administrator approval.
+- `governance.independence_flags` = flag prize-sponsored-by-industry · [S11][ai-city-challenge-s11]
+  > \[withheld: it may name a person; see the entry file\]
+- `governance.independence_flags` = flag single-evaluator-private-test-set · [S1][ai-city-challenge-s1]
+  > After the deadline, final scores were recomputed on full hidden test sets and team names were made public for the workshop summary.
+- `governance.funding` · [S1][ai-city-challenge-s1]
+  > Intelligence Advanced Research Projects Activity (IARPA)
 
-#### kinetics · Lifecycle and activity
+#### ai-city-challenge · Lifecycle and activity
 
-- `lifecycle` = active · [S9][kinetics-s9]
-  - why: Results are still being produced. A November 2026 paper reports Kinetics-400 top-1 accuracy for its models beside UCF101, HMDB51 and Diving48, and a September 2026 self-supervised paper does the same. The ActivityNet challenge's Kinetics task last ran in 2021, which goes to activity (ADR-0019).
-  > VideoMogaNet achieves performance on par with or better than state-of-the-art action recognition approaches across multiple video benchmarks (UCF101, HMDB51, Kinetics-400, Diving48)
-- `activity` = unknown · [S5][kinetics-s5]
-  - why: The route that would show the current state, the ActivityNet evaluation server for the held-out test sets, sits behind a login. The Kinetics-400 and -600 test labels have been public since 2018, and for Kinetics-700 the maintainers send researchers to the public validation split.
-  > We encourage researchers to report results on the standard validation set
-- `events` = name Kinetics challenges at the ActivityNet workshop, CVPR 2017 and 2018; kind Yearly challenge on the current edition's held-out test set, Kinetics-400 in 2017 and Kinetics-600 in 2018 · [S8][kinetics-s8]
-  > The second challenge occurred at the ActivityNet workshop in CVPR 2018, this time using Kinetics-600.
-- `events` = name Kinetics challenge 2019 (ActivityNet Task A, Trimmed Action Recognition); kind Yearly challenge on Kinetics-700's held-out test set, 15 teams · [S5][kinetics-s5]
-  > The 2019 challenge featured the new Kinetics-700 dataset and had 15 participating teams.
-- `events` = name Kinetics challenge 2020 (ActivityNet Task B); kind Yearly challenge on Kinetics-700 · [S11][kinetics-s11]
-  > Task B – Kinetics Challenge The goal
-- `events` = name Kinetics-700 Challenge 2021 (ActivityNet); kind Yearly challenge on Kinetics-700-2020 in a supervised and a self-supervised track (subsets) · [S7][kinetics-s7]
-  > The Kinetics 2021 challenge will have two tracks: supervised and self-supervised classification.
+- `lifecycle` = active · [S1][ai-city-challenge-s1]
+  - why: The 10th edition ran from April to July 2026 with 325 registered teams, more than in 2025, and its results and papers were presented at ECCV 2026 on 8 September.
+  > The 2026 challenge registered 325 teams, compared with 245 in 2025, a growth of about 33%
+- `activity` = leaderboard-live-no-round · [S5][ai-city-challenge-s5]
+  - why: The series runs in yearly rounds and none is open, but the evaluation servers of the 2021 to 2025 editions remain open for registered teams, so a standing route to a scored result exists between rounds.
+  > The evaluation servers for the following years remain open
+- `events` = name 10th AI City Challenge workshop at ECCV 2026, Malmö, 8 September 2026, with the winners and the accepted papers; kind workshop · [S6][ai-city-challenge-s6]
+  > Congratulations to the winners and runners-up of the 10th AI City Challenge, announced at the ECCV 2026 workshop on September 8, 2026.
 
-**Open review checks** (10):
+**Open review checks** (11):
 
-1. (field `versions`) Identity. One entry with Kinetics-400, -600, -700 and -700-2020 as editions, because one maintainer issued all four on the same task with new clips and a growing class list, and the 2020 note calls them editions. Each edition is still cited and reported in its own right, Kinetics-400 most of all, which is 04 S4's test for a separate benchmark ("independently versioned and cited"). The supersedes chain records order only; no edition is marked superseded\_by. · [S6][kinetics-s6]
-   > Three editions have been released: Kinetics-400 \[6\], Kinetics-600 \[1\] and Kinetics-700 \[2\]
-2. (field `versions`) Kinetics-700-2020 as an edition rather than a revision. It keeps Kinetics-700's classes and mostly its clips, topping up the 123 rarest classes and removing some clips, which is close to revision's "same items, changed contents". The maintainers' own word is edition. · [S6][kinetics-s6]
-   > Note, unlike in previous years we have not increased the number of classes.
-3. (field `data.access`) data.access fully-open is judged on the splits papers report (a validation split, or Kinetics-400's released test labels). If the current edition's test split decides (fully-open's rule for families), Kinetics-700-2020's CVDF test list carries no labels, which gives train-open-test-held-out and reproducibility not-independently-reproducible. · [S14][kinetics-s14]
-   > youtube\_id,time\_start,time\_end,split
-4. (field `activity`) activity unknown. No challenge has run since 2021 and the evaluation server is behind a login. closed fits if the server no longer scores; leaderboard-live-no-round if it still takes held-out-test submissions.
-5. (field `execution.reproducibility_blockers`) Vanishing clips are recorded as task\_distribution\_drifts and in the tier note, not as the live-world-state blocker, following audioset; tier 3 forbids that blocker beside fully-automatable. · [S5][kinetics-s5]
-   > since YouTube videos are deleted or unlisted over time (about 3% per year)
-6. (field `governance.maintainer`) maintainer DeepMind as an industry-lab. The papers present it as DeepMind's, and the dataset page licensed the data in Google Inc.'s name; CVDF and ActivityNet host copies and tools. Whether CVDF's mirror makes it a co-maintainer was not settled.
-7. (field `governance.independence_flags`) independence not assessed. The maintainers' own I3D baselines appear in every note; the challenge entrant lists for 2017, 2018, 2020 and 2021 were not read.
-8. (field `data.dataset_licence`) dataset\_licence CC-BY-4.0 rests on a 2023 Wayback capture of the maintainer's page; no live page states it now, and the YouTube videos' and CVDF mirror's terms are unstated. · [S2][kinetics-s2]
-   > The kinetics dataset is licensed by Google Inc. under a Creative Commons Attribution 4.0 International License.
-9. (field `lineage`) Kinetics-derived datasets the maintainer page lists beside the editions (AVA-Kinetics, Countix, Compressed Kinetics600) are not recorded as variants; they carry other tasks on Kinetics videos. Mini-Kinetics and Kinetics-Sounds were not looked at.
-10. (field `lifecycle`) Saturation is derived and was not set. Kinetics-400 top-1 in the 2026 papers read is around 80 to 83%, but the non-exhaustive labels leave the ceiling unknown.
+1. (field `versions`) Identity. The entry is the series as one family, with yearly editions as versions and the 2026 tracks as subsets. Some tracks rest on datasets with their own papers and lives (TAR, now a NeurIPS 2026 datasets paper; PAB; WTS; PhysicalAI-SmartSpaces), any of which could become an entry with a lineage edge to this one. · S12
+   > TAR paper accepted to the NeurIPS 2026 Evaluations and Datasets Track!
+2. (field `domain`) Domain primary is vision/video-understanding, from the series' history of tracking, counting, re-identification and anomaly detection on video. In 2026 five of the eight boards are multimodal (Tracks 2, 3, 7, 8 and 4), so a reader of the 2026 edition alone could make multimodal/video-language the primary. · [S1][ai-city-challenge-s1]
+   > Since its 2017 start with vehicle detection, classification, and tracking
+3. (field `evaluation_method`) Track 3's open-ended scoring. The track page and the board's JSON score open-ended answers by BERTScore F1, while the summary paper says BLEU, METEOR, ROUGE and CIDEr; the entry follows the page. · [S1][ai-city-challenge-s1]
+   > Closed-form tasks used accuracy-style scoring, while text-generation tasks used BLEU, METEOR, ROUGE, and CIDEr
+4. (field `evaluation_method`) Track 5's metrics. The home page lists vision-language model scores, the paper CLIP-S beside PSNR, SSIM, LPIPS, FID and FVD, and the board has columns for PSNR, SSIM, LPIPS, CLIP, FID and FVD. If a prompted VLM scores safety-critical events, model-graded-judge applies; the Track 5 page was not read. · [S3][ai-city-challenge-s3]
+   > Evaluation metrics include PSNR, SSIM, LPIPS, FVD, and vision-language model (VLM) scores for safety-critical events.
+5. (field `governance.independence_flags`) \[withheld: it may name a person; see the entry file\] · [S4][ai-city-challenge-s4]
+   > "data":{"models\_used":"Cosmos3-Super"}
+6. (field `governance.maintainer_type`) \[withheld: it may name a person; see the entry file\] · [S2][ai-city-challenge-s2]
+   > \[withheld: it may name a person; see the entry file\]
+7. (field `activity`) activity leaderboard-live-no-round rests on the dataset page saying the 2021 to 2025 servers remain open; whether they still score new uploads, and whether the 2026 server does, was not tested (no account was made). If they only display old results, between-rounds applies. Re-check for a 2027 call in spring 2027. · [S7][ai-city-challenge-s7]
+   > Note: The 2021-2025 evaluation server remains available.
+8. (field `learned_entrant_evidence`) The winners page and the summary paper give different final numbers for some teams (Track 1's runner-up 48.23 on the winners page, 52.01 in the paper and on the board; Track 5's winner 76.39 and 76.49), and the winners page labels Track 5's column mAP. The entry quotes only Track 1's winner, on which they agree. · [S6][ai-city-challenge-s6]
+   > The results below reflect the final code, eligibility, and reproducibility reviews completed by the track teams.
+9. (field `subsets`) Track 4 is text-based retrieval of real pedestrian images, which the challenge calls person re-identification. The real gallery shows people; the page calls the new test set name-masked, and no source read describes consent or the images' origin. A reviewer may want a data-ethics note. · [S10][ai-city-challenge-s10]
+   > The new test set (name-masked test set) includes 1,978 query texts (normal text: abnormal text = 1:1) and a gallery of real images.
+10. (field `data.ceiling_anchor_type`) ceiling\_anchor\_type theoretical-maximum. Track 4's winner scored 99.30% mAP and the Track 3 board's top yes/no accuracy is 1, so parts of the 2026 edition are near their bounds; a saturation note per subset may be wanted. · [S4][ai-city-challenge-s4]
+   > "bcq\_accuracy":1,"mcq\_accuracy":0.9625
+11. (field `versions`) The 2017 to 2025 editions are recorded from the summary-papers page only. Their summary papers (CVPR and ICCV workshop proceedings) and the past challenge pages were not read, so the earlier line-ups, dates and team counts are left empty.
 
-**Reviewer checklist** for `kinetics`:
+**Reviewer checklist** for `ai-city-challenge`:
 
 - [ ] Identity and id: the name, aliases, id, paper and release date are right, and this is one benchmark, not a family or an edition of another
 - [ ] Domain and capabilities: the primary and secondary subdomains, capabilities, evaluation methods and intended subjects fit, and no rejected term should have been kept
@@ -733,27 +781,257 @@ Considered and rejected:
 - [ ] Every open review check above is answered or resolved
 - [ ] Nothing here would embarrass the catalogue in front of a specialist
 
-[kinetics-s1]: https://arxiv.org/abs/1705.06950
-[kinetics-s2]: https://www.deepmind.com/open-source/kinetics
-[kinetics-s3]: http://activity-net.org/challenges/2019/tasks/guest_kinetics.html
-[kinetics-s4]: https://arxiv.org/pdf/1705.06950v1
-[kinetics-s5]: https://arxiv.org/pdf/1907.06987v2
-[kinetics-s6]: https://arxiv.org/pdf/2010.10864v1
-[kinetics-s7]: http://activity-net.org/challenges/2021/tasks/guest_kinetics.html
-[kinetics-s8]: https://arxiv.org/pdf/1808.01340v1
-[kinetics-s9]: https://arxiv.org/pdf/2611.05633v1
-[kinetics-s10]: https://arxiv.org/pdf/2609.40347v1
-[kinetics-s11]: http://activity-net.org/challenges/2020/tasks/guest_kinetics.html
-[kinetics-s12]: https://raw.githubusercontent.com/cvdfoundation/kinetics-dataset/e6bea42025c7249ca2ac9da30a1b34758f0476e8/README.md
-[kinetics-s13]: https://raw.githubusercontent.com/activitynet/ActivityNet/82304fa9f4a7219421df13dae6347a445c4cf5bc/Crawler/Kinetics/README.md
-[kinetics-s14]: https://s3.amazonaws.com/kinetics/700_2020/annotations/test.csv
-[kinetics-s15]: https://arxiv.org/abs/1808.01340
-[kinetics-s16]: https://arxiv.org/abs/1907.06987
-[kinetics-s17]: https://arxiv.org/abs/2010.10864
-[kinetics-s18]: https://s3.amazonaws.com/kinetics/700_2020/K700_2020_readme.txt
-[kinetics-s19]: https://raw.githubusercontent.com/activitynet/ActivityNet/82304fa9f4a7219421df13dae6347a445c4cf5bc/Evaluation/get_kinetics_performance.py
+[ai-city-challenge-s1]: https://arxiv.org/pdf/2608.17044v1
+[ai-city-challenge-s2]: https://www.aicitychallenge.org/challenge-summary-papers/
+[ai-city-challenge-s3]: https://www.aicitychallenge.org/
+[ai-city-challenge-s4]: https://eval.aicitychallenge.org/aicity2026/submission/leaderboard/stats/general/3
+[ai-city-challenge-s5]: https://www.aicitychallenge.org/ai-city-challenge-dataset-access/
+[ai-city-challenge-s6]: https://www.aicitychallenge.org/2026-challenge-winners/
+[ai-city-challenge-s7]: https://www.aicitychallenge.org/2026-evaluation-system/
+[ai-city-challenge-s8]: https://www.aicitychallenge.org/2026-track1/
+[ai-city-challenge-s9]: https://www.aicitychallenge.org/2026-track3/
+[ai-city-challenge-s10]: https://www.aicitychallenge.org/2026-track4/
+[ai-city-challenge-s11]: https://www.aicitychallenge.org/2026-challenge-awards/
+[ai-city-challenge-s13]: https://arxiv.org/abs/2608.17044
 
-### 2.4 ETH3D (eth3d)
+### 2.4 ScanNet++ (scannetpp)
+
+`data/benchmarks/vision/scannetpp.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-28 · last verified 2026-11-28
+
+*Laser-scanned rooms with DSLR and iPhone captures, for novel view synthesis and 3D semantic and instance labels.*
+
+A dataset of indoor scenes, each captured with a Faro laser scanner at sub-millimetre resolution, a DSLR camera at 33 megapixels and an iPhone RGB-D stream, registered together, with the laser-scan meshes annotated with long-tail, multilabel semantics and instances (ICCV 2023, Technical University of Munich). Its benchmark server scores hidden test sets on four boards. Novel view synthesis on DSLR images renders held-out DSLR views of 50 test scenes (or a 12-scene small set) whose test poses lie outside the training trajectory, in a fisheye and an undistorted track; novel view synthesis on iPhone images, added in October 2025, trains on the commodity iPhone capture of 12 scenes and tests against DSLR images, after colour correction. Both are scored by PSNR, SSIM and LPIPS averaged over all test images. 3D semantic segmentation labels every vertex of 50 test meshes with the top 100 classes, scored by Top-1 and Top-3 IoU against multilabel ground truth, and 3D instance segmentation scores vertex masks by AP over IoU thresholds. Version 1 (November 2023) had 380 scenes; version 2 (December 2024) has 1,006, with the test splits kept and their annotations and poses improved, and the boards show the two versions apart. Access needs an account, an approved application and terms of use signed by hand, and a user may submit four times per task. The maintainers run the boards as a CVPR workshop challenge each year since 2024.
+
+| Classification | |
+| --- | --- |
+| Primary domain | vision/novel-view-synthesis |
+| Secondary domains | vision/segmentation, vision/detection |
+| Capabilities | generation-fidelity, perception |
+| Evaluation methods | domain-metric, model-derived-metric |
+| Designed for | task-specific-supervised-model |
+| Evaluation target · execution mode · ground truth | learned-system · automated · held-out-labels |
+| Lifecycle · activity | active · leaderboard-live-no-round |
+| Data access · refresh · contamination risk | train-open-test-held-out · versioned-releases · low |
+| Reproducibility tier · harness | not-independently-reproducible · official-harness |
+| Maintainer type · submission process | academic-lab · held-out-server |
+| Independence flags | single-evaluator-private-test-set |
+| Licences: code · dataset | null · ScanNet++ Terms of Use (non-commercial research and educational use only) |
+| Released | 2023-08-22 |
+| Links | homepage [scannetpp.mlsg.cit.tum.de/scannetpp/](https://scannetpp.mlsg.cit.tum.de/scannetpp/) · repository [github.com/scannetpp/scannetpp](https://github.com/scannetpp/scannetpp) · leaderboard [scannetpp.mlsg.cit.tum.de/scannetpp/benchmark/nvs](https://scannetpp.mlsg.cit.tum.de/scannetpp/benchmark/nvs) |
+
+**Sources**
+
+| | Source | Type · publisher | URL | Archived copy |
+| --- | --- | --- | --- | --- |
+| S1 | `src-arxiv-2308-11417-v1` | preprint · arXiv | [arxiv.org/pdf/2308.11417v1](https://arxiv.org/pdf/2308.11417v1) | none (not-required) |
+| S2 | `src-arxiv-2308-11417` | preprint · arXiv | [arxiv.org/abs/2308.11417](https://arxiv.org/abs/2308.11417) | none (not-required) |
+| S3 | `src-scannetpp-benchmark-nvs-iphone` | leaderboard-page · ScanNet++ (Technical University of Munich) | [scannetpp.mlsg.cit.tum.de/scannetpp/benchmark/nvs\_iphone](https://scannetpp.mlsg.cit.tum.de/scannetpp/benchmark/nvs_iphone) | none (withheld) |
+| S4 | `src-scannetpp-benchmark-nvs` | leaderboard-page · ScanNet++ (Technical University of Munich) | [scannetpp.mlsg.cit.tum.de/scannetpp/benchmark/nvs](https://scannetpp.mlsg.cit.tum.de/scannetpp/benchmark/nvs) | none (withheld) |
+| S5 | `src-scannetpp-benchmark-semseg` | leaderboard-page · ScanNet++ (Technical University of Munich) | [scannetpp.mlsg.cit.tum.de/scannetpp/benchmark/semseg](https://scannetpp.mlsg.cit.tum.de/scannetpp/benchmark/semseg) | none (withheld) |
+| S6 | `src-cvf-scannetpp-pdf` | paper · Computer Vision Foundation | [openaccess.thecvf.com/content/ICCV2023/papers/Yeshwanth\_ScanNet\_A\_Hig...](https://openaccess.thecvf.com/content/ICCV2023/papers/Yeshwanth_ScanNet_A_High-Fidelity_Dataset_of_3D_Indoor_Scenes_ICCV_2023_paper.pdf) | none (withheld) |
+| S7 | `src-github-scannetpp-readme` | repository · ScanNet++ (GitHub) | [raw.githubusercontent.com/scannetpp/scannetpp/21ba1dc724/README.md](https://raw.githubusercontent.com/scannetpp/scannetpp/21ba1dc724/README.md) | none (withheld) |
+| S8 | `src-arxiv-2610-38951-v1` | preprint · arXiv | [arxiv.org/pdf/2610.38951v1](https://arxiv.org/pdf/2610.38951v1) | none (not-required) |
+| S9 | `src-arxiv-2604-19609-v2` | preprint · arXiv | [arxiv.org/pdf/2604.19609v2](https://arxiv.org/pdf/2604.19609v2) | none (not-required) |
+| S10 | `src-scannetpp-benchmark-docs` | documentation · ScanNet++ (Technical University of Munich) | [scannetpp.mlsg.cit.tum.de/scannetpp/benchmark/docs](https://scannetpp.mlsg.cit.tum.de/scannetpp/benchmark/docs) | [capture 2026-11-28](https://web.archive.org/web/20261128062956/https://scannetpp.mlsg.cit.tum.de/scannetpp/benchmark/docs) |
+| S11 | `src-scannetpp-cvpr2024` | documentation · ScanNet++ (Technical University of Munich) | [scannetpp.mlsg.cit.tum.de/scannetpp/cvpr2024](https://scannetpp.mlsg.cit.tum.de/scannetpp/cvpr2024) | none (withheld) |
+| S12 | `src-scannetpp-cvpr2025` | documentation · ScanNet++ (Technical University of Munich) | [scannetpp.mlsg.cit.tum.de/scannetpp/cvpr2025](https://scannetpp.mlsg.cit.tum.de/scannetpp/cvpr2025) | none (withheld) |
+| S13 | `src-scannetpp-cvpr2026` | documentation · ScanNet++ (Technical University of Munich) | [scannetpp.mlsg.cit.tum.de/scannetpp/cvpr2026](https://scannetpp.mlsg.cit.tum.de/scannetpp/cvpr2026) | none (withheld) |
+| S14 | `src-scannetpp-documentation` | documentation · ScanNet++ (Technical University of Munich) | [scannetpp.mlsg.cit.tum.de/scannetpp/documentation](https://scannetpp.mlsg.cit.tum.de/scannetpp/documentation) | [capture 2026-11-28](https://web.archive.org/web/20261128063058/https://scannetpp.mlsg.cit.tum.de/scannetpp/documentation) |
+| S15 | `src-scannetpp-changelog` | documentation · ScanNet++ (Technical University of Munich) | [scannetpp.mlsg.cit.tum.de/scannetpp/changelog](https://scannetpp.mlsg.cit.tum.de/scannetpp/changelog) | [capture 2026-11-28](https://web.archive.org/web/20261128063023/https://scannetpp.mlsg.cit.tum.de/scannetpp/changelog) |
+| S16 | `src-scannetpp-terms-of-use` | documentation · Technical University of Munich | [scannetpp.mlsg.cit.tum.de/scannetpp/static/scannetpp-terms-of-use.pdf](https://scannetpp.mlsg.cit.tum.de/scannetpp/static/scannetpp-terms-of-use.pdf) | [capture 2026-11-28](https://web.archive.org/web/20261128063124/https://scannetpp.mlsg.cit.tum.de/scannetpp/static/scannetpp-terms-of-use.pdf) |
+| S17 | `src-scannetpp-benchmark-insseg` | leaderboard-page · ScanNet++ (Technical University of Munich) | [scannetpp.mlsg.cit.tum.de/scannetpp/benchmark/insseg](https://scannetpp.mlsg.cit.tum.de/scannetpp/benchmark/insseg) | none (withheld) |
+| S18 | `src-scannetpp-home` | documentation · ScanNet++ (Technical University of Munich) | [scannetpp.mlsg.cit.tum.de/scannetpp/](https://scannetpp.mlsg.cit.tum.de/scannetpp/) | none (withheld) |
+
+**Evidence** (51 quoted fields), by checklist area:
+
+#### scannetpp · Identity and id
+
+- `self_description` · [S1][scannetpp-s1]
+  > ScanNet++ enables a new real-world benchmark for novel view synthesis, both from high-quality RGB capture
+- `released` = 2023-08-22 · [S2][scannetpp-s2]
+  > Submitted on 22 Aug 2023
+- `release_venue` = ICCV 2023 · [S2][scannetpp-s2]
+  > Comments: ICCV 2023.
+
+#### scannetpp · Domain and capabilities
+
+- `domain` = primary vision/novel-view-synthesis; secondary vision/segmentation, vision/detection · [S1][scannetpp-s1]
+  - why: The paper leads with novel view synthesis, two of the four boards (DSLR, in two tracks, and iPhone) render unobserved views scored against held-out DSLR photographs, which is the leaf's definition, and Stage 3 read the majority of boards the same way (ADR-0016, applied by ADR-0020). The semantic board labels every vertex of the laser-scan mesh and the instance board detects and masks instances, scored by IoU and AP; vision/segmentation and vision/detection are defined on images, and ADR-0020 keeps them for 3D scene labelling with a note, as for scannet (the gap is taxonomy/\_failures/2026-11-28-scannetpp-001). No language enters any board.
+  > ScanNet++ enables a new real-world benchmark for novel view synthesis, both from high-quality RGB capture
+- `capability` = generation-fidelity · [S4][scannetpp-s4]
+  - why: The view-synthesis boards compare each rendered image with the held-out photograph by PSNR, SSIM and LPIPS, a produced image scored by its similarity to a reference.
+  > We evaluate the similarity beween the ground truth and generated RGB images.
+- `capability` = perception · [S5][scannetpp-s5]
+  - why: The semantic and instance boards score labels and masks recovered from the captured scene against the annotators' labels, as capabilities.yaml's own scannetpp example reads them.
+  > This task involves predicting a semantic labeling of a 3D scan mesh which is obtained from the laser scanner point cloud.
+- `evaluation_method` = domain-metric, model-derived-metric · [S4][scannetpp-s4]
+  - why: Each view-synthesis board reports the mean of each metric over all test images of all test scenes.
+  > the numbers reported in the table are the average over all the images across all the scenes
+- `designed_for_subjects` = task-specific-supervised-model · [S7][scannetpp-s7]
+  - why: The view-synthesis entrants are per-scene fitting procedures (NeRF variants, Gaussian splatting) refitted on each scene's training images, which the term's refitted-procedure clause covers, and the semantic and instance entrants are 3D networks trained on the training split, as Stage 3 read them (scannet-003).
+  > This table presents the \*\*Top-1 IoU\*\* and \*\*Top-3 IoU\*\* results for different models on validation and test sets.
+
+Considered and rejected:
+
+- `domain` not `vision/image-restoration-enhancement` · [S3][scannetpp-s3]
+  - why: The iPhone track trains on blurred, lower-quality commodity frames and is scored against DSLR images, but its output is an unobserved viewpoint, not a recovered copy of a degraded input.
+  > To evaluate, we use high-quality DSLR images as our test frames, and they are undistorted with the iPhone intrinsic parameters.
+- `capability` not `distribution-shift-generalization` · [S6][scannetpp-s6]
+  - why: The DSLR test poses lie off the training trajectory and the iPhone track tests commodity captures against DSLR images, but these are the task's conditions, scored on one test set each, not a shifted condition scored apart.
+  > while test poses (red) are outside this trajectory at varying heights and angles
+
+#### scannetpp · Task and evaluation
+
+- `learned_entrant_evidence` = system Zip-NeRF · [S4][scannetpp-s4]
+  > Zip-NeRF 25.041 0.880 0.325
+- `learned_entrant_evidence` = system Volt · [S9][scannetpp-s9]
+  > with test-set scores of 80.5 mIoU on ScanNet, 41.6 mIoU on ScanNet200, and 49.5 mIoU on ScanNet++.
+- `learned_entrant_evidence` = system DVSM-480p · [S3][scannetpp-s3]
+  > DVSM-480p 19.150 0.870 0.321 22.716 0.879 0.275
+- `reproducible_by_third_party` = true · [S7][scannetpp-s7]
+  - why: The toolkit's evaluation scripts are the ones the server runs, so an approved user can score the validation split locally and submit test results; only the maintainers can score the test sets.
+  > The evaluation script here is the same that runs on the benchmark server.
+- `task` = exists true; input for DSLR view synthesis, a scene's DSLR training images (fisheye, or undistorted) with COLMAP poses, and the poses of the test views, for iPhone view synthesis, the scene's iPhone RGB-D video with poses for a subset of frames, depth, ARKit poses and IMU data, and the test poses, for the 3D tasks, the scene's laser-scan mesh with its DSLR and iPhone captures; output Rendered images at the test poses (view synthesis); a label per mesh vertex, or three, out of the top 100 classes (semantics); vertex masks with a class and a confidence (instances).; scoring PSNR, SSIM and LPIPS against the held-out DSLR images at 1752 by 1168 (DSLR) or 1920 by 1440 (iPhone, raw and colour-corrected), averaged over all test images, with anonymised pixels excluded; Top-1 and Top-3 IoU per vertex of the decimated mesh against multilabel ground truth; AP25, AP50 and AP over countable classes.; tests_hidden_from_system true · [S10][scannetpp-s10]
+  > Benchmark results are evaluated on the hidden test sets, which are not publicly available.
+- `execution.reproducibility_tier` = not-independently-reproducible · [S10][scannetpp-s10]
+  - why: The headline scores are test-set results, which only the maintainers' server can produce; validation scores can be computed with the released scripts once the data has been granted.
+  > Benchmark results are evaluated on the hidden test sets, which are not publicly available.
+- `execution.harness` = The scannetpp toolkit's evaluation scripts (eval.nvs for view synthesis, and the semantic and instance evaluation), the same the server runs · [S7][scannetpp-s7]
+  > The evaluation script here is the same that runs on the benchmark server.
+- `execution.submission_channel` · [S10][scannetpp-s10]
+  > The .zip file should be uploaded to the submission system.
+
+#### scannetpp · Data and licence
+
+- `as_used` = protocol Feed-forward sparse-view synthesis on the validation scenes. A model trained on other data (RealEstate10K) renders three target views from six input views per scene, scored by PSNR, SSIM and LPIPS, with no submission to the server.; split validation · [S8][scannetpp-s8]
+  > On ScanNet++ \[51\] it is measured on the validation set, with six input views and three target views per scene.
+- `data.access` = train-open-test-held-out · [S14][scannetpp-s14]
+  - why: Training and validation data come with images and labels, the NVS test scenes ship without their test photographs or 3D data, and the semantic test labels are withheld; test scores come only from the server.
+  > To ensure fair comparison, the scenes in nvs\_test split do not contain 3D information like meshes and iphone depth maps.
+- `data.refresh` = versioned-releases · [S15][scannetpp-s15]
+  - why: The content changed in dated releases. v1 (2023-11-23) released 380 scenes with the NVS and semantic benchmarks; v2 (2024-12-20) added over 600 training scenes, improved poses and annotations across all splits and added the NVS small set; the iPhone NVS board followed on 2025-10-13. The boards score v2 and keep v1's results apart.
+  > The benchmark is currently evaluated on the v2 version of the dataset.
+- `data.data_provenance` = real-world-instrument · [S6][scannetpp-s6]
+  > each scene captured by a Faro Focus Premium laser scanner at sub-millimeter resolution
+- `data.contamination_risk` = low · [S10][scannetpp-s10]
+  > The hidden test sets (and hence the submission system) must not be used for ablation studies.
+- `data.dataset_licence` = ScanNet++ Terms of Use (non-commercial research and educational use only) · [S16][scannetpp-s16]
+  > Researcher shall use the Database only for non-commercial research and educational purposes.
+- `data.size` = count 50; unit test scenes for DSLR view synthesis (the full set; a 12-scene small set is a subset); subset NVS test set (v2) · [S10][scannetpp-s10]
+  > The complete testing set for NVS consists of 50 scenes (full set).
+- `data.size` = count 50; unit test scenes for the semantic and instance tasks; subset semantic test set (v2) · [S14][scannetpp-s14]
+  > sem\_test.txt: Test set for semantic tasks with 50 scenes
+- `data.size` = count 12; unit test scenes for iPhone view synthesis; subset iPhone NVS test set · [S14][scannetpp-s14]
+  > nvs\_test\_iphone.txt: Test set for NVS with iPhone data with 12 scenes (no scan data)
+- `data.size` = count 1006; unit scenes; subset v2 release · [S14][scannetpp-s14]
+  > The ScanNet++ dataset currently consists of 1006 scenes.
+- `data.size` = count 856; unit training scenes for the NVS and semantic tasks (50 more for validation); subset v2 release · [S14][scannetpp-s14]
+  > nvs\_sem\_train.txt: Training set for NVS and semantic tasks with 856 scenes
+- `data.size` = count 380; unit scenes; subset v1 release · [S15][scannetpp-s15]
+  > Statistic v1 v2 Scenes 380 1006
+- `data.size` = count 460; unit scenes (360 training, 50 validation, 50 test); subset the paper's dataset · [S6][scannetpp-s6]
+  > For evaluation, we split the dataset into 360, 50 and 50 training, validation and test scenes respectively following the same scene type distribution.
+- `subsets` = id scannetpp#nvs-dslr; label Novel View Synthesis (DSLR); scored_separately true; capability_override generation-fidelity · [S4][scannetpp-s4]
+  > Our evaluation metrics are peak signal-to-noise ratio (PSNR), structural similarity index measure (SSIM), and learned perceptual image patch similarity (LPIPS).
+- `subsets` = id scannetpp#nvs-dslr; label Novel View Synthesis (DSLR); scored_separately true; capability_override generation-fidelity · [S4][scannetpp-s4]
+  > The small set is identical across versions v1 and v2 of the dataset.
+- `subsets` = id scannetpp#nvs-dslr-fisheye; label Novel View Synthesis (DSLR), fisheye track; parent scannetpp#nvs-dslr; scored_separately true; capability_override generation-fidelity · [S10][scannetpp-s10]
+  > The NVS benchmark has 2 tracks: fisheye and undistorted.
+- `subsets` = id scannetpp#nvs-dslr-undistorted; label Novel View Synthesis (DSLR), undistorted track; parent scannetpp#nvs-dslr; scored_separately true; capability_override generation-fidelity · [S10][scannetpp-s10]
+  > The NVS benchmark has 2 tracks: fisheye and undistorted.
+- `subsets` = id scannetpp#nvs-iphone; label Novel View Synthesis (iPhone); items 12; scored_separately true; capability_override generation-fidelity · [S3][scannetpp-s3]
+  > The iPhone NVS test set consists of 12 scenes.
+- `subsets` = id scannetpp#nvs-iphone; label Novel View Synthesis (iPhone); items 12; scored_separately true; capability_override generation-fidelity · [S3][scannetpp-s3]
+  > Due to inconsistent lighting conditions, a color-correction process based on optimal transport will be applied to the rendered images.
+- `subsets` = id scannetpp#semantic-segmentation-3d; label 3D Semantic Segmentation; scored_separately true; capability_override perception · [S5][scannetpp-s5]
+  > The mesh surface is manually annotated with long-tail labels, of which we pick the top 100 classes.
+- `subsets` = id scannetpp#semantic-segmentation-3d; label 3D Semantic Segmentation; scored_separately true; capability_override perception · [S5][scannetpp-s5]
+  > Hence, we evaluate the Top-1 and Top-3 performance of methods.
+- `subsets` = id scannetpp#instance-segmentation-3d; label 3D Instance Segmentation; scored_separately true; capability_override perception · [S17][scannetpp-s17]
+  > We report the mean average precision AP at overlap 0.25 (AP 25%), overlap 0.5 (AP 50%), and over overlaps in the range \[0.5:0.95:0.05\] (AP).
+- `subsets` = id scannetpp#instance-segmentation-3d; label 3D Instance Segmentation; scored_separately true; capability_override perception · [S17][scannetpp-s17]
+  > The set of instance classes is a subset of the 100 semantic classes that includes only the object classes that are countable.
+
+#### scannetpp · Governance and independence
+
+- `governance.maintainer` = The ScanNet++ authors at the Technical University of Munich · [S16][scannetpp-s16]
+  - why: The terms of use grant access to the database at the Technical University of Munich, the site runs on a TUM host, and all four paper authors list TUM; the repository sits in the scannetpp organisation account. The 2024 to 2026 challenge pages add a co-organiser from Meta, and the 2025 page one from World Labs.
+  > receive permission to use the ScanNet++ database (the "Database") at the Technical University of Munich.
+- `governance.submission_process` = held-out-server · [S10][scannetpp-s10]
+  > A user may create upto 4 submissions for each task.
+- `governance.independence_flags` = flag single-evaluator-private-test-set · [S1][scannetpp-s1]
+  > Following ScanNet \[9\], labels of the test set will remain hidden.
+- `governance.funding` · [S6][scannetpp-s6]
+  > This work was supported by the Bavarian State Ministry of Science and the Arts
+
+#### scannetpp · Lifecycle and activity
+
+- `lifecycle` = active · [S9][scannetpp-s9]
+  - why: Results are still produced against the hidden test sets. Volt, a 2026 paper, reports new best test-set semantic scores on ScanNet++ beside ScanNet and ScanNet200, the CVPR 2026 challenge presented winners in June 2026, and the iPhone board was added in October 2025.
+  > with test-set scores of 80.5 mIoU on ScanNet, 41.6 mIoU on ScanNet200, and 49.5 mIoU on ScanNet++.
+- `activity` = leaderboard-live-no-round · [S10][scannetpp-s10]
+  - why: The benchmark runs a yearly CVPR workshop challenge, none is open, and the standing server keeps its submission policy and public leaderboards.
+  > It may take upto 24 hours after a valid submission for the results to appear on the public leaderboard.
+- `events` = name ScanNet++ Novel View Synthesis and 3D Semantic Understanding Challenge, CVPR 2024 workshop (Seattle, 18 June 2024); kind workshop-challenge-on-the-benchmark · [S11][scannetpp-s11]
+  > ScanNet++ Novel View Synthesis and 3D Semantic Understanding Challenge CVPR 2024 Workshop, Seattle, USA June 18, 2024
+- `events` = name ScanNet++ Novel View Synthesis and 3D Semantic Understanding Challenge, CVPR 2025 workshop (Nashville, 12 June 2025), the first round on v2; kind workshop-challenge-on-the-benchmark · [S12][scannetpp-s12]
+  > ScanNet++ Novel View Synthesis and 3D Semantic Understanding Challenge CVPR 2025 Workshop, Nashville TN June 12
+- `events` = name ScanNet++ Novel View Synthesis and 3D Semantic Understanding Challenge, CVPR 2026 workshop (Denver, 3 June 2026), with the iPhone board; kind workshop-challenge-on-the-benchmark · [S13][scannetpp-s13]
+  > submit your result before May 22 to be considered for the challenge
+- `history` = event channel-moved; field execution.submission\_channel; from kaldir.vc.in.tum.de/scannetpp, which the README still links for submission; to scannetpp.mlsg.cit.tum.de/scannetpp · [S7][scannetpp-s7]
+  > For evaluation and submission, refer to the \[submission instructions\](https://kaldir.vc.in.tum.de/scannetpp/benchmark/docs).
+
+**Open review checks** (9):
+
+1. (field `id`) Identity. This entry is ScanNet++, separate from scannet (the 2017 ScanNet), as that entry's identity check proposed. The stress corpus's scannet record, its Stage 3 classification (taxonomy/\_corpus/classifications/scannet.yaml) and failures 2026-09-28-scannet-001 to -007, the dedup fixture's corpus:scannet record and the vision family example ref scannet in domains.yaml all describe ScanNet++ and should be re-pointed to scannetpp; capabilities.yaml's two scannetpp refs now resolve here. · [S1][scannetpp-s1]
+   > Following ScanNet \[9\], labels of the test set will remain hidden.
+2. (field `domain`) domain.primary is vision/novel-view-synthesis on two of the four boards (three of five tables, counting the DSLR tracks); with the iPhone board the count is two to two by board, and a reviewer counting boards could prefer vision/segmentation. The 3D labels' leaves are defined on images (taxonomy/\_failures/2026-11-28-scannetpp-001; Stage 3 abstained on the secondary, scannet-007).
+3. (field `versions`) v2 is a revision, breaking, because the test splits were kept with improved annotations and poses while the boards show v1 and v2 results apart; it could be read as an edition (600 new scenes). The iPhone board is a track-set version with new test scenes; it could equally be only a subset. · [S15][scannetpp-s15]
+   > New scenes are added to the train set. The other splits remain the same, while annotations/poses are improved across all splits.
+4. (field `data.contamination_risk`) contamination\_risk low follows Stage 3 for the view-synthesis boards, whose targets are never released; the 3D boards' test scans are released without labels, which scannet reads as medium. If the 3D boards are weighted equally, medium. · [S14][scannetpp-s14]
+   > To ensure fair comparison, the scenes in nvs\_test split do not contain 3D information like meshes and iphone depth maps.
+5. (field `governance.independence_flags`) Independence. Industry entrants rank high (Horizon Robotics' GLS rows; the leading DSLR rows carry an HW\_GTS prefix, not resolved to a company here), and the 2024 to 2026 organiser lists include a Meta researcher (and a World Labs one in 2025). The boards give author names, not affiliations, so no row was tied to an organiser's company; a reviewer may check. · [S4][scannetpp-s4]
+   > Horizon-GLS 24.020 0.888 0.295 Horizon Robotic.
+6. (field `activity`) activity leaderboard-live-no-round rests on the policy page and live boards; the boards carry no dates, so whether results still arrive after the CVPR 2026 round could not be read from them (the sweep reported a row edited on 2026-08-26, from a field these pages do not show). Re-check in March 2027 for a CVPR 2027 round. · [S13][scannetpp-s13]
+   > submit your result before May 22 to be considered for the challenge
+7. (field `data.size`) The paper describes 460 scenes (360, 50, 50), v1 released 380 and v2 1,006 (856 training, 50 validation, 50 NVS test, 50 semantic test); the paper's split is not the release's, and the NVS and semantic test sets are disjoint. size lists all three. · [S6][scannetpp-s6]
+   > For evaluation, we split the dataset into 360, 50 and 50 training, validation and test scenes respectively following the same scene type distribution.
+8. (field `data.access`) data.access train-open-test-held-out with a heavier gate than gated-registration (account, application, approval, hand-signed terms); the access precedence decides, as Stage 3 found (scannet-004). · [S16][scannetpp-s16]
+   > Signatures must be handwritten. Digital signatures cannot be accepted.
+9. (field `execution.code_licence`) code\_licence is null. The repository has no licence file, and the site's licence statement covers the data only; the toolkit's terms are unknown. · [S18][scannetpp-s18]
+   > The ScanNet++ data is released under the ScanNet++ Terms of Use, which you can agree to after signing up.
+
+**Reviewer checklist** for `scannetpp`:
+
+- [ ] Identity and id: the name, aliases, id, paper and release date are right, and this is one benchmark, not a family or an edition of another
+- [ ] Domain and capabilities: the primary and secondary subdomains, capabilities, evaluation methods and intended subjects fit, and no rejected term should have been kept
+- [ ] Task and evaluation: the task, scoring, ground truth, entrants and harness read as the sources describe them
+- [ ] Data and licence: access, refresh, provenance, sizes, subsets, contamination and licences match the sources
+- [ ] Governance and independence: maintainer type, submission process, funding and independence flags are right
+- [ ] Lifecycle and activity: lifecycle, activity, versions, editions and history are current
+- [ ] Every open review check above is answered or resolved
+- [ ] Nothing here would embarrass the catalogue in front of a specialist
+
+[scannetpp-s1]: https://arxiv.org/pdf/2308.11417v1
+[scannetpp-s2]: https://arxiv.org/abs/2308.11417
+[scannetpp-s3]: https://scannetpp.mlsg.cit.tum.de/scannetpp/benchmark/nvs_iphone
+[scannetpp-s4]: https://scannetpp.mlsg.cit.tum.de/scannetpp/benchmark/nvs
+[scannetpp-s5]: https://scannetpp.mlsg.cit.tum.de/scannetpp/benchmark/semseg
+[scannetpp-s6]: https://openaccess.thecvf.com/content/ICCV2023/papers/Yeshwanth_ScanNet_A_High-Fidelity_Dataset_of_3D_Indoor_Scenes_ICCV_2023_paper.pdf
+[scannetpp-s7]: https://raw.githubusercontent.com/scannetpp/scannetpp/21ba1dc724/README.md
+[scannetpp-s8]: https://arxiv.org/pdf/2610.38951v1
+[scannetpp-s9]: https://arxiv.org/pdf/2604.19609v2
+[scannetpp-s10]: https://scannetpp.mlsg.cit.tum.de/scannetpp/benchmark/docs
+[scannetpp-s11]: https://scannetpp.mlsg.cit.tum.de/scannetpp/cvpr2024
+[scannetpp-s12]: https://scannetpp.mlsg.cit.tum.de/scannetpp/cvpr2025
+[scannetpp-s13]: https://scannetpp.mlsg.cit.tum.de/scannetpp/cvpr2026
+[scannetpp-s14]: https://scannetpp.mlsg.cit.tum.de/scannetpp/documentation
+[scannetpp-s15]: https://scannetpp.mlsg.cit.tum.de/scannetpp/changelog
+[scannetpp-s16]: https://scannetpp.mlsg.cit.tum.de/scannetpp/static/scannetpp-terms-of-use.pdf
+[scannetpp-s17]: https://scannetpp.mlsg.cit.tum.de/scannetpp/benchmark/insseg
+[scannetpp-s18]: https://scannetpp.mlsg.cit.tum.de/scannetpp/
+
+### 2.5 ETH3D (eth3d)
 
 `data/benchmarks/vision/eth3d.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-08 · last verified 2026-11-08
 
@@ -998,234 +1276,6 @@ Considered and rejected:
 [eth3d-s16]: https://raw.githubusercontent.com/ETH3D/multi-view-evaluation/0daa4f4de036d47d37a6ba054c51fd66642ef896/README.md
 [eth3d-s17]: https://raw.githubusercontent.com/ETH3D/multi-view-evaluation/0daa4f4de036d47d37a6ba054c51fd66642ef896/LICENSE.txt
 [eth3d-s18]: https://raw.githubusercontent.com/ETH3D/dataset-pipeline/e09275b39b30c9c59abf535b849fcc539dc03efd/README.md
-
-### 2.5 MPI Sintel (mpi-sintel)
-
-`data/benchmarks/vision/mpi-sintel.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-10 · last verified 2026-11-10
-
-*Optical flow on frames rendered from the open source film Sintel, scored by endpoint error on withheld test flow.*
-
-An optical flow benchmark from the Max Planck Institute for Intelligent Systems (ECCV 2012), built from the open source 3D animated short film Sintel. Because the film's production data is open, the ground-truth flow of every frame was computed from the 3D scenes with a modified Blender, and the same 35 clips (1,628 frames at 1024x436) were rendered in passes of rising difficulty: Albedo, Clean (shading and specular reflections) and Final (adding motion blur, defocus blur and atmospheric effects, close to the released film). The clips are split into 23 training sequences with public flow and 12 test sequences whose flow is withheld. Entrants compute flow for every test frame of the Clean and Final passes, subsample it with the maintainers' Bundler and upload it; the server ranks methods by average endpoint error (EPE) over all frames, with breakdowns for matched and unmatched pixels, distance from motion boundaries and speed, on one board per pass. Two test sequences are perturbed to detect submissions of reconstructed ground truth. Uploads are limited and public entries must be described in a document. In 2015 the maintainers added depth and camera-motion, stereo disparity and segmentation training data, which no board scores. Learned flow networks now lead both boards; the training data and the depth releases are also reused offline for camera-pose and intrinsic-image evaluation.
-
-| Classification | |
-| --- | --- |
-| Primary domain | vision/image-matching-correspondence |
-| Secondary domains | vision/depth-geometry |
-| Capabilities | perception |
-| Evaluation methods | statistical-fit |
-| Designed for | classical-algorithm, task-specific-supervised-model |
-| Evaluation target · execution mode · ground truth | learned-system · automated · held-out-labels |
-| Lifecycle · activity | active · accepting-submissions |
-| Data access · refresh · contamination risk | train-open-test-held-out · versioned-releases · medium |
-| Reproducibility tier · harness | not-independently-reproducible · official-harness |
-| Maintainer type · submission process | academic-lab · held-out-server, publication-gated |
-| Independence flags | single-evaluator-private-test-set |
-| Licences: code · dataset | null · MPI Sintel licence (non-commercial scientific research, education and artistic use only; no redistribution without Max-Planck's written permission) |
-| Released | 2012-08-24 |
-| Links | homepage [sintel.is.tue.mpg.de/](https://sintel.is.tue.mpg.de/) · leaderboard [sintel.is.tue.mpg.de/results](https://sintel.is.tue.mpg.de/results) · dataset [sintel.is.tue.mpg.de/downloads](https://sintel.is.tue.mpg.de/downloads) |
-
-**Sources**
-
-| | Source | Type · publisher | URL | Archived copy |
-| --- | --- | --- | --- | --- |
-| S1 | `src-sintel-home` | documentation · Max Planck Institute for Intelligent Systems (sintel.is.tue.mpg.de) | [sintel.is.tue.mpg.de/](https://sintel.is.tue.mpg.de/) | none (withheld) |
-| S2 | `src-crossref-10-1007-978-3-642-33783-3-44` | paper · Springer Berlin Heidelberg | [api.crossref.org/works/10.1007/978-3-642-33783-3\_44](https://api.crossref.org/works/10.1007/978-3-642-33783-3_44) | none (not-required) |
-| S3 | `src-mpg-sintel-eccv2012-pdf` | paper · Max Planck Institute for Intelligent Systems (files.is.tue.mpg.de) | [files.is.tue.mpg.de/black/papers/ButlerECCV2012-corrected.pdf](https://files.is.tue.mpg.de/black/papers/ButlerECCV2012-corrected.pdf) | none (withheld) |
-| S4 | `src-arxiv-2611-00482` | preprint · arXiv | [arxiv.org/abs/2611.00482v2](https://arxiv.org/abs/2611.00482v2) | none (not-required) |
-| S5 | `src-sintel-downloads` | documentation · Max Planck Institute for Intelligent Systems (sintel.is.tue.mpg.de) | [sintel.is.tue.mpg.de/downloads](https://sintel.is.tue.mpg.de/downloads) | [capture 2026-11-16](https://web.archive.org/web/20261116175848/https://sintel.is.tue.mpg.de/downloads) |
-| S6 | `src-arxiv-2607-10470` | preprint · arXiv | [arxiv.org/abs/2607.10470v1](https://arxiv.org/abs/2607.10470v1) | none (not-required) |
-| S7 | `src-sintel-faq` | documentation · Max Planck Institute for Intelligent Systems (sintel.is.tue.mpg.de) | [sintel.is.tue.mpg.de/help](https://sintel.is.tue.mpg.de/help) | [capture 2026-11-16](https://web.archive.org/web/20261116175907/https://sintel.is.tue.mpg.de/help) |
-| S8 | `src-arxiv-2605-06359` | preprint · arXiv | [arxiv.org/abs/2605.06359v1](https://arxiv.org/abs/2605.06359v1) | none (not-required) |
-| S9 | `src-arxiv-2609-11486` | preprint · arXiv | [arxiv.org/abs/2609.11486v1](https://arxiv.org/abs/2609.11486v1) | none (not-required) |
-| S10 | `src-sintel-results` | leaderboard-page · Max Planck Institute for Intelligent Systems (sintel.is.tue.mpg.de) | [sintel.is.tue.mpg.de/results](https://sintel.is.tue.mpg.de/results) | none (withheld) |
-| S11 | `src-sintel-results-clean` | leaderboard-page · Max Planck Institute for Intelligent Systems (sintel.is.tue.mpg.de) | [sintel.is.tue.mpg.de/results?selected\_pass=1](https://sintel.is.tue.mpg.de/results?selected_pass=1) | none (withheld) |
-| S12 | `src-sintel-depth` | documentation · Max Planck Institute for Intelligent Systems (sintel.is.tue.mpg.de) | [sintel.is.tue.mpg.de/depth](https://sintel.is.tue.mpg.de/depth) | [capture 2026-11-16](https://web.archive.org/web/20261116175734/https://sintel.is.tue.mpg.de/depth) |
-| S13 | `src-sintel-license` | documentation · Max Planck Institute for Intelligent Systems (sintel.is.tue.mpg.de) | [sintel.is.tue.mpg.de/license](https://sintel.is.tue.mpg.de/license) | [capture 2026-11-16](https://web.archive.org/web/20261116175957/https://sintel.is.tue.mpg.de/license) |
-| S14 | `src-sintel-stereo` | documentation · Max Planck Institute for Intelligent Systems (sintel.is.tue.mpg.de) | [sintel.is.tue.mpg.de/stereo](https://sintel.is.tue.mpg.de/stereo) | [capture 2026-11-16](https://web.archive.org/web/20261116180049/https://sintel.is.tue.mpg.de/stereo) |
-
-**Evidence** (47 quoted fields), by checklist area:
-
-#### mpi-sintel · Identity and id
-
-- `self_description` · [S1][mpi-sintel-s1]
-  > A data set for the evaluation of optical flow derived from the open source 3D animated short film, Sintel.
-- `released` = 2012-08-24 · [S1][mpi-sintel-s1]
-  > Friday, 24th August 2012 Welcome to the Sintel Dataset.
-- `release_venue` = ECCV 2012 · [S2][mpi-sintel-s2]
-  > ECCV 2012"\],"original-title"
-
-#### mpi-sintel · Domain and capabilities
-
-- `domain` = primary vision/image-matching-correspondence; secondary vision/depth-geometry · [S3][mpi-sintel-s3]
-  - why: The scored output is a dense optical flow field, a correspondence for every pixel of one frame in the next, and the ranked score is its endpoint error against the ground-truth flow on both boards, which is the image-matching-correspondence leaf (finding corresponding points between images of the same scene), as for KITTI's flow boards. The 2015 depth and stereo disparity releases give per-pixel depth and disparity for the training sequences, which is depth-geometry, secondary; no board scores them (see review\_checks). Nothing is scored against language, so the multimodal boundary (02 S11 rule 12) is not in question.
-  > rank each method on these according to average endpoint error (EPE) across all test sequences
-- `capability` = perception · [S5][mpi-sintel-s5]
-  - why: Every scored quantity is how accurately motion was recovered from the rendered frames, against ground-truth flow computed from the film's 3D scenes.
-  > The flow for these sequences is withheld for evaluation purposes.
-- `evaluation_method` = statistical-fit · [S7][mpi-sintel-s7]
-  - why: The ranked score is the average endpoint error, the mean Euclidean distance in pixels between estimated and ground-truth flow vectors, averaged over all test frames; the breakdowns are the same error over the paper's masks (matched and unmatched pixels, distance bands from motion boundaries, speed bands). A mean error against ground-truth continuous values is the statistical-fit term (see review\_checks).
-  > Since the sequences differ in length, the average we compute is the average over all frames, and not the average of per-sequence average errors.
-- `designed_for_subjects` = classical-algorithm, task-specific-supervised-model · [S3][mpi-sintel-s3]
-  - why: The paper seeds the board with six public, hand-designed flow methods (Classic+NL, Classic++, LDOF, Horn and Schunck, H-L1) and releases a training set more than a hundred times Middlebury's for learning-based methods; learned networks trained on it and on other synthetic data now lead both boards.
-  > and a larger training set for machine learning methods
-- `evaluation_target` = learned-system · [S10][mpi-sintel-s10]
-  - why: The benchmark was seeded with classical methods, which remain on the boards, but learned networks hold the top ranks of both passes and the classical seeds now sit near the bottom of 561 rows (LDOF at 523 on the Final board, 9.116 EPE).
-  > LDOF \[523\] 9.116 5.037 42.344
-
-Considered and rejected:
-
-- `domain` not `vision/video-understanding` · [S3][mpi-sintel-s3]
-  - why: The inputs are video sequences and the paper encourages methods that integrate over many frames, but the score is a per-pixel motion vector against ground truth, not a recognised action, event or temporal segment, which is what the leaf scores.
-  > This should encourage the development of methods that use longer sequences and integrate information over time.
-- `domain` not `vision/3d-reconstruction` · [S4][mpi-sintel-s4]
-  - why: Papers now score camera trajectories on Sintel clips (as\_used), but the benchmark's own score is two-dimensional image motion; no reconstruction or pose is scored by the maintainers.
-  > On the common Sintel protocol, an image-free constant-velocity line has a lower mean ATE than 10 of 11 recent models re-run with official code
-- `domain` not `vision/segmentation` · [S1][mpi-sintel-s1]
-  - why: A segmentation training set was released beside depth and stereo in 2015, but it has no test set or board and is not modelled as a subset.
-  > Please see the dedicated pages for Stereo and disparity, Depth and camera motion, and Segmentation.
-- `capability` not `distribution-shift-generalization` · [S6][mpi-sintel-s6]
-  - why: The Final pass is harder than Clean and papers report zero-shot transfer to and from Sintel, but the benchmark defines no shifted condition of its own and allows training on its own training set; a 2026 study finds Sintel progress predicts real-world accuracy only weakly (see review\_checks).
-  > progress on Sintel, KITTI and Spring only weakly predicts accuracy on real-world data
-- `evaluation_method` not `domain-metric` · [S3][mpi-sintel-s3]
-  - why: Endpoint error is named and used only in optical flow and stereo, and its unmatched and boundary-distance masks are the benchmark's own definitions, which argues for domain-metric (KITTI's flow outlier percentage was tagged so). It is nonetheless a mean distance between vectors, the kind of general statistic the term's exclusion sends to statistical-fit.
-  > we compute the average error in areas closer than 10 pixels, between 10 and 60 pixels, and larger than 60 pixels
-
-#### mpi-sintel · Task and evaluation
-
-- `learned_entrant_evidence` = system FreeFlow-L, first after the ground-truth row on the Final board at 1.480 EPE · [S10][mpi-sintel-s10]
-  > FreeFlow-L \[2\] 1.480 0.689 7.894
-- `learned_entrant_evidence` = system FreeFlow-L, first after the ground-truth row on the Clean board at 0.683 EPE · [S11][mpi-sintel-s11]
-  > FreeFlow-L \[2\] 0.683 0.218 4.457
-- `learned_entrant_evidence` = system FreeFlow · [S9][mpi-sintel-s9]
-  > Sintel (0.68/1.48 EPE on Clean/Final)
-- `reproducible_by_third_party` = true · [S3][mpi-sintel-s3]
-  - why: Anyone can download the data, compute training-set errors with the released software, and submit test results through an account. The test scores themselves come only from the server.
-  > Software is also provided to compute the various error statistics on the training data
-- `task` = exists true; input a sequence of rendered frames (1024x436, 24 frames per second) of one test clip, in the Final pass, the same clip in the Clean pass; output A forward flow field for every frame pair of each test sequence, for both passes, packed by the maintainers' Bundler, which subsamples the flow, into one LZMA file for upload.; scoring Average endpoint error over all test frames (not per-sequence means), ranked per pass, with EPE on matched and unmatched pixels, at 0-10, 10-60 and 60-140 px from motion boundaries and at speeds of 0-10, 10-40 and over 40 px per frame shown beside it; any column can be selected for ranking. · [S7][mpi-sintel-s7]
-  > Sign up, create a method (algorithm), and upload your results as an LZMA file using the Bundler application included in the test data.
-- `execution.reproducibility_tier` = not-independently-reproducible · [S5][mpi-sintel-s5]
-  - why: The ranked scores are on the test sequences, whose flow only the server holds; training-set errors can be computed by anyone with the released software.
-  > The flow for these sequences is withheld for evaluation purposes.
-- `execution.harness` = The MPI-Sintel Bundler (binaries for Linux, OS X and Windows), which subsamples the computed test flow for upload, with example code to read and write .flo files and, per the paper, software for the error statistics on the training data · [S5][mpi-sintel-s5]
-  > Archive includes binary executables for Linux, OSX, and Windows.
-- `execution.submission_channel` · [S7][mpi-sintel-s7]
-  > Sign up, create a method (algorithm), and upload your results as an LZMA file using the Bundler application included in the test data.
-- `aggregation_policy` = none-by-design · [S3][mpi-sintel-s3]
-  - why: The paper ranks each challenge problem separately rather than by an average of ranks.
-  > Middlebury ranks methods by the average rank of their performance on every test sequence.
-
-#### mpi-sintel · Data and licence
-
-- `as_used` = protocol Camera-pose estimation. Feed-forward reconstruction and SLAM papers score camera trajectories by absolute trajectory error on short Sintel clips under a protocol of their own; the depth and camera-motion release is the only camera ground truth the site offers, though the abstract read does not name it. This is none of the benchmark's boards and uses no server.; split short clips chosen by the papers (which split is not stated in the abstract read) · [S4][mpi-sintel-s4]
-  > On the common Sintel protocol, an image-free constant-velocity line has a lower mean ATE than 10 of 11 recent models re-run with official code
-- `as_used` = protocol Intrinsic image decomposition. Learned decompositions are trained and tested on the released passes (the Albedo pass as reflectance), on splits the papers define themselves; splitting by frame rather than by scene leaks near-identical frames into the test set.; split training sequences, split by the papers · [S8][mpi-sintel-s8]
-  > Several prior works split the dataset by frames, which allows spatially similar frames of the same scene to appear in both train and test partitions.
-- `data.access` = train-open-test-held-out · [S5][mpi-sintel-s5]
-  - why: The test sequences are released as images only and their flow is withheld for the server.
-  > The flow for these sequences is withheld for evaluation purposes.
-- `data.refresh` = versioned-releases · [S1][mpi-sintel-s1]
-  - why: The 2015 additions are a dated, announced release.
-  > Monday, 23th February 2015 New training data is available!
-- `data.data_provenance` = synthetic-procedural · [S12][mpi-sintel-s12]
-  > The depth values are returned from Blender in an additional Z-buffer pass, similar to the optical flow.
-- `data.contamination_risk` = medium · [S3][mpi-sintel-s3]
-  > Because the Sintel 3D data is open source, an unscrupulous researcher could
-- `data.ceiling_anchor_type` = theoretical-maximum · [S10][mpi-sintel-s10]
-  > GroundTruth \[1\] 0.000 0.000 0.000
-- `data.dataset_licence` = MPI Sintel licence (non-commercial scientific research, education and artistic use only; no redistribution without Max-Planck's written permission) · [S13][mpi-sintel-s13]
-  > License for non-commercial scientific research purposes
-- `data.size` = count 564; unit test frames in 12 sequences (1,064 training frames in 23 sequences), each in the Clean and Final passes · [S3][mpi-sintel-s3]
-  > In total, the data set contains 1064 training and 564 test frames.
-- `data.size` = count 12; unit test sequences (23 training sequences) · [S5][mpi-sintel-s5]
-  > Contains the 23 training sequences (plus ground truth optical flow), the 12 testing sequences
-- `subsets` = id mpi-sintel#final; label Final pass (test, 12 sequences); items 564 · [S3][mpi-sintel-s3]
-  > frames of the test set for the Clean and Final passes
-- `subsets` = id mpi-sintel#final; label Final pass (test, 12 sequences); items 564 · [S3][mpi-sintel-s3]
-  > Beyond the Clean pass it adds atmospheric
-- `subsets` = id mpi-sintel#clean; label Clean pass (test, 12 sequences); items 564 · [S3][mpi-sintel-s3]
-  > This pass adds complexity by introducing illumination of various kinds
-- `subsets` = id mpi-sintel#clean; label Clean pass (test, 12 sequences); items 564 · [S11][mpi-sintel-s11]
-  > FreeFlow-L \[2\] 0.683 0.218 4.457
-- `subsets` = id mpi-sintel#depth; label Depth and camera motion (training data, beta); scored_separately false; capability_override perception · [S12][mpi-sintel-s12]
-  > This archive contains the beta version of the Sintel-depth training set.
-- `subsets` = id mpi-sintel#depth; label Depth and camera motion (training data, beta); scored_separately false; capability_override perception · [S12][mpi-sintel-s12]
-  > The depth maps contain the ground truth depth value (in meter) at each pixel.
-- `subsets` = id mpi-sintel#stereo; label Stereo and disparity (training data, beta); scored_separately false; capability_override perception · [S14][mpi-sintel-s14]
-  > This archive contains the beta version of the Sintel-stereo training set.
-- `subsets` = id mpi-sintel#stereo; label Stereo and disparity (training data, beta); scored_separately false; capability_override perception · [S14][mpi-sintel-s14]
-  > The images are rendered from two cameras with a baseline of 10 cm apart.
-
-#### mpi-sintel · Governance and independence
-
-- `governance.maintainer` = Perceiving Systems department, Max Planck Institute for Intelligent Systems (Tuebingen) · [S13][mpi-sintel-s13]
-  - why: The site's footer names the department as its home, and the licence page names the Max-Planck-Gesellschaft as owner of the data and software. The paper's authors came from the institute, the University of Washington (which hosts a US mirror) and Georgia Tech.
-  > Any copyright or patent right is owned by and proprietary material of the Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V.
-- `governance.submission_process` = held-out-server, publication-gated · [S7][mpi-sintel-s7]
-  > Every method that is posted on the site must be fully described in a document (e.g. a published paper or technical report).
-- `governance.independence_flags` = flag single-evaluator-private-test-set · [S5][mpi-sintel-s5]
-  > The flow for these sequences is withheld for evaluation purposes.
-
-#### mpi-sintel · Lifecycle and activity
-
-- `lifecycle` = active · [S9][mpi-sintel-s9]
-  - why: Results are still produced against the instrument. The Final and Clean boards list FreeFlow, an ECCV 2026 paper of September 2026, first among the submissions, and 2026 papers report Sintel test results and use its data offline.
-  > Sintel (0.68/1.48 EPE on Clean/Final)
-- `activity` = accepting-submissions · [S7][mpi-sintel-s7]
-  - why: The FAQ still sets upload limits and explains how to submit, and a September 2026 paper's results stand first on both boards. No source says the server has closed.
-  > Each user may upload one bundling result once every eight hours, and up to three times per 30 days.
-- `events` = name Robust Vision Challenge 2018 (ROB), whose flow challenge drew on the Sintel benchmark; the Final board still lists ROB baseline rows; kind challenge · [S10][mpi-sintel-s10]
-  > Baseline submission for the ROB flow challenge
-- `events` = name Robust Vision Challenge 2020 (RVC), with RVC baseline rows on the Final board; kind challenge · [S10][mpi-sintel-s10]
-  > RVC 2020 baseline submission
-
-**Open review checks** (10):
-
-1. (field `domain`) Primary is image-matching-correspondence (dense flow scored by EPE), with depth-geometry secondary for the 2015 depth and stereo releases, which no board scores. Whether an unscored training release should carry a secondary leaf at all, or whether depth-geometry should rest only on the offline camera-pose use (as\_used); video-understanding was rejected because nothing is recognised. · [S1][mpi-sintel-s1]
-   > Please see the dedicated pages for Stereo and disparity, Depth and camera motion, and Segmentation.
-2. (field `versions`) The 2015 depth, stereo and segmentation training data is modelled as a track-set version with two unscored subsets (scored\_separately false). It adds no scored item, so the alternative is no version at all, as ETH3D's added training depth maps were treated; the segmentation data is left out of the subsets. · [S14][mpi-sintel-s14]
-   > This is the beta version of the dataset, and might change in the near future.
-3. (field `evaluation_method`) statistical-fit rather than domain-metric for endpoint error. EPE is the field's own named measure (KITTI's flow outlier rate was tagged domain-metric), but it is a mean vector distance; the masks for unmatched pixels and boundary distance are the benchmark's own. · [S3][mpi-sintel-s3]
-   > nearly 8.5% of the pixels in Sintel are unmatched
-4. (field `governance.submission_process`) publication-gated rests on the FAQ's rule that every public method be described in a document, but the rule allows a document withheld during review, and many board rows are Anonymous with no paper; how strictly it is enforced was not read. · [S7][mpi-sintel-s7]
-   > We reserve the right to remove methods from the public tables if there is insufficient documentation
-5. (field `governance.independence_flags`) maintainer-competes-on-own-benchmark is not set. The paper's seed methods include Classic+NL, whose cited paper shares an author with the benchmark by the reference list, and the board keeps it; whether a reference row counts as competing was not decided, and no source states the relation. · [S10][mpi-sintel-s10]
-   > Classic+NL \[524\] 9.153 4.814 44.509
-6. (field `data.contamination_risk`) The ground-truth reconstruction risk is mitigated by two perturbed test sequences, but whether the perturbed results are still published on the board, and whether the Bundler's subsampling of the submitted flow is what the server scores, were not read on the boards. · [S3][mpi-sintel-s3]
-   > Another novelty of our data set is the use of perturbed sequences for fraud detection.
-7. (field `data.dataset_licence`) The film's own licence (described in the drafting brief as CC BY, Blender Foundation; not verified) is not stated in any source read, and the site's licence page claims Max-Planck ownership of "the SINTEL Software/Data"; how the two relate for redistribution of the rendered frames is for a reviewer. No SPDX id fits the site's terms. · [S13][mpi-sintel-s13]
-   > The Data & Software may not be reproduced, modified and/or made available in any form to any third party without
-8. (field `as_used`) Current use is mostly papers reporting zero-shot or fine-tuned results and reusing the data offline (camera pose, intrinsic images), with a 2026 study finding that Sintel progress predicts real-world flow accuracy only weakly and a pose audit finding the Sintel trajectories too straight for ATE. Whether the latter uses should lower confidence in the depth-geometry secondary or add a validity note. · [S4][mpi-sintel-s4]
-   > The true path's straightness flags Sintel and Lightspeed.
-9. (field `events`) Robust Vision Challenge events rest on baseline rows on the Final board only; no Robust Vision Challenge page was read, so which editions used Sintel is not confirmed. · [S10][mpi-sintel-s10]
-   > RVC 2020 baseline submission
-10. (field `versions`) The board's numbers for the seed methods differ slightly from the paper's Table 1 (LDOF Final 9.116 on the board, 9.15 in the paper); whether the server was re-run or the paper rounded is not stated, and the site links a corrected PDF without saying what changed. · [S10][mpi-sintel-s10]
-   > LDOF \[523\] 9.116 5.037 42.344
-
-**Reviewer checklist** for `mpi-sintel`:
-
-- [ ] Identity and id: the name, aliases, id, paper and release date are right, and this is one benchmark, not a family or an edition of another
-- [ ] Domain and capabilities: the primary and secondary subdomains, capabilities, evaluation methods and intended subjects fit, and no rejected term should have been kept
-- [ ] Task and evaluation: the task, scoring, ground truth, entrants and harness read as the sources describe them
-- [ ] Data and licence: access, refresh, provenance, sizes, subsets, contamination and licences match the sources
-- [ ] Governance and independence: maintainer type, submission process, funding and independence flags are right
-- [ ] Lifecycle and activity: lifecycle, activity, versions, editions and history are current
-- [ ] Every open review check above is answered or resolved
-- [ ] Nothing here would embarrass the catalogue in front of a specialist
-
-[mpi-sintel-s1]: https://sintel.is.tue.mpg.de/
-[mpi-sintel-s2]: https://api.crossref.org/works/10.1007/978-3-642-33783-3_44
-[mpi-sintel-s3]: https://files.is.tue.mpg.de/black/papers/ButlerECCV2012-corrected.pdf
-[mpi-sintel-s4]: https://arxiv.org/abs/2611.00482v2
-[mpi-sintel-s5]: https://sintel.is.tue.mpg.de/downloads
-[mpi-sintel-s6]: https://arxiv.org/abs/2607.10470v1
-[mpi-sintel-s7]: https://sintel.is.tue.mpg.de/help
-[mpi-sintel-s8]: https://arxiv.org/abs/2605.06359v1
-[mpi-sintel-s9]: https://arxiv.org/abs/2609.11486v1
-[mpi-sintel-s10]: https://sintel.is.tue.mpg.de/results
-[mpi-sintel-s11]: https://sintel.is.tue.mpg.de/results?selected_pass=1
-[mpi-sintel-s12]: https://sintel.is.tue.mpg.de/depth
-[mpi-sintel-s13]: https://sintel.is.tue.mpg.de/license
-[mpi-sintel-s14]: https://sintel.is.tue.mpg.de/stereo
 
 ### 2.6 NTIRE Challenges (ntire)
 
@@ -2025,185 +2075,215 @@ Considered and rejected:
 [nuscenes-s14]: https://raw.githubusercontent.com/nutonomy/nuscenes-devkit/master/python-sdk/nuscenes/eval/lidarseg/README.md
 [nuscenes-s15]: https://api.github.com/repos/nutonomy/nuscenes-devkit/pulls/1209
 
-### 2.9 OmniDocBench (omnidocbench)
+### 2.9 MapText (maptext)
 
-`data/benchmarks/vision/omnidocbench.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-08 · last verified 2026-11-08
+`data/benchmarks/vision/maptext.yaml` · `verification_status: ai-drafted-unverified` · curator confidence low · added 2026-11-28 · last verified 2026-11-28
 
-*Full-page PDF parsing scored on recovered text, tables, formulas and reading order against layout-level annotations.*
+*Words and phrases on scanned historical maps, detected, read and linked; ICDAR 2024 and 2025 competitions.*
 
-A benchmark for document parsing: turning a page image into structured, machine-readable content. Each page carries block-level layout boxes (titles, text paragraphs, tables, figures, display formulas, headers and footers, and more), span-level boxes for text lines and inline formulas, reading-order and caption-affiliation annotations, the text of every text region, LaTeX for formulas and both HTML and LaTeX for tables, and page and block attributes (document type, layout, language, watermarks, blurred scans, coloured backgrounds, rotated text, table frames and merged cells). The end-to-end task gives the system the page image and scores the Markdown it returns: text by normalised edit distance, tables by TEDS on HTML, display formulas by CDM, and reading order by edit distance, after an extraction and matching step that pairs the output's elements with the ground truth and ignores headers, footers and captions. Since v1.5 the headline Overall averages the three content scores. The same annotations support single-task evaluations of layout detection, table recognition, formula recognition and detection, and text OCR. v1.0 (CVPR 2025) had 981 pages of nine document types, drawn from over 200,000 web and internal PDFs, pre-annotated by models and corrected by annotators and researchers. v1.5 (September 2025) added 374 pages, and v1.6 (April 2026) a Hard subset of 296 pages and a new matching algorithm, for 1,651 pages in a Base, Hard and Full protocol. The maintainers run the models on the README leaderboard themselves; in November 2026 its top Overall on v1.6 Full is 97.03.
+The ICDAR competition on historical map text detection, recognition and linking, run on the Robust Reading Competition portal in 2024 (challenge 28) and 2025 (challenge 32). Each item is a 2,000 x 2,000 pixel tile cropped from a scanned historical map, where text runs along curves, at many sizes and orientations and over dense backgrounds. Four tasks are ranked separately: word detection, phrase detection (detecting words and linking them into multi-word labels), word detection and recognition, and phrase detection and recognition. Each is scored per data set: the map-collection set of tiles from a large historical map collection (700 test tiles, used in both editions), the IGN set from the French Napoleonic land register of the Val-de-Marne archive (50 test tiles in 2024, 144 in 2025), and, from 2025, the TWH set from the Taiwan Historical Maps System (1,120 test tiles, scored on traditional Chinese). Training and validation tiles with annotations and the test images are on Zenodo; the test annotations stay private so that the portal can keep scoring submissions. The open evaluation code scores word polygons by panoptic quality (F-score times mean IoU), transcriptions by one minus the normalised edit distance, and links by precision and recall, combined in 2025 into a harmonic mean of all quantities per task.
 
 | Classification | |
 | --- | --- |
-| Primary domain | vision/document-understanding |
-| Secondary domains | vision/ocr-handwriting |
+| Primary domain | vision/ocr-handwriting |
+| Secondary domains | vision/detection, vision/document-understanding |
 | Capabilities | perception |
-| Evaluation methods | composite, reference-metric, domain-metric |
-| Designed for | task-specific-supervised-model, instruction-tuned-model |
+| Evaluation methods | domain-metric, reference-metric, composite |
+| Designed for | task-specific-supervised-model |
 | Evaluation target · execution mode · ground truth | learned-system · automated · held-out-labels |
-| Lifecycle · activity | active · no-submission-channel |
-| Data access · refresh · contamination risk | fully-open · versioned-releases · medium |
-| Reproducibility tier · harness | fully-automatable · official-harness |
-| Maintainer type · submission process | null · maintainer-run |
-| Independence flags | maintainer-competes-on-own-benchmark |
-| Licences: code · dataset | Apache-2.0 · null |
-| Released | 2024-12-10 |
-| Links | homepage [github.com/opendatalab/OmniDocBench](https://github.com/opendatalab/OmniDocBench) · repository [github.com/opendatalab/OmniDocBench](https://github.com/opendatalab/OmniDocBench) · leaderboard [github.com/opendatalab/OmniDocBench#end-to-end-evaluation](https://github.com/opendatalab/OmniDocBench#end-to-end-evaluation) · dataset [huggingface.co/datasets/opendatalab/OmniDocBench](https://huggingface.co/datasets/opendatalab/OmniDocBench) |
+| Lifecycle · activity | active · unknown |
+| Data access · refresh · contamination risk | train-open-test-held-out · periodic-recompetition · medium |
+| Reproducibility tier · harness | not-independently-reproducible · official-harness |
+| Maintainer type · submission process | community-collective · held-out-server |
+| Independence flags | none |
+| Licences: code · dataset | GPL-3.0 · CC BY-NC-SA 4.0 for the map-collection set's annotations and CC BY-NC-SA 3.0 for its images; CC BY 4.0 for the IGN and Taiwan test sets |
+| Released | null |
+| Links | homepage [rrc.cvc.uab.es/?ch=32](https://rrc.cvc.uab.es/?ch=32) · repository [github.com/icdar-maptext/evaluation](https://github.com/icdar-maptext/evaluation) · leaderboard [rrc.cvc.uab.es/?ch=32&com=evaluation](https://rrc.cvc.uab.es/?ch=32&com=evaluation) · dataset [rrc.cvc.uab.es/?ch=32&com=downloads](https://rrc.cvc.uab.es/?ch=32&com=downloads) |
 
 **Sources**
 
 | | Source | Type · publisher | URL | Archived copy |
 | --- | --- | --- | --- | --- |
-| S1 | `src-arxiv-2412-07626-v2` | preprint · arXiv | [arxiv.org/pdf/2412.07626v2](https://arxiv.org/pdf/2412.07626v2) | none (not-required) |
-| S2 | `src-arxiv-2412-07626` | preprint · arXiv | [arxiv.org/abs/2412.07626](https://arxiv.org/abs/2412.07626) | none (not-required) |
-| S3 | `src-github-omnidocbench-readme` | repository · GitHub | [raw.githubusercontent.com/opendatalab/OmniDocBench/0604d9843f1dfa3a29...](https://raw.githubusercontent.com/opendatalab/OmniDocBench/0604d9843f1dfa3a292bd5f253ae83a1ba47cd24/README.md) | [capture 2026-11-09](https://web.archive.org/web/20261109013517/https://raw.githubusercontent.com/opendatalab/OmniDocBench/0604d9843f1dfa3a292bd5f253ae83a1ba47cd24/README.md) |
-| S4 | `src-arxiv-2606-03264-v1` | preprint · arXiv | [arxiv.org/pdf/2606.03264v1](https://arxiv.org/pdf/2606.03264v1) | none (not-required) |
-| S5 | `src-hf-api-omnidocbench` | dataset-card · Hugging Face | [huggingface.co/api/datasets/opendatalab/OmniDocBench](https://huggingface.co/api/datasets/opendatalab/OmniDocBench) | [capture 2026-11-09](https://web.archive.org/web/20261109015653/https://huggingface.co/api/datasets/opendatalab/OmniDocBench) |
-| S6 | `src-arxiv-2604-04771-v2` | preprint · arXiv | [arxiv.org/pdf/2604.04771v2](https://arxiv.org/pdf/2604.04771v2) | none (not-required) |
-| S7 | `src-github-omnidocbench-readme-v1-0` | repository · GitHub | [raw.githubusercontent.com/opendatalab/OmniDocBench/337cc26965893db3ef...](https://raw.githubusercontent.com/opendatalab/OmniDocBench/337cc26965893db3ef53ddc119a6d6bb5bde096f/README.md) | [capture 2026-11-09](https://web.archive.org/web/20261109013522/https://raw.githubusercontent.com/opendatalab/OmniDocBench/337cc26965893db3ef53ddc119a6d6bb5bde096f/README.md) |
-| S8 | `src-github-omnidocbench-readme-v1-5` | repository · GitHub | [raw.githubusercontent.com/opendatalab/OmniDocBench/59b103c4b47d3a01fa...](https://raw.githubusercontent.com/opendatalab/OmniDocBench/59b103c4b47d3a01fada83491585d6512a40c0bc/README.md) | [capture 2026-11-09](https://web.archive.org/web/20261109013530/https://raw.githubusercontent.com/opendatalab/OmniDocBench/59b103c4b47d3a01fada83491585d6512a40c0bc/README.md) |
+| S1 | `src-github-icdar-maptext-evaluation-readme` | repository · GitHub | [raw.githubusercontent.com/icdar-maptext/evaluation/159832f72b7cf4b268...](https://raw.githubusercontent.com/icdar-maptext/evaluation/159832f72b7cf4b26862ef7f1c4a632fee888bcb/README.md) | [capture 2026-11-28](https://web.archive.org/web/20261128063907/https://raw.githubusercontent.com/icdar-maptext/evaluation/159832f72b7cf4b26862ef7f1c4a632fee888bcb/README.md) |
+| S2 | `src-zenodo-11518609` | dataset-card · Zenodo | [zenodo.org/api/records/11518609](https://zenodo.org/api/records/11518609) | none (not-required) |
+| S3 | `src-arxiv-2506-22589-v2` | preprint · arXiv | [arxiv.org/pdf/2506.22589v2](https://arxiv.org/pdf/2506.22589v2) | none (not-required) |
+| S4 | `src-zenodo-14620633` | dataset-card · Zenodo | [zenodo.org/api/records/14620633](https://zenodo.org/api/records/14620633) | none (not-required) |
+| S5 | `src-zenodo-15297995` | dataset-card · Zenodo | [zenodo.org/api/records/15297995](https://zenodo.org/api/records/15297995) | none (not-required) |
+| S6 | `src-zenodo-10776183` | dataset-card · Zenodo | [zenodo.org/api/records/10776183](https://zenodo.org/api/records/10776183) | none (not-required) |
+| S7 | `src-zenodo-14958343` | dataset-card · Zenodo | [zenodo.org/api/records/14958343](https://zenodo.org/api/records/14958343) | none (not-required) |
+| S8 | `src-zenodo-10732281` | dataset-card · Zenodo | [zenodo.org/api/records/10732281](https://zenodo.org/api/records/10732281) | none (not-required) |
+| S9 | `src-github-icdar-maptext-evaluation-readme-icdar-2024` | repository · GitHub | [raw.githubusercontent.com/icdar-maptext/evaluation/816da23d6d4e44f7fd...](https://raw.githubusercontent.com/icdar-maptext/evaluation/816da23d6d4e44f7fd89ee07278ebbcd12d50d4d/README.md) | [capture 2026-11-28](https://web.archive.org/web/20261128063914/https://raw.githubusercontent.com/icdar-maptext/evaluation/816da23d6d4e44f7fd89ee07278ebbcd12d50d4d/README.md) |
+| S10 | `src-github-api-icdar-maptext-evaluation` | repository · GitHub | [api.github.com/repos/icdar-maptext/evaluation](https://api.github.com/repos/icdar-maptext/evaluation) | [capture 2026-11-28](https://web.archive.org/web/20261128063854/https://api.github.com/repos/icdar-maptext/evaluation) |
+| S11 | `src-rrc-robots` | documentation · Robust Reading Competition portal (rrc.cvc.uab.es) | [rrc.cvc.uab.es/robots.txt](https://rrc.cvc.uab.es/robots.txt) | [capture 2026-11-16](https://web.archive.org/web/20261116181647/https://rrc.cvc.uab.es/robots.txt) |
+| S12 | `src-icdar2026-competitions` | documentation · ICDAR 2026 (icdar2026.org) | [icdar2026.org/index.php/competitions/](https://icdar2026.org/index.php/competitions/) | none (withheld) |
+| S13 | `src-crossref-10-1007-978-3-031-70552-6-22` | paper · Springer Nature Switzerland | [api.crossref.org/works/10.1007/978-3-031-70552-6\_22](https://api.crossref.org/works/10.1007/978-3-031-70552-6_22) | none (not-required) |
+| S14 | `src-crossref-10-1007-978-3-032-04630-7-33` | paper · Springer Nature Switzerland | [api.crossref.org/works/10.1007/978-3-032-04630-7\_33](https://api.crossref.org/works/10.1007/978-3-032-04630-7_33) | none (not-required) |
 
-**Evidence** (41 quoted fields), by checklist area:
+**Evidence** (51 quoted fields), by checklist area:
 
-#### omnidocbench · Identity and id
+#### maptext · Identity and id
 
-- `self_description` · [S1][omnidocbench-s1]
-  > we introduce OmniDocBench, a novel benchmark featuring high-quality annotations across nine document sources
-- `released` = 2024-12-10 · [S2][omnidocbench-s2]
-  > Submitted on 10 Dec 2024 (v1), last revised 25 Mar 2025 (this version, v2)
-- `release_venue` = CVPR 2025 · [S2][omnidocbench-s2]
-  > Comments: Accepted by CVPR2025
-- `lineage.forks` = id real5-omnidocbench; maintainer The Real5-OmniDocBench authors (arXiv 2603.04205, not read) · [S4][omnidocbench-s4]
-  > Built upon OmniDocBench v1.5, it covers five representative scenarios: scanning, warping, screen photography, illumination variation, and skew.
+- `self_description` · [S1][maptext-s1]
+  > The competition features two primary tasks---text detection and end-to-end text recognition---each with a secondary task of linking words into phrase blocks.
+- `release_venue` = ICDAR 2024, the International Conference on Document Analysis and Recognition (Athens) · [S2][maptext-s2]
+  > "place": "Athens, Greece"
 
-#### omnidocbench · Domain and capabilities
+#### maptext · Domain and capabilities
 
-- `domain` = primary vision/document-understanding; secondary vision/ocr-handwriting · [S1][omnidocbench-s1]
-  - why: The scored quantity is the structure and content recovered from the page image (its text, tables, formulas and reading order) against annotations of that page, which is document-understanding's own case and vision's inclusion test (what was recovered from an image). No question or description is posed; the only text the system gets is, for a prompted model, an instruction to transcribe. That is where it differs from DocVQA (multimodal/visual-qa), whose items are natural-language questions about a page scored on the answer, so the correspondence between the page and a question is what is measured. Text recognition, including handwritten notes, is scored separately and inside the Overall, so ocr-handwriting is secondary.
-  > Document parsing, a core task in computer vision and document intelligence, aims to extract structured, machine-readable content from unstructured documents such as PDFs.
-- `capability` = perception · [S1][omnidocbench-s1]
-  - why: The input is a rendered page image, and every score measures what was recovered from it, characters, table structure, formula structure and the order of blocks; the paper's analysis is of failures on blurred scans, watermarks, dense newspapers and handwriting.
-  > Notably, most VLMs fail to recognize when dealing with the Newspapers
-- `evaluation_method` = composite, reference-metric, domain-metric · [S3][omnidocbench-s3]
-  - why: Since v1.5 the headline Overall averages three sub-scores produced by different methods. Text is scored by normalised edit distance, a fixed-formula string similarity of the kind reference-metric names. Tables are scored by TEDS, a tree-edit-distance similarity defined for table structure in HTML, and display formulas by CDM, a character-matching metric defined for formula recognition; both are the document-analysis field's own measures with no meaning outside it, so domain-metric. The single-task layout and formula detection subsets use COCO-style mAP, also domain-metric. v1.0's paper reported the sub-scores separately, with no Overall of this form.
-  > The \*\*Overall\*\* metric is now calculated as ((1 - text Edit distance) \* 100 + table TEDS + formula CDM) / 3
-- `designed_for_subjects` = task-specific-supervised-model, instruction-tuned-model · [S1][omnidocbench-s1]
-  - why: The paper's three classes of entrant are pipeline tools built from task-trained layout, OCR, table and formula models, expert vision-language models trained for document parsing (GOT-OCR, Nougat), both scored as trained artefacts on a general perception task, and general vision-language models (GPT-4o, Qwen2-VL-72B, InternVL2-76B) prompted to output the page as Markdown. Document parsing is a general perception task, not a discipline, so domain-specialist-model does not apply.
-  > General VLMs: These are general-purpose large multimodal models inherently capable of document parsing.
+- `domain` = primary vision/ocr-handwriting; secondary vision/detection, vision/document-understanding · [S1][maptext-s1]
+  - why: Every task scores what was recovered from the map image itself, the words printed or drawn on it, their polygons, their character strings and how they group into labels, against the organisers' annotations. Reading text in images into character sequences is ocr-handwriting's definition, as for icdar2015-incidental-scene-text, and the end-to-end tasks need it. Word detection (Task 1) localises word instances, the detection leaf, and the linking tasks recover the grouping of words into multi-word labels, a layout structure of the scanned document, which is document-understanding's case; both are secondary and the detection and linking subsets carry them as primary.
+  > The competition features two primary tasks---text detection and end-to-end text recognition---each with a secondary task of linking words into phrase blocks.
+- `capability` = perception · [S1][maptext-s1]
+  - why: The input is a scanned map tile and every score measures how much of its text was found and read, through curved and rotated labels, overlapping linework, dense labelling and varied fonts.
+  > detecting and recognizing text on maps poses new challenges such as complex backgrounds, dense text labels, and various font sizes and styles.
+- `evaluation_method` = domain-metric, reference-metric, composite · [S1][maptext-s1]
+  - why: The README's metric table defines each output and the tasks it applies to.
+  > Harmonic mean of all quantities for task-specific evaluation
+- `designed_for_subjects` = task-specific-supervised-model · [S1][maptext-s1]
+  - why: Each data set comes with training and validation tiles and their annotations, and the entrants read are text spotters and linkers trained or fine-tuned on them and scored as trained.
+  > Train Split (200 tiles from 196 maps)
 
 Considered and rejected:
 
-- `domain` not `multimodal/visual-qa` · [S3][omnidocbench-s3]
-  - why: Rejected under 02 S11 rule 12. document-understanding's not\_to\_be\_confused\_with sends a document-image benchmark posed as questions to visual-qa; OmniDocBench poses none, and its metrics compare the recovered page content with the page's own annotations, not an answer with a question.
-  > The evaluation uses the model's Markdown output of the entire PDF page parsing results as the prediction.
-- `domain` not `multimodal/chart-diagram-understanding` · [S1][omnidocbench-s1]
-  - why: Figures are located by layout boxes but carry no content annotation, so nothing in a chart or diagram is scored.
-  > The recognition annotations are also provided for each annotation category except for Figures.
-- `capability` not `spatial-reasoning` · [S1][omnidocbench-s1]
-  - why: Reading order across columns is scored, but as the edit distance of a recovered sequence against the annotated one, a structure read off the layout; it is not in the Overall, and no item asks for an inference about spatial relations.
-  > Reading order is evaluated using the Normalized Edit Distance as metric.
-- `evaluation_method` not `model-derived-metric` · [S1][omnidocbench-s1]
-  - why: CDM renders the predicted and the reference LaTeX and matches their characters, and no source read says a learned model computes it; TEDS and edit distance are fixed formulas. See the review checks.
-  > Formulas are currently evaluated using the Character Detection Matching (CDM) metric \[41\], Normalized Edit Distance, and BLEU \[33\].
-- `designed_for_subjects` not `domain-specialist-model` · [S1][omnidocbench-s1]
-  - why: The specialised parsers are trained for document parsing, a general perception task with no scientific, clinical or engineering-design discipline, which the term's exclusion test sends to task-specific-supervised-model.
-  > Expert VLMs: These are large multimodal models specifically trained for document parsing tasks.
+- `capability` not `distribution-shift-generalization` · [S1][maptext-s1]
+  - why: Each data set has its own training and validation split from the same collection as its test tiles; no shifted condition is scored apart from an in-distribution one.
+  > Train Split (1,478 tiles from 169 maps)
+- `evaluation_method` not `classification-metric` · [S1][maptext-s1]
+  - why: Link precision, recall and F-score are set statistics over predicted word-to-word links, but the links are counted only between matched words, inside a score built on IoU matching; they are one constituent of the composite, not a label assignment.
+  > Fraction of ground truth word links (not ignored) that are true positives
+- `evaluation_method` not `exact-match` · [S1][maptext-s1]
+  - why: A transcription earns partial credit through the normalised edit distance; no whole-word equality decides the score.
+  > 1 – Avg NED (Normalized Edit Distance) among true positive words
 
-#### omnidocbench · Task and evaluation
+#### maptext · Task and evaluation
 
-- `learned_entrant_evidence` = system PaddleOCR-VL-1.6 · [S3][omnidocbench-s3]
-  > PaddleOCR-VL-1.6 Specialized VLMs 0.9B 96.34
-- `reproducible_by_third_party` = true · [S3][omnidocbench-s3]
-  - why: The page images and annotations are on Hugging Face without a gate, and the evaluation code and a Docker image are in the repository, so anyone can run a parser and compute the official metrics.
-  > python pdf\_validation.py --config configs/end2end.yaml
-- `task` = exists true; input one PDF page rendered as an image; output The page as Markdown, with tables in HTML, LaTeX or Markdown and formulas in LaTeX; the single-task subsets take a layout or formula detection file, or recognised text, tables or formulas for cropped regions.; scoring The output is split into tables, display formulas, code and text paragraphs, matched to the ground-truth elements (quick\_match, and from v1.6 Multi-Granularity Adaptive Matching), and scored per element type, averaged over pages; headers, footers, page numbers, page footnotes and captions take part in matching but not in the scores. Overall = ((1 - text edit distance) x 100 + table TEDS + formula CDM) / 3. · [S1][omnidocbench-s1]
-  > Headers, footers, page numbers, and page footnotes, which are handled inconsistently by different models
-- `execution.reproducibility_tier` = fully-automatable · [S3][omnidocbench-s3]
-  - why: The pages, the annotations and the evaluation code are public, and the score is computed by the code with no human step. CDM needs TeX Live, ImageMagick and Ghostscript, which the Docker image bundles.
-  > OmniDocBench has developed an evaluation methodology based on document component segmentation and matching.
-- `execution.harness` = OmniDocBench evaluation code (pdf\_validation.py with configs/end2end.yaml; branches v1\_0 and v1\_5 for the older versions) · [S3][omnidocbench-s3]
-  > python pdf\_validation.py --config configs/end2end.yaml
+- `learned_entrant_evidence` = system LIGHT, a LayoutLMv3-based multimodal text-linking model with a geometry encoder · [S3][maptext-s3]
+  > Experimental results show that LIGHT outperforms existing methods on the ICDAR 2024/2025 MapText Competition data
+- `reproducible_by_third_party` = false · [S6][maptext-s6]
+  - why: The test annotations are not public, so only the portal can score test predictions; the evaluation code and the training and validation annotations are public.
+  > Annotations (not currently public) and images follow the format described at the competition website and can be evaluated using the official evaluation repository script.
+- `task` = exists true; input a 2,000 x 2,000 pixel tile cropped from a scanned historical map (a historical map collection, the French Napoleonic cadastre of the Val-de-Marne, or from 2025 the Taiwan Historical Maps System); output Word polygons (Task 1); word polygons grouped into ordered phrases (Task 2); word polygons with transcriptions (Task 3); or both (Task 4), as a JSON file per data set.; scoring Words are matched to the ground truth by IoU and scored by recall, precision, F-score, tightness and their panoptic quality; transcriptions by one minus the normalised edit distance; links by precision, recall and F-score; in 2025 a harmonic mean of the task's quantities. Each task is ranked per data set. The portal's ignore, case and matching rules were not read.; tests_hidden_from_system true · [S1][maptext-s1]
+  > The options for \`TASK\` can be \`det\` (Task 1), \`detedges\` (Task 2), \`detrec\` (Task 3), or \`detrecedges\` (Task 4).
+- `execution.reproducibility_tier` = not-independently-reproducible · [S4][maptext-s4]
+  - why: The test annotations are private, so official test scores come only from the portal; the evaluation code is public and runs on the validation annotations.
+  > Please note that the ground truth for this dataset is kept private until further notice to enable post-competition submissions to the online platform.
+- `execution.harness` = icdar-maptext/evaluation: eval.py --gt GT.json --pred PRED.json --task det \| detedges \| detrec \| detrecedges (2025, main); the icdar-2024 tag for the 2024 edition, whose tasks were det, detlink, detrec and detreclink · [S1][maptext-s1]
+  > This repository contains the official evaluation implementation for the \[ICDAR'25 MapText competition\](https://rrc.cvc.uab.es/?ch=32).
+- `execution.harness_gotcha` · [S1][maptext-s1]
+  > Note that the Robust Reading Challenge (RRC) server hosting the competition currently uses Python 3.9.18;
+- `execution.submission_channel` · [S5][maptext-s5]
+  > "identifier": "https://rrc.cvc.uab.es/?ch=32&com=evaluation"
+- `aggregation_policy` = none-by-design · [S5][maptext-s5]
+  - why: The organisers store and rank submissions per task and per data set.
+  > 3: TWH (Taiwan Historical Maps) data set
 
-#### omnidocbench · Data and licence
+#### maptext · Data and licence
 
-- `as_used` = protocol v1.6 Full (1,651 pages), the developer's own model scored with the official end-to-end evaluation and reported as Overall with its Text Edit, Formula CDM, Table TEDS, TEDS-S and Read Order Edit; the rival models' numbers cited from the official leaderboard rather than re-run.; split v1.6 Full · [S4][omnidocbench-s4]
-  > Performance metrics are cited from the official leaderboard \[38\].
-- `data.access` = fully-open · [S5][omnidocbench-s5]
-  - why: The page images and the annotation JSON, the labels the scores are computed from, are in an ungated Hugging Face dataset (also on OpenDataLab), and the evaluation code is public, so nothing is held back.
-  > "gated":false
-- `data.refresh` = versioned-releases · [S3][omnidocbench-s3]
-  - why: The pages and annotations change only with a labelled version announced in the README's dated log (v1.0, v1.5 on 2025-09-25, v1.6 on 2026-04-10, v1.7 on 2026-04-30), each carrying its typo fixes, new pages and scoring changes, and the old versions stay on their own branches.
-  > if you still want to evaluate your model in v1.0, please checkout to branch \`v1\_0\`
-- `data.data_provenance` = web-scraped, crowd-authored · [S1][omnidocbench-s1]
-  > we collected over 200,000 initial PDF documents from Common Crawl, Google, Baidu search engines, and internal data
-- `data.upstream_licences` = The PDFs were collected from public online channels and community contributions, with no licence stated for them. · [S3][omnidocbench-s3]
-  > The PDFs are collected from public online channels and community user contributions.
-- `data.size` = count 1651; unit PDF pages (10 document types, 5 layout types, 5 language types); subset v1.6 Full, the current version · [S3][omnidocbench-s3]
-  > This benchmark includes 1651 PDF pages, covering 10 document types, 5 layout types, and 5 language types.
-- `data.size` = count 1355; unit PDF pages; subset v1.6 Base, the v1.5 set · [S6][omnidocbench-s6]
-  > Base (1,355 pages): retains the original v1.5 evaluation set to maintain comparability with historical results.
-- `data.size` = count 296; unit PDF pages; subset v1.6 Hard · [S6][omnidocbench-s6]
-  > Hard (296 pages): the newly added hard sample subset
-- `data.size` = count 981; unit PDF pages (9 document types); subset v1.0 · [S1][omnidocbench-s1]
-  > OmniDocBench comprises a total of 981 PDF pages across 9 distinct types.
-- `data.size` = count 100000; unit layout and recognition annotations, more than; subset v1.0 · [S1][omnidocbench-s1]
-  > OmniDocBench contains over 100,000 annotations for page detection and recognition
-- `subsets` = id omnidocbench#end-to-end; label End-to-end evaluation (the headline Overall); scored_separately true · [S3][omnidocbench-s3]
-  > Comprehensive evaluation of document parsing on OmniDocBench (v1.6\_full)
-- `subsets` = id omnidocbench#base; label v1.6 Base (the 1,355 v1.5 pages); parent omnidocbench#end-to-end; items 1355; scored_separately true · [S6][omnidocbench-s6]
-  > Base (1,355 pages): retains the original v1.5 evaluation set to maintain comparability with historical results.
-- `subsets` = id omnidocbench#hard; label v1.6 Hard; parent omnidocbench#end-to-end; items 296; scored_separately true · [S6][omnidocbench-s6]
-  > we construct a Hard subset of 296 pages selected from the pool of data labeled as Hard during Data Engine difficulty stratification
-- `subsets` = id omnidocbench#layout-detection; label Layout detection; scored_separately true · [S3][omnidocbench-s3]
-  > making it suitable as a benchmark for layout detection task evaluation
-- `subsets` = id omnidocbench#formula-detection; label Formula detection; scored_separately true · [S3][omnidocbench-s3]
-  > making it suitable as a benchmark for formula detection task evaluation
-- `subsets` = id omnidocbench#table-recognition; label Table recognition; scored_separately true · [S3][omnidocbench-s3]
-  > making it suitable as a benchmark for table recognition evaluation
-- `subsets` = id omnidocbench#formula-recognition; label Formula recognition; scored_separately true · [S3][omnidocbench-s3]
-  > making it suitable as a benchmark for formula recognition evaluation
-- `subsets` = id omnidocbench#text-ocr; label Text OCR; scored_separately true · [S3][omnidocbench-s3]
-  > making it suitable as a benchmark for OCR evaluation
+- `data.access` = train-open-test-held-out · [S4][maptext-s4]
+  - why: The test annotations are withheld so that the portal can keep scoring, while the test images are released.
+  > Please note that the ground truth for this dataset is kept private until further notice to enable post-competition submissions to the online platform.
+- `data.refresh` = periodic-recompetition · [S7][maptext-s7]
+  - why: The competition ran as dated ICDAR editions, and the 2025 edition brought new evaluation data, a new 144-tile IGN test set and the 1,120-tile Taiwan set, while reusing the 2024 map-collection test set, a reuse the term allows for a family.
+  > Test dataset of 2Kx2K 1120 image tiles cropped from Taiwan Historical Maps System for the ICDAR'25 Competition on Historical Map Text Detection, Recognition, and Linking.
+- `data.data_provenance` = curated-public-database · [S8][maptext-s8]
+  > Data set of 2Kx2K image tiles cropped from Napoleonic Cadastre maps of the Val de Marne Archive for the ICDAR'24 Competition on Historical Map Text Detection, Recognition, and Linking.
+- `data.contamination_risk` = medium · [S6][maptext-s6]
+  > Annotations (not currently public) and images follow the format described at the competition website and can be evaluated using the official evaluation repository script.
+- `data.dataset_licence` = CC BY-NC-SA 4.0 for the map-collection set's annotations and CC BY-NC-SA 3.0 for its images; CC BY 4.0 for the IGN and Taiwan test sets · [S6][maptext-s6]
+  > Annotations: Copyright 2024 UMN Knowledge Computing Lab, CC-BY-NC-SA 4.0 International.
+- `data.size` = count 700; unit test tiles from 700 maps; subset the map-collection data set, both editions · [S1][maptext-s1]
+  > (700 tiles from 700 maps)
+- `data.size` = count 1120; unit test tiles; subset the TWH (Taiwan) data set, 2025 · [S7][maptext-s7]
+  > Test dataset of 2Kx2K 1120 image tiles cropped from Taiwan Historical Maps System for the ICDAR'25 Competition on Historical Map Text Detection, Recognition, and Linking.
+- `data.size` = count 144; unit test tiles from 77 map sheets; subset the IGN (French cadastre) data set, 2025 · [S4][maptext-s4]
+  > Tiles \\n 144 \\n \\n \\n Map Sheets \\n 77
+- `data.size` = count 50; unit test tiles from 49 maps; subset the IGN (French cadastre) data set, 2024 · [S9][maptext-s9]
+  > (50 tiles from 49 maps)
+- `data.size` = count 200; unit training tiles from 196 maps (40 validation tiles); subset the map-collection data set · [S1][maptext-s1]
+  > Train Split (200 tiles from 196 maps)
+- `data.size` = count 80; unit training tiles from 37 maps (15 validation tiles), as the 2025 README lists them; subset the IGN data set · [S1][maptext-s1]
+  > Train Split (80 tiles from 37 maps)
+- `data.size` = count 1478; unit training tiles from 169 maps (166 validation tiles); subset the TWH data set, 2025 · [S1][maptext-s1]
+  > Train Split (1,478 tiles from 169 maps)
+- `execution.code_licence` = GPL-3.0 · [S10][maptext-s10]
+  > "license":{"key":"gpl-3.0","name":"GNU General Public License v3.0","spdx\_id":"GPL-3.0"
+- `subsets` = id maptext#task1-word-detection; label Task 1, Word Detection (det) · [S2][maptext-s2]
+  > 1: Word Detection
+- `subsets` = id maptext#task1-word-detection; label Task 1, Word Detection (det) · [S1][maptext-s1]
+  > Panoptic Quality (PQ); product of \`fscore\` and \`tightness\`
+- `subsets` = id maptext#task2-phrase-detection; label Task 2, Phrase Detection (Word Detection and Grouping) · [S2][maptext-s2]
+  > 2: Phrase Detection (Word Detection and Grouping)
+- `subsets` = id maptext#task2-phrase-detection; label Task 2, Phrase Detection (Word Detection and Grouping) · [S1][maptext-s1]
+  > Fraction of ground truth word links (not ignored) that are true positives
+- `subsets` = id maptext#task3-word-detection-recognition; label Task 3, Word Detection and Recognition (detrec) · [S2][maptext-s2]
+  > 3: Word Detection and Recognition
+- `subsets` = id maptext#task3-word-detection-recognition; label Task 3, Word Detection and Recognition (detrec) · [S1][maptext-s1]
+  > Panoptic Character Quality (PCQ); product of \`quality\` and \`char\_accuracy\`
+- `subsets` = id maptext#task4-phrase-detection-recognition; label Task 4, Phrase Detection and Recognition · [S2][maptext-s2]
+  > 4: Phrase Detection and Recognition
+- `subsets` = id maptext#task4-phrase-detection-recognition; label Task 4, Phrase Detection and Recognition · [S9][maptext-s9]
+  > Note that \`char\_quality\` and \`char\_accuracy\` are only meaningful for the \`detreclink\` task.
+- `subsets` = id maptext#historical-map-collection; label Map-collection data set (tiles from a large historical map collection); items 700 · [S1][maptext-s1]
+  > (700 tiles from 700 maps)
+- `subsets` = id maptext#historical-map-collection; label Map-collection data set (tiles from a large historical map collection); items 700 · [S6][maptext-s6]
+  > Annotations (not currently public) and images follow the format described at the competition website and can be evaluated using the official evaluation repository script.
+- `subsets` = id maptext#ign; label IGN data set (French Napoleonic land register, Val-de-Marne); items 144 · [S2][maptext-s2]
+  > 2: IGN (French Land Register) data set
+- `subsets` = id maptext#ign; label IGN data set (French Napoleonic land register, Val-de-Marne); items 144 · [S4][maptext-s4]
+  > Tiles \\n 144 \\n \\n \\n Map Sheets \\n 77
+- `subsets` = id maptext#twh; label TWH data set (Taiwan Historical Maps), 2025; items 1120 · [S5][maptext-s5]
+  > 3: TWH (Taiwan Historical Maps) data set
+- `subsets` = id maptext#twh; label TWH data set (Taiwan Historical Maps), 2025; items 1120 · [S7][maptext-s7]
+  > There are text in other languages and numbers on the map images, the evaluation will focus on the traditional chinese characters.
 
-#### omnidocbench · Governance and independence
+#### maptext · Governance and independence
 
-- `governance.maintainer` = OpenDataLab (Shanghai Artificial Intelligence Laboratory) · [S6][omnidocbench-s6]
-  - why: The repository and the Hugging Face dataset sit in the opendatalab organisation, the README calls the dataset copies on Hugging Face and OpenDataLab its own, and the paper's authors are at Shanghai AI Laboratory with Abaka AI and 2077AI. The v1.6 upgrade was made in the lab's MinerU2.5-Pro report.
-  > To address these issues, we upgrade OmniDocBench to v1.6
-- `governance.submission_process` = maintainer-run · [S6][omnidocbench-s6]
-  > All competing models are reevaluated under a unified environment using the same evaluation code.
-- `governance.independence_flags` = flag maintainer-competes-on-own-benchmark · [S6][omnidocbench-s6]
-  > establishing the more discriminative OmniDocBench v1.6 protocol. Without any architectural modification, MinerU2.5-Pro achieves 95.69 on OmniDocBench v1.6
+- `governance.maintainer` = \[withheld: it may name a person; see the entry file\] · [S6][maptext-s6]
+  - why: \[withheld: it may name a person; see the entry file\]
+  > "affiliation": "University of Minnesota"
+- `governance.maintainer_type` = community-collective · [S8][maptext-s8]
+  - why: The 2024 IGN test deposit is filed in the icdar-maptext community, and its creators come from five institutions.
+  > "communities": \[{"id": "iapr-tc11"}, {"id": "icdar-maptext"}\]
+- `governance.submission_process` = held-out-server · [S4][maptext-s4]
+  > Please note that the ground truth for this dataset is kept private until further notice to enable post-competition submissions to the online platform.
 
-#### omnidocbench · Lifecycle and activity
+#### maptext · Lifecycle and activity
 
-- `lifecycle` = active · [S4][omnidocbench-s4]
-  - why: Results are still being produced. A June 2026 developer report claims a new state of the art on v1.6, and the README added three models to the leaderboard on 2026-09-11. The repository's head commit is dated 2026-11-06 (GitHub API), which is maintenance evidence, not use.
-  > PaddleOCR-VL-1.6 achieves a new state-of-the-art score of 96.33% on OmniDocBench v1.6
-- `activity` = no-submission-channel · [S3][omnidocbench-s3]
-  - why: The leaderboard is a table in the README that the maintainers extend in dated updates, adding models they run themselves with inference scripts they add to the repository; no round has ever run, and no source read describes a submission route for outsiders.
-  > Added inference scripts for the models listed above.
+- `lifecycle` = active · [S3][maptext-s3]
+  - why: The second edition ran in 2025, its report appeared in September 2025, and an ICDAR 2025 paper reports results on both editions' data and compares with their submissions.
+  > Experimental results show that LIGHT outperforms existing methods on the ICDAR 2024/2025 MapText Competition data
+- `activity` = unknown · [S4][maptext-s4]
+  - why: The source that would show the operational state, the portal, could not be read.
+  > Please note that the ground truth for this dataset is kept private until further notice to enable post-competition submissions to the online platform.
+- `events` = name ICDAR 2024 MapText competition (RRC challenge 28), with results at ICDAR 2024, Athens, 2-4 September 2024; kind competition · [S2][maptext-s2]
+  > "place": "Athens, Greece"
+- `events` = name ICDAR 2025 MapText competition (RRC challenge 32), with results at ICDAR 2025, Wuhan, 15-21 September 2025; kind competition · [S5][maptext-s5]
+  > "place": "Wuhan, China"
 
 **Open review checks** (10):
 
-1. (field `versions`) v1.0, v1.5 and v1.6 are modelled as editions because each adds pages under the same task, while also correcting earlier annotations and changing the matching. They are supersets, not replacement sets, and v1.6 keeps v1.5 as its Base tier for comparability, so a reviewer could read v1.5 and v1.6 as revisions with additions. Scores across them are not comparable either way. · [S6][omnidocbench-s6]
-   > Base (1,355 pages): retains the original v1.5 evaluation set to maintain comparability with historical results.
-2. (field `versions`) v1.7 is a version label with no stated change to pages, annotations or scoring, and the leaderboard is still captioned v1.6\_full; the Hugging Face dataset was modified on 2026-06-26, after it. Whether v1.7 changed the data, and whether that later modification is an unannounced change (which would make refresh rolling-live), is not shown by any source read. · [S3][omnidocbench-s3]
-   > Updated from \*\*v1.6\*\* to \*\*v1.7\*\*, added the Qianfan-OCR leaderboard, and supported skills-based evaluation.
-3. (field `domain`) The domain rests on what is scored. The output is text produced from an image, which a reader could take for multimodal/any-to-any-generation; it is kept in vision because the text is a transcription of the page's own content, as document-understanding and ocr-handwriting define it. DocVQA, by contrast, scores answers to questions and sits in multimodal.
-4. (field `activity`) activity no-submission-channel rests on the README, which shows a maintainer-run table and no submission route. The official site on opendatalab.com, which reports cite as the leaderboard, could not be read. If developers can ask to be evaluated or send results, activity is accepting-submissions and submission\_process gains that route.
-5. (field `governance.independence_flags`) maintainer-competes-on-own-benchmark rests on the MinerU2.5-Pro report, which both defines v1.6 and ranks the lab's own model first on it, with the Hard pages drawn from that model's data pool. The leaderboard's top is now other models (OXR-1.0 at 97.03), and MinerU2.5-Pro is fifth. · [S3][omnidocbench-s3]
-   > OXR-1.0 Specialized VLMs 1.3B 97.03
-6. (field `governance.maintainer_type`) maintainer\_type is null. Shanghai Artificial Intelligence Laboratory's legal form is not stated in any source read; the field needs a source that states it.
-7. (field `evaluation_method`) TEDS and CDM are tagged domain-metric as table- and formula-recognition measures. TEDS is also a similarity against a reference markup, which a reviewer could read as reference-metric; CDM's description was not read beyond the paper's naming of it, so whether any learned model takes part in it (model-derived-metric) is unconfirmed.
-8. (field `lineage`) Real5-OmniDocBench is recorded as a fork on the PaddleOCR-VL-1.6 report's description (re-photographed v1.5 pages, the same annotations and protocol). Its own paper (arXiv 2603.04205) was not read, so its maintainer and whether it is a separate benchmark or a test condition of this one are unconfirmed; it has no entry. · [S4][omnidocbench-s4]
-   > Each subset maintains a one-to-one correspondence with the original OmniDocBench samples and follows the same ground-truth annotations and evaluation protocols.
-9. (field `data.dataset_licence`) dataset\_licence is null. The README limits the dataset to research and non-commercial use without naming a licence, and the Hugging Face record declares none. · [S3][omnidocbench-s3]
-   > The dataset is for research purposes only and not for commercial use.
-10. (field `data.data_provenance`) data\_provenance crowd-authored rests on the annotators' expertise being undescribed; annotation was supported by 2077AI, and the v1.6 Hard pages by professional teams. The annotations were model pre-annotations corrected by people, which a reviewer may want recorded as model-generated as well. · [S6][omnidocbench-s6]
-   > are annotated by professional teams with inter-annotator cross-validation to ensure ground truth quality
+1. (field `task`) The two competition reports and every portal page were not read. rrc.cvc.uab.es disallows every agent but Googlebot; link.springer.com and hal.science, the report's publisher and open repository, disallow ClaudeBot or anthropic-ai in robots.txt. The ranking metric of each task, the matching and ignore rules, the participant and submission counts, the winners, the organisers' affiliations and any requirement of a method description therefore rest on the README and Zenodo or are missing. A reviewer with the reports should check them. · [S11][maptext-s11]
+   > User-agent: \* Disallow: /
+2. (field `data.refresh`) The map-collection test set (700 tiles, one DOI) was reused in 2025, so on that data set the 2025 edition re-ranks entrants on the same items; periodic-recompetition holds for the family because the IGN and Taiwan test sets were new. If a reviewer prefers, the map-collection subset could be treated as static across editions. · [S1][maptext-s1]
+   > (700 tiles from 700 maps)
+3. (field `domain`) Phrase detection carries vision/document-understanding as its primary and the family as secondary, reading word grouping as layout structure (the README sets the competition beside layout analysis, ICDAR23-HierText). If linking is read as part of text spotting, the override and the secondary should go. · [S1][maptext-s1]
+   > The competition features two primary tasks---text detection and end-to-end text recognition---each with a secondary task of linking words into phrase blocks.
+4. (field `evaluation_method`) evaluation\_method tags reference-metric for character accuracy (one minus the normalised edit distance) and composite for PCQ and the 2025 hmean; classification-metric is rejected for the link F-score. Which quantity ranked each task in each edition is not known (the 2024 README names PDQ, PRQ and PCQ; a figures deposit says 2025 sorted every task by hmean, not a quoted Source). · [S9][maptext-s9]
+   > Panoptic Detection or Recognition Quality (PDQ or PRQ)
+5. (field `activity`) activity is unknown. The organisers kept the 2025 test labels private for post-competition submissions, which reads as leaderboard-live-no-round if the portal still scores them; the portal could not be read. No 2026 edition ran. Re-check if the portal becomes readable or a 2027 edition is announced. · [S4][maptext-s4]
+   > Please note that the ground truth for this dataset is kept private until further notice to enable post-competition submissions to the online platform.
+6. (field `versions`) No 2026 edition is recorded because the ICDAR 2026 competitions page lists eight competitions and none is on historical map text; an absence on one page, so a 2026 MapText round held elsewhere would have been missed. · [S12][maptext-s12]
+   > We are excited to announce the lineup of ICDAR2026 Competitions!
+7. (field `lifecycle`) lifecycle active rests on the 2025 edition and an ICDAR 2025 paper from the organisers' group; no 2026 paper by others was found. If none appears, lifecycle may be better left null. · [S3][maptext-s3]
+   > a comparison with other submissions from the ICDAR 2024/2025 MapText competitions
+8. (field `governance.independence_flags`) Independence is not assessed. LIGHT's code sits in the Knowledge Computing Lab's GitHub organisation, the lab named as holding the map-collection set's annotation copyright, and the paper compares LIGHT with the competitions' submissions on test tiles whose annotations are not public. If the maintainer rule's affiliation test is met by that lab, maintainer-competes-on-own-benchmark may apply; whether organisers entered the competitions themselves is in the reports, not read. · [S3][maptext-s3]
+   > Code and data: https://github.com/knowledge-computing/multimodal-text-linking
+9. (field `governance.maintainer_type`) maintainer\_type community-collective rests on the shared icdar-maptext organisation and Zenodo community and on creators from several institutions. conference-workshop (an ICDAR competition series) and academic-lab (the UMN Knowledge Computing Lab, which holds the map-collection set's annotations) are the alternatives. · [S6][maptext-s6]
+   > Annotations: Copyright 2024 UMN Knowledge Computing Lab, CC-BY-NC-SA 4.0 International.
+10. (field `data.dataset_licence`) The data set licences differ (the map-collection set non-commercial share-alike, IGN and Taiwan test sets CC BY 4.0, IGN training CC BY-SA 4.0 per a search listing); the collection that holds the map-collection images may set further terms that were not read. · [S6][maptext-s6]
+   > "license": {"id": "cc-by-nc-sa-3.0"}
 
-**Reviewer checklist** for `omnidocbench`:
+**Reviewer checklist** for `maptext`:
 
 - [ ] Identity and id: the name, aliases, id, paper and release date are right, and this is one benchmark, not a family or an edition of another
 - [ ] Domain and capabilities: the primary and secondary subdomains, capabilities, evaluation methods and intended subjects fit, and no rejected term should have been kept
@@ -2214,14 +2294,20 @@ Considered and rejected:
 - [ ] Every open review check above is answered or resolved
 - [ ] Nothing here would embarrass the catalogue in front of a specialist
 
-[omnidocbench-s1]: https://arxiv.org/pdf/2412.07626v2
-[omnidocbench-s2]: https://arxiv.org/abs/2412.07626
-[omnidocbench-s3]: https://raw.githubusercontent.com/opendatalab/OmniDocBench/0604d9843f1dfa3a292bd5f253ae83a1ba47cd24/README.md
-[omnidocbench-s4]: https://arxiv.org/pdf/2606.03264v1
-[omnidocbench-s5]: https://huggingface.co/api/datasets/opendatalab/OmniDocBench
-[omnidocbench-s6]: https://arxiv.org/pdf/2604.04771v2
-[omnidocbench-s7]: https://raw.githubusercontent.com/opendatalab/OmniDocBench/337cc26965893db3ef53ddc119a6d6bb5bde096f/README.md
-[omnidocbench-s8]: https://raw.githubusercontent.com/opendatalab/OmniDocBench/59b103c4b47d3a01fada83491585d6512a40c0bc/README.md
+[maptext-s1]: https://raw.githubusercontent.com/icdar-maptext/evaluation/159832f72b7cf4b26862ef7f1c4a632fee888bcb/README.md
+[maptext-s2]: https://zenodo.org/api/records/11518609
+[maptext-s3]: https://arxiv.org/pdf/2506.22589v2
+[maptext-s4]: https://zenodo.org/api/records/14620633
+[maptext-s5]: https://zenodo.org/api/records/15297995
+[maptext-s6]: https://zenodo.org/api/records/10776183
+[maptext-s7]: https://zenodo.org/api/records/14958343
+[maptext-s8]: https://zenodo.org/api/records/10732281
+[maptext-s9]: https://raw.githubusercontent.com/icdar-maptext/evaluation/816da23d6d4e44f7fd89ee07278ebbcd12d50d4d/README.md
+[maptext-s10]: https://api.github.com/repos/icdar-maptext/evaluation
+[maptext-s11]: https://rrc.cvc.uab.es/robots.txt
+[maptext-s12]: https://icdar2026.org/index.php/competitions/
+[maptext-s13]: https://api.crossref.org/works/10.1007/978-3-031-70552-6_22
+[maptext-s14]: https://api.crossref.org/works/10.1007/978-3-032-04630-7_33
 
 ### 2.10 MedMNIST (medmnist)
 
@@ -2534,10 +2620,10 @@ Considered and rejected:
 | Formal & quantitative<br>`formal-quantitative-reasoning` | not-yet-surveyed | 0 / 0 | deductive-reasoning 0, quantitative-reasoning 0, constraint-satisfaction 0 |
 | Abstraction & analogy<br>`abstraction-and-analogy` | not-yet-surveyed | 0 / 0 | abstraction 0, inductive-reasoning 0, analogical-reasoning 0, compositional-generalization 0 |
 | Causal & experimental<br>`causal-and-experimental-inference` | has-benchmarks | 0 / 3 | abductive-reasoning 0, causal-reasoning 0, hypothesis-generation 0, experimental-design 0, scientific-prediction 0 |
-| Signal, space & time<br>`perception-space-time` | has-benchmarks | 19 / 29 | perception 19, grounding 0, spatial-reasoning 0, temporal-reasoning 0 |
+| Signal, space & time<br>`perception-space-time` | has-benchmarks | 28 / 29 | perception 28, grounding 1, spatial-reasoning 0, temporal-reasoning 0 |
 | Planning & search<br>`planning-and-search` | not-yet-surveyed | 0 / 0 | planning 0, search-exploration 0, optimization 0 |
 | Action & execution<br>`action-and-execution` | not-yet-surveyed | 0 / 0 | sensorimotor-control 0, tool-use 0, long-horizon-execution 0 |
-| Controlled generation<br>`controlled-generation` | has-benchmarks | 3 / 3 | generation-fidelity 3, creativity-novelty 0, instruction-following 0 |
+| Controlled generation<br>`controlled-generation` | has-benchmarks | 5 / 3 | generation-fidelity 5, creativity-novelty 0, instruction-following 0 |
 | Conduct & cooperation<br>`conduct-and-cooperation` | not-yet-surveyed | 0 / 0 | collaboration 0, communication 0, honesty 0, harm-avoidance 0 |
 | Learning & transfer<br>`learning-and-transfer` | has-benchmarks | 0 / 2 | sample-efficiency 0, continual-learning 0, transfer-learning 0 |
 | Shift & robustness<br>`robustness-and-stability` | has-benchmarks | 0 / 12 | distribution-shift-generalization 0, adversarial-robustness 0, reliability-consistency 0 |
