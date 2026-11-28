@@ -32,7 +32,7 @@ How to read an entry: each evidenced field shows its value, the curator's reason
 | 9 | `image-restoration-enhancement`<br>Image restoration enhancement | Recovering a degraded image, scored against a reference copy of the undegraded original. | 1 + 1 | has benchmarks |
 | 10 | `depth-geometry`<br>Depth geometry | Estimating per-pixel depth or surface orientation from one or more images. | 2 + 3 | has benchmarks |
 | 11 | `driving-perception-3d`<br>3D driving perception | Perceiving the three-dimensional road scene from vehicle-mounted sensors. | 1 + 2 | has benchmarks |
-| 12 | `image-generation`<br>Image generation | Producing an image, scored on properties of the generated image itself. | 0 + 0 | not yet surveyed |
+| 12 | `image-generation`<br>Image generation | Producing an image, scored on properties of the generated image itself. | 0 + 1 | has benchmarks |
 | 13 | `video-generation`<br>Video generation | Producing a video, scored on properties of the generated video itself. | 1 + 0 | has benchmarks |
 | 14 | `document-understanding`<br>Document understanding | Extracting structure and content from document images such as forms, tables and reports. | 1 + 2 | has benchmarks |
 | 15 | `ocr-handwriting`<br>OCR and handwriting | Transcribing printed or handwritten text in images into character sequences. | 2 + 2 | has benchmarks |
@@ -2533,7 +2533,7 @@ Considered and rejected:
 | Knowledge & memory<br>`knowledge-and-memory` | has-benchmarks | 0 / 4 | knowledge-recall 0, factual-precision 0, memory-retention 0, context-integration 0 |
 | Formal & quantitative<br>`formal-quantitative-reasoning` | not-yet-surveyed | 0 / 0 | deductive-reasoning 0, quantitative-reasoning 0, constraint-satisfaction 0 |
 | Abstraction & analogy<br>`abstraction-and-analogy` | not-yet-surveyed | 0 / 0 | abstraction 0, inductive-reasoning 0, analogical-reasoning 0, compositional-generalization 0 |
-| Causal & experimental<br>`causal-and-experimental-inference` | has-benchmarks | 0 / 2 | abductive-reasoning 0, causal-reasoning 0, hypothesis-generation 0, experimental-design 0, scientific-prediction 0 |
+| Causal & experimental<br>`causal-and-experimental-inference` | has-benchmarks | 0 / 3 | abductive-reasoning 0, causal-reasoning 0, hypothesis-generation 0, experimental-design 0, scientific-prediction 0 |
 | Signal, space & time<br>`perception-space-time` | has-benchmarks | 19 / 21 | perception 19, grounding 0, spatial-reasoning 0, temporal-reasoning 0 |
 | Planning & search<br>`planning-and-search` | not-yet-surveyed | 0 / 0 | planning 0, search-exploration 0, optimization 0 |
 | Action & execution<br>`action-and-execution` | not-yet-surveyed | 0 / 0 | sensorimotor-control 0, tool-use 0, long-horizon-execution 0 |

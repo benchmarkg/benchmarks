@@ -172,6 +172,7 @@ ORG_ACCOUNTS = {
     cvdfoundation davisvideochallenge dbd-research-group dcase-repo deepchem diagnijmegen diux-xview dl3dv-10k
     duckietown earthspecies ecmwf-lab eleutherai epistasislab epoch-research eth-lre eth-sri eth3d ethz-spylab
     evolvinglmms-lab extrality f1tenth facebookresearch fair-chem fair-universe farama-foundation
+    cm4ai-anvil-dream-challenge structuralgenomicsconsortium
     forecastingresearch freedomintelligence future-house github google google-deepmind google-research
     google-research-datasets grid2op gso-bench gt-vision-lab harbor-framework harveyai hazyresearch hearbenchmark
     hidream-ai huggingface image-matching-workshop imagemarkup intelvcl internlm isl-org ismir-mirex iucomppath
