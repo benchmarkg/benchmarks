@@ -21,8 +21,8 @@ How to read an entry: each evidenced field shows its value, the curator's reason
 
 | # | Subdomain | Definition | Entries (primary + secondary) | Page |
 | ---: | --- | --- | --- | --- |
-| 1 | `visual-qa`<br>Visual QA | Answering questions about an image where the answer depends jointly on the question and the image. | 6 + 7 | has benchmarks |
-| 2 | `visual-grounding`<br>Visual grounding | Locating the image region that a language expression refers to. | 1 + 2 | has benchmarks |
+| 1 | `visual-qa`<br>Visual QA | Answering questions about an image where the answer depends jointly on the question and the image. | 6 + 8 | has benchmarks |
+| 2 | `visual-grounding`<br>Visual grounding | Locating the image region that a language expression refers to. | 1 + 3 | has benchmarks |
 | 3 | `chart-diagram-understanding`<br>Chart diagram understanding | Answering questions that require reading structured visual content such as charts, plots and diagrams. | 1 + 2 | has benchmarks |
 | 4 | `video-language`<br>Video language | Tasks pairing video with language in which the correspondence between the two is what is scored. | 3 + 0 | has benchmarks |
 | 5 | `audio-language`<br>Audio language | Tasks pairing audio with language in which the correspondence between the two is what is scored. | 1 + 2 | has benchmarks |
@@ -2239,11 +2239,11 @@ Considered and rejected:
 
 | Capability group | State | Entries (primary / secondary) | Member terms (primary entries carrying each) |
 | --- | --- | --- | --- |
-| Knowledge & memory<br>`knowledge-and-memory` | has-benchmarks | 9 / 3 | knowledge-recall 3, factual-precision 0, memory-retention 1, context-integration 6 |
+| Knowledge & memory<br>`knowledge-and-memory` | has-benchmarks | 9 / 4 | knowledge-recall 3, factual-precision 0, memory-retention 1, context-integration 6 |
 | Formal & quantitative<br>`formal-quantitative-reasoning` | has-benchmarks | 1 / 1 | deductive-reasoning 0, quantitative-reasoning 1, constraint-satisfaction 0 |
 | Abstraction & analogy<br>`abstraction-and-analogy` | has-benchmarks | 0 / 1 | abstraction 0, inductive-reasoning 0, analogical-reasoning 0, compositional-generalization 0 |
 | Causal & experimental<br>`causal-and-experimental-inference` | has-benchmarks | 1 / 0 | abductive-reasoning 1, causal-reasoning 0, hypothesis-generation 0, experimental-design 0, scientific-prediction 0 |
-| Signal, space & time<br>`perception-space-time` | has-benchmarks | 14 / 7 | perception 12, grounding 3, spatial-reasoning 0, temporal-reasoning 3 |
+| Signal, space & time<br>`perception-space-time` | has-benchmarks | 14 / 9 | perception 12, grounding 3, spatial-reasoning 0, temporal-reasoning 3 |
 | Planning & search<br>`planning-and-search` | not-yet-surveyed | 0 / 0 | planning 0, search-exploration 0, optimization 0 |
 | Action & execution<br>`action-and-execution` | has-benchmarks | 0 / 1 | sensorimotor-control 0, tool-use 0, long-horizon-execution 0 |
 | Controlled generation<br>`controlled-generation` | has-benchmarks | 2 / 4 | generation-fidelity 2, creativity-novelty 0, instruction-following 0 |

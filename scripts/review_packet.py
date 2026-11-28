@@ -183,6 +183,7 @@ ORG_ACCOUNTS = {
     medmnist mercor-intelligence microsoft mila-iqia mims-harvard mlcommons mlresearch mme-benchmarks
     biodcase intellabs
     mmmu-benchmark modelcontextprotocol molecularai molecularsets molml motional multi-swe-bench nasaharvest
+    cobra-challenge-2026 computationalpathologygroup cowbenchmark drivendataorg mdl-uzl stanfordmimi synthrad2025
     natlabrockies ncbi-nlp nethack-le neurallatents nilc-nlp nlpdata nrel nttcslab nutonomy nvidia nyu-mll
     open-compass open-dac open-mmlab openai openbmb opendatalab openproblems-bio osu-nlp-group oxwhirl
     patronus-ai pdebench physionetchallenges pku-marl plinder-org polymathicai princeton-pli pytorch qwenlm
@@ -203,6 +204,7 @@ ORG_ACCOUNTS = {
     cardinaloperations chime9-echi cmtbenchmark coastalcph cruxeval-org csebuetnlp dataset-org dbd-research-group
     intellabs software-mansion
     dl3dv earthspeciesproject eleutherai eth-nlped facebook futurehouse gaia-benchmark gamma-lab-umd google
+    stanfordmimi
     gorilla-llm gso-bench gtbench hf-audio hoskinson-center hotpotqa huggingface-legal huggingfaceh4 ideallab ilsvrc iwslt
     jailbreakbench leap livebench livecodebench lmarena-ai lmms-eval lmms-lab lmsys locuslab mapeval
     marin-community masakhane matharena mercor mmmu ncbi open-llm-leaderboard openai opendatalab opendrivelab
@@ -267,7 +269,7 @@ ORG_WORDS = frozenset('''
     Navier Stokes Prolific Moonshot Aperture Bokeh Boehringer Ingelheim Zeiss Fondazione
     January February March April May June July August September October November December Monday Tuesday
     Wednesday Thursday Friday Saturday Sunday Jan Feb Mar Apr Jun Jul Aug Sep Sept Oct Nov Dec Mon Tue Wed Thu
-    Fri Sat Sun Isaac Sierra Tonic Stroke Primus Helmholtz Analytics Study
+    Fri Sat Sun Isaac Sierra Tonic Stroke Primus Helmholtz Analytics Study Republic
     '''.split())
 # Methods, measures and laws named after people, which the data writes capitalised and never about a person. They
 # never make a run of proper names, and never count as a surname on their own; a full name ending in one does.

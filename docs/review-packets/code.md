@@ -2,11 +2,11 @@
 
 # Review packet: Code
 
-`code` · 16 published entries · 9 subdomains · data as of 2026-11-18 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`code` · 17 published entries · 9 subdomains · data as of 2026-11-28 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
-Everything below is generated from the catalogue's files. Verification status of the family's 16 entries: 16 `ai-drafted-unverified`. No reviewer has signed this family off yet (`reviewer_signoff: none`), so every entry in it is badged `curation_confidence: unreviewed` and no gap is asserted in its row (14-roadmap.md Phase 1, "The honest gate").
+Everything below is generated from the catalogue's files. Verification status of the family's 17 entries: 17 `ai-drafted-unverified`. No reviewer has signed this family off yet (`reviewer_signoff: none`), so every entry in it is badged `curation_confidence: unreviewed` and no gap is asserted in its row (14-roadmap.md Phase 1, "The honest gate").
 
 How to read an entry: each evidenced field shows its value, the curator's reason where one was given, the verbatim quote it rests on and the Source it is quoted from (S1, S2, ... in the entry's Sources table, with the URL and the archived copy). Code has checked that every quote is an exact substring of the stored extract of its Source; whether the quote supports the value is what a reviewer judges. Text that may name a person is not reproduced here (\[withheld: it may name a person; see the entry file\]); the entry file has it.
 
@@ -27,7 +27,7 @@ How to read an entry: each evidenced field shows its value, the curator's reason
 | 4 | `competitive-programming`<br>Competitive programming | Solving algorithmic contest problems under their original correctness and efficiency limits. | 2 + 1 | has benchmarks |
 | 5 | `code-understanding`<br>Code understanding | Answering questions about code without necessarily modifying it. | 1 + 2 | has benchmarks |
 | 6 | `program-verification`<br>Program verification | Producing or checking formal proofs of program properties. | 1 + 0 | has benchmarks |
-| 7 | `ml-engineering`<br>ML engineering | Building or improving a machine-learning pipeline, scored on the performance of the model it produces. | 1 + 0 | has benchmarks |
+| 7 | `ml-engineering`<br>ML engineering | Building or improving a machine-learning pipeline, scored on the performance of the model it produces. | 2 + 0 | has benchmarks |
 | 8 | `data-science-workflows`<br>Data science workflows | Completing an analysis over real data to reach a defensible quantitative answer. | 1 + 0 | has benchmarks |
 | 9 | `code-performance-optimization`<br>Code performance optimization | Making code faster while preserving behaviour, scored on speedup rather than on correctness alone. | 2 + 0 | has benchmarks |
 
@@ -45,17 +45,17 @@ Your answer:
 
 How these were chosen, the same way every time: only fully classified entries (a primary domain, at least one capability, evaluation method and intended subject, a lifecycle, a data access and a reproducibility tier set), taken in rounds of one per primary subdomain so that they cover as many subdomains as possible, and within a round the entries with the most quoted evidence first (ties by id); then listed in subdomain order. An entry that is not fully classified is used only when fewer than ten are, and says what it lacks.
 
-Not in this packet (6): `bigcodebench`, `defects4j`, `humaneval`, `livecodebench`, `scicode`, `swe-bench-verified`. `python scripts/review_packet.py --family code --all` renders every entry.
+Not in this packet (7): `bigcodebench`, `defects4j`, `humaneval`, `livecodebench`, `scicode`, `swe-bench`, `swe-bench-verified`. `python scripts/review_packet.py --family code --all` renders every entry.
 
 | # | Entry | Primary subdomain | Evidenced fields | Open review checks |
 | ---: | --- | --- | ---: | ---: |
 | 2.1 | [Aider polyglot benchmark](#21-aider-polyglot-benchmark-aider-polyglot) | `function-synthesis` | 38 | 12 |
-| 2.2 | [SWE-bench](#22-swe-bench-swe-bench) | `repository-scale-se` | 28 | 2 |
-| 2.3 | [SWE-Bench Pro](#23-swe-bench-pro-swe-bench-pro) | `repository-scale-se` | 53 | 11 |
-| 2.4 | [ALE-Bench](#24-ale-bench-ale-bench) | `competitive-programming` | 44 | 12 |
-| 2.5 | [CRUXEval](#25-cruxeval-cruxeval) | `code-understanding` | 33 | 7 |
-| 2.6 | [DafnyBench](#26-dafnybench-dafnybench) | `program-verification` | 40 | 11 |
-| 2.7 | [MLE-bench](#27-mle-bench-mle-bench) | `ml-engineering` | 42 | 10 |
+| 2.2 | [SWE-Bench Pro](#22-swe-bench-pro-swe-bench-pro) | `repository-scale-se` | 53 | 11 |
+| 2.3 | [ALE-Bench](#23-ale-bench-ale-bench) | `competitive-programming` | 44 | 12 |
+| 2.4 | [CRUXEval](#24-cruxeval-cruxeval) | `code-understanding` | 33 | 7 |
+| 2.5 | [DafnyBench](#25-dafnybench-dafnybench) | `program-verification` | 40 | 11 |
+| 2.6 | [MLE-bench](#26-mle-bench-mle-bench) | `ml-engineering` | 43 | 10 |
+| 2.7 | [ReX-MLE](#27-rex-mle-rex-mle) | `ml-engineering` | 32 | 10 |
 | 2.8 | [DABstep](#28-dabstep-dabstep) | `data-science-workflows` | 50 | 11 |
 | 2.9 | [AlgoTune](#29-algotune-algotune) | `code-performance-optimization` | 38 | 10 |
 | 2.10 | [GSO](#210-gso-gso) | `code-performance-optimization` | 44 | 11 |
@@ -279,160 +279,7 @@ Considered and rejected:
 [aider-polyglot-s16]: https://aider.chat/docs/leaderboards/refactor.html
 [aider-polyglot-s17]: https://epoch.ai/data/eci-documentation/data
 
-### 2.2 SWE-bench (swe-bench)
-
-`data/benchmarks/code/swe-bench.yaml` · `verification_status: ai-drafted-unverified` · curator confidence None · added 2026-09-23 · last verified 2026-11-18
-
-*2,294 real GitHub issues from 12 Python repos; a system must patch the repo so the issue's tests pass.*
-
-Each task instance pairs a GitHub issue with the repository at the commit its fixing pull request was based on. The system under test edits the codebase; the edit is applied as a patch and scored by running the tests the real pull request changed from failing to passing, together with tests that passed before and must still pass. The metric is the percentage of instances resolved.
-
-| Classification | |
-| --- | --- |
-| Primary domain | code/repository-scale-se |
-| Secondary domains | code/bug-repair |
-| Capabilities | context-integration |
-| Evaluation methods | execution-tests |
-| Designed for | instruction-tuned-model, retrieval-augmented-system |
-| Evaluation target · execution mode · ground truth | learned-system · null · null |
-| Lifecycle · activity | mature · leaderboard-live-no-round |
-| Data access · refresh · contamination risk | fully-open · static · high |
-| Reproducibility tier · harness | fully-automatable · official-harness |
-| Maintainer type · submission process | academic-lab · self-reported, maintainer-verified |
-| Independence flags | maintainer-competes-on-own-benchmark, funded-by-evaluated-party |
-| Licences: code · dataset | MIT · null |
-| Released | 2023-10-10 |
-| Links | homepage [www.swebench.com/original.html](https://www.swebench.com/original.html) · repository [github.com/SWE-bench/SWE-bench](https://github.com/SWE-bench/SWE-bench) · leaderboard [www.swebench.com/](https://www.swebench.com/) · dataset [huggingface.co/datasets/princeton-nlp/SWE-bench](https://huggingface.co/datasets/princeton-nlp/SWE-bench) |
-
-**Sources**
-
-| | Source | Type · publisher | URL | Archived copy |
-| --- | --- | --- | --- | --- |
-| S1 | `src-swebench-leaderboard` | leaderboard-page · SWE-bench Team | [www.swebench.com/](https://www.swebench.com/) | [capture 2026-09-27](https://web.archive.org/web/20260927212929/https://www.swebench.com/) |
-| S2 | `src-swebench-arxiv-html` | preprint · arXiv | [arxiv.org/html/2310.06770v3](https://arxiv.org/html/2310.06770v3) | none (not-required) |
-| S3 | `src-swebench-illusion` | preprint · arXiv | [arxiv.org/abs/2506.12286](https://arxiv.org/abs/2506.12286) | none (not-required) |
-| S4 | `src-arxiv-2410-06992` | preprint · arXiv | [arxiv.org/abs/2410.06992](https://arxiv.org/abs/2410.06992) | none (not-required) |
-| S5 | `src-swebench-original-page` | documentation · SWE-bench Team | [www.swebench.com/original.html](https://www.swebench.com/original.html) | [capture 2026-09-14](https://web.archive.org/web/20260914211118/https://www.swebench.com/original.html) |
-| S6 | `src-swebench-hf-api` | dataset-card · Hugging Face | [huggingface.co/api/datasets/princeton-nlp/SWE-bench](https://huggingface.co/api/datasets/princeton-nlp/SWE-bench) | [capture 2026-09-29](https://web.archive.org/web/20260929210948/https://huggingface.co/api/datasets/princeton-nlp/SWE-bench) |
-| S7 | `src-swebench-experiments-readme` | documentation · SWE-bench/experiments | [raw.githubusercontent.com/SWE-bench/experiments/main/README.md](https://raw.githubusercontent.com/SWE-bench/experiments/main/README.md) | [capture 2026-09-29](https://web.archive.org/web/20260929211031/https://raw.githubusercontent.com/SWE-bench/experiments/main/README.md) |
-| S8 | `src-swebench-readme` | repository · SWE-bench/SWE-bench | [raw.githubusercontent.com/SWE-bench/SWE-bench/main/README.md](https://raw.githubusercontent.com/SWE-bench/SWE-bench/main/README.md) | [capture 2026-09-29](https://web.archive.org/web/20260929210801/https://raw.githubusercontent.com/SWE-bench/SWE-bench/main/README.md) |
-| S9 | `src-swebench-lite-page` | documentation · SWE-bench Team | [www.swebench.com/lite.html](https://www.swebench.com/lite.html) | [capture 2026-09-07](https://web.archive.org/web/20260907022852/https://www.swebench.com/lite.html) |
-| S10 | `src-swebench-verified-page` | documentation · SWE-bench Team | [www.swebench.com/verified.html](https://www.swebench.com/verified.html) | [capture 2026-09-25](https://web.archive.org/web/20260925052528/https://www.swebench.com/verified.html) |
-| S11 | `src-swebench-multimodal-arxiv` | preprint · arXiv | [arxiv.org/abs/2410.03859](https://arxiv.org/abs/2410.03859) | none (not-required) |
-| S12 | `src-swebench-pro-arxiv` | preprint · arXiv | [arxiv.org/abs/2509.16941](https://arxiv.org/abs/2509.16941) | none (not-required) |
-| S13 | `src-arxiv-2505-23419-v2` | preprint · arXiv | [arxiv.org/html/2505.23419v2](https://arxiv.org/html/2505.23419v2) | none (not-required) |
-| S14 | `src-arxiv-2504-02605` | preprint · arXiv | [arxiv.org/abs/2504.02605](https://arxiv.org/abs/2504.02605) | none (not-required) |
-| S15 | `src-swebench-arxiv-abs` | preprint · arXiv | [arxiv.org/abs/2310.06770](https://arxiv.org/abs/2310.06770) | none (not-required) |
-| S16 | `src-swebench-gh-api` | repository · GitHub | [api.github.com/repos/SWE-bench/SWE-bench](https://api.github.com/repos/SWE-bench/SWE-bench) | [capture 2026-09-14](https://web.archive.org/web/20260914211116/https://api.github.com/repos/SWE-bench/SWE-bench) |
-
-**Evidence** (28 quoted fields), by checklist area:
-
-#### swe-bench · Identity and id
-
-- `lineage.variants` = id swe-bench-lite; relation subset; n_items 300 · [S9][swe-bench-s9]
-  > SWE-bench Lite provides a smaller, carefully selected subset of 300 tasks from the full benchmark
-- `lineage.variants` = id swe-bench-verified; relation human-filtered-subset; n_items 500; co_maintainer OpenAI · [S10][swe-bench-s10]
-  > SWE-bench Verified is a human-filtered subset of 500 instances from SWE-bench, created in collaboration with OpenAI.
-- `lineage.variants.n_items_history` = value 617 · [S11][swe-bench-s11]
-  > SWE-bench M features 617 task instances collected from 17 JavaScript libraries
-- `lineage.variants` = id swe-bench-multimodal; relation extension; n_items 480 · [S8][swe-bench-s8]
-  > SWE-bench Multimodal v2 is now fully open source, with 480 tasks available for local evaluation!
-- `lineage.variants` = id swe-bench-multilingual; relation extension; n_items 300 · [S1][swe-bench-s1]
-  > Tasks from 42 repositories across 9 programming languages.
-- `lineage.forks` = id swe-bench-pro; maintainer Scale AI · [S12][swe-bench-s12]
-  > builds upon the best practices of SWE-BENCH \[25\], but is explicitly designed to capture realistic, complex, enterprise-level problems
-- `lineage.forks` = id swe-bench-live; maintainer Microsoft · [S13][swe-bench-s13]
-  > While SWE-bench-Live adopts the same task definition as SWE-bench, it introduces a novel, fully automated pipeline that enables scalable and continuously updatable benchmark construction.
-- `lineage.forks` = id multi-swe-bench; maintainer ByteDance Seed · [S14][swe-bench-s14]
-  > To address this, we introduce a multilingual issue-resolving benchmark, called Multi-SWE-bench, covering Java, TypeScript, JavaScript, Go, Rust, C, and C++.
-- `lineage.views` = name Bash Only; of swe-bench-verified · [S7][swe-bench-s7]
-  > Bash Only\* view is a filter on the Verified board rather than a board of its own.
-
-#### swe-bench · Task and evaluation
-
-- `learned_entrant_evidence` = system Claude 4.5 Opus, in the Sonar Foundation Agent scaffold · [S1][swe-bench-s1]
-  > Sonar Foundation Agent + Claude 4.5 Opus
-- `task.scoring` = The patch is applied and the instance's FAIL\_TO\_PASS and PASS\_TO\_PASS tests are run in that instance's Docker image. Resolved if the patch applies and every test in both lists passes. · [S2][swe-bench-s2]
-  > If the patch applies successfully and all of these tests pass we consider the proposed solution to have successfully resolved the issue. The metric for our benchmark is the percentage of task instances that are resolved.
-- `execution.harness` = swebench (PyPI), CLI \`swebench eval full\` · [S8][swe-bench-s8]
-  > \`DATASET\` accepts an alias (\`full\`, \`verified\`, \`multimodal\`, \`multilingual\`)
-- `execution.harness_gotcha` · [S8][swe-bench-s8]
-  > The evaluation harness caches results by \`run\_id\` and \`instance\_id\` only.
-- `results_observed` = label release baseline; system Claude 2 with BM25 retrieval; scaffold none (single-shot RAG); value 1.96; checked maintainer-produced · [S5][swe-bench-s5]
-  > our initial Retrieval Augmented Generation (RAG) baseline scored just 1.96%
-- `results_observed` = label highest row on the Full board; system Claude 4.5 Opus; scaffold Sonar Foundation Agent; value 52.62; date 2025-12-19; checked false · [S1][swe-bench-s1]
-  > "name": "Sonar Foundation Agent + Claude 4.5 Opus", "os\_model": false, "os\_system": false, "reasoning\_effort": null, "resolved": 52.62
-- `results_observed` = label highest row checked by the SWE-bench team; system Claude 3.7 Sonnet; scaffold SWE-agent 1.0; value 33.83; date 2025-02-27; checked true; quote_locator results\[name="Test"\].results\[folder\~"20250227"\].resolved · [S1][swe-bench-s1]
-  > "resolved": 33.83
-
-#### swe-bench · Data and licence
-
-- `data.contamination_evidence` = stance supports · [S3][swe-bench-s3]
-  > up to 35% consecutive 5-gram accuracy on SWE-Bench Verified and Full, but only up to 18% for tasks in other benchmarks
-- `data.contamination_evidence` = stance supports · [S4][swe-bench-s4]
-  > over 94% of the issues were created before LLM's knowledge cutoff dates, posing potential data leakage issues
-- `data.contamination_evidence` = stance against · [S2][swe-bench-s2]
-  > for most models there’s little difference in performance before or after this date, with the exception of GPT-4
-- `data.size` = count 2294; unit task instances; subset test · [S5][swe-bench-s5]
-  > We collect 2,294 task instances by crawling Pull Requests and Issues from 12 popular Python repositories.
-- `data.size` = count 12; unit repositories · [S5][swe-bench-s5]
-  > from 12 popular Python repositories
-- `data.size` = count 225; unit task instances; subset dev · [S6][swe-bench-s6]
-  > "name":"dev","num\_bytes":4783179,"num\_examples":225
-- `data.size` = count 19008; unit task instances; subset train · [S6][swe-bench-s6]
-  > "name":"train","num\_bytes":367610377,"num\_examples":19008
-
-#### swe-bench · Governance and independence
-
-- `governance.submission_process` = self-reported, maintainer-verified · [S7][swe-bench-s7]
-  > We will run your model on a random subset of SWE-bench and verify the results.
-- `governance.independence_flags` = flag maintainer-competes-on-own-benchmark · [S8][swe-bench-s8]
-  > We have released \[SWE-agent\](https://github.com/SWE-agent/SWE-agent), which sets the state-of-the-art on the full SWE-bench test set!
-- `governance.independence_flags` = flag funded-by-evaluated-party · [S1][swe-bench-s1]
-  > \[withheld: it may name a person; see the entry file\]
-- `governance.known_limitation` · [S4][swe-bench-s4]
-  > 32.67% of the successful patches involve cheating as the solutions were directly provided in the issue report or the comments.
-
-#### swe-bench · Lifecycle and activity
-
-- `activity` = leaderboard-live-no-round · [S1][swe-bench-s1]
-  > "date": "2025-12-19", "folder": "20251219\_sonar-foundation-agent\_claude-opus-4-5"
-
-**Open review checks** (2):
-
-1. (field `governance.independence_flags`) funded-by-evaluated-party: The page says "generous support", not funding of the benchmark specifically. OpenAI and Anthropic models are both on this leaderboard. Flag if support = funding; otherwise drop. Disclosure, not accusation, either way.
-2. (field `governance.known_limitation`) SWE-Bench+'s solution leakage (the fix given in the issue or its comments) is recorded as a known limitation of the instances, not as training contamination; its before-cutoff figure is the contamination row. Its screening covers one agent's resolved instances (SWE-Agent with GPT-4), and it says the same problems hold in Lite and Verified, whose entries do not cite it. · [S4][swe-bench-s4]
-   > We also observed that the same data quality issues also exist in the two variants of SWE-bench, i.e., SWE-bench Lite and SWE-Bench Verified.
-
-**Reviewer checklist** for `swe-bench`:
-
-- [ ] Identity and id: the name, aliases, id, paper and release date are right, and this is one benchmark, not a family or an edition of another
-- [ ] Domain and capabilities: the primary and secondary subdomains, capabilities, evaluation methods and intended subjects fit, and no rejected term should have been kept
-- [ ] Task and evaluation: the task, scoring, ground truth, entrants and harness read as the sources describe them
-- [ ] Data and licence: access, refresh, provenance, sizes, subsets, contamination and licences match the sources
-- [ ] Governance and independence: maintainer type, submission process, funding and independence flags are right
-- [ ] Lifecycle and activity: lifecycle, activity, versions, editions and history are current
-- [ ] Every open review check above is answered or resolved
-- [ ] Nothing here would embarrass the catalogue in front of a specialist
-
-[swe-bench-s1]: https://www.swebench.com/
-[swe-bench-s2]: https://arxiv.org/html/2310.06770v3
-[swe-bench-s3]: https://arxiv.org/abs/2506.12286
-[swe-bench-s4]: https://arxiv.org/abs/2410.06992
-[swe-bench-s5]: https://www.swebench.com/original.html
-[swe-bench-s6]: https://huggingface.co/api/datasets/princeton-nlp/SWE-bench
-[swe-bench-s7]: https://raw.githubusercontent.com/SWE-bench/experiments/main/README.md
-[swe-bench-s8]: https://raw.githubusercontent.com/SWE-bench/SWE-bench/main/README.md
-[swe-bench-s9]: https://www.swebench.com/lite.html
-[swe-bench-s10]: https://www.swebench.com/verified.html
-[swe-bench-s11]: https://arxiv.org/abs/2410.03859
-[swe-bench-s12]: https://arxiv.org/abs/2509.16941
-[swe-bench-s13]: https://arxiv.org/html/2505.23419v2
-[swe-bench-s14]: https://arxiv.org/abs/2504.02605
-[swe-bench-s15]: https://arxiv.org/abs/2310.06770
-[swe-bench-s16]: https://api.github.com/repos/SWE-bench/SWE-bench
-
-### 2.3 SWE-Bench Pro (swe-bench-pro)
+### 2.2 SWE-Bench Pro (swe-bench-pro)
 
 `data/benchmarks/code/swe-bench-pro.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-09 · last verified 2026-11-18
 
@@ -666,7 +513,7 @@ Considered and rejected:
 [swe-bench-pro-s11]: https://raw.githubusercontent.com/scaleapi/SWE-bench_Pro-os/66f92766bba642462d4bbe5479e83f91f9211862/v2/README.md
 [swe-bench-pro-s12]: https://api.github.com/repos/scaleapi/SWE-bench_Pro-os
 
-### 2.4 ALE-Bench (ale-bench)
+### 2.3 ALE-Bench (ale-bench)
 
 `data/benchmarks/code/ale-bench.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-09 · last verified 2026-11-09
 
@@ -879,7 +726,7 @@ Considered and rejected:
 [ale-bench-s8]: https://raw.githubusercontent.com/SakanaAI/ALE-Bench/8ba16e6baf743aa8736516c45d1c52afdbd4de99/docs/evaluation.md
 [ale-bench-s9]: https://epoch.ai/data/benchmark_data.zip
 
-### 2.5 CRUXEval (cruxeval)
+### 2.4 CRUXEval (cruxeval)
 
 `data/benchmarks/code/cruxeval.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-10-14
 
@@ -1057,7 +904,7 @@ Considered and rejected:
 [cruxeval-s9]: https://crux-eval.github.io/data.csv
 [cruxeval-s10]: https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/d6de81643928d653435c431bae19945d41d32520/lm_eval/tasks/cruxeval/README.md
 
-### 2.6 DafnyBench (dafnybench)
+### 2.5 DafnyBench (dafnybench)
 
 `data/benchmarks/code/dafnybench.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-09 · last verified 2026-11-09
 
@@ -1246,7 +1093,7 @@ Considered and rejected:
 [dafnybench-s2]: https://arxiv.org/pdf/2601.05385v1
 [dafnybench-s3]: https://arxiv.org/pdf/2406.08467v1
 
-### 2.7 MLE-bench (mle-bench)
+### 2.6 MLE-bench (mle-bench)
 
 `data/benchmarks/code/mle-bench.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-10-14
 
@@ -1281,9 +1128,10 @@ OpenAI's benchmark of machine-learning engineering by AI agents: 75 finished Kag
 | S4 | `src-arxiv-2602-02660-v3` | preprint · arXiv | [arxiv.org/pdf/2602.02660v3](https://arxiv.org/pdf/2602.02660v3) | none (not-required) |
 | S5 | `src-github-mle-bench-license` | repository · GitHub | [raw.githubusercontent.com/openai/mle-bench/main/LICENSE](https://raw.githubusercontent.com/openai/mle-bench/main/LICENSE) | [capture 2026-10-14](https://web.archive.org/web/20261014114801/https://raw.githubusercontent.com/openai/mle-bench/main/LICENSE) |
 | S6 | `src-github-inspect-evals-mle-bench-readme` | repository · GitHub | [raw.githubusercontent.com/UKGovernmentBEIS/inspect\_evals/main/src/ins...](https://raw.githubusercontent.com/UKGovernmentBEIS/inspect_evals/main/src/inspect_evals/mle_bench/README.md) | [capture 2026-10-14](https://web.archive.org/web/20261014114248/https://raw.githubusercontent.com/UKGovernmentBEIS/inspect_evals/main/src/inspect_evals/mle_bench/README.md) |
-| S7 | `src-github-frontier-evals-readme` | repository · GitHub | [raw.githubusercontent.com/openai/frontier-evals/main/README.md](https://raw.githubusercontent.com/openai/frontier-evals/main/README.md) | [capture 2026-10-14](https://web.archive.org/web/20261014113419/https://raw.githubusercontent.com/openai/frontier-evals/main/README.md) |
+| S7 | `src-arxiv-2512-17838-v1` | preprint · arXiv | [arxiv.org/pdf/2512.17838v1](https://arxiv.org/pdf/2512.17838v1) | none (not-required) |
+| S8 | `src-github-frontier-evals-readme` | repository · GitHub | [raw.githubusercontent.com/openai/frontier-evals/main/README.md](https://raw.githubusercontent.com/openai/frontier-evals/main/README.md) | [capture 2026-10-14](https://web.archive.org/web/20261014113419/https://raw.githubusercontent.com/openai/frontier-evals/main/README.md) |
 
-**Evidence** (42 quoted fields), by checklist area:
+**Evidence** (43 quoted fields), by checklist area:
 
 #### mle-bench · Identity and id
 
@@ -1293,6 +1141,8 @@ OpenAI's benchmark of machine-learning engineering by AI agents: 75 finished Kag
   > Submitted on 9 Oct 2024
 - `release_venue` = ICLR 2025 · [S2][mle-bench-s2]
   > Published as a conference paper at ICLR 2025
+- `lineage.forks` = id rex-mle; maintainer The ReX-MLE authors' lab (Harvard Medical School, Department of Biomedical Informatics) · [S7][mle-bench-s7]
+  > For each challenge, we prepare standardized materials following the MLE-bench framework
 
 #### mle-bench · Domain and capabilities
 
@@ -1405,7 +1255,7 @@ Considered and rejected:
 
 **Open review checks** (10):
 
-1. (field `lifecycle`) lifecycle under-revision rests on an undated announcement of a v2. On 2026-10-14 the frontier-evals README lists no MLE-bench and the repository was last pushed on 2026-04-24, while v1 results are still produced (README rows to 2026-03-06, MARS in May 2026). If the v2 work has stopped, active is the alternative. · [S7][mle-bench-s7]
+1. (field `lifecycle`) lifecycle under-revision rests on an undated announcement of a v2. On 2026-10-14 the frontier-evals README lists no MLE-bench and the repository was last pushed on 2026-04-24, while v1 results are still produced (README rows to 2026-03-06, MARS in May 2026). If the v2 work has stopped, active is the alternative. · [S8][mle-bench-s8]
    > ├── evmbench/ # EVMBench eval ├── paperbench/ # PaperBench eval └── swelancer/ # SWE-Lancer eval
 2. (field `data.refresh`) refresh versioned-releases rests on the announced v2 and its version column; no source shows v1 itself changing since release, so static is the alternative until v2 ships.
 3. (field `data.contamination_risk`) contamination\_risk medium against high. The README keeps known test-label leaks in v1's scores (dog-breed-identification's labels sit in the public Stanford Dogs corpus; data fields or files leak the answer in random-acts-of-pizza, multi-modal-gesture-recognition, smartphone-decimeter-2022 and hubmap-kidney-segmentation). They are read as run-time leaks the rules forbid exploiting; a reviewer may read the dog-breed case as an evidenced route into a scored split. · [S3][mle-bench-s3]
@@ -1439,7 +1289,186 @@ Considered and rejected:
 [mle-bench-s4]: https://arxiv.org/pdf/2602.02660v3
 [mle-bench-s5]: https://raw.githubusercontent.com/openai/mle-bench/main/LICENSE
 [mle-bench-s6]: https://raw.githubusercontent.com/UKGovernmentBEIS/inspect_evals/main/src/inspect_evals/mle_bench/README.md
-[mle-bench-s7]: https://raw.githubusercontent.com/openai/frontier-evals/main/README.md
+[mle-bench-s7]: https://arxiv.org/pdf/2512.17838v1
+[mle-bench-s8]: https://raw.githubusercontent.com/openai/frontier-evals/main/README.md
+
+### 2.7 ReX-MLE (rex-mle)
+
+`data/benchmarks/code/rex-mle.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-28 · last verified 2026-11-28
+
+*AI agents build medical-imaging models for 20 Grand Challenge tasks, ranked against the challenges' human entrants.*
+
+A benchmark from a Harvard Medical School lab of autonomous machine-learning engineering on medical imaging, built on MLE-bench's design. Its 20 tasks come from 10 competitions adapted from Grand Challenge (ISLES'22, NeurIPS CellSeg, PANTHER, PUMA, SEG.A, TopBrain, TopCoW, DENTEX, LDCT-IQA and USenhance), across eight imaging modalities: 11 segmentation, 5 detection, 2 classification, and image-quality assessment and ultrasound enhancement. For each task the agent gets the competition's description, a labelled training set, unlabelled test cases, a sample submission and a local evaluation script, and must, without human help and within 24 hours on an 80 GB H100 machine, preprocess the data, train a model and write a submission folder of predictions (NIfTI masks, JSON detections or a CSV). The test cases are a fixed 20% split of each competition's public labelled data, prepared by scripts that download it from Zenodo. Each submission is scored with the competition's own metrics and placed among the top ten human entrants of the competition's public leaderboard by averaged positional rank, giving a percentile; the headline is the mean percentile over the 20 tasks, a failure counting 0. The paper ran AIDE, ML-Master and R&D-Agent with GPT-5 (and Gemini and Claude backends in ablations) and found most submissions in the 0th percentile, with means of 4.53% to 12.15%; an LLM judge read the agents' logs for 13 winning strategies as a diagnosis. The board adds AMID (CUHK, Codex with GPT-5.5) at 34.57%.
+
+| Classification | |
+| --- | --- |
+| Primary domain | code/ml-engineering |
+| Secondary domains | agents-tooluse/long-horizon-autonomy, medicine-health/medical-imaging-segmentation |
+| Capabilities | autonomy |
+| Evaluation methods | human-distribution-percentile |
+| Designed for | agent-scaffold |
+| Evaluation target · execution mode · ground truth | learned-system · automated · held-out-labels |
+| Lifecycle · activity | active · unknown |
+| Data access · refresh · contamination risk | fully-open · rolling-live · medium |
+| Reproducibility tier · harness | fully-automatable · official-harness |
+| Maintainer type · submission process | academic-lab · maintainer-run, self-reported |
+| Independence flags | none |
+| Licences: code · dataset | null · null |
+| Released | 2025-12-19 |
+| Links | homepage [rexrank.ai/ReX-MLE/index.html](https://rexrank.ai/ReX-MLE/index.html) · repository github.com/\[personal account\]/ReX-MLE (not linked: a personal account) · leaderboard [rexrank.ai/ReX-MLE/index.html](https://rexrank.ai/ReX-MLE/index.html) |
+
+**Sources**
+
+| | Source | Type · publisher | URL | Archived copy |
+| --- | --- | --- | --- | --- |
+| S1 | `src-rex-mle-leaderboard` | leaderboard-page · ReXrank (Harvard Medical School) | [rexrank.ai/ReX-MLE/index.html](https://rexrank.ai/ReX-MLE/index.html) | [capture 2026-11-28](https://web.archive.org/web/20261128052819/https://rexrank.ai/ReX-MLE/index.html) |
+| S2 | `src-arxiv-2512-17838` | preprint · arXiv | [arxiv.org/abs/2512.17838](https://arxiv.org/abs/2512.17838) | none (not-required) |
+| S3 | `src-arxiv-2512-17838-v1` | preprint · arXiv | [arxiv.org/pdf/2512.17838v1](https://arxiv.org/pdf/2512.17838v1) | none (not-required) |
+| S4 | `src-github-rex-mle-readme` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/ReX-MLE/b3d8f7c3ff1df5af46d8f3e5312760af3ad18a53/README.md (not linked: a personal account) | none (withheld) |
+| S5 | `src-github-api-rexrank-board-commits` | repository · GitHub | api.github.com/repos/\[personal account\]/ReXrank/commits?sha=gh-pages&path=ReX-MLE/index.html&per\_page=30 (not linked: a personal account) | none (withheld) |
+| S6 | `src-github-rex-mle-isles22-prepare` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/ReX-MLE/b3d8f7c3ff1df5af46d8f3e5312760af3ad18a53/rex-mle/rexmle/challenges/isles22/prepare.py (not linked: a personal account) | none (withheld) |
+| S7 | `src-github-rex-mle-isles22-config` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/ReX-MLE/b3d8f7c3ff1df5af46d8f3e5312760af3ad18a53/rex-mle/rexmle/challenges/isles22/config.yaml (not linked: a personal account) | none (withheld) |
+| S8 | `src-github-api-rex-mle-commit-b3d8f7c` | repository · GitHub | api.github.com/repos/\[personal account\]/ReX-MLE/commits/b3d8f7c3ff1df5af46d8f3e5312760af3ad18a53 (not linked: a personal account) | none (withheld) |
+| S9 | `src-rex-mle-amid-results` | dataset-export · ReXrank (Harvard Medical School) | [rexrank.ai/ReX-MLE/amid\_rex\_mle\_results.csv](https://rexrank.ai/ReX-MLE/amid_rex_mle_results.csv) | [capture 2026-11-28](https://web.archive.org/web/20261128052718/https://rexrank.ai/ReX-MLE/amid_rex_mle_results.csv) |
+
+**Evidence** (32 quoted fields), by checklist area:
+
+#### rex-mle · Identity and id
+
+- `self_description` · [S1][rex-mle-s1]
+  > ReX-MLE is a benchmark of 20 tasks drawn from high-impact medical imaging competitions spanning segmentation, detection, classification, image quality assessment, and generative enhancement.
+- `released` = 2025-12-19 · [S2][rex-mle-s2]
+  > Submitted on 19 Dec 2025
+- `lineage` = role fork · [S3][rex-mle-s3]
+  > For each challenge, we prepare standardized materials following the MLE-bench framework
+
+#### rex-mle · Domain and capabilities
+
+- `domain` = primary code/ml-engineering; secondary agents-tooluse/long-horizon-autonomy, medicine-health/medical-imaging-segmentation · [S3][rex-mle-s3]
+  - why: The agent builds and runs a machine-learning pipeline, and the grader scores the prediction files its trained model produces, the code family's "what the software computes" case and the ml-engineering leaf's definition, as for mle-bench, whose framework the tasks follow. The agents-tooluse family's exclusion test sends a grader that scores the performance of a model the agent built to code, with its subdomain secondary; each attempt is one unattended run of up to 24 hours. The medical-imaging-segmentation leaf records the domain of 11 of the 20 tasks, whose masks are scored against clinicians' annotations; it is not primary, because the evaluated system is the agent and the segmenter is something it builds.
+  > are required to generate full submission-ready predictions (e.g., NIfTI volumes, masks, and JSON detection files) rather than single textual responses
+- `capability` = autonomy · [S3][rex-mle-s3]
+  - why: Each attempt is a single unattended run against a fixed wall-clock budget, from data exploration to the final submission, with no human intervention.
+  > Without any human intervention, the agents must use these materials
+- `evaluation_method` = human-distribution-percentile · [S3][rex-mle-s3]
+  - why: The percentile is read from a measured field of human competitors, the term's inclusion test, as for mle-bench's medals.
+  > we collect the top 10 human competitor scores
+- `designed_for_subjects` = agent-scaffold · S4
+  - why: The entrant is an agent scaffold driven by a model; the paper compares three scaffolds (with three model backends in ablations), the board ranks scaffold rows, and the README asks a new agent to bring its own startup script.
+  > To run your own agent, create a similar folder in
+
+Considered and rejected:
+
+- `evaluation_method` not `domain-metric` · [S1][rex-mle-s1]
+  - why: Raw scores use each competition's metrics (Dice, AP, IoU, LNCC and others), but the headline converts them into percentiles against the human field.
+  > Values correspond to the primary metric for each challenge (failures shown as zero).
+- `evaluation_method` not `model-graded-judge` · [S3][rex-mle-s3]
+  - why: The GPT-5 judge reads execution logs for the strategy analysis, which does not enter the percentile.
+  > This analysis is conducted through an automated LLM-as-a-judge pipeline
+
+#### rex-mle · Task and evaluation
+
+- `learned_entrant_evidence` = system AMID (CUHK), run with Codex and GPT-5.5, first on the board at a 34.57% mean percentile · [S1][rex-mle-s1]
+  > AMID uses Codex + GPT-5.5.
+- `learned_entrant_evidence` = system R&D-Agent (Microsoft) with GPT-5, the best of the paper's three agents at 12.15% · [S1][rex-mle-s1]
+  > 1 AMID CUHK 34.57% 2 R&D-Agent Microsoft 12.15% 3 AIDE Weco AI 9.05% 4 ML-Master SJTU 4.53%
+- `ground_truth_source` = held-out-labels · S6
+  > \# Copy mask to private
+- `reproducible_by_third_party` = true · [S3][rex-mle-s3]
+  - why: The preparation scripts, the graders, the agent runners and the human leaderboards are in the repository, and the data downloads from public Zenodo records; a full run needs 20 tasks of up to 24 hours on an H100 and the agents' model APIs.
+  > All preparation and evaluation code is publicly released
+- `task` = exists true; input the competition's description, with its task objectives and clinical context, the prepared training split with its annotations, and the test split without them, a sample submission and a local evaluation script for iterative validation, \[withheld: it may name a person; see the entry file\]; output A submission folder with a submission.csv in the sample's format and, for tasks that need them, the prediction files themselves (NIfTI masks, JSON detection files).; scoring Each metric of the competition is computed on the test split and the agent is ranked against the top ten human entrants of the competition's public leaderboard; the mean position becomes a percentile (1 minus the number of humans ranked above, over the field size). The benchmark score is the mean percentile over the 20 tasks, failures counting 0%.; metric_range 0.0, 100.0; tests_hidden_from_system true · [S3][rex-mle-s3]
+  > must be submitted as a folder containing both the CSV and the corresponding prediction files
+- `execution.compute_tier` = single-gpu · [S3][rex-mle-s3]
+  > \[withheld: it may name a person; see the entry file\]
+- `execution.reproducibility_tier` = fully-automatable · S4
+  - why: Preparation, the agent runs and grading are scripted with no human or maintainer step.
+  > python -m rexmle.cli grade-batch --submission ./your\_submission.jsonl --output-dir ./metrics --suffix your\_suffix
+- `execution.harness` = rexmle, the repository's package (python -m rexmle.cli list, info, prepare and grade-batch), with run\_aide.sh, run\_mlmaster.sh and run\_rdagent.sh and the strategies/ scripts for the log analysis · S4
+  > python -m rexmle.cli prepare CHALLENGE\_NAME
+- `aggregation_policy` = official-aggregate · [S3][rex-mle-s3]
+  - why: The ReX-MLE Rank is the mean of the 20 competition percentiles, a failed task counting 0%.
+  > with failures assigned 0%
+
+#### rex-mle · Data and licence
+
+- `data.access` = fully-open · S7
+  - why: The source data sit on public Zenodo records under open licences, which the selection criteria required, and the held-out labels are built from them locally.
+  > record\_id: "7960856"
+- `data.refresh` = rolling-live · S8
+  - why: Task content changed beneath a live board without a version label or an announcement, so a row needs its date to be read.
+  > "date":"2026-07-19T00:48:35Z"},"message":"Fix challenge data preparation issues"
+- `data.data_provenance` = inherited-from-constituents · [S3][rex-mle-s3]
+  > a curated benchmark of medical imaging competitions adapted from Grand Challenge
+- `data.contamination_risk` = medium · [S3][rex-mle-s3]
+  > potential data leakage exists if foundation models were pre-trained on competition solutions
+- `data.ceiling_anchor_type` = expert-best · [S3][rex-mle-s3]
+  - why: The top of each task's scale is matching the best human entrant's position (the board's Human column is that entrant's score), and the headline's 100% would mean ranking first on every task. AMID beats the best human's primary metric on a few tasks without reaching 100%.
+  > with a mean ranking of 1 (best) is placed in the 100th percentile
+- `data.upstream_licences` = Each competition's data keeps its own licence (ISLES'22's is CC BY 4.0); the paper selected challenges whose licences permit research use. · S7
+  > license: "CC BY 4.0"
+- `data.size` = count 20; unit challenge tasks (11 segmentation, 5 detection, 2 classification, 2 image quality and enhancement) · [S3][rex-mle-s3]
+  > we construct ReX-MLE, a benchmark comprised of 20 diverse challenge tasks derived from 10 high-impact medical imaging competitions
+- `data.size` = count 10; unit medical imaging competitions the tasks are drawn from · [S3][rex-mle-s3]
+  > we construct ReX-MLE, a benchmark comprised of 20 diverse challenge tasks derived from 10 high-impact medical imaging competitions
+- `data.size` = count 8; unit imaging modalities · [S3][rex-mle-s3]
+  > ReX-MLE spans 8 imaging modalities
+
+#### rex-mle · Governance and independence
+
+- `governance.maintainer` = The ReX-MLE authors' lab (Department of Biomedical Informatics, Harvard Medical School) · [S3][rex-mle-s3]
+  - why: All three authors list the department, and the board sits on the ReXrank site of the same lab (rexrank, rexgroundingct).
+  > Department of Biomedical Informatics, Harvard Medical School, Boston, MA
+- `governance.submission_process` = maintainer-run, self-reported · [S9][rex-mle-s9]
+  > NeurIPS-CellSeg,Segmentation,F1,0.90,94.0,reported
+- `governance.known_limitation` · [S3][rex-mle-s3]
+  > Although some competitors may have evaluated their submissions on private test sets, we recreate the evaluation conditions as closely as possible.
+
+#### rex-mle · Lifecycle and activity
+
+- `lifecycle` = active · S5
+  - why: Results are still being added. The board took AMID's results, run with Codex and GPT-5.5, in July 2026, seven months after release, beside the paper's three agents.
+  > "date":"2026-07-19T15:00:08Z"},"message":"Add AMID results to ReX-MLE benchmark"
+- `activity` = unknown · [S1][rex-mle-s1]
+  - why: The page points to the repository for details and gives no submission route, deadline or contact.
+  > Please refer to the Github repository for more details.
+
+**Open review checks** (10):
+
+1. (field `domain`) The sweep suggested agents-tooluse with a medicine-health secondary. The entry is in code/ml-engineering, because the grader scores the predictions of a model the agent trained, which the agents-tooluse exclusion test sends to code and which is mle-bench's case. If the claim is read as clinical competence, medicine-health/medical-imaging-segmentation would be primary instead. · [S3][rex-mle-s3]
+   > requiring agents to independently manage data preprocessing, model training, and submission under realistic compute and time constraints
+2. (field `evaluation_method`) Agents are scored on a held-out split of each competition's public training data, while the human field they are ranked against was scored on the competition's own test sets, some private. The percentile therefore compares results on different test sets; the paper says it recreates the conditions as closely as possible. · [S3][rex-mle-s3]
+   > Although some competitors may have evaluated their submissions on private test sets, we recreate the evaluation conditions as closely as possible.
+3. (field `data.refresh`) The 2026-07-19 commit changed ten tasks' preparation, among them the PUMA tissue class mapping, after the paper's runs, in which every agent scored a Dice of 0 on the PUMA segmentation tasks. Whether the paper's rows were re-scored, and whether AMID's were made before or after the fix, is not stated; refresh is rolling-live and the version is not frozen for this reason. · S8
+   > 'tissue\_stroma': 1,
+4. (field `activity`) AMID's row was added on 2026-07-19 from outside the lab, with 12 percentiles reported by its authors and 8 derived by the maintainers; no source says how it was submitted, which hardware and time budget it used, or whether it was checked. activity is unknown for the same reason. Find AMID's own report, and re-check by 2027-03 whether the board takes further rows. · [S9][rex-mle-s9]
+   > TopBrain-CTA,Segmentation,Mean Dice,0.59,50.0,derived from mean position 6.0
+5. (field `data.ceiling_anchor_type`) ceiling\_anchor\_type is expert-best, reading the 100th percentile as matching the best human entrant on every task. theoretical-maximum would apply if the percentile's bound is read as a property of the scale rather than of a human. · [S3][rex-mle-s3]
+   > with a mean ranking of 1 (best) is placed in the 100th percentile
+6. (field `data.access`) data.access fully-open rests on ISLES'22's Zenodo record and the paper's selection rule of open licences; the other nine competitions' data terms were not read, and any that need a registration would make the benchmark gated-registration. · [S3][rex-mle-s3]
+   > open licensing that permits research use
+7. (field `governance.independence_flags`) The strategy analysis uses a GPT-5 judge while GPT-5 is the agents' main backend. It is recorded as a diagnosis outside the score; if a reviewer counts it as part of the benchmark's published results, model-graded-judge and grader-from-evaluated-party would follow. · [S3][rex-mle-s3]
+   > automated LLM-as-a-judge pipeline powered by a state-of-the-art large language model (GPT-5)
+8. (field `lineage`) Recorded as a fork of mle-bench (design reused, no items, another maintainer). The mle-bench entry does not list it yet; its lineage.forks needs the edge. · [S3][rex-mle-s3]
+   > For each challenge, we prepare standardized materials following the MLE-bench framework
+9. (field `governance.independence_flags`) The paper has no funding or acknowledgements section, so the independence search could not rule out support from an evaluated party (OpenAI, Google, Anthropic, Microsoft or Weco AI) and no-known-conflict is not set.
+10. (field `execution.code_licence`) The code has no licence, so the harness is published without reuse terms, although the paper calls it publicly released to support reproducibility.
+
+**Reviewer checklist** for `rex-mle`:
+
+- [ ] Identity and id: the name, aliases, id, paper and release date are right, and this is one benchmark, not a family or an edition of another
+- [ ] Domain and capabilities: the primary and secondary subdomains, capabilities, evaluation methods and intended subjects fit, and no rejected term should have been kept
+- [ ] Task and evaluation: the task, scoring, ground truth, entrants and harness read as the sources describe them
+- [ ] Data and licence: access, refresh, provenance, sizes, subsets, contamination and licences match the sources
+- [ ] Governance and independence: maintainer type, submission process, funding and independence flags are right
+- [ ] Lifecycle and activity: lifecycle, activity, versions, editions and history are current
+- [ ] Every open review check above is answered or resolved
+- [ ] Nothing here would embarrass the catalogue in front of a specialist
+
+[rex-mle-s1]: https://rexrank.ai/ReX-MLE/index.html
+[rex-mle-s2]: https://arxiv.org/abs/2512.17838
+[rex-mle-s3]: https://arxiv.org/pdf/2512.17838v1
+[rex-mle-s9]: https://rexrank.ai/ReX-MLE/amid_rex_mle_results.csv
 
 ### 2.8 DABstep (dabstep)
 
@@ -2104,7 +2133,7 @@ Considered and rejected:
 | Learning & transfer<br>`learning-and-transfer` | not-yet-surveyed | 0 / 0 | sample-efficiency 0, continual-learning 0, transfer-learning 0 |
 | Shift & robustness<br>`robustness-and-stability` | not-yet-surveyed | 0 / 0 | distribution-shift-generalization 0, adversarial-robustness 0, reliability-consistency 0 |
 | Uncertainty handling<br>`uncertainty-and-self-monitoring` | not-yet-surveyed | 0 / 0 | calibration-uncertainty 0, probabilistic-forecasting 0, self-correction 0 |
-| Autonomy & oversight<br>`autonomy-and-oversight` | has-benchmarks | 2 / 0 | autonomy 2, self-improvement 0, situational-awareness 0 |
+| Autonomy & oversight<br>`autonomy-and-oversight` | has-benchmarks | 3 / 0 | autonomy 3, self-improvement 0, situational-awareness 0 |
 
 An empty cell means one of three things (12-analytics-and-trends.md §5.4): nobody measures it, the taxonomy cuts this field badly there, or we have not found the work yet. Only the first may ever be published as a gap, and only after a reviewer has confirmed it.
 

@@ -301,6 +301,18 @@ def test_an_institute_for_advanced_study_is_no_person_and_makes_no_surname():
     assert p.reason('label PI-CAI: Reader Study (radiologists and AI on 400 testing cases)') is None
 
 
+def test_a_country_named_a_republic_makes_no_surname():
+    """beetle names a hospital in "Pilsen, Czech Republic". Read as a person's name, "Czech Republic" made "Republic"
+    a surname, and cropharvest's quote of "People's Republic of China" was withheld (found 2026-11-28)."""
+    entries = [{'id': 'widgetbench', 'name': 'WidgetBench',
+                'description': 'Slides come from a university hospital in Pilsen, Czech Republic, and from Seattle.'},
+               {'id': 'gadgetbench', 'name': 'GadgetBench',
+                'description': 'Test sets cover Togo and the People\'s Republic of China.'}]
+    p = rp.People(entries, {}, ['widgetbench', 'WidgetBench', 'gadgetbench', 'GadgetBench'])
+    assert 'Republic' not in p.surnames
+    assert p.reason('TEST_DATASETS = {"Togo": "togo-eval", "People\'s Republic of China": "china-crop"}') is None
+
+
 def test_the_finished_packet_is_refused_rather_than_written_when_a_line_fails(corpus, monkeypatch):
     renderer = rp.Renderer(corpus)
     monkeypatch.setattr(renderer, 'coverage_section', lambda family, fstate: ['someone@example.org'])

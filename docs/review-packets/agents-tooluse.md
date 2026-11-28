@@ -25,7 +25,7 @@ How to read an entry: each evidenced field shows its value, the curator's reason
 | 2 | `computer-use-gui`<br>Computer use (GUI) | Completing tasks by operating a graphical user interface through synthetic mouse and keyboard input. | 2 + 0 | has benchmarks |
 | 3 | `tool-api-calling`<br>Tool and API calling | Selecting and invoking external functions or APIs correctly to satisfy a request. | 7 + 8 | has benchmarks |
 | 4 | `multi-agent-coordination`<br>Multi agent coordination | Tasks that require several agents to divide work, communicate or reach agreement. | 0 + 0 | not yet surveyed |
-| 5 | `long-horizon-autonomy`<br>Long horizon autonomy | Tasks requiring many dependent steps across an extended episode without human intervention. | 3 + 10 | has benchmarks |
+| 5 | `long-horizon-autonomy`<br>Long horizon autonomy | Tasks requiring many dependent steps across an extended episode without human intervention. | 3 + 11 | has benchmarks |
 | 6 | `research-agents`<br>Research agents | Agents that gather, synthesise and cite external sources to answer an open research question. | 0 + 1 | has benchmarks |
 | 7 | `software-agents`<br>Software agents | Agents that complete software engineering work inside a real repository or toolchain. | 0 + 4 | has benchmarks |
 | 8 | `negotiation`<br>Negotiation | Tasks scored on the outcome of a bargaining interaction between parties with conflicting objectives. | 0 + 1 | has benchmarks |
@@ -2362,7 +2362,7 @@ Considered and rejected:
 | Learning & transfer<br>`learning-and-transfer` | not-yet-surveyed | 0 / 0 | sample-efficiency 0, continual-learning 0, transfer-learning 0 |
 | Shift & robustness<br>`robustness-and-stability` | has-benchmarks | 5 / 2 | distribution-shift-generalization 3, adversarial-robustness 0, reliability-consistency 2 |
 | Uncertainty handling<br>`uncertainty-and-self-monitoring` | has-benchmarks | 2 / 1 | calibration-uncertainty 1, probabilistic-forecasting 0, self-correction 1 |
-| Autonomy & oversight<br>`autonomy-and-oversight` | has-benchmarks | 5 / 5 | autonomy 5, self-improvement 0, situational-awareness 0 |
+| Autonomy & oversight<br>`autonomy-and-oversight` | has-benchmarks | 5 / 6 | autonomy 5, self-improvement 0, situational-awareness 0 |
 
 An empty cell means one of three things (12-analytics-and-trends.md §5.4): nobody measures it, the taxonomy cuts this field badly there, or we have not found the work yet. Only the first may ever be published as a gap, and only after a reviewer has confirmed it.
 
