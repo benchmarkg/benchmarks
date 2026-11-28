@@ -1,0 +1,710 @@
+# data/benchmarks/medicine-health/archehr-qa.yaml
+#
+# P1-S12 sweep follow-up: a new entry from the 2026-11-16 medicine-health sweep's new-candidate finding.
+# Filled from the dataset's PhysioNet project page at v1.4 (2026-10-05; DOI 10.13026/sneb-dn55), read without an
+# account: nothing was signed, requested or downloaded; the 2026 task site (archehr-qa.github.io, served by GitHub
+# Pages from a project account); the two shared-task overview papers, read as their ACL Anthology PDFs (BioNLP 2025,
+# DOI 10.18653/v1/2025.bionlp-1.34; CL4Health 2026, DOI 10.63317/3nmxw7vuu7mn, which the Anthology landing page
+# gives); the dataset paper as its arXiv preprint (2506.04156 v1, 2025-06-04), because www.nature.com's robots.txt
+# bars ClaudeBot, Claude-Web and anthropic-ai, so the Scientific Data version of record (DOI
+# 10.1038/s41597-026-06639-z) was not read; and the 2026 scoring repository's LICENSE file. GitHub's API supplied the
+# scoring repositories' dates and licence metadata, and the task site's account type; none of those is a quoted
+# Source. The Codabench competition record answered with a bot check and was not read. The scoring code sits in a
+# personal account, which appears only inside the repository URL below. Every quote below is checked by the
+# quote-substring validator against those Sources' committed extracts.
+
+id: archehr-qa
+name: ArchEHR-QA
+aliases:
+  - Archer
+tagline: Patients' hospital-stay questions answered from MIMIC note excerpts with sentence
+  citations, scored against clinicians.
+description: >
+  A benchmark and shared-task series for grounded question answering from electronic health records, from
+  the U.S. National Library of Medicine. Each case pairs a patient-authored question, adapted from a public
+  health-forum post and aligned with a real ICU or emergency-department discharge note from MIMIC-III
+  or MIMIC-IV, with a clinician-interpreted version of the question, a note excerpt segmented into numbered
+  sentences, a clinician's label for every sentence (essential, supplementary or not relevant) and a clinician-written
+  answer of about 75 words that cites the sentences it rests on. The 2025 edition (BioNLP at ACL 2025)
+  asked for an answer with sentence citations, scored on Factuality (citation F1 against the essential
+  sentences) and Relevance (BLEU, ROUGE, SARI, BERTScore, AlignScore and MEDCON against the clinician
+  answer), on 100 test cases; 29 teams submitted 75 systems. The 2026 edition (CL4Health at LREC 2026)
+  split the task into four separately ranked subtasks, question interpretation, evidence identification,
+  answer generation and answer-evidence alignment, on 47 new test cases (147 for alignment); 43 teams
+  submitted 198 runs through Codabench. The 167 cases are on PhysioNet under credentialed access with
+  a data use agreement, and the scoring scripts are public.
+self_description:
+  source: src-physionet-archehr-qa-1-4
+  quote: This PhysioNet repository is maintained as a benchmark dataset for grounded question
+    answering from electronic health records
+external_ids:
+  arxiv: '2506.04156'
+paper:
+  title: A Dataset for Addressing Patient's Information Needs related to Clinical Course of
+    Hospitalization
+  arxiv: '2506.04156'
+  doi: 10.1038/s41597-026-06639-z
+  version_read: v1
+  source: src-arxiv-2506-04156-v1
+released: 2025-02-26
+released_note: PhysioNet's version 1.0, the 20-case development set the 2025 shared task released
+  that day; the first call for participation went out on 2025-01-24 and the 100 test cases followed
+  as version 1.2 on 2025-04-11.
+released_source: src-physionet-archehr-qa-1-4
+released_quote: Versions 1.0 Feb. 26, 2025 1.1 Feb. 28, 2025 1.2 April 11, 2025 1.3 Jan. 1, 2026 1.4
+  Oct. 5, 2026
+release_venue: The ArchEHR-QA 2025 shared task at the 24th BioNLP Workshop, ACL 2025
+release_venue_source: src-acl-2025-bionlp-1-34-pdf
+release_venue_quote: This paper presents an overview of the ArchEHR-QA 2025 shared task, which was
+  organized with the 24th BioNLP Workshop at ACL 2025.
+
+# --- Taxonomy --------------------------------------------------------------------------------
+
+domain:
+  primary: medicine-health/clinical-qa
+  secondary:
+    - language/understanding
+domain_basis:
+  reason: The scored act is answering a patient's medical question about their own hospitalisation
+    from the clinical evidence in their record, against clinician-set references, which is the
+    medicine-health family's clinical communication; clinical-qa is the nearest leaf, though its
+    definition asks for a determinate answer and here only the evidence set is determinate while the
+    answer is free text scored against one clinician reference (logged as
+    taxonomy/_failures/2026-11-27-archehr-qa-001). The answer is fixed by the supplied note excerpt,
+    which is language/understanding's definition, and the language family's exclusion keeps it
+    secondary because the references need clinical expertise.
+  source: src-physionet-archehr-qa-1-4
+  quote: the task was to generate a natural language answer with sentence-level citations to the
+    specific clinical note sentences
+domain_considered_and_rejected:
+  - term: medicine-health/ehr-prediction
+    reason: The input is free-text note sentences, not structured record data, and nothing is
+      predicted about a future outcome; the questions ask why something happened during the stay.
+  - term: medicine-health/clinical-dialogue
+    reason: Each case is one patient question and one answer; no conversation is conducted or
+      scored.
+  - term: language/retrieval-qa
+    reason: The note excerpt is supplied with the question, and the required run forbids external
+      retrieval, so nothing is retrieved from a corpus first.
+    source: src-archehr-qa-site
+    quote: The model must only make use of the provided inputs (questions and note excerpts) to
+      generate an answer.
+  - term: language/information-extraction
+    reason: Evidence identification selects note sentences by ID; no structured records such as
+      entities, relations or events are extracted.
+capability:
+  - context-integration
+  - factual-precision
+  - generation-fidelity
+capability_basis:
+  context-integration:
+    reason: The note excerpt supplies the evidence the answer must rest on, the required run may use
+      only the supplied questions and excerpt, and Factuality scores whether the system cited the
+      sentences clinicians marked essential, so use of the supplied material is what is scored.
+    source: src-archehr-qa-site
+    quote: The model must only make use of the provided inputs (questions and note excerpts) to
+      generate an answer.
+  factual-precision:
+    reason: Each cited sentence in a generated answer is checked against the clinicians' relevance
+      label for that sentence and the citations are scored by precision, recall and F1, whatever the
+      wording of the answer; the 2026 alignment subtask scores each answer-sentence-to-note-sentence
+      link the same way, and MEDCON counts the clinical concepts an answer asserts.
+    source: src-physionet-archehr-qa-1-4
+    quote: Factuality is measured using an F1 Score between the sentences cited as evidence in the
+      system-generated answer
+  generation-fidelity:
+    reason: Relevance compares the generated answer with the clinician-written reference by n-gram
+      overlap and learned similarity metrics, and the 2026 question-interpretation subtask compares
+      a generated clinician question with the reference question the same way.
+    source: src-physionet-archehr-qa-1-4
+    quote: Relevance is evaluated by comparing the generated answer text to a clinician-authored
+      reference answer using text- and semantics-based metrics
+capability_considered_and_rejected:
+  - term: knowledge-recall
+    reason: The answer must come from the supplied note excerpt; background knowledge may be needed
+      on the way, but no score isolates what the system already held, which the term's exclusion
+      keeps out.
+    source: src-archehr-qa-site
+    quote: Questions may require additional world knowledge to answer, but no external knowledge
+      should be explicitly given to the model
+  - term: communication
+    reason: Answers are meant for patients, but every metric compares the output with a clinician
+      reference or with labelled evidence; no reader's understanding is scored.
+  - term: instruction-following
+    reason: The 15-word and 75-word limits are enforced by truncating outputs before scoring, not
+      scored as compliance.
+    source: src-archehr-qa-site
+    quote: Outputs that violate the length constraint (15 words) will be truncated to the first 15
+      words before scoring.
+
+evaluation_method:
+  - classification-metric
+  - reference-metric
+  - model-derived-metric
+  - composite
+evaluation_method_note: Factuality, evidence identification and evidence alignment are precision,
+  recall and F1 over predicted sentence IDs or links, micro- and macro-averaged, in a strict
+  (essential only) and a lenient (essential and supplementary) variant. Relevance and question
+  interpretation use BLEU, ROUGE-Lsum and SARI (fixed formulas), BERTScore and AlignScore (released
+  scoring models) and MEDCON (concept F1 over UMLS concepts, a fixed formula as on aci-bench), each
+  normalised and averaged. The 2025 Overall Score combines Overall Factuality (strict micro F1) with
+  Overall Relevance; each 2026 subtask is ranked by one primary metric. The scorer checkpoints are
+  not stated in the sources read.
+evaluation_method_basis:
+  reason: The citation and evidence scores are general statistics over predicted label sets against
+    the clinicians' key, the relevance suite mixes fixed-formula and model-derived similarity
+    metrics, and the 2025 Overall Score aggregates sub-scores from these different methods.
+  source: src-physionet-archehr-qa-1-4
+  quote: We designate the essential-only micro F1 Score as Overall Factuality and use it to
+    calculate the Overall Score
+evaluation_method_considered_and_rejected:
+  - term: domain-metric
+    reason: MEDCON counts clinical concepts, but it is an F1 over concept sets, a general statistic
+      the term's exclusion keeps out, as on aci-bench.
+  - term: human-expert-eval
+    reason: Clinicians wrote and reconciled the references, but no human rated the submitted
+      systems' answers; the 2025 overview names manual assessment of top submissions as future work.
+    source: src-acl-2025-bionlp-1-34-pdf
+    quote: The primary evaluation of system submissions in this shared task relied on automated
+      metrics, which serve as practical proxies for system performance.
+  - term: model-graded-judge
+    reason: No judge model issues a verdict; BERTScore and AlignScore compute similarity and
+      consistency scores, which is model-derived-metric.
+designed_for_subjects:
+  - instruction-tuned-model
+designed_for_subjects_basis:
+  reason: Both editions' organiser baselines prompt a general instruction-tuned model zero-shot
+    (Llama 3.3 70B in 2025, Qwen3-4B-Instruct-2507 in 2026), and the dataset paper benchmarks three
+    open-weight models by prompting; prompted LLM pipelines dominated the 2026 submissions, with
+    fine-tuning rare.
+  source: src-acl-2026-cl4health-1-23-pdf
+  quote: Across all four subtasks, prompt-based use of large language models (LLMs) was dominant.
+designed_for_subjects_considered_and_rejected:
+  - term: domain-specialist-model
+    reason: Teams may fine-tune or add their own data, but the organisers' baselines are general
+      models, and the 2025 overview counts fine-tuning in a quarter of the described systems.
+  - term: agent-scaffold
+    reason: Many teams built multi-stage pipelines (evidence selection, generation, citation,
+      reformulation), but the protocol scores submitted outputs and offers no environment or tools;
+      the pipeline is the entrant's design, not a loop the benchmark asks for.
+  - term: retrieval-augmented-system
+    reason: The note excerpt is supplied identically to every entrant, and the required run forbids
+      external retrieval.
+
+lifecycle: active
+lifecycle_basis:
+  reason: The second edition ran from January to March 2026 with 43 teams, almost all from outside
+    the organisers' institution, and its overview was published on 2026-05-12; PhysioNet released
+    the 2026 test split as version 1.4 on 2026-10-05.
+  source: src-acl-2026-cl4health-1-23-pdf
+  quote: The shared task received 198 submitted runs from 43 teams, and 17 teams additionally
+    provided system descriptions for this overview.
+activity: between-rounds
+activity_note: Read on 2026-11-28. The 2026 edition concluded at the CL4Health workshop on
+  2026-05-12, and PhysioNet describes the 2025 Codabench page as an archived leaderboard; no 2027
+  edition is announced on the task site or PhysioNet. The Codabench boards (competition 5302 for
+  2025; 12865, 13526, 13527 and 13528 for the 2026 subtasks) could not be read, so whether any still
+  accepts results is open (review_checks).
+activity_basis:
+  reason: The benchmark runs in editions, the latest edition's results are published, no round is
+    open and no next round has a date.
+  source: src-archehr-qa-site
+  quote: 'May 12, 2026: The 2026 iteration of the shared task has concluded.'
+
+# --- Admissibility (04 S5; 00 S6 A5) ---------------------------------------------------------
+
+learned_entrant_evidence:
+  - system: Llama 3.3 70B
+    source: src-acl-2025-bionlp-1-34-pdf
+    observed_on: 2026-11-28
+    quote: As a simple yet strong baseline, we prompted the LLaMa 3.3 70B model
+    note: The 2025 organiser baseline, prompted zero-shot with up to five feedback retries.
+  - system: Qwen3-4B-Instruct-2507
+    source: src-acl-2026-cl4health-1-23-pdf
+    observed_on: 2026-11-28
+    quote: We used a zero-shot baseline based on Qwen/Qwen3-4B-Instruct-2507
+  - system: Llama 4 17B 16E
+    source: src-arxiv-2506-04156-v1
+    observed_on: 2026-11-28
+    quote: Llama 4 consistently achieved superior Factuality F1 scores across approaches with the
+      best Overall Factuality (essential-only micro F1) of 51.8%
+evaluation_target: learned-system
+execution_mode: automated
+ground_truth_source: held-out-labels
+ground_truth_source_note: The references are clinician work on each case, kept from entrants during
+  the editions; a licensed clinician reviewed the authors' sentence labels and wrote the answer, a
+  second reviewer revised both, and in 2025 the keys were reconciled after submission and the
+  results recomputed.
+ground_truth_source_basis:
+  reason: Each case's sentence relevance labels, clinician-interpreted question and answer are
+    clinician-made references that the test releases withheld.
+  source: src-acl-2026-cl4health-1-23-pdf
+  quote: Sentence-level relevance annotations were withheld from all official test releases.
+reproducible_by_third_party: true
+reproducible_by_third_party_basis:
+  reason: The scoring scripts are public and the cases with their keys are on PhysioNet for any
+    credentialed user who signs the data use agreement, so an approved researcher can score a system
+    on either edition's test split.
+  source: src-acl-2026-cl4health-1-23-pdf
+  quote: The scoring scripts are available on GitHub
+
+task:
+  exists: true
+  input:
+    - a patient-authored question about a hospitalisation (the only input of the 2026
+      question-interpretation subtask)
+    - the clinician-interpreted question and the case's clinical specialty labels
+    - a discharge-note excerpt from MIMIC-III or MIMIC-IV, segmented into numbered sentences
+    - for the 2026 alignment subtask, the clinician's reference answer with numbered sentences
+  output: 2025, an answer of up to 75 words citing note sentence IDs. 2026, by subtask, a clinician
+    question of up to 15 words, a set of evidence sentence IDs, an answer of up to 75 words, or the
+    supporting note sentences for each answer sentence.
+  scoring: 2025, Factuality (strict and lenient citation F1 against the sentence labels, micro and
+    macro) and Relevance (the mean of six normalised text and semantic metrics against the clinician
+    answer), combined into an Overall Score. 2026, each subtask ranked by its primary metric (the
+    mean of four or six text metrics, strict micro F1, or micro F1 over alignment links).
+  tests_hidden_from_system: true
+  source: src-physionet-archehr-qa-1-4
+  quote: the task was to generate a natural language answer with sentence-level citations to the
+    specific clinical note sentences
+
+# --- Data ------------------------------------------------------------------------------------
+
+data:
+  access: credentialed-dua
+  access_note: PhysioNet requires a credentialed account, CITI training (Data or Specimens Only
+    Research) and signing the PhysioNet Credentialed Health Data Use Agreement 1.5.0. The project
+    page describes a key file holding the clinician answers and sentence labels and the three splits
+    (dev, test, test-2026); the files themselves were not opened. The site's 2026 registration form
+    and the Codabench accounts were not used.
+  access_basis:
+    reason: Files go only to credentialed users who complete the training and sign the data use
+      agreement, the PhysioNet class the term names.
+    source: src-physionet-archehr-qa-1-4
+    quote: Only credentialed users who sign the DUA can access the files.
+  access_by_phase:
+    during_edition: train-open-test-held-out. Each edition released the development cases with their
+      keys and the test inputs without labels, and teams submitted outputs to Codabench; the 2026
+      inputs came in three stages, one per group of subtasks.
+    during_edition_source: src-archehr-qa-site
+    during_edition_quote: The test set provides the inputs (questions, note excerpts, and any
+      required auxiliary fields) while withholding gold outputs.
+    after_edition: credentialed-dua. Version 1.3 (2026-01-01) added the clinician answers with their
+      citations for 134 cases, and version 1.4 (2026-10-05) published all 167 cases in three splits.
+    after_edition_source: src-physionet-archehr-qa-1-4
+    after_edition_quote: 'Version 1.4: Release additional cases (total=167).'
+  refresh: periodic-recompetition
+  refresh_basis:
+    reason: Each edition ranks systems on test cases new to it, cases 21-120 in 2025 and 121-167 in
+      2026 for the three subtasks the earlier cases had been used for; the new alignment subtask
+      reused cases 21-120 beside the new ones.
+    source: src-acl-2026-cl4health-1-23-pdf
+    quote: We restricted official evaluation of Subtasks 1–3 to case IDs 121–167 because case IDs
+      1–120 were already publicly used in the 2025 iteration of ArchEHR-QA
+  data_provenance:
+    - patient-clinical-record
+    - expert-authored
+    - web-scraped
+  data_provenance_note: The note excerpts come from deidentified MIMIC-III ICU and MIMIC-IV
+    emergency-department discharge summaries; the patient questions are health-forum posts
+    (HealthCareMagic) minimally edited to match the aligned note; the clinician questions, sentence
+    labels and answers were written by the authors and by licensed clinicians hired through Centaur
+    Labs. Cases 135-167 were curated later under the same protocol.
+  data_provenance_source: src-arxiv-2506-04156-v1
+  data_provenance_quote: we derive questions using public health forums (specifically,
+    HealthCareMagic, now Ask A Doctor-24x7)
+  contamination_risk: medium
+  contamination_risk_note: >
+    The notes are credentialed MIMIC data, which works against a web route, but the patient questions
+    are adapted from public forum posts (the paper's reference for the forum is the ChatDoctor dataset
+    paper), and the keys of the 2025 test cases have been released to every credentialed user since version
+    1.3. The 2026 overview moved the first three subtasks to new cases for that reason. The alignment
+    subtask reused cases 21-120, whose clinician answers with citations were released in version 1.3 before
+    that subtask's test release; whether those citations are its gold links was not read (review_checks).
+    No source evidences training exposure for a scored split.
+  contamination_risk_source: src-acl-2026-cl4health-1-23-pdf
+  contamination_risk_quote: We restricted official evaluation of Subtasks 1–3 to case IDs 121–167
+    because case IDs 1–120 were already publicly used in the 2025 iteration of ArchEHR-QA
+  contamination_evidence: []
+  dataset_licence: PhysioNet Credentialed Health Data License 1.5.0
+  dataset_licence_source: src-physionet-archehr-qa-1-4
+  dataset_licence_quote: License PhysioNet Credentialed Health Data License 1.5.0
+  upstream_licences: The notes derive from the MIMIC-III Clinical Database v1.4 and MIMIC-IV-Note
+    v2.2, both credentialed PhysioNet projects that PhysioNet asks users to cite.
+  upstream_licences_source: src-physionet-archehr-qa-1-4
+  upstream_licences_quote: 'was derived from: MIMIC-III Clinical Database v1.4 MIMIC-IV-Note: Deidentified
+    free-text clinical notes v2.2'
+  size:
+    - count: 167
+      unit: patient cases
+      subset: PhysioNet version 1.4
+      source: src-physionet-archehr-qa-1-4
+      quote: The dataset contains 167 patient cases, organized into three splits
+    - count: 47
+      unit: test cases (IDs 121-167)
+      subset: the 2026 edition's test split for question interpretation, evidence identification and
+        answer generation
+      source: src-physionet-archehr-qa-1-4
+      quote: 'test-2026/: 47 cases (IDs 121–167)'
+    - count: 147
+      unit: test cases (IDs 21-167)
+      subset: the 2026 edition's evidence-alignment subtask
+      source: src-acl-2026-cl4health-1-23-pdf
+      quote: We therefore evaluated Subtask 4 on the larger split of case IDs 21–167 (147 cases),
+        reserving case IDs 1–20 for development.
+    - count: 100
+      unit: test cases (IDs 21-120)
+      subset: the 2025 edition
+      source: src-physionet-archehr-qa-1-4
+      quote: 'test/: 100 cases (IDs 21–120)'
+    - count: 20
+      unit: development cases (IDs 1-20)
+      source: src-physionet-archehr-qa-1-4
+      quote: 'dev/: 20 cases (IDs 1–20)'
+  size_note: The dataset paper describes 134 cases (104 ICU, 30 ED) and benchmarks on 100 of them,
+    keeping 34 for prompt development; cases 135-167 were added for the 2026 edition.
+  size_source: src-physionet-archehr-qa-1-4
+  size_quote: Cases with IDs 1–134 correspond to those described in the accompanying Scientific Data
+    paper
+  languages:
+    - English
+
+# --- Governance ------------------------------------------------------------------------------
+
+governance:
+  maintainer: The ArchEHR-QA organisers at the U.S. National Library of Medicine (Division of
+    Intramural Research, National Institutes of Health)
+  maintainer_basis:
+    reason: Both overview papers and the dataset paper give the organisers' affiliation as NLM's
+      Division of Intramural Research, which funds the work; the dataset is a PhysioNet project
+      under their names, the task site sits in a project account, and the scoring code sits in a
+      personal account.
+    source: src-acl-2025-bionlp-1-34-pdf
+    quote: Division of Intramural Research National Library of Medicine, National Institutes of
+      Health, Bethesda, MD, USA
+  maintainer_type: government-agency
+  maintainer_type_basis:
+    reason: The organisers are NLM staff, the work is funded by NLM's intramural programme, and the
+      2026 overview states that their contributions are works of the U.S. Government, so the holder
+      is a public body. conference-workshop was considered, since each edition is a workshop shared
+      task, but the same NLM team organised both.
+    source: src-acl-2026-cl4health-1-23-pdf
+    quote: The contributions of the NIH authors are considered Works of the United States
+      Government.
+  submission_process:
+    - held-out-server
+  submission_process_note: Teams uploaded result files (no code execution) to one Codabench
+    competition in 2025 and one per subtask in 2026, at most three runs per subtask, and nominated a
+    best run; the test labels were withheld. The overviews report scores only for teams that sent a
+    system description, and the 2025 results were recomputed on reconciled keys after the deadline.
+  submission_process_source: src-archehr-qa-site
+  submission_process_quote: All subtasks use results submissions only (no code execution).
+  independence_flags: []
+  independence_flags_note: None recorded. The PhysioNet page and the dataset paper declare no
+    competing interests, the work is funded by NLM's intramural programme, and the organisers enter
+    only zero-shot baselines of other parties' open-weight models, which are not ranked. The
+    Scientific Data version of record was not read; its declarations are expected to match the
+    preprint's.
+  independence_flags_source: src-physionet-archehr-qa-1-4
+  independence_flags_quote: The authors have no conflicts of interest to declare.
+  independence_assessed: true
+  funding:
+    source: src-physionet-archehr-qa-1-4
+    quote: This work was supported by the Division of Intramural Research (DIR) of the National
+      Library of Medicine (NLM), National Institutes of Health
+  known_limitation:
+    source: src-acl-2026-cl4health-1-23-pdf
+    quote: First, the official test sets are modest in size, especially for Subtasks 1–3 (47 cases),
+      so small numerical differences between closely ranked systems should not be over-interpreted.
+  known_limitation_note: The 2026 overview also says the scores rest on automatic metrics against a
+    single reference and on curated excerpts rather than whole records; the dataset paper says the
+    cases come from one institution and one health forum.
+
+# --- Execution -------------------------------------------------------------------------------
+
+execution:
+  reproducibility_tier: fully-automatable
+  reproducibility_tier_basis:
+    reason: Scoring is automatic from the public scripts once a credentialed user holds the cases
+      and keys; the data use agreement is the only obstacle, recorded as the licence-restriction
+      blocker.
+    source: src-acl-2026-cl4health-1-23-pdf
+    quote: The scoring scripts are available on GitHub
+  reproducibility_blockers:
+    - licence-restriction
+  reproducibility_blockers_note: Each user must hold PhysioNet credentials and training and sign the
+    credentialed data use agreement for this project and its MIMIC sources.
+  reproducibility_blockers_source: src-physionet-archehr-qa-1-4
+  reproducibility_blockers_quote: Required training CITI Data or Specimens Only Research
+  harness_availability: official-harness
+  harness: The organisers' scoring scripts (one per subtask for 2026, in an evaluation directory of
+    the 2026 repository; the 2025 script in its own repository), run locally on a submission JSON
+  harness_source: src-acl-2025-bionlp-1-34-pdf
+  harness_quote: The scoring script is available on GitHub
+  harness_gotcha:
+    source: src-acl-2025-bionlp-1-34-pdf
+    quote: we recalculated the evaluation metrics using revised sentence relevance keys
+  harness_gotcha_note: The 2025 results exist on two keys, a preliminary one (relevance against the
+    note excerpt and questions) and the reconciled one with clinician answers, and the rankings
+    differ substantially between them; a 2025 score must say which key it used.
+  code_licence: MIT
+  code_licence_note: The 2026 repository's LICENSE file; GitHub's licence metadata also reports MIT
+    for the 2025 scoring repository (read 2026-11-28).
+  code_licence_source: src-github-archehr-qa-2026-licence
+  code_licence_quote: MIT License
+  runnable_via:
+    - custom
+  maintainer_rerun_policy: unstated
+
+comparability:
+  # Beyond the llm-static-text and model-graded profiles: which edition, subtask and key (the 2025 preliminary or
+  # reconciled key), recorded as subset_used; whether the run was the required no-external-knowledge run or used
+  # extra data, recorded as training_data_policy; and the prompt. The scorer models behind BERTScore and AlignScore,
+  # and the UMLS release behind MEDCON, are material too but are not stated in the sources read.
+  material_extra:
+    - training_data_policy
+    - prompt_template_hash
+aggregation_policy: official-aggregate
+aggregation_policy_basis:
+  reason: The 2025 edition ranks by an Overall Score built from Overall Factuality and Overall
+    Relevance; each 2026 subtask has one official ranking metric and there is no cross-subtask
+    aggregate.
+  source: src-acl-2026-cl4health-1-23-pdf
+  quote: Official leaderboard rankings were determined by a single primary metric per subtask
+
+liveness:
+  repo_last_commit: 2026-01-31
+  reproduction_script_present: true
+  last_checked: 2026-11-28
+
+homepage: https://archehr-qa.github.io/
+repository: https://github.com/soni-sarvesh/archehr-qa-2026
+dataset_url: https://physionet.org/content/archehr-qa-bionlp-task-2025/1.4/
+leaderboard_url: https://www.codabench.org/competitions/5302/
+
+versions:
+  - version: '2025'
+    label: ArchEHR-QA 2025, the shared task at the BioNLP Workshop at ACL 2025
+    version_kind: edition
+    released: 2025-02-26
+    items: 100
+    changes: The first edition. Answer generation with sentence citations on 100 test cases (IDs
+      21-120) after 20 development cases, scored on Factuality and Relevance; 29 teams submitted 75
+      systems through Codabench, and the overview reports the 24 that sent descriptions, on the
+      preliminary and the reconciled keys. PhysioNet versions 1.0 to 1.2 carried its data and
+      version 1.3 the reconciled keys with clinician answers.
+    breaking: true
+    superseded_by: '2026'
+    frozen: true
+    sources:
+      - src-acl-2025-bionlp-1-34-pdf
+      - src-physionet-archehr-qa-1-4
+  - version: '2026'
+    label: ArchEHR-QA 2026, the shared task at the CL4Health Workshop at LREC 2026
+    version_kind: edition
+    released: 2026-01-02
+    items: 47
+    changes: The second edition. Four separately ranked subtasks on 33 newly curated cases plus 14
+      unused ones (IDs 121-167, 47 cases) for the first three subtasks and on IDs 21-167 (147 cases)
+      for evidence alignment, with cases 1-120 for development; 43 teams submitted 198 runs to four
+      Codabench competitions, and the results were presented on 2026-05-12. PhysioNet published the
+      test-2026 split as version 1.4 on 2026-10-05.
+    breaking: true
+    supersedes_version: '2025'
+    frozen: true
+    sources:
+      - src-acl-2026-cl4health-1-23-pdf
+      - src-archehr-qa-site
+      - src-physionet-archehr-qa-1-4
+subsets:
+  - id: archehr-qa#2026-question-interpretation
+    label: 2026 subtask 1, question interpretation
+    items: 47
+    scored_separately: true
+    capability_override:
+      - generation-fidelity
+    evidence:
+      - source: src-acl-2026-cl4health-1-23-pdf
+        quote: Subtask 1 frames question interpretation as a constrained reformulation task.
+      - source: src-acl-2026-cl4health-1-23-pdf
+        quote: The official ranking metric was the Overall Score (OS), computed as the unweighted
+          arithmetic mean of the four metric values.
+    notes: The patient question alone is the input, and the output of at most 15 words is compared
+      with the reference clinician question by ROUGE-Lsum, BERTScore, AlignScore and MEDCON; no note
+      is used, so context-integration and the citation scores do not apply.
+  - id: archehr-qa#2026-evidence-identification
+    label: 2026 subtask 2, evidence identification
+    items: 47
+    scored_separately: true
+    capability_override:
+      - context-integration
+    evidence:
+      - source: src-acl-2026-cl4health-1-23-pdf
+        quote: Subtask 2 frames evidence identification as sentence-level evidence selection.
+      - source: src-acl-2026-cl4health-1-23-pdf
+        quote: The official ranking metric was Strict Micro F1.
+    notes: The output is the set of note sentence IDs needed to answer the question, ranked by
+      strict micro F1 against the essential sentences, with lenient and macro variants reported.
+  - id: archehr-qa#2026-answer-generation
+    label: 2026 subtask 3, answer generation
+    items: 47
+    scored_separately: true
+    evidence:
+      - source: src-acl-2026-cl4health-1-23-pdf
+        quote: Subtask 3 frames answer generation as grounded response drafting.
+      - source: src-acl-2026-cl4health-1-23-pdf
+        quote: The official ranking metric was the Overall Score (OS), computed as the unweighted
+          arithmetic mean of the six metric values.
+    notes: An answer of at most 75 words without citations, compared with the clinician answer by
+      BLEU, ROUGE-Lsum, SARI, BERTScore, AlignScore and MEDCON; the closest of the four to the 2025
+      task, which also scored citations.
+  - id: archehr-qa#2026-evidence-alignment
+    label: 2026 subtask 4, evidence alignment
+    items: 147
+    scored_separately: true
+    capability_override:
+      - context-integration
+      - factual-precision
+    evidence:
+      - source: src-acl-2026-cl4health-1-23-pdf
+        quote: Subtask 4 frames grounding as sentence-level answer-to-evidence alignment.
+      - source: src-acl-2026-cl4health-1-23-pdf
+        quote: The official ranking metric was Micro F1.
+    notes: Given the clinician's reference answer, the system links each answer sentence to the note
+      sentences that support it; links are scored by micro F1, so over-citing costs precision. Its
+      test split includes the 2025 edition's 100 test cases.
+
+lineage:
+  role: root
+lineage_note: No lineage edge. The 2026 edition is a re-issue by the same organisers on the same
+  dataset, modelled as an edition; no separately maintained derivative was found in the sources
+  read.
+
+tags:
+  - ehr
+  - clinical-notes
+  - grounded-qa
+  - citations
+  - patient-questions
+  - shared-task
+  - mimic
+  - data-use-agreement
+
+# --- Curation --------------------------------------------------------------------------------
+
+curation:
+  added_by: agent (P1-S12 sweep follow-up)
+  added_on: 2026-11-28
+  last_verified: 2026-11-28
+  verification_status: ai-drafted-unverified
+  sources:
+    - src-physionet-archehr-qa-1-4
+    - src-archehr-qa-site
+    - src-acl-2025-bionlp-1-34-pdf
+    - src-acl-2026-cl4health-1-23-pdf
+    - src-arxiv-2506-04156-v1
+    - src-github-archehr-qa-2026-licence
+  sources_note: >
+    PhysioNet's project page at v1.4 (a DOI, not archived) read without an account, with windows kept
+    clear of the author line, the citation blocks and the cited-by list; the 2026 task site, withheld
+    from archiving because it names the organisers and programme committee and prints contact addresses;
+    the two overview PDFs (DOIs) with windows clear of the author blocks, contact lines and cited names;
+    the dataset paper's arXiv v1 PDF (a DOI) in place of the Scientific Data version, which www.nature.com's
+    robots.txt bars to Claude agents; and the 2026 scoring repository's LICENSE file, withheld because
+    the repository sits in a personal account. The arXiv abstract page and the two overviews' Anthology
+    landing pages were read for dates, DOIs and licences and are not cited.
+  confidence: medium
+  review_checks:
+    - check: Domain primary is medicine-health/clinical-qa, whose definition asks for a determinate
+        answer; here the evidence set is determinate but the answer is free text scored against one
+        clinician reference, and the 2026 question-interpretation subtask answers nothing. Logged as
+        taxonomy/_failures/2026-11-27-archehr-qa-001 with a proposed leaf for question answering
+        over a patient's own record. language/understanding is secondary by the lexglue reading of
+        the language family's exclusion.
+      field: domain
+      source: src-acl-2026-cl4health-1-23-pdf
+      quote: a single reference output may not capture the full range of clinically acceptable
+        responses
+    - check: The Scientific Data article (DOI 10.1038/s41597-026-06639-z), the dataset's version of
+        record, was not read because www.nature.com's robots.txt disallows ClaudeBot, Claude-Web and
+        anthropic-ai; paper cites arXiv 2506.04156 v1 (2025-06-04), the only arXiv version, which
+        may differ from the journal text. paper.doi records the journal DOI.
+      field: paper
+    - check: The Codabench competitions were not read. The API record for competition 5302 answered
+        HTTP 302 to a bot-check page, which was not bypassed, so activity rests on PhysioNet calling
+        the 2025 board archived and on the task site's notice that 2026 concluded. If any board
+        still scores new submissions, activity becomes leaderboard-live-no-round. Re-check after
+        2027-01-31 for a 2027 call, which would make it round-scheduled or accepting-submissions.
+      field: activity
+      source: src-physionet-archehr-qa-1-4
+      quote: Codabench competition page (archived leaderboard with submission results)
+    - check: The 2025 participation counts disagree. The 2025 overview reports 29 teams and 75
+        systems; the dataset preprint reports 76 submissions from 30 teams. The entry follows the
+        overview.
+      field: versions
+      source: src-arxiv-2506-04156-v1
+      quote: A total of 76 successful system submissions from 30 participating teams were recorded
+    - check: The 2026 alignment subtask's test split (IDs 21-167) includes the 2025 test cases, and
+        PhysioNet's version 1.3 (2026-01-01) added clinician answers with sentence-level citations
+        for cases 1-134 before that subtask's test release in February 2026. If those citations are
+        its gold links, cases 21-134 of the alignment score were public to credentialed users when
+        it ran, and contamination_risk should be high for that subset. The files were not opened.
+      field: data.contamination_risk
+      source: src-physionet-archehr-qa-1-4
+      quote: and clinician_answer field containing clinician-authored answers to the questions with
+        sentence-level citations to clinical evidence
+    - check: data.access credentialed-dua after the editions rests on the project page's file
+        description; whether the test-2026 directory ships the key for cases 121-167 was not seen.
+        If it does not, the 2026 split stays train-open-test-held-out.
+      field: data.access
+      source: src-physionet-archehr-qa-1-4
+      quote: The dataset contains 167 patient cases, organized into three splits
+    - check: maintainer_type government-agency rests on the organisers' NLM affiliation, NLM's
+        intramural funding and the works-of-the-U.S.-Government statement. The dataset is a
+        PhysioNet project under the organisers' names, the scoring code sits in a personal account
+        and the task site in a project account that GitHub types as a user; individual or
+        conference-workshop are the alternatives if a reviewer reads the holder differently.
+      field: governance.maintainer_type
+      source: src-acl-2026-cl4health-1-23-pdf
+      quote: The contributions of the NIH authors are considered Works of the United States
+        Government.
+    - check: Only the two shared-task editions are versions. PhysioNet's dataset versions 1.0 to 1.4
+        (development set, a dev fix, the 2025 test set, 134 cases with answers, 167 cases) are
+        recorded in the editions' changes rather than as revisions; version 1.3 changed the 2025
+        keys after reconciliation, which a reviewer may prefer as a revision of the 2025 edition.
+      field: versions
+      source: src-physionet-archehr-qa-1-4
+      quote: 'Version 1.2: Release the test dataset with 100 patient cases.'
+    - check: The 2026 subsets carry capability overrides read from their inputs and metrics
+        (question interpretation uses no note; evidence identification scores no generated text); no
+        source states capabilities per subtask.
+      field: subsets
+    - check: The organisers' scoring repositories and the 2026 programme committee list name
+        individuals; a programme-committee member's company also entered a team in 2026. The
+        committee reviews papers and does not maintain the benchmark, so no flag is set; a reviewer
+        may weigh it.
+      field: governance.independence_flags
+  unreachable:
+    - url: https://www.codabench.org/api/competitions/5302/
+      http_status: 302
+      consequence: Codabench redirected the public competition record to a "Making sure you're not a
+        bot!" check, which was not passed, so no leaderboard rows, phase dates or current submission
+        state were read for either edition; the results come from the overview papers.
+  personal_data_excluded:
+    - source: src-physionet-archehr-qa-1-4
+      what: the author line, the citation blocks' author names, the PhysioNet citation's author
+        list, the cited-by list's authors and the reference list
+    - source: src-archehr-qa-site
+      what: the organisers' and programme committee's names, the contact e-mail addresses, the
+        personal account in the scoring-script links and the citation blocks
+    - source: src-acl-2025-bionlp-1-34-pdf
+      what: the author block and contact addresses, team members cited by name, and the reference
+        list
+    - source: src-acl-2026-cl4health-1-23-pdf
+      what: the author block and contact addresses, cited authors' names and the personal account in
+        the scoring-script footnote
+    - source: src-arxiv-2506-04156-v1
+      what: the author block and contact address, the authors' initials in the methods and
+        contributions, an acknowledged annotator's name and the reference list
+    - source: src-github-archehr-qa-2026-licence
+      what: the copyright holder's name and the personal account in the URL

@@ -1,0 +1,569 @@
+# data/benchmarks/medicine-health/snomed-ct-entity-linking.yaml
+#
+# P1-S12 sweep follow-up: a new entry from the 2026-11-16 medicine-health sweep's new-candidate finding.
+# Filled from the dataset's PhysioNet project page at v1.2.1 (2026-02-17; DOI 10.13026/az93-vm52), read without an
+# account: nothing was signed, requested or downloaded; DrivenData's pages for the open benchmark (home and rules,
+# problem description, code submission format, leaderboard) and for the original 2024 competition, all static HTML
+# that drivendata.org's robots.txt allows (it disallows only /accounts/, /competitions/search/ and
+# /*/leaderboard_partial, and names no AI agent); the benchmark runtime repository's README and LICENSE at commit
+# ab641a3 (2026-03-27), in DrivenData's GitHub organisation; and the v1 PDF of arXiv 2610.26425 (SNO-PI, 2026-10-19),
+# a paper from outside the maintainers that reports a benchmark score. The challenge paper (JAMIA 2025, DOI
+# 10.1093/jamia/ocaf104) was not read: academic.oup.com answered 403 with a browser check, PubMed Central answered
+# with a reCAPTCHA page, and europepmc.org's robots.txt disallows ClaudeBot, Claude-Web and anthropic-ai. GitHub's API
+# supplied the runtime repository's dates and licence metadata and the organisation's account type; none of those is
+# a quoted Source. No DrivenData account was made and no rules were accepted. Every quote below is checked by the
+# quote-substring validator against those Sources' committed extracts.
+
+id: snomed-ct-entity-linking
+name: SNOMED CT Entity Linking Challenge
+aliases:
+  - SNOMED CT Entity Linking Benchmark
+tagline: Link spans of MIMIC-IV discharge notes to SNOMED CT concepts, scored by macro-averaged
+  character IoU on hidden notes.
+description: >
+  A clinical entity-linking benchmark from SNOMED International, run on DrivenData with Veratai and PhysioNet.
+  Systems find the spans of MIMIC-IV-Note discharge summaries that mention a clinical finding, procedure
+  or body structure and link each to its SNOMED CT concept (about 219,000 concepts in scope, of which
+  some 7,000 occur in the annotations, many of them rare or absent from training). The score is the character-level
+  intersection-over-union of predicted and annotated spans per concept, macro-averaged over concepts,
+  so an unseen or rare concept weighs as much as a common one; a concept ID must match exactly. Medical
+  professionals annotated the notes, about 70% of them doubly with a third annotator resolving disagreements.
+  It first ran as a DrivenData competition that ended in March 2024 ($25,000 in prizes, 553 registrants),
+  whose hidden test set PhysioNet released in July 2025. Since 1 March 2026 it is a standing benchmark:
+  entrants train on the 272 public notes (about 75,000 annotations), and their code runs offline on one
+  A100 against a new hidden set of 20 notes (5,000 annotations), with a public leaderboard. The data are
+  on PhysioNet under credentialed access with a data use agreement.
+self_description:
+  source: src-physionet-snomed-ct-entity-challenge-1-2-1
+  quote: This challenge, sponsored by SNOMED International, seeks to advance the development of
+    Entity Linking models that operate on unstructured clinical texts.
+released: 2023-12-19
+released_note: PhysioNet's version 1.0.0, the annotated training set the competition released;
+  DrivenData lists the competition as completed in March 2024.
+released_source: src-physionet-snomed-ct-entity-challenge-1-2-1
+released_quote: Versions 1.0.0 Dec. 19, 2023 1.1.0 July 22, 2025 1.2.0 Jan. 12, 2026 1.2.1 Feb. 17,
+  2026
+
+# --- Taxonomy --------------------------------------------------------------------------------
+
+domain:
+  primary: medicine-health/ehr-prediction
+  secondary:
+    - language/information-extraction
+domain_basis:
+  reason: The scored act is coding a patient's record, linking what a discharge note says about
+    findings, procedures and anatomy to concepts of a clinical terminology that medical
+    professionals assigned, so the medicine-health family takes it by the language family's
+    exclusion, as lexglue's legal NLU goes to its field. No medicine-health leaf names clinical
+    coding; ehr-prediction is the nearest, since the output is a coded representation computed from
+    the patient's record, though its definition asks for structured input and a predicted outcome
+    (logged as taxonomy/_failures/2026-11-27-snomed-ct-entity-linking-001). Extracting typed entity
+    records from unstructured text is language/information-extraction's definition, recorded
+    secondary.
+  source: src-drivendata-benchmark-snomed-ct-problem
+  quote: This benchmark measures the ability of a model to link spans of text in clinical notes with
+    specific topics in the SNOMED Clinical Terms (CT) clinical terminology.
+domain_considered_and_rejected:
+  - term: medicine-health/diagnosis-triage
+    reason: Annotated findings include diagnoses, but the system recognises what the note states; it
+      produces no diagnosis or urgency assessment from a case.
+  - term: medicine-health/biomedical-literature
+    reason: The text is clinical notes from a hospital record, not published literature.
+  - term: medicine-health/clinical-agent-workflows
+    reason: The code runs once over the notes offline; no health information system is acted on.
+capability:
+  - context-integration
+capability_basis:
+  context-integration:
+    reason: The note supplies the spans and their context, and the terminology the benchmark points
+      entrants to supplies the concepts, including test concepts never seen in training, which a
+      system can only link by using that supplied material; the score checks whether each span and
+      concept was found.
+    source: src-drivendata-benchmark-snomed-ct-problem
+    quote: Your models should appropriately leverage the SNOMED CT clinical terminology and the
+      relationships contained therein to generalize to concepts not seen in the training dataset.
+capability_considered_and_rejected:
+  - term: knowledge-recall
+    reason: The concept knowledge sits in the SNOMED CT release entrants are told to use; the
+      protocol supplies it, which the term's exclusion keeps out.
+    source: src-drivendata-benchmark-snomed-ct-problem
+    quote: This benchmark depends on using the November 2025 release of the SNOMED CT International
+      Edition.
+  - term: distribution-shift-generalization
+    reason: Test concepts absent from training are a consequence of a random note sample over a long
+      tail, not a deliberately shifted population, site or device scored as a condition of its own.
+    source: src-drivendata-benchmark-snomed-ct-problem
+    quote: Note that there are concepts which appear in the test dataset which do not appear in the
+      training dataset.
+  - term: sample-efficiency
+    reason: The 272 training notes are few for the concept count, and a 2026 paper calls the task
+      label-scarce, but the benchmark fixes no sample budget, and external data is allowed.
+    source: src-drivendata-benchmark-snomed-ct-problem
+    quote: Use of external data is allowed in this benchmark.
+  - term: factual-precision
+    reason: No free-form output is checked; the output is a table of spans and concept IDs compared
+      with the annotation.
+
+evaluation_method:
+  - domain-metric
+evaluation_method_note: The ranking metric is class macro-averaged character IoU, the per-concept
+  intersection over union of the characters inside predicted and annotated spans, averaged over
+  every concept present in either; a spurious concept adds a zero, and relationships between
+  concepts earn no credit. The open benchmark also reports a support-weighted character IoU,
+  weighting each concept by its annotated span count. Both are computed by the runtime repository's
+  scoring script.
+evaluation_method_basis:
+  reason: IoU is a named overlap measure that the term's inclusion test lists, applied here to
+    character spans and defined for this challenge per concept class.
+  source: src-physionet-snomed-ct-entity-challenge-1-2-1
+  quote: Performance for this challenge is evaluated according to a class macro-averaged character
+    intersection-over-union (IoU)
+evaluation_method_considered_and_rejected:
+  - term: classification-metric
+    reason: Characters are in effect labelled with concepts and the per-class Jaccard is a set
+      statistic like F1, but the inclusion test of domain-metric names IoU, and this macro character
+      IoU is defined by the challenge rather than being one formula the same in every field
+      (review_checks).
+  - term: exact-match
+    reason: Concept IDs must match exactly, but partial span overlap earns partial credit and the
+      score is a statistic over all spans, not a mean of per-item verdicts.
+    source: src-physionet-snomed-ct-entity-challenge-1-2-1
+    quote: Note that the predicted concept ID must match exactly.
+designed_for_subjects:
+  - domain-specialist-model
+designed_for_subjects_basis:
+  reason: Entrants submit a trained entity-linking system as code and weights that runs offline on
+    the hidden notes; the systems are built for a clinical task (fine-tuned clinical encoders,
+    LoRA-tuned LLMs, curated synonym dictionaries), which the task-specific-supervised-model
+    exclusion sends here.
+  source: src-drivendata-competition-snomed-ct
+  quote: Some approaches included curating a large set of open-source medical synonyms and
+    abbreviations (nearly one million!), incorporation of simple linguistic rules, low-rank
+    approximation (LoRA) fine-tuning state-of-the-art large language models (LLMs), prompt
+    engineering, and retrieval augmented generation (RAG)
+designed_for_subjects_considered_and_rejected:
+  - term: task-specific-supervised-model
+    reason: The systems are trained on the benchmark's split, but the task belongs to a clinical
+      discipline, which the term's exclusion sends to domain-specialist-model.
+  - term: instruction-tuned-model
+    reason: The runtime's reference example prompts Qwen3-4B for disambiguation, but inside a
+      submitted pipeline with a FAISS search, run offline as code; no model is prompted by the
+      benchmark itself.
+    source: src-drivendata-benchmark-snomed-ct-leaderboard
+    quote: '#8 Reference Score FAISS + Qwen3 Instruct 0.2321 0.2160'
+  - term: classical-algorithm
+    reason: The organisers' Super Dictionary reference may contain no learned component, but no
+      source read describes its construction beyond following the 2024 winner's approach.
+
+lifecycle: active
+lifecycle_basis:
+  reason: The open benchmark has taken submissions through 2026, with entries posted from March to
+    October 2026, and a paper from outside the maintainers (University of Queensland, October 2026)
+    reports its hidden-test score.
+  source: src-arxiv-2610-26425-v1
+  quote: SNO-PI achieves a macro character IoU of 0.5387
+activity: leaderboard-live-no-round
+activity_note: Read on 2026-11-28. The page shows the benchmark open with 185 registrants and eight
+  leaderboard rows (six entries and two organiser reference scores), the newest posted about a month
+  earlier. It has no end date; the 2024 competition was the only round.
+activity_basis:
+  reason: A benchmark that has run a competition round keeps a standing leaderboard that outsiders
+    enter by code submission, with no round open, which takes precedence over accepting-submissions.
+  source: src-drivendata-benchmark-snomed-ct
+  quote: Benchmark Open 185 joined
+
+# --- Admissibility (04 S5; 00 S6 A5) ---------------------------------------------------------
+
+learned_entrant_evidence:
+  - system: STLabs Silver-Distilled Linker
+    source: src-drivendata-benchmark-snomed-ct-leaderboard
+    observed_on: 2026-11-28
+    quote: '#1 STLabs 1mo ago STLabs Silver-Distilled Linker 0.5541 0.6584'
+    note: Rank 1 when read, macro and support-weighted character IoU.
+  - system: SNO-PI
+    source: src-arxiv-2610-26425-v1
+    observed_on: 2026-11-28
+    quote: SNO-PI achieves a macro character IoU of 0.5387
+    note: An ensemble of clinical encoders with SNOMED pre-training and a LoRA-tuned Qwen3-8B
+      member, rank 1 on 2026-10-18 and rank 2 when read.
+  - system: FAISS + Qwen3 Instruct (organiser reference)
+    source: src-drivendata-benchmark-snomed-ct-leaderboard
+    observed_on: 2026-11-28
+    quote: '#8 Reference Score FAISS + Qwen3 Instruct 0.2321 0.2160'
+evaluation_target: learned-system
+execution_mode: automated
+ground_truth_source: held-out-labels
+ground_truth_source_note: Span annotations made by SNOMED International's team of medical
+  professionals with the MedCAT Trainer tool, about 70% doubly annotated with a third annotator's
+  vote on disagreements; version 1.2.0 revised about 4.5% of the annotations after a quality-control
+  review and checked every concept against the November 2025 International Edition.
+ground_truth_source_basis:
+  reason: The benchmark's 20 test notes and their 5,000 annotations are not in the public dataset
+    and are scored only on the host's side.
+  source: src-physionet-snomed-ct-entity-challenge-1-2-1
+  quote: This contains a further 5,000 annotations from 20 clinical notes.
+reproducible_by_third_party: true
+reproducible_by_third_party_basis:
+  reason: Anyone may register and submit code, which the host runs against the hidden notes and
+    scores with the published metric; the runtime, the scoring script and the training data (under
+    the PhysioNet agreement) are available to every entrant.
+  source: src-github-snomed-ct-benchmark-runtime-readme
+  quote: Welcome to the data and runtime repository for the SNOMED CT Entity Linking Benchmark.
+
+task:
+  exists: true
+  input:
+    - the text of each test note (MIMIC-IV-Note discharge summaries, read from a CSV inside the
+      container)
+    - the SNOMED CT November 2025 International Edition, which entrants obtain and package
+      themselves
+  output: A CSV of predicted spans, each a note ID, start and end character offsets and a SNOMED CT
+    concept ID from the procedure, body structure or clinical finding hierarchies; spans may
+    overlap.
+  scoring: Class macro-averaged character IoU against the hidden annotations (the ranking metric),
+    with support-weighted character IoU beside it; a concept ID must match exactly.
+  tests_hidden_from_system: true
+  source: src-drivendata-benchmark-snomed-ct-problem
+  quote: Notably absent from the above are administrative concepts, situational concepts and
+    substances (the latter includes all drugs and medications).
+
+# --- Data ------------------------------------------------------------------------------------
+
+data:
+  access: private-test-server
+  access_note: The training notes and annotations are on PhysioNet for credentialed users who
+    complete CITI training and sign the PhysioNet Credentialed Health Data Use Agreement; the note
+    texts must come from PhysioNet because MIMIC's terms forbid republishing them. SNOMED CT needs
+    an Affiliate Licence, or a benchmark-only permission the rules grant. The benchmark's 20 test
+    notes never leave the host; the code runs on them with logging disabled.
+  access_basis:
+    reason: The evaluation notes and their annotations are held by the host, and a score exists only
+      when the host runs a submitted container on them.
+    source: src-drivendata-benchmark-snomed-ct-code-format
+    quote: All code logs during inference on the test set are disabled.
+  access_by_phase:
+    during_edition: private-test-server. In the 2024 competition, too, entrants submitted code that
+      ran on withheld notes.
+    during_edition_source: src-physionet-snomed-ct-entity-challenge-1-2-1
+    during_edition_quote: Participants to this benchmarking challenge are expected to submit an
+      entity linking model which can be run against a set of annotated discharge notes that have
+      been withheld.
+    after_edition: credentialed-dua. After the competition PhysioNet added its hidden test set to
+      the public dataset (version 1.1.0, 2025-07-22), and it is now part of the 272 training notes.
+    after_edition_source: src-physionet-snomed-ct-entity-challenge-1-2-1
+    after_edition_quote: Now that the competition has concluded, the hidden test set has been added
+      to this dataset.
+  refresh: periodic-recompetition
+  refresh_basis:
+    reason: Each edition ranks on evaluation notes new to it, the 2024 competition's hidden set and
+      then the benchmark's 20 notes, while the earlier test set joins the training data.
+    source: src-physionet-snomed-ct-entity-challenge-1-2-1
+    quote: A (hidden) test set has been produced to evaluate benchmark entries.
+  data_provenance:
+    - patient-clinical-record
+    - expert-authored
+  data_provenance_note: Deidentified MIMIC-IV-Note discharge summaries from Beth Israel Deaconess
+    Medical Center, selected at random and annotated by SNOMED International's team of medical
+    professionals.
+  data_provenance_source: src-physionet-snomed-ct-entity-challenge-1-2-1
+  data_provenance_quote: Around 70% of the annotations were doubly-annotated with all disagreements
+    from the double-annotations being passed to a third annotator for a final vote.
+  contamination_risk: low
+  contamination_risk_note: The scored annotations on the 20 benchmark notes were never released, the
+    notes are read only inside an offline container with logging disabled, and the rules forbid
+    reconstructing them. The note texts themselves are in MIMIC-IV-Note, which every credentialed
+    user can read, but without the annotations. The 2024 competition's test annotations were
+    published in version 1.1.0 and are no longer scored.
+  contamination_risk_source: src-drivendata-benchmark-snomed-ct
+  contamination_risk_quote: Participants may not access, reconstruct, or disclose the test data in
+    any form.
+  contamination_evidence: []
+  dataset_licence: PhysioNet Credentialed Health Data License 1.5.0
+  dataset_licence_source: src-physionet-snomed-ct-entity-challenge-1-2-1
+  dataset_licence_quote: License PhysioNet Credentialed Health Data License 1.5.0
+  upstream_licences: The notes derive from MIMIC-IV-Note v2.2 (credentialed PhysioNet data), and
+    SNOMED CT is used under SNOMED International's Affiliate Licence or the benchmark's limited
+    permission.
+  upstream_licences_source: src-drivendata-benchmark-snomed-ct
+  upstream_licences_quote: Benchmark participants who do not hold an SNOMED International Affiliate
+    License may access SNOMED CT® as part of, for the purpose of participating in, and only during
+    the SNOMED CT Entity Linking Benchmark.
+  size:
+    - count: 20
+      unit: hidden test notes (about 5,000 annotations)
+      subset: the open benchmark's test set
+      source: src-physionet-snomed-ct-entity-challenge-1-2-1
+      quote: This contains a further 5,000 annotations from 20 clinical notes.
+    - count: 272
+      unit: public annotated discharge notes (about 75,000 annotations)
+      subset: PhysioNet version 1.2.1, the benchmark's training data
+      source: src-physionet-snomed-ct-entity-challenge-1-2-1
+      quote: The publicly available portion of this dataset consists of approximately 75,000
+        annotations across 272 discharge summaries.
+  size_note: About 7,000 distinct concepts occur in the annotations out of about 219,000 in the
+    three hierarchies in scope. DrivenData's problem description rounds the split to about 275
+    training and 25 test notes.
+  size_source: src-physionet-snomed-ct-entity-challenge-1-2-1
+  size_quote: approximately 7,000 appear across these documents
+  languages:
+    - English
+
+# --- Governance ------------------------------------------------------------------------------
+
+governance:
+  maintainer: SNOMED International, with DrivenData (host), Veratai Ltd and PhysioNet
+  maintainer_basis:
+    reason: SNOMED International sponsors and funds the challenge and its annotation team made the
+      data, which PhysioNet publishes under the project authors' names; DrivenData hosts the
+      registration, code execution and leaderboard and holds the runtime repository; Veratai built
+      the 2024 baseline. SNOMED International is the party that continues it as a benchmark.
+    source: src-drivendata-benchmark-snomed-ct
+    quote: This benchmark is sponsored by SNOMED International In partnership with Veratai and
+      PhysioNet
+  maintainer_type: standards-body
+  maintainer_type_basis:
+    reason: SNOMED International maintains the SNOMED CT clinical terminology standard and licenses
+      it to affiliates in member territories; the benchmark's dataset is its annotation project,
+      while DrivenData, a company, runs the platform and holds the runtime, which the holder rule
+      does not count.
+    source: src-drivendata-benchmark-snomed-ct-problem
+    quote: SNOMED CT, maintained by SNOMED International
+  submission_process:
+    - containerized-algorithm-submission
+  submission_process_note: Entrants upload a zip with a main.py and model assets, which runs in
+    DrivenData's container (Python 3.12, one A100 80 GB, 24 vCPUs, no network, at most one hour) and
+    writes the predictions that are scored; a model description must be made public for the entry to
+    appear on the leaderboard. Submissions are rate-limited, and a smoke-test environment runs on
+    three training notes. The 2024 competition also took code submissions.
+  submission_process_source: src-drivendata-benchmark-snomed-ct-code-format
+  submission_process_quote: This benchmark uses code execution to evaluate models.
+  independence_flags: []
+  independence_flags_note: None recorded. SNOMED International funds the work and owns the
+    terminology but sells no entity-linking system, and its employees, the annotation team and
+    DrivenData's and Veratai's employees may not enter. The leaderboard ranks two organiser
+    reference systems among the entries (review_checks). PhysioNet's page identifies no conflicts of
+    interest. The JAMIA paper's declarations were not read.
+  independence_assessed: true
+  funding:
+    source: src-physionet-snomed-ct-entity-challenge-1-2-1
+    quote: The data annotation project and entity linking challenge have been funded by SNOMED
+      International.
+  independence_policy:
+    source: src-physionet-snomed-ct-entity-challenge-1-2-1
+    quote: Employees of SNOMED International Members of the challenge's data annotation team
+      Employees of DrivenData Employees of Veratai Ltd
+  known_limitation:
+    source: src-arxiv-2610-26425-v1
+    quote: Its organisers concluded that data, rather than model architecture, limited performance,
+      with rare and unseen concepts the hardest
+  known_limitation_note: Read in a third-party paper's summary of the unread JAMIA paper. The hidden
+    test set is 20 notes, and drugs, medications and situational concepts are out of scope.
+
+# --- Execution -------------------------------------------------------------------------------
+
+execution:
+  compute_tier: single-gpu
+  compute_tier_note: Scoring runs on the host's container; entrants train on their own hardware.
+  compute_tier_source: src-drivendata-benchmark-snomed-ct-code-format
+  compute_tier_quote: The container has 1 NVIDIA A100 GPU with 80GB VRAM.
+  reproducibility_tier: not-independently-reproducible
+  reproducibility_tier_basis:
+    reason: Benchmark scores exist only from the host's runs on the hidden notes; an entrant can
+      score locally on training notes or the published 2024 test set with the same script, but not
+      the benchmark's number.
+    source: src-drivendata-benchmark-snomed-ct-code-format
+    quote: The container will not have network access.
+  reproducibility_blockers:
+    - private-test-set
+    - licence-restriction
+  reproducibility_blockers_note: The 20 test notes are held by the host; the training data needs
+    PhysioNet credentials and the data use agreement, and SNOMED CT needs a licence.
+  harness_availability: official-harness
+  harness: DrivenData's snomed-ct-benchmark-runtime (the container definition, just test-submission
+    for local runs, and scripts/scoring.py for both metrics)
+  harness_source: src-github-snomed-ct-benchmark-runtime-readme
+  harness_quote: This script takes paths to the predicted annotations file and the corresponding
+    ground truth annotations file and evaluates two metrics
+  code_licence: MIT
+  code_licence_source: src-github-snomed-ct-benchmark-runtime-licence
+  code_licence_quote: MIT License
+  est_runtime_hours:
+    min: 0
+    max: 1
+    basis: The host's limit per scored submission on the hidden notes; training time is the
+      entrant's.
+    source: src-drivendata-benchmark-snomed-ct-code-format
+  est_runtime_hours_source: src-drivendata-benchmark-snomed-ct-code-format
+  est_runtime_hours_quote: The submission must complete execution in 1 hour or less.
+  runnable_via:
+    - custom
+  maintainer_rerun_policy: unstated
+
+comparability:
+  # Beyond the trained-model profile (subset_used, training_data_policy): the dataset version trained on (1.2.0
+  # revised about 4.5% of the annotations, and 1.1.0 moved the 2024 test set into training) and the SNOMED CT
+  # release (the benchmark fixes the November 2025 International Edition). Neither has a condition field; both are
+  # fixed for the open benchmark, so only the 2024 competition's scores differ on them. The host fixes the hardware.
+  material_extra: []
+
+liveness:
+  repo_last_commit: 2026-03-27
+  reproduction_script_present: true
+  last_checked: 2026-11-28
+
+homepage: https://www.drivendata.org/benchmarks/310/benchmark-snomed-ct/
+repository: https://github.com/drivendataorg/snomed-ct-benchmark-runtime
+dataset_url: https://physionet.org/content/snomed-ct-entity-challenge/1.2.1/
+leaderboard_url: https://www.drivendata.org/benchmarks/310/benchmark-snomed-ct/leaderboard/
+
+versions:
+  - version: '2024'
+    label: SNOMED CT Entity Linking Challenge, the DrivenData competition completed in March 2024
+    version_kind: edition
+    released: 2023-12-19
+    changes: The original competition, with $25,000 in prizes and 553 registrants, scored by class
+      macro-averaged character IoU on withheld notes from code submissions; Veratai's baseline
+      scored 0.1794 and 25 participants passed it. PhysioNet version 1.0.0 carried its training
+      data, and version 1.1.0 (2025-07-22) published its hidden test set.
+    breaking: true
+    superseded_by: '2026'
+    frozen: true
+    sources:
+      - src-drivendata-competition-snomed-ct
+      - src-physionet-snomed-ct-entity-challenge-1-2-1
+  - version: '2026'
+    label: SNOMED CT Entity Linking Benchmark, DrivenData's standing benchmark from 1 March 2026
+    version_kind: edition
+    released: 2026-03-01
+    items: 20
+    changes: A new hidden test set of 20 notes (5,000 annotations), with the 272 public notes for
+      training after version 1.2.0's quality-control revision of about 4.5% of the annotations
+      against the November 2025 International Edition; support-weighted character IoU reported
+      beside the ranking metric; external data with rights and closed models allowed; no end date or
+      prizes.
+    breaking: true
+    supersedes_version: '2024'
+    frozen: true
+    sources:
+      - src-physionet-snomed-ct-entity-challenge-1-2-1
+      - src-drivendata-benchmark-snomed-ct
+      - src-drivendata-benchmark-snomed-ct-problem
+
+lineage:
+  role: root
+lineage_note: No lineage edge. The 2026 benchmark is the same sponsor's continuation of its 2024
+  competition on the same annotation project, modelled as an edition; SNO-PI (arXiv 2610.26425) is
+  an entrant, not a derivative.
+
+tags:
+  - entity-linking
+  - snomed-ct
+  - clinical-notes
+  - mimic
+  - clinical-coding
+  - code-execution
+  - data-use-agreement
+
+# --- Curation --------------------------------------------------------------------------------
+
+curation:
+  added_by: agent (P1-S12 sweep follow-up)
+  added_on: 2026-11-28
+  last_verified: 2026-11-28
+  verification_status: ai-drafted-unverified
+  sources:
+    - src-physionet-snomed-ct-entity-challenge-1-2-1
+    - src-drivendata-benchmark-snomed-ct
+    - src-drivendata-benchmark-snomed-ct-problem
+    - src-drivendata-benchmark-snomed-ct-code-format
+    - src-drivendata-benchmark-snomed-ct-leaderboard
+    - src-drivendata-competition-snomed-ct
+    - src-github-snomed-ct-benchmark-runtime-readme
+    - src-github-snomed-ct-benchmark-runtime-licence
+    - src-arxiv-2610-26425-v1
+  sources_note: >
+    PhysioNet's project page at v1.2.1 (a DOI, not archived) read without an account, with windows kept
+    clear of the author line, citation blocks, the annotators named in the acknowledgements, the cited-by
+    list and the references; DrivenData's benchmark home and rules, problem description and code submission
+    format, and the 2024 competition page, with windows clear of the contact address; the leaderboard,
+    withheld from archiving because two rows show personal handles, quoted only in rows that name teams
+    or reference systems; the runtime repository's README and LICENSE at ab641a3 in DrivenData's organisation
+    account; and SNO-PI's v1 PDF (a DOI) with windows clear of the author block and contact address. A
+    2024 guest post on DrivenData's blog was read and not cited; it carries a byline.
+  confidence: medium
+  review_checks:
+    - check: Domain primary is medicine-health/ehr-prediction as the nearest leaf; no
+        medicine-health leaf names clinical coding or entity linking, and ehr-prediction's
+        definition asks for structured record data and a clinical outcome. Logged as
+        taxonomy/_failures/2026-11-27-snomed-ct-entity-linking-001 with a proposed clinical-coding
+        leaf. language/information-extraction is the better fit for the act and would be primary if
+        the language family's exclusion is not read to send expert-coded clinical text away, as
+        masakhaner and lexglue differ.
+      field: domain
+      source: src-drivendata-benchmark-snomed-ct-problem
+      quote: This benchmark measures the ability of a model to link spans of text in clinical notes
+        with specific topics in the SNOMED Clinical Terms (CT) clinical terminology.
+    - check: The JAMIA 2025 challenge paper (DOI 10.1093/jamia/ocaf104) was not read
+        (academic.oup.com 403 behind a browser check, PubMed Central a reCAPTCHA page, europepmc.org
+        barred to Claude agents by robots.txt), so the entry has no paper field and the 2024
+        competition's test-set size, team count and winners come from nowhere. A reader with access
+        should add the paper as a Source and fill versions['2024'].items.
+      field: paper
+    - check: evaluation_method is domain-metric because the term's inclusion test lists IoU;
+        classification-metric is the alternative, since the per-concept character Jaccard is a
+        general set statistic macro-averaged over classes.
+      field: evaluation_method
+      source: src-physionet-snomed-ct-entity-challenge-1-2-1
+      quote: Performance for this challenge is evaluated according to a class macro-averaged
+        character intersection-over-union (IoU)
+    - check: The leaderboard numbers two organiser reference systems among the entries (rank 5, the
+        Super Dictionary, and rank 8, FAISS + Qwen3 Instruct). They are labelled reference scores
+        and the sponsor's and host's staff may not enter, so maintainer-competes-on-own-benchmark is
+        not set; a reviewer who reads ranked reference rows as competing would add it.
+      field: governance.independence_flags
+      source: src-drivendata-benchmark-snomed-ct-leaderboard
+      quote: '#5 Reference Score SNOMED CT Entity Linking Super Dictionary 0.4582 0.6234'
+    - check: maintainer_type standards-body rests on SNOMED International maintaining SNOMED CT and
+        licensing it to member territories. consortium (a member-governed body) is the alternative,
+        and DrivenData, a company, holds the runtime repository and the leaderboard.
+      field: governance.maintainer_type
+    - check: Live state on 2026-11-28 is leaderboard-live-no-round, with 185 registrants and eight
+        rows, the newest about a month old. Re-check by 2027-05-31 that the board still takes
+        submissions and whether SNOMED International announces a new round or test set.
+      field: activity
+      source: src-drivendata-benchmark-snomed-ct
+      quote: Benchmark Open 185 joined
+    - check: refresh is periodic-recompetition on two editions with different test sets; with only
+        two and the second standing without end, versioned-releases (PhysioNet's labelled versions)
+        is the alternative.
+      field: data.refresh
+      source: src-physionet-snomed-ct-entity-challenge-1-2-1
+      quote: Overall, around 4.5% of the annotations have been affected by these improvements.
+    - check: Leaderboard dates are relative ("1mo ago") and were read on 2026-11-28; no exact
+        submission dates are recorded, so liveness.leaderboard_last_updated is left out.
+      field: liveness
+    - check: The SNO-PI paper's reference row (0.4582, said to follow the 2024 winner's approach)
+        matches the board, but the paper's table lists a rank-2 entry at 0.4985 that is not on the
+        board read on 2026-11-28; the board may have changed after 18 October 2026.
+      field: learned_entrant_evidence
+      source: src-arxiv-2610-26425-v1
+      quote: SNO-PI (rank 1) 0.5387 Rank 2 entry 0.4985
+  unreachable:
+    - url: https://academic.oup.com/jamia/article/32/9/1397/8199759
+      http_status: 403
+      consequence: The JAMIA challenge paper, which the DOI resolves to, answered with a Cloudflare
+        "Just a moment..." page; the 2024 competition's design and results rest on DrivenData's
+        competition page and PhysioNet.
+    - url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12361850/
+      http_status: 200
+      consequence: PubMed Central's copy of the paper served a reCAPTCHA "Checking your browser"
+        page instead of the article, which was not passed.
+  personal_data_excluded:
+    - source: src-physionet-snomed-ct-entity-challenge-1-2-1
+      what: the author line, the citation blocks' author names, the PhysioNet citation's author
+        list, the annotation team and credentialing staff named in the acknowledgements, the
+        cited-by list and the references
+    - source: src-drivendata-benchmark-snomed-ct-leaderboard
+      what: two participants' personal handles in the rank 4 and rank 6 rows
+    - source: src-arxiv-2610-26425-v1
+      what: the author's name, credentials and contact address, and cited authors' names
