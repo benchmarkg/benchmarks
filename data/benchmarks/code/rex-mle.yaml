@@ -1,0 +1,520 @@
+# data/benchmarks/code/rex-mle.yaml
+#
+# P1-S12 sweep follow-up: a new entry from the 2026-11-16 medicine-health sweep's new-candidate finding.
+# Filled from the ReX-MLE paper, arXiv 2512.17838 read as its v1 PDF (2025-12-19, the only version), and its
+# abstract page; the leaderboard on rexrank.ai (static tables, scripts and styles stripped) and the CSV of AMID's
+# results it links; the repository's README at main's head commit b3d8f7c (2026-07-19), with the ISLES'22
+# challenge's config.yaml and prepare.py at that commit as an example of how a task is built; GitHub's API record
+# of that commit; and GitHub's list of the gh-pages commits that touch the board's page. rexrank.ai's robots.txt
+# answers 404, so no rule applies. GitHub's API also supplied the repository's dates, file tree, owner type and
+# missing licence; none of those is a quoted Source. The repository sits under a lab account named after its head,
+# which appears only inside the URLs below. The sweep suggested agents-tooluse; the taxonomy puts the benchmark in
+# code (see domain_basis). Every quote below is checked by the quote-substring validator against those Sources'
+# committed extracts.
+
+id: rex-mle
+name: ReX-MLE
+tagline: AI agents build medical-imaging models for 20 Grand Challenge tasks, ranked against the
+  challenges' human entrants.
+description: >
+  A benchmark from a Harvard Medical School lab of autonomous machine-learning engineering on medical
+  imaging, built on MLE-bench's design. Its 20 tasks come from 10 competitions adapted from Grand Challenge
+  (ISLES'22, NeurIPS CellSeg, PANTHER, PUMA, SEG.A, TopBrain, TopCoW, DENTEX, LDCT-IQA and USenhance),
+  across eight imaging modalities: 11 segmentation, 5 detection, 2 classification, and image-quality assessment
+  and ultrasound enhancement. For each task the agent gets the competition's description, a labelled training
+  set, unlabelled test cases, a sample submission and a local evaluation script, and must, without human
+  help and within 24 hours on an 80 GB H100 machine, preprocess the data, train a model and write a submission
+  folder of predictions (NIfTI masks, JSON detections or a CSV). The test cases are a fixed 20% split
+  of each competition's public labelled data, prepared by scripts that download it from Zenodo. Each submission
+  is scored with the competition's own metrics and placed among the top ten human entrants of the competition's
+  public leaderboard by averaged positional rank, giving a percentile; the headline is the mean percentile
+  over the 20 tasks, a failure counting 0. The paper ran AIDE, ML-Master and R&D-Agent with GPT-5 (and
+  Gemini and Claude backends in ablations) and found most submissions in the 0th percentile, with means
+  of 4.53% to 12.15%; an LLM judge read the agents' logs for 13 winning strategies as a diagnosis. The
+  board adds AMID (CUHK, Codex with GPT-5.5) at 34.57%.
+self_description:
+  source: src-rex-mle-leaderboard
+  quote: ReX-MLE is a benchmark of 20 tasks drawn from high-impact medical imaging competitions
+    spanning segmentation, detection, classification, image quality assessment, and generative
+    enhancement.
+external_ids:
+  arxiv: '2512.17838'
+paper:
+  title: 'ReX-MLE: The Autonomous Agent Benchmark for Medical Imaging Challenges'
+  arxiv: '2512.17838'
+  version_read: v1
+  source: src-arxiv-2512-17838-v1
+released: 2025-12-19
+released_note: The paper's first and only arXiv version. GitHub's API dates the repository's
+  creation to 2025-12-18 and the board's first upload to 2025-12-22.
+released_source: src-arxiv-2512-17838
+released_quote: Submitted on 19 Dec 2025
+
+# --- Taxonomy --------------------------------------------------------------------------------
+
+domain:
+  primary: code/ml-engineering
+  secondary:
+    - agents-tooluse/long-horizon-autonomy
+    - medicine-health/medical-imaging-segmentation
+domain_basis:
+  reason: The agent builds and runs a machine-learning pipeline, and the grader scores the
+    prediction files its trained model produces, the code family's "what the software computes" case
+    and the ml-engineering leaf's definition, as for mle-bench, whose framework the tasks follow.
+    The agents-tooluse family's exclusion test sends a grader that scores the performance of a model
+    the agent built to code, with its subdomain secondary; each attempt is one unattended run of up
+    to 24 hours. The medical-imaging-segmentation leaf records the domain of 11 of the 20 tasks,
+    whose masks are scored against clinicians' annotations; it is not primary, because the evaluated
+    system is the agent and the segmenter is something it builds.
+  source: src-arxiv-2512-17838-v1
+  quote: are required to generate full submission-ready predictions (e.g., NIfTI volumes, masks, and
+    JSON detection files) rather than single textual responses
+domain_considered_and_rejected:
+  - term: medicine-health/clinical-agent-workflows
+    reason: The agent acts on a training environment, not on a health information system, and no
+      clinical task is carried out.
+  - term: medicine-health/medical-imaging-diagnostic
+    reason: Five detection and two classification tasks would fit as a further secondary, but most
+      detect or classify vessel anatomy (TopCoW) or nuclei rather than reach a diagnosis.
+  - term: agents-tooluse/software-agents
+    reason: The agent works from a dataset and a description in a prepared environment, not inside a
+      real repository or toolchain, which the leaf's inclusion test asks for.
+  - term: code/data-science-workflows
+    reason: The predictions of a trained model on a held-out split are scored, not an analysis that
+      reaches a quantitative answer.
+capability:
+  - autonomy
+capability_basis:
+  autonomy:
+    reason: Each attempt is a single unattended run against a fixed wall-clock budget, from data
+      exploration to the final submission, with no human intervention.
+    source: src-arxiv-2512-17838-v1
+    quote: Without any human intervention, the agents must use these materials
+capability_considered_and_rejected:
+  - term: long-horizon-execution
+    reason: A run lasts up to 24 hours over many dependent steps, but the agent can repair a failed
+      training run or an invalid submission later in the episode, so an intermediate failure does
+      not foreclose success by itself.
+  - term: knowledge-recall
+    reason: The paper attributes failures to missing domain knowledge, but no score isolates it; the
+      LLM judge's strategy analysis is a diagnosis beside the ranking.
+  - term: experimental-design
+    reason: Agents run experiments to choose a model, but the scored artefact is a predictions
+      folder, not a protocol judged on whether it would answer a question.
+  - term: tool-use
+    reason: The tools belong to the scaffold, which the entrant brings; the score is the
+      submission's percentile, not whether tools were called correctly.
+
+evaluation_method:
+  - human-distribution-percentile
+evaluation_method_note: For each task the maintainers took the top ten human entrants (or all, if
+  fewer) of the competition's public test leaderboard, ranked the agent against them on each of the
+  competition's metrics, averaged the positions and converted the mean rank into a percentile (rank
+  1 is the 100th percentile, rank 11 of ten humans the 0th). The headline ReX-MLE Rank is the mean
+  percentile over the 20 tasks, with a failed task at 0%. Raw metric values are shown beside it. A
+  GPT-5 judge scores each run's logs for 13 winning strategies, as a diagnosis outside the score.
+evaluation_method_basis:
+  reason: The percentile is read from a measured field of human competitors, the term's inclusion
+    test, as for mle-bench's medals.
+  source: src-arxiv-2512-17838-v1
+  quote: we collect the top 10 human competitor scores
+evaluation_method_considered_and_rejected:
+  - term: domain-metric
+    reason: Raw scores use each competition's metrics (Dice, AP, IoU, LNCC and others), but the
+      headline converts them into percentiles against the human field.
+    source: src-rex-mle-leaderboard
+    quote: Values correspond to the primary metric for each challenge (failures shown as zero).
+  - term: model-graded-judge
+    reason: The GPT-5 judge reads execution logs for the strategy analysis, which does not enter the
+      percentile.
+    source: src-arxiv-2512-17838-v1
+    quote: This analysis is conducted through an automated LLM-as-a-judge pipeline
+  - term: entrant-relative-ranking
+    reason: The human fields are fixed leaderboard snapshots, so an agent's percentile does not move
+      when another agent is added.
+designed_for_subjects:
+  - agent-scaffold
+designed_for_subjects_basis:
+  reason: The entrant is an agent scaffold driven by a model; the paper compares three scaffolds
+    (with three model backends in ablations), the board ranks scaffold rows, and the README asks a
+    new agent to bring its own startup script.
+  source: src-github-rex-mle-readme
+  quote: To run your own agent, create a similar folder in
+designed_for_subjects_considered_and_rejected:
+  - term: model-in-benchmark-harness
+    reason: The repository ships runners for the three paper agents, but supplies no loop of its own
+      for a model; every row brings its scaffold.
+
+lifecycle: active
+lifecycle_basis:
+  reason: Results are still being added. The board took AMID's results, run with Codex and GPT-5.5,
+    in July 2026, seven months after release, beside the paper's three agents.
+  source: src-github-api-rexrank-board-commits
+  quote: '"date":"2026-07-19T15:00:08Z"},"message":"Add AMID results to ReX-MLE benchmark"'
+activity: unknown
+activity_note: The board and the README say nothing about entering results. One outside row exists
+  (AMID, from CUHK, added on 2026-07-19 with mostly self-reported percentiles), so some route was
+  used, but none is stated.
+activity_basis:
+  reason: The page points to the repository for details and gives no submission route, deadline or
+    contact.
+  source: src-rex-mle-leaderboard
+  quote: Please refer to the Github repository for more details.
+
+# --- Admissibility (04 S5; 00 S6 A5) ---------------------------------------------------------
+
+learned_entrant_evidence:
+  - system: AMID (CUHK), run with Codex and GPT-5.5, first on the board at a 34.57% mean percentile
+    source: src-rex-mle-leaderboard
+    observed_on: 2026-11-28
+    quote: AMID uses Codex + GPT-5.5.
+  - system: R&D-Agent (Microsoft) with GPT-5, the best of the paper's three agents at 12.15%
+    source: src-rex-mle-leaderboard
+    observed_on: 2026-11-28
+    quote: 1 AMID CUHK 34.57% 2 R&D-Agent Microsoft 12.15% 3 AIDE Weco AI 9.05% 4 ML-Master SJTU
+      4.53%
+evaluation_target: learned-system
+execution_mode: automated
+ground_truth_source: held-out-labels
+ground_truth_source_note: The test labels are the reference annotations of a fixed 20% split of each
+  competition's public labelled data (seed 42 in ISLES'22's preparation script), held in a private
+  folder the agent does not see. The human comparators were scored on the competitions' own test
+  sets, which the paper says it recreates as closely as possible (review_checks).
+ground_truth_source_source: src-github-rex-mle-isles22-prepare
+ground_truth_source_quote: '# Copy mask to private'
+reproducible_by_third_party: true
+reproducible_by_third_party_basis:
+  reason: The preparation scripts, the graders, the agent runners and the human leaderboards are in
+    the repository, and the data downloads from public Zenodo records; a full run needs 20 tasks of
+    up to 24 hours on an H100 and the agents' model APIs.
+  source: src-arxiv-2512-17838-v1
+  quote: All preparation and evaluation code is publicly released
+
+task:
+  exists: true
+  input:
+    - the competition's description, with its task objectives and clinical context
+    - the prepared training split with its annotations, and the test split without them
+    - a sample submission and a local evaluation script for iterative validation
+    - a machine with an 80 GB NVIDIA H100, 64 CPU cores and 128 GB of RAM, for 24 hours of wall
+      clock
+  output: A submission folder with a submission.csv in the sample's format and, for tasks that need
+    them, the prediction files themselves (NIfTI masks, JSON detection files).
+  scoring: Each metric of the competition is computed on the test split and the agent is ranked
+    against the top ten human entrants of the competition's public leaderboard; the mean position
+    becomes a percentile (1 minus the number of humans ranked above, over the field size). The
+    benchmark score is the mean percentile over the 20 tasks, failures counting 0%.
+  metric_range:
+    - 0.0
+    - 100.0
+  tests_hidden_from_system: true
+  source: src-arxiv-2512-17838-v1
+  quote: must be submitted as a folder containing both the CSV and the corresponding prediction
+    files
+
+# --- Data ------------------------------------------------------------------------------------
+
+data:
+  access: fully-open
+  access_note: The data are not redistributed; each task's preparation script downloads the
+    competition's public release from Zenodo and builds the split locally, so the test labels are
+    public in the original release. Only ISLES'22's configuration was read (review_checks).
+  access_basis:
+    reason: The source data sit on public Zenodo records under open licences, which the selection
+      criteria required, and the held-out labels are built from them locally.
+    source: src-github-rex-mle-isles22-config
+    quote: 'record_id: "7960856"'
+  refresh: rolling-live
+  refresh_note: The paper's 20 tasks are unchanged in number, but on 2026-07-19 the repository's
+    only post-release commit changed the data preparation of ten tasks (the PUMA tissue and nuclei
+    class mappings, NeurIPS CellSeg's image identifiers, TopBrain's file names), under no version
+    label, the same day AMID's row joined a board whose other rows are the paper's December 2025
+    runs. Whether those rows were re-scored is not stated.
+  refresh_basis:
+    reason: Task content changed beneath a live board without a version label or an announcement, so
+      a row needs its date to be read.
+    source: src-github-api-rex-mle-commit-b3d8f7c
+    quote: '"date":"2026-07-19T00:48:35Z"},"message":"Fix challenge data preparation issues"'
+  data_provenance:
+    - inherited-from-constituents
+  data_provenance_note: Every task reuses a published competition's training data, its metrics and
+    its public leaderboard; the maintainers wrote the descriptions, the preparation scripts, the
+    sample submissions and Python ports of the official metrics.
+  data_provenance_source: src-arxiv-2512-17838-v1
+  data_provenance_quote: a curated benchmark of medical imaging competitions adapted from Grand
+    Challenge
+  contamination_risk: medium
+  contamination_risk_note: The test labels are a split of data public on Zenodo, and the
+    competitions' winning methods and code are published; the paper concedes that models may have
+    been pretrained on competition solutions, though it saw no benefit. Whether agents can reach the
+    internet during a run is not stated in the sources read. No source evidences a test label in an
+    agent's training data or run.
+  contamination_risk_source: src-arxiv-2512-17838-v1
+  contamination_risk_quote: potential data leakage exists if foundation models were pre-trained on
+    competition solutions
+  contamination_evidence: []
+  ceiling_anchor_type: expert-best
+  ceiling_anchor_type_basis:
+    reason: The top of each task's scale is matching the best human entrant's position (the board's
+      Human column is that entrant's score), and the headline's 100% would mean ranking first on
+      every task. AMID beats the best human's primary metric on a few tasks without reaching 100%.
+    source: src-arxiv-2512-17838-v1
+    quote: with a mean ranking of 1 (best) is placed in the 100th percentile
+  dataset_licence: null
+  dataset_licence_note: The repository redistributes no data and states no data licence.
+  upstream_licences: Each competition's data keeps its own licence (ISLES'22's is CC BY 4.0); the
+    paper selected challenges whose licences permit research use.
+  upstream_licences_source: src-github-rex-mle-isles22-config
+  upstream_licences_quote: 'license: "CC BY 4.0"'
+  size:
+    - count: 20
+      unit: challenge tasks (11 segmentation, 5 detection, 2 classification, 2 image quality and
+        enhancement)
+      source: src-arxiv-2512-17838-v1
+      quote: we construct ReX-MLE, a benchmark comprised of 20 diverse challenge tasks derived from
+        10 high-impact medical imaging competitions
+    - count: 10
+      unit: medical imaging competitions the tasks are drawn from
+      source: src-arxiv-2512-17838-v1
+      quote: we construct ReX-MLE, a benchmark comprised of 20 diverse challenge tasks derived from
+        10 high-impact medical imaging competitions
+    - count: 8
+      unit: imaging modalities
+      source: src-arxiv-2512-17838-v1
+      quote: ReX-MLE spans 8 imaging modalities
+
+# --- Governance ------------------------------------------------------------------------------
+
+governance:
+  maintainer: The ReX-MLE authors' lab (Department of Biomedical Informatics, Harvard Medical
+    School)
+  maintainer_basis:
+    reason: All three authors list the department, and the board sits on the ReXrank site of the
+      same lab (rexrank, rexgroundingct).
+    source: src-arxiv-2512-17838-v1
+    quote: Department of Biomedical Informatics, Harvard Medical School, Boston, MA
+  maintainer_type: academic-lab
+  submission_process:
+    - maintainer-run
+    - self-reported
+  submission_process_note: The maintainers chose and ran the paper's three third-party scaffolds and
+    publish them on the board. AMID's row came from outside; the CSV marks 12 of its 20 percentiles
+    as reported and 8 as derived by the maintainers from a mean position, and no source says the
+    runs were checked or re-run.
+  submission_process_source: src-rex-mle-amid-results
+  submission_process_quote: NeurIPS-CellSeg,Segmentation,F1,0.90,94.0,reported
+  independence_flags: []
+  independence_flags_note: Searched and none set. The maintainers ran three third-party scaffolds
+    and entered no agent of their own; scoring is programmatic; the GPT-5 judge reads logs only for
+    the strategy analysis, although GPT-5 is also the agents' main backend. The paper states no
+    funding or acknowledgements, so no-known-conflict is not set either (review_checks).
+  independence_assessed: true
+  known_limitation:
+    source: src-arxiv-2512-17838-v1
+    quote: Although some competitors may have evaluated their submissions on private test sets, we
+      recreate the evaluation conditions as closely as possible.
+  known_limitation_note: Agents are scored on a split of the public training data while the human
+    field was scored on each competition's own test set, so the percentile compares across different
+    test sets.
+
+# --- Execution -------------------------------------------------------------------------------
+
+execution:
+  compute_tier: single-gpu
+  compute_tier_note: Each run had an 80 GB H100, 64 CPU cores and 128 GB of RAM for 24 hours (72 in
+    an ablation), with the backend model reached through its API; the full benchmark is 20 such runs
+    per agent.
+  compute_tier_source: src-arxiv-2512-17838-v1
+  compute_tier_quote: consisting of NVIDIA H100 GPUs (80GB memory), 64 CPU cores, and 128GB RAM
+  reproducibility_tier: fully-automatable
+  reproducibility_tier_basis:
+    reason: Preparation, the agent runs and grading are scripted with no human or maintainer step.
+    source: src-github-rex-mle-readme
+    quote: python -m rexmle.cli grade-batch --submission ./your_submission.jsonl --output-dir
+      ./metrics --suffix your_suffix
+  reproducibility_blockers: []
+  harness_availability: official-harness
+  harness: rexmle, the repository's package (python -m rexmle.cli list, info, prepare and
+    grade-batch), with run_aide.sh, run_mlmaster.sh and run_rdagent.sh and the strategies/ scripts
+    for the log analysis
+  harness_source: src-github-rex-mle-readme
+  harness_quote: python -m rexmle.cli prepare CHALLENGE_NAME
+  code_licence: null
+  code_licence_note: GitHub's licence metadata reports none and the repository has no licence file
+    (GitHub API, read 2026-11-28), so no reuse terms are granted.
+  runnable_via:
+    - custom
+  maintainer_rerun_policy: unstated
+
+comparability:
+  # Beyond the agentic profile: the machine and the time budget (the paper's three-day ablation moved R&D-Agent
+  # on four tasks from a mean of 12.15% overall to 33.25% on those four), recorded in `hardware` and
+  # `wall_clock_hours`. The backend model moves rows too (Claude lifted ML-Master's ISLES'22 Dice from 0.00 to
+  # 0.65) and is part of the system, not a condition.
+  material_extra:
+    - hardware
+    - wall_clock_hours
+  material_waived:
+    - field: shots
+      reason: An agent works from the description, data, sample submission and evaluation script in
+        its environment; there are no in-context examples to count.
+    - field: chain_of_thought
+      reason: A 24-hour autonomous session, not a single prompted answer.
+aggregation_policy: official-aggregate
+aggregation_policy_basis:
+  reason: The ReX-MLE Rank is the mean of the 20 competition percentiles, a failed task counting 0%.
+  source: src-arxiv-2512-17838-v1
+  quote: with failures assigned 0%
+
+liveness:
+  repo_last_commit: 2026-07-19
+  leaderboard_last_updated: 2026-07-20
+  reproduction_script_present: true
+  last_checked: 2026-11-28
+
+homepage: https://rexrank.ai/ReX-MLE/index.html
+repository: https://github.com/rajpurkarlab/ReX-MLE
+leaderboard_url: https://rexrank.ai/ReX-MLE/index.html
+
+versions:
+  - version: 2025-12
+    label: The paper's release, 20 tasks from 10 competitions
+    version_kind: revision
+    released: 2025-12-19
+    items: 20
+    changes: The release of arXiv 2512.17838 v1 and the repository, with the paper's runs of AIDE,
+      ML-Master and R&D-Agent. The data preparation of ten tasks changed on 2026-07-19 under no
+      label, so the version is not frozen (refresh_note).
+    frozen: false
+    sources:
+      - src-arxiv-2512-17838-v1
+      - src-github-api-rex-mle-commit-b3d8f7c
+
+lineage:
+  role: fork
+lineage_note: ReX-MLE takes MLE-bench's design (a competition description, preparation scripts that
+  split public data anew, a sample submission, ported grading code, a 24-hour agent run and
+  placement against the competition's human leaderboard) but none of its items, and another
+  maintainer holds it, so 04 S4 makes it a new benchmark and mle-bench should list it under
+  lineage.forks. The paper's baseline runs on MLE-bench's 11 medical competitions are not part of
+  ReX-MLE.
+lineage_source: src-arxiv-2512-17838-v1
+lineage_quote: For each challenge, we prepare standardized materials following the MLE-bench
+  framework
+
+tags:
+  - ml-engineering
+  - medical-imaging
+  - llm-agents
+  - grand-challenge
+  - leaderboard
+
+# --- Curation --------------------------------------------------------------------------------
+
+curation:
+  added_by: agent (P1-S12 sweep follow-up)
+  added_on: 2026-11-28
+  last_verified: 2026-11-28
+  verification_status: ai-drafted-unverified
+  sources:
+    - src-arxiv-2512-17838-v1
+    - src-arxiv-2512-17838
+    - src-rex-mle-leaderboard
+    - src-rex-mle-amid-results
+    - src-github-rex-mle-readme
+    - src-github-rex-mle-isles22-config
+    - src-github-rex-mle-isles22-prepare
+    - src-github-api-rex-mle-commit-b3d8f7c
+    - src-github-api-rexrank-board-commits
+  sources_note: >
+    The paper's v1 PDF and abstract page (DOIs, not archived), read as text with windows that keep the
+    title block, the running headers' surnames and cited authors' names out. The board and the AMID CSV
+    name no one and are pending. The README, the ISLES'22 config and prepare script, and the two GitHub
+    API records are withheld from archiving: their URLs carry the lab account, the README's citation block
+    names the authors, and the commit records carry their authors' names and addresses. Only one of the
+    20 challenges' configuration and preparation scripts was read, and no challenge's original Grand Challenge
+    page.
+  confidence: medium
+  review_checks:
+    - check: The sweep suggested agents-tooluse with a medicine-health secondary. The entry is in
+        code/ml-engineering, because the grader scores the predictions of a model the agent trained,
+        which the agents-tooluse exclusion test sends to code and which is mle-bench's case. If the
+        claim is read as clinical competence, medicine-health/medical-imaging-segmentation would be
+        primary instead.
+      field: domain
+      source: src-arxiv-2512-17838-v1
+      quote: requiring agents to independently manage data preprocessing, model training, and
+        submission under realistic compute and time constraints
+    - check: Agents are scored on a held-out split of each competition's public training data, while
+        the human field they are ranked against was scored on the competition's own test sets, some
+        private. The percentile therefore compares results on different test sets; the paper says it
+        recreates the conditions as closely as possible.
+      field: evaluation_method
+      source: src-arxiv-2512-17838-v1
+      quote: Although some competitors may have evaluated their submissions on private test sets, we
+        recreate the evaluation conditions as closely as possible.
+    - check: The 2026-07-19 commit changed ten tasks' preparation, among them the PUMA tissue class
+        mapping, after the paper's runs, in which every agent scored a Dice of 0 on the PUMA
+        segmentation tasks. Whether the paper's rows were re-scored, and whether AMID's were made
+        before or after the fix, is not stated; refresh is rolling-live and the version is not
+        frozen for this reason.
+      field: data.refresh
+      source: src-github-api-rex-mle-commit-b3d8f7c
+      quote: "'tissue_stroma': 1,"
+    - check: AMID's row was added on 2026-07-19 from outside the lab, with 12 percentiles reported
+        by its authors and 8 derived by the maintainers; no source says how it was submitted, which
+        hardware and time budget it used, or whether it was checked. activity is unknown for the
+        same reason. Find AMID's own report, and re-check by 2027-03 whether the board takes further
+        rows.
+      field: activity
+      source: src-rex-mle-amid-results
+      quote: TopBrain-CTA,Segmentation,Mean Dice,0.59,50.0,derived from mean position 6.0
+    - check: ceiling_anchor_type is expert-best, reading the 100th percentile as matching the best
+        human entrant on every task. theoretical-maximum would apply if the percentile's bound is
+        read as a property of the scale rather than of a human.
+      field: data.ceiling_anchor_type
+      source: src-arxiv-2512-17838-v1
+      quote: with a mean ranking of 1 (best) is placed in the 100th percentile
+    - check: data.access fully-open rests on ISLES'22's Zenodo record and the paper's selection rule
+        of open licences; the other nine competitions' data terms were not read, and any that need a
+        registration would make the benchmark gated-registration.
+      field: data.access
+      source: src-arxiv-2512-17838-v1
+      quote: open licensing that permits research use
+    - check: The strategy analysis uses a GPT-5 judge while GPT-5 is the agents' main backend. It is
+        recorded as a diagnosis outside the score; if a reviewer counts it as part of the
+        benchmark's published results, model-graded-judge and grader-from-evaluated-party would
+        follow.
+      field: governance.independence_flags
+      source: src-arxiv-2512-17838-v1
+      quote: automated LLM-as-a-judge pipeline powered by a state-of-the-art large language model
+        (GPT-5)
+    - check: Recorded as a fork of mle-bench (design reused, no items, another maintainer). The
+        mle-bench entry does not list it yet; its lineage.forks needs the edge.
+      field: lineage
+      source: src-arxiv-2512-17838-v1
+      quote: For each challenge, we prepare standardized materials following the MLE-bench framework
+    - check: The paper has no funding or acknowledgements section, so the independence search could
+        not rule out support from an evaluated party (OpenAI, Google, Anthropic, Microsoft or Weco
+        AI) and no-known-conflict is not set.
+      field: governance.independence_flags
+    - check: The code has no licence, so the harness is published without reuse terms, although the
+        paper calls it publicly released to support reproducibility.
+      field: execution.code_licence
+  personal_data_excluded:
+    - source: src-arxiv-2512-17838-v1
+      what: The title block's author names and e-mail addresses, the running headers' surnames and
+        cited authors' names.
+    - source: src-arxiv-2512-17838
+      what: The author line and the submitter's name.
+    - source: src-github-rex-mle-readme
+      what: The citation block's author names and the lab account in the URL.
+    - source: src-github-rex-mle-isles22-config
+      what: The lab account in the URL.
+    - source: src-github-rex-mle-isles22-prepare
+      what: The lab account in the URL.
+    - source: src-github-api-rex-mle-commit-b3d8f7c
+      what: The committer's name, e-mail address and account, and the lab account in every URL.
+    - source: src-github-api-rexrank-board-commits
+      what: The commit authors' names, e-mail addresses and accounts, and the lab account in every
+        URL.

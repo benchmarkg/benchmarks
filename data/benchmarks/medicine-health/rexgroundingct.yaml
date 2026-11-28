@@ -1,0 +1,672 @@
+# data/benchmarks/medicine-health/rexgroundingct.yaml
+#
+# P1-S12 sweep follow-up: a new entry from the 2026-11-16 medicine-health sweep's new-candidate finding.
+# Filled from the dataset paper, arXiv 2507.22030 read as its v2 PDF (2025-10-27), and its abstract page; the
+# challenge results paper, arXiv 2611.23862 read as its v1 PDF (2026-11-18, the only version), and its abstract
+# page; three pages of rexrank.ai, scripts and styles stripped: the open leaderboard (whose rows load from a
+# Firestore backend and were not read), the MICCAI 2026 challenge archive (static rows) and the archived v1
+# leaderboard; Hugging Face's public API record of the gated dataset, read without accepting its terms; and
+# GitHub's list of the site's gh-pages commits that touch the shared pages, which dates the board's changes.
+# rexrank.ai's robots.txt answers 404, so no rule applies. The submission guideline page was read and not cited
+# (it names an organiser and an e-mail address, and describes an older e-mail route). The dataset sits under a
+# lab account named after its head, which appears only inside the URLs below. Every quote below is checked by the
+# quote-substring validator against those Sources' committed extracts.
+
+id: rexgroundingct
+name: ReXGroundingCT
+aliases:
+  - ReXGrounding Challenge
+  - ReXrankCT
+tagline: Segment each chest-CT finding a report describes; Dice against radiologists' masks on a
+  hidden 300-scan test set.
+description: >
+  A benchmark and dataset from a Harvard Medical School lab for grounding free-text radiology findings
+  in 3D chest CT. A model receives a non-contrast chest CT volume and the finding sentences from its report,
+  such as a 5 mm nodule in a named lung segment, and returns one 3D mask per finding covering every region
+  the sentence describes; a fixed-class segmenter that cannot tell two findings of the same kind apart
+  is out of scope. The scans and reports come from CT-RATE, Turkish reports machine-translated into English
+  and then rewritten, split into findings and categorised by GPT-4 and GPT-4o-mini, covering 14 lung and
+  pleural categories, focal and non-focal. Training masks (2,992 scans) mark at most three instances per
+  finding and were drawn by professional annotators or supervised medical students under radiologists'
+  review; validation and test masks are exhaustive and drawn by board-certified radiologists. Submissions
+  are scored by mean Dice per case, with hit rate (Dice of at least 0.1) and instance-level precision,
+  recall and F1 beside it. The 2025 release ranked models on a private 100-scan test set. For the ReXGrounding
+  Challenge at MICCAI 2026 the test set grew to 300 scans (582 findings) and validation to 200; 48 teams
+  from 15 countries made 760 submissions, and the winner reached a Dice of 0.375 against an inter-reader
+  agreement of 0.32. The test scans are public through CT-RATE and only their masks are withheld; the
+  leaderboard, hosted on the ReXrank platform, reopened after the challenge and scores uploaded predictions
+  automatically.
+self_description:
+  source: src-rexgroundingct-leaderboard
+  quote: This leaderboard evaluates models that localize a radiology finding described in natural
+    language as a precise 3D segmentation mask, on a 300-case held-out test set.
+external_ids:
+  arxiv: '2507.22030'
+external_ids_note: The Hugging Face id is left out because it carries a lab account named after a
+  person; dataset_url holds it.
+paper:
+  title: 'ReXGroundingCT: A 3D Chest CT Dataset for Segmentation of Findings from Free-Text Reports'
+  arxiv: '2507.22030'
+  version_read: v2
+  source: src-arxiv-2507-22030-v2
+released: 2025-07-29
+released_note: The dataset paper's first arXiv version; v2 followed on 2025-10-27. The challenge
+  paper dates the public training set and original validation scans from 28 July 2025, and Hugging
+  Face's record of the dataset was created on 2025-07-24.
+released_source: src-arxiv-2507-22030
+released_quote: Submitted on 29 Jul 2025 (v1), last revised 27 Oct 2025 (this version, v2)
+release_venue: NEJM AI 3 (2026), article AIdbp2501220, for the dataset paper; the ReXGrounding
+  Challenge at MICCAI 2026 for the 300-scan test set
+release_venue_note: Taken from the challenge paper's reference list; the dataset paper's arXiv
+  versions name no venue.
+release_venue_source: src-arxiv-2611-23862-v1
+release_venue_quote: 'ReXGroundingCT: A 3D chest CT dataset for segmentation of findings from free-text
+  reports. NEJM AI 3, AIdbp2501220.'
+
+# --- Taxonomy --------------------------------------------------------------------------------
+
+domain:
+  primary: medicine-health/medical-imaging-segmentation
+  secondary:
+    - multimodal/visual-grounding
+domain_basis:
+  reason: Systems delineate clinically defined lung and pleural findings in chest CT and are scored
+    as masks by Dice against masks drawn by board-certified radiologists, which the leaf's inclusion
+    test takes whatever the metric. Each mask is conditioned on a free-text sentence that names the
+    finding by size, side, lobe and morphology, so the score also measures whether a language
+    expression was bound to the right region, the visual-grounding leaf's definition.
+  source: src-arxiv-2611-23862-v1
+  quote: Given a non-contrast chest CT volume and the set of free-text findings from its report,
+    produce the corresponding set of 3D binary segmentations, one per finding, each covering all
+    regions that finding describes.
+domain_considered_and_rejected:
+  - term: medicine-health/radiology-report-generation
+    reason: The output is a mask per given finding, not a report; the papers name grounded report
+      generation as a later task the dataset could support.
+    source: src-arxiv-2611-23862-v1
+    quote: Fourth, it could move from grounding given findings to grounded report generation, in
+      which a model both writes the report and segments every finding it describes.
+  - term: medicine-health/medical-imaging-diagnostic
+    reason: The findings are supplied in the sentences and scored as masks, which that leaf's
+      exclusion test sends to medical-imaging-segmentation; nothing is detected or diagnosed from
+      the image alone.
+  - term: vision/segmentation
+    reason: That term assigns a category label to every pixel; here the target is the region one
+      sentence describes, and class-based segmentation is ruled out of scope.
+    source: src-rexgroundingct-leaderboard
+    quote: Fixed-category (class-based) segmentation that cannot separate two findings in different
+      locations is out of scope.
+  - term: vision/medical-imaging-cv
+    reason: The claim is clinical, report findings localised against radiologists' reference masks,
+      not a vision method tested on medical images.
+capability:
+  - grounding
+  - perception
+capability_basis:
+  grounding:
+    reason: The score depends on attaching each finding sentence to the region it names; two
+      findings of one category in different places must get different masks, and the challenge rules
+      disqualified methods that segment by category alone.
+    source: src-arxiv-2611-23862-v1
+    quote: a model must read a sentence that specifies the target by size, laterality, lobe or
+      segment and morphology, and decide which of several similar lesions it refers to
+  perception:
+    reason: The input is a raw CT volume, and Dice and hit rate measure how much of each abnormality
+      was recovered from it; non-focal findings scored far lower than focal ones.
+    source: src-rexgroundingct-leaderboard
+    quote: 'Hit Rate: Proportion of findings where overall Dice ≥ 0.1'
+capability_considered_and_rejected:
+  - term: spatial-reasoning
+    reason: The sentences name lobes and segments, but the score is mask overlap, a recovered region
+      rather than a stated spatial inference, which the term's exclusion test leaves to perception.
+  - term: distribution-shift-generalization
+    reason: Every scan comes from one centre through CT-RATE, and no condition scores an unseen site
+      or scanner.
+    source: src-arxiv-2611-23862-v1
+    quote: All scans come from a single source, CT-RATE, acquired at one centre, so the results may
+      not transfer to other institutions.
+
+evaluation_method:
+  - domain-metric
+evaluation_method_note: The ranking metric is Dice per finding over its whole mask, averaged within
+  each case and then over cases, after predicted components under 10 voxels are removed and at most
+  the 50 largest kept per finding; an empty prediction scores 0. Hit rate (Dice of at least 0.1),
+  instance precision, recall and F1 (one-to-one matches at Dice of at least 0.2) and distance-based
+  precision, recall and F1 are reported beside it.
+evaluation_method_basis:
+  reason: Dice and the instance matches are segmentation measures, the term's case; the ranking uses
+    mean Dice alone.
+  source: src-rexgroundingct-leaderboard
+  quote: "Ranking metric: mean Dice per case on the full 300-case test set. Each case's findings are averaged
+    first, then cases are averaged with equal weight."
+evaluation_method_considered_and_rejected:
+  - term: entrant-relative-ranking
+    reason: Each team's mean Dice is computed against the reference masks alone and teams are then
+      ordered by it, so adding an entrant moves no other score; the paper's rank-then-aggregate
+      ranking is a sensitivity analysis.
+    source: src-arxiv-2611-23862-v1
+    quote: following an aggregate-then-rank scheme
+  - term: classification-metric
+    reason: Instance precision, recall and F1 are secondary columns built on Dice matches and do not
+      enter the ranking.
+  - term: composite
+    reason: One metric ranks; the others are reported beside it, not combined with it.
+designed_for_subjects:
+  - domain-specialist-model
+designed_for_subjects_basis:
+  reason: Entrants are 3D segmentation networks trained on the challenge's chest CT for a task
+    radiology defines, mostly fine-tuned text-promptable medical segmentation models; detecting and
+    delineating findings that clinicians define is a clinical task, which
+    task-specific-supervised-model's exclusion test sends here.
+  source: src-arxiv-2611-23862-v1
+  quote: Given a non-contrast chest CT scan and the set of findings from its report, participants
+    trained models to produce the corresponding set of 3D segmentations.
+designed_for_subjects_considered_and_rejected:
+  - term: task-specific-supervised-model
+    reason: The entrants are trained for this task, but the task, grounding findings that radiology
+      defines, is a clinical discipline's.
+  - term: instruction-tuned-model
+    reason: The Overall track lets a language model parse the sentence into a structured prompt, and
+      some teams used one, but the scored system is the segmentation model; general text-promptable
+      models scored near zero before fine-tuning.
+    source: src-arxiv-2611-23862-v1
+    quote: General text-promptable segmentation models, which are trained on names of anatomical
+      structures and lesion classes rather than on descriptive findings, failed out of the box
+
+lifecycle: active
+lifecycle_basis:
+  reason: The MICCAI 2026 challenge drew 760 scored submissions from 48 teams up to 14 September
+    2026, its results paper appeared on 2026-11-18, and the leaderboard reopened for new submissions
+    afterwards.
+  source: src-arxiv-2611-23862
+  quote: In total, 48 teams from 15 countries made 760 submissions, and the best method reached a
+    Dice of 0.375 and a hit rate of 0.77, matching agreement between two independent radiologist
+    groups (Dice 0.32, hit rate 0.76, on a 50-scan subset).
+activity: leaderboard-live-no-round
+activity_note: The open board takes registrations and uploads now, up to three scored submissions
+  per participant per rolling seven days, and evaluates them automatically. Its rows load by script
+  from a backend that was not queried, so no post-challenge row was seen (review_checks); since
+  2026-10-03 the board lists each team's official final entry and post-challenge submissions. No
+  second challenge round is announced in the sources read.
+activity_basis:
+  reason: The challenge round closed on 14 September 2026, and the same board stays open for new
+    models on the same 300-case test set.
+  source: src-rexgroundingct-challenge
+  quote: Challenge submissions closed on September 14, 2026. The benchmark remains open
+
+# --- Admissibility (04 S5; 00 S6 A5) ---------------------------------------------------------
+
+learned_entrant_evidence:
+  - system: CIRCLE (United Imaging Intelligence, ShanghaiTech University and Zhongshan Hospital),
+      first in the MICCAI 2026 challenge with a mean Dice of 0.375
+    source: src-rexgroundingct-challenge
+    observed_on: 2026-11-28
+    quote: 1 CIRCLE Final United Imaging Intelligence ShanghaiTech University Zhongshan Hospital
+      9/13/2026 0.375
+  - system: VoxTell (German Cancer Research Center and Heidelberg University), the best model on the
+      v1 board before the challenge
+    source: src-rexgroundingct-v1-leaderboard
+    observed_on: 2026-11-28
+    quote: VoxTell German Cancer Research Center (DKFZ) Heidelberg University 3/24/2026 0.285
+evaluation_target: learned-system
+execution_mode: automated
+ground_truth_source: held-out-labels
+ground_truth_source_note: The reference is exhaustive masks of every visible instance of each test
+  finding. The original 150 validation and test scans were annotated by four board-certified
+  radiologists and the 350 added for the challenge by a further group of annotators under the same
+  protocol (review_checks). The finding sentences themselves are model-rewritten report text, and no
+  test mask is released.
+ground_truth_source_source: src-arxiv-2611-23862-v1
+ground_truth_source_quote: The validation set (200 scans, 381 findings) and the test set (300 scans,
+  582 findings) were exhaustively annotated by board-certified radiologists.
+reproducible_by_third_party: false
+reproducible_by_third_party_basis:
+  reason: The test masks are held by the maintainers, so an official score comes only from the
+    leaderboard; the evaluation code is public with the dataset, but nothing outside can score the
+    test set with it.
+  source: src-arxiv-2611-23862-v1
+  quote: Access to the test-set reference masks was restricted to members of the
+
+task:
+  exists: true
+  input:
+    - a non-contrast chest CT volume from CT-RATE, downloaded by the entrant as NIfTI with no
+      pre-processing
+    - the set of free-text finding sentences from the scan's rewritten report, in a fixed order,
+      with each finding's category label available as an auxiliary signal
+    - for training, 2,992 scans with partial-instance masks (up to three instances per finding) and
+      200 validation scans with exhaustive masks
+  output: One binary 3D mask per finding, as one NIfTI file per test scan with a channel per finding
+    in the test file's order, all 300 files in a single ZIP archive submitted as a Google Drive
+    link; a submission is scored only if every scan has a mask for every finding.
+  scoring: Mean Dice per case (Dice per finding, averaged within each case and then over cases with
+    equal weight), after removing predicted components under 10 voxels and keeping at most 50 per
+    finding; hit rate, instance and distance-based precision, recall and F1 are secondary. During
+    the challenge the board showed a fixed half of the test set (150 scans) and the final ranking
+    used all 300; the open board scores all 300.
+  metric_range:
+    - 0.0
+    - 1.0
+  tests_hidden_from_system: true
+  source: src-arxiv-2611-23862-v1
+  quote: The archive held one NIfTI file per test scan, with one binary mask channel per finding in
+    the order given in the test file.
+
+# --- Data ------------------------------------------------------------------------------------
+
+data:
+  access: train-open-test-held-out
+  access_note: The findings and masks for training and validation, and the test findings, are on
+    Hugging Face behind an automatic click-through gate whose terms include CT-RATE's (academic,
+    research and educational use only); the scans and reports come from CT-RATE. Only the test masks
+    are withheld. During the challenge the board scored a fixed 150-scan half and kept the other
+    half for the final ranking.
+  access_basis:
+    reason: The 300 test scans are distributed to entrants and only their reference masks are
+      withheld, so entrants run their systems and upload predictions; the gate on the released data
+      is a lesser layer, which the term's inclusion test sends to the note.
+    source: src-arxiv-2611-23862-v1
+    quote: submitted predictions for the test set (300 scans, all visible to participants, with
+      reference masks withheld)
+  refresh: versioned-releases
+  refresh_note: Two labelled test sets so far, the original 100-scan v1 set (frozen on its archived
+    board) and the 300-scan challenge set that contains it (versions). Hugging Face's file list also
+    holds files named dataset_v1_corrected.json, dataset_v2.json and MICCAI_challenge_dataset.json
+    and a segmentations_v1_corrected folder, which no source read explains (review_checks).
+  refresh_basis:
+    reason: The test set changed once, under the v1 label for the old set and with an announcement
+      that its scores are not comparable with the new one's.
+    source: src-rexgroundingct-v1-leaderboard
+    quote: These results are not comparable to the current leaderboard, which uses the 300-case test
+      set.
+  data_provenance:
+    - inherited-from-constituents
+    - real-world-instrument
+    - expert-authored
+    - model-generated
+  data_provenance_note: The scans and reports are CT-RATE's, a published dataset of de-identified
+    non-contrast chest CT acquired in routine care at one hospital in Turkey (inherited, and
+    real-world-instrument). The finding sentences were produced by GPT-4, which rewrote and split
+    the machine-translated reports, and GPT-4o-mini assigned their categories (model-generated); a
+    radiologist checked samples. The evaluation masks were drawn by board-certified radiologists
+    (expert-authored); training masks came from professional annotators and supervised medical
+    students under radiologists' review.
+  data_provenance_source: src-arxiv-2507-22030-v2
+  data_provenance_quote: First, GPT-4 was used to extract and standardize findings, descriptors, and
+    metadata from radiology reports originally written in Turkish and machine-translated into
+    English.
+  contamination_risk: medium
+  contamination_risk_note: The test scans and their reports are public in CT-RATE, so models
+    pretrained or semi-supervised on CT-RATE, as several top teams' were, may have seen the test
+    images and reports, though never the masks. Training on test cases was forbidden, including
+    self-supervised training. During the challenge one team made 242 submissions against the scored
+    half, with no cap; the open board now caps resubmission. No source evidences exposure of a test
+    mask.
+  contamination_risk_source: src-arxiv-2611-23862-v1
+  contamination_risk_quote: Because the test scans and their reports are publicly available in
+    CT-RATE, models pretrained on CT-RATE may have seen the test images and reports, although never
+    the reference masks.
+  contamination_evidence:
+    - source: src-arxiv-2611-23862-v1
+      stance: against
+      quote: Training on test cases, including self-supervised training, was not allowed.
+  ceiling_anchor_type: noise-ceiling
+  ceiling_anchor_type_note: Two non-overlapping groups of radiologists annotated the same 50
+    validation and test scans (96 findings) and agreed at Dice 0.32, hit rate 0.76 and instance F1
+    0.47. The winner's Dice of 0.375 on the full test set is above it and its instance F1 (0.34)
+    below; the paper calls the comparison approximate, because the agreement study used a different
+    set of scans. Dice is bounded at 1.
+  ceiling_anchor_type_source: src-arxiv-2611-23862-v1
+  ceiling_anchor_type_quote: In an inter-rater study on 50 validation and test scans (96 findings)
+    annotated twice by non-overlapping groups of radiologists, agreement reached a Dice of 0.32, a
+    hit rate of 0.76 and an instance F1 of 0.47
+  dataset_licence: CC-BY-NC-SA-4.0
+  dataset_licence_note: The challenge paper states it for the ReXGroundingCT data and annotations,
+    and Hugging Face's record carries the same licence tag.
+  dataset_licence_source: src-arxiv-2611-23862-v1
+  dataset_licence_quote: The ReXGroundingCT data, including the annotations used in the challenge,
+    are distributed under a CC BYNC-SA 4.0 licence.
+  upstream_licences: The CT scans and reports are CT-RATE's, whose terms (academic, research and
+    educational use only, no commercial use without permission, no re-identification) the dataset's
+    gate restates.
+  upstream_licences_source: src-hf-api-rexgroundingct
+  upstream_licences_quote: The dataset is intended solely for academic, research, and educational
+    purposes.
+  size:
+    - count: 300
+      unit: CT scans, with 582 findings, exhaustively annotated by radiologists
+      subset: the test set (2026, the open board's)
+      source: src-arxiv-2611-23862-v1
+      quote: The validation set (200 scans, 381 findings) and the test set (300 scans, 582 findings)
+        were exhaustively annotated by board-certified radiologists.
+    - count: 200
+      unit: CT scans, with 381 findings
+      subset: the validation set (2026)
+      source: src-arxiv-2611-23862-v1
+      quote: The validation set (200 scans, 381 findings) and the test set (300 scans, 582 findings)
+        were exhaustively annotated by board-certified radiologists.
+    - count: 2992
+      unit: CT scans, with 7,687 findings and partial-instance masks
+      subset: the training set (unchanged since 2025)
+      source: src-arxiv-2611-23862-v1
+      quote: The training set contains 2,992 scans (7,687 findings) with partial-instance
+        annotations (up to three instances per finding).
+    - count: 100
+      unit: CT scans
+      subset: the v1 test set (2025), the original scans inside the 300
+      source: src-arxiv-2507-22030
+      quote: The dataset includes a public validation set of 50 cases and a private test set of 100
+        cases, both annotated by board-certified radiologists.
+    - count: 3142
+      unit: CT scans with 8,028 findings (16,301 annotated entities)
+      subset: the 2025 release (training, validation and test)
+      source: src-arxiv-2507-22030-v2
+      quote: ReXGroundingCT provides 16,301 annotated entities across 8,028 text-to-3D-segmentation
+        pairs spanning diverse radiological patterns from 3,142 non-contrast CT scans.
+  languages:
+    - English
+  submission_limit:
+    max_submissions: 3
+    period_days: 7
+    per: participant, on the open leaderboard; rate-limited submissions are not scored (the
+      challenge itself set no limit)
+    source: src-rexgroundingct-leaderboard
+  submission_limit_source: src-rexgroundingct-leaderboard
+  submission_limit_quote: Each participant may have up to 3 submissions evaluated per rolling 7 days
+
+# --- Governance ------------------------------------------------------------------------------
+
+governance:
+  maintainer: The ReXGroundingCT authors' lab (Department of Biomedical Informatics, Harvard Medical
+    School)
+  maintainer_basis:
+    reason: The dataset paper's first affiliation is the department, the board is part of the
+      ReXrank platform the same lab runs (rexrank), and the challenge paper restricts the test masks
+      to that lab. One organiser of six lists a hospital in Saudi Arabia.
+    source: src-arxiv-2507-22030-v2
+    quote: 1Department of Biomedical Informatics, Harvard Medical School, Boston, MA
+  maintainer_type: academic-lab
+  submission_process:
+    - held-out-server
+  submission_process_note: Entrants create an account, register a team and submit a Google Drive
+    link to a ZIP of predictions; the board downloads and scores it automatically within hours
+    against masks entrants never see. The board shows model names and scores only. During the
+    challenge each team's declared final submission (or its best on the public half) was scored on
+    all 300 scans.
+  submission_process_source: src-arxiv-2611-23862-v1
+  submission_process_quote: Teams registered on the ReXrank leaderboard and submitted predictions as
+    a link to a single ZIP archive on Google Drive.
+  independence_flags:
+    - flag: single-evaluator-private-test-set
+      source: src-arxiv-2611-23862-v1
+      quote: Access to the test-set reference masks was restricted to members of the
+  independence_flags_note: The maintainers' lab alone holds the test masks and produces every score;
+    the test inputs are public, so the flag records the masks. The lab's members were barred from
+    entering, and members of the organisers' other institutions could enter but none did. The
+    challenge had no sponsors or prizes. Five of the six best teams list a company (several declare
+    employment at imaging-AI firms), but scoring is programmatic, so no grader has a stake.
+    maintainer-competes-on-own-benchmark is not set; the v1 board's SAT-FT row is a fine-tune the
+    dataset paper reports (review_checks).
+  independence_assessed: true
+  funding:
+    source: src-arxiv-2611-23862-v1
+    quote: The challenge had no sponsors or prizes.
+  funding_note: The challenge itself. The dataset paper acknowledges a Korean government research
+    grant and a Harvard Medical School award; neither is an evaluated party.
+  participation:
+    source: src-arxiv-2611-23862-v1
+    quote: could participate and were eligible for awards, although none took part
+  participation_note: Members of the organisers' institutions; the lab holding the test masks was
+    not eligible.
+  known_limitation:
+    source: src-arxiv-2611-23862-v1
+    quote: The test set is dominated by focal findings, non-focal findings make up only 12.5% of it
+  known_limitation_note: Single-centre, non-contrast scans with lung and pleural findings only;
+    several categories hold only a handful of test findings, Dice fits diffuse findings poorly, and
+    the training masks are partial while the test masks are exhaustive.
+
+# --- Execution -------------------------------------------------------------------------------
+
+execution:
+  reproducibility_tier: not-independently-reproducible
+  reproducibility_tier_basis:
+    reason: Official scores need the withheld test masks, which only the maintainers' lab holds;
+      local scores come from the validation masks.
+    source: src-arxiv-2611-23862-v1
+    quote: Access to the test-set reference masks was restricted to members of the
+  reproducibility_blockers:
+    - private-test-set
+  harness_availability: official-harness
+  harness: rexrank_eval.py (with rexrank_eval_fast.py), the evaluation code behind the rankings,
+    published in the dataset's Hugging Face repository
+  harness_note: The scripts sit behind the dataset's click-through gate and were not read; no
+    version is pinned in the sources read.
+  harness_source: src-arxiv-2611-23862-v1
+  harness_quote: The evaluation code that produced the rankings is public with the dataset
+  submission_channel:
+    source: src-rexgroundingct-leaderboard
+    quote: This is the only submission channel.
+  submission_channel_note: The Register & Submit form on the open board, which took over from the
+    e-mail route the older submission guideline page still describes.
+  code_licence: null
+  code_licence_note: No licence is stated for the evaluation scripts; they sit in the dataset
+    repository, whose CC BY-NC-SA 4.0 is a data licence.
+  runnable_via:
+    - custom
+  runnable_via_note: The scripts score masks against any reference held locally, such as the
+    validation set; the official numbers come from the board.
+  maintainer_rerun_policy: unstated
+
+comparability:
+  # Beyond the trained-model profile (subset_used: the 100-scan v1 set, the 150-scan public half used during
+  # the challenge, or all 300 scans; training_data_policy: any public or private data was allowed if
+  # declared, and the winner added 950 in-house scans): the track, Main (the sentence consumed as given) or
+  # Overall (a parsed, structured form of it allowed).
+  material_extra:
+    - eligibility_track
+aggregation_policy: official-aggregate
+aggregation_policy_basis:
+  reason: The ranking is one figure, Dice averaged per case and then over the test set's cases.
+  source: src-arxiv-2611-23862-v1
+  quote: The primary metric was Dice, computed for each finding over its whole mask, averaged over
+    the findings in each case, and then averaged over cases.
+
+liveness:
+  last_checked: 2026-11-28
+
+homepage: https://rexrank.ai/ReXGroundingCT/index.html
+dataset_url: https://huggingface.co/datasets/rajpurkarlab/ReXGroundingCT
+leaderboard_url: https://rexrank.ai/ReXGroundingCT/index.html
+
+versions:
+  - version: v1
+    label: The original release, with a private 100-scan test set and 50 public validation scans
+    version_kind: edition
+    released: 2025-07-29
+    items: 100
+    changes: The dataset paper's release, 2,992 training scans, 50 validation and 100 test scans
+      annotated exhaustively by board-certified radiologists, ranked on a board now archived and
+      frozen with seven rows.
+    breaking: true
+    superseded_by: '2026'
+    frozen: true
+    sources:
+      - src-arxiv-2507-22030-v2
+      - src-rexgroundingct-v1-leaderboard
+  - version: '2026'
+    label: The MICCAI 2026 challenge's 300-scan test set, kept by the open leaderboard
+    version_kind: edition
+    released: 2026-06-14
+    items: 300
+    changes: The 100 original test scans plus 200 new ones and the 50 original validation scans plus
+      150 new ones (released 2026-06-13), annotated under the same exhaustive protocol by a further
+      group; the training set is unchanged. Registration and submission opened on 2026-06-14 and the
+      challenge closed on 2026-09-14; the same set backs the open board.
+    breaking: true
+    supersedes_version: v1
+    frozen: true
+    sources:
+      - src-arxiv-2611-23862-v1
+      - src-rexgroundingct-challenge
+      - src-rexgroundingct-leaderboard
+
+lineage:
+  role: root
+lineage_note: No lineage edge. The scans and reports are CT-RATE's, which has no entry. The board is
+  hosted on the ReXrank platform and run by the lab behind rexrank, but the task, the data and the
+  modality differ (report generation from chest X-ray there), so 04 S4 gives no edge.
+
+history:
+  - date: 2026-06-14
+    event: channel-opened
+    field: execution.submission_channel
+    to: the ReXGroundingCT leaderboard's registration and upload form (challenge development phase)
+    source: src-arxiv-2611-23862-v1
+    quote: Registration and submission opened on 14 June 2026
+    note: The v1 board had taken entries before this; it is archived and closed.
+
+tags:
+  - chest-ct
+  - text-guided-segmentation
+  - visual-grounding
+  - radiology-reports
+  - challenge
+  - leaderboard
+
+# --- Curation --------------------------------------------------------------------------------
+
+curation:
+  added_by: agent (P1-S12 sweep follow-up)
+  added_on: 2026-11-28
+  last_verified: 2026-11-28
+  verification_status: ai-drafted-unverified
+  sources:
+    - src-arxiv-2507-22030-v2
+    - src-arxiv-2507-22030
+    - src-arxiv-2611-23862-v1
+    - src-arxiv-2611-23862
+    - src-rexgroundingct-leaderboard
+    - src-rexgroundingct-challenge
+    - src-rexgroundingct-v1-leaderboard
+    - src-hf-api-rexgroundingct
+    - src-github-api-rexrank-board-commits
+  sources_note: >
+    The two papers' PDFs and abstract pages (DOIs, not archived), read as text with windows that keep
+    the author blocks, contact lines, organisers' names and cited authors' names out. The open board and
+    the challenge archive are withheld from archiving because they name the organisers and link an organiser's
+    e-mail address; the v1 board names no one and is pending. Hugging Face's API record is withheld because
+    its id carries the lab account, and GitHub's commit list because it names the commit authors. The
+    submission guideline page (rexrank.ai/explore/submission_guideline_ct.html) was read and not cited.
+    The dataset card, the evaluation scripts and the board's Firestore rows were not read: the first two
+    sit behind the gate, and the rows load only with the key the page ships.
+  confidence: medium
+  review_checks:
+    - check: The open board's rows load only from a Firestore backend through the web configuration
+        the page ships, which was not used, so no post-challenge row was read; lifecycle and
+        learned-entrant evidence rest on the challenge archive and the papers. Re-read the board in
+        a browser by hand, and re-check by 2027-03 whether entries keep arriving and whether a 2027
+        round is announced.
+      field: activity
+      source: src-rexgroundingct-leaderboard
+      quote: Loading leaderboard
+    - check: The board became the post-challenge leaderboard on 2026-09-28 and has listed the
+        official final entries with post-challenge submissions since 2026-10-03, so the challenge
+        archive's 53 final rows should reappear on it. That could not be confirmed without the rows.
+      field: learned_entrant_evidence
+      source: src-github-api-rexrank-board-commits
+      quote: Leaderboard lists each team's official final entry plus post-challenge submissions.
+    - check: The test set grew from 100 to 300 scans and is modelled as two editions (v1 and 2026),
+        since new items were added under the same task and the boards are not comparable. The 300
+        contain the original 100, so a revision would also be arguable; the challenge paper reports
+        the winner on the original 100 scans as well.
+      field: versions
+      source: src-arxiv-2611-23862-v1
+      quote: The challenge validation set contains the 50 original validation scans plus 150 new
+        scans, and the challenge test set contains the 100 original test scans plus 200 new scans.
+    - check: Hugging Face's file list holds dataset_v1_corrected.json, dataset_v2.json,
+        MICCAI_challenge_dataset.json, MLHC_dataset_version.json and a segmentations_v1_corrected
+        folder, and the record changed on 2026-11-23. Corrected v1 masks would be an undated
+        revision that refresh versioned-releases does not account for; the dataset card, behind the
+        gate, was not read.
+      field: data.refresh
+      source: src-hf-api-rexgroundingct
+      quote: '"rfilename":"dataset_v1_corrected.json"'
+    - check: single-evaluator-private-test-set is set because one lab holds the test masks and runs
+        every score, although the test scans themselves are public. If the flag is read as needing
+        the items, not only the labels, to be private, drop it.
+      field: governance.independence_flags
+      source: src-arxiv-2611-23862-v1
+      quote: who were not eligible to participate
+    - check: maintainer-competes-on-own-benchmark is not set. The v1 board's SAT-FT row (listed
+        under Shanghai Jiao Tong University, SAT's developer) is the fine-tune the dataset paper
+        reports as its own result; whether that makes it a maintainer entry, and whether the lab has
+        entered the open board since, could not be checked.
+      field: governance.independence_flags
+      source: src-arxiv-2507-22030-v2
+      quote: We also show that fine-tuning on ReXGroundingCT
+    - check: noise-ceiling rests on the two radiologist groups' agreement on 50 scans, which the
+        winner's Dice exceeds and its instance F1 does not. expert-average would apply if the second
+        group's masks are read as experts doing the task and scored like a system.
+      field: data.ceiling_anchor_type
+      source: src-arxiv-2611-23862-v1
+      quote: Top methods thus match radiologist agreement in Dice
+    - check: The secondary domain multimodal/visual-grounding is chosen because the sentence must be
+        bound to one of several similar regions. vision/segmentation, recorded by kits and brats, is
+        rejected because no category label set is scored; a reviewer may still want it.
+      field: domain
+      source: src-arxiv-2611-23862-v1
+      quote: a model must read a sentence that specifies the target by size, laterality, lobe or
+        segment and morphology, and decide which of several similar lesions it refers to
+    - check: The challenge's Main and Overall tracks are recorded as an eligibility_track condition,
+        not as subsets, because the paper reports one ranking (every top team entered the Main
+        track) and the open board shows no track column.
+      field: comparability
+      source: src-arxiv-2611-23862-v1
+      quote: All six best-performing teams submitted to the Main track, so the two tracks produced
+        the same winners, and we report a single ranking.
+    - check: Counts disagree in two places. The archive page lists 766 challenge submissions and 53
+        final entries, the paper 760 submissions from 48 teams after merging duplicate
+        registrations; and the Hugging Face description and the dataset paper still give 50
+        validation and 100 test scans.
+      field: data.size
+      source: src-rexgroundingct-challenge
+      quote: Entries marked Final are the 53 official final entries, one per team
+    - check: The challenge paper and the board say every validation and test mask is a
+        board-certified radiologist's, but the paper also says the 350 scans added for the challenge
+        were annotated by an additional group of annotators, without saying they are radiologists.
+        Which holds decides how far the 2026 test set's reference standard matches v1's.
+      field: ground_truth_source
+      source: src-arxiv-2611-23862-v1
+      quote: The original 150 validation and test scans were annotated by four board-certified
+        radiologists, and the 350 scans added for the challenge by an additional group of annotators
+        under the same protocol.
+    - check: data.access is train-open-test-held-out because the test scans are distributed through
+        CT-RATE and only the masks are withheld. The dataset paper calls the 100-scan v1 set a
+        private test set; if its scans were not distributed then, v1 was private-test-server.
+      field: data.access
+      source: src-arxiv-2507-22030
+      quote: The dataset includes a public validation set of 50 cases and a private test set of 100
+        cases, both annotated by board-certified radiologists.
+  personal_data_excluded:
+    - source: src-rexgroundingct-leaderboard
+      what: The six organisers' names and affiliations, the contact organiser's name and the e-mail
+        address in the page's mailto link.
+    - source: src-rexgroundingct-challenge
+      what: The six organisers' names, the contact organiser's name and the e-mail address in the
+        page's mailto link, and the citation blocks' author names.
+    - source: src-arxiv-2507-22030
+      what: The author line and the submitter's name.
+    - source: src-arxiv-2507-22030-v2
+      what: The title page's author names and contact e-mail address, the acknowledgements' names
+        and cited authors' names, and the lab account in the dataset link.
+    - source: src-arxiv-2611-23862
+      what: The author line and the submitter's name.
+    - source: src-arxiv-2611-23862-v1
+      what: The author line, the corresponding author's e-mail address, the organisers' names in
+        Appendix A, the author-contributions and conflict-of-interest paragraphs, cited authors'
+        names and the lab account in the dataset links.
+    - source: src-hf-api-rexgroundingct
+      what: The owning lab account in the record's id and author fields.
+    - source: src-github-api-rexrank-board-commits
+      what: The commit authors' names, e-mail addresses and accounts, and the lab account in every
+        URL.
