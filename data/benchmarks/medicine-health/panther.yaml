@@ -1,0 +1,611 @@
+# data/benchmarks/medicine-health/panther.yaml
+#
+# P1-S12 sweep follow-up: a new entry from the 2026-11-16 medicine-health sweep's new-candidate finding.
+# Filled from eight pages of panther.grand-challenge.org, scripts and styles stripped (Overview & Goals, Dataset,
+# Tasks & Evaluation, Phases & Rules, Timeline, Challenge Outcomes, Algorithm Submissions and Statistics), all
+# withheld from archiving because each page's citation line names the report's first author and the site's "Email
+# organizers" link carries an organiser's personal e-mail address; Zenodo's record of the public training data
+# (15192302); the DIAGNijmegen/PANTHER_baseline README at main's head commit 0642932 (2025-04-15); Europe PMC's record
+# of the challenge report (Medical Image Analysis 113, 104186, 2026; doi 10.1016/j.media.2026.104186), for its
+# abstract; and the abstract page of arXiv 2610.41063 (October 2026), a paper that evaluates on the PANTHER data. The
+# report itself is on ScienceDirect, whose robots.txt disallows Anthropic's agents, and was not opened. The leaderboard
+# rows (participants' user names) and Grand Challenge's API, which its robots.txt disallows, were not read. Every quote
+# below is checked by the quote-substring validator against those Sources' committed extracts.
+
+id: panther
+name: PANTHER
+aliases:
+  - PANTHER Challenge
+  - Pancreatic Tumor Segmentation in Therapeutic and Diagnostic MRI
+tagline: Pancreatic tumour segmentation on diagnostic and MR-Linac MRI, two tasks of hidden-cohort
+  container submissions.
+description: >
+  A MICCAI 2025 challenge on Grand Challenge, organised by Radboud University Medical Center and Odense
+  University Hospital, and the first public benchmark for pancreatic tumour segmentation on MRI. Task
+  1 segments pancreatic ductal adenocarcinoma on T1-weighted contrast-enhanced arterial-phase diagnostic
+  MRI from Radboud (92 annotated training cases, with 367 unannotated scans of other sequences for self-supervised
+  use); Task 2 segments the tumour (the gross tumour volume) on T2-weighted MR-Linac images from Odense's
+  Elekta Unity system (50 training cases), a few-shot problem with an inference-time limit. Each task
+  has a small development set (5 and 4 cases) scored on a live board and a 30-case hidden testing cohort
+  that never leaves the organisers. Entrants submit Docker containers that run offline on the platform
+  and output a binary tumour mask; each is scored by tumour Dice, 5 mm surface Dice, mean average surface
+  distance, HD95 and the RMSE of tumour volume, and ranked by the average of its per-metric ranks. The
+  open development phase ran from May to August 2025 (up to 10 submissions a team), the closed testing
+  phase from July to August 2025 (one per team, with a technical report), and results were announced on
+  2025-09-09; a post-challenge testing phase has been open since. The report counts 285 registered participants
+  and 12 and 9 final submissions; top Task 1 methods came close to inter-reader agreement, while Task
+  2 stayed lower, with some complete localisation failures. The training data is on Zenodo under CC BY-NC
+  4.0, now behind an access request. The organisers' baseline placed third in Task 2's outcomes.
+self_description:
+  source: src-gc-panther-home
+  quote: PANTHER is the first grand challenge dedicated to pancreatic tumor segmentation on MRI,
+    addressing both diagnostic and treatment planning needs.
+paper:
+  title: 'PANTHER Challenge Report: Cross-Domain Pancreatic Tumor Segmentation in Magnetic Resonance Imaging'
+  doi: 10.1016/j.media.2026.104186
+  source: src-europepmc-42349241
+paper_note: Read through Europe PMC's record (title, venue, dates, licence and abstract); the
+  article on ScienceDirect was not opened, because that host's robots.txt disallows Anthropic's
+  agents.
+released: 2025-04-15
+released_note: The training data and labels and the GitHub repository were released on this date;
+  the open development phase opened on 2025-05-01 and the closed testing phase on 2025-07-15.
+released_source: src-gc-panther-timeline
+released_quote: 'Training Dataset & Labels Release: April 15th, 2025'
+release_venue: MICCAI 2025 (a half-day challenge event, 23-27 September 2025); the report in Medical
+  Image Analysis 113, 104186 (2026)
+release_venue_source: src-europepmc-42349241
+release_venue_quote: '"pageInfo":"104186"'
+
+# --- Taxonomy --------------------------------------------------------------------------------
+
+domain:
+  primary: medicine-health/medical-imaging-segmentation
+  secondary:
+    - vision/segmentation
+domain_basis:
+  reason: Both tasks delineate the pancreatic tumour in MRI as a binary mask against expert
+    annotations, scored by Dice, surface Dice and boundary distances, which the leaf's inclusion
+    test takes whatever the metric. The mask segmentation behind it is recorded as the secondary, as
+    for kits.
+  source: src-gc-panther-dataset
+  quote: the final expected output for both tasks is a binary tumor segmentation mask (0 =
+    background, 1 = tumor)
+domain_considered_and_rejected:
+  - term: medicine-health/treatment-planning
+    reason: Task 2's contours serve adaptive radiotherapy on an MR-Linac, but the system delineates
+      the tumour; it does not produce a treatment or care plan, which the leaf defines.
+  - term: medicine-health/medical-imaging-diagnostic
+    reason: Nothing is scored as a finding's location or a label; the tumour is scored as a mask.
+  - term: vision/medical-imaging-cv
+    reason: The targets are clinically defined tumours against expert annotations and the claim is
+      clinical (staging, planning and MR-Linac radiotherapy), which the term's exclusion test sends
+      to medicine-health.
+capability:
+  - perception
+capability_basis:
+  perception:
+    reason: Every output is a tumour mask read from an MRI volume.
+    source: src-gc-panther-dataset
+    quote: the final expected output for both tasks is a binary tumor segmentation mask (0 =
+      background, 1 = tumor)
+capability_considered_and_rejected:
+  - term: sample-efficiency
+    reason: Task 2 is framed as few-shot (50 training cases), but no budget is enforced; teams may
+      use Task 1's data and other public data, and the score does not vary with the amount used.
+    source: src-gc-panther-phases-rules
+    quote: Teams may use aditional publicly available data.
+  - term: transfer-learning
+    reason: Task 2 invites pretraining on Task 1's diagnostic MRI, but it is optional, the task and
+      label (the tumour) are the same, and no transfer is reported as a score of its own.
+    source: src-gc-panther-tasks-evaluation
+    quote: Participants may use the diagnostic MRI dataset from Task 1 for pretraining or domain
+      adaptation, but this is not mandatory.
+  - term: distribution-shift-generalization
+    reason: Each task is trained and tested on its own sequence and centre; no score is reported on
+      inputs from a distribution the model was not trained on.
+
+evaluation_method:
+  - domain-metric
+  - statistical-fit
+  - composite
+  - entrant-relative-ranking
+evaluation_method_basis:
+  reason: Tumour Dice, 5 mm surface Dice, MASD and HD95 are segmentation metrics (domain-metric) and
+    the RMSE of tumour volume a goodness-of-fit statistic (statistical-fit); each metric is averaged
+    over the test cases, teams are ranked per metric, and the ranks are averaged into one ranking
+    (composite), which depends on the other entrants (entrant-relative-ranking).
+  source: src-gc-panther-tasks-evaluation
+  quote: Teams receive a ranking for each metric, and their overall ranking is determined by
+    averaging these positions.
+designed_for_subjects:
+  - domain-specialist-model
+designed_for_subjects_basis:
+  reason: The entrants are segmentation networks trained for a task radiology and radiotherapy
+    define, such as the organisers' nnU-Net baselines, which task-specific-supervised-model's
+    exclusion test sends here.
+  source: src-github-panther-baseline-readme
+  quote: This repository contains the baseline algorithms for the PANTHER challenge.
+designed_for_subjects_considered_and_rejected:
+  - term: task-specific-supervised-model
+    reason: The entrants are trained for one task, but a clinical discipline defines it, as for kits
+      and pi-cai.
+as_used:
+  - protocol: The 142 annotated training cases (92 diagnostic, 50 MR-Linac) as a stand-alone
+      dataset, scored by three-fold cross-validation with Dice; nothing is submitted to the platform
+      and the hidden testing cohorts are not used.
+    split: PANTHER public training data, both tasks
+    source: src-arxiv-2610-41063
+    quote: Pancreas and tumor were evaluated by three-fold cross-validation on 142 PANTHER patients
+      (92 diagnostic, 50 MR-Linac)
+    note: Pancreas-MedNeXt (arXiv 2610.41063, October 2026).
+
+lifecycle: active
+lifecycle_basis:
+  reason: The organisers' report was published in 2026, a paper of October 2026 evaluates on the
+    PANTHER data (as_used), and the post-challenge Task 1 phase has taken 12 submissions; Task 2's
+    has taken none.
+  source: src-gc-panther-statistics
+  quote: Total submissions to the Post-challenge Testing Phase Task 1 phase 12
+activity: leaderboard-live-no-round
+activity_basis:
+  reason: The 2025 challenge round has closed and been decided; the post-challenge phases stay open
+    for container submissions, which leaderboard-live-no-round takes over accepting-submissions for
+    a benchmark that ran a round.
+  source: src-gc-panther-timeline
+  quote: 'Submissions Post-challenge Phase Status: Ongoing'
+
+# --- Admissibility (04 S5; 00 S6 A5) ---------------------------------------------------------
+
+learned_entrant_evidence:
+  - system: The organisers' baselines, nnU-Net v2 models (Task 1 pretrained from PANORAMA's baseline
+      weights, with pancreas-mask post-processing; Task 2 trained on pancreas crops after
+      pretraining on Task 1), published as Grand Challenge algorithms
+    source: src-github-panther-baseline-readme
+    observed_on: 2026-11-28
+    quote: This repository contains the baseline algorithms for the PANTHER challenge.
+  - system: Pancreas-MedNeXt, a unified MedNeXt model for pancreas, subregion, tumour and
+      organ-at-risk segmentation, evaluated on the PANTHER training cases
+    source: src-arxiv-2610-41063
+    observed_on: 2026-11-28
+    quote: Pancreas and tumor were evaluated by three-fold cross-validation on 142 PANTHER patients
+      (92 diagnostic, 50 MR-Linac)
+evaluation_target: learned-system
+execution_mode: automated
+ground_truth_source: held-out-labels
+ground_truth_source_note: Expert tumour (and pancreas) annotations of the 30 hidden testing cases
+  per task, held by the organisers; the report's multi-reader analysis compares annotators.
+reproducible_by_third_party: false
+reproducible_by_third_party_basis:
+  reason: The hidden testing cohorts, images and labels, never leave the organisers, and scores come
+    only from containers run on the platform.
+  source: src-gc-panther-dataset
+  quote: This dataset remains unseen during development, ensuring a fair and unbiased assessment.
+
+task:
+  exists: true
+  input:
+    - 'Task 1: a T1-weighted contrast-enhanced arterial-phase diagnostic MRI (Radboud, Siemens scanners)'
+    - 'Task 2: a T2-weighted MR-Linac MRI acquired during a radiotherapy session (Odense, Elekta Unity)'
+    - for training, 92 annotated and 367 unannotated diagnostic scans (Task 1) and 50 annotated
+      MR-Linac scans (Task 2), with pancreas and tumour labels, and any declared public data
+  output: A binary tumour mask of the input's dimensions (0 background, 1 tumour), produced by a
+    Docker container run offline on the platform; Task 2 also has a maximum inference time.
+  scoring: Per test case, tumour Dice, 5 mm surface Dice, mean average surface distance, HD95 and
+    the error in tumour volume; each averaged over the cohort (RMSE for the volume), teams ranked
+    per metric, and the ranks averaged per task. The best average rank wins.
+  tests_hidden_from_system: true
+  source: src-gc-panther-tasks-evaluation
+  quote: 'Dice Similarity Coefficient (DSC): Measures the spatial overlap between predicted and ground
+    truth segmentations for both the pancreas and tumor.'
+
+# --- Data ------------------------------------------------------------------------------------
+
+data:
+  access: private-test-server
+  access_note: The development (5 and 4 cases) and hidden testing (30 and 30) cohorts are never
+    released; containers are scored on them on the platform. The public training data went out on
+    Zenodo under CC BY-NC 4.0 in April 2025; the record now restricts its files to approved requests
+    for non-commercial research (see history).
+  access_basis:
+    reason: The evaluation images and labels stay with the organisers, and a score comes only from a
+      container they run on them.
+    source: src-gc-panther-algorithm-submissions
+    quote: Algorithm submissions for both the Open Development Phase and Closed Testing Phase of the
+      PANTHER challenge must be provided as inference containers.
+  refresh: static
+  refresh_note: One edition (2025) with fixed development and testing cohorts; the post-challenge
+    phases score against them, and no source read announces a change.
+  data_provenance:
+    - real-world-instrument
+    - expert-authored
+  data_provenance_note: Diagnostic MRI of patients with pathologically confirmed PDAC from Radboud
+    and MR-Linac scans of patients with primary pancreatic tumours from Odense, acquired in clinical
+    care, with expert pancreas and tumour annotations.
+  data_provenance_source: src-europepmc-42349241
+  data_provenance_quote: The dataset includes contrast-enhanced T1-weighted diagnostic MRI and
+    T2-weighted MRI-Linac scans with expert pancreas and tumor annotations
+  contamination_risk: low
+  contamination_risk_note: The development and testing cohorts were never released, and containers
+    run offline on the platform, so no route to the scored images or labels is open.
+  contamination_risk_source: src-gc-panther-algorithm-submissions
+  contamination_risk_quote: your container will not have internet access during execution on
+    grand-challenge.org
+  contamination_evidence: []
+  ceiling_anchor_type: noise-ceiling
+  ceiling_anchor_type_note: The report reads Task 1's top methods against the agreement between
+    readers' annotations; its figures were not read (only the abstract), and no anchor is stated for
+    Task 2. The ranking itself is pool-relative, so the anchor applies to the per-metric scores.
+  ceiling_anchor_type_source: src-europepmc-42349241
+  ceiling_anchor_type_quote: On diagnostic MRI, top methods achieved performance close to
+    inter-reader agreement.
+  dataset_licence: CC-BY-NC-4.0
+  dataset_licence_note: The licence of the public training data (Zenodo and the dataset page); the
+    files are now released only on request, with terms that forbid re-identification and
+    redistribution. The evaluation cohorts are not released.
+  dataset_licence_source: src-zenodo-panther
+  dataset_licence_quote: Creative Commons Attribution Non Commercial 4.0 International
+  size:
+    - count: 30
+      unit: hidden testing cases
+      subset: 'Task 1: diagnostic MRI'
+      source: src-gc-panther-dataset
+      quote: 'Public Training Dataset : 92 annotated cases (T1-weighted contrast-enhanced arterial phase)
+        367 unannotated cases (various phases, with/without contrast, DWI). Development Dataset: 5 cases
+        Hidden Testing Cohort: 30 cases'
+    - count: 30
+      unit: hidden testing cases
+      subset: 'Task 2: MR-Linac MRI'
+      source: src-gc-panther-dataset
+      quote: 'Public Training Dataset: 50 cases (T2 weighted MR-Linac image acquired during a radiotherapy
+        session) Development Dataset: 4 cases Hidden Testing Cohort: 30 cases'
+    - count: 509
+      unit: anonymised MR images in the public training data (459 diagnostic, 50 MR-Linac)
+      subset: public training data
+      source: src-zenodo-panther
+      quote: This dataset represents the PANTHER Challenge Training Dataset, comprising 509
+        anonymized MR images.
+    - count: 573
+      unit: MRIs in the whole dataset (489 diagnostic from Radboud, 84 MR-Linac from Odense)
+      subset: all splits
+      source: src-gc-panther-dataset
+      quote: The PANTHER challenge dataset consists of a total of 489 diagnostic pancreas MRIs from
+        Radboud University Medical Center (RUMC) in The Netherlands and 84 MR-linac images from
+        Odense University Hospital (OUH) in Denmark.
+  size_note: 92 of Task 1's training scans are annotated; the 367 others are unannotated scans of
+    other sequences. The development sets hold 5 and 4 cases.
+  submission_limit:
+    max_submissions: 1
+    period_days: 0
+    per: team and task, in the Closed Testing Phase
+    source: src-gc-panther-algorithm-submissions
+  submission_limit_note: The Open Development Phase allowed up to 10 submissions a team; the
+    post-challenge phases' limits were not read.
+  submission_limit_source: src-gc-panther-algorithm-submissions
+  submission_limit_quote: 'One Submission per Team: Only one submission is permitted per team.'
+
+# --- Governance ------------------------------------------------------------------------------
+
+governance:
+  maintainer: The PANTHER organisers at Radboud University Medical Center and Odense University
+    Hospital, with the baseline code under the Diagnostic Image Analysis Group's GitHub organisation
+  maintainer_basis:
+    reason: The rules name the two organising centres; the baselines and the evaluation script sit
+      in the DIAGNijmegen organisation (GitHub's API names it the Diagnostic Image Analysis Group),
+      and the Grand Challenge site and the Zenodo record are the organisers' own.
+    source: src-gc-panther-phases-rules
+    quote: Members of sponsoring or organizing centers (Radboud University Medical Center, Odense
+      University Hospital) may participate in the challenge but are not eligible for prizes or the
+      final ranking in the testing phase.
+  maintainer_type: academic-lab
+  maintainer_type_note: Radboud University Medical Center, whose group holds the site, the
+    repository and the data record, is a university medical centre; Odense University Hospital
+    co-organises. conference-workshop was considered, but PANTHER is one edition, not a series run
+    by a re-forming committee.
+  submission_process:
+    - containerized-algorithm-submission
+    - publication-gated
+  submission_process_note: Teams upload a Docker container per task, which the platform runs offline
+    on the development and hidden testing cohorts; entering the closed testing phase required a
+    technical report form (a 2-3 page arXiv report or the form itself), and top teams had to release
+    their code within 14 days of the results.
+  submission_process_source: src-gc-panther-phases-rules
+  submission_process_quote: Every team must complete the technical report form provided by the
+    organizers to participate in the Testing Phase.
+  independence_flags:
+    - flag: single-evaluator-private-test-set
+      source: src-gc-panther-dataset
+      quote: This dataset remains unseen during development, ensuring a fair and unbiased
+        assessment.
+    - flag: maintainer-competes-on-own-benchmark
+      source: src-gc-panther-outcomes
+      quote: 3rd Baseline GitHub repository Baseline
+  independence_flags_note: The organisers hold both testing cohorts and run every container. Task
+    2's outcomes table places "Baseline" third, and that row links the organisers'
+    DIAGNijmegen/PANTHER_baseline repository and its nnunetdefault algorithm, the Task 2 baseline
+    the README names; the rules let members of the organising centres take part but bar them from
+    prizes and the final ranking (see review_checks). The report's grant is from Elekta AB, whose
+    Unity MR-Linac acquired the Task 2 images; Elekta's systems are not what is ranked, so
+    funded-by-evaluated-party is not set. Who paid the cash prizes (500, 300 and 200 euros a task)
+    is not stated.
+  independence_assessed: true
+  funding:
+    source: src-europepmc-42349241
+    quote: '"agency":"Elekta AB","grantId":"RUMC2022DL"'
+  participation:
+    source: src-europepmc-42349241
+    quote: The challenge attracted 285 registered participants, with 12 and 9 final submissions for
+      Tasks 1 and 2, respectively.
+  participation_note: The platform now counts 337 participants (2026-11-28), with 18 and 13
+    submissions to the closed testing phases, which include more than the final entries.
+  known_limitation:
+    source: src-europepmc-42349241
+    quote: Multi-reader analysis suggested that models often reproduced the contouring style of the
+      training annotator
+  known_limitation_note: The report also finds Task 2 performance lower and more heterogeneous, with
+    complete localisation failures, and each hidden cohort holds 30 cases.
+
+# --- Execution -------------------------------------------------------------------------------
+
+execution:
+  compute_tier: provided-allocation
+  compute_tier_basis:
+    reason: The official scores come from the platform running each entrant's container on the
+      hidden cohorts, on compute Grand Challenge supplies; training is the entrant's own.
+    source: src-gc-panther-algorithm-submissions
+    quote: your container will not have internet access during execution on grand-challenge.org
+  reproducibility_tier: not-independently-reproducible
+  reproducibility_tier_basis:
+    reason: The development and testing cohorts are held by the organisers and scored only on the
+      platform.
+    source: src-gc-panther-dataset
+    quote: 'Please note: The Development Dataset is not publicly released.'
+  reproducibility_blockers:
+    - private-test-set
+  harness_availability: official-harness
+  harness: "DIAGNijmegen/PANTHER_baseline: the evaluation script (Evaluation/evaluate_local.py) for the
+    challenge's metrics, the two baseline algorithms and the container templates"
+  harness_note: The Tasks & Evaluation page links the script for computing PANTHER's metrics
+    locally; the script itself and its version were not read, and the official scores need the
+    hidden cohorts.
+  harness_source: src-gc-panther-tasks-evaluation
+  harness_quote: please run the evaluation script available here.
+  code_licence: null
+  code_licence_note: GitHub's licence metadata for DIAGNijmegen/PANTHER_baseline reports Apache-2.0
+    (read 2026-11-28), but the README states no licence and the licence file was not read.
+  runnable_via:
+    - custom
+  runnable_via_note: The baseline containers and the evaluation script run on any labelled split,
+    such as cross-validation folds of the training data; the official scores need the platform.
+  maintainer_rerun_policy: unstated
+
+comparability:
+  # Beyond the profile: which task and which phase (the development cohort, the 2025 closed testing cohort or the
+  # post-challenge phase on the same cohort) a number comes from, and what the model was trained on (the PANTHER
+  # training data alone, with the unannotated scans or Task 1's data, or declared external data).
+  material_extra:
+    - subset_used
+    - training_data_policy
+
+aggregation_policy: official-aggregate
+aggregation_policy_basis:
+  reason: Within each task the five metrics are combined into one ranking by averaging per-metric
+    ranks; the two tasks are ranked and awarded separately.
+  source: src-gc-panther-outcomes
+  quote: aggregated into a single ranking score
+
+liveness:
+  repo_last_commit: 2025-04-15
+  reproduction_script_present: true
+  last_checked: 2026-11-28
+
+homepage: https://panther.grand-challenge.org/
+repository: https://github.com/DIAGNijmegen/PANTHER_baseline
+dataset_url: https://doi.org/10.5281/zenodo.15192302
+leaderboard_url:
+  https://panther.grand-challenge.org/evaluation/post-challenge-testing-phase-task-1/leaderboard/
+leaderboard_url_note: The Task 1 post-challenge board; the site has six (open development, closed
+  testing and post-challenge, for each task). Their rows load by script and show participants' user
+  names, and were not read.
+
+versions:
+  - version: '2025'
+    label: The 2025 edition (MICCAI 2025)
+    version_kind: edition
+    released: 2025-04-15
+    items: 60
+    changes: The first and so far only edition. Training data released 2025-04-15; open development
+      phase 2025-05-01 to 2025-08-31, closed testing phase 2025-07-15 to 2025-08-31 on 30 hidden
+      cases per task; results announced 2025-09-09 and presented at MICCAI 2025; post-challenge
+      phases open since. The report appeared in Medical Image Analysis in 2026.
+    breaking: true
+    frozen: true
+    sources:
+      - src-gc-panther-timeline
+      - src-gc-panther-dataset
+      - src-gc-panther-outcomes
+      - src-europepmc-42349241
+
+subsets:
+  - id: panther#task-1
+    label: 'Task 1: pancreatic tumour segmentation on diagnostic MRI (T1-weighted contrast-enhanced arterial
+      phase)'
+    items: 30
+    evidence:
+      - source: src-gc-panther-dataset
+        quote: 'Public Training Dataset : 92 annotated cases (T1-weighted contrast-enhanced arterial phase)
+          367 unannotated cases (various phases, with/without contrast, DWI). Development Dataset: 5 cases
+          Hidden Testing Cohort: 30 cases'
+      - source: src-gc-panther-home
+        quote: Participants will have access to 92 annotated images for supervised learning.
+    notes: Radboud cases with pathologically confirmed PDAC, Siemens scanners. Its post-challenge
+      phase has taken 12 submissions.
+  - id: panther#task-2
+    label: 'Task 2: pancreatic tumour segmentation on MR-Linac MRI (T2-weighted)'
+    items: 30
+    evidence:
+      - source: src-gc-panther-dataset
+        quote: 'Public Training Dataset: 50 cases (T2 weighted MR-Linac image acquired during a radiotherapy
+          session) Development Dataset: 4 cases Hidden Testing Cohort: 30 cases'
+      - source: src-gc-panther-tasks-evaluation
+        quote: Models must deliver real-time predictions during treatment, and a maximum inference
+          time (T_max) will be considered for evaluation.
+      - source: src-gc-panther-dataset
+        quote: All OUH cases were acquired using the Elekta Unity MR-Linac system (Philips Marlin
+          scanner).
+    notes: Odense cases of primary pancreatic tumours imaged during MR-Linac radiotherapy. Its
+      post-challenge phase has taken no submissions.
+
+lineage:
+  role: root
+lineage_note: No lineage edge. The page's meta description tells users of resources associated with
+  the PANORAMA challenge (CT-based pancreatic cancer detection, run by the same Radboud group) to
+  cite an article, apparently a leftover from that challenge's page, while every page body asks
+  users to cite the PANTHER report. The only tie in the sources read is the Task 1 baseline,
+  pretrained from PANORAMA's baseline weights. PANTHER has its own data (MRI, not CT), task
+  (segmentation, not detection), cohorts and report, so by 04 S4 it is neither an edition nor a
+  derivative of PANORAMA, which has no entry.
+lineage_source: src-github-panther-baseline-readme
+lineage_quote: The model was trained using pretrained weights from the baseline of the [PANORAMA
+  challenge](https://panorama.grand-challenge.org/)
+
+history:
+  - date: null
+    event: access-changed
+    field: data.access
+    from: The public training data on Zenodo, downloadable under CC BY-NC 4.0 (the dataset page)
+    to: The record's files restricted to approved requests for non-commercial research
+    source: src-zenodo-panther
+    quote: Access to the dataset files is restricted. Researchers may request access through Zenodo
+      for non-commercial research use.
+    note: Undated; the record was last modified on 2026-09-10, and the challenge's dataset page
+      still describes the data as available to all participants and researchers. The field's value,
+      which the hidden cohorts decide, does not change.
+
+tags:
+  - pancreatic-cancer
+  - mri
+  - mr-linac
+  - radiotherapy
+  - tumour-segmentation
+  - miccai-2025
+  - challenge
+
+# --- Curation --------------------------------------------------------------------------------
+
+curation:
+  added_by: agent (P1-S12 sweep follow-up)
+  added_on: 2026-11-28
+  last_verified: 2026-11-28
+  verification_status: ai-drafted-unverified
+  sources:
+    - src-gc-panther-home
+    - src-gc-panther-dataset
+    - src-gc-panther-tasks-evaluation
+    - src-gc-panther-phases-rules
+    - src-gc-panther-timeline
+    - src-gc-panther-outcomes
+    - src-gc-panther-algorithm-submissions
+    - src-gc-panther-statistics
+    - src-zenodo-panther
+    - src-github-panther-baseline-readme
+    - src-europepmc-42349241
+    - src-arxiv-2610-41063
+  sources_note: >
+    Eight pages of the challenge site with scripts and styles stripped, withheld from archiving because
+    each page's citation line names the report's first author and the navigation's "Email organizers"
+    link carries an organiser's personal e-mail address (the outcomes page also lists a team named after
+    a person). Zenodo's record of the training data (a DOI). The baseline README at 0642932, withheld
+    because its reference list names cited authors and it links a tool under a personal account. Europe
+    PMC's record of the report (a DOI) for the abstract, venue, licence and grant; the report on ScienceDirect
+    was not opened (robots.txt disallows ClaudeBot, Claude-Web and anthropic-ai), and Crossref's record
+    was read and not cited. The abstract page of arXiv 2610.41063 (a DOI) as evidence of current use.
+    The Announcements and MICCAI 2025 Workshop pages were read and not cited; the latter names speakers
+    and team members.
+  confidence: medium
+  review_checks:
+    - check: PANTHER is drafted as a benchmark of its own, not a PANORAMA follow-on. The sweep's
+        lead quoted the listing's PANORAMA citation request, which is the page's meta description
+        and contradicts the page body, which cites the PANTHER report (10.1016/j.media.2026.104186,
+        Europe PMC confirms the title). The only PANORAMA tie read is the Task 1 baseline's
+        pretrained weights; 04 S4 gives no lineage edge (see lineage_note).
+      field: lineage
+      source: src-europepmc-42349241
+      quote: The Pancreatic Tumor Segmentation in Therapeutic and Diagnostic MRI (PANTHER) challenge
+        addresses this gap by benchmarking automatic pancreatic tumor segmentation on MRI.
+    - check: maintainer-competes-on-own-benchmark rests on Task 2's outcomes table placing
+        "Baseline" third, with the row's links (an HTML attribute, not in the quoted text) going to
+        the organisers' DIAGNijmegen/PANTHER_baseline repository and the nnunetdefault algorithm the
+        README names as the Task 2 baseline. The rules bar organisers from the final ranking, so a
+        reviewer may read the row as a reference rather than an entry; pi-cai set the flag on its
+        ranked baselines.
+      field: governance.independence_flags
+      source: src-github-panther-baseline-readme
+      quote: accessed via [this link](https://grand-challenge.org/algorithms/nnunetdefault/)
+    - check: The report was read only as its Europe PMC abstract; its figures, the multi-reader
+        analysis, the per-metric results and the final standings were not read, because
+        ScienceDirect's robots.txt disallows Anthropic's agents. noise-ceiling, the participation
+        counts and the known limitation rest on the abstract.
+      field: data.ceiling_anchor_type
+      source: src-europepmc-42349241
+      quote: On diagnostic MRI, top methods achieved performance close to inter-reader agreement.
+    - check: The training data's access changed from an open Zenodo download (the dataset page still
+        says so) to restricted files released on request; the change is undated (the record was last
+        modified on 2026-09-10). Re-check the dataset page and the record, and whether the
+        post-challenge phases still take new teams.
+      field: history
+      source: src-gc-panther-dataset
+      quote: All data is fully anonymized and made available under a non-commercial CC BY-NC4.0
+        license.
+    - check: activity is leaderboard-live-no-round on the timeline's post-challenge status. The
+        sweep's listing (from the disallowed API, not a Source) gave an end date of 2027-04-13 for
+        submissions; re-check after that date whether the post-challenge phases close, which would
+        make it closed.
+      field: activity
+      source: src-gc-panther-timeline
+      quote: 'RE-OPENED FOR POST-CHALLENGE submissions (previous: May 1st - August 31st, 2025)'
+    - check: The headline ranking is a pool-relative average of per-metric ranks, so no single
+        number orders entrants and no Metric record is made; a claim should report the five metric
+        values. Whether the post-challenge boards rank the same way was not read.
+      field: aggregation_policy
+      source: src-gc-panther-tasks-evaluation
+      quote: Teams receive a ranking for each metric, and their overall ranking is determined by
+        averaging these positions.
+    - check: The report's only listed grant is from Elekta AB, the maker of the MR-Linac that
+        acquired the Task 2 images. Its systems are not ranked, so funded-by-evaluated-party is not
+        set; a reviewer may judge whether a scanner maker's interest in MR-Linac contouring warrants
+        a note or a flag.
+      field: governance.independence_flags
+      source: src-europepmc-42349241
+      quote: '"agency":"Elekta AB","grantId":"RUMC2022DL"'
+    - check: code_licence is null although GitHub reports Apache-2.0 for the baseline repository,
+        because the README states none and the licence file (which may carry a copyright line) was
+        not read.
+      field: execution.code_licence
+  personal_data_excluded:
+    - source: src-gc-panther-home
+      what: The citation line naming the report's first author, and the organiser's personal e-mail
+        address in the navigation's mailto link.
+    - source: src-gc-panther-dataset
+      what: The citation line and the organiser's personal e-mail address in the mailto link.
+    - source: src-gc-panther-tasks-evaluation
+      what: The citation line and the organiser's personal e-mail address in the mailto link.
+    - source: src-gc-panther-phases-rules
+      what: The citation line and the organiser's personal e-mail address in the mailto link.
+    - source: src-gc-panther-timeline
+      what: The citation line and the organiser's personal e-mail address in the mailto link.
+    - source: src-gc-panther-outcomes
+      what: The citation line, the organiser's personal e-mail address in the mailto link, and the
+        placed teams' names and repository accounts, one of them a person's name.
+    - source: src-gc-panther-algorithm-submissions
+      what: The citation line and the organiser's personal e-mail address in the mailto link.
+    - source: src-gc-panther-statistics
+      what: The organiser's personal e-mail address in the navigation's mailto link.
+    - source: src-zenodo-panther
+      what: The creators list, their affiliations and the citation lines naming the authors.
+    - source: src-github-panther-baseline-readme
+      what: The reference list's author names and a link to a tool under a personal GitHub account.
+    - source: src-europepmc-42349241
+      what: The author list, affiliations, ORCIDs and the corresponding author's e-mail address.
+    - source: src-arxiv-2610-41063
+      what: The author list and the submitter line.

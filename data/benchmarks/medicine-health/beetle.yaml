@@ -1,0 +1,495 @@
+# data/benchmarks/medicine-health/beetle.yaml
+#
+# P1-S12 sweep follow-up: a new entry from the 2026-11-16 medicine-health sweep's new-candidate finding.
+# Filled from the BEETLE paper, arXiv 2510.02037 read as its v1 PDF (2025-10-02, the only version), and its abstract
+# page; three pages of beetle.grand-challenge.org, scripts and styles stripped: the home page, the Statistics page and
+# the leaderboard page (its column headers; the rows load by script and show participants' user names, and were not
+# read), all withheld from archiving because the site's "Email organizers" link carries an organiser's personal
+# e-mail address (the home page also names the paper's authors); Zenodo's records of the dataset, v1 (16812932) and
+# v2 (22751764); and the DIAGNijmegen/beetle README at master's head commit d5b2d33 (2026-09-21). The submission page
+# needs an account and was not read. Grand Challenge's API, which its robots.txt disallows, was not called. Every
+# quote below is checked by the quote-substring validator against those Sources' committed extracts.
+
+id: beetle
+name: BEETLE
+aliases:
+  - BrEast cancEr hisTopathoLogy sEgmentation
+  - Breast Cancer Histopathology Segmentation
+tagline: Four-class segmentation of breast-cancer H&E regions from three held-out centres, ranked by
+  overall Dice.
+description: >
+  A dataset and standing benchmark from Radboud University Medical Center's Department of Pathology for
+  multiclass semantic segmentation of H&E-stained breast cancer whole-slide images into invasive epithelium,
+  non-invasive epithelium (healthy glands, DCIS, LCIS and similar), necrosis and other tissue. The development
+  set, 587 biopsies and resections from 527 patients from three clinical centres and the public TIGER
+  and TCGA-BRCA sets on seven scanners, is released with dense and sparse annotations made by pathologists,
+  residents and supervised research assistants, partly with model assistance. The benchmark is an external
+  evaluation set from three other centres (Biopticka, UW Medicine and SCDC) on three scanners: 170 densely
+  annotated regions of interest from 54 slides of 54 patients, NST and ILC cases balanced over the molecular
+  subtypes and grades 1 to 3. Its images are on Zenodo under CC BY-NC-SA 4.0; the annotations are sequestered
+  on Grand Challenge. Entrants run their model on the 170 region images (released with surrounding context)
+  and submit predictions, which the platform scores by Dice from confusion matrices pooled over all regions;
+  the leaderboard ranks by overall Dice and also shows Dice per class, per centre and, for invasive epithelium,
+  per subtype. The organisers' nnU-Net-for-pathology ensemble trained on the development set scores 0.87
+  overall. The organisers run it as a long-term benchmark with no deadlines or prizes.
+self_description:
+  source: src-gc-beetle-home
+  quote: we provide the BEETLE benchmark, which includes an independent evaluation set and a public
+    leaderboard
+external_ids:
+  arxiv: '2510.02037'
+paper:
+  title: A multicentric dataset for training and benchmarking breast cancer segmentation in H&E
+    slides
+  arxiv: '2510.02037'
+  version_read: v1
+  source: src-arxiv-2510-02037-v1
+released: 2025-10-02
+released_note: The paper's first and only arXiv version; the Zenodo record (v1) followed on
+  2025-10-04 and v2 on 2026-10-06 (src-zenodo-beetle, src-zenodo-beetle-v2). The GitHub repository
+  was created on 2025-09-04 (GitHub's API, not a quoted Source).
+released_source: src-arxiv-2510-02037
+released_quote: '[Submitted on 2 Oct 2025]'
+release_venue: arXiv preprint (2025)
+release_venue_note: No journal or conference version is named in the sources read.
+
+# --- Taxonomy --------------------------------------------------------------------------------
+
+domain:
+  primary: medicine-health/medical-imaging-segmentation
+  secondary:
+    - vision/segmentation
+domain_basis:
+  reason: Every pixel of the evaluation regions is labelled with one of four clinically defined
+    tissue classes (invasive tumour, non-invasive epithelium, necrosis, other) against annotations
+    made under pathologists' supervision, and scored as masks by Dice, which the leaf's inclusion
+    test takes. The per-pixel labelling behind it is recorded as the secondary, as for conic.
+  source: src-arxiv-2510-02037-v1
+  quote: The annotations cover four segmentation classes, namely invasive epithelium (i.e., invasive
+    tumor), non-invasive epithelium, necrosis, and other.
+domain_considered_and_rejected:
+  - term: vision/medical-imaging-cv
+    reason: The benchmark stresses generalisation across centres and scanners, which this term's
+      inclusion test names, but the targets are clinically defined tissue compartments against a
+      pathology reference and the stated purpose is biomarker quantification in breast cancer, which
+      the term's exclusion test sends to medicine-health.
+  - term: medicine-health/medical-imaging-diagnostic
+    reason: Nothing is scored as a finding's location or a label; every class is scored as a mask.
+capability:
+  - perception
+  - distribution-shift-generalization
+capability_basis:
+  perception:
+    reason: Every output is a per-pixel tissue label read from an H&E region image.
+    source: src-arxiv-2510-02037-v1
+    quote: The annotations cover four segmentation classes, namely invasive epithelium (i.e.,
+      invasive tumor), non-invasive epithelium, necrosis, and other.
+  distribution-shift-generalization:
+    reason: The evaluation set comes from three centres that the development set does not contain,
+      and the board reports Dice per centre as well as overall; the organisers' baseline drops from
+      0.92 in cross-validation to 0.87 on it.
+    source: src-arxiv-2510-02037-v1
+    quote: For the evaluation set, we collected cases from the Biopticka Laboratory Ltd. (Biopticka,
+      Pilsen, Czech Republic), the University of Washington Medical Center (UW Medicine, Seattle,
+      WA, USA), and the IRCCS Sacro Cuore Don Calabria Hospital (SCDC, Verona, Italy).
+capability_considered_and_rejected:
+  - term: transfer-learning
+    reason: The task and its four labels are the same in development and evaluation; only the
+      centres and scanners move, which the precedence rule gives to
+      distribution-shift-generalization.
+
+evaluation_method:
+  - domain-metric
+evaluation_method_basis:
+  reason: The ranking metric and every breakdown are Dice coefficients, which domain-metric names,
+    computed from confusion matrices pooled over all annotated regions.
+  source: src-gc-beetle-home
+  quote: Submissions are ranked based on the overall Dice coefficient.
+evaluation_method_considered_and_rejected:
+  - term: classification-metric
+    reason: Dice on pixel labels can be read as an F1 over pixels, but the taxonomy sends Dice to
+      domain-metric by name.
+designed_for_subjects:
+  - domain-specialist-model
+designed_for_subjects_basis:
+  reason: The entrants are segmentation networks trained for a task computational pathology defines,
+    such as the organisers' nnU-Net-for-pathology ensemble, which task-specific-supervised-model's
+    exclusion test sends here.
+  source: src-arxiv-2510-02037-v1
+  quote: We trained the segmentation model using the nnU-Net-for-pathology framework
+designed_for_subjects_considered_and_rejected:
+  - term: task-specific-supervised-model
+    reason: The entrants are trained for one task, but a clinical discipline defines it, which that
+      term's exclusion test sends to domain-specialist-model, as for conic and midog.
+
+lifecycle: active
+lifecycle_basis:
+  reason: The platform counts 233 participants and 269 submissions by 2026-11-28, far more than the
+    organisers' own baseline; the rows themselves were not read. The maintainers revised the Zenodo
+    record in October 2026.
+  source: src-gc-beetle-statistics
+  quote: Total participants 233
+activity: accepting-submissions
+activity_basis:
+  reason: The organisers run BEETLE as a standing benchmark that has never run in rounds, with no
+    deadline, and the leaderboard takes new submissions.
+  source: src-gc-beetle-home
+  quote: BEETLE is intended as a long-term benchmark rather than a traditional challenge.
+
+# --- Admissibility (04 S5; 00 S6 A5) ---------------------------------------------------------
+
+learned_entrant_evidence:
+  - system: The organisers' baseline, an ensemble of five nnU-Net-for-pathology models trained on
+      the development set (overall Dice 0.87 on the evaluation set)
+    source: src-gc-beetle-home
+    observed_on: 2026-11-28
+    quote: Our baseline algorithm trained on the BEETLE development set achieved an overall Dice
+      coefficient of 0.87
+evaluation_target: learned-system
+execution_mode: automated
+ground_truth_source: held-out-labels
+ground_truth_source_note: Pixel annotations of the 170 regions, made manually or with a nuclei
+  segmentation network and corrected; the author contributions name one of the board-certified
+  pathologists as their annotator. Held on the platform.
+reproducible_by_third_party: false
+reproducible_by_third_party_basis:
+  reason: The evaluation annotations are sequestered and not released, so only the platform can
+    score predictions on them.
+  source: src-arxiv-2510-02037-v1
+  quote: Annotations for the external test set are sequestered on the Grand Challenge platform
+    (https://beetle.grand-challenge.org/) and are not publicly released.
+
+task:
+  exists: true
+  input:
+    - one of the 170 evaluation regions of interest (about 500x500 micrometres, PNG at about 0.5
+      micrometres per pixel, with surrounding context), from 54 H&E whole-slide images
+    - for training, the development set's 587 whole-slide images with dense and sparse four-class
+      annotations (and any other data; the sources read state no restriction)
+  output: A four-class segmentation of each evaluation region, submitted to the platform as
+    instructed on its submission page (not read).
+  scoring: Dice per class (other, non-invasive epithelium, invasive epithelium, necrosis) and
+    overall, from confusion matrices summed over all annotated regions; also per centre (Biopticka,
+    SCDC, UW Medicine) and, for invasive epithelium, per subtype (NST, ILC). Ranked by overall Dice.
+  metric: beetle-overall-dice
+  metric_range:
+    - 0.0
+    - 1.0
+  tests_hidden_from_system: true
+  source: src-arxiv-2510-02037-v1
+  quote: We then aggregated the confusion matrices across all annotated regions and computed the
+    Dice coefficient for each class, reporting results by center, by histological subtype (for
+    invasive epithelium only), and across the full dataset.
+
+# --- Data ------------------------------------------------------------------------------------
+
+data:
+  access: train-open-test-held-out
+  access_note: The development set (images and annotations) and the evaluation images (the 54 slides
+    and the 170 region tiles) are downloadable from Zenodo without an account under CC BY-NC-SA 4.0;
+    the TIGER slides in the development set come separately from AWS Open Data under TIGER's terms.
+    The evaluation annotations stay on Grand Challenge, and submitting needs an account.
+  access_basis:
+    reason: The evaluation inputs are released and their labels withheld, so entrants run their
+      model and submit predictions for the platform to score.
+    source: src-gc-beetle-home
+    quote: The ROI images and WSIs of the evaluation set are publicly available on Zenodo, while the
+      ground truth annotations remain sequestered on this platform to maintain the benchmark's
+      integrity.
+  refresh: static
+  refresh_note: One evaluation set since the 2025 release. Zenodo v2 (2026-10-06) carries the same
+    images, annotations and model files as v1 (identical MD5 checksums) and changes only the
+    metadata table and the description, so it is not recorded as a version.
+  refresh_basis:
+    reason: The images file of the latest record has the same checksum as the first record's.
+    source: src-zenodo-beetle-v2
+    quote: images.zip md5:7bfd8524615fc4914b9998b8bfc80f9e 147.2 GB
+  data_provenance:
+    - real-world-instrument
+    - expert-authored
+  data_provenance_note: H&E slides from clinical archives, scanned in each centre; the annotations
+    were made by pathologists, pathology residents and research assistants under their supervision,
+    in part by correcting the output of an epithelium segmentation network or HoVerNet (see
+    review_checks).
+  data_provenance_source: src-arxiv-2510-02037-v1
+  data_provenance_quote: The external evaluation set was annotated either manually or with
+    assistance from the nuclei segmentation network.
+  contamination_risk: medium
+  contamination_risk_note: The evaluation images have been public on Zenodo since October 2025 and
+    can reach training corpora; their annotations have not been released. Training on the
+    development set is the protocol, and no source read evidences a route to the evaluation labels.
+  contamination_risk_source: src-arxiv-2510-02037-v1
+  contamination_risk_quote: the corresponding annotations are sequestered on the Grand Challenge
+    platform, where submissions are ranked on a public leaderboard
+  contamination_evidence: []
+  ceiling_anchor_type: theoretical-maximum
+  ceiling_anchor_type_note: Dice is bounded at 1; no source read reports inter-annotator agreement
+    on the evaluation regions.
+  dataset_licence: CC-BY-NC-SA-4.0
+  dataset_licence_note: The licence of both Zenodo versions and the README's statement for the data.
+    The TIGER and TCGA-BRCA images keep their own terms. The paper's arXiv licence is also CC
+    BY-NC-SA 4.0.
+  dataset_licence_source: src-zenodo-beetle-v2
+  dataset_licence_quote: Creative Commons Attribution Non Commercial Share Alike 4.0 International
+  size:
+    - count: 170
+      unit: densely annotated regions of interest
+      subset: external evaluation set
+      source: src-arxiv-2510-02037-v1
+      quote: This set includes 170 densely annotated regions of interest (ROIs) from 54 WSIs that
+        capture much of the breast cancer heterogeneity encountered in clinical diagnostics.
+    - count: 54
+      unit: whole-slide images from 54 patients
+      subset: external evaluation set
+      source: src-arxiv-2510-02037-v1
+      quote: of annotated tissue across 587 slides from 527 patients, while the external evaluation
+        set includes a total annotated area of 45 mm2 of tissue across 54 slides from 54 patients
+    - count: 587
+      unit: whole-slide images from 527 patients
+      subset: development set
+      source: src-arxiv-2510-02037-v1
+      quote: of annotated tissue across 587 slides from 527 patients, while the external evaluation
+        set includes a total annotated area of 45 mm2 of tissue across 54 slides from 54 patients
+  size_note: The evaluation regions hold 45 mm2 of annotated tissue and the development set 5,567
+    mm2; each evaluation slide gave up to four regions.
+  submission_limit: null
+  submission_limit_note: The submission page needs an account and was not read, so any limit is
+    unrecorded.
+
+# --- Governance ------------------------------------------------------------------------------
+
+governance:
+  maintainer: The BEETLE organisers at Radboud University Medical Center's Department of Pathology
+    (Computational Pathology Group), with the code under the Diagnostic Image Analysis Group's
+    GitHub organisation
+  maintainer_basis:
+    reason: The paper's code sits in the DIAGNijmegen organisation (GitHub's API names it the
+      Diagnostic Image Analysis Group), the first author's and most authors' affiliation is Radboud
+      University Medical Center's Department of Pathology, and the Zenodo record and the Grand
+      Challenge site are the organisers' own. The affiliation lines are not quoted because they sit
+      inside the author list.
+    source: src-arxiv-2510-02037-v1
+    quote: The code is available in our GitHub repository (https://github.com/DIAGNijmegen/beetle).
+  maintainer_type: academic-lab
+  submission_process:
+    - held-out-server
+  submission_process_note: Entrants submit predictions for the 170 region images, and the platform
+    scores them against the sequestered annotations; the leaderboard has a column for an algorithm
+    description and a publication or repository link, whether required was not read.
+  submission_process_source: src-gc-beetle-home
+  submission_process_quote: Submit your predictions following the detailed instructions on the
+    Submission page.
+  independence_flags:
+    - flag: single-evaluator-private-test-set
+      source: src-arxiv-2510-02037-v1
+      quote: Annotations for the external test set are sequestered on the Grand Challenge platform
+        (https://beetle.grand-challenge.org/) and are not publicly released.
+  independence_flags_note: The organisers hold the evaluation annotations and the platform computes
+    every score. Whether the organisers' baseline sits on the leaderboard was not read (the rows
+    load by script), so maintainer-competes-on-own-benchmark is not set (see review_checks). The
+    work is funded by the Dutch Cancer Society, not an evaluated party; the competing-interest
+    statement lists advisory and shareholder ties to pathology-AI companies, none of whose models is
+    shown to be ranked.
+  independence_assessed: true
+  funding:
+    source: src-arxiv-2510-02037-v1
+    quote: This work was supported by a research grant from the Dutch Cancer Society (KWF,
+      COMMITMENT project number 15386).
+  participation:
+    source: src-gc-beetle-statistics
+    quote: Total submissions to the BEETLE phase 269
+  participation_note: The platform's totals on 2026-11-28, 233 participants and 269 submissions to
+    the one phase; whether failed submissions are counted is not stated.
+  known_limitation:
+    source: src-arxiv-2510-02037-v1
+    quote: The lower necrosis score can be partly attributed to class imbalance in the test set,
+      with necrosis comprising less than 2% of annotated area overall
+
+# --- Execution -------------------------------------------------------------------------------
+
+execution:
+  reproducibility_tier: not-independently-reproducible
+  reproducibility_tier_basis:
+    reason: The evaluation annotations stay on the platform, so only it can produce the official
+      score; the development set supports local cross-validation.
+    source: src-arxiv-2510-02037-v1
+    quote: Annotations for the external test set are sequestered on the Grand Challenge platform
+      (https://beetle.grand-challenge.org/) and are not publicly released.
+  reproducibility_blockers:
+    - private-test-set
+  harness_availability: reference-implementation-only
+  harness: "DIAGNijmegen/beetle: a script that downloads the dataset from Zenodo and a Docker set-up that
+    runs the organisers' nnU-Net-for-pathology ensemble on the evaluation regions; no scoring code"
+  harness_note: The README lists download and inference code only; the platform's scoring code is
+    not in it, and the trained weights are on Zenodo.
+  harness_source: src-github-beetle-readme
+  harness_quote: Code to run inference using the nnU-Net model trained on the dataset for technical
+    validation
+  code_licence: Apache-2.0
+  code_licence_note: The README's statement; GitHub's licence metadata for the repository also
+    reports Apache-2.0 (read 2026-11-28).
+  code_licence_source: src-github-beetle-readme
+  code_licence_quote: This GitHub repository is released under the [Apache-2.0 license](LICENSE).
+  runnable_via:
+    - custom
+  runnable_via_note: The inference code produces predictions to submit; it does not score them.
+  maintainer_rerun_policy: unstated
+
+comparability:
+  # Beyond the profile: which number (overall Dice, a class, a centre or a subtype column) and what the model was
+  # trained on (the BEETLE development set alone, with or without its TIGER and TCGA-BRCA slides, or other data).
+  material_extra:
+    - subset_used
+    - training_data_policy
+
+aggregation_policy: official-aggregate
+aggregation_policy_basis:
+  reason: The leaderboard ranks by the overall Dice over all regions and classes; the per-class,
+    per-centre and per-subtype Dice are breakdowns beside it.
+  source: src-gc-beetle-home
+  quote: including per-class Dice scores across all cases, per-class Dice scores stratified by
+    clinical center, and Dice scores for the invasive epithelium class stratified by histological
+    subtype
+headline_metric: beetle-overall-dice
+
+liveness:
+  repo_last_commit: 2026-09-21
+  reproduction_script_present: true
+  last_checked: 2026-11-28
+
+homepage: https://beetle.grand-challenge.org/
+repository: https://github.com/DIAGNijmegen/beetle
+dataset_url: https://doi.org/10.5281/zenodo.22751764
+dataset_url_note: Zenodo v2 (2026-10-06), the latest; v1 is 10.5281/zenodo.16812932, with the same
+  image, annotation and model files.
+leaderboard_url: https://beetle.grand-challenge.org/evaluation/beetle/leaderboard/
+leaderboard_url_note: Its rows load by script and show participants' user names, and were not read.
+
+metrics:
+  - beetle-overall-dice
+metrics_note: P1-S12 sweep follow-up. The board's ranking metric; the per-class, per-centre and
+  per-subtype Dice columns (other_dice, non_invasive_epith_dice, invasive_epith_dice, necrosis_dice,
+  biopticka_dice, scdc_dice, uwmed_dice, ilc_ and nst_invasive_epith_dice) are computed the same way
+  on parts of the set and have no records of their own.
+
+tags:
+  - computational-pathology
+  - histopathology
+  - breast-cancer
+  - semantic-segmentation
+  - multicentre
+  - sequestered-ground-truth
+  - grand-challenge
+
+# --- Curation --------------------------------------------------------------------------------
+
+curation:
+  added_by: agent (P1-S12 sweep follow-up)
+  added_on: 2026-11-28
+  last_verified: 2026-11-28
+  verification_status: ai-drafted-unverified
+  sources:
+    - src-arxiv-2510-02037-v1
+    - src-arxiv-2510-02037
+    - src-gc-beetle-home
+    - src-gc-beetle-statistics
+    - src-gc-beetle-leaderboard
+    - src-zenodo-beetle
+    - src-zenodo-beetle-v2
+    - src-github-beetle-readme
+  sources_note: >
+    The paper's v1 PDF (a DOI, not archived) read as text, with 40-character windows clear of the author
+    list, the contact line, the annotators' and contributors' names and initials, the acknowledgements,
+    the reference list and cited authors' names; its abstract page (a DOI) for the date and links. The
+    home, Statistics and leaderboard pages of the challenge site with scripts and styles stripped, withheld
+    from archiving because the navigation's "Email organizers" link carries an organiser's personal e-mail
+    address and the home page names the paper's authors. Zenodo's v1 and v2 records (DOIs). The README
+    at d5b2d33, withheld because its citation block names the authors.
+  confidence: medium
+  review_checks:
+    - check: data_provenance records expert-authored, but the evaluation regions were annotated
+        manually or by correcting a HoVerNet nuclei segmentation, and the development set also used
+        an epithelium network and research assistants under supervision. Whether model-assisted
+        labels corrected by a pathologist stay expert-authored, or call for model-generated beside
+        it, is a reviewer's call.
+      field: data.data_provenance
+      specialist: true
+      source: src-arxiv-2510-02037-v1
+      quote: The external evaluation set was annotated either manually or with assistance from the
+        nuclei segmentation network.
+    - check: maintainer-competes-on-own-benchmark is not set. The organisers' baseline is reported
+        on the home page, but whether it is a row on the leaderboard was not read (the rows load by
+        script and show user names). If an organiser account posted it, the flag applies on the
+        maintainer's own system rather than on any name match.
+      field: governance.independence_flags
+      source: src-gc-beetle-home
+      quote: Our baseline algorithm trained on the BEETLE development set achieved an overall Dice
+        coefficient of 0.87
+    - check: The submission page redirects to a sign-in (HTTP 302), so the submission format, any
+        limit and whether a description or code is required are unrecorded; submission_limit is null
+        and publication-gated is not set.
+      field: data.submission_limit
+    - check: beetle-overall-dice is defined from the paper's pooled confusion matrices; how the four
+        classes are combined into the overall value is not stated (the baseline's 0.87 is not the
+        mean of its class-wise 0.94, 0.78, 0.65 and 0.51, so it is likely pixel-pooled). Confirm
+        from the scoring code, which is not public.
+      field: metrics
+      source: src-arxiv-2510-02037-v1
+      quote: Evaluation on the multicentric external test set showed a slight decline in
+        performance, with an overall Dice coefficient of 0.87 across all centers
+    - check: Zenodo v2 (2026-10-06) is recorded as no new version, because its images, annotations
+        and model files match v1's checksums and only the metadata table and description changed. If
+        the added annotation-provenance and public-overlap columns are read as a correction, a
+        revision could be recorded.
+      field: versions
+      source: src-zenodo-beetle
+      quote: There is a newer version of the record available.
+    - check: distribution-shift-generalization rests on the evaluation centres being absent from the
+        development set and the board's per-centre columns. The sources read state no training-data
+        restriction, so an entrant may have trained on data from those centres; training_data_policy
+        is in material_extra for that reason.
+      field: capability
+      source: src-gc-beetle-leaderboard
+      quote: overall_dice other_dice non_invasive_epith_dice invasive_epith_dice necrosis_dice
+        biopticka_dice scdc_dice uwmed_dice ilc_invasive_epith_dice nst_invasive_epith_dice
+    - check: lifecycle active rests on the platform's counts (233 participants, 269 submissions). No
+        paper other than the release paper was found that reports BEETLE results (an arXiv API
+        search of titles and abstracts, 2026-11-28); Semantic Scholar's citation API answered HTTP
+        429 and was not retried.
+      field: lifecycle
+      source: src-gc-beetle-statistics
+      quote: Total participants 233
+    - check: The development set reuses public TIGER and TCGA-BRCA slides, and TIGER's own challenge
+        boards score invasive tumour on other test sets. The evaluation set's three centres are not
+        among those sources, so no lineage edge or contamination route is recorded; a tiger entry,
+        if one is drafted, may note the reuse.
+      field: lineage
+      source: src-zenodo-beetle-v2
+      quote: 'This dataset includes images from two public sources: TCGA-BRCA (The Cancer Genome Atlas
+        Breast Invasive Carcinoma) TIGER training set'
+  unreachable:
+    - url: https://beetle.grand-challenge.org/evaluation/beetle/submissions/create/
+      http_status: 302
+      consequence: The submission page redirects to the Grand Challenge sign-in, so the submission
+        format, limits and requirements were not read and no account was used.
+  personal_data_excluded:
+    - source: src-arxiv-2510-02037-v1
+      what: The author list and affiliations, the corresponding author's contact line, the
+        annotators' initials, the acknowledgements' and author contributions' names, cited authors'
+        names and the reference list.
+    - source: src-arxiv-2510-02037
+      what: The author list and the submitter line.
+    - source: src-gc-beetle-home
+      what: The authors named in the Development set paragraph and the reference list, and the
+        organiser's personal e-mail address in the navigation's mailto link.
+    - source: src-gc-beetle-statistics
+      what: The organiser's personal e-mail address in the navigation's mailto link.
+    - source: src-gc-beetle-leaderboard
+      what: The organiser's personal e-mail address in the navigation's mailto link; the rows, which
+        show user names, were not loaded.
+    - source: src-zenodo-beetle
+      what: The creators list and their affiliations.
+    - source: src-zenodo-beetle-v2
+      what: The creators list and their affiliations.
+    - source: src-github-beetle-readme
+      what: The author list in the citation block.
