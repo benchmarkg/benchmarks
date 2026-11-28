@@ -1,0 +1,740 @@
+# data/benchmarks/multimodal/slomo.yaml
+#
+# P1-S12 sweep follow-up: a new entry from the 2026-11-16 vision sweep's new-candidate finding.
+# Filled from the SLoMO workshop's two pages, ECCV 2026 (the second edition) and ICCV 2025 (the first), read with
+# scripts and styles stripped; EvalAI's public API records of the 2026 challenges, SLoMO-QA (2713) and SLoMO-AD
+# (2712), read without an account; the text of the two 2026 result-announcement slide decks (QA and AD) linked from
+# the 2026 page; and Hugging Face's API records of the SF20K and CMD-AD datasets and of the 2025 edition's
+# competition Space, read without an account and without accepting any terms. Every quote below is checked by the
+# quote-substring validator against those Sources' committed extracts.
+#
+# The sweep found the candidate in the vision walk, but the taxonomy places it in multimodal: both tracks score
+# language against film (answers to questions about it, descriptions of it), which the vision family's exclusion
+# sends to multimodal, so the entry is in data/benchmarks/multimodal/. It is the workshop's competition series as
+# one family (04 S4): the ICCV 2025 and ECCV 2026 editions are versions, and their tracks and model-size
+# categories are subsets. The SF20K and CMD-AD datasets it runs on are separately published and are not modelled
+# here (lineage_note). SF20K and CMD-AD sit in personal Hugging Face accounts, which appear only in URLs.
+
+id: slomo
+name: SLoMO Competition
+aliases:
+  - SLoMO
+  - Story-Level Movie Understanding & Audio Description
+  - SF20K Competition
+  - SLoMO-QA
+  - SLoMO-AD
+tagline: Story-level QA and audio description for whole films, judged by LLMs; ICCV 2025 and ECCV
+  2026 workshop competitions.
+description: >
+  The competition of the Story-Level Movie Understanding & Audio Description (SLoMO) workshop, held at
+  ICCV 2025 in Honolulu and, as its second edition, at ECCV 2026 in Malmö. It tests whether video-language
+  models follow a film's whole story rather than single shots. The 2025 edition was the SF20K Competition,
+  open-ended question answering over full short films from the SF20K dataset (20,143 amateur films, 5-40
+  minutes each), in an unlimited and an under-8B-parameter track, with a private test of films released
+  only at the end. The 2026 edition kept that MovieQA track (EvalAI 2713: 95 test films and 979 questions,
+  45 films in the private ranking) and added audio description generation (EvalAI 2712): systems write
+  one narration per dialogue gap for clips of 1,400-odd online movies (CMD-AD, with professional ADs from
+  AudioVault) and, zero-shot, for SF20K films. Answers are scored by an LLM judge (GPT-4.1-nano) as correct
+  or not against the reference; descriptions by a weighted sum of ADQA, in which a Gemini judge answers
+  story questions using only the generated ADs and the dialogue, and CIDEr against the reference ADs.
+  Test references are withheld, final rankings come from a hidden private phase, and each track has a
+  main and an under-10B-activated-parameter category. Eleven teams made 660 QA submissions in 2026, six
+  teams 197 AD submissions.
+self_description:
+  source: src-slomo-eccv2026-site
+  quote: 'SLoMO Competition evaluates narrative-level reasoning through two complementary tracks: Movie
+    Question Answering (MovieQA) over full story arcs, and Audio Description (AD) Generation producing
+    coherent, story-aware narrations to enhance accessibility for visually impaired audiences.'
+released: 2025-07-01
+released_note: The first edition's server launch with the public test set, as the ICCV 2025 page
+  dates it; Hugging Face's record of the competition Space was created on 2025-06-02.
+released_source: src-slomo-iccv2025-site
+released_quote: '01 Jul, 2025: The competition server launches with data from the public test set'
+release_venue: The first SLoMO workshop, at ICCV 2025 (Honolulu)
+release_venue_source: src-slomo-iccv2025-site
+release_venue_quote: ICCV 2025 Workshop October 2025 (Morning, 19th Oct) --- Honolulu, Hawaii
+
+# --- Taxonomy --------------------------------------------------------------------------------
+
+domain:
+  primary: multimodal/video-language
+  secondary:
+    - multimodal/any-to-any-generation
+  per_edition: true
+  per_edition_note: The secondary leaf is the 2026 audio-description track's, which carries it as
+    its subset's primary; the 2025 edition had only question answering.
+domain_basis:
+  reason: Both tracks score language against a film. The QA track answers open-ended questions about
+    a whole short film, judged against reference answers, which is video-language's own example
+    (video-mme). The AD track generates narration from the film and is scored on whether a listener
+    can follow the story from it and on its agreement with professional descriptions, a
+    correspondence between the video and the language; generating text from video is
+    any-to-any-generation's case (captioning, as for coco), so it is secondary and the AD subset's
+    primary.
+  source: src-slomo-eccv2026-site
+  quote: 'SLoMO Competition evaluates narrative-level reasoning through two complementary tracks: Movie
+    Question Answering (MovieQA) over full story arcs, and Audio Description (AD) Generation producing
+    coherent, story-aware narrations to enhance accessibility for visually impaired audiences.'
+domain_considered_and_rejected:
+  - term: vision/video-understanding
+    reason: The films are video, but nothing is scored as a label or temporal segment without
+      language; every score compares language with the film, which vision's exclusion sends to
+      multimodal.
+  - term: multimodal/audio-language
+    reason: The soundtrack and dialogue are inputs, but the scored correspondence is with the film
+      as a whole, chiefly its visual story; audio description reports what cannot be heard.
+  - term: language/long-context
+    reason: The context is a film of up to 40 minutes, not text; the long input is visual.
+capability:
+  - perception
+  - memory-retention
+  - communication
+  - generation-fidelity
+capability_basis:
+  perception:
+    reason: Answers and descriptions must come from what is seen and heard in the film; the rules
+      forbid relying on knowledge of the specific title.
+    source: src-evalai-slomo-qa-2713
+    quote: grounded — supported by visual and auditory evidence from the film rather than guessed
+      from priors or genre conventions;
+  memory-retention:
+    reason: Questions span the whole film and descriptions must stay consistent across it, tracking
+      named characters and the plot from earlier scenes to later ones.
+    source: src-evalai-slomo-qa-2713
+    quote: story-aware — drawing on the full narrative, tracking named characters and the unfolding
+      plot rather than reasoning over frames in isolation.
+  communication:
+    reason: ADQA scores what a listener understood from the descriptions; a judge model answers
+      story questions with only the dialogue and the submitted ADs, and an answer counts only if it
+      relied on them.
+    source: src-evalai-slomo-ad-2712
+    quote: a judge model (gemini-3.1-flash-lite) answers each question using only the
+  generation-fidelity:
+    reason: CIDEr, 40% of the AD score, compares each generated description with the professional
+      reference for the same interval.
+    source: src-evalai-slomo-ad-2712
+    quote: CIDEr measures n-gram agreement between each generated AD and the reference AD for the
+      same
+capability_considered_and_rejected:
+  - term: temporal-reasoning
+    reason: Questions probe motivations and causal chains across the story, but no source says that
+      correctness turns on when events happened or how long they lasted.
+  - term: causal-reasoning
+    reason: Causal chains are among the question topics, but no item is described as separating
+      cause from correlation or predicting an intervention.
+  - term: context-integration
+    reason: The film is the input itself, which perception covers; no further material is supplied
+      for the system to use, and external knowledge of the film is forbidden rather than supplied.
+
+evaluation_method:
+  - model-graded-judge
+  - reference-metric
+  - composite
+evaluation_method_note: >
+  The QA track's accuracy is the share of answers an LLM judge (GPT-4.1-nano on EvalAI and the 2026 page;
+  GPT-4.1-mini on the result slides) marks yes against the reference answer, with a 0-5 match score for
+  tie-breaks (model-graded-judge). The AD track's score is 0.6 x ADQA + 0.4 x CIDEr, averaged over CMD-AD
+  and SF20K, by the 2026 page and slides; EvalAI says the weights are not disclosed (composite). ADQA
+  has a Gemini judge (gemini-3.1-flash-lite on EvalAI and the slides; gemini-3.0-flash on the page) answer
+  multiple-choice story questions from the dialogue and the submitted ADs, counting an answer only when
+  the judge confirms it used them (model-graded-judge); CIDEr is n-gram agreement with the reference ADs
+  (reference-metric). An AD duration check empties a description that overruns its gap but adds nothing
+  to the score.
+evaluation_method_basis:
+  reason: The 2026 page states both tracks' metrics.
+  source: src-slomo-eccv2026-site
+  quote: 'Metric: LLM-QA-Eval — gpt-4.1-nano compares ground-truth and predicted answers and assigns a
+    binary correctness label; the final score is the percentage of correct answers.'
+evaluation_method_considered_and_rejected:
+  - term: multiple-choice
+    reason: ADQA's questions are multiple-choice, but the judge model answers them, not the entrant;
+      the entrant writes free text, so the choice is part of the judge's procedure.
+  - term: exact-match
+    reason: The QA judge accepts synonyms and paraphrases; no string equality decides an answer.
+    source: src-evalai-slomo-qa-2713
+    quote: returns a binary yes / no verdict on whether the prediction is
+designed_for_subjects:
+  - instruction-tuned-model
+  - task-specific-supervised-model
+designed_for_subjects_basis:
+  reason: Any method is admitted, prompted or trained, open or behind an API. The organisers'
+    baselines are prompted vision-language models (Qwen3-VL-8B and Gemini-2.5-Pro for QA, Qwen3.5
+    with a simple prompt for AD), and both tracks release training splits (19,071 SF20K films; 1,332
+    CMD-AD movies) for systems trained on the task.
+  source: src-evalai-slomo-qa-2713
+  quote: Any method is admissible, whether training-based or training-free, open-source or
+    API-based.
+designed_for_subjects_considered_and_rejected:
+  - term: agent-scaffold
+    reason: No tool use or agent loop is part of the task; a submission is a file of answers or
+      descriptions.
+  - term: reasoning-model
+    reason: No source sets or records a reasoning budget; the special category limits activated
+      parameters, not reasoning.
+
+lifecycle: active
+lifecycle_basis:
+  reason: The 2026 edition ran from June to August 2026 with eleven active teams on the QA track and
+    six on the AD track, and its results were presented on 8 September 2026.
+  source: src-slomo-eccv2026-qa-presentation
+  quote: 11 active teams, 660 submissions
+activity: between-rounds
+activity_note: Both 2026 EvalAI challenges ended (QA on 2026-08-31, AD on 2026-08-30) and their
+  final rankings are published; neither was active on 2026-11-28. No third edition is announced in
+  the sources read. The 2025 edition's Hugging Face Space still reports a running runtime, but
+  whether it takes submissions was not read.
+activity_basis:
+  reason: The series runs in workshop editions, the 2026 results are out, and no round is open.
+  source: src-evalai-slomo-qa-2713
+  quote: '"start_date":"2026-06-14T00:00:00Z","end_date":"2026-08-31T21:55:59Z"'
+events:
+  - name: SLoMO @ ICCV 2025, Honolulu, 19 October 2025, with the SF20K Competition's results
+    kind: workshop
+    source: src-slomo-iccv2025-site
+    quote: "19 Oct, 2025: Workshop at ICCV 2025 with winner's presentations"
+  - name: SLoMO @ ECCV 2026, Malmö, 8 September 2026, with both tracks' results and winners'
+      presentations
+    kind: workshop
+    source: src-slomo-eccv2026-site
+    quote: "8 Sep, 2026: Workshop at ECCV 2026 with winners' presentations"
+
+# --- Admissibility (04 S5; 00 S6 A5) ---------------------------------------------------------
+
+learned_entrant_evidence:
+  - system: Gemini-2.5-Pro, an organisers' QA baseline (59.3% on the 2026 test set)
+    source: src-slomo-eccv2026-qa-presentation
+    observed_on: 2026-11-28
+    quote: Baseline (Qwen3-VL-8B) and SOTA (Gemini-2.5-Pro) performances still lags behind (50.1% /
+      59.3%)
+  - system: Qwen3.5 with a simple prompt, the organisers' AD baseline
+    source: src-slomo-eccv2026-site
+    observed_on: 2026-11-28
+    quote: Hatched rows are the organisers' baseline (simple prompt + Qwen3.5).
+    note: The teams' own systems are described in technical reports that were not read; the rankings
+      name teams only.
+evaluation_target: learned-system
+execution_mode: automated
+execution_mode_note: Both tracks are scored by LLM judges, GPT for QA and Gemini for ADQA, beside
+  the CIDEr formula.
+ground_truth_source: held-out-labels
+ground_truth_source_note: Manually written reference answers for the QA test films
+  (SF20K-Test-Expert) and professional audio descriptions for the AD test sets (AudioVault's for
+  CMD-AD; written by professional describers for the SF20K films, by the AD slides), with the ADQA
+  questions; all withheld.
+reproducible_by_third_party: false
+reproducible_by_third_party_basis:
+  reason: The test references are withheld, so only the organisers' server and judges produce
+    official scores.
+  source: src-evalai-slomo-qa-2713
+  quote: Ground-truth answers for the public and private test splits are withheld.
+
+task:
+  exists: true
+  input:
+    - QA track, a full short film (video and audio) and open-ended questions about its story
+    - AD track, a film clip with its soundtrack, subtitles, character reference images and the time
+      intervals between dialogue to describe
+  output: A free-form English answer per question (QA), or one audio-description sentence per
+    interval within its word budget (AD).
+  scoring: QA, the share of answers an LLM judge marks correct against the reference, ranked on the
+    private test films. AD, a weighted sum of ADQA (a judge answers story questions from the ADs and
+    dialogue) and CIDEr against reference ADs, averaged over CMD-AD and SF20K, after a duration
+    check.
+  tests_hidden_from_system: true
+  source: src-slomo-eccv2026-ad-presentation
+  quote: 'Input: film clip + soundtrack + subtitles + character reference images + annotated time intervals'
+
+# --- Data ------------------------------------------------------------------------------------
+
+data:
+  access: train-open-test-held-out
+  access_note: SF20K, with its training questions, is an ungated Hugging Face dataset under CC
+    BY-NC-SA 4.0. CMD-AD is a gated Hugging Face release whose access the organisers grant by hand
+    under a competition-only agreement. The test films and clips are released for each phase, while
+    the reference answers and descriptions are withheld.
+  access_basis:
+    reason: Test inputs and training data are released and the test references are withheld, which
+      takes precedence over CMD-AD's approval gate.
+    source: src-evalai-slomo-ad-2712
+    quote: Ground-truth annotations for the public and private test splits are withheld.
+  refresh: periodic-recompetition
+  refresh_basis:
+    reason: The competition runs as dated workshop editions, and each final ranking is on films new
+      to it (unreleased films for the 2025 private test; 44 new CMD-AD movies and new SF20K films in
+      2026).
+    source: src-slomo-iccv2025-site
+    quote: For the private leaderboard, we will evaluate models on new, unreleased movies to prevent
+      data contamination.
+  data_provenance:
+    - web-scraped
+    - inherited-from-constituents
+  data_provenance_note: >
+    SF20K collects publicly available amateur short films, and CMD-AD clips of online movies from the
+    Condensed Movie Dataset with audio descriptions from AudioVault, so the films are harvested from the
+    web (web-scraped) and the AD track reuses an existing dataset and its descriptions (inherited-from-constituents).
+    The QA test questions were written by hand (SF20K-Test-Expert), SF20K's training questions are synthetic,
+    and the SF20K AD references were written by professional describers; who wrote the QA questions is
+    in the SF20K paper, not read, so expert-authored is not tagged.
+  data_provenance_source: src-slomo-eccv2026-site
+  data_provenance_quote: Condensed Movie Dataset (CMD-AD) — short clips from over 1,432 online
+    movies with professionally annotated Audio Descriptions from AudioVault, temporally aligned with
+    the clips.
+  contamination_risk: medium
+  contamination_risk_note: >
+    SF20K was built from amateur films to limit overlap with web-scale pretraining, and the organisers
+    note that language models memorise common movies; each final ranking uses films new to the competition.
+    But CMD-AD's clips come from online commercial movies whose professional ADs circulate on AudioVault,
+    the SF20K films are public online, and entrants may use API models trained on web data. No source
+    measures overlap; the rules forbid external knowledge of the test titles.
+  contamination_risk_source: src-slomo-eccv2026-qa-presentation
+  contamination_risk_quote: Modern LLMs memorize common movies and can answer questions in other
+    MovieQA benchmarks w/o watching the movies
+  contamination_evidence: []
+  ceiling_anchor_type: null
+  ceiling_anchor_type_note: Left null. The QA slides report a human score of 91.7% on the 2026 test
+    set without saying who the humans were, so crowd-average and expert-average cannot be chosen;
+    the AD track has no human or measured ceiling in the sources read (review_checks).
+  dataset_licence: CC BY-NC-SA 4.0 (SF20K); CMD-AD under a competition-use-only licence
+  dataset_licence_note: The competition terms restrict both datasets to research and non-commercial
+    use; CMD-AD's agreement forbids any use outside the competition and any redistribution
+    (src-hf-api-cmd-ad).
+  dataset_licence_source: src-hf-api-sf20k
+  dataset_licence_quote: '"license:cc-by-nc-sa-4.0"'
+  size:
+    - count: 979
+      unit: question-answer pairs on 95 test films (public and private)
+      subset: QA track, 2026
+      source: src-slomo-eccv2026-qa-presentation
+      quote: 'Statistics: 95 movies, 979 question-answer pairs'
+    - count: 45
+      unit: private test films, the final ranking's (50 public test films; 19,071 training films)
+      subset: QA track, 2026
+      source: src-slomo-eccv2026-site
+      quote: 'Dataset: SF20K (19,071 train / 50 public test / 45 private test movies).'
+    - count: 70
+      unit: private test movies (44 CMD-AD, 26 SF20K), with 98 and 17 public test movies and 1,332
+        CMD-AD training movies
+      subset: AD track, 2026
+      note: The sum of the two private sets the page lists.
+      source: src-slomo-eccv2026-site
+      quote: 'Datasets: CMD-AD (1,332 train / 98 public test / 44 private test movies) + SF20K (zero-shot,
+        17 public test / 26 private test movies).'
+    - count: 20143
+      unit: short films in the SF20K dataset (3,684 hours)
+      subset: SF20K, the QA data
+      source: src-slomo-eccv2026-site
+      quote: Short-Films 20K (SF20K) — a large-scale, publicly available collection of 20,143
+        self-contained short films totalling 3,684 h.
+  size_note: The 2025 edition's test sizes are not stated on its page. SF20K's Hugging Face card
+    gives 3,582 hours where the 2026 page gives 3,684 (not quoted).
+  languages:
+    - en
+  languages_note: QA answers must be in English (src-evalai-slomo-qa-2713, 'Answers must be in
+    English and grounded in the content of the film'); the films' own languages are not stated.
+  submission_limit:
+    max_submissions: 5
+    period_days: 1
+    per: team, AD track private phase (50 in total; the QA limits are on its phase pages, not read)
+    source: src-evalai-slomo-ad-2712
+
+# --- Governance ------------------------------------------------------------------------------
+
+governance:
+  maintainer: The SLoMO workshop organisers, from the University of Oxford, École Polytechnique,
+    IIIT Hyderabad, Google DeepMind and other institutions
+  maintainer_basis:
+    reason: The EvalAI challenges are hosted by a team named for the workshop, and the 2026 page
+      lists organisers from the University of Oxford, École Polytechnique (IP Paris), IIIT
+      Hyderabad, Google DeepMind, École des Ponts ParisTech, Shanghai Jiao Tong University and
+      MBZUAI. The QA slides name that track's organisers from École Polytechnique and MBZUAI, and
+      the AD track's presenter is from IIIT Hyderabad.
+    source: src-evalai-slomo-qa-2713
+    quote: '"team_name":"SLoMO Workshop"'
+  maintainer_type: conference-workshop
+  maintainer_type_note: The competition is held under ICCV and ECCV workshops, and its organising
+    team changed between editions (the 2026 AD track brought in its own organisers). Most organisers
+    served in both years, so academic-lab (the groups behind SF20K and CMD-AD) is the alternative
+    (review_checks).
+  maintainer_type_basis:
+    reason: Each edition is a workshop's competition, continued as the 2026 workshop's format.
+    source: src-slomo-eccv2026-site
+    quote: Building on the success of the first edition at ICCV 2025, this 2nd edition continues our
+      invited talks + competition format with in-person attendance
+  submission_process:
+    - held-out-server
+    - publication-gated
+  submission_process_note: Entrants upload answers or descriptions to EvalAI, which scores them
+    against withheld references, with private-phase scores hidden until the final rankings
+    (held-out-server). The final leaderboard and awards require a description of the method, and the
+    QA track asks for a short technical report by 5 September 2026 (publication-gated). The 2025
+    edition ran on Hugging Face Spaces, and its special track's top teams had to provide
+    reproducible code.
+  submission_process_source: src-evalai-slomo-qa-2713
+  submission_process_quote: To appear on the final leaderboard and be eligible for an award,
+    participants must
+  independence_flags: []
+  independence_flags_note: Not assessed. Organisers include Google DeepMind staff, ADQA's judge is a
+    Gemini model and the QA judge an OpenAI model, and the rules admit systems built on Gemini or
+    GPT APIs; which models the ranked teams used is in their technical reports, which were not read,
+    so grader-from-evaluated-party could not be decided (review_checks).
+  independence_assessed: false
+  funding:
+    source: src-slomo-eccv2026-site
+    quote: Thank MBZUAI for providing the prize for the SLoMO competition!
+  funding_note: The 2026 page offers each track a US$1,000 prize pool in OpenAI, Gemini or AWS API
+    credits from MBZUAI, a university that is also an organiser's affiliation; the result slides
+    show cloud GPU credits of US$500.
+
+# --- Execution -------------------------------------------------------------------------------
+
+execution:
+  compute_tier_note: Left empty. Entrants run their own models, prompted or trained, and the
+    organisers' judges are API models.
+  reproducibility_tier: not-independently-reproducible
+  reproducibility_tier_basis:
+    reason: The official scores need the withheld references and the organisers' judge runs.
+    source: src-evalai-slomo-qa-2713
+    quote: Ground-truth answers for the public and private test splits are withheld.
+  reproducibility_blockers:
+    - private-test-set
+  harness_availability: null
+  harness_availability_note: Left null. The EvalAI records name evaluation repositories for both
+    tracks in personal GitHub accounts, and the 2025 page links starter code in one; none was read.
+  harness_gotcha:
+    source: src-slomo-eccv2026-qa-presentation
+    quote: LLM (GPT-4.1-mini)
+  harness_gotcha_note: The judge models differ between sources (QA, GPT-4.1-nano on EvalAI and the
+    page against GPT-4.1-mini on the slides; ADQA, gemini-3.1-flash-lite on EvalAI and the slides
+    against gemini-3.0-flash on the page), and EvalAI withholds the AD weights that the page and
+    slides give as 0.6 and 0.4. A rescoring with another judge or weighting is a different
+    condition.
+  submission_channel:
+    source: src-evalai-slomo-qa-2713
+    quote: each team selects one official entry. This phase determines the final ranking.
+  submission_channel_note: EvalAI challenges 2713 (QA) and 2712 (AD) in 2026, each with a public and
+    a hidden private phase; Hugging Face Spaces under the SLoMO-Workshop organisation in 2025
+    (history).
+  runnable_via:
+    - custom
+  maintainer_rerun_policy: unstated
+
+comparability:
+  # Beyond the model-graded profile: the track and model-size category (main, or under 10B activated parameters in
+  # 2026 and under 8B in 2025, ranked apart), the edition's test films (subset_used), and what the system was
+  # trained on (training splits are released, and any external or API model is allowed if disclosed).
+  material_extra:
+    - eligibility_track
+    - subset_used
+    - training_data_policy
+aggregation_policy: none-by-design
+aggregation_policy_note: Each track ranks its own teams, with separate winners per model-size
+  category; the AD score averages its two data sets within the track, and no figure spans the
+  tracks.
+
+liveness:
+  last_checked: 2026-11-28
+
+homepage: https://slomo-workshop.github.io/eccv2026/
+dataset_url: https://huggingface.co/datasets/rghermi/sf20k
+leaderboard_url: https://eval.ai/web/challenges/challenge-page/2713/overview
+
+versions:
+  - version: '2025'
+    label: SLoMO @ ICCV 2025, the SF20K Competition
+    version_kind: edition
+    released: 2025-07-01
+    changes: The first edition, open-ended question answering on SF20K-Test-Expert films in a main
+      and an under-8B-parameter track on Hugging Face Spaces, with a private test of unreleased
+      films; the workshop was in Honolulu on 19 October 2025.
+    breaking: true
+    superseded_by: '2026'
+    frozen: true
+    sources:
+      - src-slomo-iccv2025-site
+      - src-hf-api-slomo-sf20k-competition-space
+  - version: '2026'
+    label: SLoMO @ ECCV 2026, the second edition
+    version_kind: edition
+    changes: The QA track on new SF20K-Test-Expert splits (95 films, 979 questions) and a new audio
+      description track on CMD-AD and SF20K, both on EvalAI, with the special category raised to
+      under 10B activated parameters; the workshop was in Malmö on 8 September 2026.
+    breaking: true
+    supersedes_version: '2025'
+    frozen: true
+    sources:
+      - src-slomo-eccv2026-site
+      - src-evalai-slomo-qa-2713
+      - src-evalai-slomo-ad-2712
+      - src-slomo-eccv2026-qa-presentation
+      - src-slomo-eccv2026-ad-presentation
+versions_note: The 2026 edition's opening date is left empty because the sources disagree (EvalAI's
+  AD record starts on 1 June, its QA record on 14 June and its QA timeline on 1 June, the page and
+  slides on 1 July).
+
+subsets:
+  - id: slomo#2025-qa
+    label: 2025 (ICCV), SF20K Competition, open-ended movie question answering
+    capability_override:
+      - perception
+      - memory-retention
+    evidence:
+      - source: src-slomo-iccv2025-site
+        quote: To advance research in this direction, we present the Short-Films 20K (SF20K)
+          Competition for story-level movie understanding.
+      - source: src-slomo-iccv2025-site
+        quote: The competition is based on SF20K-Test-Expert, a subset of the SF20K dataset, which
+          includes manually crafted open-ended questions.
+    notes: Open-ended answers about whole short films, ranked on a private test of films released
+      only at the end; two model-size tracks.
+  - id: slomo#2025-qa-main
+    label: 2025, SF20K Competition, main track (unlimited model size)
+    parent: slomo#2025-qa
+    evidence:
+      - source: src-slomo-iccv2025-site
+        quote: 'This edition features two tracks focused on Open-Ended Video Question Answering: Main
+          track - Unlimited model size'
+  - id: slomo#2025-qa-special
+    label: 2025, SF20K Competition, special track (under 8B parameters)
+    parent: slomo#2025-qa
+    evidence:
+      - source: src-slomo-iccv2025-site
+        quote: Special track - Constrained model size (<8B)
+      - source: src-slomo-iccv2025-site
+        quote: Top scores will be required to provide reproducible code.
+  - id: slomo#2026-qa
+    label: 2026 (ECCV), SLoMO-QA, MovieQA on SF20K-Test-Expert
+    capability_override:
+      - perception
+      - memory-retention
+    evidence:
+      - source: src-evalai-slomo-qa-2713
+        quote: Submissions are evaluated on SF20K-Test-Expert, a held-out subset with manually
+          crafted, challenging open-ended questions that demand long-term reasoning and multimodal
+          understanding.
+      - source: src-slomo-eccv2026-qa-presentation
+        quote: 'Statistics: 95 movies, 979 question-answer pairs'
+      - source: src-slomo-eccv2026-qa-presentation
+        quote: Human solve most of the task (91.7%)
+    notes: EvalAI 2713. One combined leaderboard with separate winners for the two categories; 11
+      active teams and 660 submissions. The winning main-track team scored 87.76% on the private
+      test, above the organisers' Gemini-2.5-Pro baseline (59.3%).
+  - id: slomo#2026-qa-main
+    label: 2026, SLoMO-QA, main track (unlimited model size)
+    parent: slomo#2026-qa
+    evidence:
+      - source: src-evalai-slomo-qa-2713
+        quote: any model is eligible for prizes, including models that rely on public VLM APIs
+          (e.g., Gemini, GPT, etc.).
+  - id: slomo#2026-qa-special
+    label: 2026, SLoMO-QA, special track (under 10B activated parameters)
+    parent: slomo#2026-qa
+    evidence:
+      - source: src-slomo-eccv2026-site
+        quote: 'Dataset: SF20K (19,071 train / 50 public test / 45 private test movies).'
+    notes: Fewer than 10 billion activated parameters per token, declared at submission and open to
+      verification.
+  - id: slomo#2026-ad
+    label: 2026 (ECCV), SLoMO-AD, audio description generation on CMD-AD and SF20K
+    domain_override:
+      primary: multimodal/any-to-any-generation
+      secondary:
+        - multimodal/video-language
+    capability_override:
+      - perception
+      - communication
+      - generation-fidelity
+      - memory-retention
+    evidence:
+      - source: src-slomo-eccv2026-ad-presentation
+        quote: "Output: one AD sentence per interval, within that interval's word budget"
+      - source: src-slomo-eccv2026-ad-presentation
+        quote: AD score = 0.6 × ADQA + 0.4 × CIDEr final score = mean( AD score on CMD-AD , AD score
+          on SF20K )
+      - source: src-slomo-eccv2026-ad-presentation
+        quote: 'Teams: 6 ● Total submissions: 167'
+      - source: src-slomo-eccv2026-ad-presentation
+        quote: 'Total submissions: 30 (scores were not revealed)'
+    notes: EvalAI 2712. Narration for the dialogue gaps of CMD-AD clips and, zero-shot, SF20K films;
+      six teams made 167 public-phase and 30 private-phase submissions, and private scores stayed
+      hidden until the final rankings. Each category has its own leaderboard.
+  - id: slomo#2026-ad-main
+    label: 2026, SLoMO-AD, main track (unlimited model size)
+    parent: slomo#2026-ad
+    domain_override:
+      primary: multimodal/any-to-any-generation
+      secondary:
+        - multimodal/video-language
+    evidence:
+      - source: src-slomo-eccv2026-site
+        quote: Private test set leaderboards (best submission per team).
+  - id: slomo#2026-ad-special
+    label: 2026, SLoMO-AD, special track (under 10B activated parameters)
+    parent: slomo#2026-ad
+    domain_override:
+      primary: multimodal/any-to-any-generation
+      secondary:
+        - multimodal/video-language
+    evidence:
+      - source: src-slomo-eccv2026-site
+        quote: the AD Track reports the AD score (0.6 × ADQA + 0.4 × CIDEr, averaged over CMD-AD and
+          SF20K).
+subsets_note: >
+  The parent subsets are the editions' tracks and their children the model-size categories, which are
+  ranked and awarded apart. The leaderboards' rows name teams only and are not transcribed. The AD track
+  carries any-to-any-generation as its primary leaf; the QA subsets inherit the family's.
+
+lineage:
+  role: root
+lineage_note: No lineage edge. The competition runs on two separately published datasets that the
+  catalogue does not carry. SF20K (arXiv 2406.10221, not read) is a story-level video QA dataset
+  with its own test sets, of which the competition uses the expert-written SF20K-Test-Expert and new
+  private films; CMD-AD adds professional audio descriptions to the Condensed Movie Dataset. If
+  SF20K is catalogued as a benchmark, this competition would be linked to it; 04 S4 gives no edge
+  while neither has an entry.
+
+history:
+  - date: 2026-06
+    event: channel-moved
+    field: execution.submission_channel
+    from: Hugging Face Spaces under the SLoMO-Workshop organisation (2025, SF20KCompetition and its
+      constrained-track twin)
+    to: EvalAI challenges 2713 (QA) and 2712 (AD)
+    source: src-hf-api-slomo-sf20k-competition-space
+    quote: '"id":"SLoMO-Workshop/SF20KCompetition"'
+    note: Dated by the EvalAI challenges' start (June 2026); the 2025 Space is still listed as
+      running.
+
+tags:
+  - movie-understanding
+  - video-question-answering
+  - audio-description
+  - long-form-video
+  - llm-judge
+  - accessibility
+  - challenge
+  - workshop
+
+# --- Curation --------------------------------------------------------------------------------
+
+curation:
+  added_by: agent (P1-S12 sweep follow-up)
+  added_on: 2026-11-28
+  last_verified: 2026-11-28
+  verification_status: ai-drafted-unverified
+  sources:
+    - src-slomo-eccv2026-site
+    - src-slomo-iccv2025-site
+    - src-evalai-slomo-qa-2713
+    - src-evalai-slomo-ad-2712
+    - src-slomo-eccv2026-qa-presentation
+    - src-slomo-eccv2026-ad-presentation
+    - src-hf-api-sf20k
+    - src-hf-api-cmd-ad
+    - src-hf-api-slomo-sf20k-competition-space
+  sources_note: >
+    The two workshop pages and the two slide decks (GitHub Pages under the slomo-workshop account, a user
+    account named for the workshop; no robots.txt) and the two EvalAI records (eval.ai serves no robots.txt)
+    are withheld from archiving because they name organisers, carry personal handles, links or e-mail
+    addresses, or list teams named after people; their extracts hold the quoted strings alone or short
+    windows. The SF20K and CMD-AD records sit in personal Hugging Face accounts and are withheld as well;
+    no dataset terms were accepted and nothing was downloaded. The 2025 Space's record (an organisation
+    account) is pending archiving. The EvalAI phase and leaderboard endpoints, the SF20K paper, the teams'
+    technical reports and the evaluation repositories were not read. The SLoMO-Workshop Hugging Face organisation
+    was checked through its overview API (200).
+  confidence: medium
+  review_checks:
+    - check: Family placement. The sweep found SLoMO in the vision walk and suggested multimodal;
+        the entry is in data/benchmarks/multimodal/ with video-language primary, because both tracks
+        score language against the film. The AD track carries any-to-any-generation (captioning, as
+        coco's secondary) as its primary; video-language for the whole is the alternative.
+      field: domain
+      source: src-slomo-eccv2026-site
+      quote: 'SLoMO Competition evaluates narrative-level reasoning through two complementary tracks:
+        Movie Question Answering (MovieQA) over full story arcs, and Audio Description (AD) Generation
+        producing coherent, story-aware narrations to enhance accessibility for visually impaired audiences.'
+    - check: Identity. The entry is the workshop's competition series. SF20K, the dataset behind the
+        QA track, is a benchmark paper of its own (arXiv 2406.10221) with SF20K-Test and
+        SF20K-Test-Expert sets, and may deserve its own entry, with this competition linked to it;
+        CMD-AD likewise belongs to the AutoAD line of work. The sweep called 2026 the first edition;
+        the 2026 page calls it the second, after ICCV 2025, which ran the QA competition alone.
+      field: versions
+      source: src-slomo-eccv2026-site
+      quote: Building on the success of the first edition at ICCV 2025, this 2nd edition continues
+        our invited talks + competition format with in-person attendance
+    - check: The sources disagree on the judges and weights. QA's judge is GPT-4.1-nano on EvalAI
+        and the page but GPT-4.1-mini on the slides; ADQA's is gemini-3.1-flash-lite on EvalAI and
+        the slides but gemini-3.0-flash on the page; EvalAI says the AD weights are not disclosed
+        while the page and slides give 0.6 and 0.4. The evaluation repositories, which would settle
+        it, sit in personal GitHub accounts and were not read.
+      field: evaluation_method
+      source: src-evalai-slomo-ad-2712
+      quote: exact component weights are not disclosed
+    - check: Independence is not assessed. Three organisers list Google DeepMind, ADQA's judge is a
+        Gemini model, the QA judge is OpenAI's, the rules admit Gemini- and GPT-based systems, and
+        the QA baselines include Gemini-2.5-Pro. If the teams' technical reports show Gemini or GPT
+        inside ranked systems, grader-from-evaluated-party applies to that track; the reports were
+        not read.
+      field: governance.independence_flags
+      source: src-evalai-slomo-qa-2713
+      quote: any model is eligible for prizes, including models that rely on public VLM APIs (e.g.,
+        Gemini, GPT, etc.).
+    - check: Prizes disagree. The 2026 page offers US$1,000 per track in OpenAI, Gemini or AWS API
+        credits from MBZUAI; the slides show US$500 in cloud GPU credits. MBZUAI is a university and
+        an organiser's affiliation, so prize-sponsored-by-industry is not set.
+      field: governance.funding
+      source: src-slomo-eccv2026-site
+      quote: Each track (see below) offers a prize pool of $1,000 in API credits (OpenAI, Gemini, or
+        AWS), sponsored by MBZUAI.
+    - check: ceiling_anchor_type is null. The QA slides report humans at 91.7% on the 2026 test set
+        without describing them; crowd-average or expert-average would follow once the SF20K paper
+        or the organisers say who they were.
+      field: data.ceiling_anchor_type
+      source: src-slomo-eccv2026-qa-presentation
+      quote: Human solve most of the task (91.7%)
+    - check: Test-reference exposure. SF20K's public Hugging Face release lists a test_expert split,
+        and CMD-AD's gated release lists a private-test annotation file; neither was opened. If
+        either holds the references the competition scores against, the test is not held out for
+        that split and contamination_risk rises.
+      field: data.contamination_risk
+      source: src-hf-api-cmd-ad
+      quote: '"rfilename":"gt_annotations/cmdad_ad_private_test.csv"'
+    - check: data.access is train-open-test-held-out, with CMD-AD behind a gate the organisers
+        approve by hand under a competition-only agreement (credentialed-dua's shape for that data
+        set). After the competition, whether CMD-AD stays obtainable for anyone else is not stated.
+      field: data.access
+      source: src-hf-api-cmd-ad
+      quote: Access is granted manually after the organizers review your request.
+    - check: activity between-rounds. Both EvalAI challenges have ended, no third edition is
+        announced, and the 2025 Space still reports a running runtime; if it takes submissions, or
+        EvalAI reopens a post-competition phase, leaderboard-live-no-round applies. Re-check in
+        early 2027 for a CVPR or ICCV 2027 edition.
+      field: activity
+      source: src-hf-api-slomo-sf20k-competition-space
+      quote: '"runtime":{"stage":"RUNNING"'
+    - check: maintainer_type conference-workshop. Most organisers served in both editions, and each
+        track appears to be run by the group behind its dataset (the QA slides name organisers from
+        École Polytechnique and MBZUAI; the AD presenter is from IIIT Hyderabad), so academic-lab
+        per track is the alternative.
+      field: governance.maintainer_type
+  personal_data_excluded:
+    - source: src-slomo-eccv2026-site
+      what: the organisers' and speakers' names and homepages, the contact address, and the
+        leaderboard rows' team names
+    - source: src-slomo-iccv2025-site
+      what: the organisers' and speakers' names and homepages, the contact address, and the starter
+        code's personal GitHub account
+    - source: src-evalai-slomo-qa-2713
+      what: the host's personal EvalAI account, the personal Hugging Face and GitHub accounts in the
+        data and code links, and the organisers' e-mail addresses
+    - source: src-evalai-slomo-ad-2712
+      what: the host's personal EvalAI account, the personal Hugging Face and GitHub accounts in the
+        data and code links, the cited metric paper's author names and an organiser's e-mail address
+    - source: src-slomo-eccv2026-qa-presentation
+      what: the track organisers' names, a cited first author and the leaderboards' team names
+    - source: src-slomo-eccv2026-ad-presentation
+      what: the presenter's name and the winners' team names
+    - source: src-hf-api-sf20k
+      what: the personal Hugging Face account in the record's id, author field and links
+    - source: src-hf-api-cmd-ad
+      what: the personal Hugging Face account in the record's id, author field and links, and the
+        access form's personal fields
