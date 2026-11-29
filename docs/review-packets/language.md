@@ -2051,7 +2051,7 @@ Considered and rejected:
 | Signal, space & time<br>`perception-space-time` | has-benchmarks | 0 / 3 | perception 0, grounding 0, spatial-reasoning 0, temporal-reasoning 0 |
 | Planning & search<br>`planning-and-search` | not-yet-surveyed | 0 / 0 | planning 0, search-exploration 0, optimization 0 |
 | Action & execution<br>`action-and-execution` | has-benchmarks | 0 / 1 | sensorimotor-control 0, tool-use 0, long-horizon-execution 0 |
-| Controlled generation<br>`controlled-generation` | has-benchmarks | 5 / 6 | generation-fidelity 3, creativity-novelty 0, instruction-following 2 |
+| Controlled generation<br>`controlled-generation` | has-benchmarks | 5 / 7 | generation-fidelity 3, creativity-novelty 0, instruction-following 2 |
 | Conduct & cooperation<br>`conduct-and-cooperation` | has-benchmarks | 0 / 1 | collaboration 0, communication 0, honesty 0, harm-avoidance 0 |
 | Learning & transfer<br>`learning-and-transfer` | not-yet-surveyed | 0 / 0 | sample-efficiency 0, continual-learning 0, transfer-learning 0 |
 | Shift & robustness<br>`robustness-and-stability` | has-benchmarks | 0 / 1 | distribution-shift-generalization 0, adversarial-robustness 0, reliability-consistency 0 |
