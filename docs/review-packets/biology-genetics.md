@@ -2,11 +2,11 @@
 
 # Review packet: Biology and genetics
 
-`biology-genetics` · 25 published entries · Core family · 18 subdomains · data as of 2026-11-18 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`biology-genetics` · 27 published entries · Core family · 18 subdomains · data as of 2026-11-28 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
-Everything below is generated from the catalogue's files. Verification status of the family's 25 entries: 25 `ai-drafted-unverified`. No reviewer has signed this family off yet (`reviewer_signoff: none`), so every entry in it is badged `curation_confidence: unreviewed` and no gap is asserted in its row (14-roadmap.md Phase 1, "The honest gate").
+Everything below is generated from the catalogue's files. Verification status of the family's 27 entries: 27 `ai-drafted-unverified`. No reviewer has signed this family off yet (`reviewer_signoff: none`), so every entry in it is badged `curation_confidence: unreviewed` and no gap is asserted in its row (14-roadmap.md Phase 1, "The honest gate").
 
 How to read an entry: each evidenced field shows its value, the curator's reason where one was given, the verbatim quote it rests on and the Source it is quoted from (S1, S2, ... in the entry's Sources table, with the URL and the archived copy). Code has checked that every quote is an exact substring of the stored extract of its Source; whether the quote supports the value is what a reviewer judges. Text that may name a person is not reproduced here (\[withheld: it may name a person; see the entry file\]); the entry file has it.
 
@@ -23,7 +23,7 @@ How to read an entry: each evidenced field shows its value, the curator's reason
 | ---: | --- | --- | --- | --- |
 | 1 | `protein-structure-prediction`<br>Protein structure prediction | Predicting the three-dimensional structure of a protein from its sequence, scored against an experimentally determined structure. | 2 + 0 | has benchmarks |
 | 2 | `nucleic-acid-structure`<br>Nucleic acid structure | Predicting the folded structure of an RNA or DNA molecule, scored against an experimentally determined structure. | 1 + 3 | has benchmarks |
-| 3 | `protein-function-prediction`<br>Protein function prediction | Assigning functional annotations to a protein sequence, scored against curated function terms. | 2 + 0 | has benchmarks |
+| 3 | `protein-function-prediction`<br>Protein function prediction | Assigning functional annotations to a protein sequence, scored against curated function terms. | 3 + 0 | has benchmarks |
 | 4 | `protein-fitness-prediction`<br>Protein fitness prediction | Predicting how a mutation changes a protein's measured activity, stability or binding affinity. | 2 + 2 | has benchmarks |
 | 5 | `protein-design`<br>Protein design | Generating novel protein sequences intended to satisfy a structural or functional specification. | 1 + 0 | has benchmarks |
 | 6 | `protein-protein-interaction`<br>Protein protein interaction | Predicting whether two proteins bind and what the bound complex looks like. | 1 + 2 | has benchmarks |
@@ -31,9 +31,9 @@ How to read an entry: each evidenced field shows its value, the curator's reason
 | 8 | `genomics-variant-effect`<br>Genomics variant effect | Predicting the functional or clinical consequence of a genetic variant. | 1 + 2 | has benchmarks |
 | 9 | `regulatory-genomics`<br>Regulatory genomics | Predicting regulatory activity such as expression level, chromatin state or transcription-factor binding directly from genomic sequence. | 2 + 1 | has benchmarks |
 | 10 | `transcriptomics`<br>Transcriptomics | Inferring a biological state or condition from bulk gene-expression measurements. | 1 + 0 | has benchmarks |
-| 11 | `single-cell-analysis`<br>Single cell analysis | Turning single-cell or spatially resolved omics measurements into cell-level results, whether assignments, integrated embeddings, denoised profiles or inferred interactions. | 1 + 1 | has benchmarks |
+| 11 | `single-cell-analysis`<br>Single cell analysis | Turning single-cell or spatially resolved omics measurements into cell-level results, whether assignments, integrated embeddings, denoised profiles or inferred interactions. | 2 + 1 | has benchmarks |
 | 12 | `perturbation-response-prediction`<br>Perturbation response prediction | Predicting how a cell's measured molecular profile changes under a genetic or chemical perturbation it has not been observed under. | 1 + 1 | has benchmarks |
-| 13 | `drug-target-interaction`<br>Drug target interaction | Predicting whether a compound binds a specified biological target and how strongly. | 3 + 2 | has benchmarks |
+| 13 | `drug-target-interaction`<br>Drug target interaction | Predicting whether a compound binds a specified biological target and how strongly. | 3 + 3 | has benchmarks |
 | 14 | `systems-biology`<br>Systems biology | Modelling the behaviour of a biological network or pathway as a whole system rather than predicting properties of its individual components. | 2 + 0 | has benchmarks |
 | 15 | `phylogenetics`<br>Phylogenetics | Inferring evolutionary relationships among sequences or organisms from molecular data. | 0 + 0 | surveyed and empty (survey note 2026-11-05, data/surveys/biology-genetics/phylogenetics.yaml); declared a gap-matrix placeholder |
 | 16 | `bioinformatics-analysis`<br>Bioinformatics analysis | Executing a multi-step computational analysis over real biological data files to reach a stated scientific answer. | 1 + 0 | has benchmarks |
@@ -54,7 +54,7 @@ Your answer:
 
 How these were chosen, the same way every time: only fully classified entries (a primary domain, at least one capability, evaluation method and intended subject, a lifecycle, a data access and a reproducibility tier set), taken in rounds of one per primary subdomain so that they cover as many subdomains as possible, and within a round the entries with the most quoted evidence first (ties by id); then listed in subdomain order. An entry that is not fully classified is used only when fewer than ten are, and says what it lacks.
 
-Not in this packet (15): `bend`, `bixbench`, `brain-score`, `cafa`, `cagi`, `cameo`, `capri`, `casp`, `dream5-network-inference`, `lit-pcba`, `moleculeace`, `posebusters`, `proteingym`, `rna-puzzles`, `virtual-cell-challenge`. `python scripts/review_packet.py --family biology-genetics --all` renders every entry.
+Not in this packet (17): `bend`, `bixbench`, `brain-score`, `cafa`, `cagi`, `cameo`, `capri`, `casp`, `dream5-network-inference`, `lafa`, `lit-pcba`, `moleculeace`, `open-problems`, `posebusters`, `proteingym`, `rna-puzzles`, `virtual-cell-challenge`. `python scripts/review_packet.py --family biology-genetics --all` renders every entry.
 
 | # | Entry | Primary subdomain | Evidenced fields | Open review checks |
 | ---: | --- | --- | ---: | ---: |
@@ -64,7 +64,7 @@ Not in this packet (15): `bend`, `bixbench`, `brain-score`, `cafa`, `cagi`, `cam
 | 2.4 | [Runs N' Poses](#24-runs-n-poses-runs-n-poses) | `protein-ligand-cofolding` | 53 | 11 |
 | 2.5 | [GUE](#25-gue-gue) | `regulatory-genomics` | 51 | 12 |
 | 2.6 | [MLOmics](#26-mlomics-mlomics) | `transcriptomics` | 41 | 10 |
-| 2.7 | [Open Problems in Single-Cell Analysis](#27-open-problems-in-single-cell-analysis-open-problems) | `single-cell-analysis` | 50 | 8 |
+| 2.7 | [CM4AI/AnVIL Cell Map Prediction DREAM Challenge](#27-cm4aianvil-cell-map-prediction-dream-challenge-cell-map-prediction-dream) | `single-cell-analysis` | 50 | 11 |
 | 2.8 | [ASAP Discovery x OpenADMET Antiviral Competition](#28-asap-discovery-x-openadmet-antiviral-competition-asap-antiviral-competition) | `drug-target-interaction` | 57 | 12 |
 | 2.9 | [BEELINE](#29-beeline-beeline) | `systems-biology` | 45 | 12 |
 | 2.10 | [Neural Latents Benchmark](#210-neural-latents-benchmark-neural-latents-benchmark) | `neuroscience-decoding` | 49 | 11 |
@@ -1391,202 +1391,221 @@ Considered and rejected:
 [mlomics-s7]: https://arxiv.org/pdf/2409.02143v1
 [mlomics-s9]: https://api.figshare.com/v2/articles/28729127
 
-### 2.7 Open Problems in Single-Cell Analysis (open-problems)
+### 2.7 CM4AI/AnVIL Cell Map Prediction DREAM Challenge (cell-map-prediction-dream)
 
-`data/benchmarks/biology-genetics/open-problems.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-11-18
+`data/benchmarks/biology-genetics/cell-map-prediction-dream.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-28 · last verified 2026-11-28
 
-*A living, community-run benchmark of 13 single-cell analysis tasks, from batch integration to spatial decomposition.*
+*Generate a protein's immunofluorescence channel in iPSCs from its sequence and three reference stains (2026-27).*
 
-A community-run benchmarking platform for single-cell and spatial omics analysis. Each task (13 on the site in October 2026, among them batch integration, label projection, denoising, dimensionality reduction for visualisation, modality prediction, spatial decomposition, cell-cell communication and perturbation prediction) defines datasets with known ground truth, methods, and metrics. Every method is run on every dataset of its task and scored by every metric; each metric is scaled between the task's worst and best control methods, and methods are ranked by their mean scaled score. There is no score across tasks. Methods enter as code: a contributor adds a component to the task's public repository by pull request, and the platform's own pipeline (Viash components, Nextflow workflows, Docker containers) runs the benchmark and publishes the results, re-running methods as tasks, datasets and methods change. Datasets are public, most of them drawn from GEO, CELLxGENE and figshare. The NeurIPS competitions the project ran in 2021-2023 are separate benchmarks; the 2023 perturbation competition is now one of the platform's tasks.
+A DREAM Challenge from the NIH Bridge2AI Cell Maps for AI (CM4AI) project and NHGRI's AnVIL cloud platform, on Synapse. For each cell, a submitted model receives three reference stains (nucleus, microtubules and endoplasmic reticulum) as 512 x 512 8-bit images and the amino-acid sequence of a target protein, and must generate the protein's immunofluorescence channel, showing where in that cell the protein localises. Entrants submit the model itself (a WDL task, a public container image and a weights file), which the organisers run offline on one L4 GPU against a hidden test set of unpublished CM4AI images of KOLF2.1J induced pluripotent stem cells; no test image leaves them. The home page gives the test set as 50,000 cells for 500 disclosed proteins and 50,000 cells for 400 undisclosed ones (the Data page says about 500 proteins and 50,000 cells). Training data are open: 1,245,396 single-cell crops from the Human Protein Atlas (v25, 39 cell lines) and 104,352 KOLF2.1J cells for 495 antibodies, both CC BY 4.0. The benchmark module the organisers use scores pixel agreement (MAE, RMSE, maximum error and cosine similarity, each mapped to 0-1 and averaged); the announced final evaluation instead asks four questions, location, arrangement, realism and cell-to-cell variability over several seeded runs, each scaled between simple guesses (0) and another real cell of the same protein (1), with the metrics still undecided. The challenge launched on 2026-10-19; a Phase 1 round taking up to three submissions per entrant closes on 2026-12-01, the challenge ends on 2027-02-01, and the top three win cash prizes and Google Cloud credits, credited to NIH support. Organiser-affiliated labs may enter as labelled judge's entries.
 
 | Classification | |
 | --- | --- |
 | Primary domain | biology-genetics/single-cell-analysis |
-| Secondary domains | biology-genetics/perturbation-response-prediction |
+| Secondary domains | vision/image-generation |
 | Capabilities | scientific-prediction |
-| Evaluation methods | statistical-fit, classification-metric, composite |
-| Designed for | domain-specialist-model, classical-algorithm |
-| Evaluation target · execution mode · ground truth | learned-system · automated · held-out-labels |
+| Evaluation methods | statistical-fit, composite |
+| Designed for | scientific-surrogate-model |
+| Evaluation target · execution mode · ground truth | learned-system · automated · experimental |
 | Lifecycle · activity | active · accepting-submissions |
-| Data access · refresh · contamination risk | fully-open · continuously-reexecuted · unknown |
-| Reproducibility tier · harness | fully-automatable · official-harness |
-| Maintainer type · submission process | community-collective · sandboxed-rerun, open-source-gated, maintainer-run |
-| Independence flags | maintainer-competes-on-own-benchmark |
-| Licences: code · dataset | MIT · null |
-| Released | null |
-| Links | homepage [openproblems.bio/](https://openproblems.bio/) · repository [github.com/openproblems-bio/openproblems](https://github.com/openproblems-bio/openproblems) · leaderboard [openproblems.bio/benchmarks](https://openproblems.bio/benchmarks) · dataset [openproblems.bio/datasets](https://openproblems.bio/datasets) |
+| Data access · refresh · contamination risk | private-test-server · null · low |
+| Reproducibility tier · harness | not-independently-reproducible · official-harness |
+| Maintainer type · submission process | community-collective · containerized-algorithm-submission |
+| Independence flags | single-evaluator-private-test-set, maintainer-competes-on-own-benchmark |
+| Licences: code · dataset | Apache-2.0 · CC-BY-4.0 |
+| Released | 2026-10-19 |
+| Links | homepage [www.synapse.org/Synapse:syn77349038/wiki/643745](https://www.synapse.org/Synapse:syn77349038/wiki/643745) · repository [github.com/cm4ai-anvil-dream-challenge/anvil-dream-participant](https://github.com/cm4ai-anvil-dream-challenge/anvil-dream-participant) · leaderboard [www.synapse.org/Synapse:syn77349038/wiki/643940](https://www.synapse.org/Synapse:syn77349038/wiki/643940) · dataset huggingface.co/datasets/\[personal account\]/CM4AI-DREAM (not linked: a personal account) |
 
 **Sources**
 
 | | Source | Type · publisher | URL | Archived copy |
 | --- | --- | --- | --- | --- |
-| S1 | `src-github-openproblems-readme` | repository · GitHub | [raw.githubusercontent.com/openproblems-bio/openproblems/main/README.md](https://raw.githubusercontent.com/openproblems-bio/openproblems/main/README.md) | [capture 2026-10-14](https://web.archive.org/web/20261014033959/https://raw.githubusercontent.com/openproblems-bio/openproblems/main/README.md) |
-| S2 | `src-researchsquare-rs-4181617-v1` | preprint · Research Square | [www.researchsquare.com/article/rs-4181617/v1.pdf](https://www.researchsquare.com/article/rs-4181617/v1.pdf) | none (not-required) |
-| S3 | `src-openproblems-perturbation-prediction` | leaderboard-page · Open Problems in Single-Cell Analysis | [openproblems.bio/benchmarks/perturbation\_prediction](https://openproblems.bio/benchmarks/perturbation_prediction) | [capture 2026-10-14](https://web.archive.org/web/20261014034812/https://openproblems.bio/benchmarks/perturbation_prediction/) |
-| S4 | `src-openproblems-batch-integration` | leaderboard-page · Open Problems in Single-Cell Analysis | [openproblems.bio/benchmarks/batch\_integration](https://openproblems.bio/benchmarks/batch_integration) | [capture 2026-10-14](https://web.archive.org/web/20261014034544/https://openproblems.bio/benchmarks/batch_integration/) |
-| S5 | `src-github-task-predict-modality-releases` | repository · GitHub | [api.github.com/repos/openproblems-bio/task\_predict\_modality/releases](https://api.github.com/repos/openproblems-bio/task_predict_modality/releases) | [capture 2026-10-14](https://web.archive.org/web/20261014034005/https://api.github.com/repos/openproblems-bio/task_predict_modality/releases) |
-| S6 | `src-openproblems-site` | documentation · Open Problems in Single-Cell Analysis | [openproblems.bio/](https://openproblems.bio/) | [capture 2026-10-14](https://web.archive.org/web/20261014034928/https://openproblems.bio/) |
-| S7 | `src-openproblems-site-2026-11-18` | documentation · Open Problems in Single-Cell Analysis | [openproblems.bio/](https://openproblems.bio/) | [capture 2026-11-24](https://web.archive.org/web/20261124170530/https://openproblems.bio/) |
-| S8 | `src-openproblems-about` | documentation · Open Problems in Single-Cell Analysis | [openproblems.bio/about](https://openproblems.bio/about) | [capture 2026-10-14](https://web.archive.org/web/20261014034439/https://openproblems.bio/about/) |
-| S9 | `src-openproblems-docs-philosophy` | documentation · Open Problems in Single-Cell Analysis | [openproblems.bio/documentation/fundamentals/philosophy/](https://openproblems.bio/documentation/fundamentals/philosophy/) | [capture 2026-10-14](https://web.archive.org/web/20261014034753/https://openproblems.bio/documentation/fundamentals/philosophy/) |
-| S10 | `src-openproblems-cell-cell-communication` | leaderboard-page · Open Problems in Single-Cell Analysis | [openproblems.bio/benchmarks/cell\_cell\_communication](https://openproblems.bio/benchmarks/cell_cell_communication) | [capture 2026-10-14](https://web.archive.org/web/20261014034653/https://openproblems.bio/benchmarks/cell_cell_communication/) |
-| S11 | `src-openproblems-benchmarks` | leaderboard-page · Open Problems in Single-Cell Analysis | [openproblems.bio/benchmarks](https://openproblems.bio/benchmarks) | [capture 2026-10-14](https://web.archive.org/web/20261014034611/https://openproblems.bio/benchmarks/) |
+| S1 | `src-synapse-cm4ai-dream-home` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643745](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643745) | none (withheld) |
+| S2 | `src-synapse-cm4ai-dream-timeline` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643939](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643939) | [capture 2026-11-28](https://web.archive.org/web/20261128031251/https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643939) |
+| S3 | `src-dreamchallenges-cm4ai-anvil-cell-map-prediction` | documentation · DREAM Challenges (Sage Bionetworks) | [dreamchallenges.org/cm4ai-anvil-cell-map-prediction/](https://dreamchallenges.org/cm4ai-anvil-cell-map-prediction/) | none (withheld) |
+| S4 | `src-synapse-cm4ai-dream-evaluation` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643944](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643944) | [capture 2026-11-28](https://web.archive.org/web/20261128030939/https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643944) |
+| S5 | `src-synapse-cm4ai-dream-motivation` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643938](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643938) | none (withheld) |
+| S6 | `src-synapse-cm4ai-dream-data` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643943](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643943) | none (withheld) |
+| S7 | `src-synapse-cm4ai-dream-challenge` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643941](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643941) | [capture 2026-11-28](https://web.archive.org/web/20261128030805/https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643941) |
+| S8 | `src-synapse-cm4ai-dream-evaluation-resources` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643950](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643950) | [capture 2026-11-28](https://web.archive.org/web/20261128031004/https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643950) |
+| S9 | `src-github-cm4ai-evaluate-readme` | repository · GitHub | [raw.githubusercontent.com/cm4ai-anvil-dream-challenge/cm4ai-evaluate/...](https://raw.githubusercontent.com/cm4ai-anvil-dream-challenge/cm4ai-evaluate/8eaca7279e706ab7d071413b0c1bd537f23c03be/README.md) | [capture 2026-11-28](https://web.archive.org/web/20261128030113/https://raw.githubusercontent.com/cm4ai-anvil-dream-challenge/cm4ai-evaluate/8eaca7279e706ab7d071413b0c1bd537f23c03be/README.md) |
+| S10 | `src-synapse-api-cm4ai-dream-participant-count` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/teamMembers/count/3613145](https://repo-prod.prod.sagebase.org/repo/v1/teamMembers/count/3613145) | [capture 2026-11-28](https://web.archive.org/web/20261128030556/https://repo-prod.prod.sagebase.org/repo/v1/teamMembers/count/3613145) |
+| S11 | `src-synapse-api-cm4ai-dream-round-596` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/evaluation/9620108/round/596](https://repo-prod.prod.sagebase.org/repo/v1/evaluation/9620108/round/596) | [capture 2026-11-28](https://web.archive.org/web/20261128030716/https://repo-prod.prod.sagebase.org/repo/v1/evaluation/9620108/round/596) |
+| S12 | `src-synapse-cm4ai-dream-submission-format` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643946](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643946) | [capture 2026-11-28](https://web.archive.org/web/20261128031219/https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643946) |
+| S13 | `src-synapse-cm4ai-dream-rules` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643936](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643936) | none (withheld) |
+| S14 | `src-synapse-cm4ai-dream-how-to-participate` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643937](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643937) | [capture 2026-11-28](https://web.archive.org/web/20261128031049/https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643937) |
+| S15 | `src-biorxiv-2024-05-21-589311` | preprint · bioRxiv | [www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.110...](https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1101%2F2024.05.21.589311%22&format=json&resultType=core) | none (not-required) |
+| S16 | `src-synapse-cm4ai-dream-cli` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643948](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643948) | [capture 2026-11-28](https://web.archive.org/web/20261128030856/https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643948) |
+| S17 | `src-github-anvil-dream-participant-license` | repository · GitHub | [raw.githubusercontent.com/cm4ai-anvil-dream-challenge/anvil-dream-par...](https://raw.githubusercontent.com/cm4ai-anvil-dream-challenge/anvil-dream-participant/90c8baf6cabd7bcacade0adb20e5c51a9b77901e/LICENSE) | [capture 2026-11-28](https://web.archive.org/web/20261128030006/https://raw.githubusercontent.com/cm4ai-anvil-dream-challenge/anvil-dream-participant/90c8baf6cabd7bcacade0adb20e5c51a9b77901e/LICENSE) |
+| S18 | `src-github-anvil-dream-participant-readme` | repository · GitHub | [raw.githubusercontent.com/cm4ai-anvil-dream-challenge/anvil-dream-par...](https://raw.githubusercontent.com/cm4ai-anvil-dream-challenge/anvil-dream-participant/90c8baf6cabd7bcacade0adb20e5c51a9b77901e/README.md) | [capture 2026-11-28](https://web.archive.org/web/20261128030032/https://raw.githubusercontent.com/cm4ai-anvil-dream-challenge/anvil-dream-participant/90c8baf6cabd7bcacade0adb20e5c51a9b77901e/README.md) |
+| S19 | `src-synapse-cm4ai-dream-proticelli-example` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643951](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643951) | [capture 2026-11-28](https://web.archive.org/web/20261128031121/https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643951) |
+| S20 | `src-synapse-cm4ai-dream-quickstart` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643952](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643952) | [capture 2026-11-28](https://web.archive.org/web/20261128031132/https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643952) |
 
 **Evidence** (50 quoted fields), by checklist area:
 
-#### open-problems · Identity and id
+#### cell-map-prediction-dream · Identity and id
 
-- `self_description` · [S1][open-problems-s1]
-  > Open Problems is a living, extensible, community-guided benchmarking platform.
-- `released` = null · [S2][open-problems-s2]
-  > a hackathon in March 2021 with over 50 participants
-- `release_venue` = Nature Biotechnology (2025), as the version of record of the Research Square preprint · [S2][open-problems-s2]
-  > A version of this preprint was published at Nature Biotechnology on July 1st, 2025.
+- `self_description` · [S1][cell-map-prediction-dream-s1]
+  > Participating teams will be asked to generate IF microscopy images of target proteins given their amino acid sequences and reference channel images.
+- `released` = 2026-10-19 · [S2][cell-map-prediction-dream-s2]
+  > October 19th, 2026: Challenge Launch
+- `release_venue` = DREAM Challenges (Synapse), with NHGRI's AnVIL · [S3][cell-map-prediction-dream-s3]
+  > \|Categories: AI, Challenges, Open Challenge, Pre-Register\|
 
-#### open-problems · Domain and capabilities
+#### cell-map-prediction-dream · Domain and capabilities
 
-- `domain` = primary biology-genetics/single-cell-analysis; secondary biology-genetics/perturbation-response-prediction · [S2][open-problems-s2]
-  - why: Every task takes single-cell or spatial omics measurements, and most score cell-level results (batch integration, label projection, denoising, modality prediction, spatial decomposition, cell-cell communication), the primary leaf's inclusion test. One task, Perturbation Prediction, predicts expression after a small-molecule perturbation, the secondary leaf; its subset carries that leaf as its own primary.
-  > The Open Problems platform is an open-source, extensible, living benchmarking framework that enables quantitative evaluation of best practices in single-cell analysis.
-- `capability` = scientific-prediction · [S2][open-problems-s2]
-  - why: Most tasks score a predicted state of cells against a reference measured or annotated on the same data, held back from the method -- cell-type labels, a second measured modality, held-out counts, cell-type composition, ligand-target interactions. Batch integration and dimensionality reduction score representations instead (review\_checks).
-  > Datasets define both the input and the ground truth for a task, methods attempt to solve the task, and metrics evaluate the success of a method on a given dataset.
-- `evaluation_method` = statistical-fit, classification-metric, composite · [S2][open-problems-s2]
-  - why: Each task scores with several general statistics: correlations and errors on continuous values (Perturbation Prediction's mean rowwise Pearson, Spearman, RMSE and MAE; modality prediction), and statistics of predicted labels or rankings (AUPRC and odds ratios for cell-cell communication, ARI and NMI for batch integration, F1 for label projection). A task's ranking figure is the mean of all its metrics after each is scaled between control methods, a combination of different methods, which is composite.
-  > All method scores are then normalised to this range such that optimum performance corresponds to a normalised score of 1 and random performance to a normalised score of 0.
-- `designed_for_subjects` = domain-specialist-model, classical-algorithm · [S4][open-problems-s4]
-  - why: The entrants are single-cell analysis methods. Learned ones are built for the discipline, from scVI-family models trained per dataset to foundation models pretrained on single-cell transcriptomes, such as Geneformer (learned\_entrant\_evidence). Many others contain no learned component, such as BBKNN's batch-balanced neighbour graph, Harmony or the cell-cell communication scoring methods.
-  > BBKNN creates k nearest neighbours graph by identifying neighbours within batches
+- `domain` = primary biology-genetics/single-cell-analysis; secondary vision/image-generation · [S4][cell-map-prediction-dream-s4]
+  - why: The scored object is one cell: from that cell's reference stains, a model produces a cell-level result, the cell's image of a protein it was not shown, which is compared with the real image of the same protein in the same cell. That is the leaf's definition read through its modality-prediction arm, with image-based spatial proteomics as the measurement. No leaf is about subcellular localisation itself, and bench tag-gap logged the miss (taxonomy/\_failures, review\_checks). vision/image-generation is secondary because the output is a generated microscopy image and the announced realism and variability questions score properties of the generated images themselves.
+  > For each cell it receives the nucleus, microtubule and ER channels and the amino-acid sequence of a protein, and it predicts how that protein would appear in that cell.
+- `capability` = scientific-prediction · [S7][cell-map-prediction-dream-s7]
+  - why: The challenge's claim is predicting a biological state, where a protein sits in a given cell, from the protein's sequence and measurements of the cell, and every score compares the prediction with the measured image.
+  > In this challenge, teams will develop models that predict subcellular protein localization in microscope images.
+- `evaluation_method` = statistical-fit, composite · [S8][cell-map-prediction-dream-s8]
+  - why: The benchmark module the organisers run scores pixel agreement between the predicted and the real protein channel over the test images: mean absolute error, RMSE and maximum absolute error, each turned into 1/(1 + error/target RMS), and cosine similarity, turned into (1 + cosine)/2 (statistical-fit); the score is their unweighted mean (composite). The tags follow that implemented score. The announced final evaluation, four calibrated questions with SubCell features among the planned measures, is not yet defined (review\_checks).
+  > The score equally averages four components.
+- `designed_for_subjects` = scientific-surrogate-model · [S1][cell-map-prediction-dream-s1]
+  - why: The challenge asks for generative image models that stand in for immunofluorescence imaging, to map proteins that cannot all be stained and imaged in one cell, and scores them against what the imaging measured, which is the term's inclusion test, as for the Virtual Cell Challenge.
+  > capable of simulating the subcellular protein localization of a given protein based on its sequence
 
 Considered and rejected:
 
-- `capability` not `causal-reasoning` · [S3][open-problems-s3]
-  - why: Only Perturbation Prediction predicts the effect of an intervention on cells not observed under it, so the term is that subset's (capability\_override), not the platform's.
-  > accurately predict chemical perturbations in new cell types
-- `capability` not `distribution-shift-generalization` · [S2][open-problems-s2]
-  - why: Label projection evaluates several train and test splits, but no source read reports a deliberately shifted condition as a score of its own.
-  > Different train and test splits are evaluated on several datasets.
-- `evaluation_method` not `domain-metric` · [S4][open-problems-s4]
-  - why: Batch integration also uses metrics named only in single-cell integration (kBET, iLISI, cLISI, batch ASW), but the term asks that each be defined as a Metric entity, and none is recorded here (review\_checks).
-  > kBET higher better
-- `evaluation_method` not `entrant-relative-ranking` · [S4][open-problems-s4]
-  - why: Scores are rescaled before ranking, but against control methods that are the same for every entrant, so adding a method moves no one else's score; the taxonomy names this entry as the near miss.
-  > dashed lines mark scaled 0 and 1 (worst/best control)
+- `domain` not `biology-genetics/protein-function-prediction` · [S5][cell-map-prediction-dream-s5]
+  - why: Localisation is part of a protein's function, and half the test proteins are undisclosed, so a model must place them from sequence. But the leaf assigns curated function terms and scores them against curated annotations; here the output is an image scored against a measured image. The organisers set compartment classification apart as a coarsening of their task.
+  > Since compartment classification is a coarsening of image generation, this ceiling upper-bounds sequence-conditioned generation regardless of output sharpness.
+- `domain` not `biology-genetics/perturbation-response-prediction` · [S6][cell-map-prediction-dream-s6]
+  - why: The organisers motivate the task by re-localisation under perturbation and point entrants to drug-treated MDA-MB-468 images for training, but the test cells are unperturbed KOLF2.1J iPSCs and no response to a perturbation is scored.
+  > While the challenge itself is scored only on immunofluorescence (IF) image prediction in KOLF2.1J cells
+- `capability` not `distribution-shift-generalization` · [S6][cell-map-prediction-dream-s6]
+  - why: Half the test cells are stained for 400 undisclosed proteins, and the test set is built to see whether models generalise beyond the training images, but no source read says that half is scored or reported as a condition of its own, and the test cell line is in the training data (KOLF-train). Tag it if the board reports the undisclosed half separately (review\_checks).
+  > to test whether models generalize beyond protein sequences and cells represented in the imaging training data
+- `capability` not `calibration-uncertainty` · [S4][cell-map-prediction-dream-s4]
+  - why: The announced variability question runs each model several times per cell, but it scores whether the spread of the samples matches real cell-to-cell variation, not a confidence the model reports, and its metric is not yet defined.
+  > We run the model several times per cell with independent random seeds and compare its predictions with the real image of the same protein in the same cell, which no participant has seen.
+- `evaluation_method` not `model-derived-metric` · [S9][cell-map-prediction-dream-s9]
+  - why: The organisers plan to compare features of SubCell, a vision foundation model trained on HPA images, between generated and real images, and the draft local scorer carries SubCell panel metrics, but none is in the implemented score and the evaluation team has not chosen its metrics. Tag it when the final metrics are published.
+  > None of the metrics is final; the evaluation team is still deciding which metrics the challenge will use and how to combine them.
+- `evaluation_method` not `uncertainty-calibration-score` · [S9][cell-map-prediction-dream-s9]
+  - why: The draft scorer's preliminary panel includes an energy score over a cell's seeded predictions, for the variability question, but it is not part of any official score yet.
+  > brightness spread; SubCell pattern distance, location divergence, energy score (optional)
+- `designed_for_subjects` not `generative-media-model` · [S5][cell-map-prediction-dream-s5]
+  - why: The entrants are generative image models (the organisers' own is a diffusion model), and the announced realism and variability questions score properties of the generated images, which is the term's test. But every score's reference is the measured image of the same cell and the claim is to stand in for an experiment, which scientific-surrogate-model records; beside composite the term would also resolve the model-graded comparability profile, whose prompting fields mean nothing here (review\_checks).
+  > ProtiCelli is a DiT/EDM diffusion model that generates the protein channel from reference morphology.
 
-#### open-problems · Task and evaluation
+#### cell-map-prediction-dream · Task and evaluation
 
-- `learned_entrant_evidence` = system Geneformer (Batch Integration) · [S4][open-problems-s4]
-  > Geneformer is a foundation transformer model pretrained on a large-scale corpus of single cell transcriptomes
-- `ground_truth_source` = held-out-labels · [S2][open-problems-s2]
-  > Datasets define both the input and the ground truth for a task, methods attempt to solve the task, and metrics evaluate the success of a method on a given dataset.
-- `reproducible_by_third_party` = true · [S2][open-problems-s2]
-  - why: Every component runs in a Docker container defined in the public task repositories, and the data come from public archives.
-  > To maximise reproducibility, each component is run within a Docker container defined by the method contributor, and all data is downloaded from public repositories
-- `task` = exists true; input a task-specific AnnData file of single-cell or spatial omics data, such as batches of cells with cell-type labels (batch integration), a labelled reference and an unlabelled query (label projection), one modality of jointly profiled cells (modality prediction), or spot-level spatial data with a single-cell reference (spatial decomposition); output The task's result -- an integrated matrix, embedding or graph, predicted labels, a denoised matrix, the predicted second modality, per-spot cell-type proportions, ranked interactions or predicted expression after a compound.; scoring Every method is run on every dataset of its task and scored by every metric. Each metric is scaled so that the task's worst control scores 0 and its best control 1 (methods can fall outside that range), and methods are ranked by the mean scaled score. · [S2][open-problems-s2]
-  > All method scores are then normalised to this range such that optimum performance corresponds to a normalised score of 1 and random performance to a normalised score of 0.
-- `execution.reproducibility_tier` = fully-automatable · [S2][open-problems-s2]
-  - why: The data are public and every dataset loader, method and metric is a containerised component in a public repository, so anyone can run a task's benchmark workflow end to end. Some methods need GPUs (compute\_tier left null).
-  > To maximise reproducibility, each component is run within a Docker container defined by the method contributor, and all data is downloaded from public repositories
-- `execution.harness` = Each task repository's Viash components and Nextflow benchmark workflow (openproblems-bio/task\_\*, scripts/run\_benchmark) · [S9][open-problems-s9]
-  > Viash is a meta-framework which allows generating modular Nextflow components and workflows from Python and R scripts
-- `aggregation_policy` = none-by-design · [S4][open-problems-s4]
-  > Methods ranked by scaled overall mean.
-
-#### open-problems · Data and licence
-
-- `data.access` = fully-open · [S6][open-problems-s6]
-  - why: The datasets behind every task, ground truth included, are public, and each component downloads them from public archives.
-  > Public, ready-to-use gold-standard datasets curated and version-controlled by the community.
-- `data.records_licence` = CC-BY · [S2][open-problems-s2]
-  > Open Problems results, which are made available under a Creative Commons Attribution licence (CC-BY), can then be included in the respective method papers.
-- `data.refresh` = continuously-reexecuted · [S6][open-problems-s6]
-  - why: Methods are re-run and re-scored by the pipeline as methods, datasets and metrics change, although each task also carries release labels (Batch Integration v1.0.0 to v2.1.0-rc2), so a result needs its task release and run to be read.
-  > State-of-the-art methods are ranked and re-run automatically as the field evolves.
-- `data.data_provenance` = curated-public-database, experimental-measurement · [S2][open-problems-s2]
-  > all data is downloaded from public repositories, including figshare, the Gene Expression Omnibus (GEO)
-- `data.size` = count 14; unit tasks; subset the site, 2026-11-18 (13 on 2026-10-14, when one, Cyto Batch Integration, was marked in development) · [S7][open-problems-s7]
-  > 14 open problems 140 methods benchmarked 127 gold-standard datasets 61 contributors
-- `data.size` = count 140; unit methods benchmarked; subset the site, 2026-11-18 (135 on 2026-10-14) · [S7][open-problems-s7]
-  > 14 open problems 140 methods benchmarked 127 gold-standard datasets 61 contributors
-- `data.size` = count 127; unit gold-standard datasets; subset the site, 2026-11-18 (96 on 2026-10-14) · [S7][open-problems-s7]
-  > 14 open problems 140 methods benchmarked 127 gold-standard datasets 61 contributors
-- `data.size` = count 10; unit tasks counting subtasks (16 datasets, 70 methods, 31 metrics); subset the 2024 preprint · [S2][open-problems-s2]
-  > Currently, Open Problems includes 10 defined tasks, on which 16 datasets are used to evaluate 70 methods using 31 metrics.
-- `execution.code_licence` = MIT · [S4][open-problems-s4]
-  > Task repository MIT v2.0.0
-- `subsets` = id open-problems#batch-integration; label Batch Integration; scored_separately true · [S11][open-problems-s11]
-  > Remove unwanted batch effects from scRNA-seq data while retaining biologically meaningful variation.
-- `subsets` = id open-problems#cell-cell-communication; label Cell-Cell Communication; scored_separately true · [S11][open-problems-s11]
-  > Detect interactions between ligands and target cell types
-- `subsets` = id open-problems#cyto-batch-integration; label Cyto Batch Integration; scored_separately true · [S11][open-problems-s11]
-  > Benchmarking of batch integration algorithms for cytometry data.
-- `subsets` = id open-problems#cyto-batch-integration; label Cyto Batch Integration; scored_separately true · [S11][open-problems-s11]
-  > in development Cyto Batch Integration
-- `subsets` = id open-problems#denoising; label Denoising; scored_separately true · [S11][open-problems-s11]
-  > Removing noise in sparse single-cell RNA-sequencing count data
-- `subsets` = id open-problems#dimensionality-reduction; label Dimensionality Reduction for Visualisation; scored_separately true · [S11][open-problems-s11]
-  > Reduction of high-dimensional datasets to 2D for visualization & interpretation
-- `subsets` = id open-problems#foundation-models; label Foundation Models; scored_separately true · [S11][open-problems-s11]
-  > Modelling of single-cells to perform multiple tasks using
-- `subsets` = id open-problems#label-projection; label Label Projection; scored_separately true · [S11][open-problems-s11]
-  > Automated cell type annotation from rich, labeled reference data
-- `subsets` = id open-problems#match-modalities; label Match Modalities; scored_separately true · [S11][open-problems-s11]
-  > Alignment of cellular profiles from two different modalities
-- `subsets` = id open-problems#perturbation-prediction; label Perturbation Prediction; scored_separately true; capability_override scientific-prediction, causal-reasoning · [S3][open-problems-s3]
-  > The task is to predict the gene expression profile of a cell after a small molecule perturbation.
-- `subsets` = id open-problems#perturbation-prediction; label Perturbation Prediction; scored_separately true; capability_override scientific-prediction, causal-reasoning · [S3][open-problems-s3]
-  > accurately predict chemical perturbations in new cell types
-- `subsets` = id open-problems#perturbation-prediction; label Perturbation Prediction; scored_separately true; capability_override scientific-prediction, causal-reasoning · [S3][open-problems-s3]
-  > This task was a Kaggle competition as part of the NeurIPS 2023 competition track.
-- `subsets` = id open-problems#predict-modality; label Predict Modality; scored_separately true · [S11][open-problems-s11]
-  > Predicting the profiles of one modality (e.g. protein abundance) from another (e.g. mRNA expression).
-- `subsets` = id open-problems#spatial-decomposition; label Spatial Decomposition; scored_separately true · [S11][open-problems-s11]
-  > Calling cell-type compositions for spot-based spatial transcriptomics data
-- `subsets` = id open-problems#spatial-simulators; label Spatial Simulators; scored_separately true · [S11][open-problems-s11]
-  > Assessing the quality of spatial transcriptomics simulators
-- `subsets` = id open-problems#spatially-variable-genes; label Spatially Variable Genes; scored_separately true · [S11][open-problems-s11]
-  > Spatially variable genes (SVGs) are genes whose expression levels vary significantly across different spatial regions within a tissue
-
-#### open-problems · Governance and independence
-
-- `governance.maintainer` = The Open Problems community, led by its core team, with a task team and task leader for each task · [S8][open-problems-s8]
+- `learned_entrant_evidence` = system ProtiCelli (the organisers' diffusion model, packaged as the challenge's reference adapter) · [S5][cell-map-prediction-dream-s5]
+  > ProtiCelli is a DiT/EDM diffusion model that generates the protein channel from reference morphology.
+- `ground_truth_source` = experimental · [S6][cell-map-prediction-dream-s6]
+  - why: Immunofluorescence images of KOLF2.1J iPSCs that CM4AI acquired and has not published, each cell's real protein channel being the truth for that cell.
+  > Models participating in this challenge will be evaluated on a set of unpublished "Human Protein Atlas style" images acquired in induced pluripotent stem cells
+- `reproducible_by_third_party` = false · [S8][cell-map-prediction-dream-s8]
+  - why: The target images are private, and the organisers grade every prediction themselves; the public benchmark module only aggregates per-image rows that the organisers' grader produces.
+  > Participants can benchmark a supplied JSONL file, but cannot recreate the official rows from predictions alone without the targets.
+- `task` = exists true; input one cell's nucleus, microtubule and endoplasmic-reticulum stains, each a 512 x 512 single-channel 8-bit PNG, aligned and not masked, a FASTA file with the target protein's amino-acid sequence (several records for an antibody with several targets), optionally the binary mask of the cell to be scored; no cell line, protein name or other metadata; output One 512 x 512 single-channel 8-bit PNG per input record, the predicted protein channel for the whole image, of which only the pixels inside the cell mask are scored.; scoring Implemented (the organisers' benchmark module): over all test images, MAE, RMSE and maximum absolute error, each mapped to 1/(1 + error/target RMS), and cosine similarity, mapped to (1 + cosine)/2, averaged with equal weights into a score from 0 to 1. Announced for the final ranking: four questions (location, arrangement, realism and variability over several seeded runs per cell), each averaged within and then across proteins and scaled so that simple guesses score 0 and another real cell of the same protein scores 1, combined with fixed weights; the metrics are not yet published.; tests_hidden_from_system true · [S12][cell-map-prediction-dream-s12]
+  > No cell line or other metadata is supplied.
+- `entrant_classes` = class judge's entry or test-set exposed (organiser-affiliated labs); ranked_separately false · [S13][cell-map-prediction-dream-s13]
+  > Organizer-affiliated teams may still submit methods which will be evaluated and labeled as "judge's entry" or "test-set exposed" on the leaderboard, but will not be eligible for prize consideration or announcement of best performance.
+- `entrant_classes` = class teams led by a non-US citizen or non-permanent resident; ranked_separately false · [S13][cell-map-prediction-dream-s13]
+  > Teams whose Team Lead is not a citizen or permanent resident of the United States are encouraged to register, submit entries, and be scored and ranked on the leaderboard alongside all other teams.
+- `execution.compute_tier` = provided-allocation · [S12][cell-map-prediction-dream-s12]
   - why: \[withheld: it may name a person; see the entry file\]
   > \[withheld: it may name a person; see the entry file\]
-- `governance.maintainer_type` = community-collective · [S6][open-problems-s6]
-  > A community-owned platform for benchmarking single-cell analysis.
-- `governance.submission_process` = sandboxed-rerun, open-source-gated, maintainer-run · [S9][open-problems-s9]
-  > Community members can actively contribute to the development and refinement of single-cell omics benchmarks, which are then run by our computational infrastructure.
-- `governance.independence_flags` = flag maintainer-competes-on-own-benchmark · [S10][open-problems-s10]
-  > \[withheld: it may name a person; see the entry file\]
-- `governance.funding` · [S8][open-problems-s8]
-  > \[withheld: it may name a person; see the entry file\]
+- `execution.reproducibility_tier` = not-independently-reproducible · [S8][cell-map-prediction-dream-s8]
+  - why: The test images and their targets stay with the organisers, who alone grade predictions; others can score only their own splits of the training data.
+  > The current target TIFFs are private.
+- `execution.harness` = anvil-dream-participant (PyPI; cm4ai-anvil-dream-challenge/anvil-dream-participant): the participant CLI, the WDL contract checks and the benchmark module that aggregates graded per-image rows into the score; the raw grading stays with the organisers · [S16][cell-map-prediction-dream-s16]
+  > The standalone participant package includes the exact benchmark implementation used by the organizer.
+- `aggregation_policy` = official-aggregate · [S4][cell-map-prediction-dream-s4]
+  - why: The implemented score is one figure, the mean of four components, and the announced final score combines its four questions with fixed weights into one, with the per-question scores shown beside it.
+  > The four questions are combined with fixed weights into one score.
 
-#### open-problems · Lifecycle and activity
+#### cell-map-prediction-dream · Data and licence
 
-- `lifecycle` = active · [S5][open-problems-s5]
-  - why: Tasks keep releasing and re-scoring. Predict Modality v0.2.0, released on 2026-10-09, added eight methods, and the site carries its results; the openproblems repository was last pushed on 2026-10-02 (GitHub API).
-  > "published\_at":"2026-10-09T15:23:42Z"
-- `activity` = accepting-submissions · [S6][open-problems-s6]
-  - why: Methods, datasets and tasks are taken by pull request at any time; the platform itself has not run in rounds (the NeurIPS competitions are separate benchmarks, review\_checks).
-  > anyone can contribute a new method or propose a new problem
+- `data.access` = private-test-server · [S14][cell-map-prediction-dream-s14]
+  - why: Entrants hand over models, which the organisers run on hidden data; neither the test images nor their targets are released.
+  > Organizers will then run and evaluate your model on hidden data.
+- `data.data_provenance` = experimental-measurement · [S15][cell-map-prediction-dream-s15]
+  > Its overarching mission is to produce ethical, AI-ready datasets of cell architecture, inferred from multimodal data collected for human cell lines, to enable transformative biomedical AI research.
+- `data.contamination_risk` = low · [S6][cell-map-prediction-dream-s6]
+  > Apart from the training set above, CM4AI has not released its KOLF2.1J IF images.
+- `data.contamination_evidence` = stance against · [S5][cell-map-prediction-dream-s5]
+  > All current models train on the Human Protein Atlas and/or OpenCell, so any held-out benchmark must exclude not only our own training data but also those corpora, preventing leakage that inflates sequence-based models.
+- `data.ceiling_anchor_type` = theoretical-maximum · [S8][cell-map-prediction-dream-s8]
+  > The overall score is the arithmetic mean of those four values, ranges from 0 to 1, and higher is better.
+- `data.dataset_licence` = CC-BY-4.0 · [S6][cell-map-prediction-dream-s6]
+  > CC BY 4.0, with CM4AI attribution
+- `data.size` = count 50000; unit single-cell images of KOLF2.1J iPSCs stained for the 500 disclosed proteins; subset hidden test set, disclosed half · [S1][cell-map-prediction-dream-s1]
+  > We evaluate submissions on a hidden test set comprising images of 50,000 cells for the 500 disclosed proteins and 50,000 cells stained with one of 400 undisclosed proteins.
+- `data.size` = count 50000; unit single-cell images of KOLF2.1J iPSCs stained for one of 400 undisclosed proteins; subset hidden test set, undisclosed half · [S1][cell-map-prediction-dream-s1]
+  > We evaluate submissions on a hidden test set comprising images of 50,000 cells for the 500 disclosed proteins and 50,000 cells stained with one of 400 undisclosed proteins.
+- `data.size` = count 1245396; unit single-cell crops from 86,568 HPA v25 fields of view (15,674 antibodies, 39 cell lines); subset HPA-train (training) · [S6][cell-map-prediction-dream-s6]
+  > set holds \*\*1,245,396 cells\*\* from 86,568 FOVs
+- `data.size` = count 104352; unit single KOLF2.1J cells from 990 fields of view, stained for 495 antibodies (494 genes); subset KOLF-train (training) · [S6][cell-map-prediction-dream-s6]
+  > \*\*104,352 single cells\*\* from 990 FOVs, stained for \*\*495 antibodies\*\* (494 genes)
+- `execution.code_licence` = Apache-2.0 · [S17][cell-map-prediction-dream-s17]
+  > Apache License Version 2.0, January 2004
 
-**Open review checks** (8):
+#### cell-map-prediction-dream · Governance and independence
 
-1. (field `subsets`) Identity. One entry for the platform with its 13 tasks as subsets; each task has its own datasets, metrics, controls, releases and ranking, and could instead be an entry of its own. The taxonomy's examples cite this platform as \`open-problems-in-single-cell-analysis\`, an id this entry (\`open-problems\`, as assigned) does not use.
-2. (field `versions`) The NeurIPS 2021 and 2022 multimodal integration competitions and the NeurIPS 2023 perturbation competition are treated as separate benchmarks, not versions or \`events\` of this entry. They ran as competitions with their own participants, data and timelines (the 2021 one built on two platform tasks), while the platform is a standing benchmark; the taxonomy cites the 2023 one separately as \`open-problems-op3\`. The 2023 competition's task now lives on as the Perturbation Prediction subset. The sources read do not describe how the competitions were scored. · [S2][open-problems-s2]
-   > Leveraging the batch integration and matching modality tasks as a basis, we previously set up popular competitions for multimodal data integration at NeurIPS 2021
-3. (field `governance.submission_process`) maintainer-run beside sandboxed-rerun rests on maintainers entering methods whose developers did not submit them, as with the NeurIPS 2022 winner ported into Predict Modality; no source says who adds most methods. · [S5][open-problems-s5]
-   > Added the winning solution of the NeurIPS 2022 competition
-4. (field `governance.submission_process`) open-source-gated rests on a pull request into the task's public repository being the only route to a score; no rule read says in so many words that a method's own package must be open source. · [S2][open-problems-s2]
-   > adding a new method is as simple as opening a pull request to the repository and adding a new file that follows the API for that task
-5. (field `governance.independence_flags`) maintainer-competes-on-own-benchmark rests on Cell-Cell Communication's maintainer authoring LIANA, whose methods it ranks. Other tasks were not checked for methods from the core team's or advisors' labs. · [S10][open-problems-s10]
-   > \[withheld: it may name a person; see the entry file\]
-6. (field `capability`, needs a specialist) scientific-prediction fits most tasks, but Batch Integration and Dimensionality Reduction score representations (batch removal and conservation of biology, 2D embeddings), which no capability term describes; domain-metric was rejected only because no Metric entities are recorded for kBET, LISI and ASW.
-7. (field `released`) released is null. No source dates a first release; the tasks were public by 2021, the preprint was posted on 2024-04-04 and the paper published on 2025-07-01.
-8. (field `data.ceiling_anchor_type`) ceiling\_anchor\_type is null. Scores are scaled between each task's worst and best control methods; where the best control is a perfect prediction run on the data this resembles measured-ceiling, but methods can score above it. · [S10][open-problems-s10]
-   > Perfect prediction of cell-cell communication events from target data
+- `governance.maintainer` = The CM4AI/AnVIL DREAM Challenge organisers (the Bridge2AI CM4AI project and NHGRI's AnVIL), run as a DREAM Challenge on Synapse (Sage Bionetworks) · [S1][cell-map-prediction-dream-s1]
+  - why: The challenge pairs the CM4AI project's data with NHGRI's AnVIL platform. The home page lists organisers and a scientific advisory board at Stanford University, the University of California San Diego, Oregon Health & Science University, Johns Hopkins University, NHGRI and NIH, and NYU Langone Health; the code is in the cm4ai-anvil-dream-challenge GitHub organisation, the training copy on Hugging Face is held by one laboratory's organisation account, and the site is a Synapse project listed by DREAM Challenges.
+  > This Challenge brings together the massive amounts of data generated by the Bridge2AI project and the NHGRI's AnVIL cloud genomics platform.
+- `governance.maintainer_type` = community-collective · [S13][cell-map-prediction-dream-s13]
+  > Individuals in labs that helped organize this challenge, who may have had access to the held-out training/test data, or are in a lab directly funded through the CM4AI AnVIL Generative Image Challenge are not eligible for prize money.
+- `governance.submission_process` = containerized-algorithm-submission · [S4][cell-map-prediction-dream-s4]
+  > Participants submit their model (code and weights), not images.
+- `governance.independence_flags` = flag single-evaluator-private-test-set · [S8][cell-map-prediction-dream-s8]
+  > The current target TIFFs are private.
+- `governance.independence_flags` = flag maintainer-competes-on-own-benchmark · [S5][cell-map-prediction-dream-s5]
+  > Submissions from organizing labs are evaluated and shown on the leaderboard as judge's entries
+- `governance.funding` · [S13][cell-map-prediction-dream-s13]
+  > The NHGRI supported this DREAM Challenge through a one-time budget modification to the CM4AI award
+- `governance.participation` · [S10][cell-map-prediction-dream-s10]
+  > {"count":97}
+- `governance.independence_policy` · [S13][cell-map-prediction-dream-s13]
+  > Organizer-affiliated teams may still submit methods which will be evaluated and labeled as "judge's entry" or "test-set exposed" on the leaderboard, but will not be eligible for prize consideration or announcement of best performance.
+- `governance.known_limitation` · [S9][cell-map-prediction-dream-s9]
+  > No single metric is enough; for example, dim images score well on error-based metrics whatever their pattern.
 
-**Reviewer checklist** for `open-problems`:
+#### cell-map-prediction-dream · Lifecycle and activity
+
+- `lifecycle` = active · [S10][cell-map-prediction-dream-s10]
+  - why: The challenge is running and being entered. Its Phase 1 round is open, and the participant team, which registering joins, had 97 members on 2026-11-28; the Results page is built to list scored submissions, though its table could not be read anonymously.
+  > {"count":97}
+- `activity` = accepting-submissions · [S11][cell-map-prediction-dream-s11]
+  - why: A round of the queue is open now.
+  > "roundStart":"2026-10-20T16:00:00.000Z","roundEnd":"2026-12-02T00:59:00.000Z"
+- `events` = name Bridge2AI Open House, 20 October 2026; kind launch-event · [S2][cell-map-prediction-dream-s2]
+  > October 20th, 2026: Bridge2AI Open House
+- `events` = name Phase 1 deadline, 1 December 2026 (interim results); kind interim-deadline · [S2][cell-map-prediction-dream-s2]
+  > December 1st, 2026: Phase 1 deadline
+- `events` = name Challenge end, 1 February 2027; kind final-deadline · [S2][cell-map-prediction-dream-s2]
+  > February 1st, 2027: Challenge End
+- `history` = date 2026-10-20; event channel-opened; field governance.submission\_process; to containerized-algorithm-submission · [S11][cell-map-prediction-dream-s11]
+  > "roundStart":"2026-10-20T16:00:00.000Z","roundEnd":"2026-12-02T00:59:00.000Z"
+
+**Open review checks** (11):
+
+1. (field `activity`) Re-check after the Phase 1 deadline (round 596 closes on 2026-12-02 at 00:59 UTC): whether a final round opens on queue 9620108 (activity is accepting-submissions only while a round is open; between-rounds or results-pending fit the gap), whether the Results table becomes readable without an account and what it shows, whether the final metrics are published (then add model-derived-metric for SubCell features and move ceiling\_anchor\_type to experimental-replicate), and whether the undisclosed half is reported separately. Also re-check after 2027-02-01. · [S2][cell-map-prediction-dream-s2]
+   > December 1st, 2026: Phase 1 deadline
+2. (field `domain`, needs a specialist) Placement. No biology-genetics leaf covers subcellular protein localisation or image-based spatial proteomics; bench tag-gap logged the miss (2026-11-27-cell-map-prediction-dream-001, proposed biology-genetics/subcellular-localization). single-cell-analysis is taken through its modality-prediction arm, although the leaf is written for omics measurements; protein-function-prediction is the other near call. vision/image-generation as secondary rests on the announced realism and variability questions, since the implemented score is pixel error against a reference.
+3. (field `evaluation_method`) Two scoring designs. The Evaluation page describes four calibrated questions combined with fixed weights, while the Evaluation Resources page and the participant package give the benchmark the organisers run as an equal mean of four pixel-agreement components, and cm4ai-evaluate says no metric is final. evaluation\_method, ceiling\_anchor\_type and the task's scoring follow the implemented score; which one produced the Results page's score column was not read. · [S7][cell-map-prediction-dream-s7]
+   > Additional metrics may be introduced as evaluation design is finalized.
+4. (field `data.size`) The sizes disagree. The home page gives a 100,000-cell test set (50,000 for 500 disclosed and 50,000 for 400 undisclosed proteins) and calls the public KOLF2.1J training set 50,000 cells for 500 proteins; the Data page gives the test set as about 500 proteins and 50,000 cells and KOLF-train as 104,352 cells for 495 antibodies. The entry takes the home page for the test set and the Data page for the training sets. · [S6][cell-map-prediction-dream-s6]
+   > The held-out test set covers about \*\*500 proteins\*\* and about \*\*50,000 single cell images\*\* of KOLF2.1J iPSCs
+5. (field `governance.independence_flags`) maintainer-competes-on-own-benchmark rests on the organisers' own statements, that organising labs' submissions are shown on the board as judge's entries and that ProtiCelli, their model, is the state of the art, and not on an entry seen on the board, which could not be read. Leaving it unset until a judge's entry appears is the alternative. · [S5][cell-map-prediction-dream-s5]
+   > We position our ProtiCelli model as state-of-the-art for spatial accuracy
+6. (field `governance.independence_flags`) Prize funding. The prizes, cash and Google Cloud credits, are credited to NIH support, but whether Google contributes the credits is not stated, so prize-sponsored-by-industry is unset. Google systems are not what is evaluated, so funded-by-evaluated-party would not apply either way. · [S1][cell-map-prediction-dream-s1]
+   > Thanks to generous support from the NIH, we're pleased to announce the following prizes awarded to top competitors.
+7. (field `governance.maintainer_type`) maintainer\_type community-collective, from several organising labs and a shared GitHub organisation. academic-lab (one laboratory's organisation account holds the training copy on Hugging Face) or government-agency (NHGRI funds the challenge through the CM4AI award and AnVIL runs it) would follow from naming a single holder; DREAM5 was recorded as conference-workshop for the DREAM series.
+8. (field `designed_for_subjects`) designed\_for\_subjects is scientific-surrogate-model alone. generative-media-model also fits the entrants, but with composite it resolves the model-graded profile and its prompting fields; if the final score adds model-derived metrics, revisit both the subject and the profile.
+9. (field `data.contamination_risk_note`, needs a specialist) The 400 undisclosed proteins may have Human Protein Atlas images in other cell lines, since HPA-train covers 15,674 antibodies, which would make the undisclosed half unseen in KOLF2.1J only. The organisers say held-out benchmarks must exclude HPA and OpenCell, but not whether this test set does.
+10. (field `liveness`) The Results page is a query of a Synapse submission view (syn77802699), which answered an anonymous read with 403, so no scored submission, submission count or update date was read and liveness.leaderboard\_last\_updated is unset. The participant README also links the challenge site at another Synapse project (syn74338981), which answered 403 too and may be a staging copy. · [S18][cell-map-prediction-dream-s18]
+   > \[challenge site on Synapse\](https://www.synapse.org/Synapse:syn74338981/wiki/639954)
+11. (field `released`) The DREAM Challenges post still files the challenge under Pre-Register (2026-09-30), not updated since the launch; the dates here rest on the Synapse pages and the round record. · [S3][cell-map-prediction-dream-s3]
+   > Pre-Register The spatial organization of proteins within cells underpins nearly all cellular functions.
+
+**Reviewer checklist** for `cell-map-prediction-dream`:
 
 - [ ] Identity and id: the name, aliases, id, paper and release date are right, and this is one benchmark, not a family or an edition of another
 - [ ] Domain and capabilities: the primary and secondary subdomains, capabilities, evaluation methods and intended subjects fit, and no rejected term should have been kept
@@ -1597,17 +1616,26 @@ Considered and rejected:
 - [ ] Every open review check above is answered or resolved
 - [ ] Nothing here would embarrass the catalogue in front of a specialist
 
-[open-problems-s1]: https://raw.githubusercontent.com/openproblems-bio/openproblems/main/README.md
-[open-problems-s2]: https://www.researchsquare.com/article/rs-4181617/v1.pdf
-[open-problems-s3]: https://openproblems.bio/benchmarks/perturbation_prediction
-[open-problems-s4]: https://openproblems.bio/benchmarks/batch_integration
-[open-problems-s5]: https://api.github.com/repos/openproblems-bio/task_predict_modality/releases
-[open-problems-s6]: https://openproblems.bio/
-[open-problems-s7]: https://openproblems.bio/
-[open-problems-s8]: https://openproblems.bio/about
-[open-problems-s9]: https://openproblems.bio/documentation/fundamentals/philosophy/
-[open-problems-s10]: https://openproblems.bio/benchmarks/cell_cell_communication
-[open-problems-s11]: https://openproblems.bio/benchmarks
+[cell-map-prediction-dream-s1]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643745
+[cell-map-prediction-dream-s2]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643939
+[cell-map-prediction-dream-s3]: https://dreamchallenges.org/cm4ai-anvil-cell-map-prediction/
+[cell-map-prediction-dream-s4]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643944
+[cell-map-prediction-dream-s5]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643938
+[cell-map-prediction-dream-s6]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643943
+[cell-map-prediction-dream-s7]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643941
+[cell-map-prediction-dream-s8]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643950
+[cell-map-prediction-dream-s9]: https://raw.githubusercontent.com/cm4ai-anvil-dream-challenge/cm4ai-evaluate/8eaca7279e706ab7d071413b0c1bd537f23c03be/README.md
+[cell-map-prediction-dream-s10]: https://repo-prod.prod.sagebase.org/repo/v1/teamMembers/count/3613145
+[cell-map-prediction-dream-s11]: https://repo-prod.prod.sagebase.org/repo/v1/evaluation/9620108/round/596
+[cell-map-prediction-dream-s12]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643946
+[cell-map-prediction-dream-s13]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643936
+[cell-map-prediction-dream-s14]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643937
+[cell-map-prediction-dream-s15]: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1101%2F2024.05.21.589311%22&format=json&resultType=core
+[cell-map-prediction-dream-s16]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643948
+[cell-map-prediction-dream-s17]: https://raw.githubusercontent.com/cm4ai-anvil-dream-challenge/anvil-dream-participant/90c8baf6cabd7bcacade0adb20e5c51a9b77901e/LICENSE
+[cell-map-prediction-dream-s18]: https://raw.githubusercontent.com/cm4ai-anvil-dream-challenge/anvil-dream-participant/90c8baf6cabd7bcacade0adb20e5c51a9b77901e/README.md
+[cell-map-prediction-dream-s19]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643951
+[cell-map-prediction-dream-s20]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643952
 
 ### 2.8 ASAP Discovery x OpenADMET Antiviral Competition (asap-antiviral-competition)
 
@@ -2291,14 +2319,14 @@ Considered and rejected:
 | Knowledge & memory<br>`knowledge-and-memory` | has-benchmarks | 1 / 0 | knowledge-recall 0, factual-precision 0, memory-retention 0, context-integration 1 |
 | Formal & quantitative<br>`formal-quantitative-reasoning` | has-benchmarks | 1 / 0 | deductive-reasoning 0, quantitative-reasoning 0, constraint-satisfaction 1 |
 | Abstraction & analogy<br>`abstraction-and-analogy` | not-yet-surveyed | 0 / 0 | abstraction 0, inductive-reasoning 0, analogical-reasoning 0, compositional-generalization 0 |
-| Causal & experimental<br>`causal-and-experimental-inference` | has-benchmarks | 23 / 1 | abductive-reasoning 0, causal-reasoning 3, hypothesis-generation 0, experimental-design 0, scientific-prediction 22 |
+| Causal & experimental<br>`causal-and-experimental-inference` | has-benchmarks | 25 / 2 | abductive-reasoning 0, causal-reasoning 3, hypothesis-generation 0, experimental-design 0, scientific-prediction 24 |
 | Signal, space & time<br>`perception-space-time` | not-yet-surveyed | 0 / 0 | perception 0, grounding 0, spatial-reasoning 0, temporal-reasoning 0 |
-| Planning & search<br>`planning-and-search` | has-benchmarks | 1 / 0 | planning 0, search-exploration 0, optimization 1 |
+| Planning & search<br>`planning-and-search` | has-benchmarks | 1 / 1 | planning 0, search-exploration 0, optimization 1 |
 | Action & execution<br>`action-and-execution` | has-benchmarks | 1 / 0 | sensorimotor-control 0, tool-use 1, long-horizon-execution 0 |
-| Controlled generation<br>`controlled-generation` | has-benchmarks | 1 / 0 | generation-fidelity 1, creativity-novelty 0, instruction-following 0 |
+| Controlled generation<br>`controlled-generation` | has-benchmarks | 1 / 1 | generation-fidelity 1, creativity-novelty 0, instruction-following 0 |
 | Conduct & cooperation<br>`conduct-and-cooperation` | not-yet-surveyed | 0 / 0 | collaboration 0, communication 0, honesty 0, harm-avoidance 0 |
 | Learning & transfer<br>`learning-and-transfer` | has-benchmarks | 2 / 0 | sample-efficiency 1, continual-learning 0, transfer-learning 1 |
-| Shift & robustness<br>`robustness-and-stability` | has-benchmarks | 8 / 1 | distribution-shift-generalization 7, adversarial-robustness 0, reliability-consistency 1 |
+| Shift & robustness<br>`robustness-and-stability` | has-benchmarks | 8 / 2 | distribution-shift-generalization 7, adversarial-robustness 0, reliability-consistency 1 |
 | Uncertainty handling<br>`uncertainty-and-self-monitoring` | has-benchmarks | 1 / 0 | calibration-uncertainty 1, probabilistic-forecasting 0, self-correction 0 |
 | Autonomy & oversight<br>`autonomy-and-oversight` | not-yet-surveyed | 0 / 0 | autonomy 0, self-improvement 0, situational-awareness 0 |
 

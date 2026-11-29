@@ -1,0 +1,644 @@
+# data/benchmarks/biology-genetics/lafa.yaml
+#
+# P1-S12 sweep follow-up: a new entry from the 2026-11-17 biology-genetics sweep's new-candidate finding.
+# Filled from the LAFA paper as published in Bioinformatics Advances (August 2026, 10.1093/bioadv/vbag221), read
+# as Europe PMC full-text XML; its arXiv abstract page (2604.20782, v2 of 2026-06-10) for the dates, and the
+# supplementary PDF attached to v2, for the baselines, the knowledge subsets and the metrics; the README and the
+# overall-ranking chart's source of the results repository, CAFA_forever, in the Iowa State lab's GitHub
+# organisation at commit c3fd5b9 (2026-08-11); the catalog and one release's metadata that the script-rendered
+# site functionbench.net loads as JSON; the release catalog of the development copy of the repository, in a
+# personal account, at 2ce2457 (2026-11-19); and Hugging Face's API record of the data repository. The ceiling
+# rests on the CAFA3 report, a Source cafa already cites. Every quote below is checked by the quote-substring
+# validator against those Sources' committed extracts.
+#
+# A separate benchmark from cafa, recorded as its variant (lineage below): the CAFA organisers' persistent
+# server, which runs CAFA's protocol, knowledge subsets, scorer and baselines on hosted containers between
+# rounds, with new targets at every UniProt-GOA release and no items in common with any CAFA round.
+
+id: lafa
+name: LAFA
+aliases:
+  - Longitudinal Assessment of Protein Function Annotation Models
+  - Longitudinal Assessment of Function Annotation
+  - CAFA Forever
+tagline: Hosted protein function predictors re-scored against Gene Ontology annotations as each
+  UniProt-GOA release adds them.
+description: >
+  A persistent server from the CAFA organisers that evaluates protein function prediction methods continuously
+  between CAFA rounds. Developers hand over an open-source method as a container, which the organisers
+  pull from Docker Hub once and run offline on their high-performance cluster. At each time point, a UniProt-GOA
+  release about every eight weeks, the server builds a SwissProt test set, a training set of experimentally
+  annotated proteins and the GO graph; the hosted methods predict a score for each protein-term pair.
+  Any two time points make a window, whose ground truth is the experimental annotations that SwissProt
+  proteins with unchanged sequences gained in between, split as in CAFA into no-knowledge, limited-knowledge
+  and partial-knowledge proteins and the three GO aspects. Only predictions that existed at the window's
+  start are scored. The CAFA-evaluator computes precision and recall over thresholds 0.01 apart, with
+  terms weighted by information accretion, and reports the F1 at the best threshold (Fmax); the site shows
+  micro-averaged weighted Fmax and precision-recall curves for each cell, an overall ranking that averages
+  the nine cells, and comparisons between windows, for instance a retrained method against its old version.
+  In the paper's testbed, three hosted methods (TransFew, FunBind and DeepGOPlus) and four CAFA baselines
+  (Naive, BLAST, non-experimental GOA and ProtT5 embedding similarity) were scored retrospectively on
+  7,401 proteins that gained annotations between the September 2025 and March 2026 releases; the organisers
+  plan to scale to all of SwissProt.
+self_description:
+  source: src-bioadv-2026-lafa
+  quote: Here we introduce the Longitudinal Assessment of Protein Function Annotation Models server
+    (LAFA) as a persistent benchmarking system for protein function prediction methods.
+external_ids:
+  arxiv: '2604.20782'
+paper:
+  title: 'LAFA: a framework for reproducible longitudinal assessment of protein function annotation models'
+  arxiv: '2604.20782'
+  doi: 10.1093/bioadv/vbag221
+  source: src-bioadv-2026-lafa
+released: 2026-04-22
+released_note: The arXiv v1, the first public description; v2 followed on 2026-06-10 and the journal
+  version on 2026-08-07 (Europe PMC's record). The first time point (September 2025) is older;
+  GitHub's and Hugging Face's API records date the results repository's development copy to
+  2025-08-01 and the data repository to 2025-09-16.
+released_source: src-arxiv-2604-20782
+released_quote: '[Submitted on 22 Apr 2026 (v1), last revised 10 Jun 2026 (this version, v2)]'
+release_venue: Bioinformatics Advances 6(1), vbag221 (2026), an application note
+
+# --- Taxonomy --------------------------------------------------------------------------------
+
+domain:
+  primary: biology-genetics/protein-function-prediction
+  secondary: []
+domain_basis:
+  reason: The server scores Gene Ontology terms assigned to protein sequences against experimentally
+    validated GO annotations that accrue in UniProt-GOA, which is the leaf's definition and what its
+    example, cafa, scores.
+  source: src-bioadv-2026-lafa
+  quote: predictions (in the format of protein-term-score) are compared with the ground truth (in
+    the format of protein-term)
+capability:
+  - scientific-prediction
+capability_basis:
+  scientific-prediction:
+    reason: The hosted methods predict a biological property, a protein's function, from its
+      sequence alone, and the score compares the prediction with experimentally supported
+      annotations.
+    source: src-bioadv-2026-lafa
+    quote: TransFew, FunBind, and DeepGOPlus are already trained methods, and take protein sequences
+      as the only required input.
+capability_considered_and_rejected:
+  - term: probabilistic-forecasting
+    reason: As for cafa, the truth is curated after the prediction, but what is predicted is a
+      property the protein already has; only its experimental annotation is missing. The prospective
+      element is recorded as prospective-resolution and resolves-over-time.
+  - term: distribution-shift-generalization
+    reason: The organisers compare windows of different lengths and a retrained method with its
+      earlier version to study performance decay, but the test proteins stay a stable SwissProt set;
+      what moves is the ground truth as annotations accrue, not the inputs, and no shifted condition
+      is scored apart.
+  - term: continual-learning
+    reason: A retrained container is scored beside its earlier version, but the protocol presents no
+      sequence of tasks and scores no retention.
+    source: src-bioadv-2026-lafa
+    quote: If a participating method retrains their model with updated training data and submits a
+      new container
+  - term: calibration-uncertainty
+    reason: The scores are consumed only through a swept threshold (Fmax), so any order-preserving
+      rescaling of a method's scores leaves its result unchanged.
+
+evaluation_method:
+  - prospective-resolution
+  - domain-metric
+  - classification-metric
+evaluation_method_basis:
+  reason: >
+    prospective-resolution because a window's ground truth is the experimental annotations that proteins
+    gained after its start, and only predictions that existed at the start, from containers trained before
+    it and run offline, are scored. domain-metric for the headline, Fmax over precision and recall weighted
+    by each GO term's information accretion, a measure defined over the ontology by the CAFA papers, as
+    in cafa. classification-metric for the unweighted F1 at the best threshold, which the same evaluation
+    produces.
+  source: src-arxiv-2604-20782-v2-supplementary
+  quote: A protein is evaluated only on annotations that were not present for that protein at t0.
+evaluation_method_considered_and_rejected:
+  - term: entrant-relative-ranking
+    reason: Each method's Fmax is computed from its own predictions against the window's ground
+      truth; the overall ranking averages a method's own nine cells and does not move when another
+      method is added.
+  - term: composite
+    reason: The overall ranking averages one metric, weighted Fmax, over knowledge subsets and GO
+      aspects, which the term's exclusion covers.
+  - term: wet-lab-validation
+    reason: The ground truth is biocurators' annotations from published experiments; nothing is
+      assayed because of a prediction.
+designed_for_subjects:
+  - domain-specialist-model
+  - classical-algorithm
+designed_for_subjects_basis:
+  reason: The hosted methods are function predictors built for this task (TransFew, combining
+    protein and GO-term representations; FunBind, a multimodal model run on sequence alone;
+    DeepGOPlus, combining a convolutional network with sequence similarity). Naive term frequency,
+    BLAST transfer and the non-experimental GOA annotations, which have no learned component, are
+    scored beside them as baselines, which the classical-algorithm test counts; the ProtT5 embedding
+    baseline is learned.
+  source: src-bioadv-2026-lafa
+  quote: BLAST baseline transfers GO annotations from homologous proteins via BLASTp search
+designed_for_subjects_considered_and_rejected:
+  - term: task-specific-supervised-model
+    reason: As for cafa, its exclusion sends tasks of a scientific discipline to
+      domain-specialist-model.
+  - term: hosted-inference-endpoint
+    reason: The server does not query a developer's endpoint; it pulls the container once and runs
+      it itself, offline.
+    source: src-bioadv-2026-lafa
+    quote: containerized methods are pulled from Dockerhub into our high-performance computing
+      system
+  - term: scientific-surrogate-model
+    reason: A predictor is scored against curated annotations of a protein's role, not against what
+      an assay would output for a given input.
+
+lifecycle: active
+lifecycle_basis:
+  reason: The deployed site's catalog, generated on 2026-08-11, lists six scored windows over four
+    time points; the development copy of the repository published two more windows, from March 2026
+    to June and to September 2026, on 2026-11-18. The results are the organisers' runs of the hosted
+    methods (see review_checks on the testbed).
+  source: src-github-lafa-dev-catalog
+  quote: '"generated_at": "2026-11-18T20:45:30+00:00"'
+activity: accepting-submissions
+activity_note: Entry is by contacting the corresponding authors and handing over a container built
+  to the organisers' containerisation guide; the server has no rounds or deadlines. Whether a
+  container sent now would be accepted was not tested.
+activity_basis:
+  reason: The paper invites developers to host their methods and names the route, and the server
+    runs continuously rather than in rounds.
+  source: src-bioadv-2026-lafa
+  quote: If you wish to host your model on LAFA, please contact the corresponding authors.
+
+# --- Admissibility (04 S5; 00 S6 A5) ---------------------------------------------------------
+
+learned_entrant_evidence:
+  - system: DeepGOPlus
+    source: src-bioadv-2026-lafa
+    observed_on: 2026-11-28
+    quote: DeepGOPlus combines learned features from deep convolutional neural networks and sequence
+      similarity-based predictions.
+  - system: TransFew
+    source: src-bioadv-2026-lafa
+    observed_on: 2026-11-28
+    quote: TransFew was trained on GO annotations in November 2022 and tested on December 2023 data
+evaluation_target: learned-system
+execution_mode: automated
+ground_truth_source: experimental
+ground_truth_source_note: Experimentally validated GO annotations that SwissProt proteins gain in
+  UniProt-GOA between a window's two time points; for time points after March 2026 also those in the
+  SwissProt DAT file and the GO Consortium's contributing databases (see versions). They do not
+  exist when the window opens, so the ground truth resolves over time.
+reproducible_by_third_party: true
+reproducible_by_third_party_basis:
+  reason: The pipeline (Nextflow back-end and front-ends) is public under GPL-3.0, the hosted
+    containers are pulled from Docker Hub, the per-window ground truth and results are TSV files in
+    the repository, and the scorer is the public CAFA-evaluator, so a published window can be
+    rebuilt. The prediction files themselves are not published, and the time-point bundles on
+    Hugging Face need an account (see data.access).
+  source: src-bioadv-2026-lafa
+  quote: so that any past analysis can be reliably reconstructed and any future time point/time
+    window can be added with minimal manual intervention
+
+task:
+  exists: true
+  input:
+    - the amino-acid sequences of the time point's SwissProt test proteins (in the testbed, only the
+      window's ground-truth targets), run through each hosted container offline
+    - for the baselines, the time point's training set of experimentally annotated SwissProt
+      proteins, its GO graph and its non-experimental GOA annotations
+  output: A score for each protein-GO term pair the method predicts (protein-term-score), propagated
+    to the GO aspect roots before evaluation.
+  scoring: Per window, GO aspect (MF, BP, CC) and knowledge subset (no-, limited- and
+    partial-knowledge), precision and recall over thresholds 0.01 apart against the annotations
+    gained in the window, with terms weighted by information accretion and pooled across proteins on
+    the site, reporting the F1 at the best threshold (Fmax). The site's overall ranking averages a
+    method's weighted Fmax over the nine subset-aspect cells.
+  tests_hidden_from_system: true
+  blinding:
+    source: src-bioadv-2026-lafa
+    quote: containerization also mitigates leakage by preventing the assessed methods from accessing
+      data after the designated t0 date
+  task_distribution_drifts: true
+  source: src-bioadv-2026-lafa
+  quote: Precision, recall, and F1 measures are computed for each threshold (with a threshold step
+    size of 0.01 over the score of predictions), and the F1 score at the best threshold is reported
+    as the overall performance metric
+
+# --- Data ------------------------------------------------------------------------------------
+
+data:
+  access: fully-open
+  access_note: Each published window's ground truth (per knowledge subset), target list and results
+    are TSV files under data/releases in the public GitHub repository (its tree at c3fd5b9, read
+    through GitHub's API), and the ground truth itself comes from public UniProt-GOA and SwissProt
+    releases. The time-point bundles (training and test sequences, GO graph, information-accretion
+    weights, filtered GAF) are on a Hugging Face repository with automatic gating, which needs an
+    account and click-through acceptance; it was read only through its API record. The containers
+    are on Docker Hub.
+  access_basis:
+    reason: The evaluation data behind every published score, labels included, can be downloaded
+      from the repository without an account.
+    source: src-github-lafa-readme
+    quote: Published TSV releases (backend output)
+  refresh: resolves-over-time
+  refresh_note: A time point per UniProt-GOA release, about every eight weeks (2025-09-04,
+    2025-11-10, 2025-12-04 and 2026-03-04 on the deployed site; June and September 2026 in the
+    development copy), and a window between any two of them, so windows overlap and lengthen as
+    releases accrue. continuously-reexecuted was considered, since the organisers re-run the hosted
+    containers for each window, but resolves-over-time takes precedence.
+  refresh_basis:
+    reason: A window's targets are scored on annotations that did not exist when it opened, which
+      takes precedence over the release cadence.
+    source: src-bioadv-2026-lafa
+    quote: Second, a ground truth is constructed from experimentally validated annotations of
+      proteins in the common test set that accumulated between t0 and t1.
+  data_provenance:
+    - curated-public-database
+  data_provenance_note: Test and training proteins, GO annotations and the GO graph are selected
+    from UniProt-GOA, the UniProt Knowledgebase (SwissProt) and the GO Data Archive, which
+    biocurators compile from published experiments; for time points after March 2026 also the GO
+    Consortium's contributing databases.
+  data_provenance_source: src-bioadv-2026-lafa
+  data_provenance_quote: 'External raw data are acquired from several sources: UniProt-GOA, UniProt Knowledgebase,
+    and the GO Data Archive.'
+  contamination_risk: low
+  contamination_risk_note: >
+    Annotations present when a window opens are excluded from its ground truth, only predictions that
+    existed at its start are scored, and the hosted containers run offline on sequence alone, with training
+    data the developers date before the first time point (TransFew and FunBind November 2022, DeepGOPlus
+    May 2025). Two things weaken the guarantee: the testbed's predictions were generated retrospectively,
+    after the annotations had accrued, so the protection is the containers' frozen state rather than a
+    locked submission; and the training dates are the developers' statements. The CAFA5 report's finding,
+    behind cafa's medium, that most annotations added after a deadline rest on papers published before
+    it would apply here too but is not measured for LAFA (see review_checks).
+  contamination_risk_source: src-bioadv-2026-lafa
+  contamination_risk_quote: This accumulation window ensures that all methods only use data
+    available before ground truth annotations are accumulated.
+  contamination_evidence: []
+  ceiling_anchor_type: theoretical-maximum
+  ceiling_anchor_type_note: Fmax is bounded at 1, as the CAFA reports state for the same measure.
+    Annotations are incomplete, so a perfect predictor of a protein's true function would not reach
+    1 against them; no measured ceiling is published.
+  ceiling_anchor_type_source: src-genomebiol-2019-cafa3
+  ceiling_anchor_type_quote: The perfect prediction should have Fmax=1, at the top right corner of
+    the plot.
+  dataset_licence: null
+  dataset_licence_note: No licence is stated for the release files or the time-point bundles.
+    GitHub's licence metadata gives GPL-3.0 for the repository that holds the release files, which
+    the README does not state and which is recorded as the code licence; the Hugging Face record has
+    no card and no licence tag. The ground truth derives from UniProt and GO releases, whose terms
+    were not read.
+  size:
+    - count: 7401
+      unit: SwissProt proteins with unchanged sequences that gained experimental annotations (the
+        testbed's ground-truth target set)
+      subset: testbed, window September 2025 to March 2026
+      note: The organisers plan to extend the test set to all of SwissProt, which the paper puts at
+        550,000 to 580,000 sequences.
+      source: src-bioadv-2026-lafa
+      quote: contains 7401 proteins with unaltered amino acid sequences that have already
+        accumulated experimental annotations between the 9/2025 and 3/2026 UniProt-GOA releases
+    - count: 399
+      unit: no-knowledge targets
+      subset: window Sep_2025_Mar_2026
+      source: src-functionbench-sep-2025-mar-2026-meta
+      quote: '"NK": { "total": 399'
+    - count: 868
+      unit: limited-knowledge targets
+      subset: window Sep_2025_Mar_2026
+      source: src-functionbench-sep-2025-mar-2026-meta
+      quote: '"LK": { "total": 868'
+    - count: 6340
+      unit: partial-knowledge targets
+      subset: window Sep_2025_Mar_2026
+      note: A protein can be in both the limited- and the partial-knowledge subset, so the three
+        counts exceed the 7,401 unique targets.
+      source: src-functionbench-sep-2025-mar-2026-meta
+      quote: '"PK": { "total": 6340'
+
+# --- Governance ------------------------------------------------------------------------------
+
+governance:
+  maintainer: The CAFA organisers' LAFA team at Iowa State University, with Northeastern University
+    and the University of Missouri
+  maintainer_basis:
+    reason: The paper's authors are at two Iowa State University departments, the University of
+      Missouri, Northeastern University and Microsoft; the supplement says they used the same
+      baselines in earlier CAFA rounds. The repository sits in an Iowa State lab's GitHub
+      organisation account and the site carries Iowa State's branding.
+    source: src-arxiv-2604-20782-v2-supplementary
+    quote: In previous rounds of CAFA and currently for LAFA, we have used four baseline methods to
+      provide a reference point
+  maintainer_type: academic-lab
+  maintainer_type_note: The holder is the repository in an Iowa State University lab's GitHub
+    organisation (type Organization in GitHub's API), which the journal version names; the server is
+    a website the team deploys from it. community-collective, cafa's value, was considered, since
+    the server comes from the CAFA organisers, but LAFA is held by one lab rather than by the
+    Function COSI. A development copy sits in a team member's personal account (see review_checks).
+  submission_process:
+    - containerized-algorithm-submission
+  submission_process_note: Developers contact the corresponding authors and hand over a
+    containerised, open-source method built to the organisers' guide; the organisers check its
+    documentation and usability, pull it from Docker Hub once and run it offline on each time
+    point's targets, so the developer never sees the ground truth it is scored on. A retrained
+    container is added as a new version from the next window. The four baselines are the organisers'
+    own. Late-arriving prediction sets can be evaluated against a published window after the fact.
+  submission_process_source: src-bioadv-2026-lafa
+  submission_process_quote: containerized methods are pulled from Dockerhub into our
+    high-performance computing system
+  independence_flags: []
+  independence_flags_note: Searched on 2026-11-28. The journal version declares no conflicts of
+    interest, and the work is funded by the NIH (R01GM145937, the award that also supports CAFA) and
+    the NSF. One author lists Microsoft, which has no system among the evaluated methods. The papers
+    of two of the three hosted methods, TransFew and FunBind, were not read for their affiliations,
+    and no source read gives a hosted method's affiliation as a lab the maintainers list, so
+    maintainer-competes-on-own-benchmark is not set under the 2026-11-18 rule, and no-known-conflict
+    is not claimed (see review_checks). The ground truth is public, so
+    single-evaluator-private-test-set does not apply.
+  independence_assessed: true
+  funding:
+    source: src-bioadv-2026-lafa
+    quote: National Institute of Health R01GM145937 National Science Foundation
+  participation:
+    source: src-bioadv-2026-lafa
+    quote: We currently have three containerized methods participating in LAFA, in addition to four
+      baseline predictors.
+  participation_note: The development copy's March 2026 windows add an eighth method, PROTEA, as a
+    late-arriving prediction set (method_names.tsv at 2ce2457, read through GitHub, not cited).
+  known_limitation:
+    source: src-bioadv-2026-lafa
+    quote: Note that the small ground truth target set is used only for analysis in this study
+
+# --- Execution -------------------------------------------------------------------------------
+
+execution:
+  compute_tier: provided-allocation
+  compute_tier_basis:
+    reason: The organisers run every hosted container, the baselines and the evaluation on their own
+      cluster; a developer supplies only the container.
+    source: src-bioadv-2026-lafa
+    quote: The back-end (hosted on a high-performance computing cluster) handles all computational
+      processes including data processing, generating predictions, and evaluating them.
+  reproducibility_tier: fully-automatable
+  reproducibility_tier_note: Rebuilding a time point, running the containers and scoring a window
+    are Nextflow workflows over public releases. A blind run needs the wait for annotations, and a
+    past window's blindness rests on the containers' training dates, which is live-world-state; as
+    for cafa, that blocker is not set beside this tier.
+  reproducibility_blockers: []
+  harness_availability: official-harness
+  harness: CAFA_forever (the Nextflow back-end, the React and Streamlit front-ends and the release
+    files), with the organisers' democafa helper package, the containerisation guide and
+    CAFA-evaluator (cafaeval) with its partial-knowledge extension
+  harness_source: src-bioadv-2026-lafa
+  harness_quote: Back-end and front-end components for LAFA are available at
+  submission_channel:
+    source: src-bioadv-2026-lafa
+    quote: If you wish to host your model on LAFA, please contact the corresponding authors.
+  code_licence: GPL-3.0
+  code_licence_note: GitHub's licence metadata for the lab's CAFA_forever repository and its
+    development copy, read 2026-11-28; the README does not state it, so it is not a quoted fact.
+  runnable_via:
+    - custom
+  maintainer_rerun_policy: unstated
+
+comparability:
+  # Beyond the fallback profile: the window (its two time points, and so the UniProt-GOA releases and the
+  # annotation sources behind the ground truth), and the method's training data (the container's training
+  # date, and whether it is the original or a retrained version). subset_used (knowledge subset, GO aspect,
+  # weighted or unweighted, micro or macro) comes from the fallback.
+  material_extra:
+    - resolution_window
+    - training_data_policy
+aggregation_policy: official-aggregate
+aggregation_policy_basis:
+  reason: The site's overall method ranking is the mean of a method's weighted Fmax over the three
+    knowledge subsets and the three GO aspects, as the lab repository's chart code computes it; the
+    nine cells are shown separately too.
+  source: src-github-lafa-overall-ranking-chart
+  quote: Compute average F-max across all subset/aspect combinations for each method
+
+liveness:
+  repo_last_commit: 2026-08-11
+  leaderboard_last_updated: 2026-08-11
+  reproduction_script_present: true
+  last_checked: 2026-11-28
+
+homepage: https://functionbench.net/
+repository: https://github.com/FriedbergLab/CAFA_forever
+dataset_url: https://github.com/FriedbergLab/CAFA_forever/tree/main/data/releases
+leaderboard_url: https://functionbench.net/
+
+versions:
+  - version: testbed
+    label: The paper's testbed, UniProt-GOA ground truth on 7,401 target proteins (time points
+      September 2025 to March 2026)
+    version_kind: revision
+    items: 7401
+    changes: Four time points (the UniProt-GOA releases of 2025-09-04, 2025-11-10, 2025-12-04 and
+      2026-03-04) and the six windows between them, with ground truth from UniProt-GOA on the
+      SwissProt proteins that gained experimental annotations from September 2025 to March 2026.
+      Three hosted methods and four baselines, their predictions generated retrospectively on that
+      target set. The deployed site (catalog of 2026-08-11) shows these windows.
+    superseded_by: expanded-sources
+    frozen: true
+    sources:
+      - src-bioadv-2026-lafa
+      - src-functionbench-catalog
+      - src-functionbench-sep-2025-mar-2026-meta
+  - version: expanded-sources
+    label: Ground truth from UniProt-GOA, the SwissProt DAT file and the GO Consortium's
+      contributing databases (time points after March 2026)
+    version_kind: revision
+    changes: For time points after March 2026 the annotations come also from the SwissProt DAT file
+      and the individual GO Consortium databases. The development copy published windows from March
+      2026 to June and to September 2026 on this basis on 2026-11-18, with PROTEA added; neither is
+      on the lab repository or the deployed site yet.
+    breaking: true
+    supersedes_version: testbed
+    frozen: false
+    sources:
+      - src-bioadv-2026-lafa
+      - src-github-lafa-dev-catalog
+
+subsets:
+  - id: lafa#no-knowledge
+    label: No-knowledge targets (no experimental annotation at the window's start)
+    items: 399
+    scored_separately: true
+    evidence:
+      - source: src-arxiv-2604-20782-v2-supplementary
+        quote: The no-knowledge subset contains proteins that are experimentally unannotated at t0
+          and have acquired new GO annotations by t1.
+      - source: src-functionbench-sep-2025-mar-2026-meta
+        quote: '"NK": { "total": 399'
+    notes: Counts differ per window; 399 is the testbed window's (September 2025 to March 2026).
+      Scored per GO aspect.
+  - id: lafa#limited-knowledge
+    label: Limited-knowledge targets (annotations gained in a previously unannotated GO aspect)
+    items: 868
+    scored_separately: true
+    evidence:
+      - source: src-arxiv-2604-20782-v2-supplementary
+        quote: they are assigned to the limited-knowledge subset if they gain annotations in a
+          previously unannotated GO aspect, and/or to the partial-knowledge subset if they gain
+          annotations in the previously annotated GO aspect(s)
+      - source: src-functionbench-sep-2025-mar-2026-meta
+        quote: '"LK": { "total": 868'
+    notes: The testbed window's count. Scored per GO aspect.
+  - id: lafa#partial-knowledge
+    label: Partial-knowledge targets (new annotations in an already annotated GO aspect)
+    items: 6340
+    scored_separately: true
+    evidence:
+      - source: src-arxiv-2604-20782-v2-supplementary
+        quote: they are assigned to the limited-knowledge subset if they gain annotations in a
+          previously unannotated GO aspect, and/or to the partial-knowledge subset if they gain
+          annotations in the previously annotated GO aspect(s)
+      - source: src-functionbench-sep-2025-mar-2026-meta
+        quote: '"PK": { "total": 6340'
+    notes: The testbed window's count. Scored per GO aspect.
+
+lineage:
+  role: variant
+lineage_note: >
+  A variant of cafa by the same organisers, not an edition of it: LAFA takes CAFA's time-delayed protocol,
+  its no-, limited- and partial-knowledge subsets, its scorer (CAFA-evaluator) and its four baselines,
+  but draws new targets from SwissProt at every UniProt-GOA release, shares no items with any CAFA round,
+  runs hosted containers instead of collecting predictions by a deadline, and is versioned, published
+  and cited on its own. Under 04 S4 that is a separately maintained benchmark with a lineage link; the
+  same organisers make it a variant rather than a fork. cafa should list it under lineage.variants (see
+  review_checks).
+lineage_source: src-bioadv-2026-lafa
+lineage_quote: In summary, LAFA extends the CAFA paradigm from a periodic challenge to a persistent
+  community benchmarking resource for protein function prediction.
+
+tags:
+  - protein-function
+  - gene-ontology
+  - prospective-evaluation
+  - continuous-evaluation
+  - containerized-submission
+  - nextflow
+
+# --- Curation --------------------------------------------------------------------------------
+
+curation:
+  added_by: agent (P1-S12 sweep follow-up)
+  added_on: 2026-11-28
+  last_verified: 2026-11-28
+  verification_status: ai-drafted-unverified
+  sources:
+    - src-bioadv-2026-lafa
+    - src-arxiv-2604-20782
+    - src-arxiv-2604-20782-v2-supplementary
+    - src-github-lafa-readme
+    - src-github-lafa-overall-ranking-chart
+    - src-functionbench-catalog
+    - src-functionbench-sep-2025-mar-2026-meta
+    - src-github-lafa-dev-catalog
+    - src-hf-api-lafa
+    - src-genomebiol-2019-cafa3
+  sources_note: >
+    The journal version as Europe PMC full-text XML (a DOI, not archived), its extract holding the cited
+    passages alone, since author-year citations beside them name people and the text carries an author,
+    ORCID, contribution and correspondence block, acknowledgements and grantee initials; the arXiv abstract
+    page and v2's supplementary PDF (DOIs), with windows clear of the author lines, the submitter line,
+    the references and links to personal accounts. functionbench.net is a script-rendered shell, so it
+    was read through the JSON it loads (data/catalog.json and one release's meta.json); its methods.json,
+    which lists Docker Hub images under personal accounts, was read and not cited, and the leaderboard
+    rows were not recorded. The README and the overall-ranking chart's source at c3fd5b9 in the lab's
+    organisation account; the development copy's release catalog at 2ce2457 and Hugging Face's API record
+    of the data repository are withheld, since both sit in a personal account. The v2 PDF's text, the
+    backend README and the release files were read but not cited. The CAFA3 report (src-genomebiol-2019-cafa3),
+    already cited by cafa, carries only the Fmax bound.
+  confidence: medium
+  review_checks:
+    - check: Recorded as a variant of cafa. The 04 S4 call is not clear-cut. For a variant, the same
+        organisers (the supplement's "we" used the baselines in earlier CAFA rounds), CAFA's
+        protocol, subsets, scorer and baselines, and the site's own name, CAFA Forever. Against,
+        LAFA shares no items with any CAFA round and is held by one Iowa State lab rather than the
+        Function COSI, which might read as another maintainer (a fork) or, as for CAMEO beside CASP,
+        a separate benchmark with no edge. cafa has no lineage block; it should gain one with role
+        root and lineage.variants listing lafa, and its versions review check should name this id.
+      field: lineage
+      source: src-arxiv-2604-20782-v2-supplementary
+      quote: In previous rounds of CAFA and currently for LAFA, we have used four baseline methods
+        to provide a reference point
+    - check: prospective-resolution needs the protocol to guarantee that the answer is unknown when
+        predictions are locked. Here the guarantee rests on the containers' frozen, offline state
+        and on training dates the developers state. The testbed's predictions were generated after
+        the annotations had accrued, and only on the proteins known to have gained them, and
+        late-arriving prediction sets can be added to a window after the fact.
+      field: evaluation_method
+      source: src-arxiv-2604-20782-v2-supplementary
+      quote: When these two additional arguments are provided, the workflow will first generate the
+        ground truth target set and then pass this set into method containers.
+    - check: maintainer-competes-on-own-benchmark is not set. No source read gives the affiliation
+        of a hosted method as a lab the LAFA maintainers list (the 2026-11-18 rule counts only an
+        affiliation). A reviewer may read the TransFew (10.1093/bioadv/vbae120) and FunBind
+        (10.1101/2025.05.09.653226) papers for their affiliations.
+      field: governance.independence_flags
+      source: src-bioadv-2026-lafa
+      quote: Conflicts of interest None declared.
+    - check: Which repository is authoritative. arXiv v2 links the results repository in a team
+        member's personal account; the journal version links the lab organisation's copy, created on
+        2026-08-11, which the deployed site matches (six windows to March 2026). Development
+        continued in the personal copy, which published two more windows and PROTEA on 2026-11-18;
+        neither is on the lab copy or the site yet. repository and liveness record the lab copy.
+        Re-check when the site next updates.
+      field: repository
+      source: src-github-lafa-dev-catalog
+      quote: '{ "release_id": "Mar_2026_Jun_2026", "path": "data/releases/Mar_2026_Jun_2026", "status":
+        "ready" }, { "release_id": "Mar_2026_Sep_2026", "path": "data/releases/Mar_2026_Sep_2026", "status":
+        "ready" }'
+    - check: Time windows are not versions, since they are the resolves-over-time refresh. The two
+        revisions rest on the paper's statement that time points after March 2026 draw on more
+        annotation sources. Whether that is breaking, and whether the planned scale-up to all of
+        SwissProt (about 550,000 sequences) is another revision, is a judgement.
+      field: versions
+      source: src-bioadv-2026-lafa
+      quote: GO annotations in SwissProt DAT file (for datasets created after March 2026)
+    - check: contamination_risk is low, against cafa's medium. The hosted methods run offline on
+        sequence alone, and only predictions that existed at a window's start are scored. But the
+        CAFA5 report's finding that most annotations added after a deadline rest on earlier papers
+        would apply here as well, and the training dates are the developers' statements, so medium
+        could be argued.
+      field: data.contamination_risk
+    - check: lifecycle is active. The paper calls the current stage a testbed on a small target set,
+        the three hosted methods are the only non-baseline entrants, and no outside paper reporting
+        LAFA results was found (arXiv and Europe PMC searched on 2026-11-28). proposed could be
+        argued if the testbed runs are read as the release's own baselines.
+      field: lifecycle
+      source: src-bioadv-2026-lafa
+      quote: Note that the small ground truth target set is used only for analysis in this study
+    - check: data.access is fully-open because each window's ground truth and targets are public TSV
+        files on GitHub. The time-point bundles (training and test sequences, GO graph, weights) sit
+        in a Hugging Face repository under a personal account with automatic gating.
+        gated-registration would follow if those bundles are taken as the evaluation data.
+      field: data.access
+      source: src-hf-api-lafa
+      quote: '"private":false,"gated":"auto"'
+    - check: Weighted Fmax is tagged domain-metric and unweighted Fmax classification-metric, as in
+        cafa. The site shows the micro-averaged weighted figures. No Metric record exists for Fmax,
+        which is shared with cafa.
+      field: evaluation_method
+      source: src-arxiv-2604-20782-v2-supplementary
+      quote: Currently, the metrics displayed in LAFA are micro-averaged weighted metrics
+    - check: aggregation_policy official-aggregate rests on the site's Overall Method Ranking chart,
+        the mean of the nine subset-aspect weighted Fmax values as the front-end code computes it.
+        The paper mentions the overall performance without defining it.
+      field: aggregation_policy
+      source: src-github-lafa-overall-ranking-chart
+      quote: Compute average F-max across all subset/aspect combinations for each method
+  personal_data_excluded:
+    - source: src-bioadv-2026-lafa
+      what: the author, ORCID, contribution and correspondence block, the acknowledgements, the
+        funding lines' grantee initials, and the author-year citations beside the cited passages
+    - source: src-arxiv-2604-20782
+      what: the author list and the submitter line
+    - source: src-arxiv-2604-20782-v2-supplementary
+      what: the author line, the references, and links to repositories under personal accounts
+    - source: src-hf-api-lafa
+      what: the owner's personal account name in the record's id and author fields

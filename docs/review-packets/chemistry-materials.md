@@ -2,11 +2,11 @@
 
 # Review packet: Chemistry and materials
 
-`chemistry-materials` · 20 published entries · Core family · 12 subdomains · data as of 2026-11-24 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`chemistry-materials` · 21 published entries · Core family · 12 subdomains · data as of 2026-11-28 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
-Everything below is generated from the catalogue's files. Verification status of the family's 20 entries: 20 `ai-drafted-unverified`. No reviewer has signed this family off yet (`reviewer_signoff: none`), so every entry in it is badged `curation_confidence: unreviewed` and no gap is asserted in its row (14-roadmap.md Phase 1, "The honest gate").
+Everything below is generated from the catalogue's files. Verification status of the family's 21 entries: 21 `ai-drafted-unverified`. No reviewer has signed this family off yet (`reviewer_signoff: none`), so every entry in it is badged `curation_confidence: unreviewed` and no gap is asserted in its row (14-roadmap.md Phase 1, "The honest gate").
 
 How to read an entry: each evidenced field shows its value, the curator's reason where one was given, the verbatim quote it rests on and the Source it is quoted from (S1, S2, ... in the entry's Sources table, with the URL and the archived copy). Code has checked that every quote is an exact substring of the stored extract of its Source; whether the quote supports the value is what a reviewer judges. Text that may name a person is not reproduced here (\[withheld: it may name a person; see the entry file\]); the entry file has it.
 
@@ -31,7 +31,7 @@ How to read an entry: each evidenced field shows its value, the curator's reason
 | 8 | `crystal-stability-discovery`<br>Crystal stability discovery | Identifying which candidate crystalline materials are thermodynamically stable enough to be worth synthesising. | 1 + 1 | has benchmarks |
 | 9 | `force-fields-potentials`<br>Force fields potentials | Learning interatomic potentials scored against reference quantum-chemical calculations. | 4 + 3 | has benchmarks |
 | 10 | `drug-discovery-admet`<br>Drug discovery admet | Predicting absorption, distribution, metabolism, excretion or toxicity properties of candidate drug molecules. | 1 + 2 | has benchmarks |
-| 11 | `experimental-hit-finding`<br>Experimental hit finding | Nominating compounds that are then synthesised and assayed, scored on what the experiment returned. | 1 + 0 | has benchmarks |
+| 11 | `experimental-hit-finding`<br>Experimental hit finding | Nominating compounds that are then synthesised and assayed, scored on what the experiment returned. | 2 + 0 | has benchmarks |
 | 12 | `lab-automation-protocols`<br>Lab automation protocols | Producing an executable laboratory protocol from a stated experimental goal. | 0 + 0 | not yet surveyed |
 
 Your answer:
@@ -48,7 +48,7 @@ Your answer:
 
 How these were chosen, the same way every time: only fully classified entries (a primary domain, at least one capability, evaluation method and intended subject, a lifecycle, a data access and a reproducibility tier set), taken in rounds of one per primary subdomain so that they cover as many subdomains as possible, and within a round the entries with the most quoted evidence first (ties by id); then listed in subdomain order. An entry that is not fully classified is used only when fewer than ten are, and says what it lacks.
 
-Not in this packet (10): `casmi`, `chembench`, `guacamol`, `jarvis-leaderboard`, `matbench`, `matbench-discovery`, `mlip-arena`, `omol25`, `opendac`, `uspto-50k`. `python scripts/review_packet.py --family chemistry-materials --all` renders every entry.
+Not in this packet (11): `cache-challenges`, `casmi`, `chembench`, `guacamol`, `jarvis-leaderboard`, `matbench`, `matbench-discovery`, `mlip-arena`, `omol25`, `opendac`, `uspto-50k`. `python scripts/review_packet.py --family chemistry-materials --all` renders every entry.
 
 | # | Entry | Primary subdomain | Evidenced fields | Open review checks |
 | ---: | --- | --- | ---: | ---: |
@@ -61,7 +61,7 @@ Not in this packet (10): `casmi`, `chembench`, `guacamol`, `jarvis-leaderboard`,
 | 2.7 | [CSPBench](#27-cspbench-cspbench) | `crystal-structure-prediction` | 30 | 7 |
 | 2.8 | [MD17](#28-md17-md17) | `force-fields-potentials` | 62 | 11 |
 | 2.9 | [TDC ADMET Benchmark Group](#29-tdc-admet-benchmark-group-tdc-admet) | `drug-discovery-admet` | 52 | 9 |
-| 2.10 | [CACHE Challenges](#210-cache-challenges-cache-challenges) | `experimental-hit-finding` | 43 | 11 |
+| 2.10 | [Target 2035 DEL-ML Challenges](#210-target-2035-del-ml-challenges-target-2035-del-ml) | `experimental-hit-finding` | 55 | 14 |
 
 ### 2.1 MoleculeNet (moleculenet)
 
@@ -2046,197 +2046,240 @@ The Therapeutics Data Commons' benchmark group for the absorption, distribution,
 [tdc-admet-s10]: https://tdcommons.ai/team/
 [tdc-admet-s11]: https://api.github.com/repos/mims-harvard/TDC/commits?sha=gh-pages&per_page=2
 
-### 2.10 CACHE Challenges (cache-challenges)
+### 2.10 Target 2035 DEL-ML Challenges (target-2035-del-ml)
 
-`data/benchmarks/chemistry-materials/cache-challenges.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-11-18
+`data/benchmarks/chemistry-materials/target-2035-del-ml.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-28 · last verified 2026-11-28
 
-*Prospective hit-finding: teams nominate compounds for a protein target, and the organisers buy and assay them.*
+*Train on DNA-encoded-library screens, retrieve hidden mass-spectrometry hits, then have 50 nominations assayed.*
 
-A series of prospective hit-finding competitions, launched by the Structural Genomics Consortium (SGC) in 2021 and stewarded by the non-profit Conscience since 2024. Each challenge names one protein target of biological or pharmaceutical interest, from LRRK2's WD40 domain (Parkinson's disease) and two SARS-CoV-2 proteins to a GPCR and parts of E3 ligases. Teams selected by application and double-blind peer review use computational workflows (docking, physics-based scoring, machine learning, generative design, often with chemists' judgement) to nominate up to 100 purchasable compounds; the organisers buy them, mostly from Enamine, and test them in binding assays with orthogonal confirmation. Teams whose compounds show activity nominate up to 50 analogues in a second, hit-expansion round, and every team also predicts the actives in the pooled first-round library. An independent Hit Evaluation Committee of industry experts scores each confirmed hit on its measured activity, its chemistry and novelty, and its analogues, and workflows are compared on those scores. All structures and assay data are released after each challenge. Confirmed hits are rare: seven of the 1,955 compounds tested in Challenge #1, and 0.7% of Challenge #2's. Eight challenges were announced from 2021 to 2026; assays and activity thresholds differ by target, so scores do not compare across challenges.
+A series of open machine-learning challenges in the Target 2035 initiative, run on Synapse with Sage Bionetworks' DREAM programme. Each round takes one protein target and gives entrants the full output of a DNA-encoded-library (DEL) screen against it -- sequencing read counts, building blocks and the enumerated structures -- to train on. A retrospective phase then asks them to retrieve the confirmed binders hidden in a much smaller, separately screened library of diverse compounds, submitting 50 selected molecules (and, in 2026, a score for every compound) to a live leaderboard; teams are ranked first by how many chemically distinct hit series those 50 contain, then by how many hits. The best ten groups advance to a prospective phase, each nominating 50 compounds from a commercial catalogue, which the organisers buy and assay, and the winners are decided on those experiments. The 2025 first round used WDR91, with 138 hits hidden in about 339,000 compounds and three steps (fingerprints, then SMILES as well, then the prospective round); five teams reached the laboratory and their compounds were tested by surface plasmon resonance. The 2026 round uses PGK2, a contraception target shared with CACHE Challenge #7: 890M DEL compounds for training, 400K compounds screened by affinity-selection mass spectrometry with 431 kinase-assay-confirmed hits as the retrospective target, a blind test step, an active-learning step in which the hits teams already found are released, and a prospective phase taking submissions from 2026-11-01 to 2026-12-15. The organisers say plainly that the task is hard: the training and test chemical spaces barely overlap, so predictions are mostly out of distribution, and their own LightGBM baseline found one hit in its top 50 on the test split.
 
 | Classification | |
 | --- | --- |
 | Primary domain | chemistry-materials/experimental-hit-finding |
-| Secondary domains | - |
-| Capabilities | hypothesis-generation, creativity-novelty, scientific-prediction, search-exploration |
-| Evaluation methods | wet-lab-validation, human-expert-eval |
-| Designed for | human-ai-team, domain-specialist-model, classical-algorithm |
-| Evaluation target · execution mode · ground truth | mixed · wet-lab · experimental |
-| Lifecycle · activity | active · results-pending |
-| Data access · refresh · contamination risk | invitation-only · periodic-recompetition · low |
-| Reproducibility tier · harness | requires-physical-experiment · none |
-| Maintainer type · submission process | nonprofit · held-out-server |
-| Independence flags | funded-by-evaluated-party, single-evaluator-private-test-set |
+| Secondary domains | biology-genetics/drug-target-interaction |
+| Capabilities | hypothesis-generation, scientific-prediction, search-exploration, creativity-novelty, distribution-shift-generalization |
+| Evaluation methods | classification-metric, wet-lab-validation |
+| Designed for | domain-specialist-model, human-ai-team |
+| Evaluation target · execution mode · ground truth | learned-system · wet-lab · experimental |
+| Lifecycle · activity | active · accepting-submissions |
+| Data access · refresh · contamination risk | train-open-test-held-out · periodic-recompetition · medium |
+| Reproducibility tier · harness | requires-physical-experiment · reference-implementation-only |
+| Maintainer type · submission process | consortium · held-out-server |
+| Independence flags | single-evaluator-private-test-set |
 | Licences: code · dataset | null · null |
-| Released | 2021-12-01 |
-| Links | homepage [cache-challenge.org](https://cache-challenge.org) |
+| Released | 2025-04-30 |
+| Links | homepage [www.synapse.org/Synapse:syn75349604/wiki/641044](https://www.synapse.org/Synapse:syn75349604/wiki/641044) · repository [github.com/StructuralGenomicsConsortium/Target2035\_Aircheck\_Utils](https://github.com/StructuralGenomicsConsortium/Target2035_Aircheck_Utils) · leaderboard [www.synapse.org/Synapse:syn75349604/wiki/641050](https://www.synapse.org/Synapse:syn75349604/wiki/641050) · dataset [aircheck.ai/challenges](https://aircheck.ai/challenges) |
 
 **Sources**
 
 | | Source | Type · publisher | URL | Archived copy |
 | --- | --- | --- | --- | --- |
-| S1 | `src-cache-nat-rev-chem-2022` | paper · Nature Reviews Chemistry | [pmc.ncbi.nlm.nih.gov/articles/PMC9246350/](https://pmc.ncbi.nlm.nih.gov/articles/PMC9246350/) | none (not-required) |
-| S2 | `src-cache-challenge-1` | documentation · Conscience | [cache-challenge.org/challenges/predict-hits-for-the-wdr-domain-of-lrrk2](https://cache-challenge.org/challenges/predict-hits-for-the-wdr-domain-of-lrrk2) | [capture 2026-10-14](https://web.archive.org/web/20261014044757/https://cache-challenge.org/challenges/predict-hits-for-the-wdr-domain-of-lrrk2) |
-| S3 | `src-cache-challenge-what-cache` | documentation · Conscience | [cache-challenge.org/what-cache](https://cache-challenge.org/what-cache) | [capture 2026-10-14](https://web.archive.org/web/20261014045239/https://cache-challenge.org/what-cache) |
-| S4 | `src-cache-challenge-1-results` | leaderboard-page · Conscience | [cache-challenge.org/results-cache-challenge-1](https://cache-challenge.org/results-cache-challenge-1) | [capture 2026-10-14](https://web.archive.org/web/20261014044818/https://cache-challenge.org/results-cache-challenge-1) |
-| S5 | `src-cache-challenge-5-results` | leaderboard-page · Conscience | [cache-challenge.org/results-cache-challenge-5](https://cache-challenge.org/results-cache-challenge-5) | [capture 2026-10-14](https://web.archive.org/web/20261014045057/https://cache-challenge.org/results-cache-challenge-5) |
-| S6 | `src-cache-challenge-site` | documentation · Conscience | [cache-challenge.org/](https://cache-challenge.org/) | [capture 2026-10-14](https://web.archive.org/web/20261014045221/https://cache-challenge.org/) |
-| S7 | `src-cache-2-jcim-2025` | paper · Journal of Chemical Information and Modeling | [pmc.ncbi.nlm.nih.gov/articles/PMC12323591/](https://pmc.ncbi.nlm.nih.gov/articles/PMC12323591/) | none (not-required) |
-| S8 | `src-cache-news` | documentation · Conscience | [cache-challenge.org/cache-news](https://cache-challenge.org/cache-news) | [capture 2026-10-14](https://web.archive.org/web/20261014045300/https://cache-challenge.org/cache-news) |
-| S9 | `src-biorxiv-cache-1` | preprint · bioRxiv | [api.biorxiv.org/details/biorxiv/10.1101/2024.07.18.603797](https://api.biorxiv.org/details/biorxiv/10.1101/2024.07.18.603797) | none (not-required) |
-| S10 | `src-cache-challenge-7` | documentation · Conscience | [cache-challenge.org/challenges/finding-selective-inhibitors-of-phosph...](https://cache-challenge.org/challenges/finding-selective-inhibitors-of-phosphoglycerate-kinase-2) | [capture 2026-10-14](https://web.archive.org/web/20261014045119/https://cache-challenge.org/challenges/finding-selective-inhibitors-of-phosphoglycerate-kinase-2) |
-| S11 | `src-conscience-cache-programme` | documentation · Conscience | [conscience.ca/cache-challenge/](https://conscience.ca/cache-challenge/) | [capture 2026-10-14](https://web.archive.org/web/20261014045457/https://conscience.ca/cache-challenge/) |
-| S12 | `src-cache-publications` | documentation · Conscience | [cache-challenge.org/cache-publications](https://cache-challenge.org/cache-publications) | [capture 2026-11-24](https://web.archive.org/web/20261124154749/https://cache-challenge.org/cache-publications) |
-| S13 | `src-cache-challenge-5` | documentation · Conscience | [cache-challenge.org/challenges/predicting-novel-mchr1-antagonists](https://cache-challenge.org/challenges/predicting-novel-mchr1-antagonists) | [capture 2026-10-14](https://web.archive.org/web/20261014044938/https://cache-challenge.org/challenges/predicting-novel-mchr1-antagonists) |
-| S14 | `src-cache-challenge-8` | documentation · Conscience | [cache-challenge.org/challenges/finding-ligands-targeting-gid4](https://cache-challenge.org/challenges/finding-ligands-targeting-gid4) | [capture 2026-10-14](https://web.archive.org/web/20261014045156/https://cache-challenge.org/challenges/finding-ligands-targeting-gid4) |
+| S1 | `src-dreamchallenges-dream-x-cache-target-2035` | documentation · DREAM Challenges (Sage Bionetworks) | [dreamchallenges.org/dream-x-cache-target-2035-drug-discovery-challenge/](https://dreamchallenges.org/dream-x-cache-target-2035-drug-discovery-challenge/) | none (withheld) |
+| S2 | `src-synapse-target-2035-wdr91-timeline` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn65660836/wiki/632252](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn65660836/wiki/632252) | [capture 2026-11-28](https://web.archive.org/web/20261128031949/https://repo-prod.prod.sagebase.org/repo/v1/entity/syn65660836/wiki/632252) |
+| S3 | `src-synapse-target-2035-del-ml-home` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641044](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641044) | [capture 2026-11-28](https://web.archive.org/web/20261128031559/https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641044) |
+| S4 | `src-synapse-target-2035-del-ml-tasks` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641045](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641045) | [capture 2026-11-28](https://web.archive.org/web/20261128031755/https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641045) |
+| S5 | `src-synapse-target-2035-del-ml-evaluation` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641047](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641047) | [capture 2026-11-28](https://web.archive.org/web/20261128031503/https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641047) |
+| S6 | `src-cache-del-ml-pgk2` | documentation · Conscience | [cache-challenge.org/challenges/a-del-ml-challenge-targeting-pgk2](https://cache-challenge.org/challenges/a-del-ml-challenge-targeting-pgk2) | none (withheld) |
+| S7 | `src-synapse-target-2035-wdr91-results` | leaderboard-page · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn65660836/wiki/632249](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn65660836/wiki/632249) | none (withheld) |
+| S8 | `src-synapse-target-2035-del-ml-timeline` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641065](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641065) | [capture 2026-11-28](https://web.archive.org/web/20261128031829/https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641065) |
+| S9 | `src-synapse-target-2035-del-ml-data` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641046](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641046) | none (withheld) |
+| S10 | `src-synapse-target-2035-wdr91-home` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn65660836/wiki/631410](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn65660836/wiki/631410) | none (withheld) |
+| S11 | `src-synapse-target-2035-del-ml-rules` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641053](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641053) | [capture 2026-11-28](https://web.archive.org/web/20261128031706/https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641053) |
+| S12 | `src-cache-challenge-site` | documentation · Conscience | [cache-challenge.org/](https://cache-challenge.org/) | [capture 2026-10-14](https://web.archive.org/web/20261014045221/https://cache-challenge.org/) |
+| S13 | `src-synapse-target-2035-del-ml-submit` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641048](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641048) | [capture 2026-11-28](https://web.archive.org/web/20261128031715/https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641048) |
+| S14 | `src-synapse-target-2035-del-ml-incentives` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641066](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641066) | [capture 2026-11-28](https://web.archive.org/web/20261128031625/https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641066) |
+| S15 | `src-github-target2035-aircheck-utils-readme` | repository · The Structural Genomics Consortium | [raw.githubusercontent.com/StructuralGenomicsConsortium/Target2035\_Air...](https://raw.githubusercontent.com/StructuralGenomicsConsortium/Target2035_Aircheck_Utils/c3472a4c6185/README.md) | [capture 2026-11-28](https://web.archive.org/web/20261128030411/https://raw.githubusercontent.com/StructuralGenomicsConsortium/Target2035_Aircheck_Utils/c3472a4c6185/README.md) |
+| S16 | `src-synapse-target-2035-del-ml-results` | leaderboard-page · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641050](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641050) | [capture 2026-11-28](https://web.archive.org/web/20261128031642/https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641050) |
+| S17 | `src-synapse-dream-q-home` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn75465972/wiki/641827](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75465972/wiki/641827) | [capture 2026-11-28](https://web.archive.org/web/20261128031310/https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75465972/wiki/641827) |
+| S18 | `src-synapse-target-2035-wdr91-data` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn65660836/wiki/632256](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn65660836/wiki/632256) | [capture 2026-11-28](https://web.archive.org/web/20261128031902/https://repo-prod.prod.sagebase.org/repo/v1/entity/syn65660836/wiki/632256) |
+| S19 | `src-synapse-dream-q-timeline` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn75465972/wiki/641838](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75465972/wiki/641838) | [capture 2026-11-28](https://web.archive.org/web/20261128031423/https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75465972/wiki/641838) |
 
-**Evidence** (43 quoted fields), by checklist area:
+**Evidence** (55 quoted fields), by checklist area:
 
-#### cache-challenges · Identity and id
+#### target-2035-del-ml · Identity and id
 
-- `self_description` · [S1][cache-challenges-s1]
-  > a public benchmarking project to compare and improve small molecule hit-finding algorithms through cycles of prediction and experimental testing
-- `released` = 2021-12-01 · [S2][cache-challenges-s2]
-  > Application opens 2021-12-01
+- `self_description` · [S1][target-2035-del-ml-s1]
+  > This second Target 2035 DEL-ML Challenge invites the community to build models that discover hits (bioactive drug-like molecules) for the kinase PGK2 using DNA Encoded Libraries (DEL).
+- `released` = 2025-04-30 · [S2][target-2035-del-ml-s2]
+  > \| \*\*Wed, April 30\*\* \| - Registration opens
+- `lineage.variants` = id dream-q-target-2035; relation parallel quantum challenge on the same mass-spectrometry data, with its own Synapse project, phases and leaderboards, admitting only workflows whose quantum component is essential · [S17][target-2035-del-ml-s17]
+  > This challenge will run \*\*in parallel with the \[DREAM-CACHE Target 2035 DEL-ML challenge\](https://www.synapse.org/Synapse:syn75349604/wiki/641044)\*\*.
 
-#### cache-challenges · Domain and capabilities
+#### target-2035-del-ml · Domain and capabilities
 
-- `domain` = primary chemistry-materials/experimental-hit-finding · [S3][cache-challenges-s3]
-  - why: Teams nominate compounds for a protein target, the organisers procure them and test them in the laboratory, and each team is scored on what those experiments return, which is the leaf's definition and the case the family's exclusion test names.
-  > CACHE will procure the molecules from commercial vendors and test them experimentally with two rigorous binding assays.
-- `capability` = hypothesis-generation · [S4][cache-challenges-s4]
-  - why: Each team's output is a set of candidates, up to 100 nominated compounds and then up to 50 analogues of its hits, and the challenge scores that set by the hits confirmed in it.
-  > CACHE Challenges begin with a hit-finding round (Round 1), where participants can nominate up to 100 commercially available compounds.
-- `capability` = creativity-novelty · [S5][cache-challenges-s5]
-  - why: The Hit Evaluation Committee scores chemical novelty against previously disclosed compounds, and challenges on targets with known ligands ask for new scaffolds (Challenge #4 against the patent series) or exclude a known chemotype (Challenge #7's quinazolines).
-  > the Committee evaluated any chemical liability and chemical novelty compared with previously disclosed compounds
-- `capability` = scientific-prediction · [S6][cache-challenges-s6]
-  - why: Participants predict which molecules bind the target, and the score compares those predictions with binding measured in the organisers' assays.
-  > Participants will predict hits and CACHE will validate these hits experimentally.
-- `capability` = search-exploration · [S7][cache-challenges-s7]
-  - why: Teams search commercial catalogues of billions of compounds with a fixed budget of up to 100 nominations each, and hit rate, discovery under that budget, is what separates the workflows.
-  > While most hit rates were between 0 and 3%
-- `evaluation_method` = wet-lab-validation, human-expert-eval · [S3][cache-challenges-s3]
-  - why: The nominated compounds are bought and assayed after submission, and the measured binding is the ground truth. Experts then score the outcome compound by compound (human-expert-eval) - in Challenges #2 and #5 the Hit Evaluation Committee assigns a score to each Round 1 hit, blind to the participant, and workflows are compared by their best and summed hit scores (task.blinding).
-  > CACHE will procure the molecules from commercial vendors and test them experimentally with two rigorous binding assays.
-- `designed_for_subjects` = human-ai-team, domain-specialist-model, classical-algorithm · [S7][cache-challenges-s7]
-  - why: The entrant is a team's workflow. Many workflows rest on neural networks trained for chemistry tasks (learned\_entrant\_evidence), others are purely physics-based docking and scoring, and teams choose the final compounds by hand after computing; the quoted Challenge #2 workflow is both the second and the third.
-  > WF1448 used purely physics-based approaches for docking (Glide) and Scoring (HYDE), followed by visual inspection and selection of top compounds by both computational and medicinal chemists.
+- `domain` = primary chemistry-materials/experimental-hit-finding; secondary biology-genetics/drug-target-interaction · [S3][target-2035-del-ml-s3]
+  - why: The winners are decided in the prospective phase, where each of the ten best teams nominates 50 compounds from a commercial catalogue that the organisers then buy and assay, which is the leaf's definition and the case the chemistry-materials family's exclusion test keeps here. The retrospective phase, scored against binding already measured for a named target, is the secondary leaf, which is where the taxonomy sends asap-antiviral-competition.
+  > Molecules will be procured and tested experimentally.
+- `capability` = hypothesis-generation · [S5][target-2035-del-ml-s5]
+  - why: The scored output is a set of candidates -- 50 selected molecules in the retrospective phase and 50 nominated compounds in the prospective one -- and the ranking counts what that set contains, not a single answer.
+  > Number of chemically distinct hit series \_\[1\]\_ in the 50 selected molecules.
+- `capability` = scientific-prediction · [S6][target-2035-del-ml-s6]
+  - why: Entrants predict which compounds bind the target protein, and the score compares those predictions with binding measured by mass spectrometry and a kinase assay, or by surface plasmon resonance on the compounds they nominate.
+  > They should then use their models to retrospectively retrieve hits from an affinity selection mass spectrometry (ASMS) screen of 400K compounds that were confirmed in a kinase assay.
+- `capability` = search-exploration · [S4][target-2035-del-ml-s4]
+  - why: The budget is the point: 50 molecules out of a 400K screened library, and 50 out of a two-million-compound catalogue, so what separates workflows is discovery under a fixed number of picks.
+  > Predict the true positives in the test set by assigning a score (higher is better) to all molecules in the Test Split and selecting 50 hit candidates for evaluation.
+- `capability` = creativity-novelty · [S6][target-2035-del-ml-s6]
+  - why: The first ranking statistic counts chemically distinct hit series rather than hits, a series being a substructure rare in the screened library, and the prospective ranking adds the novelty of the discovered ligands beside their number.
+  > The winners of the challenge will be determined based on the number of novel chemical series identified from the test set and the overall number of hits, as determined in the prospective phase of the challenge.
+- `capability` = distribution-shift-generalization · [S3][target-2035-del-ml-s3]
+  - why: The shift is built in and is the condition scored: models are trained on DEL read counts and scored on a separately screened library that shares little chemical space with them, and the two ASMS splits were made to share no scaffold. The task and its binary label set do not change, which the term's own instruction says to tag here rather than as transfer.
+  > There is little overlap between the chemical spaces covered by the training and test sets. Predictions are therefore mostly out-of-distribution
+- `evaluation_method` = classification-metric, wet-lab-validation · [S5][target-2035-del-ml-s5]
+  - why: The retrospective leaderboards rank by counts over a labelled key -- chemically distinct hit series and hits among the 50 selected molecules, then precision-recall AUC and ROC-AUC over the whole library (classification-metric). The prospective phase is decided by assays the organisers run on the compounds each team nominated (wet-lab-validation), which is where the winners are determined.
+  > Precision-recall curve AUC for the full library. 4. ROC-AUC for the full library.
+- `designed_for_subjects` = domain-specialist-model, human-ai-team · [S3][target-2035-del-ml-s3]
+  - why: The entrant is a workflow built for hit discovery and trained on the challenge's own DEL data, which the rules require; teams may put docking, pharmacophore and shape tools around the model, and the 2025 round's published summaries show compounds picked by hand at the end, so a joint entrant is admitted as well.
+  > Teams can combine DEL-ML models with other drug discovery tools (3D docking, pharmacophores, etc.) if they wish.
 
 Considered and rejected:
 
-- `domain` not `chemistry-materials/generative-molecular-design` · [S3][cache-challenges-s3]
-  - why: Some workflows design new molecules, which their teams must have made, but most nominations are picked from commercial catalogues and the score is the assay, not a stated property specification.
-  > Compounds from de novo design methods will be procured by participants
+- `domain` not `chemistry-materials/drug-discovery-admet` · [S4][target-2035-del-ml-s4]
+  - why: Solubility is checked before the nominated compounds are bought, but as an eligibility filter, not a scored prediction; no absorption, metabolism or toxicity property is predicted.
+  > Before testing all molecules will be evaluated computationally based on their solubility and novelty compared to known ligands, compounds not meeting the provided requirements will not be tested.
+- `domain` not `chemistry-materials/generative-molecular-design` · [S4][target-2035-del-ml-s4]
+  - why: Nominations must be catalogue compounds, in stock at Enamine, so nothing designed de novo can be submitted.
+  > Submit a list of 50 compounds for experimental testing from the Enamine screening collection.
+- `evaluation_method` not `domain-metric` · [S5][target-2035-del-ml-s5]
+  - why: Counting chemically distinct hit series rests on a medicinal-chemistry clustering procedure the challenge defines by citation, but it is a count of a selection against a labelled key rather than a measure named and standardised in the field, as GDT-TS or kappa\_SRME are, and no Metric record defines it.
+  > A chemical series is formed by all hit molecules presenting a common substructure observed in less than 100 molecules in the full 460K ASMS screening library.
+- `evaluation_method` not `composite` · [S7][target-2035-del-ml-s7]
+  - why: The prospective ranking weighs hits, novelty and diversity together, and the 2025 round published one formula over them, which a reader could call a composite; it is recorded as the wet-lab outcome it scores, because the three quantities come from the same assayed set rather than from sub-scores of different methods (review\_checks).
+  > Groups were ranked based on a score accounting for the enrichement in hit compounds, the novelty of the discovered ligands, and their diversity.
+- `designed_for_subjects` not `classical-algorithm` · [S3][target-2035-del-ml-s3]
+  - why: A purely non-learned workflow is ineligible, because the rules require a DEL-ML step.
+  > Computational workflows must include a DEL-ML step.
 
-#### cache-challenges · Task and evaluation
+#### target-2035-del-ml · Task and evaluation
 
-- `learned_entrant_evidence` = system the ten CACHE #2 teams whose workflows used neural networks · [S7][cache-challenges-s7]
-  > Out of 23 teams, ten used neural networks to generate or evaluate compounds
-- `learned_entrant_evidence` = system the seven successful CACHE #1 workflows, five of them with deep-learning steps · [S9][cache-challenges-s9]
-  > five used one or more deep learning steps
-- `ground_truth_source` = experimental · [S4][cache-challenges-s4]
-  > Primary screening of nominated compounds was conducted by SPR, an assay that measures direct binding of compounds to the WDR domain of LRRK2 captured on a chip.
-- `reproducible_by_third_party` = false · [S4][cache-challenges-s4]
-  - why: A score exists only once the organisers have bought the compounds, run the assays and had the committee judge the results. The compounds and the data are released afterwards, so the measurements can be repeated, but not the blind prediction they scored.
-  > All CACHE#1 compounds were tested experimentally at the Structural Genomics Consortium, University of Toronto
-- `task.blinding` · [S5][cache-challenges-s5]
-  > Each compound was assigned a score by a panel of medicinal chemistry and GPCR biophysics experts (the IDs of participants were blinded).
-- `task` = exists true; input the challenge's protein target, with whatever it comes with -- structures of the site, known ligands from the literature or patents, fragment or DNA-encoded-library screening data, a commercial compound catalogue, mostly Enamine's, from which nominations must be purchasable; output Up to 100 nominated compounds in the hit-finding round and up to 50 analogues in the hit-expansion round, plus, in a separate exercise, a prediction of which compounds are active in the pooled library of every team's first-round nominations.; scoring The organisers procure and assay the nominated compounds; an independent Hit Evaluation Committee scores each confirmed hit on its measured activity, its chemistry and its novelty, and on how its analogues behaved. Workflows are then compared by their best hit score, by the summed score of all their hits, and by their score on the pooled library.; tests_hidden_from_system true · [S5][cache-challenges-s5]
-  > A second metric is the aggregated score (i.e. sum of all scores) across all confirmed hits predicted by a workflow which better reflects hit rate.
-- `execution.compute_tier` = participant-funded-procurement · [S10][cache-challenges-s10]
-  - why: What an entrant pays for is the physical compounds the organisers then assay, which is the term's inclusion test and the case the vocabulary cites this benchmark for; the bench work is recorded as a blocker instead.
-  > CACHE will cover 100% of the costs of testing compounds experimentally. 100% of the costs of procuring compounds (either make-on-demand or custom-synthesized compounds) will be covered by participants.
-- `execution.reproducibility_tier` = requires-physical-experiment · [S1][cache-challenges-s1]
-  - why: Producing a score means buying compounds, running binding assays with orthogonal confirmation and convening medicinal chemists to judge the result. The compounds and the data are released at the end of each challenge, so the measurements themselves are repeatable by a laboratory; what cannot be repeated is the blind prediction, which the live-world-state blocker records.
-  > Each compound will be assayed at a single concentration in duplicate, and each positive will be re-tested in dose-response mode, as well as in an orthogonal biophysical assay
-- `aggregation_policy` = official-aggregate · [S5][cache-challenges-s5]
-  > A second metric is the aggregated score (i.e. sum of all scores) across all confirmed hits predicted by a workflow which better reflects hit rate.
+- `learned_entrant_evidence` = system the workflow ranked first in the 2025 round's prospective step, an ensemble of tree-based models with a fine-tuned language model · [S7][target-2035-del-ml-s7]
+  > The model ensemble (combining tree-based models and a fine-tunde LLM) developed in Step1 was used as a screening model.
+- `learned_entrant_evidence` = system the organisers' LightGBM baseline on ECFP4 fingerprints (2026 round, PGK2) · [S3][target-2035-del-ml-s3]
+  > A baseline LightGBM model trained on ECFP4 using all DEL-hits and 2 times the number of negatives identified 5 hits, corresponding to 3 chemical series, in the top 50 ranked molecules in the validation split, and 1 hit in the top 50 ranked molecules in the test split.
+- `ground_truth_source` = experimental · [S3][target-2035-del-ml-s3]
+  > Unlabeled set of 400K diverse compounds screened by affinity selection mass spectrometry (ASMS) at the Structural Genomics Consortium
+- `reproducible_by_third_party` = false · [S9][target-2035-del-ml-s9]
+  - why: The retrospective labels stay with the organisers while a round runs and the scoring is theirs; the prospective score exists only once they have bought and assayed the nominated compounds. The data behind the training set is downloadable, but only after an application to the platform that serves it.
+  > to get access to the data you have to register to the AIRCHECK platform
+- `task` = exists true; input the DEL screen of the round's target, as read counts for the target, the target with a competing inhibitor and a no-target control, the building blocks, and the enumerated structures of the library, the unlabelled compounds of a separately screened library (in 2026, 400K screened by affinity-selection mass spectrometry, as a validation split and a test split with no shared scaffold), with public ligands and structures of the target allowed beside them, for the prospective phase, a commercial catalogue (in 2026, two million in-stock Enamine compounds); output Retrospective phase: 50 selected compound identifiers per submission, and for the test split a binding score for every compound in the split. Prospective phase: 50 catalogue compounds for experimental testing.; scoring Retrospective phase: the number of chemically distinct hit series among the 50 selected molecules, then the number of hits, then (on the test split) precision-recall AUC and ROC-AUC over the whole library, on a leaderboard that re-ranks every 15 minutes. Prospective phase: the number of hits confirmed by the organisers' assays, with their chemical novelty and diversity.; tests_hidden_from_system true · [S3][target-2035-del-ml-s3]
+  > The challenge is divided into a retrospective phase where participants are asked to retrieve the true positives in the ASMS sets with live leaderboard update, and a prospective phase where the 10 most successful participants are each asked to predict 50 novel hits from the Enamine catalog
+- `execution.compute_tier` = participant-funded-procurement · [S6][target-2035-del-ml-s6]
+  - why: What an entrant pays for in the deciding phase is the physical compounds the organisers then assay, which is the term's inclusion test; the bench work is recorded by the wet-lab blocker.
+  > The top 10 participants from the retrospective phase will be invited to advance to the prospective phase where they will each purchase 50 compounds in-stock at Enamine
+- `execution.reproducibility_tier` = requires-physical-experiment · [S7][target-2035-del-ml-s7]
+  - why: The prospective score, which decides the winners, exists only after compounds are bought and assayed. The retrospective score needs the hidden labels and the organisers' scoring, and the data behind it is released only through an application.
+  > Each group submitted a list of 50 molecules for experimental evaluation and binding was evaluated via surface plasmon resonance (SPR).
+- `execution.harness` = StructuralGenomicsConsortium/Target2035\_Aircheck\_Utils: fingerprint extraction, Parquet readers, a training notebook and evaluation scripts, offered as a starting point rather than the official scorer · [S15][target-2035-del-ml-s15]
+  > Scripts that accept the gold label files and participants' predicted outputs, and compute evaluation metrics.
+- `aggregation_policy` = none-by-design · [S5][target-2035-del-ml-s5]
+  > The ranking in this phase is only indicative, it will not be used to determine the best performing models in the challenge
 
-#### cache-challenges · Data and licence
+#### target-2035-del-ml · Data and licence
 
-- `data.access` = invitation-only · [S10][cache-challenges-s10]
-  - why: The organisers decide who enters, by selecting among applicants in a double-blind peer review in which each applicant reviews five applications, so the field of entrants is closed by decision rather than by capability.
-  > A maximum of 25 applicants will be invited to participate in this challenge, following a double-blind peer review process
-- `data.refresh` = periodic-recompetition · [S3][cache-challenges-s3]
-  - why: Each challenge takes a new protein target with its own assays and its own activity threshold, and the data it is scored on is made for it.
-  > Each competition will focus on a new protein target
-- `data.data_provenance` = experimental-measurement · [S4][cache-challenges-s4]
-  > All CACHE#1 compounds were tested experimentally at the Structural Genomics Consortium, University of Toronto
-- `data.contamination_risk` = low · [S6][cache-challenges-s6]
-  - why: The compounds are assayed after they are nominated, so there is no earlier label to leak.
-  > Participants will predict hits and CACHE will validate these hits experimentally.
-- `data.ceiling_anchor_type` = none-known · [S1][cache-challenges-s1]
-  > no single measure, or even combination of measures, can be used to unambiguously quantify the success of virtual screens
-- `data.dataset_licence` = null · [S6][cache-challenges-s6]
-  > Each competition includes a hit-finding and a hit expansion round of prediction and experimental testing after which all data, including chemical structures, will be made publicly available without restrictions on use.
-- `data.size` = count 100; unit compounds a team may nominate in the hit-finding round · [S4][cache-challenges-s4]
-  > CACHE Challenges begin with a hit-finding round (Round 1), where participants can nominate up to 100 commercially available compounds.
-- `data.size` = count 50; unit follow-up compounds a team may select in the hit-expansion round · [S4][cache-challenges-s4]
-  > can select up to 50 follow-up compounds
-- `data.size` = count 1955; unit compounds procured and assayed in the hit-finding round; subset Challenge #1 (LRRK2 WDR domain) · [S9][cache-challenges-s9]
-  > Seventy-three of the 1955 procured molecules bound LRRK2 in an SPR assay
-- `data.size` = count 1957; unit compounds procured and assayed in the hit-finding round; subset Challenge #2 (SARS-CoV-2 NSP13) · [S7][cache-challenges-s7]
-  > each team selected up to 100 compounds from the Enamine catalog resulting in 1957 molecules that were procured and tested using Surface Plasmon Resonance (SPR), a direct biophysical binding assay.
-- `data.size` = count 1455; unit compounds procured and assayed in the hit-finding round; subset Challenge #5 (MCHR1) · [S5][cache-challenges-s5]
-  > Twenty-four computational teams predicted up to 100 MCHR1 antagonists each. The resulting 1455 compounds were tested experimentally in a competition assay and a functional assay.
-- `data.size` = count 25; unit teams invited per challenge, at most (23 to 25 completed the rounds reported so far) · [S10][cache-challenges-s10]
-  > A maximum of 25 applicants will be invited to participate in this challenge, following a double-blind peer review process
+- `data.access` = train-open-test-held-out · [S3][target-2035-del-ml-s3]
+  - why: The evaluation inputs are released and their labels withheld, which takes precedence over the registration gate on the released material.
+  > Unlabeled set of 400K diverse compounds screened by affinity selection mass spectrometry (ASMS) at the Structural Genomics Consortium
+- `data.refresh` = periodic-recompetition · [S10][target-2035-del-ml-s10]
+  - why: Each round takes a new target with its own DEL screen and its own hidden hits, and the rounds are a year apart.
+  > This inaugural challenge was focused on the protein WDR91.
+- `data.data_provenance` = experimental-measurement · [S9][target-2035-del-ml-s9]
+  > In a DEL selection, the target protein is immobilized onto a matrix, incubated with a DEL screening library, washed to remove non-binders, and finally the DEL compounds that bound to the protein are identified by sequencing the DNA barcodes on the bound DEL compounds.
+- `data.contamination_evidence` = stance supports · [S3][target-2035-del-ml-s3]
+  > will be publicly released. You can finetune your workflow using these data and try to retrieve new hits from the same chemical library
+- `data.ceiling_anchor_type` = none-known · [S3][target-2035-del-ml-s3]
+  > 1 hit in the top 50 ranked molecules in the test split.
+- `data.dataset_licence` = null · [S11][target-2035-del-ml-s11]
+  > Data Use:\*\* The use of the processed data, for other purpose than participating in the Challenge is prohibited.
+- `data.size` = count 890000000; unit compounds in the DEL screen given as training data; subset 2026 round (PGK2) · [S3][target-2035-del-ml-s3]
+  > Full DEL data on 890M compounds screened at Baylor College of Medicine
+- `data.size` = count 898000000; unit compounds in the fully enumerated OpenDEL screening library (12 sub-libraries concatenated); subset 2026 round (PGK2) · [S9][target-2035-del-ml-s9]
+  > Concatenating these files will provide the fully enumerated OpenDEL screening library of 898M compounds.
+- `data.size` = count 400000; unit compounds screened by affinity-selection mass spectrometry, split into a validation and a test split, as the retrospective evaluation set; subset 2026 round (PGK2) · [S6][target-2035-del-ml-s6]
+  > They should then use their models to retrospectively retrieve hits from an affinity selection mass spectrometry (ASMS) screen of 400K compounds that were confirmed in a kinase assay.
+- `data.size` = count 431; unit hits confirmed in a kinase assay (the true positives hidden in the 400K); subset 2026 round (PGK2) · [S3][target-2035-del-ml-s3]
+  > 431 hits confirmed in a kinase assay (true positives)
+- `data.size` = count 1500; unit mass-spectrometry hits before the kinase assay, of which those inhibiting at least 30% at 50 micromolar count as true hits; subset 2026 round (PGK2) · [S9][target-2035-del-ml-s9]
+  > A library of 400K compounds was screened by Affinity Selective Mass Spectroscopy (ASMS), resulting in 1500 ASMS hits.
+- `data.size` = count 50; unit compounds a submission selects, in every step of both phases · [S4][target-2035-del-ml-s4]
+  > Submit a list of 50 compounds for experimental testing from the Enamine screening collection.
+- `data.size` = count 2000000; unit in-stock catalogue compounds the prospective phase draws from; subset 2026 round (PGK2) · [S3][target-2035-del-ml-s3]
+  > of 2 million compounds (US - liquid stock collection)
+- `data.size` = count 138; unit confirmed hits hidden in about 339,000 mass-spectrometry-screened compounds; subset 2025 round (WDR91) · [S10][target-2035-del-ml-s10]
+  > retrospectively retrieve 138 confirmed hits hidden in an unrelated chemical library of \~339,000 diverse molecules
+- `data.size` = count 4400000; unit catalogue compounds the prospective step drew from; subset 2025 round (WDR91) · [S10][target-2035-del-ml-s10]
+  > of 4.4 million compounds
+- `subsets` = id target-2035-del-ml#validation-split; label Retrospective validation split, the live leaderboard; scored_separately true · [S5][target-2035-del-ml-s5]
+  > The ranking in this phase is only indicative, it will not be used to determine the best performing models in the challenge
+- `subsets` = id target-2035-del-ml#validation-split; label Retrospective validation split, the live leaderboard; scored_separately true · [S8][target-2035-del-ml-s8]
+  > Submissions for the \_Blind test step\_ accepted Submission limit: 100 for the validation split and 2 for the test split
+- `subsets` = id target-2035-del-ml#test-split; label Retrospective test split, in the blind test and active-learning steps; scored_separately true · [S5][target-2035-del-ml-s5]
+  > Precision-recall curve AUC for the full library. 4. ROC-AUC for the full library.
+- `subsets` = id target-2035-del-ml#test-split; label Retrospective test split, in the blind test and active-learning steps; scored_separately true · [S16][target-2035-del-ml-s16]
+  > \### Active learning - test split \<small\>(Oct 1st - Oct 31st)\</small\>
+- `subsets` = id target-2035-del-ml#prospective; label Prospective phase, 50 nominated catalogue compounds assayed; scored_separately true · [S3][target-2035-del-ml-s3]
+  > This step is reserved to the five best performing groups from the
+- `subsets` = id target-2035-del-ml#prospective; label Prospective phase, 50 nominated catalogue compounds assayed; scored_separately true · [S6][target-2035-del-ml-s6]
+  > The winners of the challenge will be determined based on the number of novel chemical series identified from the test set and the overall number of hits, as determined in the prospective phase of the challenge.
 
-#### cache-challenges · Governance and independence
+#### target-2035-del-ml · Governance and independence
 
-- `governance.maintainer` = Conscience, with the Structural Genomics Consortium (University of Toronto) as the experimental hub · [S11][cache-challenges-s11]
-  - why: Conscience, a Canadian non-profit, has run the challenges since 2024 and holds the site and the application process; the SGC, which launched the series, runs the assays. The Governing Board is industry representatives, but it is not the holder.
-  > CACHE is a safe and open competition organized by a non-profit with a clear mission to reduce drug discovery costs
-- `governance.submission_process` = held-out-server · [S6][cache-challenges-s6]
-  > Participants will predict hits and CACHE will validate these hits experimentally.
-- `governance.independence_flags` = flag funded-by-evaluated-party · [S1][cache-challenges-s1]
-  > \[withheld: it may name a person; see the entry file\]
-- `governance.independence_flags` = flag single-evaluator-private-test-set · [S4][cache-challenges-s4]
-  > All CACHE#1 compounds were tested experimentally at the Structural Genomics Consortium, University of Toronto
-- `governance.funding` · [S10][cache-challenges-s10]
-  > through a Strategic Innovation Fund awarded to Conscience by the Canadian government
-- `governance.participation` · [S3][cache-challenges-s3]
-  > Participants will be asked to disclose their approaches in sufficient detail to enable an expert in the area to understand the methodology while computational algorithms can remain proprietary.
-- `governance.evaluation_budget` = comparability_consequence The assay budget is the organisers'; what a team pays for is the compounds (execution.compute\_tier), and the split changed between challenges. · [S11][cache-challenges-s11]
-  > Testing costs are covered for all selected teams, at a value or approximately CA$100,000 per team.
-- `governance.known_limitation` · [S1][cache-challenges-s1]
-  > no single measure, or even combination of measures, can be used to unambiguously quantify the success of virtual screens
+- `governance.maintainer` = The Structural Genomics Consortium with Sage Bionetworks and IBM's DREAM programme, two academic laboratories that made the screens, and Conscience and BEACON for logistics · [S12][target-2035-del-ml-s12]
+  - why: The challenge is run as a collaboration: the SGC holds the Target 2035 initiative and the AIRCHECK platform that serves the data and ran the mass-spectrometry screen, Sage Bionetworks hosts the challenge and its leaderboards on Synapse under the DREAM programme with IBM, a Baylor College of Medicine laboratory ran the DEL screen, and Conscience, which stewards the CACHE challenges, supports it with BEACON.
+  > IBM (DREAM) and Sage Bionetworks, with logistical and technical support from Conscience
+- `governance.submission_process` = held-out-server · [S13][target-2035-del-ml-s13]
+  > Upload your prediction files directly to your Synapse project.
+- `governance.independence_flags` = flag single-evaluator-private-test-set · [S3][target-2035-del-ml-s3]
+  > Unlabeled set of 400K diverse compounds screened by affinity selection mass spectrometry (ASMS) at the Structural Genomics Consortium
+- `governance.funding` · [S3][target-2035-del-ml-s3]
+  > the SGC and its industry partners are populating the
+- `governance.participation` · [S14][target-2035-del-ml-s14]
+  > All participants whose workflow performs better than random selection in the \*Blind test phase\* and \*Active learning phase\* will be invited as co-authors on an article to be published in a scientific Journal.
+- `governance.evaluation_budget` = comparability_consequence The assays are the organisers' cost; what a team pays for is the 50 compounds it nominates (execution.compute\_tier), and the 2025 round paid procurement for its top three. · [S6][target-2035-del-ml-s6]
+  > The organizers will cover 100% of the costs of testing compounds experimentally.
+- `governance.known_limitation` · [S3][target-2035-del-ml-s3]
+  > Good performance on the validation split do not guarantee good performances on the test split.
 
-#### cache-challenges · Lifecycle and activity
+#### target-2035-del-ml · Lifecycle and activity
 
-- `lifecycle` = active · [S6][cache-challenges-s6]
-  - why: Challenge #8 took applications until April 2026, Challenge #6 is in its hit-expansion round, and the results papers keep appearing, Challenge #3's in January 2026 and Challenge #4's in November 2026, both in J Chem Inf Model (src-cache-publications).
-  > Last date to apply is: Thu, 04/30/2026 - 00:00
-- `activity` = results-pending · [S8][cache-challenges-s8]
-  - why: Every challenge's entry route is its call for applications, and the last of them closed; the organisers are procuring, assaying and scoring the compounds of the challenges that are open, and none of those results is published yet.
-  > 527 CACHE5 R2 compounds have arrived at UNC with testing expected to begin in January 2026
-- `history` = event maintainer-changed; field governance.maintainer; from Structural Genomics Consortium; to Conscience · [S6][cache-challenges-s6]
-  > In 2024, Conscience became the steward for the CACHE Challenges, which were originally launched by the SGC.
-- `history` = event access-changed; field execution.compute\_tier; from the organisers buy the compounds for every qualified participant; to participants buy the compounds, and the organisers pay for the assays · [S1][cache-challenges-s1]
-  > In the first two competitions, CACHE aims to secure sufficient seed funding to purchase and evaluate \~100 compounds for every qualified participant, but in subsequent rounds, these costs will be transferred to participants.
+- `lifecycle` = active · [S8][target-2035-del-ml-s8]
+  - why: The second round's prospective phase takes submissions until 2026-12-15, its results are not published, and the parallel DREAM-Q challenge opened its retrospective leaderboard on 2026-11-01.
+  > \*\*Nov 1 - Dec 15\*\* \| Submissions for the \_Prospective phase\_ accepted Submission limit: 1
+- `activity` = accepting-submissions · [S6][target-2035-del-ml-s6]
+  - why: A round is open now: the prospective phase accepts submissions through 2026-12-15, and applications to the challenge close on 2026-11-29.
+  > Application opens 2026-06-16 Application closes 2026-11-29
 
-**Open review checks** (11):
+**Open review checks** (14):
 
-1. (field `versions`) One entry for the series, with the eight challenges as editions. Each challenge has its own target, assays, activity threshold and field of teams, and the scores do not compare across them, so each could instead be its own entry, as the corpus treats some yearly challenges.
-2. (field `versions`) The DREAM x CACHE Target 2035 Challenge is listed in the same site menu, shares the CACHE Terms of Participation and is supported by Conscience, but it is run with the SGC, Sage Bionetworks and IBM's DREAM on Synapse, with a retrospective phase before the prospective one. It is excluded here and may deserve its own entry. · [S6][cache-challenges-s6]
-   > with logistical and technical support from Conscience and BEACON
-3. (field `evaluation_method`) human-expert-eval against expert-panel-assessment. The Hit Evaluation Committee scores each confirmed hit and the results pages rank workflows from those scores, which the panel term's exclusion sends to human-expert-eval; but Challenge #1's page says the committee's work led to a final score per participant, which is the panel term's own case. · [S4][cache-challenges-s4]
-   > leading to a final score assigned to each participant
-4. (field `evaluation_target`) evaluation\_target: mixed is the first in this corpus; every other entry is learned-system. The field of entrants holds neural-network workflows, purely physics-based ones and human selection in both. · [S7][cache-challenges-s7]
-   > Out of 23 teams, ten used neural networks to generate or evaluate compounds
-5. (field `activity`) activity results-pending against between-rounds. No call for applications is open and the open challenges are being assayed and scored, but Challenge #5's final results are published, so a reader could call the series between rounds instead.
-6. (field `execution.reproducibility_tier`, needs a specialist) reproducibility\_tier requires-physical-experiment, where 02 S12.4 proposed not-independently-reproducible. The assays and the released compounds can be repeated by a laboratory; the blind round cannot, which is recorded as the live-world-state blocker.
-7. (field `governance.maintainer_type`) maintainer\_type nonprofit against consortium. Conscience holds and runs the challenges, but a Governing Board of industry representatives decides the course of each one and the SGC runs the experiments; no source read here gives that board a legal form. · [S11][cache-challenges-s11]
-   > The Governing Board for CACHE consists of representatives from industry that make various decisions on the course of each CACHE Challenge.
-8. (field `governance.independence_flags`) funded-by-evaluated-party rests on the design paper's statement that the SGC, which runs the assays, is funded by pharmaceutical companies, beside a Merck KGaA team placing third in Challenge #1. Whether funding the experimental hub counts as funding the benchmark is a reviewer's call. · [S4][cache-challenges-s4]
-   > \[withheld: it may name a person; see the entry file\]
-9. (field `data.dataset_licence`) The released structures and assay data carry no named licence, only the promise that they are unrestricted; dataset\_licence is null rather than a guess. The website's own CC BY 4.0 footer covers the pages, not the data.
-10. (field `ground_truth_source`, needs a specialist) The assay conditions recorded here are Challenges #1, #2 and #5's. The pipeline changes with the target -- SPR and ITC or 19F NMR for the structural-biology targets, a radioligand competition assay and a cellular functional assay for the GPCR, an enzyme assay where the target is an enzyme -- so a per-edition assay record would be better than one summary.
-11. (field `versions`) The Challenge #4 results paper (J Chem Inf Model, 2026-11-13, DOI 10.1021/acs.jcim.6c02396; on 2026-11-17 the publications page listed its ChemRxiv preprint, DOI 10.26434/chemrxiv.15005792) and the Challenge #3 one (DOI 10.1021/acs.jcim.5c02441) were not read, because chemrxiv.org and pubs.acs.org refused this project's fetcher. versions\[challenge-3\] and \[challenge-4\] cite only the listing, and their changes text still rests on the news and home pages. Read from the papers, the team and compound counts, the activity thresholds and the hit counts should be checked. · [S12][cache-challenges-s12]
-   > \[withheld: it may name a person; see the entry file\]
+1. (field `activity`) The prospective phase is open until 2026-12-15 and no results of the 2026 round are published. Re-check after that date: activity becomes results-pending, then between-rounds or closed once the ranking and the overview article appear, and the edition 2026-pgk2 can be frozen. The CACHE page's own application window closed on 2026-11-29, a day after this draft. · [S8][target-2035-del-ml-s8]
+   > \*\*Nov 1 - Dec 15\*\* \| Submissions for the \_Prospective phase\_ accepted Submission limit: 1
+2. (field `activity`) Sources disagree on whether anything can still be submitted. The Timeline page gives the prospective window as 2026-11-01 to 2026-12-15, while the Submit page, revised 2026-11-23, replaces each submission widget with "Submissions closed." A reviewer should decide whether activity accepting-submissions or results-pending describes 2026-11-28, and whether the prospective route runs through Synapse at all for the invited groups. · [S13][target-2035-del-ml-s13]
+   > \> \_Submissions closed.\_
+3. (field `liveness.leaderboard_last_updated`) The ranked leaderboards were not read. Both rounds' Results pages hold them as Synapse table queries over a submission view (syn75352369 for 2026), which the wiki markdown carries unresolved, so no participant count, no score and no leaderboard date is recorded here, and liveness.leaderboard\_last\_updated is null. · [S16][target-2035-del-ml-s16]
+   > Ranks are assigned every 15 minutes.
+4. (field `lineage`) DREAM-Q is recorded as a lineage variant. It runs on the same PGK2 mass-spectrometry data and is announced as parallel to this challenge, which would make it a subset (a track) under 04 S4; but it has its own Synapse project, registration, two-phase timeline into 2027, its own 300-sample held-out set and an eligibility rule this challenge does not have, which argues for a variant or for its own entry. A reviewer should settle it, and the id dream-q-target-2035 is a placeholder until then. · [S17][target-2035-del-ml-s17]
+   > \*\*Phase 1\*\* will include a held-out test set of approximately \*\*300 samples\*\*, and \*\*Phase 2\*\* test data will be derived from experimentally validated predictions generated through the
+5. (field `lineage`) No lineage edge joins this entry and cache-challenges, whose own review\_checks say this challenge may deserve its own entry. They share the PGK2 target (CACHE Challenge #7), the CACHE Terms of Participation and Conscience's support, and this challenge sits in the CACHE site menu, but neither is a version or derivative of the other. cache-challenges should record that this is now target-2035-del-ml, and a reviewer may decide the CACHE #7 overlap is a contamination or comparability note on both entries, since CACHE #7's PGK2 data are recommended to entrants here as additional training data. · [S6][target-2035-del-ml-s6]
+   > All applications and submissions to this DREAMXCACHE Challenge are subject to the CACHE Terms of Participation.
+6. (field `data.contamination_risk`, needs a specialist) contamination\_risk medium against high. The active-learning step releases the labels of the hits teams found and then scores new submissions on the same test split, which is the high term's own example of a protocol that evaluates on data it releases; against that, only already-found positives are released, the step has its own leaderboard, and what it rewards is new hits. The 2025 round released its 138 hits' structures in its third step, so that round's split is a public key today. · [S18][target-2035-del-ml-s18]
+   > in Step
+7. (field `data.size`, needs a specialist) The 2026 round's sizes disagree across its own pages, and all the variants are recorded as separate size rows. The training library is 890M compounds on the home page, 898M on the Data page and close to a billion on the CACHE page; the mass-spectrometry library is 400K on three pages but 460K in the Evaluation page's definition of a chemical series; and the hits are 431 kinase-confirmed true positives on the home page against 1,500 mass-spectrometry hits before the kinase assay on the Data page. A chemistry reviewer should say which figure is the screened set, which the enumerated library, and which hit count the leaderboards score against. · [S9][target-2035-del-ml-s9]
+   > These initial hits were tested in a kinase assay and only compounds showing at least 30% inhibition at 50 microM were considered as true hits.
+8. (field `domain`) domain.primary chemistry-materials/experimental-hit-finding, with biology-genetics/drug-target-interaction secondary. The reading is that the winners come from the prospective, assayed phase; a reader who takes the live leaderboard and its AUCs as the benchmark's centre would swap the two, since that phase scores predictions against binding already measured, as lit-pcba does. · [S3][target-2035-del-ml-s3]
+   > The challenge is divided into a retrospective phase where participants are asked to retrieve the true positives in the ASMS sets with live leaderboard update, and a prospective phase where the 10 most successful participants are each asked to predict 50 novel hits from the Enamine catalog
+9. (field `governance.independence_flags`) maintainer-competes-on-own-benchmark is not set. IBM is an organiser through the DREAM programme, and the challenge's own page reports preliminary positive results for two IBM models on this task; no source read here shows an IBM team submitting or ranked, and the 2026-11-18 rule asks for an affiliation that shows the overlap. A reviewer with access to the leaderboard rows could settle it. The same question arises for DREAM-Q, where IBM supplies the quantum hardware. · [S3][target-2035-del-ml-s3]
+   > Computational workflows must include a DEL-ML step.
+10. (field `data.access`) data.access train-open-test-held-out describes the retrospective phase. The prospective phase, which decides the winners, admits only the ten best groups and has no distributable evaluation set at all, which is invitation-only as cache-challenges records; access\_by\_phase was considered and not used, because the gate differs by phase rather than over an edition's life. · [S14][target-2035-del-ml-s14]
+   > The top 5 groups from the \*Blind test step\* and the top 5 groups from the \*Active learning step\* will be invited to take part in the \*Prospective phase\* of the challenge.
+11. (field `evaluation_method`) evaluation\_method keeps classification-metric and wet-lab-validation and rejects composite, although the 2025 round's prospective ranking was one published formula over hits, novelty and diversity. The 2026 round states the three criteria without a formula. If the formula returns, composite and a Metric record for it should be reconsidered together with headline\_metric, which is null here. · [S5][target-2035-del-ml-s5]
+   > Teams will be ranked based on the number of hits, their chemical novelty, and their chemical diversity.
+12. (field `paper`) The 2025 round's overview preprint was not read, so that edition's outcome rests on its Synapse Results page: chemrxiv.org's robots.txt disallows an AI crawler outright, and cache-challenges records chemrxiv.org and pubs.acs.org refusing this project's fetcher with 403 for its own results papers. Read from the preprint, the 2025 hit counts, the ranking score and the methods should be checked, and paper should be filled in. · [S7][target-2035-del-ml-s7]
+   > Five teams joined, including the top 3 from Step 2 for which the organizers covered all experimental costs.
+13. (field `aggregation_policy`) aggregation\_policy none-by-design with no\_legitimate\_aggregate true: every step has its own ordered statistics and the prospective phase is decided on assays, so nothing aggregates across the challenge. A reviewer who treats the first retrospective statistic as the official figure would use official-aggregate instead.
+14. (field `data.dataset_licence`) The AIRCHECK platform that serves the data was not read. Its pages render by script and the files sit behind an application, which this draft did not make; the access terms and the ten-downloads-per-30-days cap are quoted from the challenge's own Data page instead. The data's licence is null for the same reason. · [S9][target-2035-del-ml-s9]
+   > each participant is limited to a total of 10 dataset downloads within a rolling 30-day period
 
-**Reviewer checklist** for `cache-challenges`:
+**Reviewer checklist** for `target-2035-del-ml`:
 
 - [ ] Identity and id: the name, aliases, id, paper and release date are right, and this is one benchmark, not a family or an edition of another
 - [ ] Domain and capabilities: the primary and secondary subdomains, capabilities, evaluation methods and intended subjects fit, and no rejected term should have been kept
@@ -2247,20 +2290,25 @@ Considered and rejected:
 - [ ] Every open review check above is answered or resolved
 - [ ] Nothing here would embarrass the catalogue in front of a specialist
 
-[cache-challenges-s1]: https://pmc.ncbi.nlm.nih.gov/articles/PMC9246350/
-[cache-challenges-s2]: https://cache-challenge.org/challenges/predict-hits-for-the-wdr-domain-of-lrrk2
-[cache-challenges-s3]: https://cache-challenge.org/what-cache
-[cache-challenges-s4]: https://cache-challenge.org/results-cache-challenge-1
-[cache-challenges-s5]: https://cache-challenge.org/results-cache-challenge-5
-[cache-challenges-s6]: https://cache-challenge.org/
-[cache-challenges-s7]: https://pmc.ncbi.nlm.nih.gov/articles/PMC12323591/
-[cache-challenges-s8]: https://cache-challenge.org/cache-news
-[cache-challenges-s9]: https://api.biorxiv.org/details/biorxiv/10.1101/2024.07.18.603797
-[cache-challenges-s10]: https://cache-challenge.org/challenges/finding-selective-inhibitors-of-phosphoglycerate-kinase-2
-[cache-challenges-s11]: https://conscience.ca/cache-challenge/
-[cache-challenges-s12]: https://cache-challenge.org/cache-publications
-[cache-challenges-s13]: https://cache-challenge.org/challenges/predicting-novel-mchr1-antagonists
-[cache-challenges-s14]: https://cache-challenge.org/challenges/finding-ligands-targeting-gid4
+[target-2035-del-ml-s1]: https://dreamchallenges.org/dream-x-cache-target-2035-drug-discovery-challenge/
+[target-2035-del-ml-s2]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn65660836/wiki/632252
+[target-2035-del-ml-s3]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641044
+[target-2035-del-ml-s4]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641045
+[target-2035-del-ml-s5]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641047
+[target-2035-del-ml-s6]: https://cache-challenge.org/challenges/a-del-ml-challenge-targeting-pgk2
+[target-2035-del-ml-s7]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn65660836/wiki/632249
+[target-2035-del-ml-s8]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641065
+[target-2035-del-ml-s9]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641046
+[target-2035-del-ml-s10]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn65660836/wiki/631410
+[target-2035-del-ml-s11]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641053
+[target-2035-del-ml-s12]: https://cache-challenge.org/
+[target-2035-del-ml-s13]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641048
+[target-2035-del-ml-s14]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641066
+[target-2035-del-ml-s15]: https://raw.githubusercontent.com/StructuralGenomicsConsortium/Target2035_Aircheck_Utils/c3472a4c6185/README.md
+[target-2035-del-ml-s16]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641050
+[target-2035-del-ml-s17]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75465972/wiki/641827
+[target-2035-del-ml-s18]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn65660836/wiki/632256
+[target-2035-del-ml-s19]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75465972/wiki/641838
 
 ## 3. The coverage row and the gap question: are these cells empty, or do we not know about the work?
 
@@ -2275,14 +2323,14 @@ Considered and rejected:
 | Knowledge & memory<br>`knowledge-and-memory` | has-benchmarks | 1 / 0 | knowledge-recall 1, factual-precision 0, memory-retention 0, context-integration 0 |
 | Formal & quantitative<br>`formal-quantitative-reasoning` | has-benchmarks | 1 / 0 | deductive-reasoning 0, quantitative-reasoning 1, constraint-satisfaction 0 |
 | Abstraction & analogy<br>`abstraction-and-analogy` | not-yet-surveyed | 0 / 0 | abstraction 0, inductive-reasoning 0, analogical-reasoning 0, compositional-generalization 0 |
-| Causal & experimental<br>`causal-and-experimental-inference` | has-benchmarks | 15 / 1 | abductive-reasoning 0, causal-reasoning 0, hypothesis-generation 1, experimental-design 0, scientific-prediction 15 |
+| Causal & experimental<br>`causal-and-experimental-inference` | has-benchmarks | 16 / 1 | abductive-reasoning 0, causal-reasoning 0, hypothesis-generation 2, experimental-design 0, scientific-prediction 16 |
 | Signal, space & time<br>`perception-space-time` | not-yet-surveyed | 0 / 0 | perception 0, grounding 0, spatial-reasoning 0, temporal-reasoning 0 |
-| Planning & search<br>`planning-and-search` | has-benchmarks | 3 / 0 | planning 1, search-exploration 2, optimization 1 |
+| Planning & search<br>`planning-and-search` | has-benchmarks | 4 / 0 | planning 1, search-exploration 3, optimization 1 |
 | Action & execution<br>`action-and-execution` | not-yet-surveyed | 0 / 0 | sensorimotor-control 0, tool-use 0, long-horizon-execution 0 |
-| Controlled generation<br>`controlled-generation` | has-benchmarks | 4 / 0 | generation-fidelity 3, creativity-novelty 1, instruction-following 0 |
+| Controlled generation<br>`controlled-generation` | has-benchmarks | 5 / 0 | generation-fidelity 3, creativity-novelty 2, instruction-following 0 |
 | Conduct & cooperation<br>`conduct-and-cooperation` | not-yet-surveyed | 0 / 0 | collaboration 0, communication 0, honesty 0, harm-avoidance 0 |
 | Learning & transfer<br>`learning-and-transfer` | has-benchmarks | 1 / 0 | sample-efficiency 1, continual-learning 0, transfer-learning 0 |
-| Shift & robustness<br>`robustness-and-stability` | has-benchmarks | 8 / 1 | distribution-shift-generalization 8, adversarial-robustness 0, reliability-consistency 0 |
+| Shift & robustness<br>`robustness-and-stability` | has-benchmarks | 9 / 1 | distribution-shift-generalization 9, adversarial-robustness 0, reliability-consistency 0 |
 | Uncertainty handling<br>`uncertainty-and-self-monitoring` | not-yet-surveyed | 0 / 0 | calibration-uncertainty 0, probabilistic-forecasting 0, self-correction 0 |
 | Autonomy & oversight<br>`autonomy-and-oversight` | not-yet-surveyed | 0 / 0 | autonomy 0, self-improvement 0, situational-awareness 0 |
 
