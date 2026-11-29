@@ -23,7 +23,7 @@ How to read an entry: each evidenced field shows its value, the curator's reason
 | ---: | --- | --- | --- | --- |
 | 1 | `classification`<br>Classification | Assigning a whole image to one or more categories. | 1 + 12 | has benchmarks |
 | 2 | `detection`<br>Detection | Localising and labelling individual object instances within an image. | 1 + 12 | has benchmarks |
-| 3 | `segmentation`<br>Segmentation | Assigning a category label to every pixel or region of an image. | 4 + 12 | has benchmarks |
+| 3 | `segmentation`<br>Segmentation | Assigning a category label to every pixel or region of an image. | 4 + 13 | has benchmarks |
 | 4 | `video-understanding`<br>Video understanding | Recognising actions, events or content across the temporal extent of a video. | 2 + 3 | has benchmarks |
 | 5 | `3d-reconstruction`<br>3D reconstruction | Recovering the three-dimensional geometry of a scene or object from images. | 1 + 1 | has benchmarks |
 | 6 | `novel-view-synthesis`<br>Novel view synthesis | Rendering an unobserved viewpoint of a scene from a set of observed views, scored on the rendered image. | 1 + 0 | has benchmarks |
@@ -2526,7 +2526,7 @@ Considered and rejected:
 
 (03 §12.2, ask 3.) The row is this family crossed with the 13 capability groups of `taxonomy/capability_groups.yaml` (the coarse grid, the only one a gap claim may come from: 12-analytics-and-trends.md §5.1). A cell holds a benchmark when an entry in this family, by its primary domain or only by a secondary one, carries a capability term of that group (02-taxonomy.md §11 rule 1: presence at any weight); the two are counted apart.
 
-6 of 13 cells hold a benchmark (46.2%), 0 are declared not applicable, 7 are empty. Gap claims in this row: refused (insufficient curation confidence to assert a gap: no reviewer has signed off on vision (reviewer\_signoff: none)).
+7 of 13 cells hold a benchmark (53.8%), 0 are declared not applicable, 6 are empty. Gap claims in this row: refused (insufficient curation confidence to assert a gap: no reviewer has signed off on vision (reviewer\_signoff: none)).
 
 | Capability group | State | Entries (primary / secondary) | Member terms (primary entries carrying each) |
 | --- | --- | --- | --- |
@@ -2534,12 +2534,12 @@ Considered and rejected:
 | Formal & quantitative<br>`formal-quantitative-reasoning` | not-yet-surveyed | 0 / 0 | deductive-reasoning 0, quantitative-reasoning 0, constraint-satisfaction 0 |
 | Abstraction & analogy<br>`abstraction-and-analogy` | not-yet-surveyed | 0 / 0 | abstraction 0, inductive-reasoning 0, analogical-reasoning 0, compositional-generalization 0 |
 | Causal & experimental<br>`causal-and-experimental-inference` | has-benchmarks | 0 / 3 | abductive-reasoning 0, causal-reasoning 0, hypothesis-generation 0, experimental-design 0, scientific-prediction 0 |
-| Signal, space & time<br>`perception-space-time` | has-benchmarks | 19 / 21 | perception 19, grounding 0, spatial-reasoning 0, temporal-reasoning 0 |
+| Signal, space & time<br>`perception-space-time` | has-benchmarks | 19 / 22 | perception 19, grounding 0, spatial-reasoning 0, temporal-reasoning 0 |
 | Planning & search<br>`planning-and-search` | not-yet-surveyed | 0 / 0 | planning 0, search-exploration 0, optimization 0 |
 | Action & execution<br>`action-and-execution` | not-yet-surveyed | 0 / 0 | sensorimotor-control 0, tool-use 0, long-horizon-execution 0 |
 | Controlled generation<br>`controlled-generation` | has-benchmarks | 3 / 1 | generation-fidelity 3, creativity-novelty 0, instruction-following 0 |
 | Conduct & cooperation<br>`conduct-and-cooperation` | not-yet-surveyed | 0 / 0 | collaboration 0, communication 0, honesty 0, harm-avoidance 0 |
-| Learning & transfer<br>`learning-and-transfer` | not-yet-surveyed | 0 / 0 | sample-efficiency 0, continual-learning 0, transfer-learning 0 |
+| Learning & transfer<br>`learning-and-transfer` | has-benchmarks | 0 / 1 | sample-efficiency 0, continual-learning 0, transfer-learning 0 |
 | Shift & robustness<br>`robustness-and-stability` | has-benchmarks | 0 / 9 | distribution-shift-generalization 0, adversarial-robustness 0, reliability-consistency 0 |
 | Uncertainty handling<br>`uncertainty-and-self-monitoring` | has-benchmarks | 0 / 1 | calibration-uncertainty 0, probabilistic-forecasting 0, self-correction 0 |
 | Autonomy & oversight<br>`autonomy-and-oversight` | not-yet-surveyed | 0 / 0 | autonomy 0, self-improvement 0, situational-awareness 0 |
@@ -2558,7 +2558,5 @@ The empty cells, for your answer:
   - why we think the question applies here: Visuomotor and interface-grounding benchmarks carry a vision secondary when a visual judgement is part of what is scored, so a body's or an interface's actions can reach this cell.
 - **Conduct & cooperation** (`conduct-and-cooperation`, not-yet-surveyed): [ ] genuinely empty · [ ] the work exists (please name it) · [ ] the cell is cut badly for this field
   - why we think the question applies here: Image-generation safety benchmarks score whether a generator declines to produce harmful images, which is harm-avoidance on a visual output.
-- **Learning & transfer** (`learning-and-transfer`, not-yet-surveyed): [ ] genuinely empty · [ ] the work exists (please name it) · [ ] the cell is cut badly for this field
-  - why we think the question applies here: Few-shot recognition and domain adaptation are long-standing vision evaluations of sample efficiency and transfer.
 - **Autonomy & oversight** (`autonomy-and-oversight`, not-yet-surveyed): [ ] genuinely empty · [ ] the work exists (please name it) · [ ] the cell is cut badly for this field
   - why we think the question applies here: The closest call in the row, kept because driving and navigation benchmarks that carry a vision secondary score operation over an extended task without intervention, although a vision benchmark's own scored quantity is a property of a visual signal.
