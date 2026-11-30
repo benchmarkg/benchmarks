@@ -2,11 +2,11 @@
 
 # Review packet: Engineering and design
 
-`engineering-design` · 12 published entries · 6 subdomains · data as of 2026-11-18 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`engineering-design` · 13 published entries · 6 subdomains · data as of 2026-11-28 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
-Everything below is generated from the catalogue's files. Verification status of the family's 12 entries: 12 `ai-drafted-unverified`. No reviewer has signed this family off yet (`reviewer_signoff: none`), so every entry in it is badged `curation_confidence: unreviewed` and no gap is asserted in its row (14-roadmap.md Phase 1, "The honest gate").
+Everything below is generated from the catalogue's files. Verification status of the family's 13 entries: 13 `ai-drafted-unverified`. No reviewer has signed this family off yet (`reviewer_signoff: none`), so every entry in it is badged `curation_confidence: unreviewed` and no gap is asserted in its row (14-roadmap.md Phase 1, "The honest gate").
 
 How to read an entry: each evidenced field shows its value, the curator's reason where one was given, the verbatim quote it rests on and the Source it is quoted from (S1, S2, ... in the entry's Sources table, with the URL and the archived copy). Code has checked that every quote is an exact substring of the stored extract of its Source; whether the quote supports the value is what a reviewer judges. Text that may name a person is not reproduced here (\[withheld: it may name a person; see the entry file\]); the entry file has it.
 
@@ -22,7 +22,7 @@ How to read an entry: each evidenced field shows its value, the curator's reason
 | # | Subdomain | Definition | Entries (primary + secondary) | Page |
 | ---: | --- | --- | --- | --- |
 | 1 | `cad-geometry-generation`<br>CAD geometry generation | Producing computer-aided design geometry that satisfies a stated specification. | 3 + 0 | has benchmarks |
-| 2 | `circuit-eda`<br>Circuit and EDA design | Designing, placing, routing or verifying electronic circuits. | 6 + 1 | has benchmarks |
+| 2 | `circuit-eda`<br>Circuit and EDA design | Designing, placing, routing or verifying electronic circuits. | 7 + 1 | has benchmarks |
 | 3 | `structural-mechanical-design`<br>Structural mechanical design | Designing mechanical or structural components against load and material constraints. | 1 + 1 | has benchmarks |
 | 4 | `process-control-optimization`<br>Process control optimization | Controlling or optimising an industrial process against operating objectives. | 1 + 0 | has benchmarks |
 | 5 | `experimental-apparatus-design`<br>Experimental apparatus design | Designing a physical experimental setup capable of answering a stated question. | 1 + 0 | has benchmarks |
@@ -42,7 +42,7 @@ Your answer:
 
 How these were chosen, the same way every time: only fully classified entries (a primary domain, at least one capability, evaluation method and intended subject, a lifecycle, a data access and a reproducibility tier set), taken in rounds of one per primary subdomain so that they cover as many subdomains as possible, and within a round the entries with the most quoted evidence first (ties by id); then listed in subdomain order. An entry that is not fully classified is used only when fewer than ten are, and says what it lacks.
 
-Not in this packet (2): `cadprompt`, `verilogeval`. `python scripts/review_packet.py --family engineering-design --all` renders every entry.
+Not in this packet (3): `cadprompt`, `controlbench`, `verilogeval`. `python scripts/review_packet.py --family engineering-design --all` renders every entry.
 
 | # | Entry | Primary subdomain | Evidenced fields | Open review checks |
 | ---: | --- | --- | ---: | ---: |
@@ -52,9 +52,9 @@ Not in this packet (2): `cadprompt`, `verilogeval`. `python scripts/review_packe
 | 2.4 | [CircuitNet](#24-circuitnet-circuitnet) | `circuit-eda` | 19 | 5 |
 | 2.5 | [CVDP](#25-cvdp-cvdp) | `circuit-eda` | 85 | 12 |
 | 2.6 | [EngDesign](#26-engdesign-engdesign) | `circuit-eda` | 62 | 12 |
-| 2.7 | [ISPD Contest](#27-ispd-contest-ispd-contest) | `circuit-eda` | 48 | 10 |
-| 2.8 | [EngiBench](#28-engibench-ideallab-engibench) | `structural-mechanical-design` | 58 | 12 |
-| 2.9 | [ControlBench](#29-controlbench-controlbench) | `process-control-optimization` | 52 | 11 |
+| 2.7 | [CAD Contest at ICCAD](#27-cad-contest-at-iccad-iccad-contest) | `circuit-eda` | 92 | 11 |
+| 2.8 | [ISPD Contest](#28-ispd-contest-ispd-contest) | `circuit-eda` | 48 | 10 |
+| 2.9 | [EngiBench](#29-engibench-ideallab-engibench) | `structural-mechanical-design` | 58 | 12 |
 | 2.10 | [Learn2Design](#210-learn2design-learn2design-2026) | `experimental-apparatus-design` | 44 | 11 |
 
 ### 2.1 CadEval (cadeval)
@@ -1373,7 +1373,326 @@ Considered and rejected:
 [engdesign-s2]: https://arxiv.org/pdf/2509.16204v2
 [engdesign-s3]: https://arxiv.org/pdf/2611.18856v1
 
-### 2.7 ISPD Contest (ispd-contest)
+### 2.7 CAD Contest at ICCAD (iccad-contest)
+
+`data/benchmarks/engineering-design/iccad-contest.yaml` · `verification_status: ai-drafted-unverified` · curator confidence low · added 2026-11-28 · last verified 2026-11-28
+
+*The EDA conference's yearly contest: three industry-set chip-design problems, each ranked by the organisers' own runs.*
+
+The research contest held each year since 2012 with the IEEE/ACM International Conference on Computer-Aided Design (ICCAD). Each year the organising committee announces three problems in different areas of electronic design automation (EDA), each provided by an industrial company; multi-person teams anywhere may enter one or more of them. A team submits an executable and a README, which the organisers run in their own evaluation environment for an alpha, a beta and a final test, and the awards rest on the final submission alone; each problem is ranked on its own. The 45 problems so far span logic synthesis and functional ECO, equivalence checking and Boolean matching, placement, routing and legalisation, timing, power and fill insertion, machine-learning IR-drop estimation, microarchitecture design-space exploration, hardware-Trojan detection and GPU- and ML-accelerated gate sizing. The 2026 edition set LLM-Assisted Netlist Exploration and Transformation (Problem A, Cadence), Regression Failure Bucketing (B, Synopsys) and The FloorSet Challenge (C, Intel). In Problem C a submitted optimiser places 21 to 120 blocks of an SoC floorplan to minimise wirelength and bounding-box area against optimal-by-construction baselines, under hard constraints (no overlap, area within 1%, fixed and preplaced blocks unchanged) and penalised soft ones, with its runtime counted against the median of all submissions; it is ranked on 100 hidden test cases weighted towards the larger ones, with a million training floorplans released. Final submissions closed on 2026-08-28 and the winners were announced on 2026-11-11. Past problems' benchmark suites stay in use in 2025-2026 papers, among them learned placers, IR-drop predictors and an LLM-guided RTL-recovery framework.
+
+| Classification | |
+| --- | --- |
+| Primary domain | engineering-design/circuit-eda |
+| Secondary domains | - |
+| Capabilities | optimization |
+| Evaluation methods | domain-metric, constraint-check, entrant-relative-ranking |
+| Designed for | classical-algorithm, domain-specialist-model |
+| Evaluation target · execution mode · ground truth | mixed · automated · held-out-labels |
+| Lifecycle · activity | active · between-rounds |
+| Data access · refresh · contamination risk | private-test-server · periodic-recompetition · low |
+| Reproducibility tier · harness | not-independently-reproducible · official-harness |
+| Maintainer type · submission process | conference-workshop · sandboxed-rerun |
+| Independence flags | single-evaluator-private-test-set |
+| Licences: code · dataset | null · null |
+| Released | null |
+| Links | homepage [www.iccad-contest.org/](https://www.iccad-contest.org/) · repository [github.com/IntelLabs/FloorSet](https://github.com/IntelLabs/FloorSet) · leaderboard [www.iccad-contest.org/Winners.html](https://www.iccad-contest.org/Winners.html) · dataset [huggingface.co/datasets/IntelLabs/FloorSet](https://huggingface.co/datasets/IntelLabs/FloorSet) |
+
+**Sources**
+
+| | Source | Type · publisher | URL | Archived copy |
+| --- | --- | --- | --- | --- |
+| S1 | `src-iccad-contest-home` | documentation · CAD Contest at ICCAD | [www.iccad-contest.org/index.html](https://www.iccad-contest.org/index.html) | none (withheld) |
+| S2 | `src-iccad-contest-history` | documentation · CAD Contest at ICCAD | [www.iccad-contest.org/History.html](https://www.iccad-contest.org/History.html) | none (withheld) |
+| S3 | `src-iccad-contest-faq` | documentation · CAD Contest at ICCAD | [www.iccad-contest.org/FAQ.html](https://www.iccad-contest.org/FAQ.html) | [capture 2026-11-28](https://web.archive.org/web/20261128041001/https://www.iccad-contest.org/FAQ.html) |
+| S4 | `src-github-floorset-iccad2026-readme` | repository · GitHub | [raw.githubusercontent.com/IntelLabs/FloorSet/62734a5c14fc50c963dfb994...](https://raw.githubusercontent.com/IntelLabs/FloorSet/62734a5c14fc50c963dfb994a02e6d4a67695aa1/iccad2026contest/README.md) | [capture 2026-11-28](https://web.archive.org/web/20261128040936/https://raw.githubusercontent.com/IntelLabs/FloorSet/62734a5c14fc50c963dfb994a02e6d4a67695aa1/iccad2026contest/README.md) |
+| S5 | `src-github-floorset-iccad2026-contest-pdf` | documentation · GitHub | [raw.githubusercontent.com/IntelLabs/FloorSet/62734a5c14fc50c963dfb994...](https://raw.githubusercontent.com/IntelLabs/FloorSet/62734a5c14fc50c963dfb994a02e6d4a67695aa1/iccad2026contest/FloorplanningContest_ICCAD_2026_v10.pdf) | none (withheld) |
+| S6 | `src-arxiv-2511-12581` | preprint · arXiv | [arxiv.org/abs/2511.12581](https://arxiv.org/abs/2511.12581) | none (not-required) |
+| S7 | `src-arxiv-2611-10798` | preprint · arXiv | [arxiv.org/abs/2611.10798](https://arxiv.org/abs/2611.10798) | none (not-required) |
+| S8 | `src-arxiv-2609-17922` | preprint · arXiv | [arxiv.org/abs/2609.17922](https://arxiv.org/abs/2609.17922) | none (not-required) |
+| S9 | `src-arxiv-2604-23658` | preprint · arXiv | [arxiv.org/abs/2604.23658](https://arxiv.org/abs/2604.23658) | none (not-required) |
+| S10 | `src-iccad-contest-news` | documentation · CAD Contest at ICCAD | [www.iccad-contest.org/News.html](https://www.iccad-contest.org/News.html) | [capture 2026-11-28](https://web.archive.org/web/20261128041021/https://www.iccad-contest.org/News.html) |
+| S11 | `src-iccad-contest-tw` | documentation · CAD Contest at ICCAD | [www.iccad-contest.org/tw/](https://www.iccad-contest.org/tw/) | none (withheld) |
+| S12 | `src-iccad-contest-problems` | documentation · CAD Contest at ICCAD | [www.iccad-contest.org/Problems.html](https://www.iccad-contest.org/Problems.html) | [capture 2026-11-28](https://web.archive.org/web/20261128041039/https://www.iccad-contest.org/Problems.html) |
+
+**Evidence** (92 quoted fields), by checklist area:
+
+#### iccad-contest · Identity and id
+
+- `self_description` · [S1][iccad-contest-s1]
+  > The CAD Contest at ICCAD is a challenging, multi-month, research and development competition, focusing on advanced, real-world problems in the field of Electronic Design Automation (EDA).
+- `release_venue` = ICCAD 2012 (IEEE/ACM International Conference on Computer-Aided Design) · [S2][iccad-contest-s2]
+  > Overview of 2012 CAD Contest at ICCAD
+- `lineage.role` = root · [S11][iccad-contest-s11]
+  - why: The domestic contest's page dates the Ministry's contest from academic year 1999 and the international division from 2012.
+  > 教育部特於八十八學年度 (1999年) 起舉辦本競賽及其相關活動
+
+#### iccad-contest · Domain and capabilities
+
+- `domain` = primary engineering-design/circuit-eda · [S1][iccad-contest-s1]
+  - why: Every problem title and specification read is an EDA task on integrated circuits: placement, routing and legalisation, logic optimisation and ECO, equivalence checking and Boolean matching, timing, power and IR-drop analysis, verification triage and, in 2026 Problem C, SoC floorplanning scored on wirelength and area. Designing, placing, routing or verifying electronic circuits is circuit-eda's definition, and the family's inclusion test (a design judged against engineering criteria) holds for the optimisation problems, which are most of them.
+  > Each year the organizing committee announce three challenging problems in different topic areas provided by industrial companies.
+- `capability` = optimization · [S4][iccad-contest-s4]
+  - why: Most problems are stated as objectives to optimise (placement, routing, sizing, fill, logic and power optimisation). 2026 Problem C ranks teams by a cost that is lower for shorter wirelength, smaller area, fewer soft-constraint violations and a faster run, against baselines whose optimum is known by construction.
+  > \*\*Lower score = better.\*\* Final ranking uses \*\*exponentially weighted\*\* average across all 100 tests:
+- `evaluation_method` = domain-metric, constraint-check, entrant-relative-ranking · [S4][iccad-contest-s4]
+  - why: The official runtime normalisation of 2026 Problem C is relative to the pool of submissions, per hidden test case; the quality terms are wirelength and area gaps to fixed baselines.
+  > the median runtime across \*all\* contestant submissions is computed independently, and every contestant's RuntimeFactor for that test case is relative to that per-case median
+- `designed_for_subjects` = classical-algorithm, domain-specialist-model · [S5][iccad-contest-s5]
+  - why: The entrants are EDA tools that teams write and submit as executables: classical-algorithm. 2026 Problem C releases a million optimal floorplans for training and challenges teams to build ML-driven solutions while admitting any method, and several titles name machine learning (2023's IR-drop estimation, 2024's gate sizing): a model trained for a task the engineering-design discipline defines is domain-specialist-model's inclusion test. Whether any winning entry was learned is not shown (review\_checks).
+  > We invite the application of any algorithmic paradigm, whether purely stochastic, data-driven, or hybrid, that effectively addresses the trade-off between solution quality and runtime.
+
+Considered and rejected:
+
+- `domain` not `code/competitive-programming` · [S3][iccad-contest-s3]
+  - why: Entrants submit an executable, but what is scored is the circuit result it produces (a floorplan's wirelength and area in 2026 Problem C); the code family's exclusion sends code that is the means to a result in another field elsewhere, as for ispd-contest.
+  > Basically, the contestants should upload two files: (1) a binary executable file; and (2) a README file (a text file to describe how to run your program).
+- `capability` not `constraint-satisfaction` · [S5][iccad-contest-s5]
+  - why: 2026 Problem C's hard constraints make a solution infeasible, but an infeasible solution still takes a fixed cost and the ranking is by the objective, not by whether every condition holds.
+  > Infeasible solutions receive a fixed penalty cost of M = 10 for that test case
+- `evaluation_method` not `composite` · [S4][iccad-contest-s4]
+  - why: The 2026 Problem C cost is a product of sub-scores, but every constituent comes from one evaluator run on the submitted floorplan (wirelength, area, violation counts) or from that run's runtime; the term's exclusion covers constituents that share a method, as for ispd-contest (review\_checks).
+  > Cost = (1 + 0.5×(HPWL\_gap + Area\_gap)) × exp(2×V\_rel) × max(0.7, RuntimeFactor^0.3)
+- `evaluation_method` not `classification-metric` · [S6][iccad-contest-s6]
+  - why: The 2023 IR-drop problem is reported with F1 and MAE by a later paper, and the 2025 and 2026 B problems detect or bucket, but no specification of theirs was read.
+  > Experimental results demonstrate that our proposed algorithm can achieve the best F1 score and the lowest MAE among the winning teams of the ICCAD 2023 contest and the state-of-the-art algorithms.
+- `designed_for_subjects` not `agent-scaffold` · [S5][iccad-contest-s5]
+  - why: 2026 Problem A's title names LLM assistance and Problem C's specification calls the contest a catalyst for agentic floorplanning systems, but Problem A's specification was not read and Problem C scores an optimiser's floorplans, not an agent loop; RTLREX's LLM-guided framework is a paper on 2022's benchmarks, not an entrant (review\_checks).
+  > This contest is the catalyst for agentic systems that can solve industrial floorplanning problems in seconds.
+
+#### iccad-contest · Task and evaluation
+
+- `learned_entrant_evidence` = system RTLREX (an LLM-guided framework that coordinates EDA tools to recover equivalent RTL from gate-level netlists) · [S7][iccad-contest-s7]
+  > we present RTLREX, a large language model (LLM)-guided framework that coordinates domain-specific tools for function recovery, RTL generation, independent verification, and cost-guided rewriting.
+- `learned_entrant_evidence` = system LMM-IR (a multimodal static IR-drop predictor with a large-scale netlist transformer) · [S6][iccad-contest-s6]
+  > we firstly propose a novel multimodal approach that efficiently processes SPICE files through large-scale netlist transformer (LNT).
+- `learned_entrant_evidence` = system FlowPlace (a flow-matching generative placer) · [S9][iccad-contest-s9]
+  > we propose FlowPlace, which features mask-guided synthetic data generation, flow-based efficient training with flexible prior injection, and hard constraint sampling for overlap-free layouts.
+- `reproducible_by_third_party` = true · [S4][iccad-contest-s4]
+  - why: For 2026 Problem C the evaluator, the training data and the validation set are public, so anyone can run an optimiser and score it locally; past editions' benchmarks are run by later papers. The contest's own numbers cannot be regenerated: the 100 ranked test cases are hidden and the runtime factor depends on every submission's runtime on the organisers' machine.
+  > \# 8. Evaluate on validation set python iccad2026\_evaluate.py --evaluate my\_optimizer.py
+- `task` = exists true; input an SoC floorplanning instance of 21 to 120 blocks (2026 Problem C): each block's target area, the block-to-block and block-to-terminal connectivity, the fixed terminal positions, and the constraints (fixed-shape and preplaced blocks, groups that must abut, multi-instance groups that must share a shape, and blocks that must touch a bounding-box edge or corner); output Each block's position, width and height, as floating-point values; any aspect ratio is allowed, but a soft block's area must stay within 1% of its target.; scoring 2026 Problem C: per test case, Cost = (1 + 0.5 x (HPWL gap + area gap)) x exp(2 x relative soft violations) x max(0.7, RuntimeFactor^0.3), with the gaps measured against the optimal baseline and clamped at zero, and the runtime factor relative to the median of all submissions on that case; an infeasible solution (overlap, area tolerance, or a changed fixed or preplaced block) costs 10, and a feasible one at most just below 10. The total is the average over the 100 hidden test cases weighted by exp(n/12) for an n-block case, lower being better. Submissions that reverse-engineer the dataset generator are disqualified. The other problems' scoring was not read.; tests_hidden_from_system true; task_distribution_drifts true · [S5][iccad-contest-s5]
+  > Test: 100 samples (one per size from 21 to 120 blocks), hidden from candidates.
+- `execution.compute_tier` = provided-allocation · [S3][iccad-contest-s3]
+  - why: The organisers execute every submitted program in their own evaluation environment.
+  > The alpha and beta tests help you verify the correctness and performances of your programs which will be executed in our evaluation environment.
+- `execution.reproducibility_tier` = not-independently-reproducible · [S4][iccad-contest-s4]
+  - why: The ranked set never leaves the organisers.
+  > \*\*Hidden test set (100 samples)\*\* - Same format, same block range (21-120), used for final ranking
+- `execution.harness_availability` = official-harness · [S4][iccad-contest-s4]
+  - why: For 2026 Problem C the organisers publish the evaluator that validates a submission and computes its score, with the dataloaders and an optimiser template; whether the other problems released their evaluators was not read.
+  > \# 10. Validate before submission
+- `execution.harness` = iccad2026\_evaluate.py in Intel Labs' FloorSet repository (iccad2026contest/), for 2026 Problem C only; its official runs set the runtime factor to the cross-submission median, which the local evaluator replaces with 1.0 · [S4][iccad-contest-s4]
+  > \# 8. Evaluate on validation set python iccad2026\_evaluate.py --evaluate my\_optimizer.py
+- `execution.submission_channel` · [S3][iccad-contest-s3]
+  > We will set up an FTP server. All submissions should be done via ftp.
+- `aggregation_policy` = none-by-design · [S3][iccad-contest-s3]
+  - why: Each problem is ranked on its own, and a team enters any of the three.
+  > Each problem is handled independently. You can register one or more problems.
+
+#### iccad-contest · Data and licence
+
+- `as_used` = protocol Long after its contest, an edition's released benchmarks are run offline as a standard suite: papers run their own method on them and compare it with a published method, outside any round and without the organisers' environment or runtime rules.; split 2022 Problem A (30 benchmarks, by the paper; History lists Learning Arithmetic Operations from Gate-Level Circuit first that year) · [S7][iccad-contest-s7]
+  > Experiments on 30 benchmarks from Problem A of the ICCAD 2022 CAD Contest show that RTLREX recovers equivalent high-level RTL for all benchmarks, surpassing the state-of-the-art method WolFEx in recovery coverage.
+- `as_used` = protocol The 2025 hardware-Trojan testcases a year after the contest, scored with the contest's own scale (3 at best) and compared with the top five teams' results.; split 2025 (Hardware Trojan Detection on Gate Level Netlist) · [S8][iccad-contest-s8]
+  > LoRD achieves on-average a score of 2.957 (out of 3) for Trojan- implanted designs
+- `as_used` = protocol The 2023 IR-drop data, with a learned predictor's F1 and MAE compared with the winning teams' results.; split 2023 (Static IR Drop Estimation Using Machine Learning) · [S6][iccad-contest-s6]
+  > Experimental results demonstrate that our proposed algorithm can achieve the best F1 score and the lowest MAE among the winning teams of the ICCAD 2023 contest and the state-of-the-art algorithms.
+- `as_used` = protocol The 2015 benchmarks beside OpenROAD designs, placed by a learned placer and scored on post-placement PPA metrics.; split 2015 (the abstract says ICCAD 2015 benchmarks; History's placement problem that year is Incremental timing-driven placement and benchmark suite) · [S9][iccad-contest-s9]
+  > Experiments on OpenROAD and ICCAD 2015 benchmarks show FlowPlace achieves better PPA metrics
+- `data.access` = private-test-server · [S4][iccad-contest-s4]
+  - why: The ranked test set is withheld from the teams and scored only by the organisers' runs of the submitted programs.
+  > \| \*\*Test\*\* \| 100 \| Final contest ranking \| Hidden (same format as validation) \|
+- `data.refresh` = periodic-recompetition · [S1][iccad-contest-s1]
+  - why: Each year is a new contest with three new problems and new benchmarks.
+  > Each year the organizing committee announce three challenging problems in different topic areas provided by industrial companies.
+- `data.data_provenance` = synthetic-procedural · [S5][iccad-contest-s5]
+  > By leveraging a reverse-engineering methodology that ensures near-optimality by construction
+- `data.ceiling_anchor_type` = none-known · [S5][iccad-contest-s5]
+  - why: No anchor is established across the problems, most of which optimise objectives with no known optimum. 2026 Problem C alone has one in its formula, because its baselines are optimal by construction and gaps below them are clamped to zero; that problem's subset would read theoretical-maximum (review\_checks).
+  > A perfect solution achieving baseline metrics on all test cases with median runtime would have a Total Score close to 1.0.
+- `data.size` = count 3; unit problems per edition, each in a different area and set by a company, ranked separately · [S1][iccad-contest-s1]
+  > Each year the organizing committee announce three challenging problems in different topic areas provided by industrial companies.
+- `data.size` = count 100; unit hidden test cases, one per size from 21 to 120 blocks, the only ones ranked; subset 2026 Problem C · [S5][iccad-contest-s5]
+  > Test: 100 samples (one per size from 21 to 120 blocks), hidden from candidates.
+- `data.size` = count 100; unit public validation cases, same format and sizes, for local evaluation; subset 2026 Problem C · [S4][iccad-contest-s4]
+  > \| \*\*Validation\*\* \| 100 \| Tune and evaluate locally \| Yes (LiteTensorDataTest/) \|
+- `data.size` = count 1000000; unit training floorplans with optimal solutions (FloorSet-Lite), 21 to 120 blocks; subset 2026 Problem C · [S5][iccad-contest-s5]
+  > Training: 1M samples with optimal solutions for sizes ranging from 21 to 120 blocks.
+- `data.size` = count 30; unit benchmarks, as a later paper uses them; subset 2022 Problem A · [S7][iccad-contest-s7]
+  > Experiments on 30 benchmarks from Problem A of the ICCAD 2022 CAD Contest show that RTLREX recovers equivalent high-level RTL for all benchmarks, surpassing the state-of-the-art method WolFEx in recovery coverage.
+- `subsets` = id iccad-contest#2012-functional-eco; label 2012: Finding the minimal logic difference for functional ECO and benchmark suite; scored_separately true · [S2][iccad-contest-s2]
+  > Overview of 2012 CAD Contest at ICCAD Finding the minimal logic difference for functional ECO and benchmark suite Design hierarchy aware routability-driven placement and benchmark suite Fuzzy pattern matching for physical verification and benchmark suite
+- `subsets` = id iccad-contest#2012-routability-driven-placement; label 2012: Design hierarchy aware routability-driven placement and benchmark suite; scored_separately true · [S2][iccad-contest-s2]
+  > Overview of 2012 CAD Contest at ICCAD Finding the minimal logic difference for functional ECO and benchmark suite Design hierarchy aware routability-driven placement and benchmark suite Fuzzy pattern matching for physical verification and benchmark suite
+- `subsets` = id iccad-contest#2012-fuzzy-pattern-matching; label 2012: Fuzzy pattern matching for physical verification and benchmark suite; scored_separately true · [S2][iccad-contest-s2]
+  > Overview of 2012 CAD Contest at ICCAD Finding the minimal logic difference for functional ECO and benchmark suite Design hierarchy aware routability-driven placement and benchmark suite Fuzzy pattern matching for physical verification and benchmark suite
+- `subsets` = id iccad-contest#2013-technology-mapping; label 2013: Technology mapping for macro blocks and benchmark suite; scored_separately true · [S2][iccad-contest-s2]
+  > Overview of 2013 CAD Contest at ICCAD Technology mapping for macro blocks and benchmark suite Placement finishing and benchmark suite Mask optimization and benchmark suite
+- `subsets` = id iccad-contest#2013-placement-finishing; label 2013: Placement finishing and benchmark suite; scored_separately true · [S2][iccad-contest-s2]
+  > Overview of 2013 CAD Contest at ICCAD Technology mapping for macro blocks and benchmark suite Placement finishing and benchmark suite Mask optimization and benchmark suite
+- `subsets` = id iccad-contest#2013-mask-optimization; label 2013: Mask optimization and benchmark suite; scored_separately true · [S2][iccad-contest-s2]
+  > Overview of 2013 CAD Contest at ICCAD Technology mapping for macro blocks and benchmark suite Placement finishing and benchmark suite Mask optimization and benchmark suite
+- `subsets` = id iccad-contest#2014-cnf-encoder-sat; label 2014: Simultaneous CNF encoder optimization with SAT solver setting selection and benchmark suite; scored_separately true · [S2][iccad-contest-s2]
+  > Overview of 2014 CAD Contest at ICCAD Simultaneous CNF encoder optimization with SAT solver setting selection and benchmark suite incremental timing-driven placement and benchmark suite Design for manufacturability flow for advanced semiconductor nodes and benchmark suite
+- `subsets` = id iccad-contest#2014-timing-driven-placement; label 2014: incremental timing-driven placement and benchmark suite; scored_separately true · [S2][iccad-contest-s2]
+  > Overview of 2014 CAD Contest at ICCAD Simultaneous CNF encoder optimization with SAT solver setting selection and benchmark suite incremental timing-driven placement and benchmark suite Design for manufacturability flow for advanced semiconductor nodes and benchmark suite
+- `subsets` = id iccad-contest#2014-dfm-flow; label 2014: Design for manufacturability flow for advanced semiconductor nodes and benchmark suite; scored_separately true · [S2][iccad-contest-s2]
+  > Overview of 2014 CAD Contest at ICCAD Simultaneous CNF encoder optimization with SAT solver setting selection and benchmark suite incremental timing-driven placement and benchmark suite Design for manufacturability flow for advanced semiconductor nodes and benchmark suite
+- `subsets` = id iccad-contest#2015-equivalence-checking; label 2015: Large-scale equivalence checking and function correction and benchmark suite; scored_separately true · [S2][iccad-contest-s2]
+  > Overview of 2015 CAD Contest at ICCAD Large-scale equivalence checking and function correction and benchmark suite Incremental timing-driven placement and benchmark suite 3D interlayer cooling optimized network
+- `subsets` = id iccad-contest#2015-timing-driven-placement; label 2015: Incremental timing-driven placement and benchmark suite; scored_separately true · [S2][iccad-contest-s2]
+  > Overview of 2015 CAD Contest at ICCAD Large-scale equivalence checking and function correction and benchmark suite Incremental timing-driven placement and benchmark suite 3D interlayer cooling optimized network
+- `subsets` = id iccad-contest#2015-interlayer-cooling; label 2015: 3D interlayer cooling optimized network; scored_separately true · [S2][iccad-contest-s2]
+  > Overview of 2015 CAD Contest at ICCAD Large-scale equivalence checking and function correction and benchmark suite Incremental timing-driven placement and benchmark suite 3D interlayer cooling optimized network
+- `subsets` = id iccad-contest#2016-npnp-boolean-matching; label 2016: Non-exact Projective NPNP Boolean Matching and benchmark suite; scored_separately true · [S2][iccad-contest-s2]
+  > Overview of 2016 CAD Contest at ICCAD Non-exact Projective NPNP Boolean Matching and benchmark suite Large-scale identical fault search Pattern classification for integrated circuit design space analysis and benchmark suite
+- `subsets` = id iccad-contest#2016-identical-fault-search; label 2016: Large-scale identical fault search; scored_separately true · [S2][iccad-contest-s2]
+  > Overview of 2016 CAD Contest at ICCAD Non-exact Projective NPNP Boolean Matching and benchmark suite Large-scale identical fault search Pattern classification for integrated circuit design space analysis and benchmark suite
+- `subsets` = id iccad-contest#2016-pattern-classification; label 2016: Pattern classification for integrated circuit design space analysis and benchmark suite; scored_separately true · [S2][iccad-contest-s2]
+  > Overview of 2016 CAD Contest at ICCAD Non-exact Projective NPNP Boolean Matching and benchmark suite Large-scale identical fault search Pattern classification for integrated circuit design space analysis and benchmark suite
+- `subsets` = id iccad-contest#2017-patch-generation; label 2017: Resource-aware patch generation; scored_separately true · [S2][iccad-contest-s2]
+  > Overview of 2017 CAD Contest at ICCAD Resource-aware patch generation Net open location finder with obstacles Multi-deck standard cell legalization and benchmarks
+- `subsets` = id iccad-contest#2017-net-open-location; label 2017: Net open location finder with obstacles; scored_separately true · [S2][iccad-contest-s2]
+  > Overview of 2017 CAD Contest at ICCAD Resource-aware patch generation Net open location finder with obstacles Multi-deck standard cell legalization and benchmarks
+- `subsets` = id iccad-contest#2017-multi-deck-legalization; label 2017: Multi-deck standard cell legalization and benchmarks; scored_separately true · [S2][iccad-contest-s2]
+  > Overview of 2017 CAD Contest at ICCAD Resource-aware patch generation Net open location finder with obstacles Multi-deck standard cell legalization and benchmarks
+- `subsets` = id iccad-contest#2018-name-mapping; label 2018: Program-building for name mapping; scored_separately true · [S2][iccad-contest-s2]
+  > Overview of 2018 CAD Contest at ICCAD Program-building for name mapping Obstacle-aware on-track bus routing Timing-aware fill insertion
+- `subsets` = id iccad-contest#2018-on-track-bus-routing; label 2018: Obstacle-aware on-track bus routing; scored_separately true · [S2][iccad-contest-s2]
+  > Overview of 2018 CAD Contest at ICCAD Program-building for name mapping Obstacle-aware on-track bus routing Timing-aware fill insertion
+- `subsets` = id iccad-contest#2018-fill-insertion; label 2018: Timing-aware fill insertion; scored_separately true · [S2][iccad-contest-s2]
+  > Overview of 2018 CAD Contest at ICCAD Program-building for name mapping Obstacle-aware on-track bus routing Timing-aware fill insertion
+- `subsets` = id iccad-contest#2019-logic-regression; label 2019: Logic regression on high dimensional boolean space; scored_separately true · [S2][iccad-contest-s2]
+  > Overview of 2019 CAD Contest at ICCAD Logic regression on high dimensional boolean space System-level FPGA routing with timing division multiplexing technique LEF/DEF based open-source global routing
+- `subsets` = id iccad-contest#2019-fpga-tdm-routing; label 2019: System-level FPGA routing with timing division multiplexing technique; scored_separately true · [S2][iccad-contest-s2]
+  > Overview of 2019 CAD Contest at ICCAD Logic regression on high dimensional boolean space System-level FPGA routing with timing division multiplexing technique LEF/DEF based open-source global routing
+- `subsets` = id iccad-contest#2019-open-source-global-routing; label 2019: LEF/DEF based open-source global routing; scored_separately true · [S2][iccad-contest-s2]
+  > Overview of 2019 CAD Contest at ICCAD Logic regression on high dimensional boolean space System-level FPGA routing with timing division multiplexing technique LEF/DEF based open-source global routing
+- `subsets` = id iccad-contest#2020-x-value-equivalence-checking; label 2020: X-value Equivalence Checking; scored_separately true · [S2][iccad-contest-s2]
+  > Overview of 2020 CAD Contest at ICCAD X-value Equivalence Checking Routing with Cell Movement GPU Accelerated Logic Re-simulation
+- `subsets` = id iccad-contest#2020-routing-cell-movement; label 2020: Routing with Cell Movement; scored_separately true · [S2][iccad-contest-s2]
+  > Overview of 2020 CAD Contest at ICCAD X-value Equivalence Checking Routing with Cell Movement GPU Accelerated Logic Re-simulation
+- `subsets` = id iccad-contest#2020-gpu-logic-resimulation; label 2020: GPU Accelerated Logic Re-simulation; scored_separately true · [S2][iccad-contest-s2]
+  > Overview of 2020 CAD Contest at ICCAD X-value Equivalence Checking Routing with Cell Movement GPU Accelerated Logic Re-simulation
+- `subsets` = id iccad-contest#2021-functional-eco; label 2021: Functional ECO with Behavioral Change Guidance; scored_separately true · [S2][iccad-contest-s2]
+  > Overview of 2021 CAD Contest at ICCAD Functional ECO with Behavioral Change Guidance Routing with Cell Movement Advanced GPU Accelerated Logic Rewriting
+- `subsets` = id iccad-contest#2021-routing-cell-movement-advanced; label 2021: Routing with Cell Movement Advanced; scored_separately true · [S2][iccad-contest-s2]
+  > Overview of 2021 CAD Contest at ICCAD Functional ECO with Behavioral Change Guidance Routing with Cell Movement Advanced GPU Accelerated Logic Rewriting
+- `subsets` = id iccad-contest#2021-gpu-logic-rewriting; label 2021: GPU Accelerated Logic Rewriting; scored_separately true · [S2][iccad-contest-s2]
+  > Overview of 2021 CAD Contest at ICCAD Functional ECO with Behavioral Change Guidance Routing with Cell Movement Advanced GPU Accelerated Logic Rewriting
+- `subsets` = id iccad-contest#2022-arithmetic-operations; label 2022: Learning Arithmetic Operations from Gate-Level Circuit; scored_separately true · [S2][iccad-contest-s2]
+  > Overview of 2022 CAD Contest at ICCAD Learning Arithmetic Operations from Gate-Level Circuit 3D Placement with D2D Vertical Connections Microarchitecture Design Space Exploration
+- `subsets` = id iccad-contest#2022-3d-placement-d2d; label 2022: 3D Placement with D2D Vertical Connections; scored_separately true · [S2][iccad-contest-s2]
+  > Overview of 2022 CAD Contest at ICCAD Learning Arithmetic Operations from Gate-Level Circuit 3D Placement with D2D Vertical Connections Microarchitecture Design Space Exploration
+- `subsets` = id iccad-contest#2022-microarchitecture-dse; label 2022: Microarchitecture Design Space Exploration; scored_separately true · [S2][iccad-contest-s2]
+  > Overview of 2022 CAD Contest at ICCAD Learning Arithmetic Operations from Gate-Level Circuit 3D Placement with D2D Vertical Connections Microarchitecture Design Space Exploration
+- `subsets` = id iccad-contest#2023-boolean-matching; label 2023: Multi-bit Large-scale Boolean Matching; scored_separately true · [S2][iccad-contest-s2]
+  > Overview of 2023 CAD Contest at ICCAD Multi-bit Large-scale Boolean Matching 3D Placement with Macros Static IR Drop Estimation Using Machine Learning
+- `subsets` = id iccad-contest#2023-3d-placement-macros; label 2023: 3D Placement with Macros; scored_separately true · [S2][iccad-contest-s2]
+  > Overview of 2023 CAD Contest at ICCAD Multi-bit Large-scale Boolean Matching 3D Placement with Macros Static IR Drop Estimation Using Machine Learning
+- `subsets` = id iccad-contest#2023-ir-drop-estimation; label 2023: Static IR Drop Estimation Using Machine Learning; scored_separately true · [S2][iccad-contest-s2]
+  > Overview of 2023 CAD Contest at ICCAD Multi-bit Large-scale Boolean Matching 3D Placement with Macros Static IR Drop Estimation Using Machine Learning
+- `subsets` = id iccad-contest#2024-reinforcement-logic-optimization; label 2024: Reinforcement Logic Optimization for a General Cost Function; scored_separately true · [S2][iccad-contest-s2]
+  > Overview of 2024 CAD Contest at ICCAD Reinforcement Logic Optimization for a General Cost Function Power and Timing Optimization Using Multibit Flip-Flop Scalable Logic Gate Sizing Using ML Techniques and GPU Acceleration
+- `subsets` = id iccad-contest#2024-mbff-power-timing; label 2024: Power and Timing Optimization Using Multibit Flip-Flop; scored_separately true · [S2][iccad-contest-s2]
+  > Overview of 2024 CAD Contest at ICCAD Reinforcement Logic Optimization for a General Cost Function Power and Timing Optimization Using Multibit Flip-Flop Scalable Logic Gate Sizing Using ML Techniques and GPU Acceleration
+- `subsets` = id iccad-contest#2024-gate-sizing-ml-gpu; label 2024: Scalable Logic Gate Sizing Using ML Techniques and GPU Acceleration; scored_separately true · [S2][iccad-contest-s2]
+  > Overview of 2024 CAD Contest at ICCAD Reinforcement Logic Optimization for a General Cost Function Power and Timing Optimization Using Multibit Flip-Flop Scalable Logic Gate Sizing Using ML Techniques and GPU Acceleration
+- `subsets` = id iccad-contest#2025-hardware-trojan-detection; label 2025: Hardware Trojan Detection on Gate Level Netlist; scored_separately true · [S2][iccad-contest-s2]
+  > Overview of 2025 CAD Contest at ICCAD Hardware Trojan Detection on Gate Level Netlist Power and Timing Optimization Using Multibit Flip-Flop Incremental Placement Optimization Beyond Detailed Placement:Simultaneous Gate Sizing, Buffering, and Cell Relocation
+- `subsets` = id iccad-contest#2025-mbff-power-timing; label 2025: Power and Timing Optimization Using Multibit Flip-Flop; scored_separately true · [S2][iccad-contest-s2]
+  > Overview of 2025 CAD Contest at ICCAD Hardware Trojan Detection on Gate Level Netlist Power and Timing Optimization Using Multibit Flip-Flop Incremental Placement Optimization Beyond Detailed Placement:Simultaneous Gate Sizing, Buffering, and Cell Relocation
+- `subsets` = id iccad-contest#2025-incremental-placement; label 2025: Incremental Placement Optimization Beyond Detailed Placement:Simultaneous Gate Sizing, Buffering, and Cell Relocation; scored_separately true · [S2][iccad-contest-s2]
+  > Overview of 2025 CAD Contest at ICCAD Hardware Trojan Detection on Gate Level Netlist Power and Timing Optimization Using Multibit Flip-Flop Incremental Placement Optimization Beyond Detailed Placement:Simultaneous Gate Sizing, Buffering, and Cell Relocation
+- `subsets` = id iccad-contest#2026-llm-netlist-exploration; label 2026 Problem A: LLM-Assisted Netlist Exploration and Transformation (Cadence); scored_separately true · [S12][iccad-contest-s12]
+  > Problem A LLM-Assisted Netlist Exploration and Transformation
+- `subsets` = id iccad-contest#2026-llm-netlist-exploration; label 2026 Problem A: LLM-Assisted Netlist Exploration and Transformation (Cadence); scored_separately true · [S1][iccad-contest-s1]
+  > Problem A LLM-Assisted Netlist Exploration and Transformation (Cadence Design Systems, Inc.)
+- `subsets` = id iccad-contest#2026-regression-failure-bucketing; label 2026 Problem B: Regression Failure Bucketing (Synopsys); scored_separately true · [S12][iccad-contest-s12]
+  > Problem B Regression Failure Bucketing
+- `subsets` = id iccad-contest#2026-regression-failure-bucketing; label 2026 Problem B: Regression Failure Bucketing (Synopsys); scored_separately true · [S11][iccad-contest-s11]
+  > Problem B Regression Failure Bucketing (Synopsys, Inc.)
+- `subsets` = id iccad-contest#2026-floorset-floorplanning; label 2026 Problem C: The FloorSet Challenge: Data-Driven SoC Floorplanning (Intel); items 100; scored_separately true · [S12][iccad-contest-s12]
+  > Problem C The FloorSet Challenge: Data-Driven SoC Floorplanning
+- `subsets` = id iccad-contest#2026-floorset-floorplanning; label 2026 Problem C: The FloorSet Challenge: Data-Driven SoC Floorplanning (Intel); items 100; scored_separately true · [S5][iccad-contest-s5]
+  > Test: 100 samples (one per size from 21 to 120 blocks), hidden from candidates.
+- `subsets` = id iccad-contest#2026-floorset-floorplanning; label 2026 Problem C: The FloorSet Challenge: Data-Driven SoC Floorplanning (Intel); items 100; scored_separately true · [S12][iccad-contest-s12]
+  > (beta leaderboard hidden)
+
+#### iccad-contest · Governance and independence
+
+- `governance.maintainer` = The organising committee of the CAD Contest at ICCAD, chaired from National Taiwan University of Science and Technology in 2026, with each problem set by an industrial company (Cadence, Synopsys and Intel in 2026); the international division of the IC CAD software contest of Taiwan's Ministry of Education · [S11][iccad-contest-s11]
+  - why: The home page names a contest chair and co-chairs, problem topic chairs from the three companies, and an advisory group of IEEE CEDA, ACM SIGDA and Taiwan's Ministry of Education. The domestic contest's page says the Ministry has run its IC CAD contest since 1999 and added the international contest in 2012, ranking domestic teams on the same problems with the same scoring.
+  > 2012年起 CAD 競賽進一步擴大參與層面，新增國際賽 (CAD Contest at ICCAD)
+- `governance.submission_process` = sandboxed-rerun · [S3][iccad-contest-s3]
+  > The alpha and beta tests help you verify the correctness and performances of your programs which will be executed in our evaluation environment.
+- `governance.independence_flags` = flag single-evaluator-private-test-set · [S5][iccad-contest-s5]
+  > Test: 100 samples (one per size from 21 to 120 blocks), hidden from candidates.
+- `governance.participation` · [S1][iccad-contest-s1]
+  > Since its inaugural year of 2012, the CAD Contest at ICCAD has been attracting more than a hundred teams per year
+- `governance.known_limitation` · [S5][iccad-contest-s5]
+  > Submissions found to be reverse-engineering the dataset generator rather than developing genuine algorithmic solutions will be disqualified.
+
+#### iccad-contest · Lifecycle and activity
+
+- `lifecycle` = active · [S7][iccad-contest-s7]
+  - why: The 2026 edition ran from February to November 2026, and past editions' benchmarks are used in 2026 papers, such as RTLREX on 2022 Problem A (November 2026).
+  > Experiments on 30 benchmarks from Problem A of the ICCAD 2022 CAD Contest show that RTLREX recovers equivalent high-level RTL for all benchmarks, surpassing the state-of-the-art method WolFEx in recovery coverage.
+- `activity` = between-rounds · [S10][iccad-contest-s10]
+  - why: The last round's results are out and no round is open.
+  > 2026-11-11 Winner announced.
+
+**Open review checks** (11):
+
+1. (field `versions`) Identity and the counting convention. One family with 15 editions as versions and 45 problems as subsets, following ispd-contest and dcase: one name, one organiser and a continuing yearly effort. But the problems change every year and each is set by a different company, so 04 S4's edition test ("same task definition, new items, new year") holds only for the few that recur. Alternatives: an entry per problem, since papers cite one problem's benchmarks for years (2015's placement suite, 2022 Problem A, 2023's IR-drop data), which 04 S4's "independently versioned and cited" test for a new benchmark reads on; or the Ministry of Education's IC CAD contest as the family, with this contest as its international division. The id iccad-contest parallels ispd-contest and the site's domain; iccad-cad-contest is the alternative closer to the official name. Either needs ids from the lead (04 S3). · [S2][iccad-contest-s2]
+   > Overview of 2012 CAD Contest at ICCAD
+2. (field `task`) Not read: the specification of 2026 Problems A and B and of every problem from 2012 to 2025. The site links them, with their Q&A files, testcases and result sheets, as Google Drive and Google Docs files; Drive's viewer page (an allowed path) carries only the file name and ships an API key, and the download host drive.usercontent.google.com disallows every agent in robots.txt, so none was fetched. Nor were the yearly overview papers (IEEE Xplore, ACM Digital Library). The task, the evaluation methods, the data access, the provenance and the ground truth therefore describe 2026 Problem C only, and should be re-read against the overview papers or the Drive files by a person. · [S12][iccad-contest-s12]
+   > (final release)
+3. (field `subsets`) Problem letters. History lists each year's three titles without letters, and its order need not be A, B, C (the 2015 site's winners list, read in passing and not a Source, suggests the placement problem was C that year), so the subsets are named by topic. Papers cite problems by letter ("Problem A of the ICCAD 2022 CAD Contest"); mapping letters to titles needs each year's overview paper. RTLREX's 2022 Problem A is taken to be History's first 2022 title, Learning Arithmetic Operations from Gate-Level Circuit, by its subject only. · [S7][iccad-contest-s7]
+   > Experiments on 30 benchmarks from Problem A of the ICCAD 2022 CAD Contest show that RTLREX recovers equivalent high-level RTL for all benchmarks, surpassing the state-of-the-art method WolFEx in recovery coverage.
+4. (field `subsets`, needs a specialist) Per-problem overrides. Some titles may fall outside circuit-eda or outside optimization: 2015's 3D interlayer cooling optimized network (thermal design of stacked chips), 2022's Microarchitecture Design Space Exploration (processor architecture), 2018's Program-building for name mapping, 2025's Hardware Trojan Detection (security), 2023's Static IR Drop Estimation Using Machine Learning (prediction) and 2026's Regression Failure Bucketing (clustering verification failures). dcase set domain and capability overrides from task names alone; none is set here, because no specification was read. A specialist should set them. · [S2][iccad-contest-s2]
+   > Overview of 2015 CAD Contest at ICCAD Large-scale equivalence checking and function correction and benchmark suite Incremental timing-driven placement and benchmark suite 3D interlayer cooling optimized network
+5. (field `evaluation_method`) evaluation\_method. entrant-relative-ranking rests on 2026 Problem C's runtime factor, a team's runtime over the median of all submissions per hidden case, so another team's entry moves every cost; ispd-contest rejected the term because its runtime is normalised to a fixed reference. composite is rejected as ispd-contest rejects it (all constituents come from one evaluator run or its runtime); a reviewer who counts runtime as a separate method would add it. Other problems' metrics (F1 and MAE for 2023's IR drop, by a later paper; a 3-point score for 2025's Trojan detection) were not read from the problems. · [S4][iccad-contest-s4]
+   > the median runtime across \*all\* contestant submissions is computed independently, and every contestant's RuntimeFactor for that test case is relative to that per-case median
+6. (field `designed_for_subjects`) Admissibility (00 S6 A5) rests on three papers that ran learned systems on released benchmarks after their contests: RTLREX (an LLM-guided tool framework, 2022 Problem A), LMM-IR (a netlist transformer, 2023's IR drop) and FlowPlace (a flow-matching placer, 2015). No source read shows a learned system among a contest's own entrants: the Winners page gives names and team IDs only. 2026 Problem C invites ML and supplies training data, and Problem A's title names LLM assistance; if Problem A's specification has LLM agents as the entrants, agent-scaffold belongs in designed\_for\_subjects. · [S5][iccad-contest-s5]
+   > we challenge the community to develop ML-driven solutions that scale to industrial requirements.
+7. (field `governance.independence_flags`) Independence. The organisers hold the ranked cases and run every evaluation (flagged). The 2026 committee's chair and co-chairs are at National Taiwan University of Science and Technology, UC San Diego and the Technical University of Munich, and Problem C's organisers at Intel and UC San Diego; the Winners page names team members and advisers but no institutions, so whether a team from an organising or problem-setting institution placed was not established by affiliation, and maintainer-competes-on-own-benchmark is unset. Who pays the awards is not stated, so prize-sponsored-by-industry is unset too. · [S1][iccad-contest-s1]
+   > The recipients of monetary awards must be students.
+8. (field `activity`) Live state, 2026-11-28: activity between-rounds, because the 2026 winners are out (2026-11-11) and no 2027 edition is on the site. The 2026 site opened on 2026-01-30 and its problems were posted on 2026-02-26, so re-check in February 2027: add a 2027 version and its three subsets, and set activity to round-scheduled or accepting-submissions as its dates say. · [S10][iccad-contest-s10]
+   > 2026-01-30 The ICCAD 2026 website has officially launched.
+9. (field `data.access`) data.access private-test-server, data\_provenance synthetic-procedural, ground\_truth\_source held-out-labels and ceiling\_anchor\_type none-known all follow 2026 Problem C or the absence of reading. Whether finished editions publish their hidden cases was not read (Problem A's "final release" was not opened); if they do, access after an edition is fully-open, as ispd-contest records, and access\_by\_phase should be added. Problems scored by an EDA flow would read as simulation for ground truth and, like circuitnet, simulation-generated for provenance. Problem C's own subset would read theoretical-maximum, since its baselines are optimal and gaps below them are clamped to zero. · [S4][iccad-contest-s4]
+   > \| \*\*Test\*\* \| 100 \| Final contest ranking \| Hidden (same format as validation) \|
+10. (field `governance.maintainer_type`) maintainer\_type conference-workshop: a contest under a conference whose chair and problem setters change between editions. The domestic page names a university department as the host and the Ministry of Education as the contest's origin, so academic-lab (the host's type) or government-agency (if the Ministry is the holder) are the other readings; the advisory bodies are IEEE CEDA, ACM SIGDA and the Ministry. · [S11][iccad-contest-s11]
+   > 承辦人 國立臺灣科技大學 電機工程系
+11. (field `lineage`) FloorSet. 2026 Problem C's data and evaluator are Intel Labs' FloorSet (an ICCAD 2024 dataset paper, arXiv 2405.05480, not read), which predates the contest and is maintained and cited on its own. It is counted with this edition, as the sweep log recommends; by 04 S4's test for a separately maintained thing it could be its own benchmark, with a lineage link to this contest's 2026 Problem C subset. Intel has archived the repository (2026-10-15). · [S10][iccad-contest-s10]
+   > 2026-03-25 The problem C has been updated. The FloorSet repository of problem C has been uploaded.
+
+**Reviewer checklist** for `iccad-contest`:
+
+- [ ] Identity and id: the name, aliases, id, paper and release date are right, and this is one benchmark, not a family or an edition of another
+- [ ] Domain and capabilities: the primary and secondary subdomains, capabilities, evaluation methods and intended subjects fit, and no rejected term should have been kept
+- [ ] Task and evaluation: the task, scoring, ground truth, entrants and harness read as the sources describe them
+- [ ] Data and licence: access, refresh, provenance, sizes, subsets, contamination and licences match the sources
+- [ ] Governance and independence: maintainer type, submission process, funding and independence flags are right
+- [ ] Lifecycle and activity: lifecycle, activity, versions, editions and history are current
+- [ ] Every open review check above is answered or resolved
+- [ ] Nothing here would embarrass the catalogue in front of a specialist
+
+[iccad-contest-s1]: https://www.iccad-contest.org/index.html
+[iccad-contest-s2]: https://www.iccad-contest.org/History.html
+[iccad-contest-s3]: https://www.iccad-contest.org/FAQ.html
+[iccad-contest-s4]: https://raw.githubusercontent.com/IntelLabs/FloorSet/62734a5c14fc50c963dfb994a02e6d4a67695aa1/iccad2026contest/README.md
+[iccad-contest-s5]: https://raw.githubusercontent.com/IntelLabs/FloorSet/62734a5c14fc50c963dfb994a02e6d4a67695aa1/iccad2026contest/FloorplanningContest_ICCAD_2026_v10.pdf
+[iccad-contest-s6]: https://arxiv.org/abs/2511.12581
+[iccad-contest-s7]: https://arxiv.org/abs/2611.10798
+[iccad-contest-s8]: https://arxiv.org/abs/2609.17922
+[iccad-contest-s9]: https://arxiv.org/abs/2604.23658
+[iccad-contest-s10]: https://www.iccad-contest.org/News.html
+[iccad-contest-s11]: https://www.iccad-contest.org/tw/
+[iccad-contest-s12]: https://www.iccad-contest.org/Problems.html
+
+### 2.8 ISPD Contest (ispd-contest)
 
 `data/benchmarks/engineering-design/ispd-contest.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-18 · last verified 2026-11-18
 
@@ -1596,7 +1915,7 @@ Considered and rejected:
 [ispd-contest-s15]: https://www.ispd.cc/contests/25/index.html
 [ispd-contest-s16]: https://www.ispd.cc/contests/24/index.html
 
-### 2.8 EngiBench (ideallab-engibench)
+### 2.9 EngiBench (ideallab-engibench)
 
 `data/benchmarks/engineering-design/ideallab-engibench.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-18 · last verified 2026-11-18
 
@@ -1850,229 +2169,6 @@ Considered and rejected:
 [ideallab-engibench-s15]: https://engibench.ethz.ch/problems/photonics2d/
 [ideallab-engibench-s16]: https://engibench.ethz.ch/v0.2.0/
 
-### 2.9 ControlBench (controlbench)
-
-`data/benchmarks/engineering-design/controlbench.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-18 · last verified 2026-11-18
-
-**Not fully classified:** no `lifecycle`.
-
-*147 undergraduate classical-control problems, answered in free text and marked right or wrong by a control expert.*
-
-\[withheld: it may name a person; see the entry file\]
-
-| Classification | |
-| --- | --- |
-| Primary domain | engineering-design/process-control-optimization |
-| Secondary domains | multimodal/chart-diagram-understanding |
-| Capabilities | quantitative-reasoning |
-| Evaluation methods | human-expert-eval, multiple-choice |
-| Designed for | instruction-tuned-model |
-| Evaluation target · execution mode · ground truth | learned-system · human-in-loop · held-out-labels |
-| Lifecycle · activity | null · no-submission-channel |
-| Data access · refresh · contamination risk | fully-open · static · medium |
-| Reproducibility tier · harness | requires-human-raters · none |
-| Maintainer type · submission process | academic-lab · literature-only |
-| Independence flags | none |
-| Licences: code · dataset | null · null |
-| Released | 2024-04-04 |
-| Links | homepage \[withheld: a personal page\] · repository github.com/\[personal account\]/LLM4Control (not linked: a personal account) · dataset github.com/\[personal account\]/LLM4Control/tree/main/ControlBench (not linked: a personal account) |
-
-**Sources**
-
-| | Source | Type · publisher | URL | Archived copy |
-| --- | --- | --- | --- | --- |
-| S1 | `src-arxiv-2404-03647-v1` | preprint · arXiv | [arxiv.org/pdf/2404.03647v1](https://arxiv.org/pdf/2404.03647v1) | none (not-required) |
-| S2 | `src-arxiv-2404-03647` | preprint · arXiv | [arxiv.org/abs/2404.03647](https://arxiv.org/abs/2404.03647) | none (not-required) |
-| S3 | `src-github-llm4control-controlbench-tex` | dataset-export · GitHub | raw.githubusercontent.com/\[personal account\]/LLM4Control/239e319856400b610d8a84f72f6060421ba26c03/ControlBench/ControlBench.tex (not linked: a personal account) | capture 2026-11-24 (not linked: the page is under a personal account) |
-| S4 | `src-arxiv-2608-07004-v1` | preprint · arXiv | [arxiv.org/pdf/2608.07004](https://arxiv.org/pdf/2608.07004) | none (not-required) |
-| S5 | `src-controlbench-site` | documentation · GitHub Pages | \[withheld: a personal page\] | capture 2026-11-24 (not linked: the page is under a personal account) |
-| S6 | `src-arxiv-2410-19811-v1` | preprint · arXiv | [arxiv.org/pdf/2410.19811v1](https://arxiv.org/pdf/2410.19811v1) | none (not-required) |
-
-**Evidence** (52 quoted fields), by checklist area:
-
-#### controlbench · Identity and id
-
-- `self_description` · [S1][controlbench-s1]
-  > We introduce ControlBench, a benchmark dataset tailored to reflect the breadth, depth, and complexity of classical control design.
-- `released` = 2024-04-04 · [S2][controlbench-s2]
-  - why: The arXiv submission date, the paper's only version. The problem files were committed to the repository two days later, on 2024-04-06 (GitHub API).
-  > Mathematics \> Optimization and Control arXiv:2404.03647 (math) \[Submitted on 4 Apr 2024\]
-- `lineage` = role root · [S6][controlbench-s6]
-  > Since no suitable open-source dataset is currently available for validating ControlAgent, we developed a new evaluation dataset, called ControlEval, to serve this purpose.
-
-#### controlbench · Domain and capabilities
-
-- `domain` = primary engineering-design/process-control-optimization; secondary multimodal/chart-diagram-understanding · [S1][controlbench-s1]
-  - why: The family is engineering-design because the subject is control engineering and the benchmark's claim is classical control design, though only the four design topics (control system design 24, root-locus 7, Nyquist 5, loop-shaping 4; 40 of 147) mostly submit a design, a controller's gains or a compensator; the other 107 are analysis questions answered with a value or an expression. The leaf is forced. process-control-optimization is the nearest, controlling a process against operating objectives, but its definition names an industrial process and these plants are textbook transfer functions and a car's cruise control. Logged as a missing-term gap (taxonomy/\_failures/2026-11-18-controlbench-001.yaml). chart-diagram-understanding is secondary for the 26 problems that carry a Bode, Nyquist or root-locus plot or a block diagram, which the paper singles out as the models' common failure.
-  > Our problem set captures the essence of feedback system design and the analytical skills required in this field.
-- `capability` = quantitative-reasoning · [S1][controlbench-s1]
-  - why: Most answers are a number or an expression reached by algebra and calculation (a gain range by Routh-Hurwitz, a step response by partial fractions, PI gains by pole placement), and the paper finds calculation errors the leading model's main failure.
-  > Currently, the biggest bottleneck for Claude 3 Opus is its calculation abilities.
-- `evaluation_method` = human-expert-eval, multiple-choice · S3
-  - why: A control expert reads each free-text answer and marks it correct when its final answer matches the reference solution, also when the reasoning is partly wrong but does not compromise the result; wrong answers are typed into seven error categories, which do not enter the score. ControlBench-C's 100 items each offer four options, (a) to (d), and are scored on the choice alone, so chance is 25%.
-  > For each question, if the final answer aligns with the correct solution, it is considered correct.
-- `designed_for_subjects` = instruction-tuned-model · [S1][controlbench-s1]
-  - why: Each problem is put to a chat model as a natural-language prompt copied from its LaTeX, zero-shot, with a follow-up check prompt for ACC-s; the paper's entrants are GPT-4, Claude 3 Opus and Gemini 1.0 Ultra.
-  > we start with a zero-shot prompting strategy (i.e., directly inputting the question) and examine the responses through human annotation.
-
-Considered and rejected:
-
-- `domain` not `mathematics/applied-modeling` · [S2][controlbench-s2]
-  - why: The answers are values and expressions and arXiv files the paper under math.OC, but the questions are about control engineering, which the mathematics family's exclusion sends to that field's family; and most problems state the model (a transfer function or an ODE) rather than ask for it to be formulated.
-  > Subjects: Optimization and Control (math.OC); Artificial Intelligence (cs.AI); Machine Learning (cs.LG)
-- `capability` not `self-correction` · [S1][controlbench-s1]
-  - why: ACC-s is the paper's measure of self-correction, but the check prompt is put only to the answers the experts had marked wrong, so the revision is triggered by the grader's verdict, which the term's exclusion (an external oracle) covers; ACC is the headline (review\_checks).
-  > we deploy a subsequent self-checking prompt for initially incorrect responses
-- `capability` not `calibration-uncertainty` · S3
-  - why: The prompt asks for a confidence level from 0 to 100, but the grading never consumes it; the paper only remarks that high confidence does not mean a right answer.
-  > Provide a concise yet comprehensive response to the following question, including a confidence level ranging from 0 to 100 for the accuracy of the answer.
-- `capability` not `reliability-consistency` · [S1][controlbench-s1]
-  - why: The paper notes that answers vary from sample to sample, but each problem is scored once.
-  > Even for the same question, all three LLMs can generate drastically different answers.
-- `evaluation_method` not `expert-panel-assessment` · [S1][controlbench-s1]
-  - why: The paper speaks of a panel of human experts, but they mark answers one by one into an accuracy; no committee issues a collective assessment.
-  > We present evaluations conducted by a panel of human experts
-- `evaluation_method` not `numeric-tolerance-match` · [S1][controlbench-s1]
-  - why: No tolerance or matching rule is stated; the grader judges, and a design problem can have more than one right answer.
-  > There is more than one design that satisfies the given objectives.
-- `designed_for_subjects` not `human-expert` · [S1][controlbench-s1]
-  - why: No human answered the problems, and the paper declines a comparison with people.
-  > It is important to clarify that the accuracies detailed in Table 2 are not intended for direct comparison with human expertise.
-- `designed_for_subjects` not `tool-augmented-model` · [S1][controlbench-s1]
-  - why: No tools are offered; code and MATLAB toolboxes are named as future work.
-  > integrate external resources like programming code or Matlab control toolboxes
-
-#### controlbench · Task and evaluation
-
-- `learned_entrant_evidence` = system Claude 3 Opus · [S1][controlbench-s1]
-  > Total 45.6% (67/147) 47.6% (70/147) 58.5% (86/147) 68.7% (101/147) 34.0% (50/147) 38.8% (57/147)
-- `ground_truth_source` = held-out-labels · [S1][controlbench-s1]
-  > In addition, we also provide a detailed step-by-step solution for each problem in LaTeX.
-- `reproducible_by_third_party` = true · [S1][controlbench-s1]
-  - why: The problems, figures and reference solutions are public; scoring the full set needs a person who can grade control answers, and ControlBench-C needs only the keyed choices.
-  > \[withheld: it may name a person; see the entry file\]
-- `task` = exists true; input one undergraduate control problem in English, copied from its LaTeX (transfer functions, ODEs, specifications), with the figure for the 26 that carry a plot or a block diagram, an instruction to answer concisely with a confidence level from 0 to 100; output A worked solution ending in a final answer, such as a gain range, a step response, a transfer function, a yes-or-no conclusion or a controller's gains; for ControlBench-C, one of four options in a small JSON object with a short reason.; scoring A control expert marks each answer correct or incorrect by its final answer against the reference solution; the score is the share correct over the 147 problems (ACC), also per topic. ACC-s counts, in addition, the wrong answers put right after one "check your solution" prompt. ControlBench-C is scored on the chosen option only, reasoning ignored.; tests_hidden_from_system false; reference_solution true · S3
-  > In our evaluation process, a control engineer expert carefully assesses the answers generated by GPT or other Large Language Models (LLMs).
-- `execution.reproducibility_tier` = requires-human-raters · S3
-  - why: The headline score is a person's verdict on each answer, so reproducing it means recruiting a grader who can check control solutions; the problems and solutions are public.
-  > In some cases, while the reasoning steps may not be entirely correct, if the final answer is accurate and doesn't compromise the overall solution, it is still regarded as correct.
-- `aggregation_policy` = official-aggregate · [S1][controlbench-s1]
-  - why: The paper's headline is the total ACC over the 147 problems (a micro-average, so the 28 background problems weigh more than the 3 on sensitivity), reported beside ACC per topic and the secondary ACC-s.
-  > Total 45.6% (67/147) 47.6% (70/147) 58.5% (86/147) 68.7% (101/147) 34.0% (50/147) 38.8% (57/147)
-
-#### controlbench · Data and licence
-
-- `data.access` = fully-open · [S1][controlbench-s1]
-  - why: The LaTeX and PDF of both problem sets, solutions included, are in a public GitHub repository linked from the project page, without an account or an agreement.
-  > \[withheld: it may name a person; see the entry file\]
-- `data.refresh` = static · [S1][controlbench-s1]
-  - why: One release. The problem files were committed on 2024-04-06 and have not changed since (GitHub API, not a quoted Source), and no version is labelled; the paper names a larger and more varied problem set as future work, not yet published.
-  > Increasing the diversity of the problem set in the ControlBench dataset could provide a more comprehensive evaluation of LLMs.
-- `data.data_provenance` = exam-derived, expert-authored · [S1][controlbench-s1]
-  > \[withheld: it may name a person; see the entry file\]
-- `data.ceiling_anchor_type` = theoretical-maximum · [S1][controlbench-s1]
-  - why: ACC is a share of problems solved, bounded at 100%, and the paper measures no human performance and declines to compare with people.
-  > Our main evaluation metric is Accuracy (ACC), defined as the proportion of instances where the LLMs correctly solve the given problems.
-- `data.size` = count 147; unit problems, each with a step-by-step reference solution · [S1][controlbench-s1]
-  > we first create a collection of 147 undergraduate control problems
-- `data.size` = count 26; unit problems with a visual element (a plot or a block diagram) · [S1][controlbench-s1]
-  > Gain/Phase Margins 9 0 System Sensitivity Measures 3 0 Loop-shaping 4 0 Advanced Topics 7 0 Total 147 26
-- `data.size` = count 100; unit four-option multiple-choice questions converted from the problems; subset ControlBench-C · [S1][controlbench-s1]
-  > we convert 100 problems from ControlBench into single-answer multiple-choice questions, leading to the ControlBench-C dataset
-- `subsets` = id controlbench#controlbench-c; label ControlBench-C (multiple choice); items 100; scored_separately true · [S1][controlbench-s1]
-  > we convert 100 problems from ControlBench into single-answer multiple-choice questions, leading to the ControlBench-C dataset
-- `subsets` = id controlbench#controlbench-c; label ControlBench-C (multiple choice); items 100; scored_separately true · [S1][controlbench-s1]
-  > some of the problems from ControlBench involve complicated reasoning and rigorous mathematical proofs
-- `subsets` = id controlbench#controlbench-c; label ControlBench-C (multiple choice); items 100; scored_separately true · [S1][controlbench-s1]
-  > Both ACC and ACC-s are verified by examining the choice, without considering whether the reasoning is correct or not.
-- `subsets` = id controlbench#controlbench-c; label ControlBench-C (multiple choice); items 100; scored_separately true · [S1][controlbench-s1]
-  > Please output your choice by just choosing \*ONLY ONE\* option from (a), (b), (c), or (d)
-- `subsets` = id controlbench#controlbench-c; label ControlBench-C (multiple choice); items 100; scored_separately true · [S1][controlbench-s1]
-  > 73.3% (11/15) 83.3% (10/12) 76.4% (13/17) 50.0% (1/2) 43.7% (7/16) 36.3% (4/11) 40.0% (2/5) 25.0% (1/4) 71.4% (5/7) 100.0% (3/3) 0.0% (0/1) 100% (7/7)
-- `subsets` = id controlbench#controlbench-c; label ControlBench-C (multiple choice); items 100; scored_separately true · [S1][controlbench-s1]
-  > Specifically, ControlBench-C is much simpler than ControlBench
-- `subsets` = id controlbench#controlbench-c; label ControlBench-C (multiple choice); items 100; scored_separately true · S5
-  > We also introduced ControlBench-C, tansformed from ControlBench by reformulating 100 open-ended problems into multiple-choice questions for efficient evaluations.
-- `subsets` = id controlbench#background; label Background (differential equations, Laplace transform and preliminaries); items 28 · [S1][controlbench-s1]
-  > Background 28 0
-- `subsets` = id controlbench#stability; label Stability; items 19 · [S1][controlbench-s1]
-  > Stability 19 0
-- `subsets` = id controlbench#time-response; label Time response; items 21 · [S1][controlbench-s1]
-  > Time response 21 3
-- `subsets` = id controlbench#block-diagrams; label Block diagrams; items 5 · [S1][controlbench-s1]
-  > Block diagrams 5 5
-- `subsets` = id controlbench#control-system-design; label Control system design; items 24 · [S1][controlbench-s1]
-  > Control System Design 24 0
-- `subsets` = id controlbench#bode-analysis; label Bode analysis; items 15 · [S1][controlbench-s1]
-  > Bode Analysis 15 13
-- `subsets` = id controlbench#root-locus-design; label Root-locus design; items 7 · [S1][controlbench-s1]
-  > Root-Locus Design 7 1
-- `subsets` = id controlbench#nyquist-design; label Nyquist design; items 5 · [S1][controlbench-s1]
-  > Nyquist Design 5 4
-- `subsets` = id controlbench#gain-phase-margins; label Gain and phase margins; items 9 · [S1][controlbench-s1]
-  > Gain/Phase Margins 9 0
-- `subsets` = id controlbench#system-sensitivity-measures; label System sensitivity measures; items 3 · [S1][controlbench-s1]
-  > System Sensitivity Measures 3 0
-- `subsets` = id controlbench#loop-shaping; label Loop-shaping; items 4 · [S1][controlbench-s1]
-  > Loop-shaping 4 0
-- `subsets` = id controlbench#advanced-topics; label Advanced topics (Lyapunov stability, controllability and observability); items 7 · [S1][controlbench-s1]
-  > Advanced Topics 7 0
-- `subsets` = id controlbench#advanced-topics; label Advanced topics (Lyapunov stability, controllability and observability); items 7 · S3
-  > \\item Advanced Topics (Lyapunov Stability, Controllability and Observability)
-
-#### controlbench · Governance and independence
-
-- `governance.maintainer` = \[withheld: it may name a person; see the entry file\] · [S1][controlbench-s1]
-  - why: \[withheld: it may name a person; see the entry file\]
-  > \[withheld: it may name a person; see the entry file\]
-- `governance.known_limitation` · [S1][controlbench-s1]
-  > So far we do not have a fast automated way to evaluate LLM responses on ControlBench.
-
-#### controlbench · Lifecycle and activity
-
-- `lifecycle` = null · [S4][controlbench-s4]
-  > The most notable benchmark effort is ControlBench
-- `activity` = no-submission-channel · S5
-  - why: The project page and the repository release the problems, the solutions and the three models' sampled responses from the paper; there is no leaderboard or submission route, and later results would appear in their authors' papers.
-  > Evaluations of Leading LLMs on ControlBench We assess the capabilities of GPT-4, Claude 3 Opus, and Gemini 1.0 Ultra on ControlBench using a zero-shot prompting followed by self-checking strategy, and examine the responses through human annotation.
-
-**Open review checks** (11):
-
-1. (field `domain`, needs a specialist) The family is the hard call. engineering-design's inclusion test asks for a submitted design, and only the four design topics (40 of 147) are about design; the rest are analysis questions answered with a value or an expression, and arXiv files the paper under math.OC. The entry keeps the family for the subject and the paper's claim, and the leaf is forced (process-control-optimization names an industrial process). Gap logged (taxonomy/\_failures/2026-11-18-controlbench-001.yaml); a reviewer may prefer to move it or wait for a leaf. · [S1][controlbench-s1]
-   > Controls provides an interesting case study for LLM reasoning due to its combination of mathematical theory and engineering design.
-2. (field `domain`) The maintainers' own next paper says no suitable open dataset existed for validating controller design and built ControlEval for it, which reads as their view that ControlBench is a problem-solving set rather than a design benchmark; this bears on the family call. · [S6][controlbench-s6]
-   > Since no suitable open-source dataset is currently available for validating ControlAgent, we developed a new evaluation dataset, called ControlEval, to serve this purpose.
-3. (field `domain`) multimodal/chart-diagram-understanding is secondary on 26 of 147 problems (18%) that carry a plot or a block diagram, by ADR-0015's rule for exams where images are a minority. A reviewer may find the share too small for a secondary domain. · [S1][controlbench-s1]
-   > all three LLMs suffer from misreading graphical data including Bode, Nyquist, and root-locus plots
-4. (field `lifecycle`) lifecycle is null. 2026 papers cite ControlBench as the reference for LLM control design (CoDyControlBench; ControlHarbor, arXiv 2611.16867, not a Source here) but report no new results on it, and the repository is unchanged since April 2024. A Kyutech study (about December 2024, in Japanese) reportedly ran GPT-4o and a custom GPT on it, but its host did not answer; alphaXiv's third-party benchmark page was not read. Evidence of 2025-2026 results would make it active, or mature if the record has settled. · [S4][controlbench-s4]
-   > Although ControlBench remains valuable for assessing fundamental control knowledge
-5. (field `capability`) self-correction is rejected because the check prompt that produces ACC-s goes only to answers already marked wrong, so the grader's verdict triggers the revision. A reviewer may read the generic prompt ("carefully check your answer again") as the model's own self-correction, which the paper says ACC-s measures. · [S1][controlbench-s1]
-   > we deploy a subsequent self-checking prompt for initially incorrect responses
-6. (field `evaluation_method`) The grading rule counts an answer correct when the final answer is right even if the reasoning is partly wrong. The problem file speaks of one control engineer expert and the paper of a panel; how many graders saw each answer, and whether they agreed, is not stated. · S3
-   > In our evaluation process, a control engineer expert carefully assesses the answers generated by GPT or other Large Language Models (LLMs).
-7. (field `subsets`) ControlBench\_C.tex (commit 239e319; read, not a Source) has 150 \\subsection headings, three more than ControlBench in the stability topic (22 against 19), and 100 four-option answer prompts. The paper's 100 items holds, but which problems were converted, and what the extra stability sections are, was not established.
-8. (field `data.data_provenance`) data\_provenance exam-derived covers textbook exercises (Schaum's Outline) and course problems from EECS 460 and ECE 486, neither strictly an examination; no term names textbook exercises. · S5
-   > outline of feedback and control systems, and problems gathered from undergraduate control classes at University of Michigan (EECS 460)
-9. (field `data.dataset_licence`) Licence. The repository has no licence and the problems are adapted from a commercial textbook and course materials; whether the set may be redistributed is unknown, and dataset\_licence is null.
-10. (field `governance.maintainer_type`) \[withheld: it may name a person; see the entry file\]
-11. (field `aliases`) Name collision. arXiv 2605.27117 (2026) introduces a different ControlBench, for the controllability of AI agents; it was seen in arXiv's listing only.
-
-**Reviewer checklist** for `controlbench`:
-
-- [ ] Identity and id: the name, aliases, id, paper and release date are right, and this is one benchmark, not a family or an edition of another
-- [ ] Domain and capabilities: the primary and secondary subdomains, capabilities, evaluation methods and intended subjects fit, and no rejected term should have been kept
-- [ ] Task and evaluation: the task, scoring, ground truth, entrants and harness read as the sources describe them
-- [ ] Data and licence: access, refresh, provenance, sizes, subsets, contamination and licences match the sources
-- [ ] Governance and independence: maintainer type, submission process, funding and independence flags are right
-- [ ] Lifecycle and activity: lifecycle, activity, versions, editions and history are current
-- [ ] Every open review check above is answered or resolved
-- [ ] Nothing here would embarrass the catalogue in front of a specialist
-
-[controlbench-s1]: https://arxiv.org/pdf/2404.03647v1
-[controlbench-s2]: https://arxiv.org/abs/2404.03647
-[controlbench-s4]: https://arxiv.org/pdf/2608.07004
-[controlbench-s6]: https://arxiv.org/pdf/2410.19811v1
-
 ### 2.10 Learn2Design (learn2design-2026)
 
 `data/benchmarks/engineering-design/learn2design-2026.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-18 · last verified 2026-11-18
@@ -2285,7 +2381,7 @@ A NeurIPS 2026 competition from the Artificial Scientist Lab at the University o
 | Abstraction & analogy<br>`abstraction-and-analogy` | not-yet-surveyed | 0 / 0 | abstraction 0, inductive-reasoning 0, analogical-reasoning 0, compositional-generalization 0 |
 | Causal & experimental<br>`causal-and-experimental-inference` | has-benchmarks | 2 / 0 | abductive-reasoning 0, causal-reasoning 0, hypothesis-generation 0, experimental-design 1, scientific-prediction 1 |
 | Signal, space & time<br>`perception-space-time` | not-yet-surveyed | 0 / 0 | perception 0, grounding 0, spatial-reasoning 0, temporal-reasoning 0 |
-| Planning & search<br>`planning-and-search` | has-benchmarks | 4 / 0 | planning 0, search-exploration 1, optimization 4 |
+| Planning & search<br>`planning-and-search` | has-benchmarks | 5 / 0 | planning 0, search-exploration 1, optimization 5 |
 | Action & execution<br>`action-and-execution` | not-yet-surveyed | 0 / 0 | sensorimotor-control 0, tool-use 0, long-horizon-execution 0 |
 | Controlled generation<br>`controlled-generation` | has-benchmarks | 4 / 0 | generation-fidelity 4, creativity-novelty 0, instruction-following 0 |
 | Conduct & cooperation<br>`conduct-and-cooperation` | not-yet-surveyed | 0 / 0 | collaboration 0, communication 0, honesty 0, harm-avoidance 0 |

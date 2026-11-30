@@ -1,0 +1,819 @@
+# data/benchmarks/audio-speech/open-tts-leaderboard.yaml
+#
+# P1-S12 sweep follow-up: a new entry from the 2026-11-17 audio-speech sweep's new-candidate finding.
+# Filled from the Hugging Face Space hf-audio/open_tts_leaderboard, read through its public API record and its app
+# files raw at the Space's head commit 81cf09a (2026-11-27): constants.py (the tab texts, the metric and dataset
+# tables), leaderboard_data.py (the version registry and changelog, v1.0.0 to v1.8.0, and the aggregation code) and
+# app.py (the default selection); the evaluation repository huggingface/open-tts-leaderboard's README at main's head
+# 6965876 (2026-11-26); and the model card of Reverb-TTS (Software Mansion, at d0dd065, 2026-11-23), a model on the
+# board that reports its ranks there. GitHub's API supplied the repository's dates, licence and owner type, and
+# Hugging Face's API the records of the test sets, of the private results dataset (401) and of the API companion
+# Space; none of those is a quoted Source. The board has no paper. Every quote below is checked by the
+# quote-substring validator against those Sources' committed extracts.
+
+id: open-tts-leaderboard
+name: Open TTS Leaderboard
+tagline: "Hugging Face's text-to-speech leaderboard: open models ranked by an ASR model's WER on their
+  speech, with RTFx."
+description: >
+  Hugging Face's leaderboard for open-source text-to-speech models, opened on 8 September 2026 as the
+  Space hf-audio/open_tts_leaderboard, with its evaluation code in huggingface/open-tts-leaderboard. Every
+  model synthesises the same texts from five public multilingual test sets that other groups maintain
+  (Seed-TTS eval, CV3-Eval, MiniMax's TTS-Multilingual-Test-Set, Neyshekar and the clean panel of ZTTS2-Eval
+  Mini), in up to 36 languages, once in its own default voice and, where it can clone a voice, once conditioned
+  on each item's reference clip. Intelligibility is the word error rate of a reference ASR model's transcript
+  of the generated audio against the input text (Qwen3-ASR-1.7B, or Whisper-large-v3 for twelve languages;
+  character error rate for Chinese, Cantonese, Japanese, Korean, Thai and Persian), after a normaliser
+  like the Open ASR Leaderboard's. Beside it the board reports RTFx at batch size 32 on one H200, predicted
+  naturalness (UTMOS22 for English, KOMOS for Korean) and, in cloning mode, WavLM speaker similarity to
+  the reference clip; a Streaming tab ranks time to first audio at batch size 1 on CV3-Eval's English
+  split. Per-language scores are averaged over the selected datasets and the headline over the selected
+  languages, and only models with results for every selected language and dataset are ranked; the default
+  view is English, every dataset, no cloning. Every change of datasets, normaliser, scoring or metrics
+  is a dated semantic version pinned to a revision of the private results dataset, eight MINOR versions
+  after the initial release to 27 November 2026. New models arrive by pull request with an evaluation
+  backend, or by request, and the maintainers publish the results.
+self_description:
+  source: src-hf-open-tts-leaderboard-constants
+  quote: text-to-speech models on **intelligibility** (WER), **speed** (RTFx, TTFA), **naturalness**
+    (UTMOS for English, KOMOS for Korean), and **speaker similarity** (SIM).
+released: 2026-09-08
+released_note: The changelog's first version, 1.0.0, dated 08-09-2026 and labelled the initial
+  release. The Space was created a day earlier (2026-09-07, its API record) and the evaluation
+  repository on 2026-09-15 (GitHub API). The board has no paper.
+released_source: src-hf-open-tts-leaderboard-data
+released_quote: '"08-09-2026": _version( label="Initial release! Two eval sets (Seed-TTS, CV3-Eval) across
+  9 languages'
+
+# --- Taxonomy --------------------------------------------------------------------------------
+
+domain:
+  primary: audio-speech/speech-synthesis
+  secondary:
+    - language/multilingual
+domain_basis:
+  reason: Every score is computed on speech the entrant generated from text, an ASR model's
+    transcript of it against the input text (intelligibility), a MOS predictor's rating of it
+    (naturalness) and its speaker embedding against a reference clip (similarity), which is the
+    speech-synthesis leaf's definition and the family's test of a score on what was produced as
+    audio. The same synthesis task is run in up to 36 languages, reported per language and averaged
+    over the languages selected, the secondary leaf's case.
+  source: src-hf-open-tts-leaderboard-constants
+  quote: The generated audio is transcribed with a reference ASR model, normalized, and compared to
+    the input text to compute **WER**.
+domain_considered_and_rejected:
+  - term: multimodal/any-to-any-generation
+    reason: The headline WER checks that audio generated from text says that text, a correspondence
+      across modalities, and musiccaps carries this leaf as secondary for caption adherence. But the
+      speech-synthesis leaf is defined by intelligibility and naturalness, so intelligibility is
+      that leaf's own case (blizzard-challenge), and naturalness and similarity score the audio
+      alone (see review_checks).
+  - term: multimodal/audio-language
+    reason: Text and audio meet only as the synthesiser's input and output; nothing is answered,
+      captioned or retrieved about a clip, and the audio-speech family takes a score on produced
+      audio.
+  - term: audio-speech/speech-recognition
+    reason: An ASR model produces every transcript, but it is the board's fixed scorer; the entrant
+      only generates the audio, dns-challenge's near miss on that leaf.
+  - term: audio-speech/speaker-tasks
+    reason: Speaker similarity is scored on generated speech in cloning mode, but no system
+      identifies, verifies or separates speakers, blizzard-challenge's near miss on that leaf.
+capability:
+  - generation-fidelity
+capability_basis:
+  generation-fidelity:
+    reason: Each ranked number measures closeness to a target. The WER compares a transcript of the
+      generated speech with the text it had to say, the source whose content the output must
+      preserve, and in cloning mode SIM compares the generated voice with the reference speaker's
+      clip.
+    source: src-hf-open-tts-leaderboard-constants
+    quote: 'Speaker similarity: cosine similarity between WavLM speaker embeddings of the generated audio
+      and the reference clip'
+capability_considered_and_rejected:
+  - term: communication
+    reason: Intelligibility is a model's transcript scored against the input text, which the term's
+      exclusion sends away; no listener's understanding is measured, and the maintainers chose
+      objective metrics over arenas.
+    source: src-github-open-tts-leaderboard-readme
+    quote: While human preference is the ultimate decider, **arenas cannot scale to keep up with the
+      pace of TTS releases**.
+  - term: perception
+    reason: Nothing is recovered from a presented signal; the audio is the system's output, and the
+      reference clip in cloning mode conditions the voice rather than being recognised.
+  - term: sample-efficiency
+    reason: Cloning conditions on one reference clip per item, but nothing limits what the model was
+      trained on, and no data budget is scored.
+
+evaluation_method:
+  - model-derived-metric
+evaluation_method_basis:
+  reason: Every column is computed by a released model. Qwen3-ASR-1.7B (Whisper-large-v3 for twelve
+    ZTTS2-Mini-clean languages) transcribes the audio before the WER is computed, UTMOS22 and KOMOS
+    predict a MOS, and a WavLM speaker-verification model gives SIM, so the scorer's version is part
+    of the result.
+  source: src-hf-open-tts-leaderboard-constants
+  quote: Word Error Rate of an ASR transcription (using
+    [Qwen/Qwen3-ASR-1.7B-hf](https://huggingface.co/Qwen/Qwen3-ASR-1.7B-hf), or
+    [openai/whisper-large-v3](https://huggingface.co/openai/whisper-large-v3) for some
+    ZTTS2-Mini-clean languages
+evaluation_method_considered_and_rejected:
+  - term: reference-metric
+    reason: Word error rate is the reported number, but it is computed on a transcript that a
+      released ASR model produced, which the term's not_to_be_confused_with sends to
+      model-derived-metric. The Open ASR Leaderboard's WER, against human transcripts of real
+      speech, is the reference-metric case.
+  - term: human-crowd-eval
+    reason: The Listen tab collects thumbs-up and thumbs-down votes on sample clips and logs them to
+      the results dataset, but no published column or ranking reads them.
+designed_for_subjects:
+  - generative-media-model
+designed_for_subjects_basis:
+  reason: Entrants are open-weight text-to-speech models run under the board's per-family backends,
+    and every score is a property of the speech they generate.
+  source: src-hf-open-tts-leaderboard-constants
+  quote: text-to-speech models on **intelligibility** (WER), **speed** (RTFx, TTFA)
+designed_for_subjects_considered_and_rejected:
+  - term: hosted-inference-endpoint
+    reason: An environment Space for API-backed evaluation exists
+      (hf-audio/open-tts-leaderboard-apis, created 2026-10-09, sleeping), with the integration in a
+      draft pull request, but no API endpoint is on the board, whose introduction names open-source
+      models (see review_checks).
+  - term: instruction-tuned-model
+    reason: General speech-capable models such as LiquidAI's LFM audio models are ranked, but every
+      entrant is scored by the same synthesis protocol as the dedicated TTS models.
+  - term: task-specific-supervised-model
+    reason: The voices are trained models, but they generate new speech from text rather than
+      reproduce a reference, which the term's distinction sends to generative-media-model.
+as_used:
+  - protocol: The board's own default-voice ranking over the seven languages the model supports, the
+      equal average of the four eval sets that cover them, at version 1.7.1 (21 November 2026); the
+      card also reports a WER on the MiniMax test set alone.
+    split: test
+    source: src-hf-reverb-tts-card
+    quote: (snapshot **21 November 2026**, v1.7.1) — the equal average across all four of its eval
+      sets (Seed-TTS, CV3-Eval, MiniMax and ZTTS2-Mini-clean)
+    note: Software Mansion's Reverb-TTS model card (November 2026); the model joined the board in
+      version 1.7.1.
+
+lifecycle: active
+lifecycle_basis:
+  reason: The board takes a new dated version every few days; the newest, 1.8.0 of 27 November 2026,
+    rescored every WER with an updated normaliser, and the Space was last modified that day (its API
+    record). A model developer reports its ranks there (as_used).
+  source: src-hf-open-tts-leaderboard-data
+  quote: '"27-11-2026": _version( label="Rescore WER with the updated normalizer:'
+activity: accepting-submissions
+activity_basis:
+  reason: A continuously open leaderboard with no rounds; models, datasets and metrics are requested
+    by pull request or issue on the evaluation repository.
+  source: src-hf-open-tts-leaderboard-constants
+  quote: 'TO REQUEST A MODEL/DATASET/METRIC: open a pull request or issue on the'
+
+# --- Admissibility (04 S5; 00 S6 A5) ---------------------------------------------------------
+
+learned_entrant_evidence:
+  - system: Reverb-TTS (Software Mansion)
+    source: src-hf-reverb-tts-card
+    observed_on: 2026-11-28
+    quote: 'Averaged across all seven languages, without voice cloning, Reverb-TTS ranks #1 of the 11
+      models with full coverage'
+  - system: AuK and AuK-Flash (Tencent)
+    source: src-hf-open-tts-leaderboard-data
+    observed_on: 2026-11-28
+    quote: label="Add tencent/AuK and tencent/AuK-Flash"
+evaluation_target: learned-system
+execution_mode: automated
+ground_truth_source: released-classifier
+ground_truth_source_note: No labels are held. The target is the input text itself (and, in cloning
+  mode, the item's reference clip), and the verdict is a released ASR model's transcript of the
+  generated audio scored against that text, with released MOS and speaker-verification models for
+  the other columns.
+reproducible_by_third_party: true
+reproducible_by_third_party_basis:
+  reason: The evaluation backends, the normaliser and the scorers are public, MiniMax's set,
+    Neyshekar and ZTTS2-Eval Mini are on the Hub, and Seed-TTS eval and CV3-Eval can be downloaded
+    from their own repositories into private copies, so anyone can generate and score a model as the
+    board does, at their own HF Jobs cost. Only the board's results dataset is private.
+  source: src-github-open-tts-leaderboard-readme
+  quote: do not allow us to redistribute the datasets. However, the following scripts can be used to
+    make personal (private) copies so that they are compatible with our evaluation scripts.
+
+task:
+  exists: true
+  input:
+    - a text to speak, from one of the five test sets, in a language the model supports
+    - in voice-cloning mode, a reference audio clip of the speaker to reproduce
+  output: Synthesised speech for every text, written as audio files with a manifest; the generation
+    is timed for RTFx.
+  scoring: Per split, the WER (CER for Chinese, Cantonese, Japanese, Korean, Thai and Persian) of
+    the reference ASR model's transcript against the normalised input text, pooled over the split
+    with each utterance capped at 100% since 20 November 2026; RTFx from the timed generation on an
+    H200; mean UTMOS (English) or KOMOS (Korean); and in cloning mode mean WavLM speaker similarity
+    to the reference clip. Per-language values are averaged over the selected datasets and the
+    headline over the selected languages, and only models covering every selected language and
+    dataset are ranked, by WER.
+  source: src-hf-open-tts-leaderboard-constants
+  quote: Per-language scores are averaged across the datasets you select; the headline average is
+    the macro-average over the languages you select.
+
+# --- Data ------------------------------------------------------------------------------------
+
+data:
+  access: fully-open
+  access_note: Seed-TTS eval and CV3-Eval are downloaded from their maintainers' repositories, whose
+    terms do not let Hugging Face redistribute them, so each evaluator makes private copies;
+    MiniMax's set (CC BY-SA 4.0) and Neyshekar (CC0 1.0) are redistributed publicly as
+    hf-audio/minimax_eval and hf-audio/neyshekar_eval, and ZTTS2-Eval Mini is public as
+    Zyphra/ztts2_eval_mini (Hub API records, read 2026-11-28, all ungated). Whether Seed-TTS eval's
+    download opens without an account was not checked. The board's results dataset,
+    hf-audio/tts_leaderboard_results, is private.
+  access_basis:
+    reason: The items behind the headline (the texts and reference clips of the four sets with
+      English) can be downloaded from their official copies, and the target is the input text
+      itself, so nothing a score is computed against is withheld.
+    source: src-github-open-tts-leaderboard-readme
+    quote: test set is CC BY-SA 4.0, so it is redistributed publicly as
+  refresh: versioned-releases
+  refresh_basis:
+    reason: Every change of datasets, normaliser, scoring or metrics carries a dated changelog entry
+      with a semantic version, and each version pins the results to a revision of the results
+      dataset and can be selected on the board; model-only additions are PATCH versions.
+    source: src-hf-open-tts-leaderboard-data
+    quote: so a past snapshot of the leaderboard can be reproduced by pinning revisions.
+  data_provenance:
+    - inherited-from-constituents
+    - real-world-instrument
+  data_provenance_note: Every item comes from a test set that its own maintainers published before
+    the board, Seed-TTS eval (from the Seed-TTS paper, arXiv 2406.02430; read speech from Common
+    Voice and DiDiSpeech), CV3-Eval (CosyVoice 3's, arXiv 2505.17589; Common Voice, FLEURS, EmoBox
+    and web-crawled audio), MiniMax's TTS-Multilingual-Test-Set (Common Voice voice prompts),
+    Neyshekar (crowdsourced Persian read speech) and ZTTS2-Eval Mini's clean panel (FLEURS-R). The
+    reference clips are recorded human speech, the modality real-world-instrument records; the board
+    writes no items of its own.
+  data_provenance_source: src-hf-open-tts-leaderboard-constants
+  data_provenance_quote: Models are scored across five multilingual eval sets
+  contamination_risk: medium
+  contamination_risk_note: All five sets are public, and their audio and texts come from public
+    corpora (Common Voice, DiDiSpeech, FLEURS, FLEURS-R, EmoBox and web-crawled sources), so a model
+    may have trained on a test speaker's recordings or a test text. The sources name no
+    contamination check and evidence no route for a scored split. The target is the input text,
+    which every entrant is given, so there is no hidden answer key to leak.
+  contamination_risk_source: src-hf-open-tts-leaderboard-constants
+  contamination_risk_quote: but the benchmark data carries no separate license; its audio is drawn
+    from Common Voice, FLEURS, EmoBox and web-crawled sources.
+  contamination_evidence: []
+  ceiling_anchor_type: theoretical-maximum
+  ceiling_anchor_type_note: Zero error is the WER's own bound. The sources publish no WER of the ASR
+    model on the sets' natural reference recordings, which would be a measured anchor for how low a
+    synthesised voice can go.
+  dataset_licence: null
+  dataset_licence_note: The leaderboard states no licence for its test sets as a whole; each keeps
+    its own (upstream_licences). Its results dataset is private.
+  upstream_licences: Per test set, as the About tab lists them, Seed-TTS eval and CV3-Eval not
+    specified for the data (Seed-TTS eval's repository marked other, CV3-Eval's code Apache-2.0; the
+    README says their licences do not allow Hugging Face to redistribute them), MiniMax's
+    TTS-Multilingual-Test-Set CC-BY-SA-4.0, Neyshekar CC0-1.0 and ZTTS2-Mini-clean CC-BY-4.0, while
+    ZTTS2-Eval Mini's In-The-Wild panel, not on the board, is CC-BY-NC-SA-4.0.
+  upstream_licences_source: src-hf-open-tts-leaderboard-constants
+  upstream_licences_quote: but the benchmark data carries no separate license; its audio is drawn
+    from Common Voice (English) and DiDiSpeech (Chinese).
+  size:
+    - count: 5
+      unit: public test sets (eval sets)
+      subset: the board at version 1.8.0 (27 November 2026)
+      source: src-hf-open-tts-leaderboard-constants
+      quote: Models are scored across five multilingual eval sets
+    - count: 1088
+      unit: English prompts, beside 2,020 Chinese ones
+      subset: Seed-TTS eval
+      source: src-hf-open-tts-leaderboard-constants
+      quote: '| English, Chinese | 1,088 (en), 2,020 (zh) | Read speech (Common Voice en, DiDiSpeech zh)
+        |'
+    - count: 500
+      unit: prompts per language, in nine languages
+      subset: CV3-Eval, zero-shot split
+      source: src-github-open-tts-leaderboard-readme
+      quote: (`zero_shot` config, 500 samples per language)
+    - count: 100
+      unit: samples per language, 24 languages shipped (Ukrainian not scored)
+      subset: MiniMax TTS-Multilingual-Test-Set
+      source: src-github-open-tts-leaderboard-readme
+      quote: 100 samples x 24 languages. (Thai is scored with CER; Ukrainian is not supported by
+        ASR)
+    - count: 2098
+      unit: Persian samples, the predefined test split
+      subset: Neyshekar
+      source: src-github-open-tts-leaderboard-readme
+      quote: from its predefined test split (2,098 samples), scored with CER
+    - count: 3500
+      unit: items in 35 languages
+      subset: ZTTS2-Eval Mini, clean panel
+      source: src-github-open-tts-leaderboard-readme
+      quote: '`clean` (`ztts2_mini_clean`: FLEURS-R, 35 languages, 3,500 items)'
+    - count: 497
+      unit: timed samples per streaming probe, after 3 warm-up samples
+      subset: Streaming tab (CV3-Eval English)
+      source: src-hf-open-tts-leaderboard-constants
+      quote: with a warmup of 3 samples then timed on the remaining 497 samples from CV3-Eval's
+        English split.
+  languages:
+    - English
+    - Chinese
+    - French
+    - Spanish
+    - German
+    - Italian
+    - Japanese
+    - Korean
+    - Russian
+    - Cantonese
+    - Portuguese
+    - Dutch
+    - Polish
+    - Czech
+    - Romanian
+    - Greek
+    - Finnish
+    - Turkish
+    - Arabic
+    - Hindi
+    - Indonesian
+    - Thai
+    - Vietnamese
+    - Persian
+    - Ukrainian
+    - Swedish
+    - Danish
+    - Norwegian
+    - Filipino
+    - Malay
+    - Hungarian
+    - Hebrew
+    - Bulgarian
+    - Croatian
+    - Slovak
+    - Catalan
+  languages_note: The Space's language table at version 1.8.0, 36 languages; a model is ranked only
+    on the languages selected. MiniMax's Ukrainian split is not scored, but Ukrainian is scored on
+    ZTTS2-Mini-clean.
+
+# --- Governance ------------------------------------------------------------------------------
+
+governance:
+  maintainer: Hugging Face (the hf-audio Space and the huggingface/open-tts-leaderboard repository)
+  maintainer_basis:
+    reason: The Space belongs to the hf-audio organisation (its API record) and the evaluation
+      repository to the huggingface organisation (GitHub API), and the board's own citation names
+      the Hugging Face Audio Team as its author.
+    source: src-hf-open-tts-leaderboard-constants
+    quote: author={Hugging Face Audio Team}
+  maintainer_type: industry-lab
+  submission_process:
+    - sandboxed-rerun
+    - maintainer-run
+  submission_process_note: A contributor opens a pull request with a backend folder (a run_eval.py
+    and a submit_jobs.sh on a public Docker image) and the scores of their own run; a maintainer
+    then publishes the results to the private results dataset with open_results_pr.py, which scores
+    the bucket manifests. The Listen tab plays clips from Hugging Face's own bucket
+    (hf-audio/tts_leaderboard_h200) and says the published numbers were computed from them, so the
+    rows are the maintainers' runs of the submitted backend (sandboxed-rerun). Models can also be
+    requested by issue, and the initial release's models were the maintainers' choice
+    (maintainer-run). See review_checks.
+  submission_process_source: src-github-open-tts-leaderboard-readme
+  submission_process_quote: Include the scores printed at the end of the run. A maintainer will then
+    publish the results to the leaderboard with
+  independence_flags: []
+  independence_flags_note: No flag is set. No model under a Hugging Face organisation account is
+    among the models the Space's API record lists, and no source states that a Hugging Face model is
+    ranked, so maintainer-competes-on-own-benchmark is not set. Two candidate conflicts rest on
+    account names in model ids rather than on a quoted affiliation and are review checks. The
+    scoring ASR model is held by the Qwen account, and the repository configures Qwen3-TTS backends
+    and the changelog added Qwen3TTS to the Streaming tab (grader-from-evaluated-party). ZTTS2-Eval,
+    one of the five test sets, is held by the Zyphra account, whose ZONOS3-Mini is ranked; no flag
+    names a test-set author competing (taxonomy/_failures/2026-11-27-open-tts-leaderboard-001).
+    Entrants pay Hugging Face for the HF Jobs runs that produce their rows;
+    evaluator-sells-evaluations was weighed and not set, as for the ASR board. The rows themselves
+    sit in a private dataset, so the search was not complete and no-known-conflict is not set
+    either.
+  independence_assessed: true
+
+# --- Execution -------------------------------------------------------------------------------
+
+execution:
+  compute_tier: single-gpu
+  compute_tier_note: Generation for the main tab runs on one H200 through HF Jobs so that RTFx is
+    comparable, transcription, similarity and MOS scoring run on one L4 each, and the streaming
+    probe runs on an A100 or a CPU. Some community ports were generated on CPU, with their RTFx
+    marked as not comparable.
+  compute_tier_source: src-github-open-tts-leaderboard-readme
+  compute_tier_quote: RTFx is measured in stage 1, so every model is generated on the **same**
+    flavor (`h200`)
+  reproducibility_tier: fully-automatable
+  reproducibility_tier_basis:
+    reason: Generation and scoring are scripted HF Jobs with pinned model revisions and released
+      scorers, and the test data can be had from public copies; no human, maintainer-only set or
+      simulator enters the headline WER.
+    source: src-github-open-tts-leaderboard-readme
+    quote: Every job downloads the models at the commit pinned in
+  harness_availability: official-harness
+  harness: huggingface/open-tts-leaderboard (a backend folder per model family with run_eval.py and
+    submit_jobs.sh over scripts/tts_jobs_common.sh, the transcription and scoring scripts and the
+    normaliser, run as HF Jobs)
+  harness_source: src-github-open-tts-leaderboard-readme
+  harness_quote: Each model family contains its own model folder with the necessary scripts for
+    launching the evaluation.
+  harness_gotcha:
+    source: src-github-open-tts-leaderboard-readme
+    quote: After a normalization change, existing JSONL manifests can be rescored without rerunning
+      generation or ASR
+  harness_gotcha_note: A WER depends on the normaliser version, and the board rescored its rows on
+    19 October, 3 November (Vietnamese), 20 November (the per-utterance cap, Arabic and Korean) and
+    27 November 2026, so a WER computed with an older checkout is not the current board's.
+  code_licence: Apache-2.0
+  code_licence_note: GitHub's licence metadata for huggingface/open-tts-leaderboard, read
+    2026-11-28; not a quoted Source.
+  est_cost_usd:
+    min: 1.4
+    max: 5.05
+    basis: The README's example costs of full runs over 11 combinations (Seed-TTS eval in English
+      and Chinese, CV3-Eval in nine languages) in October 2026, job running time only, for a fast
+      batched default-voice model and a voice-cloning model. MiniMax, Neyshekar and ZTTS2-Mini-clean
+      are not included, and a slower or unbatched model can cost far more at generation.
+    source: src-github-open-tts-leaderboard-readme
+  est_cost_usd_source: src-github-open-tts-leaderboard-readme
+  est_cost_usd_quote: '| **Total** | **≈ $1.40** | **≈ $5.05** |'
+  runnable_via:
+    - custom
+  maintainer_rerun_policy: unstated
+
+comparability:
+  # Beyond the model-graded profile (subset_used and the scoring models with their versions): the harness, because
+  # the normaliser and the per-utterance cap changed in 2026 and rescored rows already on the board. The hardware
+  # moves RTFx (an H200 for the main tab, a CPU for some community ports) but not the WER, so it is not material.
+  material_extra:
+    - harness
+  material_waived:
+    - field: shots
+      reason: A synthesiser is given the text to speak (and in cloning mode one reference clip);
+        there are no in-context examples to count.
+    - field: chain_of_thought
+      reason: Not a prompted language model; the output is speech for a given text.
+    - field: reasoning_effort
+      reason: Not a prompted language model; no reasoning setting exists.
+    - field: judge_prompt_hash
+      reason: The scorers are released recognition, MOS and speaker models that take audio and a
+        language hint, not a prompted judge.
+    - field: grading_rubric_ref
+      reason: No rubric; each column is a fixed computation on the scorer's output.
+aggregation_policy: official-aggregate
+aggregation_policy_basis:
+  reason: The ranking is the headline average, per-language values averaged over the selected
+    datasets and then macro-averaged over the selected languages, among models covering every
+    selected language and dataset; the default selection is English, every dataset, voice cloning
+    off.
+  source: src-hf-open-tts-leaderboard-data
+  quote: sorts complete models first (best WER first, as before), then incomplete ones by coverage
+headline_metric: open-tts-wer
+secondary_axes:
+  - throughput
+  - latency
+secondary_axes_basis:
+  reason: RTFx, seconds of audio generated per second of compute at batch size 32 where the model
+    batches, is reported beside every WER, a throughput; the Streaming tab ranks time to first audio
+    at batch size 1, a latency.
+  source: src-hf-open-tts-leaderboard-constants
+  quote: Measured on the **same GPU for every model**, at **batch size 32** where the model supports
+    batched inference, otherwise batch size 1.
+
+liveness:
+  repo_last_commit: 2026-11-26
+  leaderboard_last_updated: 2026-11-27
+  reproduction_script_present: true
+  last_checked: 2026-11-28
+
+homepage: https://huggingface.co/spaces/hf-audio/open_tts_leaderboard
+repository: https://github.com/huggingface/open-tts-leaderboard
+leaderboard_url: https://huggingface.co/spaces/hf-audio/open_tts_leaderboard
+
+versions:
+  - version: '2026-09-08'
+    label: Initial release, Seed-TTS eval and CV3-Eval (v1.0.0)
+    version_kind: revision
+    released: 2026-09-08
+    changes: Two eval sets, Seed-TTS eval (English, Chinese) and CV3-Eval (nine languages), with and
+      without voice cloning, scored on WER, RTFx and SIM.
+    superseded_by: '2026-10-19'
+    frozen: true
+    sources:
+      - src-hf-open-tts-leaderboard-data
+  - version: '2026-10-19'
+    label: Normaliser fix for parentheses and brackets (v1.1.0)
+    version_kind: revision
+    released: 2026-10-19
+    changes: The normaliser keeps the content of parentheses and brackets, which rescored WER.
+    breaking: true
+    supersedes_version: '2026-09-08'
+    superseded_by: '2026-10-21'
+    frozen: true
+    sources:
+      - src-hf-open-tts-leaderboard-data
+  - version: '2026-10-21'
+    label: UTMOS added (v1.2.0)
+    version_kind: revision
+    released: 2026-10-21
+    changes: UTMOS22 predicted MOS added for English, with three models, updated H200 streaming
+      results and two models' missing splits; no WER changed.
+    supersedes_version: '2026-10-19'
+    superseded_by: '2026-10-29'
+    frozen: true
+    sources:
+      - src-hf-open-tts-leaderboard-data
+  - version: '2026-10-29'
+    label: MiniMax test set and 14 new languages (v1.3.0)
+    version_kind: revision
+    released: 2026-10-29
+    changes: MiniMax's TTS-Multilingual-Test-Set added, bringing 14 new languages; it covers
+      English, so the default English average changed.
+    breaking: true
+    supersedes_version: '2026-10-21'
+    superseded_by: '2026-11-02'
+    frozen: true
+    sources:
+      - src-hf-open-tts-leaderboard-data
+  - version: '2026-11-02'
+    label: KOMOS added for Korean (v1.4.0)
+    version_kind: revision
+    released: 2026-11-02
+    changes: KOMOS predicted MOS added for Korean, with one model and language deep links; no WER
+      changed.
+    supersedes_version: '2026-10-29'
+    superseded_by: '2026-11-03'
+    frozen: true
+    sources:
+      - src-hf-open-tts-leaderboard-data
+  - version: '2026-11-03'
+    label: Vietnamese normaliser fix (v1.5.0)
+    version_kind: revision
+    released: 2026-11-03
+    changes: A Vietnamese normalisation fix for percentages and decimals rescored Vietnamese WERs,
+      beside two Vietnamese models; other languages were unchanged.
+    breaking: true
+    supersedes_version: '2026-11-02'
+    superseded_by: '2026-11-12'
+    frozen: true
+    sources:
+      - src-hf-open-tts-leaderboard-data
+  - version: '2026-11-12'
+    label: Neyshekar and Persian (v1.6.0)
+    version_kind: revision
+    released: 2026-11-12
+    changes: Persian added from the Neyshekar test set, scored by CER, with Vietnamese models and an
+      update of ZONOS3-Mini's results; no other language's dataset set changed.
+    supersedes_version: '2026-11-03'
+    superseded_by: '2026-11-20'
+    frozen: true
+    sources:
+      - src-hf-open-tts-leaderboard-data
+  - version: '2026-11-20'
+    label: ZTTS2-Eval Mini clean panel and a per-utterance cap (v1.7.0)
+    version_kind: revision
+    released: 2026-11-20
+    changes: ZTTS2-Eval Mini's clean panel (FLEURS-R, 35 languages) added in both modes, which
+      changed the default English average; Arabic and Korean rescored on CV3-Eval and MiniMax;
+      per-utterance WER and CER capped at 100% before pooling.
+    breaking: true
+    supersedes_version: '2026-11-12'
+    superseded_by: '2026-11-27'
+    frozen: true
+    sources:
+      - src-hf-open-tts-leaderboard-data
+  - version: '2026-11-27'
+    label: WER rescored with an updated normaliser (v1.8.0)
+    version_kind: revision
+    released: 2026-11-27
+    changes: Units, symbols, abbreviations, decimals, times, ordinals and Roman numerals in
+      references and transcripts are mapped to one spoken form before alignment, in twelve languages
+      including English; scoring only, with no regeneration.
+    breaking: true
+    supersedes_version: '2026-11-20'
+    frozen: true
+    sources:
+      - src-hf-open-tts-leaderboard-data
+versions_note: Only the MINOR versions are listed, the board's own mark for a change of datasets,
+  languages, normaliser, scoring or metrics, beside the initial release. The seventeen PATCH
+  versions between them (14 September to 26 November 2026) add, update or remove models, engines or
+  interface features; one, 1.0.3 of 29 September, corrected rows copied wrongly by hand at the
+  initial release. The version strings are the dates of the board's version ids, and the labels
+  carry the semantic versions, which the board has stamped on every version since 9 November 2026.
+  breaking is set where a version changed numbers already on the board (a normaliser or scoring
+  change, or a dataset joining the default English average); a new metric column or a new language
+  is not breaking. There is no MAJOR version (src-hf-open-tts-leaderboard-data).
+
+subsets:
+  - id: open-tts-leaderboard#default-voice
+    label: Leaderboard tab, without voice cloning (the model's own voice)
+    evidence:
+      - source: src-hf-open-tts-leaderboard-constants
+        quote: 'Models are evaluated in two modes:'
+    notes: The default view, ranked by WER, with RTFx, UTMOS and, when Korean is selected, KOMOS.
+  - id: open-tts-leaderboard#voice-cloning
+    label: Leaderboard tab, with voice cloning from each item's reference clip
+    evidence:
+      - source: src-hf-open-tts-leaderboard-constants
+        quote: "The two modes are separate evaluations: a model's WER in cloning mode is generally *not*
+          the same as its WER without cloning."
+    notes: Only models that can clone a voice; adds SIM, the speaker similarity to the reference
+      clip.
+  - id: open-tts-leaderboard#streaming
+    label: Streaming tab, batch size 1
+    evidence:
+      - source: src-hf-open-tts-leaderboard-constants
+        quote: Time-to-first-audio, 95th percentile — the slow-tail case, which the ranking is
+          sorted by where available.
+    notes: Ranked by TTFA p95 over 497 timed samples of CV3-Eval's English split on an A100, a CPU
+      or an H200, with TTFA p50 and batch-1 RTFx; no voice cloning.
+  - id: open-tts-leaderboard#seed-tts-eval
+    label: Seed-TTS eval (English, Chinese)
+    evidence:
+      - source: src-hf-open-tts-leaderboard-app
+        quote: datasets = gr.CheckboxGroup( choices=DATASET_CHOICES, value=DATASET_LABELS,
+          label="Datasets",
+    notes: Each test set has its own results files in both modes and can be selected alone in the
+      Datasets filter; all five are selected by default. Read speech drawn from Common Voice and
+      DiDiSpeech.
+  - id: open-tts-leaderboard#cv3-eval
+    label: CV3-Eval, zero-shot split (nine languages)
+  - id: open-tts-leaderboard#minimax-multilingual
+    label: MiniMax TTS-Multilingual-Test-Set (23 languages scored)
+    evidence:
+      - source: src-hf-reverb-tts-card
+        quote: on the Open TTS Leaderboard's MiniMax test set (0.96%)
+    notes: A model card quotes its WER on this set alone, which is how a single test set is used
+      apart from the headline.
+  - id: open-tts-leaderboard#neyshekar
+    label: Neyshekar (Persian)
+    items: 2098
+  - id: open-tts-leaderboard#ztts2-mini-clean
+    label: ZTTS2-Eval Mini, clean panel (FLEURS-R, 35 languages)
+    items: 3500
+    evidence:
+      - source: src-github-open-tts-leaderboard-readme
+        quote: In-The-Wild is wired in but opt-in, as it is not on the leaderboard yet.
+    notes: ZTTS2-Eval Mini's In-The-Wild panel (VoxBlink2) is wired into the harness but is not on
+      the board.
+metrics:
+  - open-tts-wer
+metrics_note: >
+  WER ranks; RTFx, UTMOS, KOMOS, SIM and TTFA are reported beside it but have no Metric records yet (see
+  review_checks), so must_report_with binds nothing. The WER is the board's own, an ASR model's transcript
+  of generated speech scored against the input text after the board's normaliser, so it is not the Open
+  ASR Leaderboard's WER.
+metrics_basis:
+  reason: The About tab defines the WER as an ASR transcription of the generated speech scored
+    against the input text, and the ranking sorts by it.
+  source: src-hf-open-tts-leaderboard-constants
+  quote: of the generated speech vs. the input text. Lower is better.
+
+lineage:
+  role: root
+lineage_note: No lineage edge. The board is a sibling of open-asr-leaderboard under the same
+  maintainer and built on its conventions (a normaliser like the ASR board's, dated semantic
+  versions, HF Jobs runs), but it scores a different task on different data, so 04 S4 gives it no
+  variant, fork or supersession edge. Its five test sets are other maintainers' datasets, recorded
+  as subsets and in data provenance.
+
+tags:
+  - speech-synthesis
+  - text-to-speech
+  - leaderboard
+  - multilingual
+  - voice-cloning
+  - word-error-rate
+
+# --- Curation --------------------------------------------------------------------------------
+
+curation:
+  added_by: agent (P1-S12 sweep follow-up)
+  added_on: 2026-11-28
+  last_verified: 2026-11-28
+  verification_status: ai-drafted-unverified
+  sources:
+    - src-hf-api-open-tts-leaderboard
+    - src-hf-open-tts-leaderboard-constants
+    - src-hf-open-tts-leaderboard-data
+    - src-hf-open-tts-leaderboard-app
+    - src-github-open-tts-leaderboard-readme
+    - src-hf-reverb-tts-card
+  sources_note: >
+    The Space renders by script, so its app files were read raw at its head commit 81cf09a (constants.py
+    for the tab texts, leaderboard_data.py for the version registry and the aggregation, app.py for the
+    default selection) beside its API record; the evaluation repository's README at 6965876; and the Reverb-TTS
+    model card at d0dd065, for current use. All six are withheld from archiving, because each names personal
+    accounts or people outside its windows; the data module's extract holds the quoted strings alone.
+    The results dataset answered 401 (private), so no row was read.
+  confidence: medium
+  review_checks:
+    - check: Domain primary is audio-speech/speech-synthesis, whose definition names intelligibility
+        and naturalness scoring. The headline WER checks that speech generated from text says that
+        text, which musiccaps reads as multimodal/any-to-any-generation (secondary there for caption
+        adherence) and which vbench's headline rule would read as prompt adherence; either would add
+        it as a secondary domain.
+      field: domain
+      source: src-hf-open-tts-leaderboard-constants
+      quote: The generated audio is transcribed with a reference ASR model, normalized, and compared
+        to the input text to compute **WER**.
+    - check: The two modes and the Streaming tab are subsets, and so are the five test sets, flat
+        beside them, because each set has its own results files in both modes, can be selected alone
+        and is quoted alone by a model card. The prompt's reading, the test sets in provenance only,
+        would drop the five dataset subsets.
+      field: subsets
+      source: src-hf-reverb-tts-card
+      quote: on the Open TTS Leaderboard's MiniMax test set (0.96%)
+    - check: Only the MINOR versions are listed, each as a revision. Adding a test set adds items,
+        which could be read as an edition, though the old items stay. breaking is this entry's
+        judgement, not the board's (it has declared no MAJOR). 1.0.3 (29 September, PATCH) corrected
+        rows copied wrongly at the initial release, which changed numbers but is not listed.
+      field: versions
+      source: src-hf-open-tts-leaderboard-data
+      quote: '# MAJOR — a foundational/breaking change (none yet).'
+    - check: sandboxed-rerun rests on the Listen tab's statement that the published numbers come
+        from clips in Hugging Face's own bucket, beside the README's account of a maintainer
+        publishing results after a contributor's run; no source says outright that the maintainers
+        re-run each submitted backend. maintainer-scored-predictions would follow if the
+        contributor's own audio is scored, and maintainer-run rests on models being requested by
+        issue.
+      field: governance.submission_process
+      source: src-hf-open-tts-leaderboard-constants
+      quote: so what you hear is exactly what the WER, RTFx and SIM numbers were computed from.
+    - check: grader-from-evaluated-party was weighed and not set. The ASR scorer is held by the Qwen
+        account, the repository's qwen3tts backend configures Qwen3-TTS checkpoints from the same
+        account (its submit_jobs.sh at 6965876, read on GitHub, not a quoted Source), and the
+        changelog added Qwen3TTS to the Streaming tab; whether a Qwen model is ranked could not be
+        read from the private rows, and an ASR transcriber may not count as a judge.
+      field: governance.independence_flags
+      source: src-hf-open-tts-leaderboard-data
+      quote: label="Add Photon engine for streaming (Qwen3TTS and Kokoro)."
+    - check: ZTTS2-Eval, one of the five test sets, is held by the Zyphra account, whose ZONOS3-Mini
+        is ranked, and CV3-Eval by the QwenAudio account. No flag names a test-set author that
+        competes; logged as taxonomy/_failures/2026-11-27-open-tts-leaderboard-001.
+      field: governance.independence_flags
+      source: src-hf-open-tts-leaderboard-data
+      quote: 'Update Zyphra/ZONOS3-Mini: speaker-embedding voice cloning via the runtime server, expanded
+        to 22 languages'
+    - check: Three texts are out of date. The About tab says the evaluation scripts plan to be
+        open-sourced, though the repository is public with every backend; the Space's README card
+        still says two eval sets; and the Reverb-TTS card's four eval sets leave out Neyshekar,
+        which has no language that model speaks. Re-read the About tab when it changes.
+      field: execution.harness_availability
+      source: src-hf-open-tts-leaderboard-constants
+      quote: Like the Open ASR Leaderboard, the evaluation scripts plan to be open-sourced so you
+        can run the results yourself
+    - check: data.access fully-open assumes that Seed-TTS eval's archive (a Google Drive download in
+        the README's script) and CV3-Eval's repository open without an account; neither was fetched.
+        The GitHub account holding Seed-TTS eval is a user-type account, not an organisation. The
+        two sets' terms forbid Hugging Face redistributing them, so licence-restriction was weighed
+        as a blocker and not set, since each evaluator can download them.
+      field: data.access
+      source: src-github-open-tts-leaderboard-readme
+      quote: do not allow us to redistribute the datasets. However, the following scripts can be
+        used to make personal (private) copies so that they are compatible with our evaluation
+        scripts.
+    - check: The licences disagree across sources. The About tab gives Seed-TTS eval's and
+        CV3-Eval's data as not specified, the README says their licences forbid redistribution, and
+        Hugging Face's record of Zyphra/ztts2_eval_mini carries the licence tag other where the
+        About tab gives the clean panel CC-BY-4.0.
+      field: data.upstream_licences
+      source: src-github-open-tts-leaderboard-readme
+      quote: Its In-The-Wild part is CC-BY-NC-SA-4.0 (non-commercial).
+    - check: Only the WER has a Metric record (open-tts-wer), so must_report_with binds nothing;
+        RTFx, UTMOS, KOMOS, SIM and TTFA could be given records, as the ASR board's RTFx was. The
+        WER is model-derived-metric here and reference-metric on the ASR board, since the transcript
+        is a model's.
+      field: metrics
+      source: src-hf-open-tts-leaderboard-constants
+      quote: of the generated speech vs. the input text. Lower is better.
+    - check: Live state on 2026-11-28. API endpoints are not ranked, but an environment Space for
+        API-backed evaluation exists with the integration in a draft pull request; when it lands,
+        hosted-inference-endpoint and api-credits-only become live questions. Re-check at the next
+        audio-speech sweep (May 2027) or when a version adds API models.
+      field: designed_for_subjects
+  unreachable:
+    - url: https://huggingface.co/api/datasets/hf-audio/tts_leaderboard_results
+      http_status: 401
+      consequence: The results dataset the board reads is private (the README says so), so no row
+        was read. learned_entrant_evidence rests on the changelog and on a model card's copy of its
+        ranks, and the number of ranked models is not recorded.
+  personal_data_excluded:
+    - source: src-hf-api-open-tts-leaderboard
+      what: the models and datasets lists' repositories under personal Hugging Face accounts
+    - source: src-hf-open-tts-leaderboard-constants
+      what: the links to two scorer repositories under personal GitHub accounts
+    - source: src-hf-open-tts-leaderboard-data
+      what: the version labels naming models under personal Hugging Face accounts
+    - source: src-hf-open-tts-leaderboard-app
+      what: a code comment's example bucket key carrying a personal handle
+    - source: src-github-open-tts-leaderboard-readme
+      what: the citation block's author names, and the clone command and links naming personal
+        GitHub and Hugging Face accounts
+    - source: src-hf-reverb-tts-card
+      what: the acknowledgements' link to a tokenizer under a personal Hugging Face account

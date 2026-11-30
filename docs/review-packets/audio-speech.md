@@ -2,11 +2,11 @@
 
 # Review packet: Audio and speech
 
-`audio-speech` · 18 published entries · Core family · 10 subdomains · data as of 2026-11-19 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`audio-speech` · 20 published entries · Core family · 10 subdomains · data as of 2026-11-28 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
-Everything below is generated from the catalogue's files. Verification status of the family's 18 entries: 18 `ai-drafted-unverified`. No reviewer has signed this family off yet (`reviewer_signoff: none`), so every entry in it is badged `curation_confidence: unreviewed` and no gap is asserted in its row (14-roadmap.md Phase 1, "The honest gate").
+Everything below is generated from the catalogue's files. Verification status of the family's 20 entries: 20 `ai-drafted-unverified`. No reviewer has signed this family off yet (`reviewer_signoff: none`), so every entry in it is badged `curation_confidence: unreviewed` and no gap is asserted in its row (14-roadmap.md Phase 1, "The honest gate").
 
 How to read an entry: each evidenced field shows its value, the curator's reason where one was given, the verbatim quote it rests on and the Source it is quoted from (S1, S2, ... in the entry's Sources table, with the URL and the archived copy). Code has checked that every quote is an exact substring of the stored extract of its Source; whether the quote supports the value is what a reviewer judges. Text that may name a person is not reproduced here (\[withheld: it may name a person; see the entry file\]); the entry file has it.
 
@@ -22,15 +22,15 @@ How to read an entry: each evidenced field shows its value, the curator's reason
 | # | Subdomain | Definition | Entries (primary + secondary) | Page |
 | ---: | --- | --- | --- | --- |
 | 1 | `speech-recognition`<br>Speech recognition | Transcribing spoken audio into text, scored by word or character error against a reference transcript. | 4 + 2 | has benchmarks |
-| 2 | `speech-synthesis`<br>Speech synthesis | Generating speech audio from text, scored on intelligibility and naturalness rather than on transcript accuracy. | 1 + 2 | has benchmarks |
+| 2 | `speech-synthesis`<br>Speech synthesis | Generating speech audio from text, scored on intelligibility and naturalness rather than on transcript accuracy. | 2 + 2 | has benchmarks |
 | 3 | `speaker-tasks`<br>Speaker tasks | Identifying, verifying, diarising or separating speakers from audio. | 4 + 3 | has benchmarks |
 | 4 | `speech-translation`<br>Speech translation | Producing text or speech in a target language from speech in a source language. | 1 + 0 | has benchmarks |
 | 5 | `music-generation`<br>Music generation | Generating musical audio or symbolic music. | 1 + 1 | has benchmarks |
 | 6 | `music-understanding`<br>Music understanding | Recognising musical attributes such as key, genre, structure or notes from audio. | 2 + 2 | has benchmarks |
 | 7 | `audio-event-understanding`<br>Audio event understanding | Recognising which sound events are present in a recording. | 2 + 3 | has benchmarks |
-| 8 | `audio-event-detection-localization`<br>Audio event detection localization | Determining when sound events occur and where they came from, not merely whether they are present. | 1 + 4 | has benchmarks |
+| 8 | `audio-event-detection-localization`<br>Audio event detection localization | Determining when sound events occur and where they came from, not merely whether they are present. | 1 + 5 | has benchmarks |
 | 9 | `machine-condition-monitoring`<br>Machine condition monitoring | Detecting machine faults or anomalies from operating sound. | 0 + 1 | has benchmarks |
-| 10 | `bioacoustics`<br>Bioacoustics | Identifying species or animal vocalisations in field recordings. | 2 + 2 | has benchmarks |
+| 10 | `bioacoustics`<br>Bioacoustics | Identifying species or animal vocalisations in field recordings. | 3 + 2 | has benchmarks |
 
 Your answer:
 
@@ -46,7 +46,7 @@ Your answer:
 
 How these were chosen, the same way every time: only fully classified entries (a primary domain, at least one capability, evaluation method and intended subject, a lifecycle, a data access and a reproducibility tier set), taken in rounds of one per primary subdomain so that they cover as many subdomains as possible, and within a round the entries with the most quoted evidence first (ties by id); then listed in subdomain order. An entry that is not fully classified is used only when fewer than ten are, and says what it lacks.
 
-Not in this packet (8): `audioset`, `dihard`, `hear`, `musiccaps`, `open-asr-leaderboard`, `superb`, `voxsrc`, `zerospeech`. `python scripts/review_packet.py --family audio-speech --all` renders every entry.
+Not in this packet (10): `audioset`, `birdset`, `dihard`, `hear`, `musiccaps`, `open-asr-leaderboard`, `open-tts-leaderboard`, `superb`, `voxsrc`, `zerospeech`. `python scripts/review_packet.py --family audio-speech --all` renders every entry.
 
 | # | Entry | Primary subdomain | Evidenced fields | Open review checks |
 | ---: | --- | --- | ---: | ---: |
@@ -59,7 +59,7 @@ Not in this packet (8): `audioset`, `dihard`, `hear`, `musiccaps`, `open-asr-lea
 | 2.7 | [DCASE Challenge](#27-dcase-challenge-dcase) | `audio-event-understanding` | 111 | 15 |
 | 2.8 | [L3DAS Challenge](#28-l3das-challenge-l3das) | `audio-event-detection-localization` | 37 | 10 |
 | 2.9 | [BEANS](#29-beans-beans) | `bioacoustics` | 51 | 10 |
-| 2.10 | [BirdSet](#210-birdset-birdset) | `bioacoustics` | 41 | 9 |
+| 2.10 | [BioDCASE Challenge](#210-biodcase-challenge-biodcase) | `bioacoustics` | 71 | 11 |
 
 ### 2.1 CHiME Challenge (chime)
 
@@ -2232,181 +2232,274 @@ Considered and rejected:
 [beans-s10]: https://arxiv.org/abs/2610.10663
 [beans-s11]: https://arxiv.org/abs/2411.07186
 
-### 2.10 BirdSet (birdset)
+### 2.10 BioDCASE Challenge (biodcase)
 
-`data/benchmarks/audio-speech/birdset.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-05 · last verified 2026-11-05
+`data/benchmarks/audio-speech/biodcase.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-28 · last verified 2026-11-28
 
-*Bird species in 5-second soundscape segments from eight sites, after training on 528k Xeno-canto focal recordings.*
+*Yearly bioacoustics data challenge on DCASE's model since 2025; independent tasks scored by their own organisers.*
 
-A benchmark dataset collection for audio classification in avian bioacoustics, from the DBD research group (the Deep Bird Detect project; University of Kassel, Kiel University and Fraunhofer IEE), published at ICLR 2025. Training data is a curated snapshot of Xeno-canto, the citizen-science platform for bird recordings: 528,434 focal recordings of 9,734 species (XCL), a 409-species subset covering the test sets (XCM), and a dedicated subset for each test set. Evaluation uses fully annotated passive acoustic monitoring soundscapes from eight project sites, released earlier on Zenodo by their own authors: seven test sets (Amazon Basin, Colombia and Costa Rica, Hawai'i, High Sierra Nevada, NIPS4BPlus, Sapsucker Woods, Sierra Nevada) and Powdermill for validation. Each soundscape is cut into 5-second segments labelled from the annotation timestamps, and a model scores every species in a segment; the paper reports class-mean average precision, AUROC and top-1 accuracy per test set and averaged over them, in three training scenarios (large on XCL, medium on XCM, dedicated fine-tuning). Training on focal recordings and testing on soundscapes builds a covariate and task shift into every result. Data and a codebase are on Hugging Face and GitHub, with a Hugging Face leaderboard Space that holds only the maintainers' baselines and Perch. Five of the test sets were BirdCLEF test data in 2019-2022.
+A yearly data challenge in computational bioacoustics, run since 2025 on the model of the DCASE challenges and presented at a BioDCASE workshop held beside the DCASE Workshop. Each edition is a set of independent tasks that an organising committee selects from task proposals; each task's coordinators publish development data and a baseline on 1 April, release evaluation data without labels on 1 June where the task has a set to release, and score what participants submit after the deadline, and every submission carries a technical report. Each task is ranked on its own metric, with no ranking across tasks. The 2025 edition had three tasks: aligning multi-channel recordings, detecting Antarctic blue and fin whale calls, and bird sound classification on tiny hardware. The 2026 edition ran those three again and added three: participants synchronised the drifting channels of stereo field recordings (mean absolute error of the predicted timestamps), detected seven whale call types in recordings from four held-out Antarctic sites (event F1 at an IoU of 0.3), fitted a ten-species bird classifier onto an ESP32-S3 microcontroller (a composite of accuracy, ROC-AUC, model size, compute, memory and on-device time), wrote a sampling function for a fixed active-learning loop over Perch v2 embeddings (area under the learning curve of mAP within 500 labels), classified nine mosquito species from flight tones recorded in unseen domains (balanced accuracy on those domains), and estimated how many birds of a target species live in a zoo aviary (mean absolute error of the count). Task 3's test clips and Task 4's evaluation sets never leave the organisers, who run the submitted model or sampling code themselves. The data are on Zenodo and Hugging Face under CC BY 4.0 (Task 3's under CC BY-SA 4.0), with baselines and evaluation code on GitHub. The 2026 results were published in July, the workshop met online on 23 October 2026, and the call for the 2027 edition's tasks is open.
 
 | Classification | |
 | --- | --- |
 | Primary domain | audio-speech/bioacoustics |
-| Secondary domains | earth-climate/ecology-biodiversity |
-| Capabilities | perception, distribution-shift-generalization |
-| Evaluation methods | classification-metric |
-| Designed for | domain-specialist-model |
+| Secondary domains | audio-speech/audio-event-detection-localization, earth-climate/ecology-biodiversity |
+| Capabilities | perception, temporal-reasoning, distribution-shift-generalization, sample-efficiency |
+| Evaluation methods | statistical-fit, domain-metric, classification-metric, exact-match, composite, entrant-relative-ranking |
+| Designed for | domain-specialist-model, classical-algorithm |
 | Evaluation target · execution mode · ground truth | learned-system · automated · held-out-labels |
-| Lifecycle · activity | active · closed |
-| Data access · refresh · contamination risk | fully-open · static · medium |
-| Reproducibility tier · harness | fully-automatable · official-harness |
-| Maintainer type · submission process | academic-lab · maintainer-verified |
+| Lifecycle · activity | active · round-scheduled |
+| Data access · refresh · contamination risk | train-open-test-held-out · periodic-recompetition · medium |
+| Reproducibility tier · harness | not-independently-reproducible · official-harness |
+| Maintainer type · submission process | conference-workshop · held-out-server, sandboxed-rerun, publication-gated |
 | Independence flags | maintainer-competes-on-own-benchmark |
-| Licences: code · dataset | BSD-3-Clause · CC-BY-NC-4.0 |
-| Released | 2024-03-15 |
-| Links | homepage [huggingface.co/datasets/DBD-research-group/BirdSet](https://huggingface.co/datasets/DBD-research-group/BirdSet) · repository [github.com/DBD-research-group/BirdSet](https://github.com/DBD-research-group/BirdSet) · leaderboard [huggingface.co/spaces/DBD-research-group/BirdSet-Leaderboard](https://huggingface.co/spaces/DBD-research-group/BirdSet-Leaderboard) · dataset [huggingface.co/datasets/DBD-research-group/BirdSet](https://huggingface.co/datasets/DBD-research-group/BirdSet) |
+| Licences: code · dataset | null · mixed, per task (CC BY 4.0 for Tasks 1, 2, 4, 5 and 6; CC BY-SA 4.0 for Task 3) |
+| Released | 2025-04-01 |
+| Links | homepage [biodcase.github.io/](https://biodcase.github.io/) · repository [github.com/biodcase](https://github.com/biodcase) |
 
 **Sources**
 
 | | Source | Type · publisher | URL | Archived copy |
 | --- | --- | --- | --- | --- |
-| S1 | `src-arxiv-2403-10380-v6` | preprint · arXiv | [arxiv.org/pdf/2403.10380v6](https://arxiv.org/pdf/2403.10380v6) | none (not-required) |
-| S2 | `src-arxiv-2403-10380` | preprint · arXiv | [arxiv.org/abs/2403.10380](https://arxiv.org/abs/2403.10380) | none (not-required) |
-| S3 | `src-arxiv-2508-04665-v2` | preprint · arXiv | [arxiv.org/pdf/2508.04665v2](https://arxiv.org/pdf/2508.04665v2) | none (not-required) |
-| S4 | `src-hf-api-birdset-leaderboard` | documentation · Hugging Face | [huggingface.co/api/spaces/DBD-research-group/BirdSet-Leaderboard](https://huggingface.co/api/spaces/DBD-research-group/BirdSet-Leaderboard) | [capture 2026-11-05](https://web.archive.org/web/20261105085530/https://huggingface.co/api/spaces/DBD-research-group/BirdSet-Leaderboard) |
-| S5 | `src-hf-api-birdset` | dataset-card · Hugging Face | [huggingface.co/api/datasets/DBD-research-group/BirdSet](https://huggingface.co/api/datasets/DBD-research-group/BirdSet) | [capture 2026-11-05](https://web.archive.org/web/20261105085428/https://huggingface.co/api/datasets/DBD-research-group/BirdSet) |
-| S6 | `src-github-birdset-readme` | repository · GitHub | [raw.githubusercontent.com/DBD-research-group/BirdSet/86a0777cae76f26d...](https://raw.githubusercontent.com/DBD-research-group/BirdSet/86a0777cae76f26d278391e63a6ae4da1bdec772/README.md) | [capture 2026-11-05](https://web.archive.org/web/20261105084501/https://raw.githubusercontent.com/DBD-research-group/BirdSet/86a0777cae76f26d278391e63a6ae4da1bdec772/README.md) |
-| S7 | `src-hf-birdset-leaderboard-about` | leaderboard-page · Hugging Face (DBD-research-group/BirdSet-Leaderboard) | [huggingface.co/spaces/DBD-research-group/BirdSet-Leaderboard/raw/0d99...](https://huggingface.co/spaces/DBD-research-group/BirdSet-Leaderboard/raw/0d9920f43f4f839156408cadb2ffca0750019d9b/src/about.py) | [capture 2026-11-05](https://web.archive.org/web/20261105085732/https://huggingface.co/spaces/DBD-research-group/BirdSet-Leaderboard/raw/0d9920f43f4f839156408cadb2ffca0750019d9b/src/about.py) |
-| S8 | `src-hf-api-birdset-leaderboard-results` | dataset-card · Hugging Face | [huggingface.co/api/datasets/DBD-research-group/Leaderboard-Results](https://huggingface.co/api/datasets/DBD-research-group/Leaderboard-Results) | [capture 2026-11-05](https://web.archive.org/web/20261105085631/https://huggingface.co/api/datasets/DBD-research-group/Leaderboard-Results) |
-| S9 | `src-hf-birdset-card` | dataset-card · Hugging Face | [huggingface.co/datasets/DBD-research-group/BirdSet/raw/f1e476b0ba1574...](https://huggingface.co/datasets/DBD-research-group/BirdSet/raw/f1e476b0ba15749927df577f194adca1e5513297/README.md) | none (withheld) |
+| S1 | `src-biodcase-site` | documentation · BioDCASE | [biodcase.github.io/](https://biodcase.github.io/) | [capture 2026-11-28](https://web.archive.org/web/20261128040857/https://biodcase.github.io/) |
+| S2 | `src-biodcase-challenge2025` | documentation · BioDCASE | [biodcase.github.io/challenge2025/](https://biodcase.github.io/challenge2025/) | none (withheld) |
+| S3 | `src-biodcase-challenge2026-task3` | documentation · BioDCASE | [biodcase.github.io/challenge2026/task3](https://biodcase.github.io/challenge2026/task3) | none (withheld) |
+| S4 | `src-biodcase-challenge2026-task1` | documentation · BioDCASE | [biodcase.github.io/challenge2026/task1](https://biodcase.github.io/challenge2026/task1) | none (withheld) |
+| S5 | `src-biodcase-challenge2026-task5` | documentation · BioDCASE | [biodcase.github.io/challenge2026/task5](https://biodcase.github.io/challenge2026/task5) | none (withheld) |
+| S6 | `src-biodcase-challenge2026-task4` | documentation · BioDCASE | [biodcase.github.io/challenge2026/task4](https://biodcase.github.io/challenge2026/task4) | none (withheld) |
+| S7 | `src-biodcase-challenge2026-task3-results` | documentation · BioDCASE | [biodcase.github.io/challenge2026/task3-results](https://biodcase.github.io/challenge2026/task3-results) | none (withheld) |
+| S8 | `src-arxiv-2611-09642` | preprint · arXiv | [arxiv.org/abs/2611.09642](https://arxiv.org/abs/2611.09642) | none (not-required) |
+| S9 | `src-biodcase-challenge2027-call` | documentation · BioDCASE | [biodcase.github.io/challenge2027/call](https://biodcase.github.io/challenge2027/call) | none (withheld) |
+| S10 | `src-biodcase-workshop2026` | documentation · BioDCASE | [biodcase.github.io/workshop2026](https://biodcase.github.io/workshop2026) | none (withheld) |
+| S11 | `src-biodcase-workshop2025` | documentation · BioDCASE | [biodcase.github.io/workshop2025](https://biodcase.github.io/workshop2025) | none (withheld) |
+| S12 | `src-biodcase-challenge2026-task2-results` | documentation · BioDCASE | [biodcase.github.io/challenge2026/task2-results](https://biodcase.github.io/challenge2026/task2-results) | none (withheld) |
+| S13 | `src-biodcase-challenge2026-task5-results` | documentation · BioDCASE | [biodcase.github.io/challenge2026/task5-results](https://biodcase.github.io/challenge2026/task5-results) | none (withheld) |
+| S14 | `src-biodcase-challenge2026-task6-results` | documentation · BioDCASE | [biodcase.github.io/challenge2026/task6-results](https://biodcase.github.io/challenge2026/task6-results) | none (withheld) |
+| S15 | `src-zenodo-20485251` | dataset-card · Zenodo | [zenodo.org/records/20485251](https://zenodo.org/records/20485251) | none (not-required) |
+| S16 | `src-biodcase-challenge2026-rules` | documentation · BioDCASE | [biodcase.github.io/challenge2026/rules](https://biodcase.github.io/challenge2026/rules) | [capture 2026-11-28](https://web.archive.org/web/20261128040754/https://biodcase.github.io/challenge2026/rules) |
+| S17 | `src-biodcase-challenge2026-site` | documentation · BioDCASE | [biodcase.github.io/challenge2026/](https://biodcase.github.io/challenge2026/) | none (withheld) |
+| S18 | `src-biodcase-challenge2026-task2` | documentation · BioDCASE | [biodcase.github.io/challenge2026/task2](https://biodcase.github.io/challenge2026/task2) | none (withheld) |
+| S19 | `src-biodcase-challenge2026-task6` | documentation · BioDCASE | [biodcase.github.io/challenge2026/task6](https://biodcase.github.io/challenge2026/task6) | none (withheld) |
+| S20 | `src-zenodo-19453065` | dataset-card · Zenodo | [zenodo.org/records/19453065](https://zenodo.org/records/19453065) | none (not-required) |
+| S21 | `src-zenodo-20478577` | dataset-card · Zenodo | [zenodo.org/records/20478577](https://zenodo.org/records/20478577) | none (not-required) |
+| S22 | `src-biodcase-challenge2026-submission` | documentation · BioDCASE | [biodcase.github.io/challenge2026/submission](https://biodcase.github.io/challenge2026/submission) | none (withheld) |
+| S23 | `src-biodcase-challenge2026-task4-results` | documentation · BioDCASE | [biodcase.github.io/challenge2026/task4-results](https://biodcase.github.io/challenge2026/task4-results) | none (withheld) |
+| S24 | `src-biodcase-challenge2026-task1-results` | documentation · BioDCASE | [biodcase.github.io/challenge2026/task1-results](https://biodcase.github.io/challenge2026/task1-results) | none (withheld) |
+| S25 | `src-zenodo-19340660` | dataset-card · Zenodo | [zenodo.org/records/19340660](https://zenodo.org/records/19340660) | none (not-required) |
+| S26 | `src-arxiv-2609-15255` | preprint · arXiv | [arxiv.org/abs/2609.15255](https://arxiv.org/abs/2609.15255) | none (not-required) |
+| S27 | `src-biodcase-organisers` | documentation · BioDCASE | [biodcase.github.io/organisers](https://biodcase.github.io/organisers) | none (withheld) |
+| S28 | `src-zenodo-20534578` | dataset-card · Zenodo | [zenodo.org/records/20534578](https://zenodo.org/records/20534578) | none (not-required) |
+| S29 | `src-hf-api-biodcase2026-bird-counting` | dataset-card · Hugging Face | huggingface.co/api/datasets/\[personal account\]/BioDCASE2026\_Bird\_Counting (not linked: a personal account) | none (withheld) |
 
-**Evidence** (41 quoted fields), by checklist area:
+**Evidence** (71 quoted fields), by checklist area:
 
-#### birdset · Identity and id
+#### biodcase · Identity and id
 
-- `self_description` · [S1][birdset-s1]
-  > Therefore, we introduce BirdSet, a largescale benchmark dataset for audio classification focusing on avian bioacoustics.
-- `released` = 2024-03-15 · [S2][birdset-s2]
-  > \[Submitted on 15 Mar 2024 (v1), last revised 18 May 2025 (this version, v6)\]
-- `release_venue` = ICLR 2025 (spotlight) · [S2][birdset-s2]
+- `self_description` · [S1][biodcase-s1]
+  > BioDCASE is an initiative focused on advancing research in computational bioacoustics through annual challenges and workshops, modelled after the successful format of the DCASE challenges.
+- `released` = 2025-04-01 · [S2][biodcase-s2]
+  > 01 Apr 2025 Challenge launch
+
+#### biodcase · Domain and capabilities
+
+- `domain` = primary audio-speech/bioacoustics; secondary audio-speech/audio-event-detection-localization, earth-climate/ecology-biodiversity; per_edition true · [S1][biodcase-s1]
+  - why: The challenge's own claim is computational bioacoustics, a method field in one modality, which ecology-biodiversity's exclusion test sends to this leaf with ecology secondary, as the beans and birdset entries read. Four of the six 2026 tasks score identifying species or animal calls in field recordings (whale call types, ten bird species, nine mosquito species, and the species classifier Task 4's sampling feeds). Ecology was weighed as primary, since every task page motivates its task by passive acoustic monitoring, but the challenge is a suite of audio method tasks rather than a biodiversity suite across modalities as lifeclef is. biology-genetics was weighed for the organisms and has no leaf for species monitoring, which the taxonomy places under ecology-biodiversity.
+  > By providing benchmark datasets and tasks specific to bioacoustic applications, BioDCASE aims to foster innovation and collaboration within the community.
+- `capability` = perception · [S3][biodcase-s3]
+  - why: Every task but Task 4 takes recordings and scores what was recovered from them, time offsets, call events, species or a count of individuals.
+  > The challenge focuses on detecting the vocalizations of 10 different bird species using the ESP32-S3-Korvo-2 development board.
+- `capability` = temporal-reasoning · [S4][biodcase-s4]
+  - why: Task 1 is right only when its predicted Channel 1 timestamps match where each keypoint falls, and Task 2 counts a call as found only when its start and end overlap the reference by the IoU threshold.
+  > During inference, systems have access only to keypoints' timestamps in Channel 0, and must predict the corresponding Channel 1 timestamps.
+- `capability` = distribution-shift-generalization · [S5][biodcase-s5]
+  - why: Task 5 ranks by balanced accuracy on recordings from domains not present for that species in training, with the label set unchanged and the seen-domain score reported beside it; Task 2 scores sites and years held out of its development set, reported per site.
+  > The official ranking is determined primarily by BAunseen, since the main goal of the challenge is cross-domain generalisation.
+- `capability` = sample-efficiency · [S6][biodcase-s6]
+  - why: Task 4 fixes an annotation budget of 500 labels per data subset and scores the area under the learning curve up to it.
+  > Area Under the Learning Curve (AULC) for the mAP (macro) up to the max\_budget of 500 samples.
+- `evaluation_method` = statistical-fit, domain-metric, classification-metric, exact-match, composite, entrant-relative-ranking · [S7][biodcase-s7]
+  - why: Each task keeps its own ranking metric; Task 3's, quoted, combines metrics of different methods into one score.
+  > Submissions are ranked based on a composite score that balances classification accuracy on the hidden test set for both inference- and embedding model, and embedded performance metrics (model size, memory usage, and inference time) on the ESP32-S3 microcontroller.
+- `designed_for_subjects` = domain-specialist-model, classical-algorithm · [S4][biodcase-s4]
+  - why: The intended entrants are models built or fine-tuned for tasks a biological discipline defines (call types, species, abundance), often on bioacoustic encoders such as Perch v2, which Task 4 fixes and Task 6's baseline uses, as the beans, birdset and lifeclef entries read the term. Task 1 ranks signal-processing systems with no learned part beside learned ones, its GCC-PHAT baseline among them.
+  > gccphat, a signal-processing baseline based on GCC-PHAT
+- `secondary_axes` = latency, cost · [S3][biodcase-s3]
+  - why: Task 3 scores on-device inference time with accuracy, and Task 4 reports computational cost and sampling time beside its ranking.
+  > Solutions will be evaluated based on classification performance, model size, inference time, and memory usage.
+
+Considered and rejected:
+
+- `capability` not `transfer-learning` · [S5][biodcase-s5]
+  - why: Task 5's unseen domains keep the nine-species label set and only the recording conditions move, which the term's tie-break gives to distribution-shift-generalization.
+  > No species outside the development species list will appear in the evaluation set.
+
+#### biodcase · Task and evaluation
+
+- `learned_entrant_evidence` = system The first-ranked 2026 Task 2 system, a consensus ensemble of YOLO detectors · [S12][biodcase-s12]
+  > a consensus-ensemble YOLO system for temporal detection of Antarctic whale calls
+- `learned_entrant_evidence` = system FG-harmonic agreement-gate ensemble, first in the 2026 Task 5 team ranking · [S13][biodcase-s13]
+  > FG-harmonic agreement-gate ensemble
+- `learned_entrant_evidence` = system A two-stage CRNN regression framework, first in 2026 Task 6 · [S14][biodcase-s14]
+  > A Two-Stage CRNN Regression Framework for Bird Counting
+- `reproducible_by_third_party` = false · [S15][biodcase-s15]
+  - why: The evaluation labels stay with the organisers, and Task 3's test clips and Task 4's evaluation sets were never released, so only the organisers can produce the official scores. No page read says the 2026 labels have since been published.
+  > participants are reminded that no annotation data are provided
+- `task` = exists true; input stereo recordings from autonomous recording units or zebra finch bio-loggers whose two channels drift apart, with each keypoint's Channel 0 timestamp (Task 1), long passive acoustic monitoring recordings from Antarctic sites, sampled at 250 Hz (Task 2), 3-second bird recordings at 24 kHz, for a model that must run on an ESP32-S3-Korvo-2 board (Task 3), pools of Perch v2 embeddings of 5-second segments, with a fixed classification head and active-learning loop (Task 4), mosquito flight-tone clips whose file names hide the recording domain (Task 5), collections of tens of thousands of 3-second fragments, one per zoo aviary, with the target species named (Task 6); output Per task, the Channel 1 timestamp of each keypoint, time-stamped call events with their class, a classifier deployable on the board, a sampling function with its learning-curve metrics, a species label per clip, or an integer count per aviary and target species, each with a metadata file and a technical report.; scoring Each task on its own metric over its evaluation set, ranked separately (evaluation\_method\_note). The organisers score the outputs after the deadline, and for Tasks 3 and 4 they run the submitted model or sampling code on data the participants never received.; tests_hidden_from_system true · [S16][biodcase-s16]
+  > The evaluation of the submitted results will be done by the organizers.
+- `execution.compute_tier` = null · [S6][biodcase-s6]
+  > Sampling methods and configurations should be designed to be run on a single consumer-grade GPU.
+- `execution.reproducibility_tier` = not-independently-reproducible · [S20][biodcase-s20]
+  - why: Only the coordinators hold the evaluation labels, and Task 3's test clips and Task 4's evaluation sets, so every official score is theirs to produce.
+  > A separate, balanced Test Set is held out and kept hidden for the final challenge evaluation.
+- `execution.harness` = Per task, the coordinators' baseline and evaluation code on GitHub; Task 4's is BaseAL, whose loop and classification head are fixed, and Task 3's baseline pipeline deploys to the ESP32-S3-Korvo-2. · [S4][biodcase-s4]
+  > Baseline systems and official evaluation code can be found here.
+- `aggregation_policy` = none-by-design · [S22][biodcase-s22]
+  - why: Each task is ranked on its own, and teams enter any subset of tasks; task proposals must have a single ranking metric.
+  > Tasks are independent.
+
+#### biodcase · Data and licence
+
+- `as_used` = protocol An entrant's detector evaluated on 2026 Task 2's development data by leave-one-site-out cross-validation over the validation sites, against a published baseline, with no score on the held-out evaluation sites.; split BioDCASE 2026 Task 2 development set, validation site-years · [S8][biodcase-s8]
+  > We evaluate NAVE on BioDCASE 2026 Task 2 using leave-one-site-out cross-validation across the validation sites
+- `data.access` = train-open-test-held-out · [S4][biodcase-s4]
+  - why: The evaluation labels are withheld while the development data and, for four of the six tasks, the evaluation inputs are released.
+  > The train and validation (val) splits of these datasets include audio and ground-truth keypoints, whereas the test split includes only audio.
+- `data.access_by_phase.during_edition` = development data and baselines from 1 April 2026; evaluation data from 1 June (Tasks 2, 5 and 6; Task 1's record is dated 4 June); outputs due on 22 June; results on 6 July · [S17][biodcase-s17]
+  > 01 Apr 2026 Challenge opening - datasets and baseline methods published 01 Jun 2026 Evaluation set release 22 Jun 2026 Challenge submission deadline 06 Jul 2026 Challenge results published
+- `data.access_by_phase.after_edition` = not established; no page read releases the 2026 evaluation labels, and Task 2 says its evaluation annotation protocol and results are to follow the challenge · [S18][biodcase-s18]
+  > The complete protocol and associated results will be released at the end of the data challenge.
+- `data.refresh` = periodic-recompetition · [S18][biodcase-s18]
+  - why: Yearly editions ranked on evaluation data new to each at the family level. 2026's Task 2 scored four site-year datasets held out of its development set, and Task 6 ten held-out aviaries; Task 2's development set is the same library as in 2025 and Task 4's evaluation sets come from existing labelled datasets, which the term allows.
+  > They contain the same whale species as in the development set but from different sites in Antarctica and/or different time periods.
+- `data.data_provenance` = real-world-instrument, inherited-from-constituents, expert-authored · [S19][biodcase-s19]
+  > The development dataset contains 140,899 audio files across 6 aviaries recorded at European zoos using passive acoustic monitoring equipment during spring and summer.
+- `data.contamination_risk` = medium · [S19][biodcase-s19]
+  > Some evaluation aviaries are continuations of development-set aviaries (recorded on different days).
+- `data.dataset_licence` = mixed, per task (CC BY 4.0 for Tasks 1, 2, 4, 5 and 6; CC BY-SA 4.0 for Task 3) · [S20][biodcase-s20]
+  > This dataset is published under the Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0) license.
+- `data.size` = count 6; unit tasks; subset BioDCASE 2026 edition · [S17][biodcase-s17]
+  > Multi-Channel Alignment Supervised detection of strongly-labelled Antarctic blue and fin whale calls Bioacoustics for Tiny Hardware Active Learning for Bioacoustics Cross-Domain Mosquito Species Classification Bird Counting
+- `data.size` = count 3; unit tasks; subset BioDCASE 2025 edition · [S2][biodcase-s2]
+  > The first year of the BioDCASE challenge includes three tasks - Multi-channel audio alignment, marine mammal detection and bioacoustics on tiny hardware.
+- `data.size` = count 4; unit held-out site-year datasets of Antarctic recordings; subset 2026 Task 2 · [S12][biodcase-s12]
+  > Submission ranking across the four evaluation sites: DDU2021, Kerguelen2020, DDU2019, Kerguelen2019.
+- `data.size` = count 10; unit held-out aviaries (about 380,000 3-second audio files); subset 2026 Task 6 · [S19][biodcase-s19]
+  > The evaluation set contains \~380,000 audio files across 10 held-out aviaries
+- `data.size` = count 271380; unit development clips (60.66 hours) over nine species and five domains; subset 2026 Task 5 · [S21][biodcase-s21]
+  > The released development dataset contains 271,380 audio clips in total
+- `data.size` = 5 items · [S20][biodcase-s20]
+  > A hidden/hold-out test set containing 50 samples per class is maintained separately for scoring challenge submissions
+- `subsets` = id biodcase#2025-task1; label 2025 Task 1, Multi-channel alignment; scored_separately true; capability_override perception, temporal-reasoning · [S2][biodcase-s2]
+  > The first year of the BioDCASE challenge includes three tasks - Multi-channel audio alignment, marine mammal detection and bioacoustics on tiny hardware.
+- `subsets` = id biodcase#2025-task2; label 2025 Task 2, Supervised detection of strongly-labelled Antarctic blue and fin whale calls; scored_separately true; capability_override perception, temporal-reasoning · [S2][biodcase-s2]
+  > In this data challenge, a supervised sound event detection task was designed, and applied to the detection of 7 different call types from two emblematic whale species, the Antarctic blue and fin whales.
+- `subsets` = id biodcase#2025-task3; label 2025 Task 3, Bioacoustics for tiny hardware; scored_separately true; capability_override perception · [S2][biodcase-s2]
+  > task participants will revisit the well-known problem of automatic detection of birdsong while adjusting their systems so as to meet the specifications of a commercially available microcontroller.
+- `subsets` = id biodcase#2026-task1; label 2026 Task 1, Multichannel Alignment; scored_separately true; capability_override perception, temporal-reasoning · [S4][biodcase-s4]
+  > Systems are evaluated based on mean error of their predicted Channel 1 timestamps, compared to ground-truth Channel 1 timestamps.
+- `subsets` = id biodcase#2026-task1; label 2026 Task 1, Multichannel Alignment; scored_separately true; capability_override perception, temporal-reasoning · [S24][biodcase-s24]
+  > Submissions are evaluated by Mean Absolute Error (MAE) of the predicted keypoint timestamps, averaged across two data subsets: ARU recordings and zebra finch bio-logger recordings.
+- `subsets` = id biodcase#2026-task1; label 2026 Task 1, Multichannel Alignment; scored_separately true; capability_override perception, temporal-reasoning · [S24][biodcase-s24]
+  > Training or augmentation no Decision rule global STO estimation by AuxTDE
+- `subsets` = id biodcase#2026-task1; label 2026 Task 1, Multichannel Alignment; scored_separately true; capability_override perception, temporal-reasoning · [S4][biodcase-s4]
+  > Participants may submit predictions for up to three systems.
+- `subsets` = id biodcase#2026-task2; label 2026 Task 2, Supervised Detection of Strongly-Labelled Whale Calls; scored_separately true; capability_override perception, temporal-reasoning, distribution-shift-generalization · [S12][biodcase-s12]
+  > Submissions are evaluated using macro F1-score (IoU ≥ 0.3) on four held-out recording sites.
+- `subsets` = id biodcase#2026-task2; label 2026 Task 2, Supervised Detection of Strongly-Labelled Whale Calls; scored_separately true; capability_override perception, temporal-reasoning, distribution-shift-generalization · [S18][biodcase-s18]
+  > This is the second edition of our Task 2, and we have deliberately kept it very close to the first one
+- `subsets` = id biodcase#2026-task2; label 2026 Task 2, Supervised Detection of Strongly-Labelled Whale Calls; scored_separately true; capability_override perception, temporal-reasoning, distribution-shift-generalization · [S18][biodcase-s18]
+  > It contains a total of 6591 audio files, totaling 1880 hours of recording, sampled at 250 Hz.
+- `subsets` = id biodcase#2026-task2; label 2026 Task 2, Supervised Detection of Strongly-Labelled Whale Calls; scored_separately true; capability_override perception, temporal-reasoning, distribution-shift-generalization · [S18][biodcase-s18]
+  > grouped together into 3 categories for evaluation
+- `subsets` = id biodcase#2026-task3; label 2026 Task 3, Bioacoustics for Tiny Hardware; scored_separately true; capability_override perception · [S7][biodcase-s7]
+  > (4755032 - model\_size\_tflite\_bytes) / (4755032 - 42232) \* 0.5
+- `subsets` = id biodcase#2026-task3; label 2026 Task 3, Bioacoustics for Tiny Hardware; scored_separately true; capability_override perception · [S3][biodcase-s3]
+  > the evaluation will be performed on a hidden test set using the baseline system by the organizers
+- `subsets` = id biodcase#2026-task3; label 2026 Task 3, Bioacoustics for Tiny Hardware; scored_separately true; capability_override perception · [S20][biodcase-s20]
+  > A hidden/hold-out test set containing 50 samples per class is maintained separately for scoring challenge submissions
+- `subsets` = id biodcase#2026-task4; label 2026 Task 4, Active Learning for Bioacoustics; scored_separately true; capability_override sample-efficiency · [S6][biodcase-s6]
+  > The classification head (model.py) and core AL loop (active\_learner.py) are fixed and may not be modified.
+- `subsets` = id biodcase#2026-task4; label 2026 Task 4, Active Learning for Bioacoustics; scored_separately true; capability_override sample-efficiency · [S6][biodcase-s6]
+  > For this task, three of the eight evaluation subsets are provided: HSN, POW and UHH.
+- `subsets` = id biodcase#2026-task4; label 2026 Task 4, Active Learning for Bioacoustics; scored_separately true; capability_override sample-efficiency · [S6][biodcase-s6]
+  > Your method will then be run on the held out evaluation set which will inform the final ranking.
+- `subsets` = id biodcase#2026-task4; label 2026 Task 4, Active Learning for Bioacoustics; scored_separately true; capability_override sample-efficiency · [S23][biodcase-s23]
+  > Submissions are ranked on the averaged AULC (mAP) across each of the data subsets.
+- `subsets` = id biodcase#2026-task4; label 2026 Task 4, Active Learning for Bioacoustics; scored_separately true; capability_override sample-efficiency · [S25][biodcase-s25]
+  > These exported bundles are derived from BirdSet subset exports and were embedded with Perch v2 (Perch 2.0).
+- `subsets` = id biodcase#2026-task4; label 2026 Task 4, Active Learning for Bioacoustics; scored_separately true; capability_override sample-efficiency · [S26][biodcase-s26]
+  > Across ten proposed sampling methods from seven teams, the top-ranked method achieved an area under the learning curve 26.4 % higher than random sampling at the same annotation budget, averaged over four data subsets.
+- `subsets` = id biodcase#2026-task5; label 2026 Task 5, Cross-Domain Mosquito Species Classification; scored_separately true; capability_override perception, distribution-shift-generalization · [S5][biodcase-s5]
+  > Evaluation file names are randomised and do not contain domain identifiers or other explicit source information.
+- `subsets` = id biodcase#2026-task5; label 2026 Task 5, Cross-Domain Mosquito Species Classification; scored_separately true; capability_override perception, distribution-shift-generalization · [S5][biodcase-s5]
+  > However, external labelled mosquito data are not permitted.
+- `subsets` = id biodcase#2026-task5; label 2026 Task 5, Cross-Domain Mosquito Species Classification; scored_separately true; capability_override perception, distribution-shift-generalization · [S13][biodcase-s13]
+  > The official team ranking assigns one rank to each team.
+- `subsets` = id biodcase#2026-task6; label 2026 Task 6, Bird Counting; scored_separately true; capability_override perception · [S19][biodcase-s19]
+  > Systems are ranked by their MAE on the held-out evaluation aviaries.
+- `subsets` = id biodcase#2026-task6; label 2026 Task 6, Bird Counting; scored_separately true; capability_override perception · [S19][biodcase-s19]
+  > Species detection accuracy is not evaluated; only the final abundance estimate matters.
+- `subsets` = id biodcase#2026-task6; label 2026 Task 6, Bird Counting; scored_separately true; capability_override perception · [S17][biodcase-s17]
+  > Estimating the number of individual birds from acoustic recordings is a fundamental challenge in biodiversity monitoring.
+- `subsets` = id biodcase#2026-task6; label 2026 Task 6, Bird Counting; scored_separately true; capability_override perception · [S19][biodcase-s19]
+  > Pied avocet predictions are optional: they contribute to the secondary generalist leaderboard only and do not affect the main ranking.
+
+#### biodcase · Governance and independence
+
+- `governance.maintainer` = \[withheld: it may name a person; see the entry file\] · [S9][biodcase-s9]
+  - why: The committee calls for and reviews task proposals and sets the schedule; each task's coordinators produce its data and baseline and score its submissions. The committee's affiliations are its page's (src-biodcase-organisers).
+  > The BioDCASE organisers invite proposals to organise tasks for the 2027 BioDCASE Challenge, the third edition of BioDCASE.
+- `governance.maintainer_type` = conference-workshop · [S9][biodcase-s9]
+  > Task bidders should submit a task proposal for review by the organising Committee.
+- `governance.submission_process` = held-out-server, sandboxed-rerun, publication-gated · [S22][biodcase-s22]
+  > Challenge submission consists of a submission package (one zip package) containing system outputs, system meta information, and technical report (pdf file).
+- `governance.independence_flags` = flag maintainer-competes-on-own-benchmark · [S23][biodcase-s23]
   > \[withheld: it may name a person; see the entry file\]
+- `governance.known_limitation` · [S18][biodcase-s18]
+  > Despite such precautions, and as in most bioacoustics annotated datasets, the annotation data might still contain some defects
 
-#### birdset · Domain and capabilities
+#### biodcase · Lifecycle and activity
 
-- `domain` = primary audio-speech/bioacoustics; secondary earth-climate/ecology-biodiversity · [S1][birdset-s1]
-  - why: The scored task is identifying bird species from field-recorded audio, the bioacoustics leaf's definition, and the benchmark's own claim is audio classification, one method in one modality. ecology-biodiversity's exclusion test sends a single species-call task scored as audio to bioacoustics with ecology secondary, as the family's birdclef-plus example does; the paper ties the task to biodiversity monitoring.
-  > The primary task in avian bioacoustics is the multi-label classification in PAM, comparable to classification in AudioSet.
-- `capability` = perception · [S1][birdset-s1]
-  - why: The input is a soundscape segment's audio and the score measures which species were recovered from it.
-  > Each segment is an independent test sample containing none (0-vector), one or multiple species.
-- `capability` = distribution-shift-generalization · [S1][birdset-s1]
-  - why: Models train on focal recordings (directional microphone, one bird) and are scored only on passive soundscapes from eight held-out sites, with each test set reported on its own. The species label set is unchanged; the inputs move.
-  > This gap is particularly pronounced in avian bioacoustics due to the use of focals for training and soundscapes for testing.
-- `evaluation_method` = classification-metric · [S1][birdset-s1]
-  - why: Class-mean average precision, AUROC and top-1 accuracy over each test set's segments, all threshold-free statistics of the score ranking against the segment labels, with no IoU sweep.
-  > We use threshold-free metrics to assess generalization without threshold-tuning
-- `designed_for_subjects` = domain-specialist-model · [S1][birdset-s1]
-  - why: The intended entrants are bird-sound classifiers trained on the benchmark's Xeno-canto sets (large, medium or dedicated) or bioacoustic models such as Perch, a task defined by avian ecology, a discipline in the earth-climate family; general audio models (AST, EAT, Wav2Vec2) enter only after training on the bird data.
-  > In large training (LT) and medium training (MT), we train models on XCL and XCM, respectively.
+- `lifecycle` = active · [S8][biodcase-s8]
+  - why: The 2026 edition ran from April to July 2026 and published ranked results for all six tasks; its workshop met online on 23 October 2026, an entrant's Task 2 paper appeared in November 2026, and the 2027 call is out.
+  > We evaluate NAVE on BioDCASE 2026 Task 2 using leave-one-site-out cross-validation across the validation sites
+- `activity` = round-scheduled · [S9][biodcase-s9]
+  - why: The 2026 results are out and no round is open, but the call for the third edition, checked on 2026-11-28, dates its opening.
+  > 01 Apr 2027 Challenge opening - datasets and baseline methods published
+- `events` = name BioDCASE Workshop 2026, online, 23 October 2026; kind workshop · [S10][biodcase-s10]
+  > This year's BioDCASE Workshop will be held online on the 23rd of October.
+- `events` = name BioDCASE Workshop 2025, Barcelona, 29 October 2025, a satellite event of the DCASE2025 Workshop; kind workshop · [S11][biodcase-s11]
+  > In October 2025 we held the first BioDCASE workshop in person in Barcelona, as a satellite event of the 2025 DCASE workshop.
+- `versions` = 2 items · [S9][biodcase-s9]
+  - why: Each edition is a new evaluation, so each is a breaking version and no score is compared across years. Its tasks are proposed and reviewed afresh, its schedule releases evaluation data of its own (1 June 2026), and it ranks only its own entries. A result names one edition and one task-and-year subset of it (biodcase@2026 with biodcase#2026-task2), never the family, and the comparability key carries the version.
+  > The BioDCASE organisers invite proposals to organise tasks for the 2027 BioDCASE Challenge, the third edition of BioDCASE.
 
-#### birdset · Task and evaluation
+**Open review checks** (11):
 
-- `learned_entrant_evidence` = system Perch 2.0 (Google DeepMind), pretrained head, random-window variant · [S3][birdset-s3]
-  > Perch 2.0 - Random Pre 0.908 0.431 0.665
-- `learned_entrant_evidence` = system ConvNeXt trained on XCL (the paper's large-training baseline) · [S1][birdset-s1]
-  > The AUROC metric shows that our ConvNext implementation consistently outperforms other models across datasets in the LT scenario
-- `reproducible_by_third_party` = true · [S1][birdset-s1]
-  - why: The training and test sets download from Hugging Face without an account, and the codebase carries the training and evaluation protocols; anyone can train and score.
-  > with standardized training and evaluation protocols enables reproducing our results
-- `task` = exists true; input a 5-second segment of a passive acoustic monitoring soundscape, resampled to 32 kHz; output A score for each species in the test set's class list; a segment can hold none, one or several species.; scoring Class-mean average precision (macro over classes), AUROC and top-1 accuracy over each test set's segments, reported per test set and averaged over them. At inference the model's logits are restricted to the species present in the test sets. · [S1][birdset-s1]
-  > we divide each recording into 5-second segments and assign the labels based on ground truth timestamps
-- `execution.reproducibility_tier` = fully-automatable · [S6][birdset-s6]
-  - why: Data, labels, code and checkpoints are public, and training and scoring run without a human or maintainer step. Large training needs 480 GB of XCL and multi-GPU time, which is cost, not a blocker.
-  > Additionally, the datasets are quite large (90GB for XCM and 480GB for XCL).
-- `execution.harness` = DBD-research-group/BirdSet (PyTorch Lightning and Hydra; birdset/train.py and birdset/eval.py with the paper's experiment configs) · [S6][birdset-s6]
-  > provides comprehensive support tool for data preparation, model training, and evaluation
-- `aggregation_policy` = official-aggregate · [S1][birdset-s1]
-  - why: The paper reports each metric per test set and a score averaged over the test sets for each training scenario; the leaderboard takes per-set and average ('avg') submissions. No single metric is named the headline.
-  > we compute the aggregate performance score averaged across the complete benchmark
+1. (field `lineage`) Identity. The entry is the challenge as one family, a separate benchmark from dcase with no lineage edge, because it has its own committee, editions and tasks and only borrows DCASE's format and web system. dcase.yaml says the co-located BioDCASE workshop now covers bioacoustics; that sentence could name biodcase by id. If BioDCASE were read as DCASE's satellite rather than a separate effort, it would be a fork of dcase instead. · [S9][biodcase-s9]
+   > Task proposals follow the same format and selection criterion as DCASE
+2. (field `data.size`) The sweep lead's figures do not hold for BioDCASE. Its 2026 edition has six tasks, not seven; 421 entries is DCASE2026's count, and no BioDCASE page read gives a total; the 2027 call is of 25 November 2026, with proposals due on 8 January 2027, not 1 October and 15 December, which are DCASE's dates. No count of entries is recorded here. · [S9][biodcase-s9]
+   > 25 Nov 2026 Call for Task Proposals 08 Jan 2027 Submission of Task Proposals Closes
+3. (field `activity`) activity round-scheduled rests on the 2027 call's tentative schedule. Re-check after 20 January 2027, when the 2027 tasks are accepted, and on 1 April 2027, the planned opening; between-rounds holds if a tentative date is not an announced one. · [S9][biodcase-s9]
+   > 01 Apr 2027 Challenge opening - datasets and baseline methods published
+4. (field `subsets`) Task 6 takes earth-climate/ecology-biodiversity as its primary because it scores an abundance and claims biodiversity monitoring, while the family stays bioacoustics as a suite of audio method tasks. bioacoustics as Task 6's primary, with ecology secondary, is the alternative if counting from sound is read as a single species-call task scored as audio. · [S17][biodcase-s17]
+   > Estimating the number of individual birds from acoustic recordings is a fundamental challenge in biodiversity monitoring.
+5. (field `evaluation_method`) Task 2's event F1 at an IoU of 0.3 is tagged domain-metric, as an event-matching detection metric like the F-score tanks-and-temples is read as; classification-metric would follow if F1 is read as a general statistic whatever the matching rule. · [S12][biodcase-s12]
+   > Submissions are evaluated using macro F1-score (IoU ≥ 0.3) on four held-out recording sites.
+6. (field `evaluation_method`) entrant-relative-ranking rests on Task 3's normalising constants matching the extremes of the submitted systems in its own table (the largest and smallest model sizes, MACs and times, and the baseline's accuracy); the page publishes the formula without saying how the constants were chosen. If they were fixed in advance, only composite holds. · [S7][biodcase-s7]
+   > (4755032 - model\_size\_tflite\_bytes) / (4755032 - 42232) \* 0.5
+7. (field `governance.independence_flags`) \[withheld: it may name a person; see the entry file\] · [S16][biodcase-s16]
+   > Participation of other researchers from the institute that is (co-)organizing the task is allowed, provided that there is a clear arrangement that prevents them from receiving unfair advantage in the task.
+8. (field `subsets`) Task 2's page says its evaluation set is two new site-year datasets, while its results page and Zenodo record give four (DDU2019, DDU2021, Kerguelen2019, Kerguelen2020). The two may be a sentence kept from 2025; the 2025 task pages, which would settle it and give that edition's metrics, were not read. · [S18][biodcase-s18]
+   > The evaluation set is composed of two new site-year datasets, not yet published as parts of the ATBFL library.
+9. (field `governance.submission_process`) publication-gated rests on the rules' technical-report requirement and on rule-breaking outputs being left out of the rankings; no page says in so many words that an entry without a report is unranked. sandboxed-rerun for Tasks 3 and 4 rests on the coordinators running the submitted model and sampling code; Task 3's mechanics of submission sit in its baseline repository's rules, which were not read. · [S16][biodcase-s16]
+   > All participants are required to submit a technical report that describes in sufficient detail the system.
+10. (field `data.access`) data.access is train-open-test-held-out for the family, but Task 3's test clips and Task 4's evaluation sets never leave the organisers, which alone would be private-test-server. Whether any 2026 evaluation labels have been released since the results was not established, which would make completed tasks closer to fully-open. · [S6][biodcase-s6]
+   > a separate evaluation set will not be released for this task
+11. (field `subsets`) Task 6's page asks for predictions on the eight main-target rows below and lists six (two red-billed quelea, two greater flamingo and two hadada ibis aviaries); how many rows the ranking MAE averages is not settled by the pages read. · [S19][biodcase-s19]
+   > Predictions for the eight main-target rows below are required.
 
-#### birdset · Data and licence
-
-- `as_used` = protocol Perch 2.0's pretrained classification head applied directly to the test segments, with no fine-tuning, reporting mean AUROC, cmAP and top-1 accuracy over the test sets and per set in an appendix.; split The paper calls BirdSet six datasets; its per-dataset table lists PER, NES, UHH, HSN, NBP and SSW. · [S3][birdset-s3]
-  > In our evaluations we forgo fine-tuning and simply use the predictions of our prototype learning classifier predictions directly.
-- `data.access` = fully-open · [S5][birdset-s5]
-  - why: The whole collection, training and test audio with labels, is a public, ungated Hugging Face dataset, loaded by name with no account or agreement.
-  > "gated":false
-- `data.refresh` = static · [S1][birdset-s1]
-  - why: The paper fixes the test sets for comparability and plans no updates. The dataset card's changelog records added taxonomy metadata (2024-11-27), a download fix (2024-12-06) and a loader update (2025-09-10), none of which changes the test segments or their labels.
-  > Updates to the dataset have not yet been planned to ensure the comparability of the benchmark.
-- `data.data_provenance` = inherited-from-constituents, curated-public-database · [S1][birdset-s1]
-  > The data was obtained from third-party sources, primarily the open-source platforms XC for training and Zenodo for testing datasets.
-- `data.contamination_risk` = medium · [S1][birdset-s1]
-  > \[withheld: it may name a person; see the entry file\]
-- `data.dataset_licence` = CC-BY-NC-4.0 · [S5][birdset-s5]
-  > "license:cc-by-nc-4.0"
-- `data.size` = count 8; unit strongly labelled soundscape evaluation datasets (seven test sets and POW for validation) · [S1][birdset-s1]
-  > across eight strongly labeled evaluation datasets
-- `data.size` = count 322000; unit 5-second evaluation segments (rounded) · [S1][birdset-s1]
-  > BirdSet (eval) 322k 5s
-- `data.size` = count 170000; unit annotated vocalisations in over 400 hours of soundscapes (rounded) · [S1][birdset-s1]
-  > over 400 hours of PAM recordings with 170,000 annotated vocalizations across eight unique project sites for evaluation
-- `data.size` = count 528434; unit focal training recordings over 9,734 species; subset XCL (complete Xeno-canto snapshot) · [S6][birdset-s6]
-  > Complete Xeno-Canto snapshot with focals for large (pre-) training. \| 528,434 \| - \| - \| 9,734 \|
-- `subsets` = id birdset#per; label PER, Amazon Basin (Peru) soundscapes; items 15120; scored_separately true · [S1][birdset-s1]
-  > was partly used for the 2020 BirdCLEF competition
-- `subsets` = id birdset#nes; label NES, Colombia and Costa Rica coffee-farm soundscapes; items 24480; scored_separately true · [S1][birdset-s1]
-  > was partially featured in the 2021 BirdCLEF competition
-- `subsets` = id birdset#uhh; label UHH, Hawai'i Island soundscapes; items 36637; scored_separately true · [S1][birdset-s1]
-  > It was utilized in the 2022 BirdCLEF competition
-- `subsets` = id birdset#hsn; label HSN, High Sierra Nevada soundscapes; items 12000; scored_separately true · [S1][birdset-s1]
-  > This dataset was featured in the 2020 BirdCLEF competition
-- `subsets` = id birdset#nbp; label NBP, NIPS4BPlus (France and Spain); items 563; scored_separately true · [S1][birdset-s1]
-  > is an enhanced version of the dataset NIPS4B 2013
-- `subsets` = id birdset#ssw; label SSW, Sapsucker Woods (Ithaca, New York) soundscapes; items 205200; scored_separately true · [S6][birdset-s6]
-  > Sapsucker Woods soundscape test dataset and class-dedicated focal training. \| 28,403 \| 205,200 \| 0.77 \| 81 \|
-- `subsets` = id birdset#ssw; label SSW, Sapsucker Woods (Ithaca, New York) soundscapes; items 205200; scored_separately true · [S1][birdset-s1]
-  > It has also been instrumental in the 2019, 2020, and 2021 BirdCLEF
-- `subsets` = id birdset#sne; label SNE, Sierra Nevada (Lassen and Plumas) soundscapes; items 23756; scored_separately true · [S1][birdset-s1]
-  > The dataset was part of the 2021 BirdCLEF
-- `subsets` = id birdset#pow; label POW, Powdermill Nature Reserve soundscapes (validation); items 4560; scored_separately true · [S1][birdset-s1]
-  > we employ POW as a soundscape validation dataset for LT and MT
-
-#### birdset · Governance and independence
-
-- `governance.maintainer` = The DBD research group (Deep Bird Detect project; University of Kassel, with Kiel University and Fraunhofer IEE) · [S1][birdset-s1]
-  - why: The paper names the group as host and maintainer; it owns the GitHub organisation and the Hugging Face dataset and Space.
-  > The dataset will be supported, hosted, and maintained by the DBD-researchgroup, initiated by the Deep Bird Detect project.
-- `governance.submission_process` = maintainer-verified · [S7][birdset-s7]
-  > We will then check your request and approve it if everything is alright.
-- `governance.independence_flags` = flag maintainer-competes-on-own-benchmark · [S8][birdset-s8]
-  > "rfilename":"DBD-research-group-ConvNeXT-XCL/
-
-#### birdset · Lifecycle and activity
-
-- `lifecycle` = active · [S3][birdset-s3]
-  - why: Results are still produced on the benchmark by others, for example Perch 2.0 (Google DeepMind, v2 of January 2026), which reports a new best AUROC on it. The maintainers' own leaderboard has had no new row since September 2024, which is activity and maintenance evidence, not lifecycle.
-  > Perch 2.0 obtains state-of-the-art performance on the BirdSet and BEANS benchmarks.
-- `activity` = closed · [S4][birdset-s4]
-  - why: A submission route existed (a request form on the Space, checked by the maintainers) and none can be used now, since the Space does not run.
-  > "stage":"RUNTIME\_ERROR"
-- `history` = date 2024-09-30; event channel-opened; field governance.submission\_process; to request form on the BirdSet Leaderboard Space, checked by the maintainers · [S4][birdset-s4]
-  > "createdAt":"2024-09-30T10:31:51.000Z"
-- `history` = event channel-closed; field governance.submission\_process; from request form on the BirdSet Leaderboard Space · [S4][birdset-s4]
-  > "stage":"RUNTIME\_ERROR"
-
-**Open review checks** (9):
-
-1. (field `lineage`) Relation to BirdCLEF (lifeclef). Five of BirdSet's seven test sets were BirdCLEF test data (PER and HSN 2020, NES and SNE 2021, UHH 2022, SSW 2019-2021), taken from their Zenodo releases, and a BirdSet co-author leads the BirdCLEF overviews. BirdSet presents itself as a fixed-protocol complement to the yearly competition, not an edition of it, so it is a separate benchmark with no lineage link; lifeclef's versions start in 2024, so nothing there shares items with BirdSet. A reviewer may want a correlates\_with or a note on lifeclef. · [S1][birdset-s1]
-   > complementing BirdCLEF as a foundation for future challenges
-2. (field `domain`) Primary domain. bioacoustics with ecology-biodiversity secondary, by ecology's own exclusion test (one audio method task) and birdclef-plus's example. The paper's claim is broader audio classification, which argued for audio-event-understanding; it lost to the species labels. · [S1][birdset-s1]
-   > This serves as a crucial application since fluctuations in bird populations indicate broader shifts in biodiversity
-3. (field `activity`) activity closed rests on the Space's runtime error and a results dataset unchanged since 2024-09-30, with the README still inviting submissions and no stated pause. unknown (the board could not be read) and accepting-submissions (the invitation stands) were weighed; a reviewer who finds the Space running again should make it accepting-submissions. · [S6][birdset-s6]
-   > by submitting new results and comparing performance across models
-4. (field `data.dataset_licence`) The dataset licence disagrees between sources. The Hugging Face repository says CC BY-NC 4.0; the paper says CC BY-NC-SA, with test sets CC BY 4.0 and validation CC0. The entry takes the repository's declaration. · [S1][birdset-s1]
-   > is available under the creative commons (CC) CC-BY-NC-SA license
-5. (field `as_used`) Perch 2.0 describes BirdSet as six datasets and its table lists PER, NES, UHH, HSN, NBP and SSW, while the paper has seven test sets (SNE included). Averages from the two are not over the same sets; recorded in as\_used and comparability (subset\_used). · [S3][birdset-s3]
-   > consists of six fully-annotated datasets from the continental United States
-6. (field `designed_for_subjects`) designed\_for\_subjects domain-specialist-model treats avian species identification as a discipline's task (ecology), as lifeclef's BirdCLEF+ did; the paper's framing as general audio classification would argue for task-specific-supervised-model.
-7. (field `versions`) No versions are recorded. The paper went through six arXiv versions under three titles (v1 'A Multi-Task Benchmark', v3 'A Dataset and Benchmark', v4 on 'A Large-Scale Dataset'), and the dataset card logs three revisions (taxonomy metadata, a download fix, a loader update). The test sets are stated to be fixed; whether v1-v3 scored the same test sets or metrics was not read. · [S9][birdset-s9]
-   > Additional bird taxonomy metadata, including "Genus," "Species Group," and "Order," is provided using the 2021 eBird taxonomy
-8. (field `headline_metric`) The headline is left null. The paper reports cmAP, AUROC and top-1 accuracy side by side and the leaderboard shows all three; Perch 2.0 argues AUROC is the most stable. A reviewer could set AUROC. · [S3][birdset-s3]
-   > Although the BirdSet benchmark calculates several scores, we believe that the ROC-AUC score is the most stable and informative
-9. (field `lineage`) Relation to BEANS (drafted in parallel). The paper sets BirdSet against BEANS as a larger, multi-label, bird-only benchmark, and Perch 2.0 reports both; they share no test data in the sources read. · [S1][birdset-s1]
-   > While BEANS covers various animal sounds, it lacks volume
-
-**Reviewer checklist** for `birdset`:
+**Reviewer checklist** for `biodcase`:
 
 - [ ] Identity and id: the name, aliases, id, paper and release date are right, and this is one benchmark, not a family or an edition of another
 - [ ] Domain and capabilities: the primary and secondary subdomains, capabilities, evaluation methods and intended subjects fit, and no rejected term should have been kept
@@ -2417,15 +2510,34 @@ A benchmark dataset collection for audio classification in avian bioacoustics, f
 - [ ] Every open review check above is answered or resolved
 - [ ] Nothing here would embarrass the catalogue in front of a specialist
 
-[birdset-s1]: https://arxiv.org/pdf/2403.10380v6
-[birdset-s2]: https://arxiv.org/abs/2403.10380
-[birdset-s3]: https://arxiv.org/pdf/2508.04665v2
-[birdset-s4]: https://huggingface.co/api/spaces/DBD-research-group/BirdSet-Leaderboard
-[birdset-s5]: https://huggingface.co/api/datasets/DBD-research-group/BirdSet
-[birdset-s6]: https://raw.githubusercontent.com/DBD-research-group/BirdSet/86a0777cae76f26d278391e63a6ae4da1bdec772/README.md
-[birdset-s7]: https://huggingface.co/spaces/DBD-research-group/BirdSet-Leaderboard/raw/0d9920f43f4f839156408cadb2ffca0750019d9b/src/about.py
-[birdset-s8]: https://huggingface.co/api/datasets/DBD-research-group/Leaderboard-Results
-[birdset-s9]: https://huggingface.co/datasets/DBD-research-group/BirdSet/raw/f1e476b0ba15749927df577f194adca1e5513297/README.md
+[biodcase-s1]: https://biodcase.github.io/
+[biodcase-s2]: https://biodcase.github.io/challenge2025/
+[biodcase-s3]: https://biodcase.github.io/challenge2026/task3
+[biodcase-s4]: https://biodcase.github.io/challenge2026/task1
+[biodcase-s5]: https://biodcase.github.io/challenge2026/task5
+[biodcase-s6]: https://biodcase.github.io/challenge2026/task4
+[biodcase-s7]: https://biodcase.github.io/challenge2026/task3-results
+[biodcase-s8]: https://arxiv.org/abs/2611.09642
+[biodcase-s9]: https://biodcase.github.io/challenge2027/call
+[biodcase-s10]: https://biodcase.github.io/workshop2026
+[biodcase-s11]: https://biodcase.github.io/workshop2025
+[biodcase-s12]: https://biodcase.github.io/challenge2026/task2-results
+[biodcase-s13]: https://biodcase.github.io/challenge2026/task5-results
+[biodcase-s14]: https://biodcase.github.io/challenge2026/task6-results
+[biodcase-s15]: https://zenodo.org/records/20485251
+[biodcase-s16]: https://biodcase.github.io/challenge2026/rules
+[biodcase-s17]: https://biodcase.github.io/challenge2026/
+[biodcase-s18]: https://biodcase.github.io/challenge2026/task2
+[biodcase-s19]: https://biodcase.github.io/challenge2026/task6
+[biodcase-s20]: https://zenodo.org/records/19453065
+[biodcase-s21]: https://zenodo.org/records/20478577
+[biodcase-s22]: https://biodcase.github.io/challenge2026/submission
+[biodcase-s23]: https://biodcase.github.io/challenge2026/task4-results
+[biodcase-s24]: https://biodcase.github.io/challenge2026/task1-results
+[biodcase-s25]: https://zenodo.org/records/19340660
+[biodcase-s26]: https://arxiv.org/abs/2609.15255
+[biodcase-s27]: https://biodcase.github.io/organisers
+[biodcase-s28]: https://zenodo.org/records/20534578
 
 ## 3. The coverage row and the gap question: are these cells empty, or do we not know about the work?
 
@@ -2441,13 +2553,13 @@ A benchmark dataset collection for audio classification in avian bioacoustics, f
 | Formal & quantitative<br>`formal-quantitative-reasoning` | not-yet-surveyed | 0 / 0 | deductive-reasoning 0, quantitative-reasoning 0, constraint-satisfaction 0 |
 | Abstraction & analogy<br>`abstraction-and-analogy` | not-yet-surveyed | 0 / 0 | abstraction 0, inductive-reasoning 0, analogical-reasoning 0, compositional-generalization 0 |
 | Causal & experimental<br>`causal-and-experimental-inference` | not-yet-surveyed | 0 / 0 | abductive-reasoning 0, causal-reasoning 0, hypothesis-generation 0, experimental-design 0, scientific-prediction 0 |
-| Signal, space & time<br>`perception-space-time` | has-benchmarks | 16 / 4 | perception 16, grounding 1, spatial-reasoning 0, temporal-reasoning 1 |
+| Signal, space & time<br>`perception-space-time` | has-benchmarks | 17 / 4 | perception 17, grounding 1, spatial-reasoning 0, temporal-reasoning 2 |
 | Planning & search<br>`planning-and-search` | not-yet-surveyed | 0 / 0 | planning 0, search-exploration 0, optimization 0 |
 | Action & execution<br>`action-and-execution` | not-yet-surveyed | 0 / 0 | sensorimotor-control 0, tool-use 0, long-horizon-execution 0 |
-| Controlled generation<br>`controlled-generation` | has-benchmarks | 4 / 0 | generation-fidelity 4, creativity-novelty 0, instruction-following 0 |
+| Controlled generation<br>`controlled-generation` | has-benchmarks | 5 / 0 | generation-fidelity 5, creativity-novelty 0, instruction-following 0 |
 | Conduct & cooperation<br>`conduct-and-cooperation` | has-benchmarks | 1 / 0 | collaboration 0, communication 1, honesty 0, harm-avoidance 0 |
-| Learning & transfer<br>`learning-and-transfer` | has-benchmarks | 3 / 0 | sample-efficiency 1, continual-learning 1, transfer-learning 2 |
-| Shift & robustness<br>`robustness-and-stability` | has-benchmarks | 7 / 2 | distribution-shift-generalization 7, adversarial-robustness 1, reliability-consistency 0 |
+| Learning & transfer<br>`learning-and-transfer` | has-benchmarks | 4 / 0 | sample-efficiency 2, continual-learning 1, transfer-learning 2 |
+| Shift & robustness<br>`robustness-and-stability` | has-benchmarks | 8 / 2 | distribution-shift-generalization 8, adversarial-robustness 1, reliability-consistency 0 |
 | Uncertainty handling<br>`uncertainty-and-self-monitoring` | not-yet-surveyed | 0 / 0 | calibration-uncertainty 0, probabilistic-forecasting 0, self-correction 0 |
 | Autonomy & oversight<br>`autonomy-and-oversight` | not-yet-surveyed | 0 / 0 | autonomy 0, self-improvement 0, situational-awareness 0 |
 
