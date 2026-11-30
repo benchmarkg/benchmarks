@@ -1,0 +1,778 @@
+# data/benchmarks/vision/bop.yaml
+#
+# P1-S12 sweep follow-up: a new entry from the 2026-11-16 vision sweep's new-candidate finding.
+# Filled from the BOP paper (ECCV 2018), arXiv 1808.08319 read as its v1 PDF with its abstract page; the BOP
+# Challenge 2024 report, arXiv 2504.02812 read as its v4 PDF with its abstract page; the abstract pages of the 2020,
+# 2022 and 2023 challenge reports (2009.07378, 2302.13075, 2403.09799); bop.felk.cvut.cz's home, challenges (the
+# 2025 challenge), BOP Challenge 2019, SIXD Challenge 2017, tasks, datasets and leaderboards pages (the site has no
+# robots.txt); the R6D 2026 workshop page on cmp.felk.cvut.cz (no robots.txt either); the BOP toolkit README pinned
+# to commit cea62d6; and two arXiv abstract pages, BOP-Refer (2611.34862, November 2026) and MixRI (2601.06883,
+# January 2026), the latter as evidence of current use. GitHub's API supplied the toolkit's dates and licence
+# metadata and Hugging Face's API the dataset organisation and licence tags; neither is a quoted Source. Every quote
+# below is checked by the quote-substring validator against those Sources' committed extracts.
+#
+# The entry is BOP as one family (04 S4), held from the Czech Technical University in Prague: the SIXD Challenge
+# 2017 (reported in the 2018 paper), BOP 2019, 2024 and 2025 are editions, and 2020, 2022 and 2023 track sets on
+# the same test sets. The BOP-Classic, BOP-H3 and BOP-Industrial dataset groups are subsets. BOP-Refer, the
+# grounding benchmark the 2026 challenge runs on, is left to lineage_note and a review check. The site's pages,
+# the workshop page, the reports' author blocks and the toolkit README (a personal account) name people; their
+# extracts hold quotes only, and the site and README Sources are withheld from archiving.
+
+id: bop
+name: BOP (Benchmark for 6D Object Pose Estimation)
+aliases:
+  - BOP
+  - BOP Challenge
+  - Benchmark for 6D Object Pose Estimation
+  - SIXD Challenge
+  - BOP-Classic-Core
+tagline: 6D pose of rigid objects in RGB-D images, with yearly challenges since 2017 and open boards
+  ranked by average recall.
+description: >
+  A benchmark for estimating the 6D pose (3D rotation and translation) of rigid objects from images, created
+  in 2017 and published at ECCV 2018. Each dataset gives 3D models of the objects, training images and
+  real test images of cluttered scenes with ground-truth poses; at test time a method is given an image,
+  and in the 6D localization task the identities and numbers of the visible object instances, and outputs
+  a pose and confidence per instance. Poses are scored by three pose-error functions that treat indistinguishable
+  (symmetric or occluded) poses as equivalent, VSD, MSSD and MSPD, as an average recall over thresholds,
+  averaged over the seven BOP-Classic-Core datasets (AR_C). The first release had eight datasets and scored
+  one instance of one object per image; the 2019 challenge moved to any number of instances on seven core
+  datasets, 2020 added photorealistic synthetic training images, 2022 added 2D detection and segmentation,
+  2023 objects unseen during training (onboarded from CAD models in five minutes on one GPU), 2024 6D
+  detection, model-free onboarding from video and the AR/VR-oriented BOP-H3 datasets, and 2025 the multi-view
+  BOP-Industrial datasets for bin picking. The online evaluation system holds the private test annotations
+  and keeps its leaderboards open between challenges. The challenges are presented at the R6D workshops
+  at ICCV and ECCV; the 2026 challenge moved to language-based 3D and 2D object grounding on a new benchmark,
+  BOP-Refer.
+self_description:
+  source: src-arxiv-1808-08319-v1
+  quote: We propose a benchmark for 6D pose estimation of a rigid object from a single RGB-D input
+    image.
+external_ids:
+  arxiv: '1808.08319'
+paper:
+  title: 'BOP: Benchmark for 6D Object Pose Estimation'
+  arxiv: '1808.08319'
+  version_read: v1
+  source: src-arxiv-1808-08319-v1
+paper_note: The ECCV 2018 paper (its abstract page's comment), the only arXiv version. Each later
+  challenge has its own report (2009.07378 for 2019-2020, 2302.13075, 2403.09799 and 2504.02812 for
+  2022-2024); no 2025 report was found on arXiv on 2026-11-28. No journal DOI was in any Source
+  read.
+released: 2018-08-24
+released_note: The paper's arXiv posting. The 2024 report says the maintainers created BOP in 2017,
+  and the SIXD Challenge 2017, whose results the paper reports, preceded it; no earlier dated
+  release was read.
+released_source: src-arxiv-1808-08319
+released_quote: Submitted on 24 Aug 2018
+release_venue: ECCV 2018, Munich
+
+# --- Taxonomy --------------------------------------------------------------------------------
+
+domain:
+  primary: vision/detection
+  secondary:
+    - vision/segmentation
+domain_basis:
+  reason: What is scored is where each object instance is in a test image, its 6D pose in the camera
+    frame (or, in the 2D tasks, its box or mask), against ground-truth annotations; no language is
+    consumed or scored, and no action is taken. No vision leaf names object pose estimation (logged
+    with bench tag-gap, beside COCO's open record for human pose); detection, localising and
+    labelling individual object instances within an image, is the nearest, and BOP's own tasks are
+    named 6D localization and 6D detection, with 2D detection scored by COCO's AP. segmentation is
+    secondary for the 2D segmentation tasks of 2022 and 2023.
+  source: src-bop-home
+  quote: The goal of BOP is to capture the state of the art in 6DoF object pose estimation and
+    related tasks such as 2D object detection and segmentation.
+domain_considered_and_rejected:
+  - term: vision/3d-reconstruction
+    reason: The object's geometry is given as a 3D model (or, in the model-free tasks, learned from
+      onboarding videos), and the score is the error of the estimated pose, not of recovered
+      geometry.
+  - term: vision/depth-geometry
+    reason: Depth images are input and VSD compares rendered distance maps, but no per-pixel depth
+      or surface orientation is output or scored.
+  - term: robotics-embodiment/manipulation
+    reason: Robotic grasping and bin picking motivate the task and the BOP-Industrial datasets, but
+      no body acts and nothing is scored on a physical outcome; the robotics-embodiment family's
+      inclusion test needs a scored outcome produced by embodied action.
+    source: src-bop-challenges
+    quote: In 2025, we are introducing a new BOP-Industrial group of datasets that are specifically
+      focused on robotic bin picking.
+  - term: multimodal/visual-grounding
+    reason: The 2026 challenge grounds natural-language referring expressions in images, but on
+      BOP-Refer, a benchmark of its own (see lineage_note); no BOP task through 2025 takes language.
+    source: src-cmp-sixd-workshop-2026
+    quote: This year the BOP challenge focuses on monocular 3D (and 2D) object grounding.
+capability:
+  - perception
+capability_basis:
+  perception:
+    reason: Every task scores what was recovered from the test images, object poses, boxes or masks,
+      against ground-truth annotations.
+    source: src-arxiv-1808-08319-v1
+    quote: Pose error eVSD is calculated only over the visible part of the model surface and thus
+      the indistinguishable poses are treated as equivalent.
+capability_considered_and_rejected:
+  - term: spatial-reasoning
+    reason: Poses are positions and orientations in space, but the score is the accuracy of the
+      recovered pose, which the term's exclusion leaves to perception (as for ScanNet++).
+  - term: distribution-shift-generalization
+    reason: The unseen-object tasks (since 2023) test on objects not seen in training, but the
+      target objects themselves change and are onboarded before testing, which the term's exclusion
+      sends away as a changed task; and transfer-learning needs the transfer reported as such, which
+      the boards do not.
+    source: src-arxiv-2403-09799
+    quote: the 2023 challenge introduced new variants of these tasks focused on objects unseen
+      during training
+  - term: sample-efficiency
+    reason: Onboarding is capped at five minutes on one GPU, a time and compute budget, not a budget
+      of samples or interactions that the score is read at.
+    source: src-bop-tasks
+    quote: spend up to 5 minutes of the wall-clock time on a single computer with up to one GPU
+
+evaluation_method:
+  - domain-metric
+evaluation_method_note: >
+  6D localization is scored by the recall of correct poses under VSD (Visible Surface Discrepancy, which
+  needs depth), MSSD (Maximum Symmetry-Aware Surface Distance) and MSPD (Maximum Symmetry-Aware Projection
+  Distance), each averaged over a range of correctness thresholds (AR_e), AR_D being their mean per dataset
+  and AR_C the mean over the core datasets. 6D detection (since 2024) is scored by an average precision
+  over MSSD and MSPD only, and 2D detection and segmentation by COCO's AP over IoU thresholds 0.5 to 0.95.
+  The 2018 paper scored the SiSo task by the recall of VSD alone.
+evaluation_method_basis:
+  reason: VSD, MSSD and MSPD are pose-error functions defined within the field, and the recall and
+    AP built on them are pose-estimation measures with no meaning outside it.
+  source: src-bop-tasks
+  quote: The fraction of annotated object instances for which a correct pose is estimated is
+    referred to as Recall.
+evaluation_method_considered_and_rejected:
+  - term: composite
+    reason: AR_D averages three recalls of the same pose estimates under different error functions,
+      and AR_C averages one measure over datasets; neither combines separately named metrics of
+      different kinds (as for DAVIS's J&F).
+  - term: classification-metric
+    reason: The 2D tasks use COCO's AP, a detection measure over spatial overlap, not a
+      confusion-matrix statistic over labels.
+designed_for_subjects:
+  - task-specific-supervised-model
+  - classical-algorithm
+designed_for_subjects_note: The classical-algorithm reading rests on the 2018 paper, where methods
+  based on point-pair features led and most of the fifteen evaluated methods had no learned
+  component; by 2020 deep networks had caught up, and the 2022 report says they now clearly lead.
+designed_for_subjects_basis:
+  reason: The entrants are pose-estimation pipelines trained on the provided real or synthetic
+    images (or, for unseen objects, on other objects and onboarded at test time) and scored as
+    trained. Point-pair-feature methods, which need no training, led the first release and were
+    still competitive in 2020.
+  source: src-arxiv-2009-07378
+  quote: Methods based on deep neural networks have finally caught up with methods based on point
+    pair features
+designed_for_subjects_considered_and_rejected:
+  - term: instruction-tuned-model
+    reason: The 2026 challenge's BOP-Refer evaluates vision-language models, but that is a separate
+      benchmark; no BOP task through 2025 is posed to a prompted model.
+    source: src-arxiv-2611-34862
+    quote: Our systematic evaluation of 17 frontier VLMs across the major proprietary and
+      open-weight families
+as_used:
+  - protocol: Model-based 6D localization of unseen objects reported on the seven BOP-Classic-Core
+      datasets, the protocol of the challenges' Track 1.
+    split: BOP-Classic-Core test targets (BOP'19 subsets)
+    source: src-arxiv-2601-06883
+    quote: experiments on seven core datasets in the BOP challenge show that our method achieves
+      comparable results
+    note: An ICCV 2025 paper posted in January 2026 (its abstract page). Whether it submitted to the
+      server or scored the public test annotations locally is not stated in the abstract.
+
+lifecycle: active
+lifecycle_basis:
+  reason: Results are still produced. The default leaderboard (model-based 6D localization of unseen
+    objects on BOP-Classic-Core) lists 88 methods, the newest submitted on 2026-11-26, and a January
+    2026 paper reports on the seven core datasets.
+  source: src-bop-leaderboards
+  quote: 2026-11-24 SHARP-test RGB-D 0.757
+activity: leaderboard-live-no-round
+activity_note: The 2025 challenge's main deadline was 1 October 2025 and its awards were posted on
+  16 November 2025. The 2026 challenge runs on BOP-Refer (see lineage_note), whose workshop page
+  gives the opening as TBA and the final deadline as 27 November 2026; that round is not counted
+  here. The leaderboards were read on 2026-11-28.
+activity_basis:
+  reason: BOP runs yearly challenges, none of which is open on its pose tasks, and the standing
+    leaderboards keep taking outside submissions, the newest dated 2026-11-26; the 2019 page says
+    the submission form stays open to compare upcoming methods.
+  source: src-bop-challenge-2019
+  quote: the leaderboard is shared by all three editions and the submission form for this
+    leaderboard stays open to allow comparison with upcoming methods
+  newest_submission: 2026-11-26
+events:
+  - name: SIXD Challenge 2017, with the 3rd R6D workshop (ICCV 2017); its results are in the ECCV
+      2018 paper
+    kind: workshop-challenge-on-the-benchmark
+    source: src-bop-challenge-sixd-2017
+    quote: The challenge results are included in the ECCV 2018 paper.
+  - name: BOP Challenge 2019, winners announced at the 5th R6D workshop, ICCV 2019, Seoul
+    kind: workshop-challenge-on-the-benchmark
+    source: src-bop-challenge-2019
+    quote: The winners of the BOP Challenge 2019 have been announced at the R6D workshop at ICCV
+      2019!
+  - name: BOP Challenge 2022, winners announced at the R6D workshop, ECCV 2022
+    kind: workshop-challenge-on-the-benchmark
+    source: src-bop-home
+    quote: Winners of the BOP Challenge 2022 have been announced at the R6D workshop at ECCV 2022
+  - name: BOP Challenge 2023, winners announced at the R6D workshop, ICCV 2023
+    kind: workshop-challenge-on-the-benchmark
+    source: src-bop-home
+    quote: Winners of the BOP Challenge 2023 have been announced at the R6D workshop at ICCV 2023
+  - name: BOP Challenge 2024, presented at the 9th R6D workshop, ECCV 2024 (submissions to 29
+      November 2024)
+    kind: workshop-challenge-on-the-benchmark
+    source: src-bop-home
+    quote: We are hosting the 9th Workshop on Recovering 6D Object Pose at ECCV 2024.
+  - name: BOP Challenge 2025, early-bird results at a CVPR 2025 workshop and the main results at the
+      R6D workshop, ICCV 2025, Honolulu
+    kind: workshop-challenge-on-the-benchmark
+    source: src-bop-challenges
+    quote: 'Main deadline: October 1, 2025 (11:59PM UTC) - Results will be presented on Oct 19/20, 2025
+      at the ICCV Workshop on'
+  - name: 11th R6D workshop, ECCV 2026, Malmo, 8 September 2026, introducing the BOP Challenge 2026
+      on BOP-Refer
+    kind: workshop
+    source: src-cmp-sixd-workshop-2026
+    quote: Organized at ECCV 2026, September 8, Malmö, Sweden
+
+# --- Admissibility (04 S5; 00 S6 A5) ---------------------------------------------------------
+
+learned_entrant_evidence:
+  - system: CosyPose, the top method of the 2020 challenge
+    source: src-arxiv-2009-07378
+    observed_on: 2026-11-28
+    quote: Strong data augmentation was identified as a key component of the top-performing CosyPose
+      method
+  - system: Co-op, a 2024 method for model-based 6D localization of unseen objects
+    source: src-arxiv-2504-02812-v4
+    observed_on: 2026-11-28
+    quote: A more practical 2024 method for this task is Co-op [33], which takes only 0.8 s per
+      image
+evaluation_target: learned-system
+execution_mode: automated
+ground_truth_source: held-out-labels
+ground_truth_source_note: Ground-truth 6D poses (with boxes and masks derived from them) of the
+  object instances in the test images, for every annotated instance at least 10% visible. They are
+  private on the datasets with validation images (HB and ITODD among the core seven, BOP-H3 and
+  BOP-Industrial) and public for the other BOP-Classic test images, which the rules forbid using.
+reproducible_by_third_party: true
+reproducible_by_third_party_basis:
+  reason: Anyone can run a method on the released test images and submit to the open evaluation
+    system, whose scripts are public in the BOP toolkit; scores on datasets with public test
+    annotations can also be computed locally.
+  source: src-arxiv-2504-02812-v4
+  quote: Evaluation scripts used by the system are publicly available in the BOP toolkit.
+
+task:
+  exists: true
+  input:
+    - one test image (RGB-D, RGB or monochrome by dataset; several views in the BOP-Industrial
+      multi-view setup) with its camera parameters
+    - 6D localization, the identities and number of visible instances of each target object; 6D and
+      2D detection, nothing beyond the image
+    - model-based tasks, the objects' 3D mesh models; model-free tasks (2024 on), reference videos
+      of the objects for onboarding
+    - training images, real or physically based renderings, of the target objects (seen-object
+      tasks) or of other objects (unseen-object tasks)
+  output: A CSV file per dataset with a pose estimate (3x3 rotation, 3x1 translation) and a
+    confidence per object instance, with the run time per image; boxes or masks with confidences in
+    COCO JSON for the 2D tasks.
+  scoring: Per dataset, AR_D, the mean of the average recalls under VSD, MSSD and MSPD, for 6D
+    localization, or AP over MSSD and MSPD for 6D detection; the ranking value is the mean over a
+    group's datasets (AR_C on BOP-Classic-Core). Only the BOP'19 test subsets are evaluated, and a
+    method must use one set of hyper-parameters across all objects and datasets.
+  source: src-bop-challenge-2019
+  quote: The challenge is on the task of 6D localization of a varying number of instances of a
+    varying number of objects in a single RGB-D image (the ViVo task).
+
+# --- Data ------------------------------------------------------------------------------------
+
+data:
+  access: train-open-test-held-out
+  access_note: The datasets are downloadable without registration from the bop-benchmark
+    organisation on Hugging Face (since April 2024). Test images are released for every dataset, but
+    test annotations only where a dataset has no validation images, which covers five of the seven
+    core datasets (see review_checks); for HB, ITODD, BOP-H3 and BOP-Industrial they stay on the
+    server.
+  access_basis:
+    reason: The headline groups' test inputs and the training material are released, while the test
+      annotations of the datasets with validation images are held by the evaluation server.
+    source: src-arxiv-2504-02812-v4
+    quote: Private ground-truth annotations are only accessible by the BOP evaluation server.
+  refresh: versioned-releases
+  refresh_basis:
+    reason: The core datasets and their BOP'19 test subsets have been fixed since 2019 and ranked on
+      one shared leaderboard per task, while new dataset groups, tasks and training data arrived in
+      dated challenge announcements; a claim can name its group, task and test-target file.
+    source: src-bop-datasets
+    quote: 'BOP-Classic-Core: LM-O, T-LESS, ITODD, HB, YCB-V, IC-BIN, TUD-L (seven datasets used for BOP
+      challenges since 2019)'
+  data_provenance:
+    - real-world-instrument
+    - inherited-from-constituents
+    - synthetic-procedural
+  data_provenance_note: The test images are real captures by RGB-D and industrial sensors and AR/VR
+    headsets (real-world-instrument). Most datasets were made by other groups and re-collected in
+    the BOP format, some re-annotated (inherited-from-constituents); the maintainers made TUD-L and
+    TYO-L. The training images include physically based renderings from BlenderProc, annotated
+    automatically (synthetic-procedural). How the ground-truth poses of each dataset were annotated
+    is in each dataset's own paper, not read.
+  data_provenance_source: src-arxiv-1808-08319-v1
+  data_provenance_quote: We collected six publicly available datasets
+  contamination_risk: medium
+  contamination_risk_note: Test annotations of five core datasets are public, and the datasets have
+    been reported on since 2018 or earlier; the rules forbid training on any test pixel or
+    annotation and allow only the pose ranges, but nothing checks it. The private-annotation
+    datasets and the newer groups resist leakage better. Vision foundation models used by
+    unseen-object methods were trained on web-scale data that could include some of these images. No
+    source assesses it.
+  contamination_risk_source: src-arxiv-2504-02812-v4
+  contamination_risk_quote: Not a single pixel of test images may have been used for training and
+    onboarding
+  contamination_evidence: []
+  ceiling_anchor_type: theoretical-maximum
+  ceiling_anchor_type_note: AR and AP are bounded by 1 at a correct pose for every instance. No
+    source reports a human or annotation-noise ceiling. The 2024 report calls the classical
+    seen-object task saturating (see review_checks).
+  ceiling_anchor_type_source: src-bop-tasks
+  ceiling_anchor_type_quote: The fraction of annotated object instances for which a correct pose is
+    estimated is referred to as Recall.
+  dataset_licence: mixed, per dataset (CC-BY-4.0, CC-BY-SA-4.0, CC-BY-NC-4.0, CC-BY-NC-SA-4.0,
+    CC0-1.0, MIT)
+  dataset_licence_note: The datasets page gives each dataset's licence, from CC0 1.0 (HB) and MIT
+    (YCB-V) to CC BY-NC-SA 4.0 (ITODD, ITODD-MV, XYZ-IBD), and HOT3D a licence agreement of its own;
+    the maintainers' own TUD-L is CC BY-SA 4.0 and TYO-L CC BY-NC 4.0. Hugging Face's licence tags
+    for the bop-benchmark datasets match where set (read 2026-11-28, not a Source). Several datasets
+    restrict commercial use.
+  dataset_licence_source: src-bop-datasets
+  dataset_licence_quote: 'license: CC0 1.0 Universal'
+  size:
+    - count: 132
+      unit: objects in the seven core datasets, whose test images show 272K annotated instances (19K
+        used for evaluation)
+      subset: BOP-Classic-Core
+      source: src-arxiv-2504-02812-v4
+      quote: The seven datasets include test images showing 272K instances (19K used for the
+        evaluation) of 132 objects
+    - count: 93
+      unit: objects in three datasets, whose test images show 794K annotated instances (42K used for
+        evaluation)
+      subset: BOP-H3
+      source: src-arxiv-2504-02812-v4
+      quote: These three datasets include test images showing 794K instances (42K used for the
+        evaluation, which is 2 times more than in BOP-Classic-Core) of 93 unique objects.
+    - count: 89
+      unit: objects with texture-mapped 3D models, in eight datasets with about 62K test RGB-D
+        images
+      subset: the 2017 release (the ECCV 2018 paper)
+      source: src-arxiv-1808-08319-v1
+      quote: texture-mapped 3D models of 89 objects with a wide range of sizes, shapes and
+  size_note: No count for BOP-Industrial (three datasets) was read.
+
+# --- Governance ------------------------------------------------------------------------------
+
+governance:
+  maintainer: The BOP team, run from the Czech Technical University in Prague, which hosts the site
+    and evaluation server, with co-organisers from Heidelberg University, MVTec, ENPC, the Technical
+    University of Munich, NVIDIA, Google, Niantic, Intrinsic and Meta's Reality Labs
+  maintainer_basis:
+    reason: The site and its evaluation system are on CTU's servers (bop.felk.cvut.cz), the paper's
+      first affiliation is CTU in Prague, and the challenge pages list co-organisers from the other
+      universities and companies, changing a little by edition.
+    source: src-arxiv-1808-08319-v1
+    quote: CTU in Prague, 2TU Dresden, 3Heidelberg University
+  maintainer_type: academic-lab
+  maintainer_type_note: conference-workshop was considered, since the challenges run with the R6D
+    workshops and the organiser list changes by edition, but the datasets, evaluation system and
+    toolkit are held continuously by one team at CTU, and the leaderboards outlive each challenge.
+  submission_process:
+    - held-out-server
+  submission_process_note: Entrants create a method on the site (with a description of its training
+    data, onboarding and parameters) and upload per-dataset results; the server evaluates them, and
+    the entrants choose whether to make the scores public. Award candidates must give their full
+    names and the hardware used. Test annotations of some datasets are public, so local scoring is
+    possible there.
+  submission_process_source: src-bop-challenges
+  submission_process_quote: After the submitted results are evaluated (by the online evaluation
+    system), the authors can decide whether to make the scores visible to the public.
+  independence_flags:
+    - flag: prize-sponsored-by-industry
+      source: src-bop-home
+      quote: Reality Labs at Meta and Niantic donated $4000 in total for BOP Challenge 2022 award
+        money.
+    - flag: single-evaluator-private-test-set
+      source: src-arxiv-2504-02812-v4
+      quote: Private ground-truth annotations are only accessible by the BOP evaluation server.
+  independence_flags_note: Meta's Reality Labs and Niantic, which donated the 2022 award money, are
+    also among the organisers' affiliations. The evaluation server holds the private annotations
+    (HB, ITODD, BOP-H3, BOP-Industrial), while five core datasets' test annotations are public.
+    maintainer-competes-on-own-benchmark is not set; no source read ties a ranked method to an
+    organiser's lab by affiliation (see review_checks). The 2018 paper's funding is public research
+    grants.
+  independence_assessed: true
+  funding:
+    source: src-arxiv-1808-08319-v1
+    quote: This work was supported by CTU student grant SGS17/185/OHK3/3T/13
+  funding_note: The 2018 paper's acknowledgement, which also names a Czech technology agency
+    programme. The 2024 report says new GPUs were secured for the evaluation server, without saying
+    from whom.
+  known_limitation:
+    source: src-arxiv-2504-02812-v4
+    quote: the 2D detection stage is consequently the main bottleneck of existing pipelines for 6D
+      localization/detection of unseen objects
+  known_limitation_note: The 2024 report's reading of its results. VSD needs depth, so the RGB-only
+    BOP-H3 datasets (HOT3D, HANDAL) are scored on 6D detection by MSSD and MSPD only.
+
+# --- Execution -------------------------------------------------------------------------------
+
+execution:
+  reproducibility_tier: not-independently-reproducible
+  reproducibility_tier_basis:
+    reason: Scores on the datasets with private test annotations, which include two of the seven
+      core datasets and all of BOP-H3 and BOP-Industrial, come only from the maintainers' server, so
+      the headline AR_C cannot be recomputed by anyone else; per-dataset scores on the
+      public-annotation datasets can be.
+    source: src-arxiv-2504-02812-v4
+    quote: Ground-truth annotations are publicly available only for training and validation images,
+      and also for test images from BOP-Classic datasets that do not have validation images.
+  reproducibility_blockers:
+    - private-test-set
+  harness_availability: official-harness
+  harness: The BOP toolkit (bop_toolkit_lib), whose scripts the evaluation server runs
+    (eval_bop19_pose.py and eval_bop24_pose.py for poses, eval_bop22_coco.py for 2D detection and
+    segmentation), with renderers for the pose-error functions
+  harness_source: src-github-bop-toolkit-readme
+  harness_quote: A Python toolkit of the BOP benchmark for 6D object pose estimation
+  submission_channel:
+    source: src-arxiv-1808-08319-v1
+    quote: An online evaluation system at bop.felk.cvut.cz that allows for continuous submission of
+      new results and provides up-to-date leaderboards.
+  submission_channel_note: The submission form at bop.felk.cvut.cz/sub_upload/, behind a site
+    account; it was not used.
+  code_licence: MIT
+  code_licence_note: GitHub's licence metadata for the toolkit repository reports MIT (API, read
+    2026-11-28); the README states no licence and the licence file was not read. The repository sits
+    in a personal account.
+  runnable_via:
+    - custom
+  maintainer_rerun_policy: unstated
+
+comparability:
+  # Beyond the fallback profile: which dataset group, dataset and task a number is on (6D localization and 6D
+  # detection are scored differently, and seen- and unseen-object tasks are separate boards), what the method
+  # was trained on (real images, the provided PBR images or custom renders), and the eligibility conditions the
+  # boards display: RGB or RGB-D test input, single- or multi-view, and whether the default detections were used.
+  material_extra:
+    - subset_used
+    - training_data_policy
+    - eligibility_track
+aggregation_policy: official-aggregate
+aggregation_policy_note: Within a task and dataset group the ranking is the mean of the per-dataset
+  scores (AR_C over BOP-Classic-Core); no score spans the tasks or the groups.
+aggregation_policy_basis:
+  reason: The tasks page defines the overall accuracy on the core datasets as the average of the
+    per-dataset scores, and the awards require all seven.
+  source: src-bop-tasks
+  quote: The overall accuracy on the core datasets is measured by
+secondary_axes:
+  - latency
+secondary_axes_basis:
+  reason: The boards report the average time per image, and the challenges give a Best Fast Method
+    award for methods under one second per image.
+  source: src-bop-leaderboards
+  quote: The reported time is the average time to generate predictions for all objects in a single
+    image (averaged over the datasets).
+
+liveness:
+  repo_last_commit: 2026-06-19
+  leaderboard_last_updated: 2026-11-26
+  reproduction_script_present: true
+  last_checked: 2026-11-28
+
+homepage: https://bop.felk.cvut.cz/home/
+repository: https://github.com/thodan/bop_toolkit
+dataset_url: https://bop.felk.cvut.cz/datasets/
+leaderboard_url: https://bop.felk.cvut.cz/leaderboards/
+
+versions:
+  - version: '2017'
+    label: SIXD Challenge 2017 and the BOP paper (ECCV 2018)
+    version_kind: edition
+    released: 2018-08-24
+    changes: The first release. Eight datasets in one format (six existing ones, reduced and
+      re-annotated, and two new ones with varying lighting, TUD-L and TYO-L), 89 objects with 3D
+      models and about 62K test RGB-D images; the SiSo task (one instance of one object per test
+      target), scored by the recall of VSD; fifteen methods evaluated, point-pair-feature methods
+      first; and an online evaluation system open to continuous submissions. The SIXD Challenge 2017
+      results are in the paper.
+    breaking: true
+    superseded_by: '2019'
+    frozen: true
+    sources:
+      - src-arxiv-1808-08319
+      - src-arxiv-1808-08319-v1
+      - src-bop-challenge-sixd-2017
+  - version: '2019'
+    label: BOP Challenge 2019
+    version_kind: edition
+    released: 2019-07-26
+    changes: The ViVo task (any number of instances of any number of objects per image), the seven
+      core datasets (LM-O, T-LESS, TUD-L, IC-BIN, ITODD, HB, YCB-V) with BOP'19 test subsets, and AR
+      over VSD, MSSD and MSPD. Awards at ICCV 2019; submissions were re-evaluated in January 2020.
+      Its leaderboard is shared with 2020 and 2022.
+    breaking: true
+    supersedes_version: '2017'
+    superseded_by: '2020'
+    frozen: true
+    sources:
+      - src-bop-challenge-2019
+      - src-arxiv-2009-07378
+  - version: '2020'
+    label: BOP Challenge 2020
+    version_kind: track-set
+    changes: The 2019 task, datasets and methodology, with 350K photorealistic training images from
+      BlenderProc4BOP; 26 methods evaluated, CosyPose first. No source read dates its opening.
+    breaking: false
+    supersedes_version: '2019'
+    superseded_by: '2022'
+    frozen: true
+    sources:
+      - src-arxiv-2009-07378
+      - src-bop-challenge-2019
+  - version: '2022'
+    label: BOP Challenge 2022
+    version_kind: track-set
+    released: 2022-05-01
+    changes: The same pose task and leaderboard, with 2D detection and 2D segmentation tasks added,
+      scored by COCO's metrics; the best AR_C reached 83.7.
+    breaking: false
+    supersedes_version: '2020'
+    superseded_by: '2023'
+    frozen: true
+    sources:
+      - src-arxiv-2302-13075
+      - src-bop-home
+  - version: '2023'
+    label: BOP Challenge 2023
+    version_kind: track-set
+    released: 2023-06-07
+    changes: Unseen-object variants of the three tasks on the same datasets, with each new object
+      onboarded from its 3D model in at most five minutes on one GPU, beside the seen-object tasks.
+    breaking: false
+    supersedes_version: '2022'
+    superseded_by: '2024'
+    frozen: true
+    sources:
+      - src-arxiv-2403-09799
+      - src-bop-home
+  - version: '2024'
+    label: BOP Challenge 2024
+    version_kind: edition
+    released: 2024-05-29
+    changes: New BOP-H3 datasets (HOT3D, HOPEv2, HANDAL) from high-resolution sensors and AR/VR
+      headsets, model-free tasks onboarded from reference videos, and a 6D detection task scored by
+      AP over MSSD and MSPD; seven tracks, all on unseen objects, with submissions from 29 May to 29
+      November 2024.
+    breaking: true
+    supersedes_version: '2023'
+    superseded_by: '2025'
+    frozen: true
+    sources:
+      - src-arxiv-2504-02812
+      - src-arxiv-2504-02812-v4
+      - src-bop-home
+  - version: '2025'
+    label: BOP Challenge 2025
+    version_kind: edition
+    changes: New BOP-Industrial datasets (XYZ-IBD, ITODD-MV, IPD) for bin picking, with a multi-view
+      setup, and eleven tracks across the three groups, including seen-object 6D and 2D detection on
+      BOP-Industrial; main deadline 1 October 2025, awards posted on 16 November 2025. The sources
+      date its opening differently (see review_checks).
+    breaking: true
+    supersedes_version: '2024'
+    frozen: true
+    sources:
+      - src-bop-challenges
+      - src-bop-home
+      - src-cmp-sixd-workshop-2026
+versions_note: The core datasets and BOP'19 test subsets are unchanged since 2019, so AR_C on
+  model-based 6D localization of seen objects is comparable across 2019-2025 on one board; the
+  unseen-object (2023 on), 6D detection and model-free (2024 on) boards are separate. The 2017
+  release's SiSo task and recall are not comparable with later scores.
+
+subsets:
+  - id: bop#bop-classic
+    label: BOP-Classic (BOP-Classic-Core and BOP-Classic-Extra)
+    evidence:
+      - source: src-bop-datasets
+        quote: 'BOP-Classic-Core: LM-O, T-LESS, ITODD, HB, YCB-V, IC-BIN, TUD-L (seven datasets used for
+          BOP challenges since 2019)'
+      - source: src-arxiv-2504-02812-v4
+        quote: The seven datasets include test images showing 272K instances (19K used for the
+          evaluation) of 132 objects
+    notes: Twelve RGB-D or monochrome-D datasets of household and industrial objects with textured
+      3D models, real test images and real or PBR training images. The seven core datasets carry
+      every challenge's headline score (AR_C); the extra five (LM, HOPEv1, RU-APC, IC-MI, TYO-L) are
+      scored on their own.
+  - id: bop#bop-h3
+    label: BOP-H3 (HOT3D, HOPEv2, HANDAL), 2024 on
+    evidence:
+      - source: src-arxiv-2504-02812-v4
+        quote: These three datasets include test images showing 794K instances (42K used for the
+          evaluation, which is 2 times more than in BOP-Classic-Core) of 93 unique objects.
+    notes: Three datasets recorded with high-resolution sensors and AR/VR headsets, with 3D models
+      and onboarding videos, so both model-based and model-free tasks run on them; HOT3D is used as
+      HOT3D-Clips. Mostly RGB or monochrome, so 6D detection is scored without VSD.
+  - id: bop#bop-industrial
+    label: BOP-Industrial (XYZ-IBD, ITODD-MV, IPD), 2025 on
+    evidence:
+      - source: src-bop-challenges
+        quote: In 2025, we are introducing a new BOP-Industrial group of datasets that are
+          specifically focused on robotic bin picking.
+      - source: src-cmp-sixd-workshop-2026
+        quote: In 2025, we added the BOP-Industrial datasets for industrial robotics, where
+          multi-view clearly outperforms single-view.
+    notes: Three bin-picking datasets of untextured industrial objects from three companies'
+      sensors, with multi-view test images; single- and multi-view methods are labelled apart on the
+      boards.
+subsets_note: >
+  The subsets are the dataset groups the boards rank on. Within each group the tasks are separate boards:
+  model-based 6D localization, 6D detection, 2D detection and (2022-2023) 2D segmentation, each for seen
+  and for unseen objects, and model-free 6D and 2D detection on BOP-H3. They are not recorded as subsets.
+
+lineage:
+  role: root
+lineage_note: BOP-Refer (arXiv 2611.34862, posted 2026-11-25), from the same team, pairs images from
+  nine BOP datasets with referring expressions and scores 3D and 2D grounding boxes; the 2026
+  challenge runs on it. It is a different task with language in the loop, so it is left out of the
+  versions and gets no id here (see review_checks). BOP-Distrib (arXiv 2408.17297) and the PRENCH
+  protocol built from BOP datasets are other groups' work and were not read.
+
+tags:
+  - 6d-object-pose-estimation
+  - rgb-d
+  - object-detection
+  - unseen-objects
+  - model-free-onboarding
+  - synthetic-training-data
+  - iccv-eccv-workshop-challenge
+  - leaderboard
+
+# --- Curation --------------------------------------------------------------------------------
+
+curation:
+  added_by: agent (P1-S12 sweep follow-up)
+  added_on: 2026-11-28
+  last_verified: 2026-11-28
+  verification_status: ai-drafted-unverified
+  sources:
+    - src-arxiv-1808-08319-v1
+    - src-arxiv-1808-08319
+    - src-arxiv-2009-07378
+    - src-arxiv-2302-13075
+    - src-arxiv-2403-09799
+    - src-arxiv-2504-02812-v4
+    - src-arxiv-2504-02812
+    - src-bop-home
+    - src-bop-challenges
+    - src-bop-challenge-2019
+    - src-bop-challenge-sixd-2017
+    - src-bop-tasks
+    - src-bop-datasets
+    - src-bop-leaderboards
+    - src-cmp-sixd-workshop-2026
+    - src-github-bop-toolkit-readme
+    - src-arxiv-2611-34862
+    - src-arxiv-2601-06883
+  sources_note: >
+    The 2018 paper's and the 2024 report's PDFs (DOIs, not archived) read as text, with quotes only in
+    their extracts to keep the author blocks out; the abstract pages of those two and of the 2020, 2022
+    and 2023 reports (DOIs). bop.felk.cvut.cz and cmp.felk.cvut.cz serve no robots.txt (both 404); their
+    pages were read with scripts and styles stripped and are withheld from archiving, because they name
+    organisers, authors, cited authors or leaderboard submitters, except the SIXD 2017 page, which names
+    nobody. The toolkit README is pinned to commit cea62d6 (2026-06-19) in a personal account. The BOP-Refer
+    and MixRI abstract pages (DOIs) bear on lineage and current use. The 2020, 2022, 2023 and 2024 challenge
+    pages, the per-method pages and the 2025 awards were not read.
+  confidence: medium
+  review_checks:
+    - check: Identity. BOP-Refer, posted on 2026-11-25 by the same team and the benchmark of the
+        2026 challenge, is left out of the versions because it is a new, language-conditioned task
+        (3D and 2D grounding of referring expressions), which 04 S4 does not count as an edition. A
+        reviewer should decide whether it becomes its own entry (multimodal/visual-grounding, linked
+        by a same-maintainer variant edge from bop) and allocate its id; its data sit at
+        bop-benchmark/refer on Hugging Face.
+      field: lineage
+      source: src-arxiv-2611-34862
+      quote: We introduce BOP-Refer, the first benchmark for monocular 3D and 2D grounding of
+        everyday and industrial objects sourced from 9 diverse BOP datasets.
+    - check: The 2026 challenge's state is unclear. The workshop page (read 2026-11-28) gives the
+        opening as TBA and the final deadline as 27 November 2026, yesterday, and says BOP-Refer is
+        to be released soon, while the paper appeared on 25 November. Re-check the BOP challenges
+        page in December 2026 for a 2026 page and a deadline; if the 2026 round is folded into BOP
+        after all, activity may become accepting-submissions or results-pending.
+      field: activity
+      source: src-cmp-sixd-workshop-2026
+      quote: 'BOP Challenge 2026 opening: TBA BOP Challenge 2026 final submission deadline: November 27,
+        2026'
+    - check: domain.primary is vision/detection for want of an object pose leaf (tag-gap logged,
+        proposing vision/object-pose-estimation; COCO's open record proposes vision/pose-estimation
+        for human keypoints, and one leaf could take both). vision/3d-reconstruction was the other
+        candidate, if the 6D pose is read as recovered geometry.
+      field: domain
+      source: src-arxiv-1808-08319-v1
+      quote: The goal is to estimate the 6D pose of one of the instances of object o visible in
+        image I.
+    - check: The editions and track sets are this draft's call. 2020 (new PBR training images), 2022
+        (new 2D tasks) and 2023 (unseen-object tasks) are filed as track sets because the test sets
+        and the seen-object board did not change; 2024 and 2025, which added dataset groups, as
+        editions. 2023's unseen-object protocol could be argued an edition.
+      field: versions
+      source: src-bop-challenge-2019
+      quote: the leaderboard is shared by all three editions and the submission form for this
+        leaderboard stays open to allow comparison with upcoming methods
+    - check: The 2025 challenge's opening date disagrees between pages. The home page's news says it
+        opened on 13 January 2025, the challenge page's dates say it opened on 1 February and its
+        news says it was announced on 7 March; versions[2025].released is left empty.
+      field: versions
+      source: src-bop-challenges
+      quote: 'Challenge Start: Feb 1, 2025 (11:59PM UTC) - BOP Challenge 2025 opened.'
+    - check: data.access train-open-test-held-out rests on the private annotations of HB, ITODD,
+        BOP-H3 and BOP-Industrial. For LM-O, T-LESS, TUD-L, IC-BIN and YCB-V the test annotations
+        are public, so for those datasets fully-open would be accurate and contamination is easier.
+      field: data.access
+      source: src-arxiv-2504-02812-v4
+      quote: Ground-truth annotations are publicly available only for training and validation
+        images, and also for test images from BOP-Classic datasets that do not have validation
+        images.
+    - check: Independence. The organisers' affiliations include companies (NVIDIA, Google, Meta,
+        Intrinsic, MVTec, Niantic) whose groups also publish pose-estimation methods, but no source
+        read ties a ranked method to an organiser's lab by affiliation, so
+        maintainer-competes-on-own-benchmark is not set; the per-method pages, which list authors,
+        were not read.
+      field: governance.independence_flags
+    - check: lifecycle is active. The 2024 report says the classical seen-object task had been
+        saturating by 2023, which moved the challenges to unseen objects; the seen-object board
+        alone may be near saturation, which the family's lifecycle does not show.
+      field: lifecycle
+      source: src-arxiv-2504-02812-v4
+      quote: In 2023, as the accuracy in this classical task had been saturating
+    - check: capability is perception only. distribution-shift-generalization was weighed for the
+        unseen-object and model-free tasks, scored apart from the seen-object ones; a reviewer may
+        read the held-out objects as shifted inputs rather than a changed task.
+      field: capability
+      source: src-arxiv-2403-09799
+      quote: methods were required to learn new objects during a short onboarding stage (max 5
+        minutes, 1 GPU) from provided 3D object models
+    - check: The leaderboard row count (88 methods on the default board) and the newest date
+        (2026-11-26) are from the page as read on 2026-11-28; the sweep counted 87 on 2026-11-16.
+        The page's latest submissions list names the submitting accounts and was kept out of the
+        extract.
+      field: lifecycle
+      source: src-bop-leaderboards
+      quote: For each method, the date of the latest considered submission is reported.

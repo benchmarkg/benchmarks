@@ -1,0 +1,711 @@
+# data/benchmarks/vision/scannetpp.yaml
+#
+# P1-S12 sweep follow-up: a new entry from the 2026-11-16 vision sweep's new-candidate finding.
+# Filled from the ScanNet++ paper, arXiv 2308.11417, through the existing extract of its v1 PDF (the only version;
+# ICCV 2023), its abstract page and its CVF open-access PDF; the ScanNet++ site's home page, changelog, data
+# documentation, submission policy and instructions, its four leaderboards (DSLR and iPhone novel view synthesis,
+# 3D semantic and 3D instance segmentation) and its CVPR 2024, 2025 and 2026 workshop challenge pages (scripts and
+# styles stripped); the ScanNet++ Terms of Use (read, not signed; no account made or application filed); the
+# toolkit's README at commit 21ba1dc; and two 2026 papers that report on ScanNet++, the v2 PDF of Volt (arXiv
+# 2604.19609) and the v1 PDF of GradSplat (arXiv 2610.38951), through their existing extracts. Every quote below is
+# checked by the quote-substring validator against those Sources' committed extracts.
+#
+# The entry is ScanNet++ and its benchmark server. The four boards are subsets (the DSLR board with its fisheye and
+# undistorted tracks as children), the dataset releases v1 and v2 are versions, and the CVPR workshop challenges that
+# ranked the boards are events. ScanNet++ is a separate benchmark from the 2017 ScanNet (scannet), as that entry's
+# identity check found: new captures, its own paper, server and hidden test sets, and tasks ScanNet does not have.
+
+id: scannetpp
+name: ScanNet++
+aliases:
+  - ScanNet++ Benchmark
+  - ScanNetPP
+tagline: Laser-scanned rooms with DSLR and iPhone captures, for novel view synthesis and 3D semantic
+  and instance labels.
+description: >
+  A dataset of indoor scenes, each captured with a Faro laser scanner at sub-millimetre resolution, a
+  DSLR camera at 33 megapixels and an iPhone RGB-D stream, registered together, with the laser-scan meshes
+  annotated with long-tail, multilabel semantics and instances (ICCV 2023, Technical University of Munich).
+  Its benchmark server scores hidden test sets on four boards. Novel view synthesis on DSLR images renders
+  held-out DSLR views of 50 test scenes (or a 12-scene small set) whose test poses lie outside the training
+  trajectory, in a fisheye and an undistorted track; novel view synthesis on iPhone images, added in October
+  2025, trains on the commodity iPhone capture of 12 scenes and tests against DSLR images, after colour
+  correction. Both are scored by PSNR, SSIM and LPIPS averaged over all test images. 3D semantic segmentation
+  labels every vertex of 50 test meshes with the top 100 classes, scored by Top-1 and Top-3 IoU against
+  multilabel ground truth, and 3D instance segmentation scores vertex masks by AP over IoU thresholds.
+  Version 1 (November 2023) had 380 scenes; version 2 (December 2024) has 1,006, with the test splits
+  kept and their annotations and poses improved, and the boards show the two versions apart. Access needs
+  an account, an approved application and terms of use signed by hand, and a user may submit four times
+  per task. The maintainers run the boards as a CVPR workshop challenge each year since 2024.
+self_description:
+  source: src-arxiv-2308-11417-v1
+  quote: ScanNet++ enables a new real-world benchmark for novel view synthesis, both from
+    high-quality RGB capture
+external_ids:
+  arxiv: '2308.11417'
+paper:
+  title: 'ScanNet++: A High-Fidelity Dataset of 3D Indoor Scenes'
+  arxiv: '2308.11417'
+  doi: 10.48550/arXiv.2308.11417
+  version_read: v1
+  source: src-arxiv-2308-11417-v1
+released: 2023-08-22
+released_note: The paper's arXiv version, the only one. The dataset's version 1 and the NVS and
+  semantic benchmarks were released on 2023-11-23 (see versions).
+released_source: src-arxiv-2308-11417
+released_quote: Submitted on 22 Aug 2023
+release_venue: ICCV 2023
+release_venue_source: src-arxiv-2308-11417
+release_venue_quote: 'Comments: ICCV 2023.'
+
+# --- Taxonomy --------------------------------------------------------------------------------
+
+domain:
+  primary: vision/novel-view-synthesis
+  secondary:
+    - vision/segmentation
+    - vision/detection
+domain_basis:
+  reason: The paper leads with novel view synthesis, two of the four boards (DSLR, in two tracks,
+    and iPhone) render unobserved views scored against held-out DSLR photographs, which is the
+    leaf's definition, and Stage 3 read the majority of boards the same way (ADR-0016, applied by
+    ADR-0020). The semantic board labels every vertex of the laser-scan mesh and the instance board
+    detects and masks instances, scored by IoU and AP; vision/segmentation and vision/detection are
+    defined on images, and ADR-0020 keeps them for 3D scene labelling with a note, as for scannet
+    (the gap is taxonomy/_failures/2026-11-28-scannetpp-001). No language enters any board.
+  source: src-arxiv-2308-11417-v1
+  quote: ScanNet++ enables a new real-world benchmark for novel view synthesis, both from
+    high-quality RGB capture
+domain_considered_and_rejected:
+  - term: vision/3d-reconstruction
+    reason: The laser scans and meshes are ground truth or inputs; no board scores recovered
+      geometry, and the leaf's own distinction sends a score on a rendered image to
+      novel-view-synthesis (Stage 3's scannet-001).
+  - term: vision/image-restoration-enhancement
+    reason: The iPhone track trains on blurred, lower-quality commodity frames and is scored against
+      DSLR images, but its output is an unobserved viewpoint, not a recovered copy of a degraded
+      input.
+    source: src-scannetpp-benchmark-nvs-iphone
+    quote: To evaluate, we use high-quality DSLR images as our test frames, and they are undistorted
+      with the iPhone intrinsic parameters.
+  - term: vision/driving-perception-3d
+    reason: The scenes are indoor rooms captured with a stationary laser scanner and handheld
+      cameras, not road scenes from a vehicle.
+capability:
+  - generation-fidelity
+  - perception
+capability_basis:
+  generation-fidelity:
+    reason: The view-synthesis boards compare each rendered image with the held-out photograph by
+      PSNR, SSIM and LPIPS, a produced image scored by its similarity to a reference.
+    source: src-scannetpp-benchmark-nvs
+    quote: We evaluate the similarity beween the ground truth and generated RGB images.
+  perception:
+    reason: The semantic and instance boards score labels and masks recovered from the captured
+      scene against the annotators' labels, as capabilities.yaml's own scannetpp example reads them.
+    source: src-scannetpp-benchmark-semseg
+    quote: This task involves predicting a semantic labeling of a 3D scan mesh which is obtained
+      from the laser scanner point cloud.
+capability_considered_and_rejected:
+  - term: spatial-reasoning
+    reason: Thoroughly spatial, but the score is rendering fidelity and segmentation quality, which
+      capabilities.yaml's own near miss for scannetpp sends to perception.
+  - term: distribution-shift-generalization
+    reason: The DSLR test poses lie off the training trajectory and the iPhone track tests commodity
+      captures against DSLR images, but these are the task's conditions, scored on one test set
+      each, not a shifted condition scored apart.
+    source: src-cvf-scannetpp-pdf
+    quote: while test poses (red) are outside this trajectory at varying heights and angles
+
+evaluation_method:
+  - domain-metric
+  - model-derived-metric
+evaluation_method_note: PSNR and SSIM (view synthesis), IoU (semantics) and AP (instances) are
+  tagged domain-metric, as for NTIRE, DL3DV and Stage 3's record of this benchmark. LPIPS is
+  computed by a pretrained network (model-derived-metric); the sources do not name its backbone or
+  version. The iPhone board reports each metric raw and after an optimal-transport colour
+  correction. The metrics are reported side by side and not combined.
+evaluation_method_basis:
+  reason: Each view-synthesis board reports the mean of each metric over all test images of all test
+    scenes.
+  source: src-scannetpp-benchmark-nvs
+  quote: the numbers reported in the table are the average over all the images across all the scenes
+evaluation_method_considered_and_rejected:
+  - term: composite
+    reason: Three image metrics are reported, but never folded into one number.
+  - term: statistical-fit
+    reason: PSNR is a log transform of mean squared error and could be read as a general statistic;
+      it is kept as domain-metric for consistency with NTIRE and DL3DV.
+designed_for_subjects:
+  - task-specific-supervised-model
+designed_for_subjects_basis:
+  reason: The view-synthesis entrants are per-scene fitting procedures (NeRF variants, Gaussian
+    splatting) refitted on each scene's training images, which the term's refitted-procedure clause
+    covers, and the semantic and instance entrants are 3D networks trained on the training split, as
+    Stage 3 read them (scannet-003).
+  source: src-github-scannetpp-readme
+  quote: This table presents the **Top-1 IoU** and **Top-3 IoU** results for different models on
+    validation and test sets.
+designed_for_subjects_considered_and_rejected:
+  - term: generative-media-model
+    reason: The view-synthesis methods output images, but they are fitted to reproduce a reference
+      photograph, which the term's exclusion sends to task-specific-supervised-model.
+  - term: classical-algorithm
+    reason: Every listed view-synthesis method optimises its parameters per scene, Plenoxels
+      included, and the 3D entrants are learned networks.
+as_used:
+  - protocol: Feed-forward sparse-view synthesis on the validation scenes. A model trained on other
+      data (RealEstate10K) renders three target views from six input views per scene, scored by
+      PSNR, SSIM and LPIPS, with no submission to the server.
+    split: validation
+    source: src-arxiv-2610-38951-v1
+    quote: On ScanNet++ [51] it is measured on the validation set, with six input views and three
+      target views per scene.
+    note: GradSplat (October 2026). The designed protocol fits each test scene on its dense DSLR
+      capture and scores the held-out views on the server.
+
+lifecycle: active
+lifecycle_basis:
+  reason: Results are still produced against the hidden test sets. Volt, a 2026 paper, reports new
+    best test-set semantic scores on ScanNet++ beside ScanNet and ScanNet200, the CVPR 2026
+    challenge presented winners in June 2026, and the iPhone board was added in October 2025.
+  source: src-arxiv-2604-19609-v2
+  quote: with test-set scores of 80.5 mIoU on ScanNet, 41.6 mIoU on ScanNet200, and 49.5 mIoU on
+    ScanNet++.
+activity: leaderboard-live-no-round
+activity_note: The CVPR 2026 round asked for results before May 22, and its winners spoke at the
+  workshop on 2026-06-03. No 2027 round is announced (/scannetpp/cvpr2027 returned 404 on
+  2026-11-28). The boards show no submission dates, so the newest entry could not be dated from
+  them. Re-check the site in March 2027.
+activity_basis:
+  reason: The benchmark runs a yearly CVPR workshop challenge, none is open, and the standing server
+    keeps its submission policy and public leaderboards.
+  source: src-scannetpp-benchmark-docs
+  quote: It may take upto 24 hours after a valid submission for the results to appear on the public
+    leaderboard.
+events:
+  - name: ScanNet++ Novel View Synthesis and 3D Semantic Understanding Challenge, CVPR 2024 workshop
+      (Seattle, 18 June 2024)
+    kind: workshop-challenge-on-the-benchmark    # the server's boards, ranked for a workshop
+    source: src-scannetpp-cvpr2024
+    quote: ScanNet++ Novel View Synthesis and 3D Semantic Understanding Challenge CVPR 2024
+      Workshop, Seattle, USA June 18, 2024
+  - name: ScanNet++ Novel View Synthesis and 3D Semantic Understanding Challenge, CVPR 2025 workshop
+      (Nashville, 12 June 2025), the first round on v2
+    kind: workshop-challenge-on-the-benchmark
+    source: src-scannetpp-cvpr2025
+    quote: ScanNet++ Novel View Synthesis and 3D Semantic Understanding Challenge CVPR 2025
+      Workshop, Nashville TN June 12
+  - name: ScanNet++ Novel View Synthesis and 3D Semantic Understanding Challenge, CVPR 2026 workshop
+      (Denver, 3 June 2026), with the iPhone board
+    kind: workshop-challenge-on-the-benchmark
+    source: src-scannetpp-cvpr2026
+    quote: submit your result before May 22 to be considered for the challenge
+
+# --- Admissibility (04 S5; 00 S6 A5) ---------------------------------------------------------
+
+learned_entrant_evidence:
+  - system: Zip-NeRF
+    source: src-scannetpp-benchmark-nvs
+    observed_on: 2026-11-28
+    quote: Zip-NeRF 25.041 0.880 0.325
+    note: A per-scene radiance field, on the DSLR board's full v2 test set (PSNR, SSIM, LPIPS).
+  - system: Volt
+    source: src-arxiv-2604-19609-v2
+    observed_on: 2026-11-28
+    quote: with test-set scores of 80.5 mIoU on ScanNet, 41.6 mIoU on ScanNet200, and 49.5 mIoU on
+      ScanNet++.
+  - system: DVSM-480p
+    source: src-scannetpp-benchmark-nvs-iphone
+    observed_on: 2026-11-28
+    quote: DVSM-480p 19.150 0.870 0.321 22.716 0.879 0.275
+    note: A decoder-only view synthesis model, first on the iPhone board.
+evaluation_target: learned-system
+execution_mode: automated
+ground_truth_source: held-out-labels
+ground_truth_source_note: For view synthesis, the DSLR photographs at the test poses, which are not
+  released (the test scenes ship without meshes or iPhone depth); for the 3D boards, the annotators'
+  multilabel semantics and instances on the test meshes, withheld while the test scans are released.
+reproducible_by_third_party: true
+reproducible_by_third_party_basis:
+  reason: The toolkit's evaluation scripts are the ones the server runs, so an approved user can
+    score the validation split locally and submit test results; only the maintainers can score the
+    test sets.
+  source: src-github-scannetpp-readme
+  quote: The evaluation script here is the same that runs on the benchmark server.
+
+task:
+  exists: true
+  input:
+    - for DSLR view synthesis, a scene's DSLR training images (fisheye, or undistorted) with COLMAP
+      poses, and the poses of the test views
+    - for iPhone view synthesis, the scene's iPhone RGB-D video with poses for a subset of frames,
+      depth, ARKit poses and IMU data, and the test poses
+    - for the 3D tasks, the scene's laser-scan mesh with its DSLR and iPhone captures
+  output: Rendered images at the test poses (view synthesis); a label per mesh vertex, or three, out
+    of the top 100 classes (semantics); vertex masks with a class and a confidence (instances).
+  scoring: PSNR, SSIM and LPIPS against the held-out DSLR images at 1752 by 1168 (DSLR) or 1920 by
+    1440 (iPhone, raw and colour-corrected), averaged over all test images, with anonymised pixels
+    excluded; Top-1 and Top-3 IoU per vertex of the decimated mesh against multilabel ground truth;
+    AP25, AP50 and AP over countable classes.
+  tests_hidden_from_system: true
+  source: src-scannetpp-benchmark-docs
+  quote: Benchmark results are evaluated on the hidden test sets, which are not publicly available.
+
+# --- Data ------------------------------------------------------------------------------------
+
+data:
+  access: train-open-test-held-out
+  access_note: The gate on the released data is heavy. A user creates an account and an application,
+    and once it is approved receives a personal download token; the terms of use, signed by hand by
+    the requester and a PI or supervisor, limit use to non-commercial research and education and
+    forbid sharing. Under the access precedence (ADR-0020) the withheld test images and labels
+    decide, with gated-registration and credentialed-dua the near misses (scannet-004).
+  access_basis:
+    reason: Training and validation data come with images and labels, the NVS test scenes ship
+      without their test photographs or 3D data, and the semantic test labels are withheld; test
+      scores come only from the server.
+    source: src-scannetpp-documentation
+    quote: To ensure fair comparison, the scenes in nvs_test split do not contain 3D information
+      like meshes and iphone depth maps.
+  refresh: versioned-releases
+  refresh_basis:
+    reason: The content changed in dated releases. v1 (2023-11-23) released 380 scenes with the NVS
+      and semantic benchmarks; v2 (2024-12-20) added over 600 training scenes, improved poses and
+      annotations across all splits and added the NVS small set; the iPhone NVS board followed on
+      2025-10-13. The boards score v2 and keep v1's results apart.
+    source: src-scannetpp-changelog
+    quote: The benchmark is currently evaluated on the v2 version of the dataset.
+  data_provenance:
+    - real-world-instrument
+  data_provenance_note: Every scene was captured with a Faro laser scanner, a DSLR and an iPhone.
+    The semantic labels were given in a 3D web interface with free-text labels, about an hour per
+    scene; the sources do not say who the annotators were, so no authorship term is tagged.
+  data_provenance_source: src-cvf-scannetpp-pdf
+  data_provenance_quote: each scene captured by a Faro Focus Premium laser scanner at sub-millimeter
+    resolution
+  contamination_risk: low
+  contamination_risk_note: The view-synthesis targets, DSLR photographs at the test poses, are never
+    released, and the test scenes ship without meshes or depth; entrants get four submissions per
+    task at least 24 hours apart, and the data sits behind an approval gate. The 3D boards' test
+    scans are released without labels, which the scannet entry reads as medium for its own (see
+    review_checks). No source assesses contamination.
+  contamination_risk_source: src-scannetpp-benchmark-docs
+  contamination_risk_quote: The hidden test sets (and hence the submission system) must not be used
+    for ablation studies.
+  contamination_evidence: []
+  ceiling_anchor_type: none-known
+  ceiling_anchor_type_note: The view-synthesis boards rank by PSNR, which has no finite top
+    (ADR-0020 names this benchmark as the case); SSIM tops out at 1, LPIPS at 0 and IoU and AP at 1,
+    and no source reports a human or measured ceiling.
+  dataset_licence: ScanNet++ Terms of Use (non-commercial research and educational use only)
+  dataset_licence_source: src-scannetpp-terms-of-use
+  dataset_licence_quote: Researcher shall use the Database only for non-commercial research and
+    educational purposes.
+  size:
+    - count: 50
+      unit: test scenes for DSLR view synthesis (the full set; a 12-scene small set is a subset)
+      subset: NVS test set (v2)
+      source: src-scannetpp-benchmark-docs
+      quote: The complete testing set for NVS consists of 50 scenes (full set).
+    - count: 50
+      unit: test scenes for the semantic and instance tasks
+      subset: semantic test set (v2)
+      source: src-scannetpp-documentation
+      quote: 'sem_test.txt: Test set for semantic tasks with 50 scenes'
+    - count: 12
+      unit: test scenes for iPhone view synthesis
+      subset: iPhone NVS test set
+      source: src-scannetpp-documentation
+      quote: 'nvs_test_iphone.txt: Test set for NVS with iPhone data with 12 scenes (no scan data)'
+    - count: 1006
+      unit: scenes
+      subset: v2 release
+      source: src-scannetpp-documentation
+      quote: The ScanNet++ dataset currently consists of 1006 scenes.
+    - count: 856
+      unit: training scenes for the NVS and semantic tasks (50 more for validation)
+      subset: v2 release
+      source: src-scannetpp-documentation
+      quote: 'nvs_sem_train.txt: Training set for NVS and semantic tasks with 856 scenes'
+    - count: 380
+      unit: scenes
+      subset: v1 release
+      source: src-scannetpp-changelog
+      quote: Statistic v1 v2 Scenes 380 1006
+    - count: 460
+      unit: scenes (360 training, 50 validation, 50 test)
+      subset: the paper's dataset
+      source: src-cvf-scannetpp-pdf
+      quote: For evaluation, we split the dataset into 360, 50 and 50 training, validation and test
+        scenes respectively following the same scene type distribution.
+  submission_limit:
+    max_submissions: 4
+    period_days: 0
+    per: user, per task, in all, at least 24 hours apart
+    source: src-scannetpp-benchmark-docs
+
+# --- Governance ------------------------------------------------------------------------------
+
+governance:
+  maintainer: The ScanNet++ authors at the Technical University of Munich
+  maintainer_basis:
+    reason: The terms of use grant access to the database at the Technical University of Munich, the
+      site runs on a TUM host, and all four paper authors list TUM; the repository sits in the
+      scannetpp organisation account. The 2024 to 2026 challenge pages add a co-organiser from Meta,
+      and the 2025 page one from World Labs.
+    source: src-scannetpp-terms-of-use
+    quote: receive permission to use the ScanNet++ database (the "Database") at the Technical
+      University of Munich.
+  maintainer_type: academic-lab
+  maintainer_type_note: conference-workshop was considered for the CVPR challenges (2024 to 2026),
+    but the benchmark is a standing server held by the dataset's authors at TUM, who also organise
+    the workshops.
+  submission_process:
+    - held-out-server
+  submission_process_note: Registered users upload a zip of rendered images, per-vertex labels or
+    instance masks per test scene; the server scores them against the hidden test sets and posts the
+    result within 24 hours. Four submissions per task, at least 24 hours apart; failed submissions
+    count, and multiple accounts are banned.
+  submission_process_source: src-scannetpp-benchmark-docs
+  submission_process_quote: A user may create upto 4 submissions for each task.
+  independence_flags:
+    - flag: single-evaluator-private-test-set
+      source: src-arxiv-2308-11417-v1
+      quote: Following ScanNet [9], labels of the test set will remain hidden.
+  independence_flags_note: >
+    The maintainers hold the test images and labels and their server scores every entry. The paper's funding
+    (the Bavarian State Ministry of Science and the Arts, DFG grants and an ERC Starting Grant) comes
+    from no evaluated party. Industry entrants are ranked (the DSLR board lists Horizon Robotics' GLS
+    rows), and the 2024 to 2026 challenge organisers include a Meta researcher (with a World Labs one
+    in 2025); no ranked row shows a Meta or World Labs affiliation, and the boards name methods' authors
+    rather than their affiliations, so maintainer-competes-on-own-benchmark is not set (review_checks).
+  independence_assessed: true
+  funding:
+    source: src-cvf-scannetpp-pdf
+    quote: This work was supported by the Bavarian State Ministry of Science and the Arts
+
+# --- Execution -------------------------------------------------------------------------------
+
+execution:
+  reproducibility_tier: not-independently-reproducible
+  reproducibility_tier_basis:
+    reason: The headline scores are test-set results, which only the maintainers' server can
+      produce; validation scores can be computed with the released scripts once the data has been
+      granted.
+    source: src-scannetpp-benchmark-docs
+    quote: Benchmark results are evaluated on the hidden test sets, which are not publicly
+      available.
+  reproducibility_blockers:
+    - private-test-set
+  reproducibility_blockers_note: The data needs an approved application and hand-signed
+    non-commercial terms, which slows reproduction without forbidding it, so licence-restriction is
+    not tagged (as for scannet).
+  harness_availability: official-harness
+  harness: The scannetpp toolkit's evaluation scripts (eval.nvs for view synthesis, and the semantic
+    and instance evaluation), the same the server runs
+  harness_source: src-github-scannetpp-readme
+  harness_quote: The evaluation script here is the same that runs on the benchmark server.
+  submission_channel:
+    source: src-scannetpp-benchmark-docs
+    quote: The .zip file should be uploaded to the submission system.
+  submission_channel_note: The submission system at scannetpp.mlsg.cit.tum.de/scannetpp, reached
+    through a registered account.
+  code_licence: null
+  code_licence_note: The repository has no licence file and GitHub's licence metadata for
+    scannetpp/scannetpp is null (read 2026-11-28); not a quoted Source.
+  runnable_via:
+    - custom
+  maintainer_rerun_policy: unstated
+
+comparability:
+  # The (domain-metric, task-specific-supervised-model) pair resolves to the trained-model profile (subset_used,
+  # training_data_policy): which board, track and test set (DSLR fisheye or undistorted, small or full set, the
+  # iPhone board, raw or colour-corrected; the boards keep v1 and v2 results apart), and what a 3D network was
+  # trained on (ScanNet++ alone or several datasets, as Volt and Sonata do).
+  material_extra: []
+aggregation_policy: none-by-design
+aggregation_policy_note: Each board ranks on its own metric (PSNR on the view-synthesis boards, mean
+  IoU and AP on the 3D boards), and no score combines them; the workshop names winners per task.
+
+liveness:
+  repo_last_commit: 2026-07-10
+  reproduction_script_present: true
+  last_checked: 2026-11-28
+
+homepage: https://scannetpp.mlsg.cit.tum.de/scannetpp/
+repository: https://github.com/scannetpp/scannetpp
+leaderboard_url: https://scannetpp.mlsg.cit.tum.de/scannetpp/benchmark/nvs
+
+versions:
+  - version: v1
+    label: ScanNet++ v1, with the NVS and semantic benchmarks
+    version_kind: edition
+    released: 2023-11-23
+    changes: 380 scenes released with the NVS and semantic benchmarks and their nvs_test and
+      sem_test scenes.
+    breaking: true
+    superseded_by: v2
+    frozen: true
+    sources:
+      - src-scannetpp-changelog
+      - src-scannetpp-home
+  - version: v2
+    label: ScanNet++ v2, 1,006 scenes
+    version_kind: revision
+    released: 2024-12-20
+    changes: Over 600 new scenes, all added to the training set; the validation and test splits are
+      kept, with improved annotations, poses and anonymisation across all splits, and a 12-scene NVS
+      small set; the full NVS test set is unchanged. The boards score v2 and show v1 results apart.
+    breaking: true
+    supersedes_version: v1
+    frozen: true
+    sources:
+      - src-scannetpp-changelog
+  - version: 2025-10-iphone-nvs
+    label: The iPhone novel view synthesis board
+    version_kind: track-set
+    released: 2025-10-13
+    items: 12
+    changes: Adds the iPhone NVS benchmark, training on commodity iPhone captures of 12 new test
+      scenes and testing against their DSLR images; the v2 boards are unchanged.
+    breaking: false
+    frozen: true
+    sources:
+      - src-scannetpp-changelog
+      - src-scannetpp-benchmark-nvs-iphone
+
+subsets:
+  - id: scannetpp#nvs-dslr
+    label: Novel View Synthesis (DSLR)
+    scored_separately: true
+    capability_override:
+      - generation-fidelity
+    evidence:
+      - source: src-scannetpp-benchmark-nvs
+        quote: Our evaluation metrics are peak signal-to-noise ratio (PSNR), structural similarity
+          index measure (SSIM), and learned perceptual image patch similarity (LPIPS).
+      - source: src-scannetpp-benchmark-nvs
+        quote: The small set is identical across versions v1 and v2 of the dataset.
+    notes: Rendered DSLR views at 1752 by 1168 for the 50-scene full set or the 12-scene small set
+      (a full-set submission is scored on both), in two tracks.
+  - id: scannetpp#nvs-dslr-fisheye
+    label: Novel View Synthesis (DSLR), fisheye track
+    parent: scannetpp#nvs-dslr
+    scored_separately: true
+    capability_override:
+      - generation-fidelity
+    evidence:
+      - source: src-scannetpp-benchmark-docs
+        quote: 'The NVS benchmark has 2 tracks: fisheye and undistorted.'
+    notes: The original fisheye DSLR images are the ground truth, rendered with the fisheye
+      intrinsics.
+  - id: scannetpp#nvs-dslr-undistorted
+    label: Novel View Synthesis (DSLR), undistorted track
+    parent: scannetpp#nvs-dslr
+    scored_separately: true
+    capability_override:
+      - generation-fidelity
+    evidence:
+      - source: src-scannetpp-benchmark-docs
+        quote: 'The NVS benchmark has 2 tracks: fisheye and undistorted.'
+    notes: Undistorted pinhole DSLR images are the ground truth, at the same poses.
+  - id: scannetpp#nvs-iphone
+    label: Novel View Synthesis (iPhone)
+    items: 12
+    scored_separately: true
+    capability_override:
+      - generation-fidelity
+    evidence:
+      - source: src-scannetpp-benchmark-nvs-iphone
+        quote: The iPhone NVS test set consists of 12 scenes.
+      - source: src-scannetpp-benchmark-nvs-iphone
+        quote: Due to inconsistent lighting conditions, a color-correction process based on optimal
+          transport will be applied to the rendered images.
+    notes: Trained on the iPhone capture and scored against undistorted DSLR test images at 1920 by
+      1440, raw and after colour correction; added on 2025-10-13.
+  - id: scannetpp#semantic-segmentation-3d
+    label: 3D Semantic Segmentation
+    scored_separately: true
+    domain_override:
+      primary: vision/segmentation
+    capability_override:
+      - perception
+    evidence:
+      - source: src-scannetpp-benchmark-semseg
+        quote: The mesh surface is manually annotated with long-tail labels, of which we pick the
+          top 100 classes.
+      - source: src-scannetpp-benchmark-semseg
+        quote: Hence, we evaluate the Top-1 and Top-3 performance of methods.
+    notes: A label (or three) per vertex of the 5%-decimated mesh over the top 100 classes, ranked
+      by mean IoU; a top-3 prediction is correct only if it holds every label of a multilabelled
+      vertex.
+  - id: scannetpp#instance-segmentation-3d
+    label: 3D Instance Segmentation
+    scored_separately: true
+    domain_override:
+      primary: vision/detection
+      secondary:
+        - vision/segmentation
+    capability_override:
+      - perception
+    evidence:
+      - source: src-scannetpp-benchmark-insseg
+        quote: We report the mean average precision AP at overlap 0.25 (AP 25%), overlap 0.5 (AP
+          50%), and over overlaps in the range [0.5:0.95:0.05] (AP).
+      - source: src-scannetpp-benchmark-insseg
+        quote: The set of instance classes is a subset of the 100 semantic classes that includes
+          only the object classes that are countable.
+    notes: Run-length-encoded vertex masks with a class and confidence for the countable classes;
+      duplicate predictions of one instance count as false positives.
+
+lineage:
+  role: root
+lineage_note: No lineage edge to scannet. ScanNet++ follows ScanNet's design (a hidden test set, an
+  online server) and is held at TUM, where ScanNet's server runs, but its scenes, captures and
+  labels are new and it adds view-synthesis tasks, so it is neither a revision of ScanNet's items
+  nor a variant or fork; it has not superseded ScanNet, which papers still report beside it (Volt,
+  2026). 04 S4 gives no edge for a successor dataset with new items, so the relation is recorded
+  here and on scannet's identity check.
+
+history:
+  - event: channel-moved
+    field: execution.submission_channel
+    from: kaldir.vc.in.tum.de/scannetpp, which the README still links for submission
+    to: scannetpp.mlsg.cit.tum.de/scannetpp
+    source: src-github-scannetpp-readme
+    quote: For evaluation and submission, refer to the [submission
+      instructions](https://kaldir.vc.in.tum.de/scannetpp/benchmark/docs).
+    note: Undated. The old URL answered with a 301 redirect to the new host on 2026-11-28 (not a
+      quoted Source), and the 2026-11-16 sweep found the move.
+
+tags:
+  - novel-view-synthesis
+  - 3d-semantic-segmentation
+  - instance-segmentation
+  - laser-scans
+  - indoor-scenes
+  - leaderboard
+  - challenge
+
+# --- Curation --------------------------------------------------------------------------------
+
+curation:
+  added_by: agent (P1-S12 sweep follow-up)
+  added_on: 2026-11-28
+  last_verified: 2026-11-28
+  verification_status: ai-drafted-unverified
+  sources:
+    - src-arxiv-2308-11417-v1
+    - src-arxiv-2308-11417
+    - src-cvf-scannetpp-pdf
+    - src-scannetpp-home
+    - src-scannetpp-changelog
+    - src-scannetpp-documentation
+    - src-scannetpp-benchmark-docs
+    - src-scannetpp-benchmark-nvs
+    - src-scannetpp-benchmark-nvs-iphone
+    - src-scannetpp-benchmark-semseg
+    - src-scannetpp-benchmark-insseg
+    - src-scannetpp-cvpr2024
+    - src-scannetpp-cvpr2025
+    - src-scannetpp-cvpr2026
+    - src-scannetpp-terms-of-use
+    - src-github-scannetpp-readme
+    - src-arxiv-2604-19609-v2
+    - src-arxiv-2610-38951-v1
+  sources_note: >
+    The paper through the existing extract of its arXiv v1 PDF (a DOI) and its abstract page (a DOI),
+    with the CVF open-access PDF for passages that extract lacks (withheld for its author block); eleven
+    site pages, eight of them withheld because they name authors, speakers or organisers (the four boards'
+    extracts hold the quotes alone, with no windows); the terms-of-use form, read and not signed; the
+    README at 21ba1dc, withheld for its author list; and the existing extracts of Volt's v2 PDF and GradSplat's
+    v1 PDF (DOIs) as evidence of current use. No account was made and no application filed.
+  confidence: medium
+  review_checks:
+    - check: Identity. This entry is ScanNet++, separate from scannet (the 2017 ScanNet), as that
+        entry's identity check proposed. The stress corpus's scannet record, its Stage 3
+        classification (taxonomy/_corpus/classifications/scannet.yaml) and failures
+        2026-09-28-scannet-001 to -007, the dedup fixture's corpus:scannet record and the vision
+        family example ref scannet in domains.yaml all describe ScanNet++ and should be re-pointed
+        to scannetpp; capabilities.yaml's two scannetpp refs now resolve here.
+      field: id
+      source: src-arxiv-2308-11417-v1
+      quote: Following ScanNet [9], labels of the test set will remain hidden.
+    - check: domain.primary is vision/novel-view-synthesis on two of the four boards (three of five
+        tables, counting the DSLR tracks); with the iPhone board the count is two to two by board,
+        and a reviewer counting boards could prefer vision/segmentation. The 3D labels' leaves are
+        defined on images (taxonomy/_failures/2026-11-28-scannetpp-001; Stage 3 abstained on the
+        secondary, scannet-007).
+      field: domain
+    - check: v2 is a revision, breaking, because the test splits were kept with improved annotations
+        and poses while the boards show v1 and v2 results apart; it could be read as an edition (600
+        new scenes). The iPhone board is a track-set version with new test scenes; it could equally
+        be only a subset.
+      field: versions
+      source: src-scannetpp-changelog
+      quote: New scenes are added to the train set. The other splits remain the same, while
+        annotations/poses are improved across all splits.
+    - check: contamination_risk low follows Stage 3 for the view-synthesis boards, whose targets are
+        never released; the 3D boards' test scans are released without labels, which scannet reads
+        as medium. If the 3D boards are weighted equally, medium.
+      field: data.contamination_risk
+      source: src-scannetpp-documentation
+      quote: To ensure fair comparison, the scenes in nvs_test split do not contain 3D information
+        like meshes and iphone depth maps.
+    - check: Independence. Industry entrants rank high (Horizon Robotics' GLS rows; the leading DSLR
+        rows carry an HW_GTS prefix, not resolved to a company here), and the 2024 to 2026 organiser
+        lists include a Meta researcher (and a World Labs one in 2025). The boards give author
+        names, not affiliations, so no row was tied to an organiser's company; a reviewer may check.
+      field: governance.independence_flags
+      source: src-scannetpp-benchmark-nvs
+      quote: Horizon-GLS 24.020 0.888 0.295 Horizon Robotic.
+    - check: activity leaderboard-live-no-round rests on the policy page and live boards; the boards
+        carry no dates, so whether results still arrive after the CVPR 2026 round could not be read
+        from them (the sweep reported a row edited on 2026-08-26, from a field these pages do not
+        show). Re-check in March 2027 for a CVPR 2027 round.
+      field: activity
+      source: src-scannetpp-cvpr2026
+      quote: submit your result before May 22 to be considered for the challenge
+    - check: The paper describes 460 scenes (360, 50, 50), v1 released 380 and v2 1,006 (856
+        training, 50 validation, 50 NVS test, 50 semantic test); the paper's split is not the
+        release's, and the NVS and semantic test sets are disjoint. size lists all three.
+      field: data.size
+      source: src-cvf-scannetpp-pdf
+      quote: For evaluation, we split the dataset into 360, 50 and 50 training, validation and test
+        scenes respectively following the same scene type distribution.
+    - check: data.access train-open-test-held-out with a heavier gate than gated-registration
+        (account, application, approval, hand-signed terms); the access precedence decides, as Stage
+        3 found (scannet-004).
+      field: data.access
+      source: src-scannetpp-terms-of-use
+      quote: Signatures must be handwritten. Digital signatures cannot be accepted.
+    - check: code_licence is null. The repository has no licence file, and the site's licence
+        statement covers the data only; the toolkit's terms are unknown.
+      field: execution.code_licence
+      source: src-scannetpp-home
+      quote: The ScanNet++ data is released under the ScanNet++ Terms of Use, which you can agree to
+        after signing up.
+  personal_data_excluded:
+    - source: src-arxiv-2308-11417
+      what: the author line and the submitter's name
+    - source: src-cvf-scannetpp-pdf
+      what: the author block, the acknowledgements' names and cited authors' names
+    - source: src-scannetpp-home
+      what: the paper's authors' names
+    - source: src-scannetpp-benchmark-nvs
+      what: the authors named in every leaderboard row
+    - source: src-scannetpp-benchmark-nvs-iphone
+      what: the authors named in every leaderboard row
+    - source: src-scannetpp-benchmark-semseg
+      what: the authors named in every leaderboard row
+    - source: src-scannetpp-benchmark-insseg
+      what: the authors named in every leaderboard row
+    - source: src-scannetpp-cvpr2024
+      what: speakers' and organisers' names
+    - source: src-scannetpp-cvpr2025
+      what: speakers' and organisers' names
+    - source: src-scannetpp-cvpr2026
+      what: speakers', organisers' and challenge winners' names
+    - source: src-github-scannetpp-readme
+      what: the authors' names and links to their pages

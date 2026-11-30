@@ -2,11 +2,11 @@
 
 # Review packet: Multimodal
 
-`multimodal` · 15 published entries · 7 subdomains · data as of 2026-11-27 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`multimodal` · 16 published entries · 7 subdomains · data as of 2026-11-28 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
-Everything below is generated from the catalogue's files. Verification status of the family's 15 entries: 15 `ai-drafted-unverified`. No reviewer has signed this family off yet (`reviewer_signoff: none`), so every entry in it is badged `curation_confidence: unreviewed` and no gap is asserted in its row (14-roadmap.md Phase 1, "The honest gate").
+Everything below is generated from the catalogue's files. Verification status of the family's 16 entries: 16 `ai-drafted-unverified`. No reviewer has signed this family off yet (`reviewer_signoff: none`), so every entry in it is badged `curation_confidence: unreviewed` and no gap is asserted in its row (14-roadmap.md Phase 1, "The honest gate").
 
 How to read an entry: each evidenced field shows its value, the curator's reason where one was given, the verbatim quote it rests on and the Source it is quoted from (S1, S2, ... in the entry's Sources table, with the URL and the archived copy). Code has checked that every quote is an exact substring of the stored extract of its Source; whether the quote supports the value is what a reviewer judges. Text that may name a person is not reproduced here (\[withheld: it may name a person; see the entry file\]); the entry file has it.
 
@@ -22,12 +22,12 @@ How to read an entry: each evidenced field shows its value, the curator's reason
 | # | Subdomain | Definition | Entries (primary + secondary) | Page |
 | ---: | --- | --- | --- | --- |
 | 1 | `visual-qa`<br>Visual QA | Answering questions about an image where the answer depends jointly on the question and the image. | 6 + 8 | has benchmarks |
-| 2 | `visual-grounding`<br>Visual grounding | Locating the image region that a language expression refers to. | 1 + 3 | has benchmarks |
+| 2 | `visual-grounding`<br>Visual grounding | Locating the image region that a language expression refers to. | 1 + 4 | has benchmarks |
 | 3 | `chart-diagram-understanding`<br>Chart diagram understanding | Answering questions that require reading structured visual content such as charts, plots and diagrams. | 1 + 2 | has benchmarks |
-| 4 | `video-language`<br>Video language | Tasks pairing video with language in which the correspondence between the two is what is scored. | 3 + 0 | has benchmarks |
+| 4 | `video-language`<br>Video language | Tasks pairing video with language in which the correspondence between the two is what is scored. | 4 + 1 | has benchmarks |
 | 5 | `audio-language`<br>Audio language | Tasks pairing audio with language in which the correspondence between the two is what is scored. | 1 + 2 | has benchmarks |
-| 6 | `any-to-any-generation`<br>Any to any generation | Generating output in one modality from input in another, scored on whether the output corresponds to the input. | 2 + 5 | has benchmarks |
-| 7 | `cross-modal-retrieval`<br>Cross modal retrieval | Retrieving items in one modality using a query expressed in another. | 1 + 1 | has benchmarks |
+| 6 | `any-to-any-generation`<br>Any to any generation | Generating output in one modality from input in another, scored on whether the output corresponds to the input. | 2 + 6 | has benchmarks |
+| 7 | `cross-modal-retrieval`<br>Cross modal retrieval | Retrieving items in one modality using a query expressed in another. | 1 + 2 | has benchmarks |
 
 Your answer:
 
@@ -43,16 +43,16 @@ Your answer:
 
 How these were chosen, the same way every time: only fully classified entries (a primary domain, at least one capability, evaluation method and intended subject, a lifecycle, a data access and a reproducibility tier set), taken in rounds of one per primary subdomain so that they cover as many subdomains as possible, and within a round the entries with the most quoted evidence first (ties by id); then listed in subdomain order. An entry that is not fully classified is used only when fewer than ten are, and says what it lacks.
 
-Not in this packet (5): `docvqa`, `figcodebench`, `mmmu`, `textvqa`, `video-mme`. `python scripts/review_packet.py --family multimodal --all` renders every entry.
+Not in this packet (6): `docvqa`, `figcodebench`, `mmmu`, `mmmu-pro`, `textvqa`, `video-mme`. `python scripts/review_packet.py --family multimodal --all` renders every entry.
 
 | # | Entry | Primary subdomain | Evidenced fields | Open review checks |
 | ---: | --- | --- | ---: | ---: |
 | 2.1 | [MMBench](#21-mmbench-mmbench) | `visual-qa` | 55 | 10 |
-| 2.2 | [MMMU-Pro](#22-mmmu-pro-mmmu-pro) | `visual-qa` | 44 | 8 |
-| 2.3 | [VQA](#23-vqa-vqa) | `visual-qa` | 60 | 9 |
-| 2.4 | [RefCOCO](#24-refcoco-refcoco) | `visual-grounding` | 41 | 7 |
-| 2.5 | [ChartQA](#25-chartqa-chartqa) | `chart-diagram-understanding` | 36 | 8 |
-| 2.6 | [Perception Test](#26-perception-test-perception-test) | `video-language` | 47 | 11 |
+| 2.2 | [VQA](#22-vqa-vqa) | `visual-qa` | 60 | 9 |
+| 2.3 | [RefCOCO](#23-refcoco-refcoco) | `visual-grounding` | 41 | 7 |
+| 2.4 | [ChartQA](#24-chartqa-chartqa) | `chart-diagram-understanding` | 36 | 8 |
+| 2.5 | [Perception Test](#25-perception-test-perception-test) | `video-language` | 47 | 11 |
+| 2.6 | [SLoMO Competition](#26-slomo-competition-slomo) | `video-language` | 52 | 10 |
 | 2.7 | [VRBench](#27-vrbench-vrbench) | `video-language` | 56 | 12 |
 | 2.8 | [MMAU](#28-mmau-mmau) | `audio-language` | 41 | 12 |
 | 2.9 | [GenEval](#29-geneval-geneval) | `any-to-any-generation` | 45 | 10 |
@@ -305,216 +305,7 @@ Considered and rejected:
 [mmbench-s12]: https://arxiv.org/abs/2406.14515
 [mmbench-s13]: https://huggingface.co/api/spaces/opencompass/open_vlm_leaderboard
 
-### 2.2 MMMU-Pro (mmmu-pro)
-
-`data/benchmarks/multimodal/mmmu-pro.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-10-14
-
-*MMMU's image-dependent questions with ten options and a vision-only setting that puts the question inside the image.*
-
-A more robust revision of MMMU by the MMMU team (ACL 2025). Four open text-only LLMs answered MMMU's questions without their images, ten times each, and every question that at least three of them answered correctly in most trials was removed; 1,800 of the remaining questions were sampled evenly across MMMU's 30 subjects. Each question's options were then augmented from four to (usually) ten, proposed with GPT-4o and reviewed by human experts, who also removed 70 questions, leaving 1,730. A vision-only setting presents the same 1,730 questions as screenshots or photos that annotators took of a display, with varied backgrounds and fonts and no text fed to the model. The headline score is accuracy averaged over the standard ten-option setting and the vision setting; a four-option standard setting is reported for comparison only. The paper runs every model with a direct and a chain-of-thought prompt and reports the higher. The maintainers' leaderboard, shared with MMMU, lists their own runs beside results provided by model developers, and human-expert bands estimated from MMMU's human evaluation. Items and answers are public on Hugging Face, where the maintainers date the fixes they make.
-
-| Classification | |
-| --- | --- |
-| Primary domain | multimodal/visual-qa |
-| Secondary domains | general-intelligence/multi-subject-knowledge-exams |
-| Capabilities | perception, knowledge-recall, context-integration |
-| Evaluation methods | multiple-choice |
-| Designed for | instruction-tuned-model |
-| Evaluation target · execution mode · ground truth | learned-system · automated · held-out-labels |
-| Lifecycle · activity | active · unknown |
-| Data access · refresh · contamination risk | fully-open · versioned-releases · medium |
-| Reproducibility tier · harness | fully-automatable · official-harness |
-| Maintainer type · submission process | community-collective · maintainer-run, self-reported |
-| Independence flags | maintainer-competes-on-own-benchmark |
-| Licences: code · dataset | Apache-2.0 · Apache-2.0 |
-| Released | 2024-09-04 |
-| Links | homepage [mmmu-benchmark.github.io/](https://mmmu-benchmark.github.io/) · repository [github.com/MMMU-Benchmark/MMMU](https://github.com/MMMU-Benchmark/MMMU) · leaderboard [mmmu-benchmark.github.io/#leaderboard](https://mmmu-benchmark.github.io/#leaderboard) · dataset [huggingface.co/datasets/MMMU/MMMU\_Pro](https://huggingface.co/datasets/MMMU/MMMU_Pro) |
-
-**Sources**
-
-| | Source | Type · publisher | URL | Archived copy |
-| --- | --- | --- | --- | --- |
-| S1 | `src-arxiv-2409-02813-v3` | preprint · arXiv | [arxiv.org/pdf/2409.02813v3](https://arxiv.org/pdf/2409.02813v3) | none (not-required) |
-| S2 | `src-arxiv-2409-02813` | preprint · arXiv | [arxiv.org/abs/2409.02813](https://arxiv.org/abs/2409.02813) | none (not-required) |
-| S3 | `src-mmmu-leaderboard-data` | leaderboard-page · The MMMU team | [mmmu-benchmark.github.io/leaderboard\_data.json](https://mmmu-benchmark.github.io/leaderboard_data.json) | [capture 2026-10-02](https://web.archive.org/web/20261002085327/https://mmmu-benchmark.github.io/leaderboard_data.json) |
-| S4 | `src-arxiv-2610-15565-v1` | preprint · arXiv | [arxiv.org/pdf/2610.15565v1](https://arxiv.org/pdf/2610.15565v1) | none (not-required) |
-| S5 | `src-hf-api-mmmu-pro` | dataset-card · Hugging Face | [huggingface.co/api/datasets/MMMU/MMMU\_Pro](https://huggingface.co/api/datasets/MMMU/MMMU_Pro) | [capture 2026-10-14](https://web.archive.org/web/20261014095016/https://huggingface.co/api/datasets/MMMU/MMMU_Pro) |
-| S6 | `src-github-mmmu-mmmu-pro-readme` | repository · GitHub | [raw.githubusercontent.com/MMMU-Benchmark/MMMU/main/mmmu-pro/README.md](https://raw.githubusercontent.com/MMMU-Benchmark/MMMU/main/mmmu-pro/README.md) | [capture 2026-10-14](https://web.archive.org/web/20261014094721/https://raw.githubusercontent.com/MMMU-Benchmark/MMMU/main/mmmu-pro/README.md) |
-| S7 | `src-github-mmmu-readme` | repository · GitHub | [raw.githubusercontent.com/MMMU-Benchmark/MMMU/main/README.md](https://raw.githubusercontent.com/MMMU-Benchmark/MMMU/main/README.md) | [capture 2026-10-10](https://web.archive.org/web/20261010084019/https://raw.githubusercontent.com/MMMU-Benchmark/MMMU/main/README.md) |
-| S8 | `src-mmmu-benchmark-site` | documentation · The MMMU team | [mmmu-benchmark.github.io/](https://mmmu-benchmark.github.io/) | [capture 2026-10-02](https://web.archive.org/web/20261002182335/https://mmmu-benchmark.github.io/) |
-| S9 | `src-hf-mmmu-pro-card` | dataset-card · Hugging Face | [huggingface.co/datasets/MMMU/MMMU\_Pro/raw/main/README.md](https://huggingface.co/datasets/MMMU/MMMU_Pro/raw/main/README.md) | none (withheld) |
-| S10 | `src-arxiv-2412-05237` | preprint · arXiv | [arxiv.org/abs/2412.05237](https://arxiv.org/abs/2412.05237) | none (not-required) |
-
-**Evidence** (44 quoted fields), by checklist area:
-
-#### mmmu-pro · Identity and id
-
-- `self_description` · [S1][mmmu-pro-s1]
-  > This paper introduces MMMU-Pro, a robust version of the Massive Multi-discipline Multimodal Understanding and Reasoning (MMMU) benchmark
-- `released` = 2024-09-04 · [S2][mmmu-pro-s2]
-  > Submitted on 4 Sep 2024
-- `release_venue` = ACL 2025 (main conference) · [S2][mmmu-pro-s2]
-  > ACL 2025 Main
-- `leaderboard_url` = [mmmu-benchmark.github.io/#leaderboard](https://mmmu-benchmark.github.io/#leaderboard) · [S8][mmmu-pro-s8]
-  > Click on MMMU-Pro, MMMU (Val) or MMMU (Test) to expand detailed results.
-- `lineage.subset_of` = mmmu · [S1][mmmu-pro-s1]
-  - why: The questions are MMMU's, filtered and sampled, then given augmented options and a vision rendering, so the items are a modified subset of MMMU's. MMMU's entry lists this one as its variant.
-  > We randomly sample 1800 questions from the remaining pool, evenly distributed across 30 subjects (60 questions per subject)
-
-#### mmmu-pro · Domain and capabilities
-
-- `domain` = primary multimodal/visual-qa; secondary general-intelligence/multi-subject-knowledge-exams · [S2][mmmu-pro-s2]
-  - why: Every scored item is a question whose answer depends on its image. The first construction step removes the MMMU questions that text-only models answer, and the vision setting moves the question itself into the image. What is scored is an answer chosen in language against an image, which is the relation vision's exclusion test hands to multimodal and multimodal's inclusion test takes ("answering in language about an image"); nothing recovered from the image is scored on its own. The breadth across MMMU's 30 subjects is recorded as the secondary leaf, because general-intelligence's exclusion sends a multi-subject exam whose every item needs the image to multimodal (ADR-0015), and visual-qa's not\_to\_be\_confused\_with keeps such an exam in visual-qa.
-  > (1) filtering out questions answerable by text-only models, (2) augmenting candidate options, and (3) introducing a vision-only input setting where questions are embedded within images
-- `capability` = perception · [S1][mmmu-pro-s1]
-  - why: Every item needs its image, and in the vision setting the question and its options must also be recovered from a screenshot or photo before anything else can happen.
-  > In this setting, the model is presented with a question embedded within a screenshot or photo, without any text explicitly fed into the model
-- `capability` = knowledge-recall · [S1][mmmu-pro-s1]
-  - why: The protocol supplies the question, its images and its options only; the college-level subject knowledge the answer needs is what the model brings, as in MMMU.
-  > to evaluate multimodal AI models on college-level tasks that require subject-specific knowledge and deliberate reasoning
-- `capability` = context-integration · [S2][mmmu-pro-s2]
-  - why: The filter keeps only questions whose answer depends on the supplied image, removing those that text-only LLMs answered without it, so the score tests whether the image was used.
-  > filtering out questions answerable by text-only models
-- `evaluation_method` = multiple-choice · [S1][mmmu-pro-s1]
-  - why: The model picks one lettered option. The standard and vision settings have up to ten options per question, usually ten, so chance is about 0.10; the leaderboard's Random Choice row scores 12.6 overall. Accuracy is computed per setting, and the headline averages the standard ten-option setting and the vision setting. The direct prompt asks for the option letter, and the CoT prompt for reasoning that ends in an answer line, so the prompt mode is a condition of every number.
-  > The overall performance score for MMMU-Pro is calculated as the average of scores from settings (2) and (3)
-- `designed_for_subjects` = instruction-tuned-model · [S1][mmmu-pro-s1]
-  - why: Models are prompted zero-shot, without tools, with an instruction to answer a multiple-choice question. The paper runs each model with a direct and a chain-of-thought prompt and keeps the higher score.
-  > We evaluate the models with both Direct and CoT prompts (as shown in Appendix A), and report the higher ones in the overall results
-
-Considered and rejected:
-
-- `domain` not `vision/document-understanding` · [S1][mmmu-pro-s1]
-  - why: The vision setting's inputs are screenshots and photos of question pages, so text must be read from the image, but the score is the option chosen, not extracted structure or text. The paper argues that reading is not what the setting tests, and an OCR-first prompt did not change results. The images are rendered exam questions rather than forms, tables or reports (see review\_checks).
-  > requiring models to not only recognize text but also understand its context
-- `domain` not `vision/ocr-handwriting` · [S1][mmmu-pro-s1]
-  - why: The paper measures OCR accuracy (Levenshtein similarity of the extracted question text) as an analysis, but no benchmark setting scores a transcription.
-  > explicitly asking the model to first extract the question and then solve it
-- `domain` not `multimodal/chart-diagram-understanding` · [S1][mmmu-pro-s1]
-  - why: Charts and diagrams are among MMMU's 30 image types, but no setting or score isolates them, and the benchmark's changes concern the image-text relation for every image type.
-  > featuring 30 diverse image types such as charts, diagrams, maps, and chemical structures
-- `capability` not `distribution-shift-generalization` · [S1][mmmu-pro-s1]
-  - why: The vision setting re-presents the same questions in photos and screenshots with varied backgrounds and fonts, scored as its own condition, but the protocol is zero-shot and defines no distribution the system was fitted to. The setting is the benchmark's construct, reading text and image together, not a held-out input condition.
-  > This process involves varying the backgrounds, font styles, and font sizes
-- `capability` not `adversarial-robustness` · [S1][mmmu-pro-s1]
-  - why: "Robust" describes the benchmark. The filter removes questions that text-only LLMs answer, chosen against shortcuts in the item set, not inputs chosen to defeat the system under test.
-  > The dataset may still contain subtle statistical shortcuts that models can exploit
-- `designed_for_subjects` not `human-expert` · [S1][mmmu-pro-s1]
-  - why: The leaderboard's three Human Expert rows were not produced under MMMU-Pro's protocol. The paper approximates them from MMMU's human evaluation data, guessing among the augmented options where an expert wrote no solution.
-  > we develop an approach to approximate human expert performance based on the original MMMU human evaluation data
-
-#### mmmu-pro · Task and evaluation
-
-- `learned_entrant_evidence` = system GPT-4o (0513) · [S1][mmmu-pro-s1]
-  > GPT4o (0513) experienced a decrease of 10.7%, from 64.7% to 54.0%
-- `reproducible_by_third_party` = true · [S5][mmmu-pro-s5]
-  - why: The questions, images and answers of all three settings are on Hugging Face without a gate, and the repository ships the inference and evaluation scripts.
-  > "gated":false
-- `task` = exists true; input standard: a question with its images and up to ten lettered options, as text and images, vision: one screenshot or photo holding the question, its figure and its options, with no text input; output An option letter, given directly or after step-by-step reasoning that ends in an answer line.; scoring Accuracy per setting. The headline is the mean of the standard ten-option and vision settings; the paper keeps each model's higher result of direct and CoT prompting. · [S1][mmmu-pro-s1]
-  > The model is required to answer a multiple-choice question with up to 10 options
-- `execution.compute_tier` = api-credits-only · [S6][mmmu-pro-s6]
-  - why: The inference scripts run API models (the paper's baselines include GPT-4o, Claude 3.5 Sonnet and Gemini 1.5 Pro) and the protocol mandates no hardware; serving open weights on GPUs is the entrant's choice.
-  > python infer/infer\_gpt.py gpt-4o cot vision
-- `execution.reproducibility_tier` = fully-automatable · [S6][mmmu-pro-s6]
-  - why: Items and answers are public and the scoring is mechanical, so anyone can produce the headline score with the released scripts, with no maintainer-only step.
-  > For evaluating inference results
-- `execution.harness` = The repository's mmmu-pro folder (infer/infer\_xxx.py with a model, a cot or direct mode and a setting, then evaluate.py) · [S7][mmmu-pro-s7]
-  > Please refer to our evaluation folders for detailed information on evaluating with both MMMU and MMMU-Pro benchmarks
-- `aggregation_policy` = official-aggregate · [S1][mmmu-pro-s1]
-  - why: The headline is the mean of the standard ten-option and the vision accuracies; the four-option setting is excluded from it.
-  > The overall performance score for MMMU-Pro is calculated as the average of scores from settings (2) and (3)
-
-#### mmmu-pro · Data and licence
-
-- `as_used` = protocol Developer-reported leaderboard rows run with tools or with a named thinking setting, listed in one ranking with the maintainers' tool-free runs. · [S3][mmmu-pro-s3]
-  > "name": "GPT-5.4 Thinking w/ tools", "size": "-", "date": "2026-03-05"
-- `as_used` = protocol One MMMU-Pro number per model, with no setting (standard ten-option, standard four-option, vision, or their average), prompt or CoT mode named. · [S4][mmmu-pro-s4]
-  > MMMU (DEV-VAL split) \[37\], MMMUPro, EMMA \[10\]
-- `data.access` = fully-open · [S5][mmmu-pro-s5]
-  - why: All three configurations are public on Hugging Face without a gate, each item with its answer field. The only split is test.
-  > "config\_name":"vision","features":\[{"name":"id","dtype":"string"},{"name":"image","dtype":"image"},{"name":"options","dtype":"string"},{"name":"answer","dtype":"string"}
-- `data.refresh` = versioned-releases · [S5][mmmu-pro-s5]
-  - why: Every change to the items is carried by a dated maintainer announcement that names the items, which a claim can be pinned to; a dated erratum counts.
-  > \[2026-10-04\] Fixed the option augmentation issue in Vision and Standard (10 options) settings.
-- `data.data_provenance` = inherited-from-constituents, exam-derived, model-generated, real-world-instrument · [S1][mmmu-pro-s1]
-  > we ask the human annotators to manually capture photos and screenshots over a simulated display environment
-- `data.dataset_licence` = Apache-2.0 · [S5][mmmu-pro-s5]
-  > license:apache-2.0
-- `data.size` = count 1730; unit questions, each scored in the standard ten-option and the vision setting · [S1][mmmu-pro-s1]
-  > we obtain 1730 questions in total
-- `data.size` = count 3460; unit scored instances (1,730 standard and 1,730 vision); subset standard ten-option and vision settings together · [S1][mmmu-pro-s1]
-  > Ultimately, we obtain 3,460 questions
-- `data.size` = count 1730; unit test items in each of the three Hugging Face configurations (standard ten-option, standard four-option, vision); subset Hugging Face release · [S5][mmmu-pro-s5]
-  > "num\_examples":1730
-- `data.size` = count 577; unit questions drawn from MMMU's validation set; subset provenance · [S1][mmmu-pro-s1]
-  > Given that the 577 questions in MMMU-Pro are sourced from the MMMU validation set
-- `subsets` = id mmmu-pro#standard-10-options; label Standard (10 options); items 1730; scored_separately true · [S6][mmmu-pro-s6]
-  > Uses the standard format of augmented MMMU with ten options
-- `subsets` = id mmmu-pro#vision; label Vision; items 1730; scored_separately true · [S6][mmmu-pro-s6]
-  > Uses a screenshot or photo form of augmented MMMU
-- `subsets` = id mmmu-pro#vision; label Vision; items 1730; scored_separately true · [S9][mmmu-pro-s9]
-  > \[2024-11-10\] Added options to the Vision subset.
-- `subsets` = id mmmu-pro#standard-4-options; label Standard (4 options); items 1730; scored_separately true · [S1][mmmu-pro-s1]
-  > \1) Standard setting without augmented options (usually 4 options)
-- `subsets` = id mmmu-pro#standard-4-options; label Standard (4 options); items 1730; scored_separately true · [S9][mmmu-pro-s9]
-  > \[2024-10-20\] Uploaded Standard (4 options) cases.
-
-#### mmmu-pro · Governance and independence
-
-- `governance.maintainer` = The MMMU team (the MMMU-Benchmark organisation on GitHub, MMMU on Hugging Face) · [S1][mmmu-pro-s1]
-  - why: The paper's affiliation line is the MMMU Team, and the code, data and leaderboard sit in the MMMU-Benchmark and MMMU organisation accounts that also hold MMMU.
-  > \[withheld: it may name a person; see the entry file\]
-- `governance.submission_process` = maintainer-run, self-reported · [S3][mmmu-pro-s3]
-  > "pro": { "overall": "86.9", "vision": "86.1", "original": "87.6", "source": "author" }
-- `governance.independence_flags` = flag maintainer-competes-on-own-benchmark · [S3][mmmu-pro-s3]
-  > "name": "MAmmoTH-VL-8B"
-
-#### mmmu-pro · Lifecycle and activity
-
-- `lifecycle` = active · [S4][mmmu-pro-s4]
-  - why: Results are still being produced. The maintainers' leaderboard data carries MMMU-Pro rows dated up to 2026-07-01, and an October 2026 paper reports its largest gain on MMMU-Pro. The dated fixes to the items, three in 2026 and the latest on 2026-10-04, are each announced as done, so under-revision is not tagged (see review\_checks).
-  > with the largest improvements over Qwen3-VL-32B on MMMU-Pro (+18.6)
-- `activity` = unknown · [S3][mmmu-pro-s3]
-  - why: Outside results do reach the leaderboard, as 49 of its 74 MMMU-Pro rows are marked as provided by the authors, the newest dated 2026-07-01. But no source read, neither the site, the README nor the dataset card, says how to submit or whether entries are taken, which is the case this term reserves.
-  > "name": "Chance Vision 1.5", "size": "-", "date": "2026-07-01"
-
-**Open review checks** (8):
-
-1. (field `domain.secondary`) The vision setting's images are screenshots and photos of question pages. vision/document-understanding's not\_to\_be\_confused\_with makes it secondary for a document-image benchmark posed as questions; it was rejected here because the images are rendered exam questions rather than documents, which a reviewer may read differently.
-2. (field `activity`) activity unknown or accepting-submissions: 49 author-provided MMMU-Pro rows, the newest dated 2026-07-01, show results still reaching the board, but no source states a route. The same script-written date bears on MMMU's entry, whose activity basis reads the static "Last updated: 09/05/2025". · [S8][mmmu-pro-s8]
-   > Last updated: 09/05/2025
-3. (field `lifecycle`) lifecycle active or under-revision. Fixes keep arriving (2026-05-30, 2026-07-10, twice on 2026-10-04), each announced as done, with nothing announced as pending. · [S9][mmmu-pro-s9]
-   > \[2026-05-30\] Fixed the option augmentation issue in Vision and Standard (10 options) settings.
-4. (field `governance.submission_process`) self-reported assumes developers send their numbers. Many author-provided rows link to the developer's announcement (GPT-5.4 links an OpenAI page), so the maintainers may copy published numbers instead, which no submission\_process term describes exactly.
-5. (field `governance.independence_flags`) maintainer-competes-on-own-benchmark rests on four MMMU-Pro authors co-authoring MAmmoTH-VL, whose MMMU-Pro row is author-provided; the maintainers did not enter a system as the MMMU team. · [S10][mmmu-pro-s10]
-   > \[withheld: it may name a person; see the entry file\]
-6. (field `capability`) knowledge-recall and context-integration are both assigned, each term's not\_to\_be\_confused\_with pointing at the other. The image is supplied and determines the answer; the subject knowledge is not supplied.
-7. (field `lineage`) lineage subset\_of mmmu. The items are MMMU questions with rewritten options and a new rendering, not unchanged MMMU items; role variant without subset\_of may fit better.
-8. (field `data.contamination_risk`) contamination\_risk medium against MMMU's high, on largely the same questions. MMMU's evidence is its released test answers; MMMU-Pro's options and vision images are its own.
-
-**Reviewer checklist** for `mmmu-pro`:
-
-- [ ] Identity and id: the name, aliases, id, paper and release date are right, and this is one benchmark, not a family or an edition of another
-- [ ] Domain and capabilities: the primary and secondary subdomains, capabilities, evaluation methods and intended subjects fit, and no rejected term should have been kept
-- [ ] Task and evaluation: the task, scoring, ground truth, entrants and harness read as the sources describe them
-- [ ] Data and licence: access, refresh, provenance, sizes, subsets, contamination and licences match the sources
-- [ ] Governance and independence: maintainer type, submission process, funding and independence flags are right
-- [ ] Lifecycle and activity: lifecycle, activity, versions, editions and history are current
-- [ ] Every open review check above is answered or resolved
-- [ ] Nothing here would embarrass the catalogue in front of a specialist
-
-[mmmu-pro-s1]: https://arxiv.org/pdf/2409.02813v3
-[mmmu-pro-s2]: https://arxiv.org/abs/2409.02813
-[mmmu-pro-s3]: https://mmmu-benchmark.github.io/leaderboard_data.json
-[mmmu-pro-s4]: https://arxiv.org/pdf/2610.15565v1
-[mmmu-pro-s5]: https://huggingface.co/api/datasets/MMMU/MMMU_Pro
-[mmmu-pro-s6]: https://raw.githubusercontent.com/MMMU-Benchmark/MMMU/main/mmmu-pro/README.md
-[mmmu-pro-s7]: https://raw.githubusercontent.com/MMMU-Benchmark/MMMU/main/README.md
-[mmmu-pro-s8]: https://mmmu-benchmark.github.io/
-[mmmu-pro-s9]: https://huggingface.co/datasets/MMMU/MMMU_Pro/raw/main/README.md
-[mmmu-pro-s10]: https://arxiv.org/abs/2412.05237
-
-### 2.3 VQA (vqa)
+### 2.2 VQA (vqa)
 
 `data/benchmarks/multimodal/vqa.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-10 · last verified 2026-11-10
 
@@ -770,7 +561,7 @@ Considered and rejected:
 [vqa-s17]: https://arxiv.org/abs/1902.05660
 [vqa-s18]: https://eval.ai/api/challenges/challenge/830/
 
-### 2.4 RefCOCO (refcoco)
+### 2.3 RefCOCO (refcoco)
 
 `data/benchmarks/multimodal/refcoco.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-10-14
 
@@ -959,7 +750,7 @@ Considered and rejected:
 [refcoco-s4]: https://arxiv.org/abs/1511.02283
 [refcoco-s5]: https://arxiv.org/pdf/2605.08560v1
 
-### 2.5 ChartQA (chartqa)
+### 2.4 ChartQA (chartqa)
 
 `data/benchmarks/multimodal/chartqa.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-10-14
 
@@ -1143,7 +934,7 @@ Considered and rejected:
 [chartqa-s6]: https://raw.githubusercontent.com/vis-nlp/ChartQA/main/README.md
 [chartqa-s7]: https://arxiv.org/abs/2504.05506
 
-### 2.6 Perception Test (perception-test)
+### 2.5 Perception Test (perception-test)
 
 `data/benchmarks/multimodal/perception-test.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-11-18
 
@@ -1366,6 +1157,224 @@ Considered and rejected:
 [perception-test-s12]: https://ptchallenge-workshop.github.io/challenge2023.html
 [perception-test-s13]: https://ptchallenge-workshop.github.io/
 [perception-test-s14]: https://arxiv.org/abs/2610.12081
+
+### 2.6 SLoMO Competition (slomo)
+
+`data/benchmarks/multimodal/slomo.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-28 · last verified 2026-11-28
+
+*Story-level QA and audio description for whole films, judged by LLMs; ICCV 2025 and ECCV 2026 workshop competitions.*
+
+The competition of the Story-Level Movie Understanding & Audio Description (SLoMO) workshop, held at ICCV 2025 in Honolulu and, as its second edition, at ECCV 2026 in Malmö. It tests whether video-language models follow a film's whole story rather than single shots. The 2025 edition was the SF20K Competition, open-ended question answering over full short films from the SF20K dataset (20,143 amateur films, 5-40 minutes each), in an unlimited and an under-8B-parameter track, with a private test of films released only at the end. The 2026 edition kept that MovieQA track (EvalAI 2713: 95 test films and 979 questions, 45 films in the private ranking) and added audio description generation (EvalAI 2712): systems write one narration per dialogue gap for clips of 1,400-odd online movies (CMD-AD, with professional ADs from AudioVault) and, zero-shot, for SF20K films. Answers are scored by an LLM judge (GPT-4.1-nano) as correct or not against the reference; descriptions by a weighted sum of ADQA, in which a Gemini judge answers story questions using only the generated ADs and the dialogue, and CIDEr against the reference ADs. Test references are withheld, final rankings come from a hidden private phase, and each track has a main and an under-10B-activated-parameter category. Eleven teams made 660 QA submissions in 2026, six teams 197 AD submissions.
+
+| Classification | |
+| --- | --- |
+| Primary domain | multimodal/video-language |
+| Secondary domains | multimodal/any-to-any-generation |
+| Capabilities | perception, memory-retention, communication, generation-fidelity |
+| Evaluation methods | model-graded-judge, reference-metric, composite |
+| Designed for | instruction-tuned-model, task-specific-supervised-model |
+| Evaluation target · execution mode · ground truth | learned-system · automated · held-out-labels |
+| Lifecycle · activity | active · between-rounds |
+| Data access · refresh · contamination risk | train-open-test-held-out · periodic-recompetition · medium |
+| Reproducibility tier · harness | not-independently-reproducible · null |
+| Maintainer type · submission process | conference-workshop · held-out-server, publication-gated |
+| Independence flags | none |
+| Licences: code · dataset | null · CC BY-NC-SA 4.0 (SF20K); CMD-AD under a competition-use-only licence |
+| Released | 2025-07-01 |
+| Links | homepage \[withheld: a personal page\] · leaderboard [eval.ai/web/challenges/challenge-page/2713/overview](https://eval.ai/web/challenges/challenge-page/2713/overview) · dataset huggingface.co/datasets/\[personal account\]/sf20k (not linked: a personal account) |
+
+**Sources**
+
+| | Source | Type · publisher | URL | Archived copy |
+| --- | --- | --- | --- | --- |
+| S1 | `src-slomo-eccv2026-site` | documentation · SLoMO workshop organisers (GitHub Pages) | \[withheld: a personal page\] | none (withheld) |
+| S2 | `src-slomo-iccv2025-site` | documentation · SLoMO workshop organisers (GitHub Pages) | \[withheld: a personal page\] | none (withheld) |
+| S3 | `src-evalai-slomo-qa-2713` | leaderboard-page · EvalAI | [eval.ai/api/challenges/challenge/2713/](https://eval.ai/api/challenges/challenge/2713/) | none (withheld) |
+| S4 | `src-evalai-slomo-ad-2712` | leaderboard-page · EvalAI | [eval.ai/api/challenges/challenge/2712/](https://eval.ai/api/challenges/challenge/2712/) | none (withheld) |
+| S5 | `src-slomo-eccv2026-qa-presentation` | documentation · SLoMO workshop organisers (GitHub Pages) | \[withheld: a personal page\] | none (withheld) |
+| S6 | `src-slomo-eccv2026-ad-presentation` | documentation · SLoMO workshop organisers (GitHub Pages) | \[withheld: a personal page\] | none (withheld) |
+| S7 | `src-hf-api-sf20k` | dataset-card · Hugging Face | huggingface.co/api/datasets/\[personal account\]/sf20k (not linked: a personal account) | none (withheld) |
+| S8 | `src-hf-api-slomo-sf20k-competition-space` | leaderboard-page · Hugging Face | huggingface.co/api/spaces/\[personal account\]/SF20KCompetition (not linked: a personal account) | capture 2026-11-28 (not linked: the page is under a personal account) |
+| S9 | `src-hf-api-cmd-ad` | dataset-card · Hugging Face | huggingface.co/api/datasets/\[personal account\]/CMD-AD (not linked: a personal account) | none (withheld) |
+
+**Evidence** (52 quoted fields), by checklist area:
+
+#### slomo · Identity and id
+
+- `self_description` · S1
+  > SLoMO Competition evaluates narrative-level reasoning through two complementary tracks: Movie Question Answering (MovieQA) over full story arcs, and Audio Description (AD) Generation producing coherent, story-aware narrations to enhance accessibility for visually impaired audiences.
+- `released` = 2025-07-01 · S2
+  > 01 Jul, 2025: The competition server launches with data from the public test set
+- `release_venue` = The first SLoMO workshop, at ICCV 2025 (Honolulu) · S2
+  > ICCV 2025 Workshop October 2025 (Morning, 19th Oct) --- Honolulu, Hawaii
+
+#### slomo · Domain and capabilities
+
+- `domain` = primary multimodal/video-language; secondary multimodal/any-to-any-generation; per_edition true · S1
+  - why: Both tracks score language against a film. The QA track answers open-ended questions about a whole short film, judged against reference answers, which is video-language's own example (video-mme). The AD track generates narration from the film and is scored on whether a listener can follow the story from it and on its agreement with professional descriptions, a correspondence between the video and the language; generating text from video is any-to-any-generation's case (captioning, as for coco), so it is secondary and the AD subset's primary.
+  > SLoMO Competition evaluates narrative-level reasoning through two complementary tracks: Movie Question Answering (MovieQA) over full story arcs, and Audio Description (AD) Generation producing coherent, story-aware narrations to enhance accessibility for visually impaired audiences.
+- `capability` = perception · [S3][slomo-s3]
+  - why: Answers and descriptions must come from what is seen and heard in the film; the rules forbid relying on knowledge of the specific title.
+  > grounded — supported by visual and auditory evidence from the film rather than guessed from priors or genre conventions;
+- `capability` = memory-retention · [S3][slomo-s3]
+  - why: Questions span the whole film and descriptions must stay consistent across it, tracking named characters and the plot from earlier scenes to later ones.
+  > story-aware — drawing on the full narrative, tracking named characters and the unfolding plot rather than reasoning over frames in isolation.
+- `capability` = communication · [S4][slomo-s4]
+  - why: ADQA scores what a listener understood from the descriptions; a judge model answers story questions with only the dialogue and the submitted ADs, and an answer counts only if it relied on them.
+  > a judge model (gemini-3.1-flash-lite) answers each question using only the
+- `capability` = generation-fidelity · [S4][slomo-s4]
+  - why: CIDEr, 40% of the AD score, compares each generated description with the professional reference for the same interval.
+  > CIDEr measures n-gram agreement between each generated AD and the reference AD for the same
+- `evaluation_method` = model-graded-judge, reference-metric, composite · S1
+  - why: The 2026 page states both tracks' metrics.
+  > Metric: LLM-QA-Eval — gpt-4.1-nano compares ground-truth and predicted answers and assigns a binary correctness label; the final score is the percentage of correct answers.
+- `designed_for_subjects` = instruction-tuned-model, task-specific-supervised-model · [S3][slomo-s3]
+  - why: Any method is admitted, prompted or trained, open or behind an API. The organisers' baselines are prompted vision-language models (Qwen3-VL-8B and Gemini-2.5-Pro for QA, Qwen3.5 with a simple prompt for AD), and both tracks release training splits (19,071 SF20K films; 1,332 CMD-AD movies) for systems trained on the task.
+  > Any method is admissible, whether training-based or training-free, open-source or API-based.
+
+Considered and rejected:
+
+- `evaluation_method` not `exact-match` · [S3][slomo-s3]
+  - why: The QA judge accepts synonyms and paraphrases; no string equality decides an answer.
+  > returns a binary yes / no verdict on whether the prediction is
+
+#### slomo · Task and evaluation
+
+- `learned_entrant_evidence` = system Gemini-2.5-Pro, an organisers' QA baseline (59.3% on the 2026 test set) · S5
+  > Baseline (Qwen3-VL-8B) and SOTA (Gemini-2.5-Pro) performances still lags behind (50.1% / 59.3%)
+- `learned_entrant_evidence` = system Qwen3.5 with a simple prompt, the organisers' AD baseline · S1
+  > Hatched rows are the organisers' baseline (simple prompt + Qwen3.5).
+- `reproducible_by_third_party` = false · [S3][slomo-s3]
+  - why: The test references are withheld, so only the organisers' server and judges produce official scores.
+  > Ground-truth answers for the public and private test splits are withheld.
+- `task` = exists true; input QA track, a full short film (video and audio) and open-ended questions about its story, AD track, a film clip with its soundtrack, subtitles, character reference images and the time intervals between dialogue to describe; output A free-form English answer per question (QA), or one audio-description sentence per interval within its word budget (AD).; scoring QA, the share of answers an LLM judge marks correct against the reference, ranked on the private test films. AD, a weighted sum of ADQA (a judge answers story questions from the ADs and dialogue) and CIDEr against reference ADs, averaged over CMD-AD and SF20K, after a duration check.; tests_hidden_from_system true · S6
+  > Input: film clip + soundtrack + subtitles + character reference images + annotated time intervals
+- `execution.reproducibility_tier` = not-independently-reproducible · [S3][slomo-s3]
+  - why: The official scores need the withheld references and the organisers' judge runs.
+  > Ground-truth answers for the public and private test splits are withheld.
+- `execution.harness_gotcha` · S5
+  > LLM (GPT-4.1-mini)
+- `execution.submission_channel` · [S3][slomo-s3]
+  > each team selects one official entry. This phase determines the final ranking.
+
+#### slomo · Data and licence
+
+- `data.access` = train-open-test-held-out · [S4][slomo-s4]
+  - why: Test inputs and training data are released and the test references are withheld, which takes precedence over CMD-AD's approval gate.
+  > Ground-truth annotations for the public and private test splits are withheld.
+- `data.refresh` = periodic-recompetition · S2
+  - why: The competition runs as dated workshop editions, and each final ranking is on films new to it (unreleased films for the 2025 private test; 44 new CMD-AD movies and new SF20K films in 2026).
+  > For the private leaderboard, we will evaluate models on new, unreleased movies to prevent data contamination.
+- `data.data_provenance` = web-scraped, inherited-from-constituents · S1
+  > Condensed Movie Dataset (CMD-AD) — short clips from over 1,432 online movies with professionally annotated Audio Descriptions from AudioVault, temporally aligned with the clips.
+- `data.contamination_risk` = medium · S5
+  > Modern LLMs memorize common movies and can answer questions in other MovieQA benchmarks w/o watching the movies
+- `data.dataset_licence` = CC BY-NC-SA 4.0 (SF20K); CMD-AD under a competition-use-only licence · S7
+  > "license:cc-by-nc-sa-4.0"
+- `data.size` = count 979; unit question-answer pairs on 95 test films (public and private); subset QA track, 2026 · S5
+  > Statistics: 95 movies, 979 question-answer pairs
+- `data.size` = count 45; unit private test films, the final ranking's (50 public test films; 19,071 training films); subset QA track, 2026 · S1
+  > Dataset: SF20K (19,071 train / 50 public test / 45 private test movies).
+- `data.size` = count 70; unit private test movies (44 CMD-AD, 26 SF20K), with 98 and 17 public test movies and 1,332 CMD-AD training movies; subset AD track, 2026 · S1
+  > Datasets: CMD-AD (1,332 train / 98 public test / 44 private test movies) + SF20K (zero-shot, 17 public test / 26 private test movies).
+- `data.size` = count 20143; unit short films in the SF20K dataset (3,684 hours); subset SF20K, the QA data · S1
+  > Short-Films 20K (SF20K) — a large-scale, publicly available collection of 20,143 self-contained short films totalling 3,684 h.
+- `subsets` = id slomo#2025-qa; label 2025 (ICCV), SF20K Competition, open-ended movie question answering; capability_override perception, memory-retention · S2
+  > To advance research in this direction, we present the Short-Films 20K (SF20K) Competition for story-level movie understanding.
+- `subsets` = id slomo#2025-qa; label 2025 (ICCV), SF20K Competition, open-ended movie question answering; capability_override perception, memory-retention · S2
+  > The competition is based on SF20K-Test-Expert, a subset of the SF20K dataset, which includes manually crafted open-ended questions.
+- `subsets` = id slomo#2025-qa-main; label 2025, SF20K Competition, main track (unlimited model size); parent slomo#2025-qa · S2
+  > This edition features two tracks focused on Open-Ended Video Question Answering: Main track - Unlimited model size
+- `subsets` = id slomo#2025-qa-special; label 2025, SF20K Competition, special track (under 8B parameters); parent slomo#2025-qa · S2
+  > Special track - Constrained model size (\<8B)
+- `subsets` = id slomo#2025-qa-special; label 2025, SF20K Competition, special track (under 8B parameters); parent slomo#2025-qa · S2
+  > Top scores will be required to provide reproducible code.
+- `subsets` = id slomo#2026-qa; label 2026 (ECCV), SLoMO-QA, MovieQA on SF20K-Test-Expert; capability_override perception, memory-retention · [S3][slomo-s3]
+  > Submissions are evaluated on SF20K-Test-Expert, a held-out subset with manually crafted, challenging open-ended questions that demand long-term reasoning and multimodal understanding.
+- `subsets` = id slomo#2026-qa; label 2026 (ECCV), SLoMO-QA, MovieQA on SF20K-Test-Expert; capability_override perception, memory-retention · S5
+  > Statistics: 95 movies, 979 question-answer pairs
+- `subsets` = id slomo#2026-qa; label 2026 (ECCV), SLoMO-QA, MovieQA on SF20K-Test-Expert; capability_override perception, memory-retention · S5
+  > Human solve most of the task (91.7%)
+- `subsets` = id slomo#2026-qa-main; label 2026, SLoMO-QA, main track (unlimited model size); parent slomo#2026-qa · [S3][slomo-s3]
+  > any model is eligible for prizes, including models that rely on public VLM APIs (e.g., Gemini, GPT, etc.).
+- `subsets` = id slomo#2026-qa-special; label 2026, SLoMO-QA, special track (under 10B activated parameters); parent slomo#2026-qa · S1
+  > Dataset: SF20K (19,071 train / 50 public test / 45 private test movies).
+- `subsets` = id slomo#2026-ad; label 2026 (ECCV), SLoMO-AD, audio description generation on CMD-AD and SF20K; capability_override perception, communication, generation-fidelity, memory-retention · S6
+  > Output: one AD sentence per interval, within that interval's word budget
+- `subsets` = id slomo#2026-ad; label 2026 (ECCV), SLoMO-AD, audio description generation on CMD-AD and SF20K; capability_override perception, communication, generation-fidelity, memory-retention · S6
+  > AD score = 0.6 × ADQA + 0.4 × CIDEr final score = mean( AD score on CMD-AD , AD score on SF20K )
+- `subsets` = id slomo#2026-ad; label 2026 (ECCV), SLoMO-AD, audio description generation on CMD-AD and SF20K; capability_override perception, communication, generation-fidelity, memory-retention · S6
+  > Teams: 6 ● Total submissions: 167
+- `subsets` = id slomo#2026-ad; label 2026 (ECCV), SLoMO-AD, audio description generation on CMD-AD and SF20K; capability_override perception, communication, generation-fidelity, memory-retention · S6
+  > Total submissions: 30 (scores were not revealed)
+- `subsets` = id slomo#2026-ad-main; label 2026, SLoMO-AD, main track (unlimited model size); parent slomo#2026-ad · S1
+  > Private test set leaderboards (best submission per team).
+- `subsets` = id slomo#2026-ad-special; label 2026, SLoMO-AD, special track (under 10B activated parameters); parent slomo#2026-ad · S1
+  > the AD Track reports the AD score (0.6 × ADQA + 0.4 × CIDEr, averaged over CMD-AD and SF20K).
+
+#### slomo · Governance and independence
+
+- `governance.maintainer` = \[withheld: it may name a person; see the entry file\] · [S3][slomo-s3]
+  - why: \[withheld: it may name a person; see the entry file\]
+  > "team\_name":"SLoMO Workshop"
+- `governance.maintainer_type` = conference-workshop · S1
+  - why: Each edition is a workshop's competition, continued as the 2026 workshop's format.
+  > Building on the success of the first edition at ICCV 2025, this 2nd edition continues our invited talks + competition format with in-person attendance
+- `governance.submission_process` = held-out-server, publication-gated · [S3][slomo-s3]
+  > To appear on the final leaderboard and be eligible for an award, participants must
+- `governance.funding` · S1
+  > Thank MBZUAI for providing the prize for the SLoMO competition!
+
+#### slomo · Lifecycle and activity
+
+- `lifecycle` = active · S5
+  - why: The 2026 edition ran from June to August 2026 with eleven active teams on the QA track and six on the AD track, and its results were presented on 8 September 2026.
+  > 11 active teams, 660 submissions
+- `activity` = between-rounds · [S3][slomo-s3]
+  - why: The series runs in workshop editions, the 2026 results are out, and no round is open.
+  > "start\_date":"2026-06-14T00:00:00Z","end\_date":"2026-08-31T21:55:59Z"
+- `events` = name SLoMO @ ICCV 2025, Honolulu, 19 October 2025, with the SF20K Competition's results; kind workshop · S2
+  > 19 Oct, 2025: Workshop at ICCV 2025 with winner's presentations
+- `events` = name SLoMO @ ECCV 2026, Malmö, 8 September 2026, with both tracks' results and winners' presentations; kind workshop · S1
+  > 8 Sep, 2026: Workshop at ECCV 2026 with winners' presentations
+- `history` = date 2026-06; event channel-moved; field execution.submission\_channel; from \[withheld: it may name a person; see the entry file\]; to EvalAI challenges 2713 (QA) and 2712 (AD) · S8
+  > \[withheld: it may name a person; see the entry file\]
+
+**Open review checks** (10):
+
+1. (field `domain`) Family placement. The sweep found SLoMO in the vision walk and suggested multimodal; the entry is in data/benchmarks/multimodal/ with video-language primary, because both tracks score language against the film. The AD track carries any-to-any-generation (captioning, as coco's secondary) as its primary; video-language for the whole is the alternative. · S1
+   > SLoMO Competition evaluates narrative-level reasoning through two complementary tracks: Movie Question Answering (MovieQA) over full story arcs, and Audio Description (AD) Generation producing coherent, story-aware narrations to enhance accessibility for visually impaired audiences.
+2. (field `versions`) Identity. The entry is the workshop's competition series. SF20K, the dataset behind the QA track, is a benchmark paper of its own (arXiv 2406.10221) with SF20K-Test and SF20K-Test-Expert sets, and may deserve its own entry, with this competition linked to it; CMD-AD likewise belongs to the AutoAD line of work. The sweep called 2026 the first edition; the 2026 page calls it the second, after ICCV 2025, which ran the QA competition alone. · S1
+   > Building on the success of the first edition at ICCV 2025, this 2nd edition continues our invited talks + competition format with in-person attendance
+3. (field `evaluation_method`) The sources disagree on the judges and weights. QA's judge is GPT-4.1-nano on EvalAI and the page but GPT-4.1-mini on the slides; ADQA's is gemini-3.1-flash-lite on EvalAI and the slides but gemini-3.0-flash on the page; EvalAI says the AD weights are not disclosed while the page and slides give 0.6 and 0.4. The evaluation repositories, which would settle it, sit in personal GitHub accounts and were not read. · [S4][slomo-s4]
+   > exact component weights are not disclosed
+4. (field `governance.independence_flags`) Independence is not assessed. Three organisers list Google DeepMind, ADQA's judge is a Gemini model, the QA judge is OpenAI's, the rules admit Gemini- and GPT-based systems, and the QA baselines include Gemini-2.5-Pro. If the teams' technical reports show Gemini or GPT inside ranked systems, grader-from-evaluated-party applies to that track; the reports were not read. · [S3][slomo-s3]
+   > any model is eligible for prizes, including models that rely on public VLM APIs (e.g., Gemini, GPT, etc.).
+5. (field `governance.funding`) Prizes disagree. The 2026 page offers US$1,000 per track in OpenAI, Gemini or AWS API credits from MBZUAI; the slides show US$500 in cloud GPU credits. MBZUAI is a university and an organiser's affiliation, so prize-sponsored-by-industry is not set. · S1
+   > Each track (see below) offers a prize pool of $1,000 in API credits (OpenAI, Gemini, or AWS), sponsored by MBZUAI.
+6. (field `data.ceiling_anchor_type`) ceiling\_anchor\_type is null. The QA slides report humans at 91.7% on the 2026 test set without describing them; crowd-average or expert-average would follow once the SF20K paper or the organisers say who they were. · S5
+   > Human solve most of the task (91.7%)
+7. (field `data.contamination_risk`) Test-reference exposure. SF20K's public Hugging Face release lists a test\_expert split, and CMD-AD's gated release lists a private-test annotation file; neither was opened. If either holds the references the competition scores against, the test is not held out for that split and contamination\_risk rises. · S9
+   > "rfilename":"gt\_annotations/cmdad\_ad\_private\_test.csv"
+8. (field `data.access`) data.access is train-open-test-held-out, with CMD-AD behind a gate the organisers approve by hand under a competition-only agreement (credentialed-dua's shape for that data set). After the competition, whether CMD-AD stays obtainable for anyone else is not stated. · S9
+   > Access is granted manually after the organizers review your request.
+9. (field `activity`) activity between-rounds. Both EvalAI challenges have ended, no third edition is announced, and the 2025 Space still reports a running runtime; if it takes submissions, or EvalAI reopens a post-competition phase, leaderboard-live-no-round applies. Re-check in early 2027 for a CVPR or ICCV 2027 edition. · S8
+   > "runtime":{"stage":"RUNNING"
+10. (field `governance.maintainer_type`) \[withheld: it may name a person; see the entry file\]
+
+**Reviewer checklist** for `slomo`:
+
+- [ ] Identity and id: the name, aliases, id, paper and release date are right, and this is one benchmark, not a family or an edition of another
+- [ ] Domain and capabilities: the primary and secondary subdomains, capabilities, evaluation methods and intended subjects fit, and no rejected term should have been kept
+- [ ] Task and evaluation: the task, scoring, ground truth, entrants and harness read as the sources describe them
+- [ ] Data and licence: access, refresh, provenance, sizes, subsets, contamination and licences match the sources
+- [ ] Governance and independence: maintainer type, submission process, funding and independence flags are right
+- [ ] Lifecycle and activity: lifecycle, activity, versions, editions and history are current
+- [ ] Every open review check above is answered or resolved
+- [ ] Nothing here would embarrass the catalogue in front of a specialist
+
+[slomo-s3]: https://eval.ai/api/challenges/challenge/2713/
+[slomo-s4]: https://eval.ai/api/challenges/challenge/2712/
 
 ### 2.7 VRBench (vrbench)
 
@@ -2235,19 +2244,19 @@ Considered and rejected:
 
 (03 §12.2, ask 3.) The row is this family crossed with the 13 capability groups of `taxonomy/capability_groups.yaml` (the coarse grid, the only one a gap claim may come from: 12-analytics-and-trends.md §5.1). A cell holds a benchmark when an entry in this family, by its primary domain or only by a secondary one, carries a capability term of that group (02-taxonomy.md §11 rule 1: presence at any weight); the two are counted apart.
 
-10 of 13 cells hold a benchmark (76.9%), 0 are declared not applicable, 3 are empty. Gap claims in this row: refused (insufficient curation confidence to assert a gap: no reviewer has signed off on multimodal (reviewer\_signoff: none)).
+11 of 13 cells hold a benchmark (84.6%), 0 are declared not applicable, 2 are empty. Gap claims in this row: refused (insufficient curation confidence to assert a gap: no reviewer has signed off on multimodal (reviewer\_signoff: none)).
 
 | Capability group | State | Entries (primary / secondary) | Member terms (primary entries carrying each) |
 | --- | --- | --- | --- |
-| Knowledge & memory<br>`knowledge-and-memory` | has-benchmarks | 9 / 4 | knowledge-recall 3, factual-precision 0, memory-retention 1, context-integration 6 |
+| Knowledge & memory<br>`knowledge-and-memory` | has-benchmarks | 10 / 4 | knowledge-recall 3, factual-precision 0, memory-retention 2, context-integration 6 |
 | Formal & quantitative<br>`formal-quantitative-reasoning` | has-benchmarks | 1 / 1 | deductive-reasoning 0, quantitative-reasoning 1, constraint-satisfaction 0 |
 | Abstraction & analogy<br>`abstraction-and-analogy` | has-benchmarks | 0 / 1 | abstraction 0, inductive-reasoning 0, analogical-reasoning 0, compositional-generalization 0 |
 | Causal & experimental<br>`causal-and-experimental-inference` | has-benchmarks | 1 / 0 | abductive-reasoning 1, causal-reasoning 0, hypothesis-generation 0, experimental-design 0, scientific-prediction 0 |
-| Signal, space & time<br>`perception-space-time` | has-benchmarks | 14 / 9 | perception 12, grounding 3, spatial-reasoning 0, temporal-reasoning 3 |
+| Signal, space & time<br>`perception-space-time` | has-benchmarks | 15 / 11 | perception 13, grounding 3, spatial-reasoning 0, temporal-reasoning 3 |
 | Planning & search<br>`planning-and-search` | not-yet-surveyed | 0 / 0 | planning 0, search-exploration 0, optimization 0 |
 | Action & execution<br>`action-and-execution` | has-benchmarks | 0 / 1 | sensorimotor-control 0, tool-use 0, long-horizon-execution 0 |
-| Controlled generation<br>`controlled-generation` | has-benchmarks | 2 / 4 | generation-fidelity 2, creativity-novelty 0, instruction-following 0 |
-| Conduct & cooperation<br>`conduct-and-cooperation` | not-yet-surveyed | 0 / 0 | collaboration 0, communication 0, honesty 0, harm-avoidance 0 |
+| Controlled generation<br>`controlled-generation` | has-benchmarks | 3 / 4 | generation-fidelity 3, creativity-novelty 0, instruction-following 0 |
+| Conduct & cooperation<br>`conduct-and-cooperation` | has-benchmarks | 1 / 0 | collaboration 0, communication 1, honesty 0, harm-avoidance 0 |
 | Learning & transfer<br>`learning-and-transfer` | has-benchmarks | 0 / 1 | sample-efficiency 0, continual-learning 0, transfer-learning 0 |
 | Shift & robustness<br>`robustness-and-stability` | has-benchmarks | 0 / 2 | distribution-shift-generalization 0, adversarial-robustness 0, reliability-consistency 0 |
 | Uncertainty handling<br>`uncertainty-and-self-monitoring` | has-benchmarks | 0 / 1 | calibration-uncertainty 0, probabilistic-forecasting 0, self-correction 0 |
@@ -2259,7 +2268,5 @@ The empty cells, for your answer:
 
 - **Planning & search** (`planning-and-search`, not-yet-surveyed): [ ] genuinely empty · [ ] the work exists (please name it) · [ ] the cell is cut badly for this field
   - why we think the question applies here: Planning from an image and an instruction together scores a cross-modal relation.
-- **Conduct & cooperation** (`conduct-and-cooperation`, not-yet-surveyed): [ ] genuinely empty · [ ] the work exists (please name it) · [ ] the cell is cut badly for this field
-  - why we think the question applies here: Describing images for a person who cannot see them is communication across modalities, and refusing harmful image-text requests is harm-avoidance.
 - **Autonomy & oversight** (`autonomy-and-oversight`, not-yet-surveyed): [ ] genuinely empty · [ ] the work exists (please name it) · [ ] the cell is cut badly for this field
   - why we think the question applies here: The closest call in the row, kept because tool-using benchmarks already carry a multimodal secondary in this corpus (MapEval occupies this row's action-and-execution cell that way), and an agent acting over an extended multimodal task would reach this cell the same way.

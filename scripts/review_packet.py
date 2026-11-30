@@ -174,6 +174,8 @@ ORG_ACCOUNTS = {
     evolvinglmms-lab extrality f1tenth facebookresearch fair-chem fair-universe farama-foundation
     cm4ai-anvil-dream-challenge structuralgenomicsconsortium
     forecastingresearch freedomintelligence future-house github google google-deepmind google-research
+    apple drivex-workshop icdar-maptext knowledge-computing lovif-cvpr2026-workshop lovif-eccv2026-workshop
+    nvidiaaicitychallenge opensun3d scannetpp scenefun3d tum-traffic-dataset votchallenge
     google-research-datasets grid2op gso-bench gt-vision-lab harbor-framework harveyai hazyresearch hearbenchmark
     hidream-ai huggingface image-matching-workshop imagemarkup intelvcl internlm isl-org ismir-mirex iucomppath
     j-snackkb jailbreakbench jet-universe laion-ai lal lamalab-org langchain-ai laude-institute leap-stc
@@ -201,6 +203,7 @@ ORG_ACCOUNTS = {
     'huggingface': frozenset('''
     opencompass opengvlab
     adyen agc2024-p agc2025 ai-safety-institute aialliance aibic atomind behavior-1k bigcode cais
+    bop-benchmark fudancvl slomo-workshop
     cardinaloperations chime9-echi cmtbenchmark coastalcph cruxeval-org csebuetnlp dataset-org dbd-research-group
     intellabs software-mansion
     dl3dv earthspeciesproject eleutherai eth-nlped facebook futurehouse gaia-benchmark gamma-lab-umd google
