@@ -1,0 +1,843 @@
+# data/benchmarks/medicine-health/learn2reg.yaml
+#
+# P1-S12 sweep follow-up: a new entry from the 2026-11-16 medicine-health sweep's new-candidate finding.
+# Filled from the Learn2Reg 2020-2021 challenge paper (IEEE TMI, doi:10.1109/TMI.2022.3213983, checked against
+# Crossref's record), read as the text of its arXiv v3 PDF (2112.04489) with the cited sentences alone as the
+# extract, and its abstract page; the challenge's pages on learn2reg.grand-challenge.org (home, the 2020, 2022, 2023,
+# 2024 and 2025 archive pages, and the L2R'25 LUMIR25 leaderboard page, whose rows load by script and were not
+# requested), scripts and styles stripped; the Learn2Reg-Test site's home page; the README of the MDL-UzL/L2R
+# evaluation repository at its head commit 8847509; Zenodo's record of the 2020 lung CT training data (concept DOI
+# 10.5281/zenodo.3835681); the abstract pages of the 2024 summary paper (arXiv 2509.01217, MELBA 2025) and the LUMIR
+# paper (arXiv 2505.24160); and the abstract pages of two October 2026 papers that use it (arXiv 2610.34600 and
+# 2610.18804). Grand Challenge's API (robots.txt disallows /api/), the 2021 archive page (opened, not cited), the
+# Datasets page (opened, not cited) and the 2026 tasks' CodaBench pages (not read) are not Sources. Most of these
+# pages name organisers, winners or cited authors beside the facts, so their extracts hold only the cited
+# sentences. Every quote below is checked by the quote-substring validator against those Sources' committed extracts.
+
+id: learn2reg
+name: Learn2Reg
+aliases:
+  - L2R
+  - Learn2Reg Challenge
+tagline: Yearly MICCAI deformable medical image registration challenge, scored on warped-label Dice,
+  landmark TRE and smoothness.
+description: >
+  A medical image registration challenge held each year with MICCAI since 2020 (with the Workshop on Biomedical
+  Image Registration in some years) and hosted on Grand Challenge until 2025. Systems estimate a dense
+  displacement field that aligns a moving 3D scan with a fixed one, and are scored on how well the field
+  carries the fixed scan's anatomical labels and landmarks across: Dice and 95% Hausdorff distance of
+  the warped labels, target registration error of manually placed landmarks, the smoothness of the field
+  (the spread of its log Jacobian, or from 2024 its non-diffeomorphic volume) and, for submitted containers,
+  runtime. Each edition sets new tasks and continues some earlier ones: intra-operative ultrasound to
+  MR, hippocampus MR, abdominal CT and MR-CT, inhale-exhale lung CT and OASIS brain MR in 2020-2021; longitudinal
+  lung screening CT (NLST) and a universal-framework task in 2022; fan-beam to cone-beam CT for image-guided
+  radiotherapy in 2023; unsupervised brain MRI (LUMIR), pre-operative MRI to post-resection ultrasound
+  (ReMIND2Reg) and two microscopy tasks in 2024; LUMIR with zero-shot domain shifts and ReMIND2Reg again
+  in 2025; and, on CodaBench, whole-body PSMA PET/CT follow-up (PSMAReg) and inspiratory-expiratory chest
+  CT (Learn2Breath) in 2026. Conventional and learned methods compete; the 2020-2021 ranking compares
+  methods per metric by significance tests and combines the metric ranks per task. The training data are
+  released; recent test sets are private and scored by running entrants' Docker containers on the organisers'
+  GPUs.
+self_description:
+  source: src-gc-learn2reg-home
+  quote: Standardised benchmark for the best conventional and learning-based medical registration
+    methods
+external_ids:
+  arxiv: '2112.04489'
+paper:
+  title: 'Learn2Reg: comprehensive multi-task medical image registration challenge, dataset and evaluation
+    in the era of deep learning'
+  arxiv: '2112.04489'
+  doi: 10.1109/TMI.2022.3213983
+  version_read: v3
+  source: src-arxiv-2112-04489-v3
+released: 2020-05-20
+released_note: The publication date of the first edition's CT Lung Registration training data on
+  Zenodo, the earliest dated release among the sources read; the 2020 event was associated with
+  MICCAI 2020, on a date no cited source gives.
+released_source: src-zenodo-3835682
+released_quote: '"title": "Learn2Reg Challenge: CT Lung Registration - Training Data", "doi": "10.5281/zenodo.3835682",
+  "publication_date": "2020-05-20"'
+release_venue: MICCAI 2020; the 2020-2021 paper in IEEE Transactions on Medical Imaging (2023)
+
+# --- Taxonomy --------------------------------------------------------------------------------
+
+domain:
+  primary: medicine-health/medical-imaging-segmentation
+  secondary:
+    - vision/image-matching-correspondence
+domain_basis:
+  reason: The scored quantities are the overlap of clinically defined anatomical labels (abdominal
+    organs, brain structures, the hippocampus) carried from one clinical scan to another by the
+    predicted deformation, and the distance between corresponding landmarks placed by hand (by
+    physicians in LUMIR), in CT, MR, ultrasound and PET/CT acquired for surgery, radiotherapy,
+    screening and therapy follow-up. The medicine-health family's exclusion keeps it primary
+    whatever the metric. No leaf of the family names registration (logged with bench tag-gap);
+    medical-imaging-segmentation is the nearest, because most tasks rank on the Dice and surface
+    distance of label masks against clinicians' annotations, although the system moves the masks
+    rather than drawing them. vision/image-matching-correspondence names the operation, a dense
+    correspondence between two images (its example MPI-Sintel scores a dense flow), and is the
+    secondary, since the vision family's exclusion keeps it from primary where clinicians set the
+    reference.
+  source: src-gc-learn2reg-home
+  quote: Dice/surface distance and TRE to measure accuracy and robustness of transferring anatomical
+    annotations
+domain_considered_and_rejected:
+  - term: vision/medical-imaging-cv
+    reason: The challenge's four themes are method questions (small datasets, large deformations,
+      multi-modal scans, noisy annotations), but its tasks are chosen for clinical use and scored on
+      clinical anatomy and landmarks, which the term's exclusion test sends to medicine-health.
+    source: src-gc-learn2reg-home
+    quote: Analyse accuracy, robustness and speed on complementary tasks for clinical impact.
+  - term: medicine-health/treatment-planning
+    reason: PSMAReg serves therapy planning and dosimetry and ThoraxCBCT image-guided radiotherapy,
+      but the system registers scans; no plan is produced or scored.
+    source: src-gc-learn2reg-home
+    quote: 'PSMAReg: registration of pre-therapy and follow-up whole-body PSMA PET/CT scans for therapy
+      planning, dosimetry, and response assessment.'
+  - term: medicine-health/medical-imaging-diagnostic
+    reason: NLST 2023 tracks lung nodules, but as a landmark distance after registration; no finding
+      is detected or classified.
+    source: src-gc-learn2reg-2023
+    quote: we will extend last year's NLST task by including tracking of nodules as an evaluation
+      criterion (as a TRE)
+
+capability:
+  - perception
+  - distribution-shift-generalization
+capability_basis:
+  perception:
+    reason: The input is a pair of raw 3D scans, and the score measures the spatial correspondence
+      recovered from them, through warped labels and landmarks.
+    source: src-gc-learn2reg-home
+    quote: Participants are asked to estimate deformable displacement fields that align each
+      follow-up moving scan to its corresponding baseline fixed scan.
+  distribution-shift-generalization:
+    reason: LUMIR 2025 trains on T1-weighted MRI of healthy controls and scores the same
+      registration task on held-out inputs from other distributions (high-field MRI, pathological
+      brains, other contrasts), reporting in-domain, out-of-domain and multi-modal Dice as separate
+      columns. Earlier editions have no such condition.
+    source: src-gc-learn2reg-lb-lumir25
+    quote: Overall DICE↑ Overall TRE↓ (mm) Overall HdDist95↓ Overall NDV↓ (%) In-domain Dice↑
+      Out-of-domain Dice↑ Multi-modal Dice↑
+capability_considered_and_rejected:
+  - term: sample-efficiency
+    reason: Learning from small datasets is one of the challenge's themes, but no task fixes a data
+      budget and scores performance at it; each task simply has the training set it has.
+    source: src-gc-learn2reg-home
+    quote: Learn2Reg addresses four of the imminent challenges of medical image registration
+  - term: transfer-learning
+    reason: The LUMIR zero-shot tests keep the task and its outputs fixed and move only the inputs,
+      which the vocabulary sends to distribution-shift-generalization. The 2022 universal-framework
+      task retrains each method on hidden datasets, a test of the method's configuration rather than
+      a transfer of a trained model.
+    source: src-gc-learn2reg-2022
+    quote: participants are asked to provide their algorithms to us as docker containers, which will
+      be trained on our hardware on hidden datasets
+
+evaluation_method:
+  - domain-metric
+  - entrant-relative-ranking
+evaluation_method_basis:
+  reason: Dice and 95% Hausdorff distance of warped labels, target registration error, the
+    log-Jacobian spread and the non-diffeomorphic volume are registration measures defined in the
+    field. The ranking compares each method with the others by a Wilcoxon signed-rank test per
+    metric and maps the wins to a rank score, so adding an entrant moves the others' scores.
+  source: src-arxiv-2112-04489-v3
+  quote: For each metric applied in a task, methods are compared against each other (Wilcoxon signed
+    rank test
+evaluation_method_considered_and_rejected:
+  - term: composite
+    reason: The task rank score combines several metrics' rank scores, but every one is a
+      registration measure of the same kind (plus runtime, which no method term names); the term's
+      exclusion leaves out a combination whose constituents share one method.
+    source: src-arxiv-2112-04489-v3
+    quote: A task rank score is then obtained as the geometric mean of individual metric rank
+      scores.
+  - term: statistical-fit
+    reason: TRE is a distance error against reference landmarks, but it is the field's own named
+      measure, which the vocabulary sends to domain-metric.
+designed_for_subjects:
+  - domain-specialist-model
+  - classical-algorithm
+designed_for_subjects_basis:
+  reason: The challenge sets learned registration networks trained for its clinical tasks against
+    conventional, optimisation-based registration methods with no learned component, and ranks both.
+  source: src-gc-learn2reg-home
+  quote: Standardised benchmark for the best conventional and learning-based medical registration
+    methods
+as_used:
+  - protocol: One task's data (Abdomen MR-CT, eight pairs) as a stand-alone test set beside other
+      public sets, scored locally by TRE, Dice, SDlogJ and folding; nothing is submitted to the
+      challenge.
+    split: Abdomen MR-CT (2021 task)
+    source: src-arxiv-2610-34600
+    quote: Five alternative feature-coupling strategies were evaluated under a protocol across CT-CT
+      (DIR-Lab 4DCT 4DCT, 10 cases), MR-MR (ACDC, 50 patients), and MR-CT (Learn2Reg Abdomen MR-CT,
+      8 pairs) registration.
+    note: FlexiMIND (arXiv 2610.34600, October 2026), a training-free registration framework.
+
+lifecycle: active
+lifecycle_basis:
+  reason: The 2026 edition ran at MICCAI 2026, and its first-placed PSMAReg entry was reported in
+    October 2026; other papers that month score methods on its earlier tasks' data.
+  source: src-arxiv-2610-18804
+  quote: First place winning solution for the MICCAI Learn2Reg 2026 PSMAReg challenge.
+activity: between-rounds
+activity_note: The 2026 round is over (a first place reported in October 2026) and the home page
+  announces no 2027 edition. The site lists standing boards for the 2020-2025 tasks, and the sweep's
+  reading of Grand Challenge's API recorded an open phase from 2025-05-01 with no end date; that API
+  is disallowed by robots.txt and the board pages show no phase state, so whether outsiders can
+  still submit was not seen (review_checks).
+activity_basis:
+  reason: The challenge runs in yearly editions; the 2026 round has published a winner and no next
+    round is announced on the home page read on 2026-11-28.
+  source: src-gc-learn2reg-home
+  quote: Learn2Reg 2026 will be held at MICCAI 2026 in Strasbourg.
+
+# --- Admissibility (04 S5; 00 S6 A5) ---------------------------------------------------------
+
+learned_entrant_evidence:
+  - system: The first-placed Learn2Reg 2026 PSMAReg entry, per-voxel features from a pretrained 3D
+      foundation model and segmentation models driving a GPU iterative registration solver
+    source: src-arxiv-2610-18804
+    observed_on: 2026-11-28
+    quote: Without any task-specific training, our system placed first on the PSMAReg Challenge
+      leaderboard.
+  - system: Deep learning registration methods in LUMIR 2024, which the LUMIR paper reports at the
+      state of the art over optimisation-based methods
+    source: src-arxiv-2505-24160
+    observed_on: 2026-11-28
+    quote: Deep learning methods consistently achieved state-of-the-art performance and produced
+      anatomically plausible, diffeomorphic deformation fields.
+evaluation_target: learned-system
+execution_mode: automated
+ground_truth_source: held-out-labels
+ground_truth_source_note: The test pairs' anatomical label maps and manually placed landmarks, kept
+  by the organisers; in LUMIR the validation landmarks were placed by physicians. Some tasks'
+  training labels were automatic or semi-automatic (keypoints, lung masks).
+reproducible_by_third_party: false
+reproducible_by_third_party_basis:
+  reason: The recent editions' test cases are private and scored by running the entrants'
+    containers; anyone can register the released training and validation pairs, but not reproduce a
+    test score.
+  source: src-gc-learn2reg-2025
+  quote: The test cases are not publicly available and will remain private.
+
+task:
+  exists: true
+  input:
+    - a pair of 3D scans of one task (fixed and moving; CT, MR, ultrasound, cone-beam CT, PET/CT, or
+      microscopy in 2024), with the task's released training images and, for some tasks, labels,
+      landmarks, masks or keypoints
+  output: A dense displacement field per test pair that maps the moving scan onto the fixed one,
+    uploaded as files or produced by the entrant's Docker container on the organisers' hardware.
+  scoring: Per task, Dice (with DSC30 and HD95) of the warped anatomical labels, target registration
+    error of landmarks (with TRE30), the spread of the log Jacobian determinant (SDlogJ; NDV in
+    LUMIR) and runtime for containers. In 2020-2021 each metric's results were compared between
+    methods by Wilcoxon signed-rank tests, mapped to rank scores and combined by a geometric mean
+    per task; the 2025 snapshot rankings average the rank across all metrics.
+  tests_hidden_from_system: true
+  source: src-arxiv-2112-04489-v3
+  quote: A task rank score is then obtained as the geometric mean of individual metric rank scores.
+
+# --- Data ------------------------------------------------------------------------------------
+
+data:
+  access: private-test-server
+  access_note: Training (and usually validation) images are downloadable for each task, with labels
+    or landmarks where the task provides them. In 2020-2022 the test images were released too and
+    entrants returned displacement fields within a window (train-open-test-held-out); from 2023 the
+    organisers evaluated containers on private test sets (a private UKSH dataset for ThoraxCBCT,
+    ReMIND2Reg's private cases, PSMAReg's and Learn2Breath's internally acquired scans). The
+    validation boards on Grand Challenge score uploaded fields on released validation pairs.
+  access_basis:
+    reason: For the current editions the test cases stay with the organisers, who run each entrant's
+      container on them.
+    source: src-gc-learn2reg-2025
+    quote: The final evaluation will be performed on a private test set using Docker
+  access_by_phase:
+    during_edition: Training and validation pairs public; in 2020-2022 test images released for a
+      short window with labels and landmarks withheld; from 2023 private test sets scored by
+      containers.
+    after_edition: The 2020 lung CT test data were published on Zenodo; whether later test cases or
+      any test annotations were released is not stated in the sources read.
+  refresh: periodic-recompetition
+  refresh_basis:
+    reason: A new edition each year with new tasks or new test data, while some tasks continue for
+      several years.
+    source: src-gc-learn2reg-2023
+    quote: Continuation of the previous tasks NLST , LungCT , OASIS , AbdomenMRCT
+  data_provenance:
+    - real-world-instrument
+    - expert-authored
+  data_provenance_note: Clinical CT, MR, ultrasound, cone-beam CT and PET/CT from hospitals and
+    research cohorts (and microscopy images in 2024). The test landmarks and labels were placed or
+    traced by hand, by physicians for LUMIR's landmarks; some training annotations are automatic.
+  data_provenance_source: src-gc-learn2reg-2024
+  data_provenance_quote: Validation images of 40 patients, including 10 with manually placed
+    landmarks by physicians
+  contamination_risk: medium
+  contamination_risk_note: Many tasks are built from public collections (OASIS, OpenBHB, NLST, TCIA
+    sets), and the 2020-2021 paper says the labels of three of its four labelled tasks were public
+    before the challenge, so evaluation anatomy can have been seen; the recent private test sets
+    (ReMIND2Reg, PSMAReg, Learn2Breath, ThoraxCBCT's UKSH set) have not been released.
+  contamination_evidence:
+    - source: src-arxiv-2112-04489-v3
+      stance: supports
+      quote: for 3 out of 4 tasks with segmentation labels these annotations were already publicly
+        available prior to Learn2Reg
+    - source: src-gc-learn2reg-2025
+      stance: against
+      quote: The test cases are not publicly available and will remain private.
+  ceiling_anchor_type: theoretical-maximum
+  ceiling_anchor_type_note: Dice is bounded at 1 and TRE and SDlogJ at 0; no source read publishes
+    an inter-observer landmark or label agreement that scores are read against.
+  dataset_licence: null
+  dataset_licence_note: Each task's data carry their own terms. The 2020 lung CT training data are
+    CC BY 4.0 on Zenodo; the 2024 COMULISglobe SHG-BF data are CC BY 4.0 and the 3D-CLEM data CC0
+    (EM) and CC BY-NC 4.0 (LM and landmarks), by the 2024 page; other tasks inherit their source
+    collections' licences (the Datasets page, opened but not cited).
+  size:
+    - count: 262
+      unit: PSMA PET/CT test scans from 131 patients
+      subset: 2026 PSMAReg
+      source: src-gc-learn2reg-home
+      quote: 'Testing: 262 internally acquired PSMA PET/CT scans from 131 patients'
+    - count: 100
+      unit: inspiratory and expiratory chest CT test scans
+      subset: 2026 Learn2Breath
+      source: src-gc-learn2reg-home
+      quote: 'Testing: 100 internally acquired inspiratory and expiratory chest CT scans from the COPDGene
+        study'
+    - count: 590
+      unit: in-domain brain MRI test subjects (with zero-shot tasks beside them)
+      subset: LUMIR 2024
+      source: src-arxiv-2505-24160
+      quote: Evaluation includes 590 in-domain test subjects and extensive zero-shot tasks across
+        disease populations, imaging protocols, and species.
+    - count: 40
+      unit: test registration pairs (to be confirmed, the page says)
+      subset: ReMIND2Reg 2025
+      source: src-gc-learn2reg-2025
+      quote: 'Number of registration pairs: Training: 155, Validation: 10, Test: 40 (TBC).'
+  submission_limit: null
+  submission_limit_note: The 2020-2021 paper allowed five validation submissions a day, in a
+    sentence whose number crosses a PDF ligature and so is not quoted; no source read states a limit
+    for any test phase, where entrants had one week (2020-2021) or a deadline (2022-2025).
+
+# --- Governance ------------------------------------------------------------------------------
+
+governance:
+  maintainer: The Learn2Reg organisers, a challenge team begun at the University of Lübeck's
+    Institute of Medical Informatics (its evaluation repository and the 2022 evaluation server),
+    whose 2026 team is drawn mostly from Johns Hopkins University and other US universities with
+    Radboud University Medical Center; tasks are co-run with partners such as the COMULISglobe
+    society and SNMMI
+  maintainer_basis:
+    reason: The 2022 page runs submitted containers on a Lübeck server and the evaluation repository
+      is the Lübeck institute's organisation account; the 2026 home page lists an organising team
+      from Johns Hopkins, Vanderbilt, Colorado, Cincinnati, Iowa, Michigan State and Radboud, and
+      partner societies for the 2024 microscopy and 2026 PSMAReg tasks.
+    source: src-gc-learn2reg-2022
+    quote: will be evaluated on a local NVIDIA server of the Universität zu Lübeck
+  maintainer_type: conference-workshop
+  maintainer_type_note: A recurring MICCAI challenge whose tasks are run by teams that change
+    between editions (the 2024 microscopy tasks by the COMULISglobe society, PSMAReg 2026 with
+    SNMMI, a 2026 organising team largely different from the 2020-2021 one), which the term's
+    inclusion test takes over the coordinating lab. academic-lab (the Lübeck institute, which holds
+    the evaluation repository) was considered.
+  submission_process:
+    - containerized-algorithm-submission
+    - held-out-server
+  submission_process_note: Recent test phases run each entrant's Docker container on the organisers'
+    GPUs over a private test set, which also measures runtime. In 2020-2022 entrants could instead
+    upload displacement fields for released test images, scored against withheld labels and
+    landmarks, and the Grand Challenge validation boards score uploaded fields. The 2026 tasks were
+    hosted on CodaBench, whose pages were not read.
+  submission_process_source: src-gc-learn2reg-2025
+  submission_process_quote: The final evaluation will be performed on a private test set using
+    Docker
+  independence_flags:
+    - flag: single-evaluator-private-test-set
+      source: src-gc-learn2reg-2025
+      quote: The test cases are not publicly available and will remain private.
+    - flag: prize-sponsored-by-industry
+      source: src-gc-learn2reg-2020
+      quote: 'NVIDIA is sponsoring a brand new TITAN RTX (retail price: 2500 $) for the overall challenge
+        winner (all 4 tasks).'
+  independence_flags_note: The organisers hold the recent test sets and score every entry. The 2020
+    prizes came from NVIDIA (a GPU) and Scaleway (GPU computing); the 2024 and 2025 prizes from
+    SIGBIR, MICCAI's special interest group on biomedical image registration, not a company. NVIDIA
+    also gave an A100 GPU for the 2022 universal-framework task, in-kind support from a firm whose
+    systems are not evaluated, so funded-by-evaluated-party does not apply.
+    maintainer-competes-on-own-benchmark was weighed and not set (review_checks).
+  independence_assessed: true
+
+# --- Execution -------------------------------------------------------------------------------
+
+execution:
+  compute_tier: provided-allocation
+  compute_tier_basis:
+    reason: Entrants train on their own hardware; the test-phase containers that produce the
+      official scores run on GPUs the organisers supply (a Quadro RTX 8000 in 2020-2021, a Lübeck
+      server in 2022).
+    source: src-gc-learn2reg-home
+    quote: evaluated using docker containers on GPUs provided by organisers.
+  reproducibility_tier: not-independently-reproducible
+  reproducibility_tier_basis:
+    reason: The recent test scores need private test cases that only the organisers hold.
+    source: src-gc-learn2reg-2025
+    quote: The test cases are not publicly available and will remain private.
+  reproducibility_blockers:
+    - private-test-set
+  harness_availability: official-harness
+  harness: The MDL-UzL/L2R repository's evaluation code for voxel displacement fields and all
+    metrics
+  harness_note: Read, not run. LUMIR keeps its own baseline and evaluation repositories, which were
+    not read; whether the 2026 CodaBench tasks use this code is not stated.
+  harness_source: src-gc-learn2reg-home
+  harness_quote: github.com/MDL-UzL/L2R provides code for evaluation
+  code_licence: null
+  code_licence_note: The repository has no licence file and GitHub's licence metadata is null (read
+    2026-11-28).
+  runnable_via:
+    - custom
+  maintainer_rerun_policy: unstated
+
+comparability:
+  # Beyond the fallback profile: which task and edition (the tasks, their test pairs, labels and metrics change
+  # between editions, and LUMIR 2025 adds zero-shot test sets to 2024's), and what the entrant was trained on
+  # (LUMIR forbids external data and segmentation tools; ReMIND2Reg allows public external data).
+  material_extra:
+    - subset_used
+    - training_data_policy
+
+aggregation_policy: official-aggregate
+aggregation_policy_basis:
+  reason: Each task is ranked by combining its metrics' rank scores; the ranking is pool-relative,
+    so no single metric is the headline.
+  source: src-arxiv-2112-04489-v3
+  quote: A task rank score is then obtained as the geometric mean of individual metric rank scores.
+
+liveness:
+  repo_last_commit: 2025-02-10
+  last_checked: 2026-11-28
+
+homepage: https://learn2reg.grand-challenge.org/
+repository: https://github.com/MDL-UzL/L2R
+dataset_url: null
+dataset_url_note: Each task has its own download links on its edition's page and on the Datasets
+  page; the 2020 lung CT training data are on Zenodo (doi:10.5281/zenodo.3835681).
+leaderboard_url: null
+leaderboard_url_note: Each task has its own board on learn2reg.grand-challenge.org (L2R'20 to
+  L2R'25), and the 2026 tasks' boards are on CodaBench; the boards' rows name submitters' accounts
+  and were not read.
+
+versions:
+  - version: '2020'
+    label: Learn2Reg 2020 (MICCAI 2020)
+    version_kind: edition
+    released: 2020-05-20
+    changes: The first edition, four tasks (CuRIOUS intra-operative ultrasound to MR, Hippocampus
+      MR, Abdomen CT-CT, inhale-exhale Lung CT), a validation phase on grand-challenge.org and a
+      test phase a week after the test data's release; ten teams.
+    breaking: true
+    superseded_by: '2021'
+    frozen: true
+    sources:
+      - src-arxiv-2112-04489-v3
+      - src-zenodo-3835682
+      - src-gc-learn2reg-2020
+  - version: '2021'
+    label: Learn2Reg 2021 (MICCAI 2021)
+    version_kind: edition
+    changes: Abdomen MR-CT and OASIS brain MR added and Lung CT continued; 21 teams by 2021, and the
+      paper ranks the methods that solved at least four of the two years' six tasks.
+    breaking: true
+    supersedes_version: '2020'
+    superseded_by: '2022'
+    frozen: true
+    sources:
+      - src-arxiv-2112-04489-v3
+  - version: '2022'
+    label: Learn2Reg 2022 (MICCAI 2022, with WBIR 2022)
+    version_kind: edition
+    released: 2022-05-20
+    changes: Longitudinal lung screening CT (NLST) as Task 1, the earlier tasks continued as Task 2
+      on a restructured dataset, and a universal-framework Task 3 whose containers were trained on
+      hidden datasets on the organisers' hardware; a Learn2Reg-Test site was announced for testing
+      against the test sets after the workshop.
+    breaking: true
+    supersedes_version: '2021'
+    superseded_by: '2023'
+    frozen: true
+    sources:
+      - src-gc-learn2reg-2022
+  - version: '2023'
+    label: Learn2Reg 2023
+    version_kind: edition
+    changes: NLST extended with lung-nodule tracking as a TRE, the earlier tasks continued, and
+      ThoraxCBCT (fan-beam to cone-beam CT for image-guided radiotherapy) added with a private test
+      set from the University Hospital Lübeck; original rather than preprocessed images released,
+      and algorithms submitted on the Learn2Reg-Test site between 14 and 29 September 2023.
+    breaking: true
+    supersedes_version: '2022'
+    superseded_by: '2024'
+    frozen: true
+    sources:
+      - src-gc-learn2reg-2023
+      - src-gc-learn2reg-test-home
+  - version: '2024'
+    label: Learn2Reg 2024 (MICCAI 2024, with WBIR)
+    version_kind: edition
+    changes: New tasks LUMIR (unsupervised inter-subject brain MRI, label maps excluded from
+      training, smoothness by NDV), ReMIND2Reg (pre-operative MRI to post-resection intra-operative
+      ultrasound) and the COMULISglobe microscopy tasks SHG-BF and 3D-CLEM; test algorithms due 8
+      September 2024.
+    breaking: true
+    supersedes_version: '2023'
+    superseded_by: '2025'
+    frozen: true
+    sources:
+      - src-gc-learn2reg-2024
+      - src-arxiv-2509-01217
+      - src-arxiv-2505-24160
+  - version: '2025'
+    label: Learn2Reg 2025 (MICCAI 2025, Daejeon)
+    version_kind: edition
+    changes: LUMIR 2025 (the 2024 training set, with zero-shot test sets of high-field, pathological
+      and other-contrast brain MRI and T1-to-T2 registration beside 2024's 590 subjects) and
+      ReMIND2Reg 2025 (a private test set scored by Docker); snapshot rankings by average rank over
+      all metrics.
+    breaking: true
+    supersedes_version: '2024'
+    superseded_by: '2026'
+    frozen: true
+    sources:
+      - src-gc-learn2reg-2025
+      - src-gc-learn2reg-lb-lumir25
+  - version: '2026'
+    label: Learn2Reg 2026 (MICCAI 2026, Strasbourg)
+    version_kind: edition
+    changes: Hosted on CodaBench; PSMAReg (pre-therapy to follow-up whole-body PSMA PET/CT, with
+      SNMMI) and Learn2Breath (inspiratory to expiratory chest CT from COPDGene with a volume change
+      of at least 2 L), each tested on internally acquired scans.
+    breaking: true
+    supersedes_version: '2025'
+    frozen: true
+    sources:
+      - src-gc-learn2reg-home
+      - src-arxiv-2610-18804
+
+subsets:
+  - id: learn2reg#curious
+    label: CuRIOUS, pre-operative MR to intra-operative ultrasound of brain tumour resection (2020)
+    scored_separately: true
+    evidence:
+      - source: src-arxiv-2112-04489-v3
+        quote: 'The following tasks were included in 2020: CuRIOUS, Hippocampus MR, Abdomen CT-CT and
+          Lung CT.'
+    notes: Scored by TRE of landmarks.
+  - id: learn2reg#hippocampus-mr
+    label: Hippocampus MR, inter-patient (2020)
+    scored_separately: true
+    evidence:
+      - source: src-arxiv-2112-04489-v3
+        quote: The hippocampus head and tail were manually traced in all scans.
+    notes: Scored by Dice and HD95 of the two hippocampus labels.
+  - id: learn2reg#abdomen-ct-ct
+    label: Abdomen CT-CT, inter-patient (2020)
+    scored_separately: true
+    evidence:
+      - source: src-arxiv-2112-04489-v3
+        quote: with 13 manually labelled anatomical structures
+    notes: Scored by Dice and HD95 of the abdominal organ labels.
+  - id: learn2reg#lung-ct
+    label: Lung CT, intra-patient inhale-exhale (2020-2023)
+    scored_separately: true
+    evidence:
+      - source: src-arxiv-2112-04489-v3
+        quote: 'The following tasks were included in 2020: CuRIOUS, Hippocampus MR, Abdomen CT-CT and
+          Lung CT.'
+      - source: src-gc-learn2reg-2023
+        quote: Continuation of the previous tasks NLST , LungCT , OASIS , AbdomenMRCT
+    notes: Scored by TRE of manual landmarks; continued in 2021, 2022 (Task 2) and 2023.
+  - id: learn2reg#abdomen-mr-ct
+    label: Abdomen MR-CT, intra-patient multi-modal (2021-2023)
+    scored_separately: true
+    evidence:
+      - source: src-arxiv-2112-04489-v3
+        quote: In 2021, Abdomen MR-CT and OASIS were newly introduced and the Lung CT task was
+          continued.
+    notes: Scored by Dice (and DSC9 on nine labels absent from training) and HD95; used as a
+      stand-alone set in 2026 (as_used).
+  - id: learn2reg#oasis
+    label: OASIS brain MR, inter-patient (2021-2023)
+    scored_separately: true
+    evidence:
+      - source: src-arxiv-2112-04489-v3
+        quote: In 2021, Abdomen MR-CT and OASIS were newly introduced and the Lung CT task was
+          continued.
+    notes: Scored by Dice and HD95 of brain structure labels.
+  - id: learn2reg#nlst
+    label: NLST, longitudinal lung screening CT (2022-2023)
+    scored_separately: true
+    evidence:
+      - source: src-gc-learn2reg-2022
+        quote: 'Task 1: CT Lung Registration (NLST) - Screening Data'
+      - source: src-gc-learn2reg-2023
+        quote: we will extend last year's NLST task by including tracking of nodules as an
+          evaluation criterion (as a TRE)
+    notes: Keypoint-based TRE; 2023 adds nodule tracking, with its own board (NLST w/ Nodules).
+  - id: learn2reg#universal-framework
+    label: Universal registration framework, containers trained on hidden datasets (2022 Task 3)
+    scored_separately: true
+    evidence:
+      - source: src-gc-learn2reg-2022
+        quote: 'Task 3: Universal registration framework'
+    notes: Entrants who qualified in the snapshot evaluation submitted containers that the
+      organisers trained and tested on hidden datasets.
+  - id: learn2reg#thoraxcbct
+    label: ThoraxCBCT, fan-beam to cone-beam CT for image-guided radiotherapy (2023)
+    scored_separately: true
+    evidence:
+      - source: src-gc-learn2reg-2023
+        quote: Registration of lung images of CBCT and FBCT from multiple time points.
+    notes: Manual landmarks for testing, with a private, unpublished set from the University
+      Hospital Lübeck.
+  - id: learn2reg#lumir
+    label: LUMIR, large-scale unsupervised brain MRI registration (2024-2025)
+    scored_separately: true
+    evidence:
+      - source: src-gc-learn2reg-2024
+        quote: The task for this challenge is inter-subject T1-weighted brain MRI registration.
+      - source: src-gc-learn2reg-2025
+        quote: 'Note: The training set remains unchanged from LUMIR 2024.'
+    notes: Dice and HD95 of deep brain labels, TRE of physicians' landmarks and NDV; label maps and
+      (2025) external data and segmentation tools are not allowed in training. 2025 adds zero-shot
+      domain-shift and multi-modal test sets.
+  - id: learn2reg#remind2reg
+    label: ReMIND2Reg, pre-operative MRI to post-resection intra-operative ultrasound (2024-2025)
+    scored_separately: true
+    evidence:
+      - source: src-gc-learn2reg-2025
+        quote: The goal of the ReMIND2Reg challenge task is to register multi-parametric
+          pre-operative MRI and intra-operative 3D ultrasound images.
+    notes: 155 training and 10 validation pairs; 40 private test pairs (to be confirmed), scored by
+      Docker.
+  - id: learn2reg#comulis-shg-bf
+    label: COMULISglobe SHG-BF, second-harmonic generation to bright-field microscopy of cancer
+      tissue (2024)
+    scored_separately: true
+    domain_override:
+      primary: vision/image-matching-correspondence
+    evidence:
+      - source: src-gc-learn2reg-2024
+        quote: Second-harmonic generation (SHG) microscopy and BrightField (BF) microscopy images of
+          cancer tissue
+      - source: src-gc-learn2reg-2024
+        quote: Manually annotated landmarks in all datasets will be used for validation and testing.
+    notes: Microscopy of tissue sections scored by landmark error, with no clinical reference
+      standard stated, so the vision leaf is primary for this task.
+  - id: learn2reg#comulis-3d-clem
+    label: COMULISglobe 3D-CLEM, volume electron to light microscopy of cells (2024)
+    scored_separately: true
+    domain_override:
+      primary: vision/image-matching-correspondence
+    evidence:
+      - source: src-gc-learn2reg-2024
+        quote: Cellular level Volume Electron Microscopy (EM)
+      - source: src-gc-learn2reg-2024
+        quote: The aim of this first challenge, organized by the COMULISglobe society, is to set up
+          the basis of a recurrent challenge
+    notes: Cell-level microscopy with manual landmarks; no clinical target.
+  - id: learn2reg#psmareg
+    label: PSMAReg, pre-therapy to follow-up whole-body PSMA PET/CT (2026)
+    scored_separately: true
+    evidence:
+      - source: src-gc-learn2reg-home
+        quote: 'PSMAReg: registration of pre-therapy and follow-up whole-body PSMA PET/CT scans for therapy
+          planning, dosimetry, and response assessment.'
+      - source: src-gc-learn2reg-home
+        quote: For this task, Learn2Reg 2026 is partnering with the Society of Nuclear Medicine and
+          Molecular Imaging (SNMMI)
+    notes: 262 internally acquired test scans from 131 patients; hosted on CodaBench. Its metrics
+      were not read.
+  - id: learn2reg#learn2breath
+    label: Learn2Breath, inspiratory to expiratory chest CT (2026)
+    scored_separately: true
+    evidence:
+      - source: src-gc-learn2reg-home
+        quote: 'Learn2Breath: focuses on registration of inspiratory and expiratory chest CT scans to
+          enable robust quantification of lung biomechanics and disease progression.'
+    notes: 100 internally acquired COPDGene test scans; hosted on CodaBench. Its metrics were not
+      read.
+
+metrics:
+  - learn2reg-dsc
+  - learn2reg-tre
+  - learn2reg-sdlogj
+metrics_note: The 2020-2021 paper's three main measures, each defined per task; the challenge also
+  reports DSC30, TRE30, HD95, runtime and, in LUMIR, NDV. No metric is the headline, because each
+  task is ranked on rank scores over its metrics.
+
+history:
+  - event: channel-moved
+    field: governance.submission_process
+    from: grand-challenge.org boards and test phases (2020-2025)
+    to: CodaBench competitions for the 2026 tasks
+    source: src-gc-learn2reg-home
+    quote: Learn2Reg 2026 Challenge Tasks will be hosted on CodaBench
+    note: The 2026 kick-off was on 26 May 2026; the home page gives no date for the move itself.
+
+tags:
+  - image-registration
+  - deformable-registration
+  - ct
+  - mri
+  - ultrasound
+  - pet-ct
+  - challenge
+  - miccai
+
+# --- Curation --------------------------------------------------------------------------------
+
+curation:
+  added_by: agent (P1-S12 sweep follow-up)
+  added_on: 2026-11-28
+  last_verified: 2026-11-28
+  verification_status: ai-drafted-unverified
+  sources:
+    - src-arxiv-2112-04489-v3
+    - src-arxiv-2112-04489
+    - src-gc-learn2reg-home
+    - src-gc-learn2reg-2025
+    - src-gc-learn2reg-2024
+    - src-gc-learn2reg-2023
+    - src-gc-learn2reg-2022
+    - src-gc-learn2reg-2020
+    - src-gc-learn2reg-test-home
+    - src-gc-learn2reg-lb-lumir25
+    - src-github-l2r-readme
+    - src-zenodo-3835682
+    - src-arxiv-2509-01217
+    - src-arxiv-2505-24160
+    - src-arxiv-2610-34600
+    - src-arxiv-2610-18804
+  sources_note: >
+    The 2020-2021 paper's v3 PDF and five arXiv abstract pages (DOIs, not archived) with the cited sentences
+    alone as extracts, clear of the author lists and the submitter lines; Zenodo's record (a DOI) clear
+    of its creators. The home, 2025, 2024, 2022 and 2020 pages and the L2R README are withheld from archiving
+    because they name organisers, winners, contacts, cited authors or participants, and so is the
+    LUMIR25 board page, whose script-loaded rows name submitters' accounts; the 2023 page and the
+    Learn2Reg-Test page name no one and are archived. robots.txt for learn2reg.grand-challenge.org and
+    learn2reg-test.grand-challenge.org disallows
+    /api/ and account paths and names no AI agent.
+  confidence: medium
+  review_checks:
+    - check: No medicine-health leaf names image registration (tag-gap logged, proposing
+        medicine-health/medical-image-registration). medical-imaging-segmentation is primary as the
+        nearest leaf, for its label-overlap scores, with vision/image-matching-correspondence
+        secondary. If the vision family's exclusion is read as not reaching a task whose output is a
+        correspondence field (several tasks' references are automatic labels or keypoints), the
+        vision leaf would be primary. Confirm, or re-tag once a registration leaf exists.
+      field: domain.primary
+      source: src-arxiv-2112-04489-v3
+      quote: The registration accuracy cannot be measured directly but must be evaluated via
+        auxiliary metrics such as the overlap of segmentation masks
+    - check: One entry with the years as editions and the tasks as subsets (04 S4, as for BraTS and
+        DCASE). Continued tasks (Lung CT 2020-2023, OASIS and Abdomen MR-CT 2021-2023, NLST
+        2022-2023, LUMIR and ReMIND2Reg 2024-2025) are one subset each across editions; whether a
+        continued task kept its test pairs is not stated, and LUMIR 2025 adds new zero-shot test
+        sets to 2024's. The site's archive also lists OncoReg (arXiv 2503.23179), which was not
+        read; confirm whether it is a Learn2Reg task or a separate benchmark for lineage.
+      field: versions
+    - check: activity between-rounds. The sweep read an open Learn2Reg phase from 2025-05-01 with no
+        end date and a predictions route in Grand Challenge's API, which robots.txt disallows and
+        which was not re-read; the board page read shows no phase state. The README's
+        continuous-evaluation route, Learn2Reg-Test, now shows only the 2023 test window. If a
+        standing board still takes predictions, activity is leaderboard-live-no-round. Re-check
+        before the 2027 edition is announced.
+      field: activity
+      source: src-gc-learn2reg-test-home
+      quote: The submission is open from 14/09/2023 until 29/09/2023 23:59 CET.
+    - check: data.access private-test-server follows the recent editions (private test sets run by
+        container). In 2020-2022 test images were released and fields uploaded, which is
+        train-open-test-held-out; if the family's value should follow its standing boards, which
+        score uploaded fields, that term applies.
+      field: data.access
+      source: src-gc-learn2reg-2022
+      quote: Download the test data and compute the displacement fields (same format as for
+        validation).
+    - check: maintainer-competes-on-own-benchmark not set. The 2020-2021 paper let members of the
+        organisers' institutes enter (not eligible for awards), and its baselines were ranked with
+        the entries; no source read gives an entry's affiliation that matches an organiser's
+        institute in an edition, which the maintainer's rule needs.
+      field: governance.independence_flags
+      source: src-arxiv-2112-04489-v3
+      quote: could participate in the challenge having the same data access as any other
+        participant. However, they were not eligible for awards.
+    - check: maintainer_type conference-workshop rests on task teams and organisers changing between
+        editions; academic-lab (the Lübeck institute holds the evaluation repository and ran the
+        2022 server) is the alternative.
+      field: governance.maintainer_type
+      source: src-gc-learn2reg-2024
+      quote: The aim of this first challenge, organized by the COMULISglobe society, is to set up
+        the basis of a recurrent challenge
+    - check: The 2026 edition's CodaBench competitions (15724 and 15955) were not read
+        (codabench.org serves no robots.txt, and its API answered with a redirect, not followed), so
+        the 2026 metrics, phase dates and results rest on the home page and the winner's report.
+      field: versions
+      source: src-gc-learn2reg-home
+      quote: Learn2Reg 2026 Challenge Tasks will be hosted on CodaBench
+    - check: The metric records follow the 2020-2021 paper. LUMIR uses NDV for smoothness and finer
+        labels at test, the 2025 snapshot ranking averages ranks over all metrics, and PSMAReg's
+        PET-quantification measures were not read; per-edition metric records may be needed.
+      field: metrics
+      source: src-gc-learn2reg-2024
+      quote: 'Deformation Smoothness: Quantified by non-diffeomorphic volumes (NDV)'
+    - check: dataset_licence is null because each task's data carry their own licence (CC BY 4.0 for
+        the 2020 lung CT data on Zenodo, CC0 and CC BY-NC 4.0 parts in 3D-CLEM); the Datasets page
+        that lists the rest was opened and not cited.
+      field: data.dataset_licence
+      source: src-zenodo-3835682
+      quote: '"license": {"id": "cc-by-4.0"}'
+    - check: The two COMULISglobe microscopy tasks override the domain to
+        vision/image-matching-correspondence; biology-genetics or a pathology reading of the cancer
+        tissue sections may fit better.
+      field: subsets
+    - check: harness_availability official-harness rests on the home page naming MDL-UzL/L2R as the
+        evaluation code; it was not run, has no licence, and LUMIR's own evaluation repositories
+        were not read.
+      field: execution.harness_availability
+  personal_data_excluded:
+    - source: src-gc-learn2reg-home
+      what: The 2026 organisers' names, the PSMAReg task coordinator's name and the project's e-mail
+        address in its links.
+    - source: src-gc-learn2reg-2025
+      what: The dataset citations' author names.
+    - source: src-gc-learn2reg-2024
+      what: The winners' names and the dataset citations' author names.
+    - source: src-gc-learn2reg-2022
+      what: Four organisers named as contacts and the project's e-mail address.
+    - source: src-gc-learn2reg-2020
+      what: The presenting participants' names and the dataset citations' author names.
+    - source: src-github-l2r-readme
+      what: Participants' names in the methods list, links to their personal accounts and the
+        project's e-mail address.
+    - source: src-arxiv-2112-04489-v3
+      what: The author block, the organisers' names, the corresponding author's e-mail address and
+        the method descriptions named after their authors.
+    - source: src-zenodo-3835682
+      what: The record's creators' names.
+    - source: src-arxiv-2112-04489
+      what: The author list and the submitter line.
+    - source: src-arxiv-2509-01217
+      what: The author list and the submitter line.
+    - source: src-arxiv-2505-24160
+      what: The author list and the submitter line.
+    - source: src-arxiv-2610-34600
+      what: The author list and the submitter line.
+    - source: src-arxiv-2610-18804
+      what: The author list and the submitter line.

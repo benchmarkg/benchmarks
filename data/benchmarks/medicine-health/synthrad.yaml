@@ -1,0 +1,632 @@
+# data/benchmarks/medicine-health/synthrad.yaml
+#
+# P1-S12 sweep follow-up: a new entry from the 2026-11-16 medicine-health sweep's new-candidate finding.
+# Filled from the SynthRAD2023 challenge report (Medical Image Analysis 2024, doi:10.1016/j.media.2024.103276,
+# checked against Crossref's record), read as the text of its arXiv v3 PDF (2403.08447) with the cited sentences
+# alone as the extract, and its abstract page; the abstract pages of the two dataset papers (arXiv 2303.16320,
+# Medical Physics 2023, doi:10.1002/mp.16529; arXiv 2502.17609, Medical Physics 2025) and of the SynthRAD2025
+# challenge report (arXiv 2605.13555, May 2026); the SynthRAD2023 home page and the SynthRAD2025 home, Metrics &
+# Ranking and Timeline & Rules pages on grand-challenge.org, scripts and styles stripped; the README of the
+# SynthRAD2025/metrics repository at its head commit 0beef65; and the abstract page of an October 2026 paper that
+# evaluates on SynthRAD2025 (arXiv 2610.40046). SynthRAD2023's Evaluation page and SynthRAD2025's Data page answered
+# HTTP 403 and were not read (curation.unreachable); Grand Challenge's API (robots.txt disallows /api/) and the
+# leaderboards, whose rows name submitters, were not read. Every quote below is checked by the quote-substring
+# validator against those Sources' committed extracts.
+
+id: synthrad
+name: SynthRAD
+aliases:
+  - SynthRAD2023
+  - SynthRAD2025
+  - Synthesizing Computed Tomography for Radiotherapy
+tagline: 'Synthetic CT from MRI or CBCT for radiotherapy (2023, 2025): image, segmentation and photon
+  and proton dose metrics.'
+description: >
+  A Grand Challenge series on generating synthetic CT (sCT) for radiotherapy, run with MICCAI in 2023
+  and 2025 by a group from the Dutch deep learning in radiotherapy initiative (DLinRT). Task 1 converts
+  an MRI and Task 2 a cone-beam CT into a CT-equivalent image in Hounsfield units, for MRI-only planning
+  and CBCT-based adaptive radiotherapy. SynthRAD2023 used 1,080 brain and pelvis patients from three Dutch
+  university medical centres (540 MRI-CT and 540 CBCT-CT pairs); SynthRAD2025 used 2,362 head-and-neck,
+  thorax and abdomen cases (890 MRI-CT and 1,472 CBCT-CT pairs) from five European centres, split 65/10/25.
+  Training images and target CTs are released; validation and test targets are withheld, and the test
+  phase runs each team's Docker container on the platform's GPU instance, at most twice. Each sCT is scored
+  against the patient's reference CT by MAE, PSNR and SSIM (MS-SSIM in 2025), from 2025 also by Dice and
+  HD95 of automatic segmentations, and in the test phase by photon and proton plans optimised on the CT
+  and recalculated on the sCT (dose error, a DVH metric and the 2%/2 mm gamma pass rate). SynthRAD2023
+  ranked by normalised means of nine metrics (MeanThenRank); SynthRAD2025 ranks by the average rank over
+  eleven (RankThenMean). Both editions keep post-challenge leaderboards open, the 2023 one to September
+  2028 and the 2025 one to March 2030.
+self_description:
+  source: src-arxiv-2403-08447-v3
+  quote: The SynthRAD2023 challenge was organized to compare synthetic CT generation methods using
+    multi-center ground truth data from 1080 patients
+external_ids:
+  arxiv: '2403.08447'
+paper:
+  title: 'Generating Synthetic Computed Tomography for Radiotherapy: SynthRAD2023 Challenge Report'
+  arxiv: '2403.08447'
+  doi: 10.1016/j.media.2024.103276
+  version_read: v3
+  source: src-arxiv-2403-08447-v3
+released: 2023-04-01
+released_note: The release of the SynthRAD2023 training data, the first public step of the first
+  edition; the challenge site and the dataset paper preceded it in March 2023.
+released_source: src-arxiv-2403-08447-v3
+released_quote: as the training data was released on April 1, 2023
+release_venue: MICCAI 2023; the challenge report in Medical Image Analysis (2024)
+
+# --- Taxonomy --------------------------------------------------------------------------------
+
+domain:
+  primary: medicine-health/treatment-planning
+  secondary:
+    - vision/image-restoration-enhancement
+domain_basis:
+  reason: The synthetic CT exists to replace the planning CT in radiotherapy, and most of the ranked
+    metrics are dosimetric (six of nine in 2023, six of eleven in 2025) - photon and proton plans
+    optimised on the reference CT are recalculated on the sCT and their dose distributions compared
+    - so the scored quantity concerns treatment, the medicine-health family's inclusion test. No
+    leaf of the family names producing a medical image (logged with bench tag-gap);
+    treatment-planning is the nearest, for the dose evaluation of treatment plans, although the
+    system produces the planning image rather than the plan. vision/image-restoration-enhancement
+    covers the image-similarity half of the score, a CBCT recovered to CT quality against the
+    reference CT.
+  source: src-arxiv-2403-08447-v3
+  quote: Gamma pass rates were calculated to compare the 3D spatial dose distributions from the sCTs
+    with the dose obtained from the CT.
+domain_considered_and_rejected:
+  - term: vision/medical-imaging-cv
+    reason: The claim is clinical, dose accuracy for MRI-only and CBCT-based radiotherapy, not a
+      vision method tested on medical images; the 2025 report concludes that image quality alone is
+      not a dosimetric surrogate.
+    source: src-arxiv-2605-13555
+    quote: confirmed image quality is insufficient as a dosimetric surrogate
+  - term: vision/image-generation
+    reason: The sCT is scored against the patient's reference CT, not on properties of the generated
+      image alone.
+  - term: medicine-health/medical-imaging-segmentation
+    reason: SynthRAD2025 scores Dice and HD95 of segmentations, but they are drawn by fixed
+      segmentation models on the sCT and the CT to check geometry; the system draws no mask.
+    source: src-gc-synthrad2025-metrics
+    quote: The images will be segmented using deep learning-based image segmentation solutions
+      (TotalSegmentator and nnUnet).
+
+capability:
+  - generation-fidelity
+capability_basis:
+  generation-fidelity:
+    reason: The produced image is scored by its closeness to a reference image, the patient's CT, by
+      voxel error, PSNR and structural similarity, and through the doses computed on it against
+      those on the CT.
+    source: src-gc-synthrad2025-metrics
+    quote: Image similarity will be evaluated by mean absolute error (MAE), peak-signal-to-noise
+      ratio (PSNR), and (structural similarity index) SSIM between sCT and deformed CT.
+capability_considered_and_rejected:
+  - term: scientific-prediction
+    reason: Hounsfield units encode tissue attenuation, a physical property, but the output is an
+      image matched to a reference acquisition, as in image restoration, which the vocabulary keeps
+      in generation-fidelity (review_checks).
+  - term: distribution-shift-generalization
+    reason: Data come from several centres and scanners and the centre is hidden per case, but every
+      centre is in the training and test splits and no held-out centre is scored as a condition of
+      its own.
+    source: src-gc-synthrad2025-home
+    quote: The center of origin of the data will not be disclosed at a case level.
+
+evaluation_method:
+  - statistical-fit
+  - domain-metric
+  - model-derived-metric
+  - composite
+  - entrant-relative-ranking
+evaluation_method_basis:
+  reason: MAE and PSNR are general fit statistics; SSIM, the dose error, the DVH metric and the
+    gamma pass rate are field measures (domain-metric); the 2025 Dice and HD95 are computed on
+    segmentations drawn by fixed models (TotalSegmentator, nnU-Net), so those numbers are
+    model-derived. The final ranking combines these different methods (composite) and is relative to
+    the pool (2023 normalised each metric between the best and worst team, and 2025 averages
+    per-metric ranks).
+  source: src-gc-synthrad2025-metrics
+  quote: The ranking among all 11 metrics will be determined according to the RankThenMean procedure
+    described above.
+designed_for_subjects:
+  - domain-specialist-model
+designed_for_subjects_basis:
+  reason: Entrants are image-synthesis networks trained for a radiotherapy task on the challenge's
+    data; 2023 required training from scratch on it, and 2025 allowed only public data and weights
+    released before the challenge began.
+  source: src-arxiv-2403-08447-v3
+  quote: Only fully automated methods trained from scratch on the provided data could be used; in
+    other words, pre-trained models were not allowed.
+as_used:
+  - protocol: SynthRAD2025's released CBCT-CT pairs as one of two local evaluation cohorts, with
+      CBCT projections simulated from the reference CT, scored by SSIM, PSNR and MAE; nothing is
+      submitted to the challenge and no dose metric is computed.
+    split: SynthRAD2025 Task 2 (CBCT-to-CT) released data
+    source: src-arxiv-2610-40046
+    quote: for SynthRAD2025 the projection data were simulated from the reference CT using a Varian
+      geometry with Poisson photon statistics
+    note: EPC-RawDC (arXiv 2610.40046, October 2026), a physics-constrained 3D latent diffusion
+      model.
+
+lifecycle: active
+lifecycle_basis:
+  reason: The SynthRAD2025 report appeared in May 2026, and papers in late 2026 report results on
+    its data.
+  source: src-arxiv-2610-40046
+  quote: EPC-RawDC achieved an SSIM of 0.97 in both cohorts and improved PSNR over DDPM by 2.66 dB
+    on SynthRAD2025
+activity: leaderboard-live-no-round
+activity_note: Both editions' rounds are over (2023's results published, 2025's presented at MICCAI
+  2025 and reported in May 2026), and their post-challenge phases take submissions, SynthRAD2023's
+  until 20 September 2028 and SynthRAD2025's until 15 March 2030. No further edition is announced in
+  the sources read.
+activity_basis:
+  reason: The series runs in editions, and each edition's post-challenge leaderboard stays open for
+    new algorithms between them.
+  source: src-gc-synthrad2025-rules
+  quote: Post-challenge phase (4.5 years, 2 submissions/15 days) 1/09/2025-15/03/2030
+
+# --- Admissibility (04 S5; 00 S6 A5) ---------------------------------------------------------
+
+learned_entrant_evidence:
+  - system: The deep learning sCT methods of SynthRAD2025's valid submissions, which the challenge
+      report finds clinically relevant
+    source: src-arxiv-2605-13555
+    observed_on: 2026-11-28
+    quote: SynthRAD2025 demonstrates that deep learning yields clinically relevant sCTs, especially
+      for CBCT-to-CT
+  - system: EPC-RawDC, a conditional 3D latent diffusion model for CBCT-to-CT synthesis, evaluated
+      on SynthRAD2025 data
+    source: src-arxiv-2610-40046
+    observed_on: 2026-11-28
+    quote: We propose EPC-RawDC, a conditional 3D latent diffusion framework
+evaluation_target: learned-system
+execution_mode: automated
+ground_truth_source: held-out-labels
+ground_truth_source_note: The patients' planning CTs, withheld for the validation and test cases; in
+  2025 each reference CT is deformed onto the sCT with Elastix before scoring, and the dose
+  references are plans computed on the reference CT.
+reproducible_by_third_party: false
+reproducible_by_third_party_basis:
+  reason: The test inputs and target CTs stay hidden and the scores come from running the entrant's
+    container on the platform; the 2023 test data are to be released only from 2028.
+  source: src-arxiv-2403-08447-v3
+  quote: The test data and ground truth CTs were kept hidden.
+
+task:
+  exists: true
+  input:
+    - one radiotherapy patient's MRI (Task 1) or CBCT (Task 2) volume with a body mask, from the
+      brain or pelvis (2023) or the head and neck, thorax or abdomen (2025)
+  output: A synthetic CT of the same patient in Hounsfield units, produced in the test phase by the
+    team's Docker container on the platform (at most 15 minutes per patient on one 16 GB GPU).
+  scoring: Image similarity (MAE, PSNR, SSIM or MS-SSIM in the body mask), from 2025 geometric
+    consistency (Dice and HD95 of TotalSegmentator or nnU-Net segmentations of sCT and CT), and in
+    the test phase photon and proton dose metrics (dose MAE in the high-dose region, a DVH metric,
+    2%/2 mm gamma pass rate) of plans optimised on the CT and recalculated on the sCT. 2023 ranked
+    by MeanThenRank over nine normalised metrics, 2025 by RankThenMean over eleven, with methods
+    that do not beat a water-filled baseline on any image metric left unranked.
+  tests_hidden_from_system: true
+  source: src-arxiv-2403-08447-v3
+  quote: The final test phase was a Type-2 challenge in which teams had to upload a Docker image
+    containing their method, which is inferred and evaluated on the Grand Challenge platform.
+
+# --- Data ------------------------------------------------------------------------------------
+
+data:
+  access: private-test-server
+  access_note: Training inputs and target CTs are released on Zenodo (SynthRAD2025's after accepting
+    its licence terms). Validation targets are withheld; validation sCTs were produced locally and
+    uploaded in 2023 (by the report; the home page says containers) and are uploaded as images in
+    2025. The test inputs and targets never leave the platform during an edition, where each team's
+    container is run on them.
+  access_basis:
+    reason: The test-phase items, inputs as well as targets, are kept by the organisers and scored
+      only by running the entrant's container on the platform.
+    source: src-gc-synthrad2025-home
+    quote: Input data of the validation and test set will be accessible by the algorithm submitted
+      by the participants, but not directly available to the teams, until the end of the challenge.
+  access_by_phase:
+    during_edition: Training data public; validation targets withheld; test inputs and targets held
+      on the platform and reached only by submitted containers.
+    after_edition: SynthRAD2023's test data are to be released on Zenodo from 1 January 2028;
+      SynthRAD2025's validation targets after the results were presented, and its test data when the
+      challenge closes (expected around 2030).
+    after_edition_source: src-gc-synthrad2025-rules
+    after_edition_quote: The test data will be released only when the challenge will be closed
+      (expected ~ 2030, but the date can be subject to change according to funding availability).
+  refresh: periodic-recompetition
+  refresh_basis:
+    reason: Two editions on the same two tasks, the second with new patients, anatomies and centres
+      and a new test set.
+    source: src-arxiv-2605-13555
+    quote: Building on SynthRAD2023, SynthRAD2025 benchmarked sCT methods on 2,362 patients from
+      five European centers across head and neck, thorax, and abdomen.
+  data_provenance:
+    - real-world-instrument
+  data_provenance_note: MRI, CBCT and planning CT acquired in clinical routine for radiotherapy
+    patients at the data-providing university medical centres, with varied scanners and protocols;
+    the target is the acquired CT, not an annotation.
+  data_provenance_source: src-arxiv-2403-08447-v3
+  data_provenance_quote: Data from 1080 patients undergoing radiotherapy treatment were included in
+    the SynthRAD2023 dataset.
+  contamination_risk: low
+  contamination_risk_note: The test inputs and targets of both editions have stayed on the platform.
+    The 2023 test data are due on Zenodo from 1 January 2028 while that edition's post-challenge
+    phase runs to 20 September 2028, so its board will score public cases for its last months
+    (review_checks).
+  contamination_evidence:
+    - source: src-arxiv-2403-08447-v3
+      stance: against
+      quote: The test data and ground truth CTs were kept hidden.
+    - source: src-arxiv-2403-08447-v3
+      stance: supports
+      quote: (test, available from 01-01-2028)
+  ceiling_anchor_type: theoretical-maximum
+  ceiling_anchor_type_note: MAE is bounded at 0 HU and SSIM and the gamma pass rate at their maxima;
+    no source read publishes a measured ceiling such as repeat-CT agreement. The water-filled
+    baseline is a floor for ranking, not a ceiling.
+  dataset_licence: null
+  dataset_licence_note: SynthRAD2023's data are CC BY-NC (the report gives no version).
+    SynthRAD2025's data from four centres are under 'CC-BY(-NC)4.0' as the rules write it, and one
+    centre's under a limited licence for challenge use only, to be deleted when the challenge ends;
+    the two cannot be written as one SPDX id.
+  dataset_licence_source: src-gc-synthrad2025-rules
+  dataset_licence_quote: Data from centers A, B, C, and E is provided under a CC-BY(-NC)4.0
+    internationallicense.
+  size:
+    - count: 2362
+      unit: cases (890 MRI-CT and 1,472 CBCT-CT pairs), split 65/10/25 into training, validation and
+        test
+      subset: SynthRAD2025
+      source: src-arxiv-2502-17609
+      quote: 'The dataset includes 2362 cases: 890 MRI-CT and 1472 CBCT-CT pairs from head-and-neck, thoracic,
+        and abdominal cancer patients treated at five European university medical centers'
+    - count: 1080
+      unit: patients (540 MRI-CT and 540 CBCT-CT pairs, brain and pelvis)
+      subset: SynthRAD2023
+      source: src-arxiv-2403-08447-v3
+      quote: Data from 1080 patients undergoing radiotherapy treatment were included in the
+        SynthRAD2023 dataset.
+  submission_limit:
+    max_submissions: 2
+    period_days: 15
+    per: team, in SynthRAD2025's post-challenge phase (the test phase allowed two in all, the last
+      counting)
+    source: src-gc-synthrad2025-rules
+  submission_limit_note: SynthRAD2025's preliminary test phase allowed five a week and its
+    validation phase three a week. In 2023 the test phase allowed two (the last counting) and the
+    validation phase two every four days by the report, where the home page says two a week.
+  submission_limit_source: src-gc-synthrad2025-rules
+  submission_limit_quote: Post-challenge phase (4.5 years, 2 submissions/15 days)
+    1/09/2025-15/03/2030
+
+# --- Governance ------------------------------------------------------------------------------
+
+governance:
+  maintainer: The SynthRAD organisers, a group from the image synthesis and reconstruction subgroup
+    of the Dutch deep learning in radiotherapy initiative (DLinRT), based at Dutch university
+    medical centres and technical universities
+  maintainer_basis:
+    reason: The 2023 report says the organising team came from DLinRT's image synthesis and
+      reconstruction subgroup, with members at five Dutch university medical centres and three Dutch
+      technical universities; each edition keeps its code in its own GitHub organisation account
+      (SynthRAD2023, SynthRAD2025).
+    source: src-arxiv-2403-08447-v3
+    quote: expertise subgroup of the Dutch deep learning in radiotherapy initiative www.DLinRT.org.
+  maintainer_type: community-collective
+  maintainer_type_note: A multi-institution group with no stated legal form, whose code and data sit
+    in per-edition organisation accounts rather than one institution's. conference-workshop was
+    considered (a MICCAI challenge), but the two editions are run by largely the same group rather
+    than a re-formed committee; academic-lab was considered for the UMC Utrecht contacts.
+  submission_process:
+    - containerized-algorithm-submission
+    - held-out-server
+    - publication-gated
+  submission_process_note: The ranked test phase runs each team's Docker container on the platform,
+    at most twice; validation scores uploaded or container-produced sCTs against hidden targets. In
+    2025 being ranked required an LNCS method paper, an in-person presentation at the MICCAI SASHIMI
+    workshop and a submission form, and the top three per task had to share their code or a Docker
+    image.
+  submission_process_source: src-gc-synthrad2025-rules
+  submission_process_quote: As a condition for being ranked and considered as the challenge winner
+    or eligible for any prize, the teams/participants must fulfil the following obligations
+  independence_flags:
+    - flag: single-evaluator-private-test-set
+      source: src-arxiv-2403-08447-v3
+      quote: The test data and ground truth CTs were kept hidden.
+  independence_flags_note: The organisers hold the test sets and every ranked score comes from their
+    platform. In 2023 organisers, data providers and contributors were barred from entering, and
+    members of their institutes could enter only without recent co-authorship with the organisers;
+    2025 has the same kind of rule. SynthRAD2023 was funded by the TU/e, WUR, UU and UMC Utrecht
+    alliance; SynthRAD2025's cash prizes name no sponsor. maintainer-competes-on-own-benchmark and
+    the funding flags were weighed and not set.
+  independence_assessed: true
+
+# --- Execution -------------------------------------------------------------------------------
+
+execution:
+  compute_tier: provided-allocation
+  compute_tier_basis:
+    reason: Teams train on their own hardware; the ranked test runs execute each container on a
+      cloud GPU instance the platform supplies, with a 15-minute limit per patient.
+    source: src-gc-synthrad2025-rules
+    quote: Inference should run on a AWS g4dn.2xlarge instance using single GPU with 16 GB RAM, 8
+      cores CPU and 32 GB RAM.
+  reproducibility_tier: not-independently-reproducible
+  reproducibility_tier_basis:
+    reason: The ranked scores need the withheld test inputs and targets.
+    source: src-arxiv-2403-08447-v3
+    quote: The test data and ground truth CTs were kept hidden.
+  reproducibility_blockers:
+    - private-test-set
+  harness_availability: official-harness
+  harness: The SynthRAD2025/metrics package (image_metrics.py for image similarity and segmentation
+    metrics, dose_metrics.py for the dose metrics), and SynthRAD2023's evaluation code
+  harness_note: Read, not run. The dose metrics need the organisers' treatment plans, which the
+    README's example loads from a plans directory; the TotalSegmentator weights are in a separate
+    evaluation repository, not read.
+  harness_source: src-gc-synthrad2025-home
+  harness_quote: The evaluation code used to rank the challenge is shared at
+    https://github.com/SynthRAD2025.
+  code_licence: GPL-3.0
+  code_licence_note: The metrics repository's README and GitHub's licence metadata; SynthRAD2023's
+    code licence was not read.
+  code_licence_source: src-github-synthrad2025-metrics-readme
+  code_licence_quote: Distributed under the GNU General Public License v3.0.
+  runnable_via:
+    - custom
+  maintainer_rerun_policy: unstated
+
+comparability:
+  # Beyond the fallback profile: which edition and task (the anatomies, centres, metrics and ranking change
+  # between 2023 and 2025) and which phase (validation scores omit dose; post-challenge scores are not the
+  # round's), and what the entrant was trained on (2023 required training from scratch on the challenge data;
+  # 2025 allowed public data and weights released before 1 March 2025).
+  material_extra:
+    - subset_used
+    - training_data_policy
+
+aggregation_policy: official-aggregate
+aggregation_policy_basis:
+  reason: The organisers rank by an aggregate over all metrics (MeanThenRank in 2023, RankThenMean
+    in 2025), which is pool-relative, so no single metric is the headline.
+  source: src-gc-synthrad2025-metrics
+  quote: This RankThenMean approach is selected for SynthRAD2025, as opposed to MeanThenRank for
+    SynthRAD2023
+
+liveness:
+  repo_last_commit: 2025-04-16
+  last_checked: 2026-11-28
+
+homepage: https://synthrad2025.grand-challenge.org/
+repository: https://github.com/SynthRAD2025
+dataset_url: null
+dataset_url_note: The data are in a SynthRAD collection on Zenodo; SynthRAD2023's records are listed
+  in its report (training doi:10.5281/zenodo.7835406), and SynthRAD2025's Data page answered HTTP
+  403.
+leaderboard_url: null
+leaderboard_url_note: Each edition has validation, test and post-challenge boards per task on its
+  Grand Challenge site; their rows name submitters' accounts and were not read.
+
+versions:
+  - version: '2023'
+    label: SynthRAD2023 (MICCAI 2023)
+    version_kind: edition
+    released: 2023-04-01
+    items: 1080
+    changes: The first edition. Brain and pelvis patients from three Dutch centres, 180/30/60 per
+      anatomy and task; MAE, PSNR and SSIM plus photon and proton dose MAE, DVH and gamma;
+      MeanThenRank over nine normalised metrics with bootstrapping; models trained from scratch on
+      the challenge data. 617 registrations and 22 and 17 valid test submissions; post-challenge
+      phases open to 20 September 2028.
+    breaking: true
+    superseded_by: '2025'
+    frozen: true
+    sources:
+      - src-arxiv-2403-08447-v3
+      - src-gc-synthrad2023-home
+      - src-arxiv-2303-16320
+  - version: '2025'
+    label: SynthRAD2025 (MICCAI 2025, Daejeon)
+    version_kind: edition
+    released: 2025-03-01
+    items: 2362
+    changes: New patients and anatomies (head and neck, thorax, abdomen) from five centres in the
+      Netherlands and Germany; reference CTs deformed onto the sCT before scoring; MS-SSIM and
+      segmentation Dice and HD95 added; RankThenMean over eleven metrics with a water-baseline
+      threshold; public data and pre-trained weights released before 1 March 2025 allowed. 803
+      participants and 12 and 13 valid submissions; post-challenge phase to 15 March 2030.
+    breaking: true
+    supersedes_version: '2023'
+    frozen: true
+    sources:
+      - src-gc-synthrad2025-home
+      - src-gc-synthrad2025-rules
+      - src-gc-synthrad2025-metrics
+      - src-arxiv-2502-17609
+      - src-arxiv-2605-13555
+
+subsets:
+  - id: synthrad#task1-mri-to-ct
+    label: Task 1, MRI-to-CT for MRI-only and MRI-based adaptive radiotherapy
+    scored_separately: true
+    evidence:
+      - source: src-gc-synthrad2025-home
+        quote: 'Task 1: MRI-to-sCT generation to facilitate MRI-only and MRI-based adaptive radiotherapy.'
+      - source: src-gc-synthrad2023-home
+        quote: 'Two tasks are defined: Task 1 MRI-to-sCT generation to facilitate MR-only RT. Task 2 CBCT-to-sCT
+          generation to facilitate IGART.'
+    notes: 540 MRI-CT pairs (brain and pelvis) in 2023 and 890 (head and neck, thorax, abdomen) in
+      2025; ranked separately from Task 2, with every anatomy in one ranking.
+  - id: synthrad#task2-cbct-to-ct
+    label: Task 2, CBCT-to-CT for CBCT-based adaptive radiotherapy
+    scored_separately: true
+    evidence:
+      - source: src-gc-synthrad2025-home
+        quote: 'Task 2: CBCT-to-sCT generation to facilitate CBCT-based adaptive radiotherapy.'
+    notes: 540 CBCT-CT pairs in 2023 and 1,472 in 2025; the 2023 tasks did not share patients.
+
+metrics:
+  - synthrad-sct-mae
+  - synthrad-sct-psnr
+  - synthrad-sct-ssim
+  - synthrad-gamma-pass-rate
+metrics_note: The image-similarity metrics and the dose metric most often reported; the rankings
+  also use the dose MAE and the DVH metric for photon and proton plans and, from 2025, segmentation
+  Dice and HD95. No metric is the headline, because both editions rank on an aggregate over all of
+  them.
+
+tags:
+  - synthetic-ct
+  - image-synthesis
+  - radiotherapy
+  - mri
+  - cbct
+  - ct
+  - dose-calculation
+  - challenge
+  - miccai
+
+# --- Curation --------------------------------------------------------------------------------
+
+curation:
+  added_by: agent (P1-S12 sweep follow-up)
+  added_on: 2026-11-28
+  last_verified: 2026-11-28
+  verification_status: ai-drafted-unverified
+  sources:
+    - src-arxiv-2403-08447-v3
+    - src-arxiv-2403-08447
+    - src-arxiv-2303-16320
+    - src-arxiv-2502-17609
+    - src-arxiv-2605-13555
+    - src-gc-synthrad2023-home
+    - src-gc-synthrad2025-home
+    - src-gc-synthrad2025-metrics
+    - src-gc-synthrad2025-rules
+    - src-github-synthrad2025-metrics-readme
+    - src-arxiv-2610-40046
+  sources_note: >
+    The 2023 report's v3 PDF and five arXiv abstract pages (DOIs, not archived) with the cited sentences
+    alone as extracts, clear of the author lists, running heads and submitter lines. The SynthRAD2023
+    home, SynthRAD2025 home and Metrics & Ranking pages and the metrics README are withheld from archiving
+    because they name authors or contacts; the Timeline & Rules page names no one in its text but its
+    'Email organizers' link is an organiser's personal e-mail address, so it is withheld too. robots.txt
+    for both Grand Challenge sites disallows /api/ and account paths and names no AI agent.
+  confidence: medium
+  review_checks:
+    - check: No medicine-health leaf names producing a medical image, by synthesis or reconstruction
+        (tag-gap logged, proposing medicine-health/medical-image-formation). treatment-planning is
+        primary as the nearest leaf because most ranked metrics are plan doses, with
+        vision/image-restoration-enhancement secondary. If the image-similarity half is read as
+        deciding, as for BraTS's inpainting task, the vision leaf would be primary. Confirm.
+      field: domain.primary
+      source: src-gc-synthrad2025-metrics
+      quote: For each sCT, the plan will be recalculated without replanning to avoid possible
+        differences due to plan optimization.
+    - check: One entry with SynthRAD2023 and SynthRAD2025 as editions (same two tasks, new patients,
+        anatomies, centres and test sets) and the tasks as subsets. The anatomies are reported but
+        not ranked separately, so they are not subsets. DoseRAD2026 (arXiv 2604.12778, a
+        dose-calculation challenge dataset) was seen in a search and not read; confirm it is a
+        separate benchmark rather than a SynthRAD edition.
+      field: versions
+    - check: activity leaderboard-live-no-round rests on the stated post-challenge windows (2023 to
+        20 September 2028 by the report, 2025 to 15 March 2030 by the rules; the sweep's API reading
+        gave 2030-03-16); the boards themselves were not read. Re-check in 2028, when the 2023
+        window closes.
+      field: activity
+      source: src-arxiv-2403-08447-v3
+      quote: After the challenge, a post-challenge test phase was opened, and the preliminary and
+        validation phases were reopened to enable continuous evaluation of algorithms until
+        September 20, 2028.
+    - check: The 2023 test data are due on Zenodo from 1 January 2028, eight months before the 2023
+        post-challenge phase closes, so post-challenge scores after that date are on public cases;
+        contamination_risk should rise then, or the board's results be marked.
+      field: data.contamination_risk
+      source: src-arxiv-2403-08447-v3
+      quote: (test, available from 01-01-2028)
+    - check: Sources disagree on SynthRAD2023's validation phase. The home page says containers for
+        validation and test and two submissions a week; the report says the validation phase took
+        locally produced sCTs, two every four days. The test phase, which decides data.access, is a
+        container run in both.
+      field: data.access
+      source: src-arxiv-2403-08447-v3
+      quote: The validation phase began on June 1, 2023, and was a Type-1 challenge in which
+        participants were required to execute the inference locally and submit the corresponding
+        sCTs.
+    - check: generation-fidelity rather than scientific-prediction. Hounsfield units are tissue
+        attenuation, a physical property, and the dose metrics test it physically; but the output is
+        an image matched to an acquired reference, as in restoration benchmarks.
+      field: capability
+    - check: model-derived-metric rests on SynthRAD2025's Dice and HD95 being computed on
+        segmentations by TotalSegmentator and a custom nnU-Net; their versions are archived in the
+        organisers' evaluation repository, not read, and are part of the result.
+      field: evaluation_method
+      source: src-gc-synthrad2025-metrics
+      quote: The images will be segmented using deep learning-based image segmentation solutions
+        (TotalSegmentator and nnUnet).
+    - check: The metrics README says the image metrics are MSE, PSNR and MS-SSIM, where the Metrics
+        & Ranking page and both reports say MAE; the metric record follows the page and the reports.
+      field: metrics
+      source: src-github-synthrad2025-metrics-readme
+      quote: Thes metrics include the mean squared error (MSE), peak signal to noise ratio (PSNR),
+        and multiscale structural similarity (MS-SSIM).
+    - check: maintainer_type community-collective (a DLinRT subgroup across institutions,
+        per-edition organisation accounts) against conference-workshop (a MICCAI challenge) and
+        academic-lab (the metrics README's contacts are at UMC Utrecht, outside the extract).
+      field: governance.maintainer_type
+    - check: maintainer-competes-on-own-benchmark not set. 2023 barred organisers, data providers
+        and contributors; 2025 lets members of the organisers' institutes enter if not organisers,
+        contributors or data providers and without recent co-authorship with them. No source read
+        shows an entrant's affiliation matching an organiser's institute.
+      field: governance.independence_flags
+      source: src-gc-synthrad2025-rules
+      quote: Members of the organizers' institutes may participate in the challenge if not listed
+        among the organizers, contributors, or data providers
+    - check: dataset_licence is null. 2023's data are CC BY-NC with no version given; 2025's are
+        'CC-BY(-NC) 4.0' for four centres (ambiguous between BY and BY-NC) and a challenge-only
+        limited licence for the fifth, so the SynthRAD2025 Data page (HTTP 403) or the Zenodo
+        records should be read.
+      field: data.dataset_licence
+      source: src-gc-synthrad2025-rules
+      quote: Data from center D is provided with a limited license (Limited Use License Center D)
+        that allows the use of the data solely for the challenge and is only valid as long as the
+        challenge is active.
+  unreachable:
+    - url: https://synthrad2023.grand-challenge.org/Evaluation/
+      http_status: 403
+      consequence: SynthRAD2023's metric and ranking details come from the challenge report instead.
+    - url: https://synthrad2025.grand-challenge.org/data/
+      http_status: 403
+      consequence: SynthRAD2025's data licences and download routes come from the rules page and the
+        dataset paper's abstract; the Zenodo records were not opened.
+  personal_data_excluded:
+    - source: src-gc-synthrad2023-home
+      what: The citations' author lists, the background's cited authors and an organiser's personal
+        e-mail address in the 'Email organizers' link.
+    - source: src-gc-synthrad2025-home
+      what: The dataset paper's and challenge report's first authors, the background's cited authors
+        and an organiser's personal e-mail address in the 'Email organizers' link.
+    - source: src-gc-synthrad2025-metrics
+      what: The cited authors of the planning guidelines and the gamma-index method, and an
+        organiser's personal e-mail address in the 'Email organizers' link.
+    - source: src-gc-synthrad2025-rules
+      what: An organiser's personal e-mail address in the 'Email organizers' link.
+    - source: src-github-synthrad2025-metrics-readme
+      what: Two organisers' names, e-mail addresses and a social-media handle in the contact
+        section.
+    - source: src-arxiv-2403-08447-v3
+      what: The author block, the running heads naming the first authors, team member names and the
+        citations.
+    - source: src-arxiv-2403-08447
+      what: The author list and the submitter line.
+    - source: src-arxiv-2303-16320
+      what: The author list and the submitter line.
+    - source: src-arxiv-2502-17609
+      what: The author list and the submitter line.
+    - source: src-arxiv-2605-13555
+      what: The author list and the submitter line.
+    - source: src-arxiv-2610-40046
+      what: The author list and the submitter line.

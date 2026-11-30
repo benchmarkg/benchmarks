@@ -1,0 +1,580 @@
+# data/benchmarks/medicine-health/airway-tree-modeling.yaml
+#
+# P1-S12 sweep follow-up: a new entry from the 2026-11-16 medicine-health sweep's new-candidate finding.
+# Filled from the ATM'22 challenge paper (arXiv 2303.05745, read as its v3 PDF; Medical Image Analysis 90, 102957,
+# 2023), read in 40-character windows that keep the author list, affiliations, e-mail addresses and cited names out;
+# the ATM'22 home page on atm22.grand-challenge.org and the ATM26 home, Evaluation and Timeline pages on
+# atm26.grand-challenge.org, scripts and styles stripped; and the abstract page of a 2026 paper that evaluates on
+# ATM'26 training data (arXiv 2610.40702). The two editions' Dataset pages, ATM'22's Evaluation Guideline page and
+# ATM26's Submission Guidelines page answered HTTP 403 and were not read. The leaderboards and final-results pages,
+# which show participants' user and team names, the organisers' pages, the ATM'22 repository (a personal GitHub
+# account), the two method papers the ATM26 page also asks users to cite (doi 10.1007/s11548-025-03368-3 and arXiv
+# 2412.11039) and Grand Challenge's API, which its robots.txt disallows, were not read. Every quote below is checked
+# by the quote-substring validator against those Sources' committed extracts.
+
+id: airway-tree-modeling
+name: Airway Tree Modeling (ATM)
+aliases:
+  - ATM
+  - ATM'22
+  - ATM22
+  - ATM26
+  - Multi-site, Multi-Domain Airway Tree Modeling
+  - Airway Tree Modeling 26
+tagline: Airway tree segmentation in chest CT (MICCAI 2022, 2026); 2026 adds branch labelling and
+  bronchoscopy tracks.
+description: >
+  A pulmonary airway challenge series on Grand Challenge, run by a team at Shanghai Jiao Tong
+  University's Institute of Medical Robotics with MICCAI 2022 (ATM'22) and MICCAI 2026 in Strasbourg
+  (ATM26). ATM'22 released 500 chest CT scans from the public LIDC-IDRI collection and a Shanghai
+  hospital, including COVID-19 scans as a noisy domain, with airway trees delineated and checked by
+  three radiologists: 300 for training, 50 for validation and 150 for a hidden test set. Systems output
+  a binary airway mask, of which only the largest connected component is scored, and the 2022 ranking
+  averaged tree length detected rate, branch detected rate, Dice and precision. The test phase took
+  Docker containers only, with a short method paper. ATM26 keeps binary segmentation as Track 1 with
+  new reference masks and adds branch-wise anatomical labelling (Track 2) and frame-level recognition
+  of 32 anatomical landmarks in rendered bronchoscopy sequences (Track 3); each track ranks by the mean
+  of per-metric ranks, with clDice and a Betti error among Track 1's metrics. Data need registration and
+  a signed agreement, and redistribution is prohibited. Both editions keep long-term boards, and
+  ATM26's Track 3 opened on 15 November 2026 with its final test phase still to come.
+self_description:
+  source: src-gc-atm26-home
+  quote: ATM26 extends airway tree modeling from binary segmentation to structured airway
+    understanding
+paper:
+  title: "Multi-site, Multi-domain Airway Tree Modeling (ATM'22): A Public Benchmark for Pulmonary Airway
+    Segmentation"
+  arxiv: '2303.05745'
+  doi: 10.1016/j.media.2023.102957
+  version_read: v3
+  source: src-arxiv-2303-05745-v3
+released: 2022-05-30
+released_note: The release of the ATM'22 training data; the home page dates the website's opening to
+  April 2022 and registration to May 2022.
+released_source: src-gc-atm22-home
+released_quote: '2022/05/30: The training data have been released!'
+release_venue: MICCAI 2022 (ATM'22); MICCAI 2026, Strasbourg (ATM26)
+
+# --- Taxonomy --------------------------------------------------------------------------------
+
+domain:
+  primary: medicine-health/medical-imaging-segmentation
+  secondary:
+    - vision/segmentation
+    - vision/video-understanding
+  per_edition: true
+domain_basis:
+  reason: Tracks 1 and 2 score voxel masks of the airway tree, a clinically defined structure, in
+    chest CT against reference masks delineated and checked by radiologists, which the leaf's
+    inclusion test takes although Dice is a vision metric; vision/segmentation is secondary, as for
+    kits. ATM26's Track 3 labels frames of rendered bronchoscopy sequences and scores landmark
+    segments over time, so vision/video-understanding is a secondary of that edition only
+    (per_edition).
+  source: src-arxiv-2303-05745-v3
+  quote: Theses preliminary annotations were carefully delineated and manually double-checked by
+    three radiologists with more than five years of professional experience
+domain_considered_and_rejected:
+  - term: vision/medical-imaging-cv
+    reason: The challenge pursues topology-aware methods, but the targets are anatomical airway
+      branches against radiologists' masks, and the stated purpose is clinical (disease assessment,
+      bronchoscopic navigation), which the term's exclusion test sends to medicine-health.
+  - term: medicine-health/medical-imaging-diagnostic
+    reason: No finding or diagnosis is scored. Track 3's per-frame labels are anatomical landmarks
+      for bronchoscope localisation, not findings; no medicine-health leaf names that task, which is
+      logged as a vocabulary gap (review_checks).
+capability:
+  - perception
+capability_basis:
+  perception:
+    reason: The input is a chest CT volume (or, in Track 3, bronchoscopy frames) and the score
+      measures how much of the airway tree, down to distal branches, the predicted mask recovers.
+    source: src-gc-atm26-home
+    quote: Participants are expected to generate a connected airway mask covering the trachea, main
+      bronchi, lobar bronchi, segmental bronchi, and distal branches.
+capability_considered_and_rejected:
+  - term: distribution-shift-generalization
+    reason: ATM'22 reports its 58 COVID-19 test scans as a noisy domain of their own, and its test
+      set adds a scanner vendor, but the passages read do not say whether COVID-19 scans were absent
+      from training, so the inclusion test's held-out condition is not shown (review_checks).
+    source: src-arxiv-2303-05745-v3
+    quote: In the hidden test set, The number of COVID-19 CT scans is 58
+  - term: spatial-reasoning
+    reason: Track 2 assigns anatomical branch names over the airway graph, but what is scored is the
+      labelling of image structures, which perception covers; no item poses a spatial question.
+
+evaluation_method:
+  - domain-metric
+  - classification-metric
+  - composite
+  - entrant-relative-ranking
+evaluation_method_basis:
+  reason: The airway metrics (tree length and branch detected rates, Dice, clDice, Betti error) are
+    defined within the field; precision (2022), branch accuracy and F1 (Track 2) and frame macro-F1
+    and accuracy (Track 3) are general statistics. ATM'22 ranked by the equal-weight mean of TD, BD,
+    DSC and precision, a combination of both kinds (composite); ATM26 ranks each track by the mean
+    of per-metric ranks against the other entrants, so adding a submission moves the others' places.
+  source: src-gc-atm26-evaluation
+  quote: For each track, the final ranking is determined by the mean rank position of a submission
+    across all the ranking metrics described below.
+evaluation_method_considered_and_rejected:
+  - term: human-expert-eval
+    reason: Radiologists draw and check the reference masks, but no expert judges a submission; the
+      scoring is automatic.
+designed_for_subjects:
+  - domain-specialist-model
+designed_for_subjects_basis:
+  reason: Entrants are segmentation and recognition networks trained on the challenge's labelled CT
+    scans for a clinically defined task, which task-specific-supervised-model's exclusion test sends
+    here.
+  source: src-arxiv-2303-05745-v3
+  quote: 22 teams had submitted the algorithm dockers successfully in the test phase before the test
+    phase submission deadline (August 31, 2022).
+as_used:
+  - protocol: Training on part of the ATM'26 training data and scoring 30 held-out adult cases
+      locally by Dice and branch detection rate, with nothing submitted to a board.
+    split: 30 held-out adult cases of the ATM'26 training set
+    source: src-arxiv-2610-40702
+    quote: On 30 held-out adult CTs from the ATM'26 training set, A-Fuse reaches a Dice score of
+      93.24% and the highest branch detection rate among compared methods (92.05%).
+    note: Anchored fusion of three airway segmentation models (arXiv 2610.40702, October 2026). The
+      test labels of both editions stay with the organisers.
+
+lifecycle: active
+lifecycle_basis:
+  reason: The series ran its 2026 edition at MICCAI 2026, and a paper posted in October 2026
+    evaluates on that edition's training data.
+  source: src-arxiv-2610-40702
+  quote: On 30 held-out adult CTs from the ATM'26 training set, A-Fuse reaches a Dice score of
+    93.24% and the highest branch detection rate among compared methods (92.05%).
+activity: accepting-submissions
+activity_note: ATM26's Track 3 opened on 2026-11-15 with a validation board, and its final test
+  phase opens later, so a round of the 2026 edition is open now. Tracks 1 and 2 finished their
+  MICCAI round (test deadline 2026-09-22) and reopened long-term boards on 2026-10-01; ATM'22's
+  long-term validation phase also still runs, with Docker submissions to its long-term test set by
+  e-mail.
+activity_basis:
+  reason: The ATM26 home page, read on 2026-11-28, says Track-3 validation submissions are open and
+    the Track-3 final test phase is still to open.
+  source: src-gc-atm26-home
+  quote: Track-3 validation submissions are open now through the same form as Track-1 and Track-2;
+    the Track-3 Final Test phase opens later.
+
+# --- Admissibility (04 S5; 00 S6 A5) ---------------------------------------------------------
+
+learned_entrant_evidence:
+  - system: The InferVision Medical Technology team's airway segmentation network (test index T6),
+      first in the ATM'22 test phase
+    source: src-arxiv-2303-05745-v3
+    observed_on: 2026-11-28
+    quote: Specifically, T6 achieved the 95.919% TD, 94.729% BD, 93.910% DSC, 93.53% Precision
+  - system: A-Fuse, an anchored fusion of three airway segmentation networks, evaluated on held-out
+      ATM'26 training cases
+    source: src-arxiv-2610-40702
+    observed_on: 2026-11-28
+    quote: On 30 held-out adult CTs from the ATM'26 training set, A-Fuse reaches a Dice score of
+      93.24% and the highest branch detection rate among compared methods (92.05%).
+evaluation_target: learned-system
+execution_mode: automated
+ground_truth_source: held-out-labels
+ground_truth_source_note: ATM'22's reference masks came from an ensemble of models' preliminary
+  segmentations, then delineated and double-checked by three radiologists; ATM26's Track 1 uses
+  high-quality reference masks whose making is described on its Dataset page, which was not read.
+reproducible_by_third_party: false
+reproducible_by_third_party_basis:
+  reason: The test scans and their labels stay with the organisers, who run the submitted
+    containers, so only they can produce an official test score.
+  source: src-arxiv-2303-05745-v3
+  quote: 150 CT scans are kept entirely hidden by the organizers, which means that the input images
+    are inaccessible to the participants.
+
+task:
+  exists: true
+  input:
+    - one chest CT volume (NIfTI), in Tracks 1 and 2 and in ATM'22
+    - in ATM26 Track 3, a case's rendered bronchoscopy sequences along the airway tree, as PNG
+      frames
+  output: A binary airway mask with the input's origin and spacing (ATM'22, ATM26 Track 1); an
+    anatomically labelled airway tree (Track 2); or a per-frame CSV of one of 32 landmark classes
+    (Track 3).
+  scoring: ATM'22 kept the largest connected component and ranked by the mean of tree length
+    detected rate, branch detected rate, Dice and precision on the hidden test set. ATM26 ranks each
+    track by the mean of per-metric ranks (Track 1 Dice, clDice, TLD, BD and Betti error; Track 2
+    branch accuracy, F1, subtree consistency, topological distance, Dice, clDice and tree accuracy;
+    Track 3 frame macro-F1, frame accuracy, segmental edit score and segmental F1@50).
+  tests_hidden_from_system: true
+  source: src-gc-atm26-evaluation
+  quote: a submission's final score is the mean of its metric ranks, with the lowest mean rank
+    placed first
+
+# --- Data ------------------------------------------------------------------------------------
+
+data:
+  access: private-test-server
+  access_note: Training data (and ATM'22's 50 validation scans, whose predictions the validation
+    board scores) go to registered teams who sign and return a data agreement. The test scans never
+    reach the teams; their containers run on the organisers' side. The dataset may not be
+    redistributed or passed to others.
+  access_basis:
+    reason: The test inputs as well as their labels are held by the organisers, and only a packaged
+      Docker container was a valid test submission in 2022.
+    source: src-arxiv-2303-05745-v3
+    quote: To guarantee the fairness of the competition, the packaged docker is the only valid
+      submission in the test stage.
+  refresh: periodic-recompetition
+  refresh_note: Two dated editions. ATM26 brings new evaluation data at the family level (Track 2's
+    branch labels, Track 3's bronchoscopy sequences, new reference masks for Track 1); whether Track
+    1's test scans are new or ATM'22's 150 is not stated in the pages read.
+  refresh_source: src-gc-atm26-home
+  refresh_quote: (i) airway segmentation, which follows the main settings of ATM22 while using
+    high-quality reference masks to support robust benchmarking and continuity with prior work
+  data_provenance:
+    - real-world-instrument
+    - expert-authored
+  data_provenance_note: Clinical chest CT from three scanner vendors, drawn from the public
+    LIDC-IDRI collection and a Shanghai chest hospital, with airway masks pre-segmented by an
+    ensemble of models and then delineated and double-checked by three radiologists of five or more
+    years' experience. The provenance of ATM26's masks and bronchoscopy renderings was not read.
+  data_provenance_source: src-arxiv-2303-05745-v3
+  data_provenance_quote: Theses preliminary annotations were carefully delineated and manually
+    double-checked by three radiologists with more than five years of professional experience
+  contamination_risk: low
+  contamination_risk_note: ATM'22's 150 test scans were never released, inputs included, and the
+    long-term test phase still takes containers only; the training scans come partly from LIDC-IDRI,
+    which is public, but no source read places a test scan there. ATM26's test data were not read.
+  contamination_evidence:
+    - source: src-arxiv-2303-05745-v3
+      stance: against
+      quote: 150 CT scans are kept entirely hidden by the organizers, which means that the input
+        images are inaccessible to the participants.
+  ceiling_anchor_type: theoretical-maximum
+  ceiling_anchor_type_note: Every metric is a rate or overlap bounded at 100% (Betti error and
+    topological distance at 0); no source read reports agreement between the three radiologists.
+  dataset_licence: ATM data agreement (signed at registration; redistribution and transfer
+    prohibited)
+  dataset_licence_note: No named licence was found on the pages read; the Dataset pages, which may
+    give the terms, answered HTTP 403.
+  dataset_licence_source: src-gc-atm22-home
+  dataset_licence_quote: The redistribution of this dataset is strictly prohibited.
+  size:
+    - count: 500
+      unit: chest CT scans (300 training, 50 validation, 150 test)
+      subset: ATM'22
+      source: src-arxiv-2303-05745-v3
+      quote: including 500 CT scans (300 for training, 50 for validation, and 150 for testing)
+    - count: 58
+      unit: COVID-19 CT scans in the hidden test set
+      subset: ATM'22 test
+      source: src-arxiv-2303-05745-v3
+      quote: In the hidden test set, The number of COVID-19 CT scans is 58
+    - count: 32
+      unit: anatomical landmark classes (13 proximal, 19 segmental bronchi)
+      subset: ATM26 Track 3
+      source: src-gc-atm26-home
+      quote: 'The task predicts one of 32 anatomical landmarks per frame: 13 proximal airway classes (trachea,
+        main, lobar and basal-trunk bronchi) and 19 segmental bronchi.'
+  size_note: ATM26's case counts are on its Dataset page, which answered HTTP 403.
+  submission_limit: null
+  submission_limit_note: ATM'22's long-term validation phase sets no limit; the test phases' limits
+    and ATM26's were not read (the Submission Guidelines page answered HTTP 403).
+  submission_limit_source: src-gc-atm22-home
+  submission_limit_quote: the online long-term validation phase is still running. We do not limit
+    the submission
+
+# --- Governance ------------------------------------------------------------------------------
+
+governance:
+  maintainer: The ATM organisers at the Institute of Medical Robotics, Shanghai Jiao Tong
+    University, with clinical partners in Shanghai
+  maintainer_basis:
+    reason: The ATM'22 paper lists its organisers at Shanghai Jiao Tong University's Institute of
+      Medical Robotics and a Shanghai chest hospital (affiliations beside names, so not quoted); the
+      same team announced ATM26 on the ATM'22 page, and ATM26 is funded by a Shanghai Jiao Tong
+      University programme. The ATM'22 repository sits in an organiser's personal GitHub account.
+    source: src-gc-atm26-home
+    quote: This challenge is sponsored by the AI for Science Seed Program of Shanghai Jiao Tong
+      University
+  maintainer_type: academic-lab
+  maintainer_type_note: consortium was considered, since ATM26 runs within the SENSAR (Sino-European
+    Surgical Autonomy in Robotics) network's challenges, but the pages read name one institute's
+    team as organiser and funder.
+  submission_process:
+    - containerized-algorithm-submission
+    - held-out-server
+    - publication-gated
+  submission_process_note: Validation predictions are scored automatically on Grand Challenge. For
+    ATM'22's test phase teams sent a Docker image and a short method paper (two pages at least) by
+    e-mail, and the top five had to publish their code; ATM26's final test went through a form, and
+    Track 3 takes one inference container.
+  submission_process_source: src-gc-atm22-home
+  submission_process_quote: A short paper that describes your methods and experiment settings, 2
+    pages at least
+  independence_flags:
+    - flag: single-evaluator-private-test-set
+      source: src-arxiv-2303-05745-v3
+      quote: 150 CT scans are kept entirely hidden by the organizers, which means that the input
+        images are inaccessible to the participants.
+  independence_flags_note: The organisers hold the test scans and run every test submission. ATM'22
+    entrants included teams from other Shanghai Jiao Tong University schools, but a shared
+    university is not a shared lab, and no source read shows the organisers' institute entering;
+    maintainer-competes-on-own-benchmark is not set (review_checks). No prize or sponsor of the 2022
+    edition was read; ATM26 is funded by the organisers' own university.
+  independence_assessed: true
+
+# --- Execution -------------------------------------------------------------------------------
+
+execution:
+  compute_tier: null
+  compute_tier_note: The organisers run the submitted containers on their own hardware, and no page
+    read states its specification or a time limit.
+  reproducibility_tier: not-independently-reproducible
+  reproducibility_tier_basis:
+    reason: The official test score needs scans and labels only the organisers hold.
+    source: src-arxiv-2303-05745-v3
+    quote: 150 CT scans are kept entirely hidden by the organizers, which means that the input
+      images are inaccessible to the participants.
+  reproducibility_blockers:
+    - private-test-set
+  harness_availability: official-harness
+  harness: The ATM'22 evaluation code in the challenge's repository, which computes the four ranking
+    metrics on the largest connected component
+  harness_note: Read, not run. The paper points to the official repository for the evaluation code;
+    the repository is in a personal account and was not read, so its contents, ATM26's Track 2 and 3
+    metrics included, are not confirmed.
+  harness_source: src-arxiv-2303-05745-v3
+  harness_quote: The implementation of the evacuation code can be found in our official
+  code_licence: null
+  code_licence_note: The repository was not read.
+  runnable_via:
+    - custom
+  maintainer_rerun_policy: unstated
+
+comparability:
+  # Beyond the fallback profile: which edition and track (ATM'22's binary segmentation, or ATM26's Track 1, 2 or 3),
+  # which board (an edition's final test, its validation board, or a long-term validation or test board), and the
+  # ranking rule (2022's mean score or 2026's mean rank, which depends on the pool).
+  material_extra:
+    - subset_used
+
+aggregation_policy: official-aggregate
+aggregation_policy_basis:
+  reason: ATM'22 ranked by the mean of four metrics; ATM26 ranks each track by the mean of
+    per-metric ranks. No metric is a headline across the editions.
+  source: src-arxiv-2303-05745-v3
+  quote: Since all metrics are normalized into [0%, 100%], the mean score calculation is adopted as
+    the ranking criterion
+
+liveness:
+  last_checked: 2026-11-28
+
+homepage: https://atm26.grand-challenge.org/
+homepage_note: The latest edition's site; ATM'22's is https://atm22.grand-challenge.org/, which
+  still runs a long-term validation board and links to ATM26.
+repository: https://github.com/Puzzled-Hui/ATM-22-Related-Work
+repository_note: The ATM'22 paper calls it the official repository (evaluation code, Docker
+  examples); it is a personal account and was not read.
+dataset_url: null
+dataset_url_note: Data are released after registration and a signed agreement; the Dataset pages
+  answered HTTP 403.
+leaderboard_url: null
+leaderboard_url_note: The leaderboards were not read; Grand Challenge leaderboards show
+  participants' user names.
+
+versions:
+  - version: '2022'
+    label: ATM'22 (MICCAI 2022)
+    version_kind: edition
+    released: 2022-05-30
+    items: 500
+    changes: The first edition, binary airway segmentation of 500 chest CT scans (300 training, 50
+      validation, 150 hidden test, COVID-19 scans among them), ranked by the mean of TD, BD, DSC and
+      precision; Docker-only test phase ending 31 August 2022, then long-term validation and test
+      phases.
+    breaking: true
+    superseded_by: '2026'
+    frozen: true
+    sources:
+      - src-arxiv-2303-05745-v3
+      - src-gc-atm22-home
+  - version: '2026'
+    label: ATM26 (MICCAI 2026, Strasbourg)
+    version_kind: edition
+    released: 2026-06-15
+    changes: Binary segmentation kept as Track 1 with new reference masks and topology metrics
+      (clDice, Betti error); branch-wise anatomical labelling (Track 2) and bronchoscopy landmark
+      recognition (Track 3, opened 2026-11-15) added; each track ranked by mean metric rank.
+    breaking: true
+    supersedes_version: '2022'
+    frozen: false
+    sources:
+      - src-gc-atm26-home
+      - src-gc-atm26-evaluation
+      - src-gc-atm26-timeline
+
+subsets:
+  - id: airway-tree-modeling#track-1-binary-segmentation
+    label: ATM26 Track 1, binary airway segmentation (continuing ATM'22's task)
+    scored_separately: true
+    evidence:
+      - source: src-gc-atm26-home
+        quote: (i) airway segmentation, which follows the main settings of ATM22 while using
+          high-quality reference masks to support robust benchmarking and continuity with prior work
+    notes: A connected airway mask from chest CT; Dice, clDice, TLD, BD and Betti error, ranked by
+      mean rank.
+  - id: airway-tree-modeling#track-2-anatomical-labeling
+    label: ATM26 Track 2, branch-wise anatomical labelling
+    scored_separately: true
+    evidence:
+      - source: src-gc-atm26-home
+        quote: Participants are required to assign anatomical labels to airway branches and generate
+          an anatomically consistent airway representation.
+      - source: src-gc-atm26-evaluation
+        quote: SC evaluates the proportion of subtrees meeting the segmental consistency criterion
+    notes: Segmental branch labels on the airway graph, scored by branch accuracy, F1, subtree
+      consistency, topological distance, tree accuracy and multi-class Dice and clDice.
+  - id: airway-tree-modeling#track-3-landmark-recognition
+    label: ATM26 Track 3, landmark recognition for endobronchial intervention
+    scored_separately: true
+    evidence:
+      - source: src-gc-atm26-home
+        quote: Participants submit one inference container that reads the PNG sequences and writes a
+          per-frame label CSV
+      - source: src-gc-atm26-evaluation
+        quote: the mean frame-level F1 over the fixed 32-class landmark schema, 13 proximal and 19
+          segmental classes
+    notes: Frame labels over rendered bronchoscopy sequences, scored by frame macro-F1, accuracy,
+      segmental edit score and segmental F1@50; opened 2026-11-15, final test phase not yet open. No
+      medicine-health leaf names this task (taxonomy/_failures).
+
+lineage:
+  role: root
+lineage_note: No lineage edge. ATM'22 positions itself against EXACT'09, an earlier airway
+  extraction challenge by other organisers, which is not catalogued; ATM26 is the same team's second
+  edition, recorded as a version.
+
+tags:
+  - airway
+  - chest-ct
+  - segmentation
+  - topology
+  - bronchoscopy
+  - challenge
+  - miccai
+
+# --- Curation --------------------------------------------------------------------------------
+
+curation:
+  added_by: agent (P1-S12 sweep follow-up)
+  added_on: 2026-11-28
+  last_verified: 2026-11-28
+  verification_status: ai-drafted-unverified
+  sources:
+    - src-arxiv-2303-05745-v3
+    - src-gc-atm22-home
+    - src-gc-atm26-home
+    - src-gc-atm26-evaluation
+    - src-gc-atm26-timeline
+    - src-arxiv-2610-40702
+  sources_note: >
+    The ATM'22 paper's v3 PDF (a DOI, not archived) read as text in 40-character windows; the abstract
+    page of arXiv 2610.40702 (a DOI) for current use. The ATM'22 home page and ATM26's home and
+    Evaluation pages are withheld from archiving because their citation blocks name people (and
+    ATM'22's prints the organisers' e-mail address); ATM26's Timeline page is pending archive.
+  confidence: medium
+  review_checks:
+    - check: One entry for the series with ATM'22 and ATM26 as editions, on the same team, name and
+        task line (ATM'22's page announces ATM26, and Track 1 follows ATM'22's settings). But Track
+        1's test scans may be ATM'22's 150 with new reference masks rather than new cases; if so,
+        that track is a revision of the 2022 items and the version boundary should say so. ATM26's
+        Dataset page, which would settle it, answered HTTP 403.
+      field: versions
+      source: src-gc-atm26-home
+      quote: (i) airway segmentation, which follows the main settings of ATM22 while using
+        high-quality reference masks to support robust benchmarking and continuity with prior work
+    - check: activity accepting-submissions rests on Track 3's open validation board with its final
+        test phase to come. Re-check after the Track-3 final test phase opens and closes (no date is
+        given); once it has closed, the long-term boards of both editions make it
+        leaderboard-live-no-round.
+      field: activity
+      source: src-gc-atm26-timeline
+      quote: 2026-11-15 Track-3 leaderboard opened (validation and test boards, 32-class label guide
+        and baseline release)
+    - check: The sweep's listing record gave ATM26 a run of 2026-07-15 to 2026-09-29; the Timeline
+        page gives 2026-09-22 as the test-phase deadline and 2026-10-01 for the long-term reopening.
+        The listing (Grand Challenge's API) was not read.
+      field: versions
+      source: src-gc-atm26-timeline
+      quote: 2026-09-22 Deadline for test phase submission
+    - check: distribution-shift-generalization is rejected. ATM'22 calls itself multi-domain,
+        reports its COVID-19 test scans as a noisy domain of their own and adds a scanner vendor in
+        the test set, but the passages read do not say whether the training set held COVID-19 scans.
+        If it did not, the term applies.
+      field: capability
+      source: src-arxiv-2303-05745-v3
+      quote: Considering the general performance degradation in the noisy domain, especially
+        topological completeness, further investigation of improving generalization is necessary.
+    - check: Track 3 (landmark recognition in rendered bronchoscopy sequences) fits no
+        medicine-health leaf; vision/video-understanding is recorded as a secondary with
+        per_edition, and the gap is logged with bench tag-gap. A specialist may prefer a
+        domain_override on that subset once a leaf exists.
+      field: domain
+      specialist: true
+    - check: composite and classification-metric are tagged because precision (2022) and the Track 2
+        and 3 accuracies and F1s are general statistics combined with the airway metrics; a reader
+        who counts voxel-wise precision as part of one segmentation method, as kits did for its two
+        metrics, would drop composite.
+      field: evaluation_method
+      source: src-arxiv-2303-05745-v3
+      quote: TD and BD are adopted to measure the topological completeness of segmentation
+        algorithms, meanwhile, DSC and Precision are chosen as the topological correctness
+        measurements.
+    - check: maintainer-competes-on-own-benchmark is not set. ATM'22's 22 test teams included teams
+        from two other Shanghai Jiao Tong University schools; no source read shows the Institute of
+        Medical Robotics entering. The method papers ATM26 asks users to cite are the organisers'
+        own; whether their methods appear as baselines or entries was not read.
+      field: governance.independence_flags
+      source: src-arxiv-2303-05745-v3
+      quote: 22 teams had submitted the algorithm dockers successfully in the test phase before the
+        test phase submission deadline (August 31, 2022).
+    - check: The data terms rest on the home pages (a signed agreement; no redistribution). The
+        Dataset pages, ATM'22's Evaluation Guideline and ATM26's Submission Guidelines answered HTTP
+        403 (they may be limited to participants), so the licence text, ATM26's case counts and
+        submission limits were not read.
+      field: data.dataset_licence
+    - check: harness_availability official-harness rests on the paper's pointer to the evaluation
+        code in the official repository, which sits in a personal account and was not read; whether
+        it covers ATM26's metrics and under which licence is open.
+      field: execution.harness_availability
+      source: src-arxiv-2303-05745-v3
+      quote: The implementation of the evacuation code can be found in our official
+    - check: maintainer_type academic-lab, from the paper's affiliations and the ATM26 funding line;
+        consortium (the SENSAR network) and individual (the repository's personal account) were
+        weighed.
+      field: governance.maintainer_type
+  unreachable:
+    - url: https://atm22.grand-challenge.org/dataset/
+      http_status: 403
+      consequence: ATM'22's data description and terms were not read; the counts come from the
+        paper.
+    - url: https://atm22.grand-challenge.org/evaluation-guideline/
+      http_status: 403
+      consequence: The metric definitions come from the paper instead.
+    - url: https://atm26.grand-challenge.org/dataset/
+      http_status: 403
+      consequence: ATM26's case counts, reference-mask protocol and landmark schema were not read.
+    - url: https://atm26.grand-challenge.org/submission-guidelines/
+      http_status: 403
+      consequence: ATM26's submission format and limits were not read.
+  personal_data_excluded:
+    - source: src-arxiv-2303-05745-v3
+      what: The author list, affiliations, two corresponding authors' e-mail addresses and cited
+        authors' names; the extract keeps 40-character windows.
+    - source: src-gc-atm22-home
+      what: The citation block's author names, a cited earlier challenge's organiser, an organiser's
+        personal-site link and the organisers' e-mail address.
+    - source: src-gc-atm26-home
+      what: The citation block's and BibTeX entries' author names and an organiser's personal-site
+        link.
+    - source: src-gc-atm26-evaluation
+      what: The two references' author names.
+    - source: src-arxiv-2610-40702
+      what: The author list and the submitter line.

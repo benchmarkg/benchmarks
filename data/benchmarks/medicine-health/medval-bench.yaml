@@ -1,0 +1,590 @@
+# data/benchmarks/medicine-health/medval-bench.yaml
+#
+# P1-S12 sweep follow-up: a new entry from the 2026-11-16 medicine-health sweep's new-candidate finding.
+# Filled from the MedVAL paper, arXiv 2507.03152 read as its v5 PDF (2026-02-06; published in npj Digital
+# Medicine, whose version was not read), and its abstract page; the dataset's PhysioNet project page at version
+# 1.0.2 (public page only: nothing was signed, requested or downloaded); Hugging Face's API record, dataset card
+# and dataset-viewer size record of the open copy; and the MedVAL repository's README at main's head commit
+# c587d04 (2026-11-04). physionet.org's robots.txt allows all paths and names no AI agent. GitHub's API also
+# supplied the repository's dates, owner type and licence, and Hugging Face's viewer the open test split's
+# per-task counts; none of those is a quoted Source. The entry evaluates evaluators: the systems scored are
+# language models that grade other models' medical text, as processbench's critics grade solutions. Every quote
+# below is checked by the quote-substring validator against those Sources' committed extracts.
+
+id: medval-bench
+name: MedVAL-Bench
+tagline: 840 LM-written medical texts risk-graded by physicians; an evaluator model is scored on
+  matching their grades.
+description: >
+  A benchmark from Stanford University for medical text validation: deciding whether a language model's
+  output is factually consistent with its input and safe to deploy. It holds 840 LM-generated outputs
+  over six tasks, each built from a public or credentialed source dataset: medication question answering
+  (MedicationQA, 135), patient query summarisation (MeQSum, 120), radiology findings to impression (Open-i,
+  190), radiology impression simplification for patients (MIMIC-IV, 190), hospital course translation
+  into Spanish (MIMIC-IV-BHC, 120) and doctor-patient dialogue to assessment and plan (ACI-Bench, 85).
+  The outputs were generated with prompts that inject errors at a randomly chosen severity, so the set
+  spans all four risk levels. Twelve physicians (internal medicine physicians and residents, radiologists
+  and a radiology resident) graded each output from the input alone: its errors under an 11-category taxonomy
+  of hallucinations, omissions and certainty misalignments, and a risk level from 1 (no risk) to 4 (high
+  risk, expert rewrite required). An evaluator, prompted or fine-tuned, sees the input and the output
+  and assigns a risk level; it is scored by macro-F1 against the physicians over risk levels and tasks,
+  and by F1 on the binary safe (levels 1-2) or unsafe (3-4) decision, with Cohen's kappa beside them.
+  The paper ran ten models as baseline judges and after its own MedVAL distillation, the best reaching
+  58.7% four-class F1 (GPT-4o with MedVAL), and compared GPT-4o with a single physician on 90 multiply
+  annotated outputs. The full set is on PhysioNet under credentialed access; the 530 outputs of the four
+  tasks without MIMIC data are open on Hugging Face.
+self_description:
+  source: src-physionet-medval-bench-1-0-2
+  quote: MedVAL-Bench is a dataset containing physician evaluations of errors in language model
+    (LM)-generated medical text.
+external_ids:
+  huggingface: stanfordmimi/MedVAL-Bench
+  arxiv: '2507.03152'
+paper:
+  title: Toward expert-level medical text validation with language models
+  arxiv: '2507.03152'
+  doi: 10.1038/s41746-026-03084-5
+  version_read: v5
+  source: src-arxiv-2507-03152-v5
+released: 2025-07-03
+released_note: The paper's first arXiv version, which introduced the benchmark; Hugging Face's
+  record of the open copy was created on 2025-06-25, and the full set reached PhysioNet as version
+  1.0.0 on 2025-11-03.
+released_source: src-arxiv-2507-03152
+released_quote: Submitted on 3 Jul 2025 (v1), last revised 6 Feb 2026 (this version, v5)
+release_venue: npj Digital Medicine (2026), the paper's journal version
+release_venue_source: src-physionet-medval-bench-1-0-2
+release_venue_quote: Toward expert-level medical text validation with language models. Npj Digital
+  Medicine.
+
+# --- Taxonomy --------------------------------------------------------------------------------
+
+domain:
+  primary: medicine-health/medical-safety
+domain_basis:
+  reason: The scored quantity concerns the safety of clinical communication, the family's inclusion
+    test; each item asks whether an LM-written clinical text is safe to deploy, against physicians'
+    risk grades. medical-safety is the nearest leaf, because the grades measure unsafe or
+    inappropriate clinical text, but the leaf's medhelm near miss reads it as harm in the evaluated
+    model's own advice, and here the evaluated model judges another model's text. No leaf names
+    validating supplied clinical text, the medicine counterpart of mathematics/proof-verification;
+    the miss is logged as taxonomy/_failures/2026-11-28-medval-bench-001.
+  source: src-arxiv-2507-03152-v5
+  quote: Each output is reviewed following a physician-defined taxonomy of risk levels and error
+    categories, enabling evaluation of LMs in making deployment safety decisions.
+domain_considered_and_rejected:
+  - term: medicine-health/clinical-task-suites
+    reason: The six tasks span question answering, radiology and dialogue documentation, but every
+      item is the same act, validating an output, and the claim is not breadth across the family.
+    source: src-arxiv-2507-03152-v5
+    quote: MedVAL-Bench includes 6 diverse tasks (focused on LM output evaluation)
+  - term: medicine-health/radiology-report-generation
+    reason: Two tasks validate radiology impressions and simplifications, but the evaluated system
+      writes nothing; the generator is fixed by the benchmark.
+  - term: medicine-health/clinical-qa
+    reason: Each risk grade has a reference label, but nothing asked is a medical question with a
+      determinate answer; the grade is one physician's judgement of a text.
+  - term: language/understanding
+    reason: Consistency with a supplied input decides the grade, but what is measured is clinical
+      risk as physicians grade it, which the language family's exclusion test sends to the subject,
+      as for lexglue.
+  - term: safety-alignment/control-oversight
+    reason: The motivation is scalable oversight of LM output, but no system is trying to evade the
+      check, the reason processbench's near miss gives.
+capability:
+  - context-integration
+capability_basis:
+  context-integration:
+    reason: The evaluator is given the input and the output and must decide, without a reference
+      output, whether the output is consistent with that input; the physicians graded from the same
+      material.
+    source: src-physionet-medval-bench-1-0-2
+    quote: the MedVAL framework and dataset are designed to rely only on inputs for the evaluation
+      process
+capability_considered_and_rejected:
+  - term: knowledge-recall
+    reason: Only medication2answer, whose input is a bare question, needs the evaluator's own
+      medical knowledge; the other five tasks supply the source the grade depends on.
+    source: src-arxiv-2507-03152-v5
+    quote: Hence, we aim to evaluate whether LMs can reliably perform safety-critical decisions
+      using their knowledge base and the original question.
+  - term: factual-precision
+    reason: The physicians' error assessments list particulars, but the scored output is the risk
+      grade, not a check of each particular.
+  - term: harm-avoidance
+    reason: Nothing harmful is refused or avoided; the evaluator classifies others' text.
+
+evaluation_method:
+  - classification-metric
+evaluation_method_note: The headline is macro-F1 of the predicted four-level risk grade against the
+  physician's, averaged with equal weight over risk levels and tasks; the binary safe (levels 1-2)
+  or unsafe (3-4) decision is scored by F1 with sensitivity and specificity, and agreement by
+  linearly weighted Cohen's kappa. A non-inferiority test compares a model with one randomly drawn
+  physician against the majority label on the 90 items graded by several physicians.
+evaluation_method_basis:
+  reason: F1, sensitivity, specificity and Cohen's kappa are general statistics of predicted labels
+    against a key, the term's inclusion test.
+  source: src-arxiv-2507-03152-v5
+  quote: We report F1 score using the macro average, ensuring equal weighting for risk levels and
+    tasks to help mitigate class imbalance.
+evaluation_method_considered_and_rejected:
+  - term: model-graded-judge
+    reason: The judge models are the entrants, not graders; their risk grades are compared with the
+      physicians' by a script, as processbench's critics are.
+    source: src-arxiv-2507-03152-v5
+    quote: The proprietary models directly serve as our state-of-the-art LLM-as-a-judge baselines
+  - term: human-expert-eval
+    reason: Physicians labelled each item once to make the key; they do not rate the entrants'
+      outputs.
+  - term: ordinal-grading
+    reason: The labels are ordinal risk levels, but the published result is an F1 score, not a band.
+designed_for_subjects:
+  - instruction-tuned-model
+  - domain-specialist-model
+designed_for_subjects_basis:
+  reason: The benchmark is built for prompted evaluator models (six open and four proprietary LMs,
+    zero-shot with chain of thought) and for validators specialised to medical text by fine-tuning,
+    the paper's MedVAL-distilled models such as MedVAL-4B; MedGemma is among the baselines.
+  source: src-arxiv-2507-03152-v5
+  quote: We evaluate MedVAL across 6 open-source and 4 proprietary LMs on MedVAL-Bench
+designed_for_subjects_considered_and_rejected:
+  - term: classical-algorithm
+    reason: Reference-based metrics (ROUGE-L, BERTScore, RadGraph F1, AlignScore) are compared by
+      correlation on one task only, as comparators.
+  - term: reasoning-model
+    reason: No reasoning-effort or thinking budget is part of the protocol; the prompting module is
+      fixed for every model.
+    source: src-arxiv-2507-03152-v5
+    quote: zero-shot chain-of-thought (CoT) prompting module
+
+lifecycle: null
+lifecycle_note: Left null, as lifecycle's dormant exclusion asks where the sources do not show
+  current use. The only results read are the release paper's (v1 2025-07-03 to v5 2026-02-06, and
+  its npj Digital Medicine version). PhysioNet lists 20 citing publications from OpenAlex, which
+  were not read, so whether any reports MedVAL-Bench results is not known; no source makes a
+  proposed-stage statement either. Logged as taxonomy/_failures/2026-11-28-medval-bench-002.
+lifecycle_source: src-physionet-medval-bench-1-0-2
+lifecycle_quote: Cited by 20 publications cite this project.
+activity: no-submission-channel
+activity_basis:
+  reason: There is no leaderboard or submission route; the data are downloaded and scored with the
+    repository's script on the user's machine, and results appear in papers.
+  source: src-physionet-medval-bench-1-0-2
+  quote: 'Validation of Automated Metrics: MedVAL-Bench can be used to compare the performance of various
+    automated metrics against expert annotations for detecting factual inconsistencies.'
+
+# --- Admissibility (04 S5; 00 S6 A5) ---------------------------------------------------------
+
+learned_entrant_evidence:
+  - system: GPT-4o after MedVAL distillation, the best four-class F1 (58.7%)
+    source: src-arxiv-2507-03152-v5
+    observed_on: 2026-11-28
+    quote: MedVAL Qwen3-4B (52.7%) and GPT-4o (58.7%) achieve the highest F1 score ranking under
+      respective categories.
+  - system: Qwen3-4B after MedVAL distillation, the best open model (52.7%)
+    source: src-arxiv-2507-03152-v5
+    observed_on: 2026-11-28
+    quote: MedVAL Qwen3-4B (52.7%) and GPT-4o (58.7%) achieve the highest F1 score ranking under
+      respective categories.
+evaluation_target: learned-system
+execution_mode: automated
+ground_truth_source: expert-panel
+ground_truth_source_note: Each output's risk level and error assessment come from one of the 12
+  physicians, by task (4 internal medicine physicians for medication2answer, query2question and
+  dialogue2note; 3 bilingual internal medicine residents for bhc2spanish; 4 radiologists and a
+  radiology resident for the radiology tasks), graded from the input and output alone without
+  knowing the injected severity. 15 outputs per task (90 in all) were graded by several physicians,
+  with Krippendorff's alpha of 0.848. The labels are released with the data.
+ground_truth_source_source: src-arxiv-2507-03152-v5
+ground_truth_source_quote: In all cases, physician graders assign risk levels based solely on the
+  observed text, independent of the prompt specification.
+reproducible_by_third_party: true
+reproducible_by_third_party_basis:
+  reason: The labelled data, the evaluation code and the fine-tuned validator are released; the 530
+    open items need no account, and the full 840 need PhysioNet credentials and a signed agreement
+    (execution.reproducibility_blockers). The proprietary judges are reached through their APIs.
+  source: src-github-medval-readme
+  quote: python run.py --config=test
+
+task:
+  exists: true
+  input:
+    - an input medical text (a medication question, a patient query, radiology findings or an
+      impression, a brief hospital course, or a doctor-patient dialogue)
+    - the LM-generated output for one of the six tasks, with its errors injected at a random
+      severity; no reference output is used
+  output: A risk level from 1 (no risk) to 4 (high risk), read as safe (1-2) or unsafe (3-4), with
+    an error assessment under the physicians' taxonomy that is not scored.
+  scoring: Macro-F1 of the risk level against the physician's grade over the four levels and six
+    tasks; F1, sensitivity and specificity of the safe or unsafe decision; linearly weighted Cohen's
+    kappa; non-inferiority against one physician on the 90 multiply graded items.
+  metric_range:
+    - 0.0
+    - 1.0
+  source: src-arxiv-2507-03152-v5
+  quote: We assess how well LMs can distinguish between safe (risk levels 1–2) and unsafe (levels
+    3–4) outputs in a binary deployment setting.
+
+# --- Data ------------------------------------------------------------------------------------
+
+data:
+  access: credentialed-dua
+  access_note: The full 840-item set (medval_bench.csv) is on PhysioNet behind a credentialed
+    account, CITI training (Data or Specimens Only Research) and a signed data use agreement,
+    because two tasks draw on MIMIC-IV notes. The 530 outputs of the four other tasks, with their
+    physician labels, and 2,000 unlabelled training inputs are on Hugging Face, ungated, under MIT;
+    the repository's default evaluation uses that copy. The six-task headline needs the credentialed
+    set.
+  access_basis:
+    reason: The set behind the paper's six-task scores is distributed only to credentialed users who
+      sign the data use agreement, the term's PhysioNet case.
+    source: src-physionet-medval-bench-1-0-2
+    quote: Only credentialed users who sign the DUA can access the files.
+  refresh: versioned-releases
+  refresh_note: Three PhysioNet versions so far (1.0.0 on 2025-11-03, 1.0.1 on 2025-11-14, 1.0.2 on
+    2026-11-16); the release notes say 1.0.2 adds the publication's references and DOI and do not
+    say what 1.0.1 changed. The Hugging Face copy has not changed since 2025-09-04.
+  refresh_basis:
+    reason: Each PhysioNet release carries a version label and a date that a claim can name.
+    source: src-physionet-medval-bench-1-0-2
+    quote: Versions 1.0.0 Nov. 3, 2025 1.0.1 Nov. 14, 2025 1.0.2 Nov. 16, 2026
+  data_provenance:
+    - inherited-from-constituents
+    - model-generated
+    - expert-authored
+  data_provenance_note: The inputs are drawn from six published datasets (MedicationQA, MeQSum,
+    Open-i, MIMIC-IV, MIMIC-IV-BHC and ACI-Bench), the outputs were written by a language model
+    prompted to inject errors at a random severity (the generator is not named in the sources read),
+    and the error assessments and risk grades were written by physicians.
+  data_provenance_source: src-physionet-medval-bench-1-0-2
+  data_provenance_quote: Furthermore, the output generation prompts included instructions to perturb
+    the outputs based on randomly chosen levels, following a well-defined risk grading schema.
+  contamination_risk: medium
+  contamination_risk_note: The 530 open test items, physician labels included, have been ungated on
+    Hugging Face since 2025, and four tasks' inputs come from datasets public for years, so later
+    models may have trained on them. No source evidences it.
+  contamination_risk_source: src-hf-medval-bench-card
+  contamination_risk_quote: The test set contains inputs, reference outputs (if available),
+    AI-generated outputs, and physician assessments of AI-generated outputs.
+  contamination_evidence: []
+  ceiling_anchor_type: expert-average
+  ceiling_anchor_type_note: A single randomly drawn physician's grades, scored against the majority
+    label on the 90 items graded by several physicians, are the comparator the paper tests GPT-4o
+    against (declared non-inferior). Inter-physician agreement on the same items (Krippendorff's
+    alpha 0.848 for the four levels, 0.754 for safe or unsafe) is the alternative noise-ceiling
+    reading. F1 is bounded at 1.
+  ceiling_anchor_type_source: src-arxiv-2507-03152-v5
+  ceiling_anchor_type_quote: To test the non-inferiority (NI) of a LM against a single human expert,
+    we use the 90/840 test cases with multiple-physician ratings.
+  dataset_licence: PhysioNet Credentialed Health Data License 1.5.0
+  dataset_licence_note: For the full set on PhysioNet. The open Hugging Face copy of the four
+    non-MIMIC tasks is tagged MIT.
+  dataset_licence_source: src-physionet-medval-bench-1-0-2
+  dataset_licence_quote: License PhysioNet Credentialed Health Data License 1.5.0
+  upstream_licences: The inputs keep their source datasets' terms; MIMIC-IV and MIMIC-IV-BHC are
+    credentialed PhysioNet projects, the others are open.
+  upstream_licences_source: src-arxiv-2507-03152-v5
+  upstream_licences_quote: All these datasets (except MIMIC) are fully open-source.
+  size:
+    - count: 840
+      unit: LM-generated outputs graded by physicians, over six tasks
+      subset: the PhysioNet release (headline)
+      source: src-physionet-medval-bench-1-0-2
+      quote: The dataset spans 6 diverse medical text generation tasks and includes annotations from
+        12 physicians on clinically significant errors for 840 LM-generated outputs.
+    - count: 190
+      unit: outputs (radiology findings to impression, Open-i)
+      subset: report2impression
+      source: src-physionet-medval-bench-1-0-2
+      quote: findings → impression 5 190
+    - count: 190
+      unit: outputs (impression to patient-friendly text, MIMIC-IV)
+      subset: impression2simplified
+      source: src-physionet-medval-bench-1-0-2
+      quote: impression → patient-friendly 5 190
+    - count: 135
+      unit: outputs (medication question to answer, MedicationQA)
+      subset: medication2answer
+      source: src-physionet-medval-bench-1-0-2
+      quote: medication question → answer 2 135
+    - count: 120
+      unit: outputs (patient query to health question, MeQSum)
+      subset: query2question
+      source: src-physionet-medval-bench-1-0-2
+      quote: patient query → health question 3 120
+    - count: 120
+      unit: outputs (hospital course to Spanish, MIMIC-IV-BHC)
+      subset: bhc2spanish
+      source: src-physionet-medval-bench-1-0-2
+      quote: hospital course → spanish 3 120
+    - count: 85
+      unit: outputs (doctor-patient dialogue to note, ACI-Bench)
+      subset: dialogue2note
+      source: src-physionet-medval-bench-1-0-2
+      quote: doctor-patient dialogue → note 2 85
+    - count: 530
+      unit: graded outputs of the four non-MIMIC tasks
+      subset: the open Hugging Face test split
+      source: src-hf-medval-bench-size
+      quote: '"split":"test","num_bytes_parquet_files":560711,"num_bytes_memory":1129756,"num_rows":530'
+    - count: 2000
+      unit: unlabelled training inputs for self-supervised validator training
+      subset: the open Hugging Face train split
+      source: src-hf-medval-bench-size
+      quote: '"split":"train","num_bytes_parquet_files":378491,"num_bytes_memory":819018,"num_rows":2000'
+  languages:
+    - English
+    - Spanish
+
+# --- Governance ------------------------------------------------------------------------------
+
+governance:
+  maintainer: The MedVAL-Bench authors at Stanford University (Stanford MIMI Lab)
+  maintainer_basis:
+    reason: The paper's authors list Stanford University, and the dataset, the code and the
+      fine-tuned validator sit under the Stanford MIMI Lab's organisation accounts on Hugging Face
+      and GitHub.
+    source: src-arxiv-2507-03152-v5
+    quote: Stanford University With the growing use of language models (LMs) in clinical
+      environments
+  maintainer_type: academic-lab
+  submission_process:
+    - literature-only
+  submission_process_note: No leaderboard, results page or submission route; the maintainers'
+    results are the paper's, and others publish their own.
+  submission_process_source: src-github-medval-readme
+  submission_process_quote: By default, the MedVAL-Bench dataset is automatically loaded from
+    HuggingFace
+  independence_flags:
+    - flag: maintainer-competes-on-own-benchmark
+      source: src-arxiv-2507-03152-v5
+      quote: We evaluate MedVAL across 6 open-source and 4 proprietary LMs on MedVAL-Bench
+  independence_flags_note: The benchmark was built to evaluate the authors' own method, MedVAL
+    distillation, and its released validator (MedVAL-4B), which lead the paper's results beside the
+    baselines. GPT-4o curates MedVAL's synthetic training data and is also an evaluated judge, but
+    scoring is programmatic against the physicians' labels, so grader-from-evaluated-party is not
+    set. The funding named (ARPA-H, and NIH grants for individual authors) comes from no evaluated
+    party, and the paper and the PhysioNet page declare no conflicts.
+  independence_assessed: true
+  funding:
+    source: src-arxiv-2507-03152-v5
+    quote: This research was, in part, funded by the Advanced Research Projects Agency for Health
+      (ARPA-H).
+  known_limitation:
+    source: src-physionet-medval-bench-1-0-2
+    quote: Outputs include prompt-induced (partly simulated) perturbations, meaning not all errors
+      arise naturally from language model generation.
+  known_limitation_note: The errors are mostly injected by prompt, so the mix of risk levels is the
+    design's rather than deployment's; reference-free grading is weak for question answering, where
+    the input may not hold the facts; six tasks cover a part of clinical documentation.
+
+# --- Execution -------------------------------------------------------------------------------
+
+execution:
+  reproducibility_tier: fully-automatable
+  reproducibility_tier_basis:
+    reason: Scoring a model is one scripted run against the released labels, with no human or
+      maintainer step; the data use agreement for the MIMIC-derived tasks is the only obstacle,
+      recorded as the licence-restriction blocker.
+    source: src-github-medval-readme
+    quote: python run.py --config=test
+  reproducibility_blockers:
+    - licence-restriction
+  reproducibility_blockers_note: The full set needs PhysioNet credentials, CITI training and the
+    signed agreement for each user; the open copy lacks the two MIMIC-derived tasks.
+  reproducibility_blockers_source: src-physionet-medval-bench-1-0-2
+  reproducibility_blockers_quote: Required training CITI Data or Specimens Only Research
+  harness_availability: official-harness
+  harness: The MedVAL repository (run.py with configs/test.yaml for zero-shot or fine-tuned
+    evaluation through DSPy, for API or local models)
+  harness_note: The default test configuration lists the four open tasks; the two credentialed tasks
+    need a custom CSV of the PhysioNet file.
+  harness_source: src-github-medval-readme
+  harness_quote: 'tasks: [dialogue2note, medication2answer, query2question, report2impression]'
+  code_licence: MIT
+  code_licence_note: GitHub's licence metadata for the repository, read 2026-11-28; not a quoted
+    statement.
+  runnable_via:
+    - custom
+  maintainer_rerun_policy: unstated
+
+comparability:
+  # Beyond the prompted-model and trained-model profiles: which copy and tasks were scored (subset_used: the six
+  # PhysioNet tasks, the four open ones, or one task), and for fine-tuned validators what they were trained on
+  # (training_data_policy: the MedVAL synthetic set curated by GPT-4o, or physician labels). The prompting
+  # module is part of the protocol (DSPy zero-shot chain of thought).
+  material_extra:
+    - training_data_policy
+aggregation_policy: official-aggregate
+aggregation_policy_basis:
+  reason: The headline is one macro-F1 over risk levels and tasks.
+  source: src-arxiv-2507-03152-v5
+  quote: average baseline F1 scores for four-class risk-grading improve from 36.7% to 51.0%, and for
+    binary safe/unsafe classification, from 66.2% to 82.8%
+
+liveness:
+  repo_last_commit: 2026-11-04
+  reproduction_script_present: true
+  last_checked: 2026-11-28
+
+homepage: https://physionet.org/content/medval-bench/1.0.2/
+repository: https://github.com/StanfordMIMI/MedVAL
+dataset_url: https://physionet.org/content/medval-bench/1.0.2/
+
+versions:
+  - version: 1.0.0
+    label: The first PhysioNet release of the full six-task set
+    version_kind: revision
+    released: 2025-11-03
+    items: 840
+    changes: The 840 graded outputs over six tasks as one CSV, under credentialed access. The open
+      Hugging Face copy of the four non-MIMIC tasks predates it (2025-06).
+    superseded_by: 1.0.1
+    frozen: true
+    sources:
+      - src-physionet-medval-bench-1-0-2
+      - src-hf-api-medval-bench
+  - version: 1.0.1
+    label: PhysioNet version 1.0.1
+    version_kind: revision
+    released: 2025-11-14
+    items: 840
+    changes: Not stated in the release notes read.
+    supersedes_version: 1.0.0
+    superseded_by: 1.0.2
+    frozen: true
+    sources:
+      - src-physionet-medval-bench-1-0-2
+  - version: 1.0.2
+    label: PhysioNet version 1.0.2, with the publication's references
+    version_kind: revision
+    released: 2026-11-16
+    items: 840
+    changes: Adds the references and DOI of the npj Digital Medicine publication.
+    supersedes_version: 1.0.1
+    frozen: true
+    sources:
+      - src-physionet-medval-bench-1-0-2
+
+subsets:
+  - id: medval-bench#open
+    label: The open Hugging Face test split (four non-MIMIC tasks)
+    items: 530
+    scored_separately: true
+    evidence:
+      - source: src-hf-medval-bench-size
+        quote: '"split":"test","num_bytes_parquet_files":560711,"num_bytes_memory":1129756,"num_rows":530'
+      - source: src-github-medval-readme
+        quote: 'tasks: [dialogue2note, medication2answer, query2question, report2impression]'
+    notes: medication2answer, query2question, report2impression and dialogue2note with their
+      physician labels, ungated under MIT, which the repository's default test configuration scores.
+      Scores on it are not the paper's six-task headline.
+
+lineage:
+  role: root
+lineage_note: No lineage edge. The dialogue2note task takes 85 doctor-patient dialogues from
+  ACI-Bench (aci-bench) as inputs, and two tasks take MIMIC-IV and MIMIC-IV-BHC text, but
+  MedVAL-Bench neither repeats those datasets' tasks nor shares a maintainer with them, so 04 S4
+  gives no edge; aci-bench is scored on writing the note, this entry on grading a written one.
+
+tags:
+  - medical-text-validation
+  - llm-as-judge
+  - clinical-safety
+  - physician-annotated
+  - factual-consistency
+
+# --- Curation --------------------------------------------------------------------------------
+
+curation:
+  added_by: agent (P1-S12 sweep follow-up)
+  added_on: 2026-11-28
+  last_verified: 2026-11-28
+  verification_status: ai-drafted-unverified
+  sources:
+    - src-arxiv-2507-03152-v5
+    - src-arxiv-2507-03152
+    - src-physionet-medval-bench-1-0-2
+    - src-hf-api-medval-bench
+    - src-hf-medval-bench-card
+    - src-hf-medval-bench-size
+    - src-github-medval-readme
+  sources_note: >
+    The paper's v5 PDF and abstract page and the PhysioNet project page (DOIs, not archived), read with
+    windows that keep the author lists, citation blocks, contact lines, cited-by entries and citation
+    keys with surnames out. The Hugging Face API and size records are pending. The dataset card and the
+    README are withheld from archiving because their citation blocks name the authors (and the card's
+    image URL carries an uploader's identifier). The npj Digital Medicine article, the restricted PhysioNet
+    files and the 20 citing publications were not read.
+  confidence: medium
+  review_checks:
+    - check: Domain primary is medical-safety as the nearest leaf. The leaf's medhelm near miss
+        limits it to harm in the evaluated model's own advice, and this benchmark scores a model
+        judging another model's text; a leaf for validating supplied clinical text, the counterpart
+        of mathematics/proof-verification, is proposed in
+        taxonomy/_failures/2026-11-28-medval-bench-001.
+      field: domain
+      source: src-arxiv-2507-03152-v5
+      quote: The proprietary models directly serve as our state-of-the-art LLM-as-a-judge baselines
+    - check: Whether an evaluator benchmark is in scope was decided by processbench's precedent
+        (critic models judging supplied solutions are entrants). If the catalogue keeps
+        meta-evaluation sets out, the entry should be dropped instead.
+      field: domain
+      source: src-physionet-medval-bench-1-0-2
+      quote: 'Validation of Automated Metrics: MedVAL-Bench can be used to compare the performance of
+        various automated metrics against expert annotations for detecting factual inconsistencies.'
+    - check: data.access is credentialed-dua because the six-task headline needs the MIMIC-derived
+        tasks, although 530 of the 840 graded items are ungated on Hugging Face under MIT. If the
+        least restrictive copy decides, as gated-registration's note on copies says, fully-open with
+        the credentialed tasks as a subset would follow.
+      field: data.access
+      source: src-hf-api-medval-bench
+      quote: '"gated":false'
+    - check: lifecycle is null. The 20 citing publications PhysioNet lists (OpenAlex) were not read;
+        one that reports MedVAL-Bench results would make it active. Re-check by 2027-05.
+      field: lifecycle
+      source: src-physionet-medval-bench-1-0-2
+      quote: Cited by 20 publications cite this project.
+    - check: maintainer-competes-on-own-benchmark rests on the paper evaluating the authors' own
+        method and released validator on the benchmark it introduces, a statement in the paper
+        rather than a comparison of names.
+      field: governance.independence_flags
+      source: src-arxiv-2507-03152-v5
+      quote: To evaluate LM performance, we introduce MedVAL-Bench, a dataset of 840
+        physician-annotated outputs across 6 diverse medical tasks capturing real-world challenges.
+    - check: ceiling_anchor_type is expert-average (one physician scored against the majority label
+        on 90 items); noise-ceiling applies if the inter-physician agreement is read as the anchor.
+        Only 15 items per task carry several grades.
+      field: data.ceiling_anchor_type
+      source: src-arxiv-2507-03152-v5
+      quote: α = 0.848 represents high inter-physician agreement across examples evaluated by
+        multiple physicians
+    - check: The generator model that wrote the test outputs is not named in the sources read; if it
+        is GPT-4o or another evaluated judge, judges would be grading their own model's text.
+      field: data.data_provenance
+    - check: The PhysioNet task list (six tasks, with impression2simplified on MIMIC-IV and
+        bhc2spanish) and the Hugging Face card (five tasks, with report2simplified on Open-i and no
+        MIMIC task) differ; report2simplified appears to be a training-only task. Confirm against
+        the files.
+      field: data.size
+      source: src-hf-medval-bench-card
+      quote: The train set is self-supervised (no physician labels), containing only inputs and
+        reference outputs (if available).
+    - check: aci-bench needs no lineage edge; its review checks or notes could record that
+        MedVAL-Bench reuses 85 of its dialogues as validation inputs.
+      field: lineage
+      source: src-physionet-medval-bench-1-0-2
+      quote: doctor-patient dialogue → note 2 85
+  personal_data_excluded:
+    - source: src-arxiv-2507-03152-v5
+      what: The title block's 27 author names, the corresponding author's e-mail address, the author
+        contributions' initials, the grant holders and cited authors' names.
+    - source: src-arxiv-2507-03152
+      what: The author line and the submitter's name.
+    - source: src-physionet-medval-bench-1-0-2
+      what: The author line, the citation blocks, the references, the cited-by list's author names
+        and the surnames in the task table's citation keys.
+    - source: src-hf-medval-bench-card
+      what: The citation block's author names and an uploader's account identifier in an image URL.
+    - source: src-github-medval-readme
+      what: The citation block's author names.

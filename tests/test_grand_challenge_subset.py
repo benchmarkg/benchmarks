@@ -19,8 +19,8 @@ challenge was selected when (a) it runs on Grand Challenge, (b) a public source 
 it widens the set of metric definitions and data-access regimes rather than repeating one. Existing entries came
 first. Left out: luna16, because its rules let a team submit as often as it liked and its board closed in 2018, so it
 has no limit to record (data.submission_limit needs max_submissions >= 1); and the sweep's candidates (ATM, Learn2Reg,
-SynthRAD, FLARE, TopBrain, DALPHIN, BEETLE, COBRA, PANTHER), which have no entry yet and, for ATM22 and SynthRAD2023,
-whose challenge papers state no submission limit in the passages searched.
+SynthRAD, FLARE, TopBrain, DALPHIN, BEETLE, COBRA, PANTHER), which had no entry then (they were catalogued on
+2026-11-28) and, for ATM22 and SynthRAD2023, whose challenge papers state no submission limit in the passages searched.
 
 Each challenge has Metric records of its own. Two records with the same name (CAMELYON17's and AIROGS's kappa; KiTS's
 Surface Dice and the Decathlon's NSD; STOIC2021's two AUCs) are kept apart because their classes, weighting,

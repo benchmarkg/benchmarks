@@ -1,0 +1,648 @@
+# data/benchmarks/medicine-health/dalphin.yaml
+#
+# P1-S12 sweep follow-up: a new entry from the 2026-11-16 medicine-health sweep's new-candidate finding.
+# Filled from the DALPHIN paper, arXiv 2605.03544 read as its v1 PDF (2026-05-05, the only version), and its abstract
+# page; three pages of dalphin.grand-challenge.org, scripts and styles stripped: the home page, the Submission page
+# and the Statistics page, all withheld from archiving because the site's "Email organizers" link carries an
+# organiser's personal e-mail address (the home page also names the papers' authors); Zenodo's record of the images
+# and questions (10.5281/zenodo.18609450); and the computationalpathologygroup/DALPHIN README at main's head commit
+# bd20895 (2026-05-06). The six leaderboard pages were read for their column headers only; their rows load by script
+# and show participants' user names, and were not read. Grand Challenge's API, which its robots.txt disallows, was not
+# called. Every quote below is checked by the quote-substring validator against those Sources' committed extracts.
+
+id: dalphin
+name: DALPHIN
+aliases:
+  - Digital Pathology AI Copilot Benchmark
+  - DigitAL PatHology assIstant beNchmark
+tagline: Pathology copilots answer six kinds of question on 300 H&E and PAS cases, against
+  pathologists' sequestered answers.
+description: >
+  An open visual-question-answering benchmark from the Computational Pathology Group at Radboud University
+  Medical Center for vision-language models used as pathology assistants. It holds 300 cases from six
+  healthcare institutions in six countries, covering 130 diagnoses (41 of them non-neoplastic) across
+  14 pathology subspecialties, scanned on five scanners: 1,236 PNG images, low-resolution overviews of
+  the whole-slide images and higher-resolution regions of interest chosen by the contributing pathologist,
+  and 1,757 questions in six tasks. Four are standard questions asked of every case where they apply:
+  tissue or organ recognition (scored by a hierarchical tissue taxonomy with partial credit), neoplastic
+  status (F1, MCC, precision, recall, specificity), ICD-O-3 neoplastic behaviour (Cohen's kappa, MCC,
+  F1) and the diagnosis (BioBERT similarity, BERTScore, BLEU-1, ROUGE-L, METEOR, CIDEr). Two are case-specific:
+  a multiple-choice question with three to six options (accuracy) and, for 285 cases, a free-response
+  question (the same text metrics). The contributing pathologist's answers are the reference standard,
+  sequestered on Grand Challenge; the images and questions are on Zenodo under CC BY-NC-ND 4.0, for evaluation
+  only. Entrants upload a CSV of responses per task, at most four every four weeks, with a method PDF,
+  and each task has its own leaderboard, reported on all 300 cases and on two nested subsets read by pathologists
+  (115 and 60 cases). The release paper ran Gemini 2.5 Pro, GPT-5 and PathChat+, each answering a case's
+  questions in sequence or independently, against 31 pathologists of three expertise levels. The organisers
+  run it as a long-term benchmark with no deadlines or prizes.
+self_description:
+  source: src-gc-dalphin-home
+  quote: a multicentric open VQA benchmark for pathology AI copilots
+external_ids:
+  arxiv: '2605.03544'
+paper:
+  title: 'DALPHIN: Benchmarking Digital Pathology AI Copilots Against Pathologists on an Open Multicentric
+    Dataset'
+  arxiv: '2605.03544'
+  version_read: v1
+  source: src-arxiv-2605-03544-v1
+released: 2026-05-05
+released_note: The release paper's first and only arXiv version; the Zenodo record of the images and
+  questions followed on 2026-05-06 (src-zenodo-dalphin). The GitHub repository was created on
+  2026-02-16 (GitHub's API, not a quoted Source), and a pilot study was published as a conference
+  abstract in 2025 (see review_checks).
+released_source: src-arxiv-2605-03544
+released_quote: '[Submitted on 5 May 2026]'
+release_venue: arXiv preprint (2026)
+release_venue_note: No journal or conference version is named in the sources read.
+
+# --- Taxonomy --------------------------------------------------------------------------------
+
+domain:
+  primary: medicine-health/medical-imaging-diagnostic
+  secondary:
+    - multimodal/visual-qa
+domain_basis:
+  reason: Four of the six tasks ask for a diagnostic conclusion from histopathology images (the
+    tissue, whether a neoplasm is present, its ICD-O-3 behaviour and the diagnosis), and every
+    answer is scored against the contributing pathologist's reference, which the leaf's inclusion
+    test takes whatever the metric. Every item is also a question about images answered in language,
+    which passes the multimodal family's test; the benchmark's claim is clinical (pathology copilots
+    against pathologists), so ADR-0020's claim-over-protocol rule keeps medicine-health primary, and
+    multimodal/visual-qa is recorded as the secondary.
+  source: src-arxiv-2605-03544-v1
+  quote: with answers provided by the case-contributing pathologist serving as the reference
+    standard
+domain_considered_and_rejected:
+  - term: medicine-health/clinical-qa
+    reason: The multiple-choice items have determinate answers and some test clinical knowledge
+      (treatment, prognosis, ancillary tests), but every item comes with images and was written to
+      be answered from them; the leaf takes text questions.
+  - term: medicine-health/diagnosis-triage
+    reason: No case history is presented, only the tissue type and the images, which the taxonomy
+      sends to medical-imaging-diagnostic (its chexpert near miss).
+  - term: vision/medical-imaging-cv
+    reason: The claim is a clinical one, copilots against pathologists on pathologist-set answers,
+      not a vision method tested on medical images.
+capability:
+  - perception
+  - knowledge-recall
+capability_basis:
+  perception:
+    reason: Every question is answered from the supplied overviews and regions of interest, and the
+      tissue, neoplasm, behaviour and diagnosis tasks score what was recognised in them.
+    source: src-arxiv-2605-03544-v1
+    quote: DALPHIN contains 1236 histology images, provided as low-resolution WSIs and
+      higher-resolution regions of interest (ROIs)
+  knowledge-recall:
+    reason: The case-specific questions include ancillary-testing and clinical categories
+      (confirmatory tests, expected staining, treatment, prognosis), scored by category on the
+      multiple-choice board, whose answers come from what the model knows; nothing in the protocol
+      supplies them.
+    source: src-arxiv-2605-03544-v1
+    quote: Clinical questions evaluated background clinical knowledge, including treatment, risk
+      factors, complications, etiology, prognosis
+capability_considered_and_rejected:
+  - term: abductive-reasoning
+    reason: The diagnosis is an explanation of the morphology, but it is read from the images and
+      scored by text similarity to the reference name; no evidence is laid out in words for the
+      system to choose among explanations.
+  - term: context-integration
+    reason: In the contextual scenario a model keeps its own earlier answers about the case, and the
+      paper compares that with independent answering, but no score isolates whether supplied
+      material was used; the only context the protocol supplies is the tissue type.
+    source: src-arxiv-2605-03544-v1
+    quote: 'We evaluated VLMs on the benchmark under two scenarios: the independent and the contextual
+      generation scenario.'
+  - term: distribution-shift-generalization
+    reason: The cases come from six institutions and five scanners, but no score is reported per
+      site or scanner as a condition of its own.
+    source: src-arxiv-2605-03544-v1
+    quote: using one of five scanners
+
+evaluation_method:
+  - classification-metric
+  - multiple-choice
+  - model-derived-metric
+  - reference-metric
+  - domain-metric
+evaluation_method_basis:
+  reason: Each task has its own metrics. Neoplastic status is scored by F1, MCC, precision, recall
+    and specificity, and neoplastic behaviour by Cohen's kappa, MCC and class-wise F1 and MCC
+    (classification-metric); the multiple-choice task by accuracy over three to six options
+    (multiple-choice); the diagnosis and free-response tasks by BioBERT similarity and BERTScore
+    (model-derived-metric) beside BLEU-1, ROUGE-L, METEOR and CIDEr (reference-metric); and tissue
+    recognition by a partial-credit score over a hierarchical tissue taxonomy (1, 0.75, 0.5 or 0 by
+    distance), recorded as domain-metric (see review_checks).
+  source: src-arxiv-2605-03544-v1
+  quote: Performance was assessed using binary classification metrics (F1, Matthews Correlation
+    Coefficient [MCC], precision, recall, specificity)
+evaluation_method_considered_and_rejected:
+  - term: exact-match
+    reason: Tissue recognition matches a response against the taxonomy, but partial credit is given
+      one or two steps away, which exact-match's exclusion test rules out.
+    source: src-arxiv-2605-03544-v1
+    quote: a taxonomy-based hierarchical scoring system (1.0 for exact matches; 0.75/0.5 for one/two
+      steps away; else 0
+  - term: model-graded-judge
+    reason: No language model is prompted to grade; the paper names LLM judges only as future work.
+  - term: composite
+    reason: Each task's metrics are reported on its own board and never combined into one figure;
+      the tasks are subsets.
+designed_for_subjects:
+  - instruction-tuned-model
+  - domain-specialist-model
+  - human-expert
+designed_for_subjects_basis:
+  reason: The benchmark is built for pathology copilots of both kinds, general-purpose
+    vision-language models prompted directly (Gemini 2.5 Pro and GPT-5 in the paper) and
+    pathology-specific ones (PathChat+). Pathologists answered 115 of the cases under the same
+    sequential protocol, which human-expert's test admits; their scores are in the paper, not on the
+    boards.
+  source: src-arxiv-2605-03544-v1
+  quote: we evaluated two general-purpose VLMs (Gemini 2.5 Pro15, GPT-516) and one pathology-focused
+    VLM (PathChat+) on DALPHIN
+designed_for_subjects_considered_and_rejected:
+  - term: reasoning-model
+    reason: The paper ran Gemini 2.5 Pro and GPT-5 at medium reasoning effort (an 8,192-token
+      thinking budget for Gemini), but the protocol sets no budget; it is a condition of those runs.
+    source: src-arxiv-2605-03544-v1
+    quote: which translates to a thinking budget of 8,192 tokens for Gemini 2.5 Pro
+  - term: human-nonexpert
+    reason: The paper's non-experts are pathology residents or pathologists outside their
+      subspecialty, still credentialed in pathology, which human-nonexpert's test sends to
+      human-expert.
+
+lifecycle: active
+lifecycle_basis:
+  reason: The platform counts 59 participants and 26 to 38 submissions to each task's phase, more
+    than the six per board (three models in two scenarios) the organisers posted; the rows
+    themselves were not read (see review_checks).
+  source: src-gc-dalphin-statistics
+  quote: Total participants 59
+activity: accepting-submissions
+activity_basis:
+  reason: The organisers run DALPHIN as a standing benchmark that has never run in rounds, with no
+    deadline, and the six submission routes are open.
+  source: src-gc-dalphin-home
+  quote: DALPHIN is intended as a long-term benchmark rather than a traditional challenge.
+
+# --- Admissibility (04 S5; 00 S6 A5) ---------------------------------------------------------
+
+learned_entrant_evidence:
+  - system: Gemini 2.5 Pro and GPT-5, run by the maintainers through their APIs at medium reasoning
+      effort, in the contextual and independent scenarios
+    source: src-arxiv-2605-03544-v1
+    observed_on: 2026-11-28
+    quote: we evaluated two general-purpose VLMs (Gemini 2.5 Pro15, GPT-516) and one
+      pathology-focused VLM (PathChat+) on DALPHIN
+  - system: PathChat+, a pathology-specific vision-language model, run by its own development team
+      through its API
+    source: src-arxiv-2605-03544-v1
+    observed_on: 2026-11-28
+    quote: PathChat+ was evaluated by its development team using its Application Programming
+      Interface (API).
+evaluation_target: learned-system
+execution_mode: automated
+ground_truth_source: held-out-labels
+ground_truth_source_note: The contributing pathologist's answer to each question, with synonym sets
+  for the diagnoses and extra correct tissues added in a final curation by a board-certified
+  pathologist; held on the platform.
+reproducible_by_third_party: false
+reproducible_by_third_party_basis:
+  reason: The reference answers stay on Grand Challenge, and the scoring code released on GitHub
+    leaves them and the tissue taxonomy out, so only the platform can produce a score.
+  source: src-gc-dalphin-submission
+  quote: Our GitHub repository contains the same submission validation and evaluation code used by
+    this platform, except for the reference standard and additional evaluation resources (e.g., the
+    hierarchical tissue taxonomy).
+
+task:
+  exists: true
+  input:
+    - for each question, one to four regions of interest (PNG, up to 1000x1000 pixels) and a
+      low-resolution overview of each whole-slide image they come from, H&E or PAS stained
+    - the question with its preamble (the tissue type for every task but tissue recognition, which
+      images are overviews and which regions, and answer-format instructions), from
+      dalphin_metadata.csv
+  output: 'One response per question, uploaded per task as a CSV of question-id and response: a tissue
+    or organ; yes or no; benign, uncertain, in situ or malignant; one diagnosis; one letter from A to
+    F; or free text.'
+  scoring: "Per task, against the reference answers: tissue recognition by a taxonomy-based score (1.0
+    exact, 0.75 one step away, 0.5 two steps, else 0); neoplastic status by F1, MCC, precision, recall
+    and specificity; behaviour by Cohen's kappa, MCC and benign and malignant F1 and MCC; multiple choice
+    by accuracy; diagnosis (scored as submitted, with no extraction) and free response by BioBERT similarity,
+    BERTScore, BLEU-1, ROUGE-L, METEOR and CIDEr. Each is reported on all 300 cases and on the nested
+    reader (115) and semi-expert (60) subsets, with category and subspecialty columns."
+  tests_hidden_from_system: true
+  source: src-gc-dalphin-submission
+  quote: Please upload your predictions as a single CSV file (the filename is arbitrary) containing
+    the columns question-id and response.
+
+# --- Data ------------------------------------------------------------------------------------
+
+data:
+  access: train-open-test-held-out
+  access_note: The images and questions are downloadable from Zenodo without an account, under CC
+    BY-NC-ND 4.0 and terms that allow evaluation only. There is no training split. The reference
+    answers never leave the platform, and submitting needs a Grand Challenge account and a request
+    to join.
+  access_basis:
+    reason: The evaluation inputs are released and their labels withheld, so entrants run their
+      model and upload responses for the platform to score.
+    source: src-arxiv-2605-03544-v1
+    quote: We publicly release DALPHIN images and questions while keeping reference answers
+      sequestered and indirectly accessible via a secure evaluation procedure that processes answers
+      submitted to the Grand Challenge platform
+  refresh: static
+  refresh_note: One release (Zenodo v1, 2026-05-06); no source read announces a change to the items
+    or the answers.
+  data_provenance:
+    - real-world-instrument
+    - expert-authored
+  data_provenance_note: Diagnostic slides from six institutions' archives, scanned in the
+    originating laboratories on five scanners; 14 board-certified pathologists and two residents
+    selected the cases, and each contributing pathologist chose the regions, wrote the case-specific
+    questions and gave the reference answers.
+  data_provenance_source: src-arxiv-2605-03544-v1
+  data_provenance_quote: with answers provided by the case-contributing pathologist serving as the
+    reference standard
+  contamination_risk: medium
+  contamination_risk_note: The images and questions, multiple-choice options included, have been
+    public since May 2026, so they can reach training corpora despite the terms of use; the
+    reference answers have not been released, and the paper names leakage resistance as the reason
+    for sequestering them. No source read evidences a route.
+  contamination_risk_source: src-zenodo-dalphin
+  contamination_risk_quote: Users should not use any part of the dataset (including images,
+    questions, or associated metadata) for training, pretraining, fine-tuning, or otherwise
+    developing machine learning models.
+  contamination_evidence: []
+  ceiling_anchor_type: expert-average
+  ceiling_anchor_type_note: The paper scores subspecialty experts, semi-experts and non-experts on
+    the 115-case reader subset under the same protocol, and reads every model against them; the
+    boards' own metrics are bounded at 1 (accuracy, F1, the tissue score) and the experts did not
+    reach that bound.
+  ceiling_anchor_type_source: src-arxiv-2605-03544-v1
+  ceiling_anchor_type_quote: In DALPHINreader, experts outperformed all three VLMs
+  dataset_licence: CC-BY-NC-ND-4.0
+  dataset_licence_note: The Zenodo record's terms of use add that the data are for evaluation only
+    and may not be used to train or develop models. The paper's own licence (CC BY 4.0 on arXiv) is
+    not the data's.
+  dataset_licence_source: src-zenodo-dalphin
+  dataset_licence_quote: Creative Commons Attribution Non Commercial No Derivatives 4.0
+    International
+  size:
+    - count: 1757
+      unit: questions over the six tasks
+      subset: all tasks
+      source: src-zenodo-dalphin
+      quote: 1,757 questions across six tasks
+    - count: 300
+      unit: cases (130 diagnoses across 14 pathology subspecialties)
+      subset: all tasks
+      source: src-arxiv-2605-03544-v1
+      quote: The dataset comprises 300 cases from six international healthcare institutions,
+        covering 130 diagnoses across 14 pathology subspecialties
+    - count: 1236
+      unit: histology images (whole-slide overviews and regions of interest)
+      subset: all tasks
+      source: src-arxiv-2605-03544-v1
+      quote: DALPHIN contains 1236 histology images, provided as low-resolution WSIs and
+        higher-resolution regions of interest (ROIs)
+    - count: 115
+      unit: cases also answered by pathologists (one expert and three non-experts each)
+      subset: DALPHINreader
+      source: src-arxiv-2605-03544-v1
+      quote: (2) DALPHINreader (n = 115), a subset of DALPHINfull
+    - count: 60
+      unit: cases also answered by two semi-experts
+      subset: DALPHINsemi
+      source: src-arxiv-2605-03544-v1
+      quote: (3) DALPHINsemi (n = 60), a subset of DALPHINreader spanning seven of 14 subspecialties
+  size_note: A submission holds 272 to 300 question IDs, depending on the task; 115 and 60 are the
+    cases in the two nested subsets that pathologists also answered.
+  submission_limit:
+    max_submissions: 4
+    period_days: 28
+    per: participant and task phase, as Grand Challenge counts limits (the page does not say)
+    source: src-gc-dalphin-submission
+  submission_limit_note: The organisers invite a request for more frequent submission.
+  submission_limit_source: src-gc-dalphin-submission
+  submission_limit_quote: Currently, only four submissions are allowed every four weeks.
+
+# --- Governance ------------------------------------------------------------------------------
+
+governance:
+  maintainer: The Computational Pathology Group, Department of Pathology, Radboud University Medical
+    Center
+  maintainer_basis:
+    reason: The paper's code sits in the group's GitHub organisation (GitHub's API names it the
+      Computational Pathology Group), the first author's and most organisers' affiliation is Radboud
+      University Medical Center's Department of Pathology, and the Zenodo record and the Grand
+      Challenge site are the organisers' own. The affiliation lines are not quoted because they sit
+      inside the author list.
+    source: src-arxiv-2605-03544-v1
+    quote: The code is available in our GitHub repository
+      (https://github.com/computationalpathologygroup/DALPHIN)
+  maintainer_type: academic-lab
+  submission_process:
+    - held-out-server
+    - publication-gated
+    - maintainer-run
+  submission_process_note: Entrants upload a CSV of responses to a task's phase, and the platform
+    scores it against the sequestered answers (held-out-server); a PDF describing the method is
+    required with each submission (publication-gated). The organisers also chose and ran Gemini 2.5
+    Pro and GPT-5 themselves and posted them on the boards (maintainer-run); PathChat+ was run by
+    its developers.
+  submission_process_source: src-gc-dalphin-submission
+  submission_process_quote: Please provide a PDF file describing your method (required)
+  independence_flags:
+    - flag: single-evaluator-private-test-set
+      source: src-zenodo-dalphin
+      quote: The reference answers are not publicly released but are sequestered and indirectly
+        accessible on the Grand Challenge platform, where submissions are evaluated and ranked on
+        public leaderboards
+  independence_flags_note: The organisers hold the reference answers and the platform computes every
+    score. They evaluate other parties' models; PathChat+ was run by its development team, and no
+    affiliation quoted in the sources read ties PathChat+ to an organising group, so
+    maintainer-competes-on-own-benchmark is not set (see review_checks). The paper is funded by the
+    Dutch Cancer Society and the Dutch Research Council, neither an evaluated party; two authors are
+    employed by Lunit, which supplied cases and has no model on the boards.
+  independence_assessed: true
+  funding:
+    source: src-arxiv-2605-03544-v1
+    quote: the Dutch Research Council (NWO AES Domain, VIDI grant number 18388)
+  funding_note: The Dutch Cancer Society (KWF) is the paper's other named funder, with an award and
+    a foundation fellowship.
+  participation:
+    source: src-gc-dalphin-statistics
+    quote: Total submissions to the Tissue Recognition phase 38
+  participation_note: The platform's totals on 2026-11-28, 59 participants and 38, 33, 31, 37, 26
+    and 28 submissions to the tissue, neoplastic-status, behaviour, diagnosis, multiple-choice and
+    free-response phases; whether failed or organiser submissions are counted is not stated.
+  known_limitation:
+    source: src-arxiv-2605-03544-v1
+    quote: Questions were designed to be answerable from selected ROIs from H&E or PAS slides, as
+      most current VLMs cannot directly process WSIs
+  known_limitation_note: The paper also says the free-text metrics may not capture histopathological
+    nuance, and that uncertain and in situ lesions are few (7 and 3 among the neoplastic cases).
+
+# --- Execution -------------------------------------------------------------------------------
+
+execution:
+  compute_tier: api-credits-only
+  compute_tier_basis:
+    reason: The boards take uploaded responses, so API-served models qualify (the paper ran Gemini,
+      GPT-5 and PathChat+ through APIs) and scoring runs on the platform; serving local weights is
+      the entrant's choice.
+    source: src-gc-dalphin-submission
+    quote: Please upload your predictions as a single CSV file (the filename is arbitrary)
+      containing the columns question-id and response.
+  reproducibility_tier: not-independently-reproducible
+  reproducibility_tier_basis:
+    reason: The reference answers and the tissue taxonomy stay with the organisers, so only the
+      platform can score a submission.
+    source: src-github-dalphin-readme
+    quote: Reference labels and the organ recognition taxonomy are intentionally excluded, so this
+      code is provided solely to illustrate the submission processing and evaluation pipeline.
+  reproducibility_blockers:
+    - private-test-set
+  harness_availability: reference-implementation-only
+  harness: "computationalpathologygroup/DALPHIN: a download script, a synchronous reference implementation
+    for running a VLM on the benchmark (and the study's asynchronous script), and the Grand Challenge
+    evaluation code without the reference answers or the tissue taxonomy"
+  harness_note: The evaluation code is the platform's own, but without the answers and the taxonomy
+    it cannot produce an official score, and the README says it is there to illustrate the pipeline;
+    official-harness is the alternative reading (see review_checks).
+  harness_source: src-github-dalphin-readme
+  harness_quote: Evaluation code identical to that used on [Grand
+    Challenge](https://dalphin.grand-challenge.org/) for scoring model submissions
+  code_licence: Apache-2.0
+  code_licence_note: The README's statement; GitHub's licence metadata for the repository also
+    reports Apache-2.0 (read 2026-11-28).
+  code_licence_source: src-github-dalphin-readme
+  code_licence_quote: This GitHub repository is released under the [Apache-2.0 license](LICENSE).
+  runnable_via:
+    - custom
+  runnable_via_note: The reference implementation produces the responses to upload; it does not
+    score them.
+  maintainer_rerun_policy: unstated
+
+comparability:
+  # Beyond the profile: which task and which cases (all 300, the 115-case reader subset or the 60-case semi-expert
+  # subset, or a category or subspecialty column), how answers were generated (contextual, keeping a case's
+  # earlier questions and answers, or independent) and post-processed (the paper extracted diagnoses from long
+  # responses; the board scores them as submitted), and the reasoning effort.
+  material_extra:
+    - subset_used
+    - harness
+    - reasoning_effort
+
+aggregation_policy: none-by-design
+aggregation_policy_basis:
+  reason: Each task has its own leaderboard with several metrics, and no figure combines the tasks;
+    the paper argues that no single metric reflects performance.
+  source: src-gc-dalphin-home
+  quote: Leaderboards Tissue Recognition Neoplastic Status Neoplastic Behavior Diagnosis
+    Multiple-choice VQA Free-response VQA
+
+liveness:
+  repo_last_commit: 2026-05-06
+  reproduction_script_present: true
+  last_checked: 2026-11-28
+
+homepage: https://dalphin.grand-challenge.org/
+repository: https://github.com/computationalpathologygroup/DALPHIN
+dataset_url: https://doi.org/10.5281/zenodo.18609450
+leaderboard_url: https://dalphin.grand-challenge.org/evaluation/diagnosis/leaderboard/
+leaderboard_url_note: One of six task leaderboards, each at /evaluation/<task>/leaderboard/; their
+  rows load by script and show participants' user names, and were not read.
+
+subsets:
+  - id: dalphin#tissue-recognition
+    label: Tissue or organ recognition (Qtissue)
+    items: 272
+    evidence:
+      - source: src-arxiv-2605-03544-v1
+        quote: For 272 of 300 cases (90.7%), the tissue type was identifiable from the images
+      - source: src-arxiv-2605-03544-v1
+        quote: a taxonomy-based hierarchical scoring system (1.0 for exact matches; 0.75/0.5 for
+          one/two steps away; else 0
+    notes: The only task asked without the tissue type in the preamble. Responses are matched to the
+      hierarchical tissue taxonomy, which is not released.
+  - id: dalphin#neoplastic-status
+    label: Neoplastic status (Qneoplasm, yes or no)
+    evidence:
+      - source: src-arxiv-2605-03544-v1
+        quote: Performance was assessed using binary classification metrics (F1, Matthews
+          Correlation Coefficient [MCC], precision, recall, specificity)
+  - id: dalphin#neoplastic-behavior
+    label: Neoplastic behaviour (Qbehavior, ICD-O-3 benign, uncertain, in situ or malignant)
+    items: 224
+    evidence:
+      - source: src-arxiv-2605-03544-v1
+        quote: leaving 224 cases for analysis
+      - source: src-arxiv-2605-03544-v1
+        quote: class-specific F1 and MCC scores for benign and malignant; and for Qmc, accuracy
+    notes: Asked of every case so that its presence does not reveal neoplastic status, but scored
+      only on the 224 neoplastic cases whose behaviour can be assigned from H&E morphology.
+  - id: dalphin#diagnosis
+    label: Diagnosis (Qdiagnosis, free response)
+    evidence:
+      - source: src-arxiv-2605-03544-v1
+        quote: semantic similarity metrics (BERTScore precision, recall, F1; BioBERT similarity;
+          measuring similarity in meaning)
+      - source: src-gc-dalphin-submission
+        quote: Submissions are evaluated as provided, without additional diagnosis extraction.
+    notes: Scored against the reference diagnosis and its synonyms, keeping the best match; the
+      board also breaks scores down by difficulty (basic, broad, in-depth) and by common or rare
+      cancer.
+  - id: dalphin#multiple-choice-vqa
+    label: Case-specific multiple-choice question (Qmc)
+    evidence:
+      - source: src-arxiv-2605-03544-v1
+        quote: a required multiple-choice question (Qmc) with three to six answer options
+    notes: Accuracy, overall and by category (morphology, ancillary testing, diagnosis, clinical,
+      mixed). A few items have more than one correct option, any of which counts.
+  - id: dalphin#free-response-vqa
+    label: Case-specific free-response question (Qopen)
+    items: 285
+    evidence:
+      - source: src-arxiv-2605-03544-v1
+        quote: for 285 of 300 cases, an additional open-ended question (Qopen)
+      - source: src-arxiv-2605-03544-v1
+        quote: Traditional metrics included BLEU-1, ROUGE-L, CIDEr, and METEOR
+    notes: The same text metrics as the diagnosis task, by category; responses are left unchanged
+      before scoring.
+
+metrics_note: Each task's board reports several metrics (the tissue score; F1, MCC, precision,
+  recall and specificity; Cohen's kappa, MCC and class-wise F1 and MCC; accuracy; BioBERT
+  similarity, BERTScore, BLEU-1, ROUGE-L, METEOR and CIDEr), on all cases and on the reader and
+  semi-expert subsets. Which column each board ranks by was not read, and no Metric records exist
+  for these yet; this entry adds none.
+
+tags:
+  - computational-pathology
+  - histopathology
+  - visual-question-answering
+  - vision-language-models
+  - pathologist-reader-study
+  - sequestered-ground-truth
+  - grand-challenge
+
+# --- Curation --------------------------------------------------------------------------------
+
+curation:
+  added_by: agent (P1-S12 sweep follow-up)
+  added_on: 2026-11-28
+  last_verified: 2026-11-28
+  verification_status: ai-drafted-unverified
+  sources:
+    - src-arxiv-2605-03544-v1
+    - src-arxiv-2605-03544
+    - src-gc-dalphin-home
+    - src-gc-dalphin-submission
+    - src-gc-dalphin-statistics
+    - src-zenodo-dalphin
+    - src-github-dalphin-readme
+  sources_note: >
+    The paper's v1 PDF (a DOI, not archived) read as text, with 120-character windows clear of the author
+    list, the contact line, the acknowledgements' and author contributions' names, the reference list
+    and a model link under a personal Hugging Face account; its abstract page (a DOI) for the date and
+    links. The home, Submission and Statistics pages of the challenge site with scripts and styles stripped,
+    withheld from archiving because the navigation's "Email organizers" link carries an organiser's personal
+    e-mail address and the home page names the papers' authors. Zenodo's record (a DOI). The README at
+    bd20895, withheld because its citation block names the authors. The six leaderboard pages were read
+    for their column headers and are not cited; their rows load by script and were not read.
+  confidence: medium
+  review_checks:
+    - check: Domain primary is medicine-health/medical-imaging-diagnostic with multimodal/visual-qa
+        secondary, by the claim-over-protocol rule (ADR-0020). The sweep suggested the same;
+        visual-qa primary is the near call, since every item is a question about images answered in
+        language.
+      field: domain.primary
+      source: src-gc-dalphin-home
+      quote: a multicentric open VQA benchmark for pathology AI copilots
+    - check: domain-metric is recorded for the tissue-recognition score, a partial-credit match over
+        DALPHIN's own hierarchical tissue taxonomy. It is specific to pathology but not a
+        standardised named metric, which domain-metric's inclusion test asks; no other term takes
+        taxonomy-distance partial credit, and exact-match excludes partial credit. bench tag-gap
+        logged it as a missing term (2026-11-27-dalphin-001, proposed hierarchical-match).
+      field: evaluation_method
+      source: src-arxiv-2605-03544-v1
+      quote: a taxonomy-based hierarchical scoring system (1.0 for exact matches; 0.75/0.5 for
+        one/two steps away; else 0
+    - check: maintainer-competes-on-own-benchmark is not set. PathChat+ was run by its development
+        team and its row is on the boards, but the sources read state no affiliation for PathChat+
+        itself, and the 2026-11-18 rule counts only an affiliation. A reviewer who can quote
+        PathChat+'s developing lab or company against the paper's affiliations (a Brigham and
+        Women's Hospital and Harvard Medical School department is among them) may set it.
+      field: governance.independence_flags
+      source: src-arxiv-2605-03544-v1
+      quote: PathChat+ was evaluated by its development team using its Application Programming
+        Interface (API).
+    - check: lifecycle active rests on the platform's submission counts (26 to 38 a phase) against
+        the six rows a board the organisers posted. The rows load by script and show user names, so
+        whether outside teams submitted, and which models, is unconfirmed; no paper other than the
+        release paper was found to use DALPHIN (an arXiv API search of titles and abstracts,
+        2026-11-28). proposed is the alternative if all submissions are the organisers'.
+      field: lifecycle
+      source: src-gc-dalphin-statistics
+      quote: Total submissions to the Multiple-choice VQA phase 26
+    - check: harness_availability is reference-implementation-only because the released evaluation
+        code lacks the answers and the tissue taxonomy and is described as an illustration. conic,
+        whose public evaluation code also needs the withheld test set, was recorded as
+        official-harness; one reading should serve both.
+      field: execution.harness_availability
+      source: src-gc-dalphin-submission
+      quote: Our GitHub repository contains the same submission validation and evaluation code used
+        by this platform, except for the reference standard and additional evaluation resources
+        (e.g., the hierarchical tissue taxonomy).
+    - check: No versions are recorded. A 2025 pilot study (a Laboratory Investigation supplement
+        abstract, doi 10.1016/j.labinv.2024.103609, listed in the home page's and the paper's
+        references) reported initial results before the 2026 release; it was not read, and whether
+        it used a smaller case set that should be an earlier edition is open.
+      field: versions
+    - check: publication-gated rests on the Submission page's required method PDF. Whether the
+        platform refuses a submission without it, or only asks for it, was not read (the form needs
+        an account).
+      field: governance.submission_process
+      source: src-gc-dalphin-submission
+      quote: Please provide a PDF file describing your method (required)
+    - check: The two answer-generation scenarios (contextual and independent) change scores for some
+        tasks and models, and no EvalConditions field names them; harness is listed in
+        material_extra to carry them, and a claim should say which scenario it used.
+      field: comparability.material_extra
+      source: src-gc-dalphin-home
+      quote: Performance results for all models across two answer generation scenarios
+        (contextual/sequential and independent) are included on the leaderboard, enabling direct
+        comparison with new submissions.
+    - check: Each board shows many metric columns and its default ranking column was not read, so no
+        headline metric is recorded per subset and no Metric records were made. The first columns
+        are score_full, F1_full, cohen_kappa_full, similarity_biobert_full, accuracy_full and
+        similarity_biobert_full, which a reviewer may confirm as the ranking metrics.
+      field: subsets
+    - check: knowledge-recall rests on the multiple-choice and free-response categories for
+        ancillary testing and clinical knowledge; those items also need the images, since the
+        diagnosis is withheld, so the term may be judged background knowledge on the way to an
+        image-based answer.
+      field: capability
+      specialist: true
+  personal_data_excluded:
+    - source: src-arxiv-2605-03544-v1
+      what: The author list and affiliations, the corresponding author's contact line, the names in
+        the acknowledgements and author contributions, the reference list and a model URL under a
+        personal Hugging Face account.
+    - source: src-arxiv-2605-03544
+      what: The author list and the submitter line.
+    - source: src-gc-dalphin-home
+      what: The authors named in the Performance reference paragraph and the reference list, and the
+        organiser's personal e-mail address in the navigation's mailto link.
+    - source: src-gc-dalphin-submission
+      what: The organiser's personal e-mail address in the navigation's mailto link.
+    - source: src-gc-dalphin-statistics
+      what: The organiser's personal e-mail address in the navigation's mailto link.
+    - source: src-zenodo-dalphin
+      what: The creators list and their affiliations.
+    - source: src-github-dalphin-readme
+      what: The author list in the citation block.

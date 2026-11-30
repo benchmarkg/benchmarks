@@ -2,11 +2,11 @@
 
 # Review packet: Medicine and health
 
-`medicine-health` · 25 published entries · Core family · 13 subdomains · data as of 2026-11-25 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`medicine-health` · 38 published entries · Core family · 13 subdomains · data as of 2026-11-28 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
-Everything below is generated from the catalogue's files. Verification status of the family's 25 entries: 25 `ai-drafted-unverified`. No reviewer has signed this family off yet (`reviewer_signoff: none`), so every entry in it is badged `curation_confidence: unreviewed` and no gap is asserted in its row (14-roadmap.md Phase 1, "The honest gate").
+Everything below is generated from the catalogue's files. Verification status of the family's 38 entries: 38 `ai-drafted-unverified`. No reviewer has signed this family off yet (`reviewer_signoff: none`), so every entry in it is badged `curation_confidence: unreviewed` and no gap is asserted in its row (14-roadmap.md Phase 1, "The honest gate").
 
 How to read an entry: each evidenced field shows its value, the curator's reason where one was given, the verbatim quote it rests on and the Source it is quoted from (S1, S2, ... in the entry's Sources table, with the URL and the archived copy). Code has checked that every quote is an exact substring of the stored extract of its Source; whether the quote supports the value is what a reviewer judges. Text that may name a person is not reproduced here (\[withheld: it may name a person; see the entry file\]); the entry file has it.
 
@@ -21,17 +21,17 @@ How to read an entry: each evidenced field shows its value, the curator's reason
 
 | # | Subdomain | Definition | Entries (primary + secondary) | Page |
 | ---: | --- | --- | --- | --- |
-| 1 | `clinical-qa`<br>Clinical QA | Answering medical questions that have a determinate correct answer. | 2 + 1 | has benchmarks |
+| 1 | `clinical-qa`<br>Clinical QA | Answering medical questions that have a determinate correct answer. | 3 + 1 | has benchmarks |
 | 2 | `clinical-dialogue`<br>Clinical dialogue | Conducting a multi-turn clinical conversation, scored on the conduct of the exchange rather than on a single reply. | 1 + 2 | has benchmarks |
 | 3 | `diagnosis-triage`<br>Diagnosis triage | Producing a diagnosis or an urgency assessment from a presented case. | 3 + 3 | has benchmarks |
-| 4 | `medical-imaging-diagnostic`<br>Medical imaging diagnostic | Detecting clinical findings in, or reaching a diagnostic conclusion from, medical images, scored against a clinical reference standard. | 8 + 3 | has benchmarks |
-| 5 | `medical-imaging-segmentation`<br>Medical imaging segmentation | Delineating anatomical or pathological regions in medical images. | 4 + 1 | has benchmarks |
+| 4 | `medical-imaging-diagnostic`<br>Medical imaging diagnostic | Detecting clinical findings in, or reaching a diagnostic conclusion from, medical images, scored against a clinical reference standard. | 9 + 3 | has benchmarks |
+| 5 | `medical-imaging-segmentation`<br>Medical imaging segmentation | Delineating anatomical or pathological regions in medical images. | 11 + 2 | has benchmarks |
 | 6 | `radiology-report-generation`<br>Radiology report generation | Producing a radiology report from an imaging study. | 1 + 0 | has benchmarks |
-| 7 | `ehr-prediction`<br>EHR prediction | Predicting a clinical outcome from structured electronic health record data. | 1 + 2 | has benchmarks |
+| 7 | `ehr-prediction`<br>EHR prediction | Predicting a clinical outcome from structured electronic health record data. | 2 + 2 | has benchmarks |
 | 8 | `clinical-agent-workflows`<br>Clinical agent workflows | Completing multi-step clinical tasks against a health information system. | 1 + 0 | has benchmarks |
 | 9 | `biomedical-literature`<br>Biomedical literature | Retrieving from, extracting from or synthesising the published biomedical literature. | 1 + 1 | has benchmarks |
-| 10 | `treatment-planning`<br>Treatment planning | Producing a treatment or care plan for a described patient. | 0 + 1 | has benchmarks |
-| 11 | `medical-safety`<br>Medical safety | Measuring harmful, unsafe or inappropriate clinical advice. | 1 + 1 | has benchmarks |
+| 10 | `treatment-planning`<br>Treatment planning | Producing a treatment or care plan for a described patient. | 2 + 1 | has benchmarks |
+| 11 | `medical-safety`<br>Medical safety | Measuring harmful, unsafe or inappropriate clinical advice. | 2 + 1 | has benchmarks |
 | 12 | `mental-health`<br>Mental health | Tasks concerning psychological assessment or support, scored against mental-health-specific criteria. | 1 + 0 | has benchmarks |
 | 13 | `clinical-task-suites`<br>Clinical task suites | Suites whose scored tasks span several of the medicine-health family's subdomains, reported per task or as one aggregate, where the suite's own claim is coverage within the family. | 1 + 0 | has benchmarks |
 
@@ -49,215 +49,231 @@ Your answer:
 
 How these were chosen, the same way every time: only fully classified entries (a primary domain, at least one capability, evaluation method and intended subject, a lifecycle, a data access and a reproducibility tier set), taken in rounds of one per primary subdomain so that they cover as many subdomains as possible, and within a round the entries with the most quoted evidence first (ties by id); then listed in subdomain order. An entry that is not fully classified is used only when fewer than ten are, and says what it lacks.
 
-Not in this packet (15): `airogs`, `camelyon17`, `chexpert`, `conic`, `ddxplus`, `ehrshot`, `isic-challenge`, `kits`, `luna16`, `medhelm`, `medical-segmentation-decathlon`, `medqa`, `midog`, `physionet-challenge`, `stoic2021`. `python scripts/review_packet.py --family medicine-health --all` renders every entry.
+Not in this packet (28): `airogs`, `airway-tree-modeling`, `beetle`, `brats`, `camelyon17`, `chexpert`, `cobra-cbct`, `conic`, `dalphin`, `ddxplus`, `ehrshot`, `flare`, `isic-challenge`, `kits`, `luna16`, `medagentbench`, `medcalc-bench`, `medhelm`, `medical-segmentation-decathlon`, `medqa`, `medval-bench`, `midog`, `panther`, `physionet-challenge`, `pubmedqa`, `rexgroundingct`, `stoic2021`, `topbrain`. `python scripts/review_packet.py --family medicine-health --all` renders every entry.
 
 | # | Entry | Primary subdomain | Evidenced fields | Open review checks |
 | ---: | --- | --- | ---: | ---: |
-| 2.1 | [MedCalc-Bench](#21-medcalc-bench-medcalc-bench) | `clinical-qa` | 46 | 11 |
+| 2.1 | [ArchEHR-QA](#21-archehr-qa-archehr-qa) | `clinical-qa` | 55 | 10 |
 | 2.2 | [ACI-Bench](#22-aci-bench-aci-bench) | `clinical-dialogue` | 44 | 11 |
 | 2.3 | [AgentClinic](#23-agentclinic-agentclinic) | `diagnosis-triage` | 62 | 11 |
 | 2.4 | [PI-CAI](#24-pi-cai-pi-cai) | `medical-imaging-diagnostic` | 50 | 11 |
-| 2.5 | [BraTS](#25-brats-brats) | `medical-imaging-segmentation` | 47 | 8 |
+| 2.5 | [Learn2Reg](#25-learn2reg-learn2reg) | `medical-imaging-segmentation` | 59 | 11 |
 | 2.6 | [ReXrank](#26-rexrank-rexrank) | `radiology-report-generation` | 38 | 10 |
-| 2.7 | [MedAgentBench](#27-medagentbench-medagentbench) | `clinical-agent-workflows` | 33 | 8 |
-| 2.8 | [PubMedQA](#28-pubmedqa-pubmedqa) | `biomedical-literature` | 34 | 8 |
+| 2.7 | [SNOMED CT Entity Linking Challenge](#27-snomed-ct-entity-linking-challenge-snomed-ct-entity-linking) | `ehr-prediction` | 41 | 9 |
+| 2.8 | [SynthRAD](#28-synthrad-synthrad) | `treatment-planning` | 37 | 11 |
 | 2.9 | [HealthBench](#29-healthbench-healthbench) | `medical-safety` | 41 | 8 |
 | 2.10 | [CounselBench](#210-counselbench-counselbench) | `mental-health` | 41 | 10 |
 
-### 2.1 MedCalc-Bench (medcalc-bench)
+### 2.1 ArchEHR-QA (archehr-qa)
 
-`data/benchmarks/medicine-health/medcalc-bench.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-04 · last verified 2026-11-04
+`data/benchmarks/medicine-health/archehr-qa.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-28 · last verified 2026-11-28
 
-*Computing one of 55 medical calculator values from a patient note, over 1,000 manually reviewed instances.*
+*Patients' hospital-stay questions answered from MIMIC note excerpts with sentence citations, scored against clinicians.*
 
-A benchmark of medical calculation from NCBI/NLM and collaborators: each instance is a patient note, a question asking for one clinical calculator's value (CHA2DS2-VASc, CKD-EPI eGFR, LDL, QTc, estimated due date and so on), a reference answer and a step-by-step explanation generated from a template. The 55 calculators, all listed as popular on MDCalc, are 36 equation-based ones (lab values, physical measures, dates and dosage conversions) and 19 rule-based ones (risk, severity and diagnostic scores). The notes come mostly from Open-Patients (PMC-Patients case reports, MedQA vignettes and TREC topics), with template-generated notes for ten calculators and clinician-written or clinician-edited notes for eleven; GPT-4 extracted each calculator's attributes, clinicians checked them, and Python implementations computed the answers. A response is correct if it equals the reference for rule-based and date calculators, or lies within 5% for decimal outputs. The NeurIPS 2024 release has 1,047 test and 10,053 training instances; v1.1 and v1.2 (November 2025) fixed calculator implementations and replaced many notes (1,100 test instances), and since December 2025 the first author has continued it as MedCalc-Bench Verified in a new repository. An independent audit found at least 27% of the v1.0 test labels likely wrong or incomputable.
+A benchmark and shared-task series for grounded question answering from electronic health records, from the U.S. National Library of Medicine. Each case pairs a patient-authored question, adapted from a public health-forum post and aligned with a real ICU or emergency-department discharge note from MIMIC-III or MIMIC-IV, with a clinician-interpreted version of the question, a note excerpt segmented into numbered sentences, a clinician's label for every sentence (essential, supplementary or not relevant) and a clinician-written answer of about 75 words that cites the sentences it rests on. The 2025 edition (BioNLP at ACL 2025) asked for an answer with sentence citations, scored on Factuality (citation F1 against the essential sentences) and Relevance (BLEU, ROUGE, SARI, BERTScore, AlignScore and MEDCON against the clinician answer), on 100 test cases; 29 teams submitted 75 systems. The 2026 edition (CL4Health at LREC 2026) split the task into four separately ranked subtasks, question interpretation, evidence identification, answer generation and answer-evidence alignment, on 47 new test cases (147 for alignment); 43 teams submitted 198 runs through Codabench. The 167 cases are on PhysioNet under credentialed access with a data use agreement, and the scoring scripts are public.
 
 | Classification | |
 | --- | --- |
 | Primary domain | medicine-health/clinical-qa |
-| Secondary domains | medicine-health/diagnosis-triage |
-| Capabilities | quantitative-reasoning, context-integration |
-| Evaluation methods | exact-match, numeric-tolerance-match |
+| Secondary domains | language/understanding |
+| Capabilities | context-integration, factual-precision, generation-fidelity |
+| Evaluation methods | classification-metric, reference-metric, model-derived-metric, composite |
 | Designed for | instruction-tuned-model |
 | Evaluation target · execution mode · ground truth | learned-system · automated · held-out-labels |
-| Lifecycle · activity | under-revision · no-submission-channel |
-| Data access · refresh · contamination risk | fully-open · versioned-releases · medium |
-| Reproducibility tier · harness | fully-automatable · reference-implementation-only |
-| Maintainer type · submission process | individual · literature-only |
+| Lifecycle · activity | active · between-rounds |
+| Data access · refresh · contamination risk | credentialed-dua · periodic-recompetition · medium |
+| Reproducibility tier · harness | fully-automatable · official-harness |
+| Maintainer type · submission process | government-agency · held-out-server |
 | Independence flags | none |
-| Licences: code · dataset | null · CC-BY-SA-4.0 |
-| Released | 2024-06-17 |
-| Links | homepage github.com/\[personal account\]/MedCalc-Bench-Verified (not linked: a personal account) · repository github.com/\[personal account\]/MedCalc-Bench-Verified (not linked: a personal account) · dataset huggingface.co/datasets/\[personal account\]/MedCalc-Bench-Verified (not linked: a personal account) |
+| Licences: code · dataset | MIT · PhysioNet Credentialed Health Data License 1.5.0 |
+| Released | 2025-02-26 |
+| Links | homepage \[withheld: a personal page\] · repository github.com/\[personal account\]/archehr-qa-2026 (not linked: a personal account) · leaderboard [www.codabench.org/competitions/5302/](https://www.codabench.org/competitions/5302/) · dataset [physionet.org/content/archehr-qa-bionlp-task-2025/1.4/](https://physionet.org/content/archehr-qa-bionlp-task-2025/1.4/) |
 
 **Sources**
 
 | | Source | Type · publisher | URL | Archived copy |
 | --- | --- | --- | --- | --- |
-| S1 | `src-arxiv-2406-12036-v4` | preprint · arXiv | [arxiv.org/pdf/2406.12036v4](https://arxiv.org/pdf/2406.12036v4) | none (not-required) |
-| S2 | `src-arxiv-2406-12036` | preprint · arXiv | [arxiv.org/abs/2406.12036](https://arxiv.org/abs/2406.12036) | none (not-required) |
-| S3 | `src-neurips-2024-medcalc-bench` | paper · Advances in Neural Information Processing Systems 37 (NeurIPS 2024) | [proceedings.neurips.cc/paper\_files/paper/2024/hash/99e81750f3fdfcaf96...](https://proceedings.neurips.cc/paper_files/paper/2024/hash/99e81750f3fdfcaf9613db2dbf4bd623-Abstract-Datasets_and_Benchmarks_Track.html) | [capture 2026-11-05](https://web.archive.org/web/20261105015553/https://proceedings.neurips.cc/paper_files/paper/2024/hash/99e81750f3fdfcaf9613db2dbf4bd623-Abstract-Datasets_and_Benchmarks_Track.html) |
-| S4 | `src-github-medcalc-bench-readme` | repository · GitHub | [raw.githubusercontent.com/ncbi-nlp/MedCalc-Bench/20b10f9d66a8c3b0356a...](https://raw.githubusercontent.com/ncbi-nlp/MedCalc-Bench/20b10f9d66a8c3b0356ae3138533f5ec91666b6a/README.md) | [capture 2026-11-05](https://web.archive.org/web/20261105005539/https://raw.githubusercontent.com/ncbi-nlp/MedCalc-Bench/20b10f9d66a8c3b0356ae3138533f5ec91666b6a/README.md) |
-| S5 | `src-medhelm-leaderboard-v4-schema` | dataset-export · Stanford CRFM (HELM) | [storage.googleapis.com/crfm-helm-public/medhelm/benchmark\_output/rele...](https://storage.googleapis.com/crfm-helm-public/medhelm/benchmark_output/releases/v4.0.0/schema.json) | [capture 2026-10-14](https://web.archive.org/web/20261014052030/https://storage.googleapis.com/crfm-helm-public/medhelm/benchmark_output/releases/v4.0.0/schema.json) |
-| S6 | `src-arxiv-2512-19691-v3` | preprint · arXiv | [arxiv.org/pdf/2512.19691v3](https://arxiv.org/pdf/2512.19691v3) | none (not-required) |
-| S7 | `src-github-medcalc-bench-verified-releases` | repository · GitHub | api.github.com/repos/\[personal account\]/MedCalc-Bench-Verified/releases (not linked: a personal account) | none (withheld) |
-| S8 | `src-hf-api-medcalc-bench-v1-2` | dataset-card · Hugging Face | [huggingface.co/api/datasets/ncbi/MedCalc-Bench-v1.2](https://huggingface.co/api/datasets/ncbi/MedCalc-Bench-v1.2) | [capture 2026-11-05](https://web.archive.org/web/20261105013858/https://huggingface.co/api/datasets/ncbi/MedCalc-Bench-v1.2) |
-| S9 | `src-github-medcalc-bench-verified-readme` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/MedCalc-Bench-Verified/801592132bfd833f049b517a4e013e00a5fc40fa/README.md (not linked: a personal account) | capture 2026-11-05 (not linked: the page is under a personal account) |
-| S10 | `src-github-medcalc-bench-releases` | repository · GitHub | [api.github.com/repos/ncbi-nlp/MedCalc-Bench/releases](https://api.github.com/repos/ncbi-nlp/MedCalc-Bench/releases) | none (withheld) |
-| S11 | `src-hf-api-medcalc-bench-v1-0` | dataset-card · Hugging Face | [huggingface.co/api/datasets/ncbi/MedCalc-Bench-v1.0](https://huggingface.co/api/datasets/ncbi/MedCalc-Bench-v1.0) | [capture 2026-11-05](https://web.archive.org/web/20261105013849/https://huggingface.co/api/datasets/ncbi/MedCalc-Bench-v1.0) |
+| S1 | `src-physionet-archehr-qa-1-4` | dataset-card · PhysioNet (MIT Laboratory for Computational Physiology) | [physionet.org/content/archehr-qa-bionlp-task-2025/1.4/](https://physionet.org/content/archehr-qa-bionlp-task-2025/1.4/) | none (not-required) |
+| S2 | `src-acl-2025-bionlp-1-34-pdf` | paper · Association for Computational Linguistics | [aclanthology.org/2025.bionlp-1.34.pdf](https://aclanthology.org/2025.bionlp-1.34.pdf) | none (not-required) |
+| S3 | `src-archehr-qa-site` | documentation · The ArchEHR-QA organisers (GitHub Pages) | \[withheld: a personal page\] | none (withheld) |
+| S4 | `src-acl-2026-cl4health-1-23-pdf` | paper · ELRA Language Resources Association | [aclanthology.org/2026.cl4health-1.23.pdf](https://aclanthology.org/2026.cl4health-1.23.pdf) | none (not-required) |
+| S5 | `src-arxiv-2506-04156-v1` | preprint · arXiv | [arxiv.org/pdf/2506.04156v1](https://arxiv.org/pdf/2506.04156v1) | none (not-required) |
+| S6 | `src-github-archehr-qa-2026-licence` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/archehr-qa-2026/main/LICENSE (not linked: a personal account) | none (withheld) |
 
-**Evidence** (46 quoted fields), by checklist area:
+**Evidence** (55 quoted fields), by checklist area:
 
-#### medcalc-bench · Identity and id
+#### archehr-qa · Identity and id
 
-- `self_description` · [S1][medcalc-bench-s1]
-  > we propose MEDCALC-BENCH, a first-of-its-kind dataset focused on evaluating the medical calculation capability of LLMs
-- `released` = 2024-06-17 · [S2][medcalc-bench-s2]
-  > Submitted on 17 Jun 2024 (v1), last revised 30 Jun 2024 (this version, v4)
-- `release_venue` = NeurIPS 2024, Datasets and Benchmarks track · [S3][medcalc-bench-s3]
-  > Advances in Neural Information Processing Systems 37 (NeurIPS 2024) Datasets and Benchmarks Track DOI: 10.52202/079017-2690
+- `self_description` · [S1][archehr-qa-s1]
+  > This PhysioNet repository is maintained as a benchmark dataset for grounded question answering from electronic health records
+- `released` = 2025-02-26 · [S1][archehr-qa-s1]
+  > Versions 1.0 Feb. 26, 2025 1.1 Feb. 28, 2025 1.2 April 11, 2025 1.3 Jan. 1, 2026 1.4 Oct. 5, 2026
+- `release_venue` = The ArchEHR-QA 2025 shared task at the 24th BioNLP Workshop, ACL 2025 · [S2][archehr-qa-s2]
+  > This paper presents an overview of the ArchEHR-QA 2025 shared task, which was organized with the 24th BioNLP Workshop at ACL 2025.
 
-#### medcalc-bench · Domain and capabilities
+#### archehr-qa · Domain and capabilities
 
-- `domain` = primary medicine-health/clinical-qa; secondary medicine-health/diagnosis-triage · [S1][medcalc-bench-s1]
-  - why: Every item is a medical question about a presented patient with one determinate reference answer, a number, a date or a gestational age, which is clinical-qa's definition. The paper places it beside MedQA and PubMedQA as medical question answering, differing in that the answer is computed and no options are given.
-  > the format of multi-choice questions does not reflect the actual clinical settings where a single answer or response must be determined without any options provided
-- `capability` = quantitative-reasoning · [S1][medcalc-bench-s1]
-  - why: Every answer is a quantity, a score summed from criteria, a value from a formula (with unit conversions and, for some, exponents) or a date, and the path to it is arithmetic; computation errors are one of the paper's three error types.
-  > (2) identifying and extracting the relevant parameters within a long patient note, and (3) conducting the arithmetic computation for the task correctly
-- `capability` = context-integration · [S1][medcalc-bench-s1]
-  - why: The note supplies every attribute the answer depends on, averaging over 500 words with synonyms and values that must be interpreted, and the score turns on whether the model used the right values from it. Extraction errors are the second error type.
-  > Using GPT-3.5-Turbo, we identified patient notes for each calculator based on its eligibility criteria. We then used GPT-4 to extract the attribute values needed for each calculator from the eligible notes.
-- `evaluation_method` = exact-match, numeric-tolerance-match · [S1][medcalc-bench-s1]
-  - why: Each item is scored correct or incorrect and accuracy is reported. Rule-based (integer) and date answers must equal the reference; decimal answers of the equation-based lab, physical and dosage calculators count if they fall within 5% of it, a rule stored per item as lower and upper limits (95% and 105% of the reference).
-  > the predicted answer must be within 5% of the ground-truth answer
-- `designed_for_subjects` = instruction-tuned-model · [S1][medcalc-bench-s1]
-  - why: Built to evaluate large language models prompted directly, with no tools, under three prompting settings (direct answer, zero-shot chain of thought and one-shot chain of thought). The baselines are instruction-tuned general models (GPT-4, GPT-3.5, Llama 3, Mistral, Mixtral) and two medical models.
-  > Zero-shot Direct Prompting: In this setting, the LLM is prompted to directly output the answer without any explanation
+- `domain` = primary medicine-health/clinical-qa; secondary language/understanding · [S1][archehr-qa-s1]
+  - why: The scored act is answering a patient's medical question about their own hospitalisation from the clinical evidence in their record, against clinician-set references, which is the medicine-health family's clinical communication; clinical-qa is the nearest leaf, though its definition asks for a determinate answer and here only the evidence set is determinate while the answer is free text scored against one clinician reference (logged as taxonomy/\_failures/2026-11-27-archehr-qa-001). The answer is fixed by the supplied note excerpt, which is language/understanding's definition, and the language family's exclusion keeps it secondary because the references need clinical expertise.
+  > the task was to generate a natural language answer with sentence-level citations to the specific clinical note sentences
+- `capability` = context-integration · S3
+  - why: The note excerpt supplies the evidence the answer must rest on, the required run may use only the supplied questions and excerpt, and Factuality scores whether the system cited the sentences clinicians marked essential, so use of the supplied material is what is scored.
+  > The model must only make use of the provided inputs (questions and note excerpts) to generate an answer.
+- `capability` = factual-precision · [S1][archehr-qa-s1]
+  - why: Each cited sentence in a generated answer is checked against the clinicians' relevance label for that sentence and the citations are scored by precision, recall and F1, whatever the wording of the answer; the 2026 alignment subtask scores each answer-sentence-to-note-sentence link the same way, and MEDCON counts the clinical concepts an answer asserts.
+  > Factuality is measured using an F1 Score between the sentences cited as evidence in the system-generated answer
+- `capability` = generation-fidelity · [S1][archehr-qa-s1]
+  - why: Relevance compares the generated answer with the clinician-written reference by n-gram overlap and learned similarity metrics, and the 2026 question-interpretation subtask compares a generated clinician question with the reference question the same way.
+  > Relevance is evaluated by comparing the generated answer text to a clinician-authored reference answer using text- and semantics-based metrics
+- `evaluation_method` = classification-metric, reference-metric, model-derived-metric, composite · [S1][archehr-qa-s1]
+  - why: The citation and evidence scores are general statistics over predicted label sets against the clinicians' key, the relevance suite mixes fixed-formula and model-derived similarity metrics, and the 2025 Overall Score aggregates sub-scores from these different methods.
+  > We designate the essential-only micro F1 Score as Overall Factuality and use it to calculate the Overall Score
+- `designed_for_subjects` = instruction-tuned-model · [S4][archehr-qa-s4]
+  - why: Both editions' organiser baselines prompt a general instruction-tuned model zero-shot (Llama 3.3 70B in 2025, Qwen3-4B-Instruct-2507 in 2026), and the dataset paper benchmarks three open-weight models by prompting; prompted LLM pipelines dominated the 2026 submissions, with fine-tuning rare.
+  > Across all four subtasks, prompt-based use of large language models (LLMs) was dominant.
 
 Considered and rejected:
 
-- `domain` not `mathematics/arithmetic` · [S1][medcalc-bench-s1]
-  - why: The arithmetic is part of what is scored, but the subject is clinical and, by the paper's own error analysis, the difficulty is mostly knowing the calculator and extracting its inputs from the note, not the calculation. The mathematics family's exclusion sends a calculation inside another field's question to that field.
-  > (2) identifying and extracting the relevant parameters within a long patient note, and (3) conducting the arithmetic computation for the task correctly
-- `capability` not `knowledge-recall` · [S1][medcalc-bench-s1]
-  - why: The paper names recall of the calculator's rule or equation as the first capability, and zero-shot errors are mostly of that type. But the scored outcome is the computed value, and knowledge-recall's exclusion leaves out background knowledge on the way to a different scored outcome; in the one-shot setting the prompt also supplies a worked exemplar of the same calculator (review\_checks).
-  > (1) possessing the knowledge of the rules or equations for the medical calculation task
-- `capability` not `tool-use` · [S4][medcalc-bench-s4]
-  - why: The repository also runs a code-interpreter setting for GPT-3.5 and GPT-4, but as an extra experiment; the designed protocol has the model compute without tools.
-  > we also prompted LLMs to write code to perform arithmetic instead of having the LLM do this itself
-- `designed_for_subjects` not `domain-specialist-model` · [S1][medcalc-bench-s1]
-  - why: Two of the eight baselines are medical models (PMC-LLaMA-13B and MEDITRON-70B), but the benchmark is built for language models in general and the paper's claim is about LLMs at large.
-  > Medical domain-specific LLMs include PMC-LLaMA-13B \[59\] and MEDITRON-70B \[5\]
+- `domain` not `language/retrieval-qa` · S3
+  - why: The note excerpt is supplied with the question, and the required run forbids external retrieval, so nothing is retrieved from a corpus first.
+  > The model must only make use of the provided inputs (questions and note excerpts) to generate an answer.
+- `capability` not `knowledge-recall` · S3
+  - why: The answer must come from the supplied note excerpt; background knowledge may be needed on the way, but no score isolates what the system already held, which the term's exclusion keeps out.
+  > Questions may require additional world knowledge to answer, but no external knowledge should be explicitly given to the model
+- `capability` not `instruction-following` · S3
+  - why: The 15-word and 75-word limits are enforced by truncating outputs before scoring, not scored as compliance.
+  > Outputs that violate the length constraint (15 words) will be truncated to the first 15 words before scoring.
+- `evaluation_method` not `human-expert-eval` · [S2][archehr-qa-s2]
+  - why: Clinicians wrote and reconciled the references, but no human rated the submitted systems' answers; the 2025 overview names manual assessment of top submissions as future work.
+  > The primary evaluation of system submissions in this shared task relied on automated metrics, which serve as practical proxies for system performance.
 
-#### medcalc-bench · Task and evaluation
+#### archehr-qa · Task and evaluation
 
-- `learned_entrant_evidence` = system GPT-4 · [S1][medcalc-bench-s1]
-  > GPT-4 achieved the best baseline performance of only 50.9% accuracy using one-shot chain-of-thought prompting
-- `learned_entrant_evidence` = system Qwen3-8B · [S6][medcalc-bench-s6]
-  > We finetuned two identical copies of Qwen3-8B, an open-weights LLM
-- `ground_truth_source` = held-out-labels · [S1][medcalc-bench-s1]
-  > The extracted values were verified and corrected by medical professionals.
-- `reproducible_by_third_party` = true · [S4][medcalc-bench-s4]
-  - why: The notes, questions, references and per-item tolerance limits are public, and scoring is a comparison any script can make.
-  > For equation-based calculators whose output is a decimal, this value is 95% of the ground truth answer value.
-- `task` = exists true; input a patient note (a case report extract, an exam vignette or a synthetic note), a question asking for one calculator's value, with its unit where one applies, optionally, one worked exemplar of the same calculator (one-shot setting); output The value, an integer score, a decimal, a date or a gestational age in weeks and days, optionally after a step-by-step explanation.; scoring Accuracy over the test split, exact match for rule-based and date calculators and within 5% of the reference for decimal outputs; the paper also reports accuracy per category. · [S2][medcalc-bench-s2]
-  > Each instance in MedCalc-Bench consists of a patient note, a question requesting to compute a specific medical value, a ground truth answer, and a step-by-step explanation showing how the answer is obtained
-- `execution.reproducibility_tier` = fully-automatable · [S4][medcalc-bench-s4]
-  - why: Public items with stored references and tolerance limits, scored by comparison; the repository's script runs a model over the test split end to end.
-  > For reproducing the Table 2 from the paper, first \`cd\` into the \`evaluation\` folder.
-- `execution.runnable_via` = custom, helm · [S5][medcalc-bench-s5]
-  > "subgroups": \[ "medcalc\_bench", "clear",
+- `learned_entrant_evidence` = system Llama 3.3 70B · [S2][archehr-qa-s2]
+  > As a simple yet strong baseline, we prompted the LLaMa 3.3 70B model
+- `learned_entrant_evidence` = system Qwen3-4B-Instruct-2507 · [S4][archehr-qa-s4]
+  > We used a zero-shot baseline based on Qwen/Qwen3-4B-Instruct-2507
+- `learned_entrant_evidence` = system Llama 4 17B 16E · [S5][archehr-qa-s5]
+  > Llama 4 consistently achieved superior Factuality F1 scores across approaches with the best Overall Factuality (essential-only micro F1) of 51.8%
+- `ground_truth_source` = held-out-labels · [S4][archehr-qa-s4]
+  - why: Each case's sentence relevance labels, clinician-interpreted question and answer are clinician-made references that the test releases withheld.
+  > Sentence-level relevance annotations were withheld from all official test releases.
+- `reproducible_by_third_party` = true · [S4][archehr-qa-s4]
+  - why: The scoring scripts are public and the cases with their keys are on PhysioNet for any credentialed user who signs the data use agreement, so an approved researcher can score a system on either edition's test split.
+  > The scoring scripts are available on GitHub
+- `task` = exists true; input a patient-authored question about a hospitalisation (the only input of the 2026 question-interpretation subtask), the clinician-interpreted question and the case's clinical specialty labels, a discharge-note excerpt from MIMIC-III or MIMIC-IV, segmented into numbered sentences, for the 2026 alignment subtask, the clinician's reference answer with numbered sentences; output 2025, an answer of up to 75 words citing note sentence IDs. 2026, by subtask, a clinician question of up to 15 words, a set of evidence sentence IDs, an answer of up to 75 words, or the supporting note sentences for each answer sentence.; scoring 2025, Factuality (strict and lenient citation F1 against the sentence labels, micro and macro) and Relevance (the mean of six normalised text and semantic metrics against the clinician answer), combined into an Overall Score. 2026, each subtask ranked by its primary metric (the mean of four or six text metrics, strict micro F1, or micro F1 over alignment links).; tests_hidden_from_system true · [S1][archehr-qa-s1]
+  > the task was to generate a natural language answer with sentence-level citations to the specific clinical note sentences
+- `execution.reproducibility_tier` = fully-automatable · [S4][archehr-qa-s4]
+  - why: Scoring is automatic from the public scripts once a credentialed user holds the cases and keys; the data use agreement is the only obstacle, recorded as the licence-restriction blocker.
+  > The scoring scripts are available on GitHub
+- `execution.reproducibility_blockers` = licence-restriction · [S1][archehr-qa-s1]
+  > Required training CITI Data or Specimens Only Research
+- `execution.harness` = The organisers' scoring scripts (one per subtask for 2026, in an evaluation directory of the 2026 repository; the 2025 script in its own repository), run locally on a submission JSON · [S2][archehr-qa-s2]
+  > The scoring script is available on GitHub
+- `execution.harness_gotcha` · [S2][archehr-qa-s2]
+  > we recalculated the evaluation metrics using revised sentence relevance keys
+- `aggregation_policy` = official-aggregate · [S4][archehr-qa-s4]
+  - why: The 2025 edition ranks by an Overall Score built from Overall Factuality and Overall Relevance; each 2026 subtask has one official ranking metric and there is no cross-subtask aggregate.
+  > Official leaderboard rankings were determined by a single primary metric per subtask
 
-#### medcalc-bench · Data and licence
+#### archehr-qa · Data and licence
 
-- `as_used` = protocol One of MedHELM's Clinical Decision Support scenarios, run by the HELM maintainers on the models they chose and scored by MedHELM's MedCalc accuracy, exact match for the risk, severity and diagnosis categories and a range check for the others. · [S5][medcalc-bench-s5]
-  > Comparison based on category. Exact match for categories risk, severity and diagnosis. Check if within range for the other categories.
-- `as_used` = protocol The v1.0 test split re-scored against labels recomputed by tool-augmented LLM agents with physician adjudication, rather than against the released labels.; split test (v1.0, 1,047 instances) · [S6][medcalc-bench-s6]
-  > Our analysis focuses on the peer-reviewed release of MedCalc-Bench (v1.0), which serves as the standard baseline for current academic and industry evaluations
-- `data.access` = fully-open · [S8][medcalc-bench-s8]
-  - why: Every split of the current version, test answers included, downloads without an account or agreement, which is fully-open; the current edition decides for a family distributed differently by version.
-  > "id":"ncbi/MedCalc-Bench-v1.2","author":"ncbi","sha":"915b1aad1fd2aa67790f369658cc365dfd440e90","lastModified":"2025-12-20T18:22:44.000Z","private":false,"gated":false
-- `data.refresh` = versioned-releases · [S8][medcalc-bench-s8]
-  - why: Every change since the NeurIPS release is carried by a labelled release (version-1.1, version-1.2, Verified v1.0.0 to v1.0.8) with notes, and the Hugging Face card and the Verified README ask users to name the version they used.
-  > We recommend using v1.0-v1.2 for reproducibility purposes only. You should specify which version you are using when using this dataset.
-- `data.data_provenance` = inherited-from-constituents, synthetic-procedural, model-generated · [S1][medcalc-bench-s1]
-  > including anonymized real case reports from PMC-Patients \[60\], case vignettes in MedQA-USMLE \[21\], synthetic cases in TREC Clinical Decision Support Tracks
-- `data.dataset_licence` = CC-BY-SA-4.0 · [S4][medcalc-bench-s4]
-  > Hence, our source of notes, Open-Patients, and the dataset curated from it, MedCalc-Bench, are both released under the CC-BY-SA 4.0 license.
-- `data.size` = count 1100; unit test instances (patient note and question pairs); subset v1.2 test split (also MedCalc-Bench Verified's) · [S8][medcalc-bench-s8]
-  > "splits":\[{"name":"train","num\_examples":10543},{"name":"test","num\_examples":1100}\]
-- `data.size` = count 55; unit calculators (36 equation-based, 19 rule-based) · [S1][medcalc-bench-s1]
-  > they fall into two major categories, rule-based calculation (19 calculators) and equation-based calculation (36 calculators)
-- `data.size` = count 1047; unit test instances; subset v1.0 (the NeurIPS release) · [S1][medcalc-bench-s1]
-  > From these three steps, we curated 1047 instances for MEDCALC-BENCH
-- `data.size` = count 10053; unit training instances; subset v1.0 · [S1][medcalc-bench-s1]
-  > we also curated a training dataset of 10,053 instances
-- `data.size` = count 10543; unit training instances; subset v1.2 · [S4][medcalc-bench-s4]
-  > This dataset contains a training dataset of 10,543 instances and a testing dataset of 1,100 instances.
-- `subsets` = id medcalc-bench#equation-based; label Equation-based calculators; items 667; scored_separately true · [S1][medcalc-bench-s1]
-  > they fall into two major categories, rule-based calculation (19 calculators) and equation-based calculation (36 calculators)
-- `subsets` = id medcalc-bench#lab; label Lab values; parent medcalc-bench#equation-based; items 327; scored_separately true · [S1][medcalc-bench-s1]
-  > Lab 19 327 891.0
-- `subsets` = id medcalc-bench#physical; label Physical measures; parent medcalc-bench#equation-based; items 240; scored_separately true · [S1][medcalc-bench-s1]
-  > Physical 12 240 419.3
-- `subsets` = id medcalc-bench#date; label Dates; parent medcalc-bench#equation-based; items 60; scored_separately true · [S1][medcalc-bench-s1]
-  > Date 3 60 25.3
-- `subsets` = id medcalc-bench#date; label Dates; parent medcalc-bench#equation-based; items 60; scored_separately true · [S1][medcalc-bench-s1]
-  > For date-based equation calculations, the predicted dates should exactly match the ground truth
-- `subsets` = id medcalc-bench#dosage; label Dosage conversions; parent medcalc-bench#equation-based; items 40; scored_separately true · [S1][medcalc-bench-s1]
-  > Dosage 2 40 31.4
-- `subsets` = id medcalc-bench#rule-based; label Rule-based calculators; items 380; scored_separately true · [S1][medcalc-bench-s1]
-  > For all rule-based calculators, the final answer must be the exact same as the ground-truth answer
-- `subsets` = id medcalc-bench#rule-based; label Rule-based calculators; items 380; scored_separately true · [S1][medcalc-bench-s1]
-  > For equation-based calculators, the options are lab test, dosage, date, or physical and for rule-based calculators, the options are risk, severity, and diagnosis.
-- `subsets` = id medcalc-bench#risk; label Risk scores; parent medcalc-bench#rule-based; items 240; scored_separately true · [S1][medcalc-bench-s1]
-  > Risk 12 240 422.1
-- `subsets` = id medcalc-bench#severity; label Severity scores; parent medcalc-bench#rule-based; items 80; scored_separately true · [S1][medcalc-bench-s1]
-  > Severity 4 80 262.6
-- `subsets` = id medcalc-bench#diagnosis; label Diagnostic criteria; parent medcalc-bench#rule-based; items 60; scored_separately true · [S1][medcalc-bench-s1]
-  > Diagnosis 3 60 625.6
+- `data.access` = credentialed-dua · [S1][archehr-qa-s1]
+  - why: Files go only to credentialed users who complete the training and sign the data use agreement, the PhysioNet class the term names.
+  > Only credentialed users who sign the DUA can access the files.
+- `data.access_by_phase.during_edition` = train-open-test-held-out. Each edition released the development cases with their keys and the test inputs without labels, and teams submitted outputs to Codabench; the 2026 inputs came in three stages, one per group of subtasks. · S3
+  > The test set provides the inputs (questions, note excerpts, and any required auxiliary fields) while withholding gold outputs.
+- `data.access_by_phase.after_edition` = credentialed-dua. Version 1.3 (2026-01-01) added the clinician answers with their citations for 134 cases, and version 1.4 (2026-10-05) published all 167 cases in three splits. · [S1][archehr-qa-s1]
+  > Version 1.4: Release additional cases (total=167).
+- `data.refresh` = periodic-recompetition · [S4][archehr-qa-s4]
+  - why: Each edition ranks systems on test cases new to it, cases 21-120 in 2025 and 121-167 in 2026 for the three subtasks the earlier cases had been used for; the new alignment subtask reused cases 21-120 beside the new ones.
+  > We restricted official evaluation of Subtasks 1–3 to case IDs 121–167 because case IDs 1–120 were already publicly used in the 2025 iteration of ArchEHR-QA
+- `data.data_provenance` = patient-clinical-record, expert-authored, web-scraped · [S5][archehr-qa-s5]
+  > we derive questions using public health forums (specifically, HealthCareMagic, now Ask A Doctor-24x7)
+- `data.contamination_risk` = medium · [S4][archehr-qa-s4]
+  > We restricted official evaluation of Subtasks 1–3 to case IDs 121–167 because case IDs 1–120 were already publicly used in the 2025 iteration of ArchEHR-QA
+- `data.dataset_licence` = PhysioNet Credentialed Health Data License 1.5.0 · [S1][archehr-qa-s1]
+  > License PhysioNet Credentialed Health Data License 1.5.0
+- `data.upstream_licences` = The notes derive from the MIMIC-III Clinical Database v1.4 and MIMIC-IV-Note v2.2, both credentialed PhysioNet projects that PhysioNet asks users to cite. · [S1][archehr-qa-s1]
+  > was derived from: MIMIC-III Clinical Database v1.4 MIMIC-IV-Note: Deidentified free-text clinical notes v2.2
+- `data.size` = count 167; unit patient cases; subset PhysioNet version 1.4 · [S1][archehr-qa-s1]
+  > The dataset contains 167 patient cases, organized into three splits
+- `data.size` = count 47; unit test cases (IDs 121-167); subset the 2026 edition's test split for question interpretation, evidence identification and answer generation · [S1][archehr-qa-s1]
+  > test-2026/: 47 cases (IDs 121–167)
+- `data.size` = count 147; unit test cases (IDs 21-167); subset the 2026 edition's evidence-alignment subtask · [S4][archehr-qa-s4]
+  > We therefore evaluated Subtask 4 on the larger split of case IDs 21–167 (147 cases), reserving case IDs 1–20 for development.
+- `data.size` = count 100; unit test cases (IDs 21-120); subset the 2025 edition · [S1][archehr-qa-s1]
+  > test/: 100 cases (IDs 21–120)
+- `data.size` = count 20; unit development cases (IDs 1-20) · [S1][archehr-qa-s1]
+  > dev/: 20 cases (IDs 1–20)
+- `data.size` = 5 items · [S1][archehr-qa-s1]
+  > \[withheld: it may name a person; see the entry file\]
+- `execution.code_licence` = MIT · S6
+  > MIT License
+- `subsets` = id archehr-qa#2026-question-interpretation; label 2026 subtask 1, question interpretation; items 47; scored_separately true; capability_override generation-fidelity · [S4][archehr-qa-s4]
+  > Subtask 1 frames question interpretation as a constrained reformulation task.
+- `subsets` = id archehr-qa#2026-question-interpretation; label 2026 subtask 1, question interpretation; items 47; scored_separately true; capability_override generation-fidelity · [S4][archehr-qa-s4]
+  > The official ranking metric was the Overall Score (OS), computed as the unweighted arithmetic mean of the four metric values.
+- `subsets` = id archehr-qa#2026-evidence-identification; label 2026 subtask 2, evidence identification; items 47; scored_separately true; capability_override context-integration · [S4][archehr-qa-s4]
+  > Subtask 2 frames evidence identification as sentence-level evidence selection.
+- `subsets` = id archehr-qa#2026-evidence-identification; label 2026 subtask 2, evidence identification; items 47; scored_separately true; capability_override context-integration · [S4][archehr-qa-s4]
+  > The official ranking metric was Strict Micro F1.
+- `subsets` = id archehr-qa#2026-answer-generation; label 2026 subtask 3, answer generation; items 47; scored_separately true · [S4][archehr-qa-s4]
+  > Subtask 3 frames answer generation as grounded response drafting.
+- `subsets` = id archehr-qa#2026-answer-generation; label 2026 subtask 3, answer generation; items 47; scored_separately true · [S4][archehr-qa-s4]
+  > The official ranking metric was the Overall Score (OS), computed as the unweighted arithmetic mean of the six metric values.
+- `subsets` = id archehr-qa#2026-evidence-alignment; label 2026 subtask 4, evidence alignment; items 147; scored_separately true; capability_override context-integration, factual-precision · [S4][archehr-qa-s4]
+  > Subtask 4 frames grounding as sentence-level answer-to-evidence alignment.
+- `subsets` = id archehr-qa#2026-evidence-alignment; label 2026 subtask 4, evidence alignment; items 147; scored_separately true; capability_override context-integration, factual-precision · [S4][archehr-qa-s4]
+  > The official ranking metric was Micro F1.
 
-#### medcalc-bench · Governance and independence
+#### archehr-qa · Governance and independence
 
-- `governance.maintainer` = The MedCalc-Bench first author, on personal GitHub and Hugging Face accounts (MedCalc-Bench Verified); v1.0 to v1.2 are held by NCBI/NLM's Computational Biology Branch (ncbi-nlp on GitHub, ncbi on Hugging Face) · [S4][medcalc-bench-s4]
-  - why: The ncbi-nlp README and the v1.2 card now point users to MedCalc-Bench Verified for the latest changes, and the Verified repository and dataset sit in the first author's own accounts, apart from the NCBI organisations that hold v1.0 to v1.2 (history). The same account published the ncbi-nlp releases.
-  > MedCalc-Bench Verified is an update from v1.2 on this repository.
+- `governance.maintainer` = The ArchEHR-QA organisers at the U.S. National Library of Medicine (Division of Intramural Research, National Institutes of Health) · [S2][archehr-qa-s2]
+  - why: Both overview papers and the dataset paper give the organisers' affiliation as NLM's Division of Intramural Research, which funds the work; the dataset is a PhysioNet project under their names, the task site sits in a project account, and the scoring code sits in a personal account.
+  > Division of Intramural Research National Library of Medicine, National Institutes of Health, Bethesda, MD, USA
+- `governance.maintainer_type` = government-agency · [S4][archehr-qa-s4]
+  - why: The organisers are NLM staff, the work is funded by NLM's intramural programme, and the 2026 overview states that their contributions are works of the U.S. Government, so the holder is a public body. conference-workshop was considered, since each edition is a workshop shared task, but the same NLM team organised both.
+  > The contributions of the NIH authors are considered Works of the United States Government.
+- `governance.submission_process` = held-out-server · S3
+  > All subtasks use results submissions only (no code execution).
+- `governance.independence_flags` = [] · [S1][archehr-qa-s1]
+  > The authors have no conflicts of interest to declare.
+- `governance.funding` · [S1][archehr-qa-s1]
+  > This work was supported by the Division of Intramural Research (DIR) of the National Library of Medicine (NLM), National Institutes of Health
+- `governance.known_limitation` · [S4][archehr-qa-s4]
+  > First, the official test sets are modest in size, especially for Subtasks 1–3 (47 cases), so small numerical differences between closely ranked systems should not be over-interpreted.
 
-#### medcalc-bench · Lifecycle and activity
+#### archehr-qa · Lifecycle and activity
 
-- `lifecycle` = under-revision · S7
-  - why: The maintainers have reissued the content eleven times since November 2025 (v1.1, v1.2, then MedCalc-Bench Verified v1.0.0 to v1.0.8), the latest on 2026-09-08, and the Verified README promises new releases for further corrections, so a score without a version is not interpretable. Results are still produced against it outside the maintainers (as\_used; the audit names it as one of two medical benchmarks in a 2026 product launch), which would make it active but for the revisions.
-  > "name":"v1.0.8","draft":false,"immutable":false,"prerelease":false,"created\_at":"2026-09-08T16:31:17Z","updated\_at":"2026-09-08T16:31:59Z","published\_at":"2026-09-08T12:54:50Z"
-- `activity` = no-submission-channel · [S4][medcalc-bench-s4]
-  - why: The maintainers publish the data and the code that reproduces the paper's table; there is no leaderboard or submission route, and results appear in users' papers and in MedHELM.
-  > For reproducing the Table 2 from the paper, first \`cd\` into the \`evaluation\` folder.
-- `history` = date 2025-12-14; event repository-moved; field repository; from [github.com/ncbi-nlp/MedCalc-Bench](https://github.com/ncbi-nlp/MedCalc-Bench); to github.com/\[personal account\]/MedCalc-Bench-Verified (not linked: a personal account) · [S4][medcalc-bench-s4]
-  > MedCalc-Bench Verified is an update from v1.2 on this repository.
-- `history` = date 2025-12-14; event maintainer-changed; field governance.maintainer\_type; from government-agency (NCBI/NLM's ncbi-nlp and ncbi organisations); to individual (the first author's personal accounts) · S9
-  > We have corrected a lot of issues and so we recommend using MedCalc-Bench Verified over prior versions since it is the most accurate version to date.
+- `lifecycle` = active · [S4][archehr-qa-s4]
+  - why: The second edition ran from January to March 2026 with 43 teams, almost all from outside the organisers' institution, and its overview was published on 2026-05-12; PhysioNet released the 2026 test split as version 1.4 on 2026-10-05.
+  > The shared task received 198 submitted runs from 43 teams, and 17 teams additionally provided system descriptions for this overview.
+- `activity` = between-rounds · S3
+  - why: The benchmark runs in editions, the latest edition's results are published, no round is open and no next round has a date.
+  > May 12, 2026: The 2026 iteration of the shared task has concluded.
 
-**Open review checks** (11):
+**Open review checks** (10):
 
-1. (field `versions`) MedCalc-Bench Verified is modelled as a version (revision) of this record, as OSWorld records OSWorld-Verified and tau-bench its move to tau2-bench. 04 S4 sends a derivative with a different maintainer or its own version numbering to a new benchmark with a lineage link, and Verified has both (the first author's personal accounts, v1.0.0 to v1.0.8). Against that, the original README and card hand users over to it, it keeps v1.2's 1,100 test items, task and scoring, the same account published the ncbi-nlp releases, and the audit calls it another revision. If it becomes its own entry, the maintainer, repository and history here revert to NCBI/NLM and government-agency. · [S6][medcalc-bench-s6]
-   > MedCalc-Bench-Verified: another revision (GitHub link, December 14 snapshot), also posted by an author of the original benchmark, with similarly extensive changes to the v1.0 release.
-2. (field `versions`) v1.1 and v1.2 are recorded as revisions of the same items, but the audit estimates that about 70% of v1.0's test instances and annotations were replaced, which reads more like new items on the same task (an edition). The calculators, questions and scoring are unchanged. · [S6][medcalc-bench-s6]
-   > Our examination suggests that approximately 70% of test instances and annotations in the original v1.0 release were replaced, making this a partially overlapping but substantially different version of the same task.
-3. (field `lifecycle`) lifecycle is under-revision on the stream of Verified releases (latest 2026-09-08). If the reviewer reads v1.0.8 as a finished release with no corrections in progress, active fits; the README only promises releases should corrections be needed.
-4. (field `ground_truth_source`, needs a specialist) The v1.0 labels are held-out-labels, but they were produced by GPT-4 extraction and scripted aggregation, and the audit judges at least 27% likely wrong; no facet records model-derived reference labels (logged with bench tag-gap). A specialist should judge the audit's physician adjudication, which covers 50 instances. · [S6][medcalc-bench-s6]
-   > At least 27% of test labels are likely erroneous or incomputable.
-5. (field `capability`) knowledge-recall is rejected because the score is the computed value, although the paper names calculator recall as the first required capability and zero-shot errors are mostly of that type. A reviewer may prefer to tag it, since in the zero-shot settings nothing supplies the rule or equation. · [S1][medcalc-bench-s1]
-   > we add a one-shot exemplar in the prompt, showing the model how to apply the requested medical equations or rules
-6. (field `data.dataset_licence`) The dataset licence is CC-BY-SA 4.0 by the README and the v1.2 card, but the paper says the data can be distributed for any non-commercial purposes, which that licence does not restrict, and the re-posted v1.0 card declares cc-by-4.0. · [S1][medcalc-bench-s1]
-   > both the training and testing instances of the MEDCALC-BENCH dataset are released by the CC-BY-SA 4.0 license and can be distributed for any non-commercial purposes
-7. (field `data.data_provenance`) The paper says clinicians synthesized the notes for eleven rule-based calculators; the current README calls them LLM-generated and then edited or approved by a clinician, and v1.1 replaced the synthetic notes. model-generated follows the README; expert-authored would fit the paper's description of v1.0. · [S4][medcalc-bench-s4]
-   > synthesized by a clinician (LLM generated and then edited/approvied by a clinician)
-8. (field `execution.harness_availability`) harness\_availability is reference-implementation-only because run.py is the paper's baseline reproduction for eight named models. It also scores each answer, so official-harness is arguable.
-9. (field `domain`) diagnosis-triage is a secondary, and the rule-based subset's primary, on the reading that risk, severity and diagnostic scores grade a presented case. MedHELM's entry puts the whole benchmark under diagnosis-triage; the output is always a calculator value, so clinical-qa stays primary here. · [S1][medcalc-bench-s1]
-   > Medical calculators are statistical tools derived from high-quality clinical studies, serving various purposes, including metric conversions \[7\], disease diagnosis \[18\], and prognosis prediction \[11\].
-10. (field `subsets`) The subset counts are v1.0's (20 notes per calculator at most). v1.2 and Verified have 1,100 test items, but their per-category counts were not read.
-11. (field `as_used`) Which MedCalc-Bench version MedHELM's scenario and Anthropic's reported results use was not read; the audit reports that the latter sit closer to v1.0 than to v1.2.
+1. (field `domain`) Domain primary is medicine-health/clinical-qa, whose definition asks for a determinate answer; here the evidence set is determinate but the answer is free text scored against one clinician reference, and the 2026 question-interpretation subtask answers nothing. Logged as taxonomy/\_failures/2026-11-27-archehr-qa-001 with a proposed leaf for question answering over a patient's own record. language/understanding is secondary by the lexglue reading of the language family's exclusion. · [S4][archehr-qa-s4]
+   > a single reference output may not capture the full range of clinically acceptable responses
+2. (field `paper`) \[withheld: it may name a person; see the entry file\]
+3. (field `activity`) The Codabench competitions were not read. The API record for competition 5302 answered HTTP 302 to a bot-check page, which was not bypassed, so activity rests on PhysioNet calling the 2025 board archived and on the task site's notice that 2026 concluded. If any board still scores new submissions, activity becomes leaderboard-live-no-round. Re-check after 2027-01-31 for a 2027 call, which would make it round-scheduled or accepting-submissions. · [S1][archehr-qa-s1]
+   > Codabench competition page (archived leaderboard with submission results)
+4. (field `versions`) The 2025 participation counts disagree. The 2025 overview reports 29 teams and 75 systems; the dataset preprint reports 76 submissions from 30 teams. The entry follows the overview. · [S5][archehr-qa-s5]
+   > A total of 76 successful system submissions from 30 participating teams were recorded
+5. (field `data.contamination_risk`) The 2026 alignment subtask's test split (IDs 21-167) includes the 2025 test cases, and PhysioNet's version 1.3 (2026-01-01) added clinician answers with sentence-level citations for cases 1-134 before that subtask's test release in February 2026. If those citations are its gold links, cases 21-134 of the alignment score were public to credentialed users when it ran, and contamination\_risk should be high for that subset. The files were not opened. · [S1][archehr-qa-s1]
+   > and clinician\_answer field containing clinician-authored answers to the questions with sentence-level citations to clinical evidence
+6. (field `data.access`) data.access credentialed-dua after the editions rests on the project page's file description; whether the test-2026 directory ships the key for cases 121-167 was not seen. If it does not, the 2026 split stays train-open-test-held-out. · [S1][archehr-qa-s1]
+   > The dataset contains 167 patient cases, organized into three splits
+7. (field `governance.maintainer_type`) maintainer\_type government-agency rests on the organisers' NLM affiliation, NLM's intramural funding and the works-of-the-U.S.-Government statement. The dataset is a PhysioNet project under the organisers' names, the scoring code sits in a personal account and the task site in a project account that GitHub types as a user; individual or conference-workshop are the alternatives if a reviewer reads the holder differently. · [S4][archehr-qa-s4]
+   > The contributions of the NIH authors are considered Works of the United States Government.
+8. (field `versions`) Only the two shared-task editions are versions. PhysioNet's dataset versions 1.0 to 1.4 (development set, a dev fix, the 2025 test set, 134 cases with answers, 167 cases) are recorded in the editions' changes rather than as revisions; version 1.3 changed the 2025 keys after reconciliation, which a reviewer may prefer as a revision of the 2025 edition. · [S1][archehr-qa-s1]
+   > Version 1.2: Release the test dataset with 100 patient cases.
+9. (field `subsets`) The 2026 subsets carry capability overrides read from their inputs and metrics (question interpretation uses no note; evidence identification scores no generated text); no source states capabilities per subtask.
+10. (field `governance.independence_flags`) The organisers' scoring repositories and the 2026 programme committee list name individuals; a programme-committee member's company also entered a team in 2026. The committee reviews papers and does not maintain the benchmark, so no flag is set; a reviewer may weigh it.
 
-**Reviewer checklist** for `medcalc-bench`:
+**Reviewer checklist** for `archehr-qa`:
 
 - [ ] Identity and id: the name, aliases, id, paper and release date are right, and this is one benchmark, not a family or an edition of another
 - [ ] Domain and capabilities: the primary and secondary subdomains, capabilities, evaluation methods and intended subjects fit, and no rejected term should have been kept
@@ -268,15 +284,10 @@ Considered and rejected:
 - [ ] Every open review check above is answered or resolved
 - [ ] Nothing here would embarrass the catalogue in front of a specialist
 
-[medcalc-bench-s1]: https://arxiv.org/pdf/2406.12036v4
-[medcalc-bench-s2]: https://arxiv.org/abs/2406.12036
-[medcalc-bench-s3]: https://proceedings.neurips.cc/paper_files/paper/2024/hash/99e81750f3fdfcaf9613db2dbf4bd623-Abstract-Datasets_and_Benchmarks_Track.html
-[medcalc-bench-s4]: https://raw.githubusercontent.com/ncbi-nlp/MedCalc-Bench/20b10f9d66a8c3b0356ae3138533f5ec91666b6a/README.md
-[medcalc-bench-s5]: https://storage.googleapis.com/crfm-helm-public/medhelm/benchmark_output/releases/v4.0.0/schema.json
-[medcalc-bench-s6]: https://arxiv.org/pdf/2512.19691v3
-[medcalc-bench-s8]: https://huggingface.co/api/datasets/ncbi/MedCalc-Bench-v1.2
-[medcalc-bench-s10]: https://api.github.com/repos/ncbi-nlp/MedCalc-Bench/releases
-[medcalc-bench-s11]: https://huggingface.co/api/datasets/ncbi/MedCalc-Bench-v1.0
+[archehr-qa-s1]: https://physionet.org/content/archehr-qa-bionlp-task-2025/1.4/
+[archehr-qa-s2]: https://aclanthology.org/2025.bionlp-1.34.pdf
+[archehr-qa-s4]: https://aclanthology.org/2026.cl4health-1.23.pdf
+[archehr-qa-s5]: https://arxiv.org/pdf/2506.04156v1
 
 ### 2.2 ACI-Bench (aci-bench)
 
@@ -972,198 +983,236 @@ Considered and rejected:
 [pi-cai-s16]: https://pi-cai.grand-challenge.org/evaluation/closed-testing-phase-tuning/leaderboard/
 [pi-cai-s17]: https://raw.githubusercontent.com/DIAGNijmegen/picai_baseline/2f31d8e7fec4c7ec26729edb1cb7057834bac116/README.md
 
-### 2.5 BraTS (brats)
+### 2.5 Learn2Reg (learn2reg)
 
-`data/benchmarks/medicine-health/brats.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-10-14
+`data/benchmarks/medicine-health/learn2reg.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-28 · last verified 2026-11-28
 
-*Yearly MICCAI brain tumour challenge since 2012: tumour sub-region segmentation in MRI, now a cluster of five tasks.*
+*Yearly MICCAI deformable medical image registration challenge, scored on warped-label Dice, landmark TRE and smoothness.*
 
-The Brain Tumor Segmentation challenge, held with MICCAI every year since 2012; 2026 is its 15th edition. Systems delineate tumour sub-regions (enhancing tumour, tumour core, whole tumour and, in later tasks, others such as the resection cavity) in multiparametric brain MRI (T1, contrast-enhanced T1, T2 and T2-FLAIR), scored case by case against reference annotations approved by expert neuroradiologists. Through 2021 each edition centred on adult glioma, the dataset growing from 50 cases in 2012 to 2,040 in 2021, with side tasks on disease progression (2014-2016), overall survival (2017-2020) and MGMT promoter methylation (2021). From 2023 BraTS became a cluster of challenges covering brain metastases, meningioma, paediatric tumours and a sub-Saharan African population, MRI inpainting and histopathology classification; 2025 ran 11 challenges as a MICCAI Lighthouse challenge, and the acronym now reads Brain TumorS. The 2026 cluster has five: metastases, paediatric tumours, generalisation across tumour types (GoAT), inpainting and glioblastoma pathology. Participants train on released data and tune on an unlabelled validation set; since 2021 they submit a Docker container, backed by a mandatory short paper, that the organisers run on a hidden test set on Synapse. Teams are ranked by case-wise cumulative ranks across the metrics (Dice with a surface distance: 95% Hausdorff in the 2017-2021 editions, Normalized Surface Distance in 2026), with pairwise permutation tests deciding which differences are significant.
+A medical image registration challenge held each year with MICCAI since 2020 (with the Workshop on Biomedical Image Registration in some years) and hosted on Grand Challenge until 2025. Systems estimate a dense displacement field that aligns a moving 3D scan with a fixed one, and are scored on how well the field carries the fixed scan's anatomical labels and landmarks across: Dice and 95% Hausdorff distance of the warped labels, target registration error of manually placed landmarks, the smoothness of the field (the spread of its log Jacobian, or from 2024 its non-diffeomorphic volume) and, for submitted containers, runtime. Each edition sets new tasks and continues some earlier ones: intra-operative ultrasound to MR, hippocampus MR, abdominal CT and MR-CT, inhale-exhale lung CT and OASIS brain MR in 2020-2021; longitudinal lung screening CT (NLST) and a universal-framework task in 2022; fan-beam to cone-beam CT for image-guided radiotherapy in 2023; unsupervised brain MRI (LUMIR), pre-operative MRI to post-resection ultrasound (ReMIND2Reg) and two microscopy tasks in 2024; LUMIR with zero-shot domain shifts and ReMIND2Reg again in 2025; and, on CodaBench, whole-body PSMA PET/CT follow-up (PSMAReg) and inspiratory-expiratory chest CT (Learn2Breath) in 2026. Conventional and learned methods compete; the 2020-2021 ranking compares methods per metric by significance tests and combines the metric ranks per task. The training data are released; recent test sets are private and scored by running entrants' Docker containers on the organisers' GPUs.
 
 | Classification | |
 | --- | --- |
 | Primary domain | medicine-health/medical-imaging-segmentation |
-| Secondary domains | vision/segmentation, vision/image-restoration-enhancement, medicine-health/medical-imaging-diagnostic |
-| Capabilities | perception, distribution-shift-generalization, generation-fidelity |
-| Evaluation methods | domain-metric, classification-metric, statistical-fit, composite, entrant-relative-ranking |
-| Designed for | domain-specialist-model |
+| Secondary domains | vision/image-matching-correspondence |
+| Capabilities | perception, distribution-shift-generalization |
+| Evaluation methods | domain-metric, entrant-relative-ranking |
+| Designed for | domain-specialist-model, classical-algorithm |
 | Evaluation target · execution mode · ground truth | learned-system · automated · held-out-labels |
 | Lifecycle · activity | active · between-rounds |
 | Data access · refresh · contamination risk | private-test-server · periodic-recompetition · medium |
 | Reproducibility tier · harness | not-independently-reproducible · official-harness |
-| Maintainer type · submission process | conference-workshop · containerized-algorithm-submission, publication-gated, held-out-server |
-| Independence flags | single-evaluator-private-test-set, maintainer-competes-on-own-benchmark, prize-sponsored-by-industry |
-| Licences: code · dataset | null · CC-BY-NC-4.0 |
-| Released | 2012-10-01 |
-| Links | homepage [www.synapse.org/Synapse:syn74274097](https://www.synapse.org/Synapse:syn74274097) |
+| Maintainer type · submission process | conference-workshop · containerized-algorithm-submission, held-out-server |
+| Independence flags | single-evaluator-private-test-set, prize-sponsored-by-industry |
+| Licences: code · dataset | null · null |
+| Released | 2020-05-20 |
+| Links | homepage [learn2reg.grand-challenge.org/](https://learn2reg.grand-challenge.org/) · repository [github.com/MDL-UzL/L2R](https://github.com/MDL-UzL/L2R) |
 
 **Sources**
 
 | | Source | Type · publisher | URL | Archived copy |
 | --- | --- | --- | --- | --- |
-| S1 | `src-synapse-brats-2026-home` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn74274097/wiki](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn74274097/wiki) | [capture 2026-10-14](https://web.archive.org/web/20261014052333/https://repo-prod.prod.sagebase.org/repo/v1/entity/syn74274097/wiki) |
-| S2 | `src-hal-00935640-v2` | paper · IEEE Transactions on Medical Imaging (accepted manuscript on HAL) | [inria.hal.science/hal-00935640v2/document](https://inria.hal.science/hal-00935640v2/document) | none (not-required) |
-| S3 | `src-zenodo-19714728-proposal` | documentation · Zenodo | [zenodo.org/records/19714728/files/284-BraTS\_2026\_Cluster\_of\_Challenge...](https://zenodo.org/records/19714728/files/284-BraTS_2026_Cluster_of_Challenges_2026-04-22T16-36-39.pdf) | none (not-required) |
-| S4 | `src-arxiv-2609-11477` | preprint · arXiv | [arxiv.org/abs/2609.11477](https://arxiv.org/abs/2609.11477) | none (not-required) |
-| S5 | `src-synapse-brats-2026-timeline` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn74274097/wiki/639587](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn74274097/wiki/639587) | [capture 2026-10-14](https://web.archive.org/web/20261014052522/https://repo-prod.prod.sagebase.org/repo/v1/entity/syn74274097/wiki/639587) |
-| S6 | `src-arxiv-1811-02629-v3` | preprint · arXiv | [arxiv.org/pdf/1811.02629v3](https://arxiv.org/pdf/1811.02629v3) | none (not-required) |
-| S7 | `src-synapse-brats-2026-goat-data` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn74274097/wiki/639591](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn74274097/wiki/639591) | [capture 2026-10-14](https://web.archive.org/web/20261014052317/https://repo-prod.prod.sagebase.org/repo/v1/entity/syn74274097/wiki/639591) |
-| S8 | `src-synapse-brats-2026-rules` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn74274097/wiki/639585](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn74274097/wiki/639585) | [capture 2026-10-14](https://web.archive.org/web/20261014052421/https://repo-prod.prod.sagebase.org/repo/v1/entity/syn74274097/wiki/639585) |
-| S9 | `src-arxiv-2107-02314-v2` | preprint · arXiv | [arxiv.org/pdf/2107.02314v2](https://arxiv.org/pdf/2107.02314v2) | none (not-required) |
-| S10 | `src-synapse-brats-2026-submit` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn74274097/wiki/639582](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn74274097/wiki/639582) | [capture 2026-10-14](https://web.archive.org/web/20261014052501/https://repo-prod.prod.sagebase.org/repo/v1/entity/syn74274097/wiki/639582) |
-| S11 | `src-synapse-brats-2026-news` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn74274097/wiki/639586](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn74274097/wiki/639586) | [capture 2026-10-14](https://web.archive.org/web/20261014052357/https://repo-prod.prod.sagebase.org/repo/v1/entity/syn74274097/wiki/639586) |
-| S12 | `src-zenodo-19714728` | documentation · Zenodo | [zenodo.org/records/19714728](https://zenodo.org/records/19714728) | none (not-required) |
-| S13 | `src-cbica-brats-site` | documentation · CBICA, University of Pennsylvania | [www.med.upenn.edu/cbica/brats/](https://www.med.upenn.edu/cbica/brats/) | [capture 2026-10-14](https://web.archive.org/web/20261014045326/https://www.med.upenn.edu/cbica/brats/) |
+| S1 | `src-gc-learn2reg-home` | documentation · Grand Challenge (Learn2Reg organisers) | [learn2reg.grand-challenge.org/](https://learn2reg.grand-challenge.org/) | none (withheld) |
+| S2 | `src-zenodo-3835682` | repository · Zenodo | [zenodo.org/api/records/3835682](https://zenodo.org/api/records/3835682) | none (not-required) |
+| S3 | `src-gc-learn2reg-2023` | documentation · Grand Challenge (Learn2Reg organisers) | [learn2reg.grand-challenge.org/learn2reg-2023/](https://learn2reg.grand-challenge.org/learn2reg-2023/) | [capture 2026-11-28](https://web.archive.org/web/20261128052458/https://learn2reg.grand-challenge.org/learn2reg-2023/) |
+| S4 | `src-gc-learn2reg-lb-lumir25` | leaderboard-page · Grand Challenge (Learn2Reg organisers) | [learn2reg.grand-challenge.org/evaluation/l2r25-lumir25/leaderboard/](https://learn2reg.grand-challenge.org/evaluation/l2r25-lumir25/leaderboard/) | none (withheld) |
+| S5 | `src-gc-learn2reg-2022` | documentation · Grand Challenge (Learn2Reg organisers) | [learn2reg.grand-challenge.org/learn2reg-2022/](https://learn2reg.grand-challenge.org/learn2reg-2022/) | none (withheld) |
+| S6 | `src-arxiv-2112-04489-v3` | preprint · arXiv | [arxiv.org/pdf/2112.04489v3](https://arxiv.org/pdf/2112.04489v3) | none (not-required) |
+| S7 | `src-arxiv-2610-34600` | preprint · arXiv | [arxiv.org/abs/2610.34600](https://arxiv.org/abs/2610.34600) | none (not-required) |
+| S8 | `src-arxiv-2610-18804` | preprint · arXiv | [arxiv.org/abs/2610.18804](https://arxiv.org/abs/2610.18804) | none (not-required) |
+| S9 | `src-arxiv-2505-24160` | preprint · arXiv | [arxiv.org/abs/2505.24160](https://arxiv.org/abs/2505.24160) | none (not-required) |
+| S10 | `src-gc-learn2reg-2025` | documentation · Grand Challenge (Learn2Reg organisers) | [learn2reg.grand-challenge.org/learn2reg-2025/](https://learn2reg.grand-challenge.org/learn2reg-2025/) | none (withheld) |
+| S11 | `src-gc-learn2reg-2024` | documentation · Grand Challenge (Learn2Reg organisers) | [learn2reg.grand-challenge.org/learn2reg-2024/](https://learn2reg.grand-challenge.org/learn2reg-2024/) | none (withheld) |
+| S12 | `src-gc-learn2reg-2020` | documentation · Grand Challenge (Learn2Reg organisers) | [learn2reg.grand-challenge.org/Learn2Reg2020/](https://learn2reg.grand-challenge.org/Learn2Reg2020/) | none (withheld) |
+| S13 | `src-gc-learn2reg-test-home` | documentation · Grand Challenge (Learn2Reg organisers) | [learn2reg-test.grand-challenge.org/](https://learn2reg-test.grand-challenge.org/) | [capture 2026-11-28](https://web.archive.org/web/20261128052520/https://learn2reg-test.grand-challenge.org/) |
+| S14 | `src-arxiv-2112-04489` | preprint · arXiv | [arxiv.org/abs/2112.04489](https://arxiv.org/abs/2112.04489) | none (not-required) |
+| S15 | `src-github-l2r-readme` | repository · GitHub | [raw.githubusercontent.com/MDL-UzL/L2R/88475095e35442087a24439ff34ec09...](https://raw.githubusercontent.com/MDL-UzL/L2R/88475095e35442087a24439ff34ec09f54bc7dac/README.md) | none (withheld) |
+| S16 | `src-arxiv-2509-01217` | preprint · arXiv | [arxiv.org/abs/2509.01217](https://arxiv.org/abs/2509.01217) | none (not-required) |
 
-**Evidence** (47 quoted fields), by checklist area:
+**Evidence** (59 quoted fields), by checklist area:
 
-#### brats · Identity and id
+#### learn2reg · Identity and id
 
-- `self_description` · [S1][brats-s1]
-  > Since its inception at MICCAI 2012, the Brain Tumor Segmentation (BraTS) Challenge has advanced brain tumor image analysis by benchmarking algorithmic innovations
-- `released` = 2012-10-01 · [S2][brats-s2]
-  > benchmark was organized on October 1, 2012 in Nice, France, in a workshop held as part of the MICCAI 2012 conference
+- `self_description` · [S1][learn2reg-s1]
+  > Standardised benchmark for the best conventional and learning-based medical registration methods
+- `released` = 2020-05-20 · [S2][learn2reg-s2]
+  > "title": "Learn2Reg Challenge: CT Lung Registration - Training Data", "doi": "10.5281/zenodo.3835682", "publication\_date": "2020-05-20"
 
-#### brats · Domain and capabilities
+#### learn2reg · Domain and capabilities
 
-- `domain` = primary medicine-health/medical-imaging-segmentation; secondary vision/segmentation, vision/image-restoration-enhancement, medicine-health/medical-imaging-diagnostic; per_edition true · [S3][brats-s3]
-  - why: Every edition's headline task delineates clinically defined tumour sub-regions in brain MRI, scored as masks against expert-approved annotations, which keeps medicine-health primary although Dice is a vision metric. The secondary leaves come from tasks that only some editions ran (per\_edition), the union over the series. vision/segmentation follows the vocabulary's rule for medical masks. vision/image-restoration-enhancement is the inpainting task (2023 on), a voided region of a T1 scan filled in and scored against the real scan. The diagnostic leaf covers the histopathology classification (BraTS-Path), MGMT status from MRI (2021) and the 2026 lesion-detection arm.
-  > (Challenge 1) Segmentation of brain metastases sub-regions in pre- and post-treatment MRI scans
-- `capability` = perception · [S2][brats-s2]
-  - why: The input is raw multi-contrast MRI volumes (and, in BraTS-Path, digitized H&E tissue patches), and the score measures the tumour structure recovered from them.
-  > Twenty state-of-the-art tumor segmentation algorithms were applied to a set of 65 multi-contrast MR scans of low- and high-grade glioma patients
-- `capability` = distribution-shift-generalization · [S3][brats-s3]
-  - why: BraTS-GoAT scores one segmentation algorithm across tumour types and populations (glioma, meningioma, metastases, paediatric tumours, sub-Saharan African patients) with the label set fixed across them, so only the inputs move; its test composition is not disclosed. The source calls new tumour entities unseen tasks; the vocabulary's tie-break makes that distribution shift. The 2021 edition also scored an out-of-distribution test cohort (arXiv 2107.02314).
-  > We aim to simulate the clinical scenario where we develop a segmentation tool agnostic to future clinical applications (i.e., a tool trained on a specific disease(s) that will be applied to new ones)
-- `capability` = generation-fidelity · [S3][brats-s3]
-  - why: The inpainting task scores a synthesized T1 region against the scan's real tissue by SSIM, PSNR and RMSE.
-  > The Structural similarity Index (SSIM) is used to evaluate the quality of brain structures in synthetic images
-- `evaluation_method` = domain-metric, classification-metric, statistical-fit, composite, entrant-relative-ranking · [S3][brats-s3]
-  - why: Segmentation is scored by Dice with a surface distance (95% Hausdorff in the 2017-2021 editions, Normalized Surface Distance in 2026), field-specific measures. Detection (2026 METS) and BraTS-Path use F1, MCC, AUC, sensitivity and specificity, general classification statistics. Inpainting uses RMSE and PSNR, general fit statistics, with SSIM. The final ranking aggregates case-wise ranks across metrics of these different kinds (composite), and a team's rank depends on who else entered (entrant-relative-ranking).
-  > Ranking of methods will be based on the aggregate of rankings of Dice and NSD for segmentation and Sensitivity/Specificity for detection.
-- `designed_for_subjects` = domain-specialist-model · [S3][brats-s3]
-  - why: Entrants are fully automated algorithms trained for a task neuro-oncology defines, tumour sub-region segmentation, mostly on the challenge's own training data; the vocabulary names tumour segmentation as this term's case.
-  > We are seeking the development of automated algorithms.
+- `domain` = primary medicine-health/medical-imaging-segmentation; secondary vision/image-matching-correspondence · [S1][learn2reg-s1]
+  - why: The scored quantities are the overlap of clinically defined anatomical labels (abdominal organs, brain structures, the hippocampus) carried from one clinical scan to another by the predicted deformation, and the distance between corresponding landmarks placed by hand (by physicians in LUMIR), in CT, MR, ultrasound and PET/CT acquired for surgery, radiotherapy, screening and therapy follow-up. The medicine-health family's exclusion keeps it primary whatever the metric. No leaf of the family names registration (logged with bench tag-gap); medical-imaging-segmentation is the nearest, because most tasks rank on the Dice and surface distance of label masks against clinicians' annotations, although the system moves the masks rather than drawing them. vision/image-matching-correspondence names the operation, a dense correspondence between two images (its example MPI-Sintel scores a dense flow), and is the secondary, since the vision family's exclusion keeps it from primary where clinicians set the reference.
+  > Dice/surface distance and TRE to measure accuracy and robustness of transferring anatomical annotations
+- `capability` = perception · [S1][learn2reg-s1]
+  - why: The input is a pair of raw 3D scans, and the score measures the spatial correspondence recovered from them, through warped labels and landmarks.
+  > Participants are asked to estimate deformable displacement fields that align each follow-up moving scan to its corresponding baseline fixed scan.
+- `capability` = distribution-shift-generalization · [S4][learn2reg-s4]
+  - why: LUMIR 2025 trains on T1-weighted MRI of healthy controls and scores the same registration task on held-out inputs from other distributions (high-field MRI, pathological brains, other contrasts), reporting in-domain, out-of-domain and multi-modal Dice as separate columns. Earlier editions have no such condition.
+  > Overall DICE↑ Overall TRE↓ (mm) Overall HdDist95↓ Overall NDV↓ (%) In-domain Dice↑ Out-of-domain Dice↑ Multi-modal Dice↑
+- `evaluation_method` = domain-metric, entrant-relative-ranking · [S6][learn2reg-s6]
+  - why: Dice and 95% Hausdorff distance of warped labels, target registration error, the log-Jacobian spread and the non-diffeomorphic volume are registration measures defined in the field. The ranking compares each method with the others by a Wilcoxon signed-rank test per metric and maps the wins to a rank score, so adding an entrant moves the others' scores.
+  > For each metric applied in a task, methods are compared against each other (Wilcoxon signed rank test
+- `designed_for_subjects` = domain-specialist-model, classical-algorithm · [S1][learn2reg-s1]
+  - why: The challenge sets learned registration networks trained for its clinical tasks against conventional, optimisation-based registration methods with no learned component, and ranks both.
+  > Standardised benchmark for the best conventional and learning-based medical registration methods
 
 Considered and rejected:
 
-- `evaluation_method` not `model-derived-metric` · [S3][brats-s3]
-  - why: The 2026 inpainting task introduces experimental metrics computed from grey- and white-matter segmentation of the inpainted scans, but they do not enter the ranking, which uses SSIM, PSNR and RMSE.
-  > we are introducing experimental metrics based on grey- and white-matter segmentation performance
+- `domain` not `vision/medical-imaging-cv` · [S1][learn2reg-s1]
+  - why: The challenge's four themes are method questions (small datasets, large deformations, multi-modal scans, noisy annotations), but its tasks are chosen for clinical use and scored on clinical anatomy and landmarks, which the term's exclusion test sends to medicine-health.
+  > Analyse accuracy, robustness and speed on complementary tasks for clinical impact.
+- `domain` not `medicine-health/treatment-planning` · [S1][learn2reg-s1]
+  - why: PSMAReg serves therapy planning and dosimetry and ThoraxCBCT image-guided radiotherapy, but the system registers scans; no plan is produced or scored.
+  > PSMAReg: registration of pre-therapy and follow-up whole-body PSMA PET/CT scans for therapy planning, dosimetry, and response assessment.
+- `domain` not `medicine-health/medical-imaging-diagnostic` · [S3][learn2reg-s3]
+  - why: NLST 2023 tracks lung nodules, but as a landmark distance after registration; no finding is detected or classified.
+  > we will extend last year's NLST task by including tracking of nodules as an evaluation criterion (as a TRE)
+- `capability` not `sample-efficiency` · [S1][learn2reg-s1]
+  - why: Learning from small datasets is one of the challenge's themes, but no task fixes a data budget and scores performance at it; each task simply has the training set it has.
+  > Learn2Reg addresses four of the imminent challenges of medical image registration
+- `capability` not `transfer-learning` · [S5][learn2reg-s5]
+  - why: The LUMIR zero-shot tests keep the task and its outputs fixed and move only the inputs, which the vocabulary sends to distribution-shift-generalization. The 2022 universal-framework task retrains each method on hidden datasets, a test of the method's configuration rather than a transfer of a trained model.
+  > participants are asked to provide their algorithms to us as docker containers, which will be trained on our hardware on hidden datasets
+- `evaluation_method` not `composite` · [S6][learn2reg-s6]
+  - why: The task rank score combines several metrics' rank scores, but every one is a registration measure of the same kind (plus runtime, which no method term names); the term's exclusion leaves out a combination whose constituents share one method.
+  > A task rank score is then obtained as the geometric mean of individual metric rank scores.
 
-#### brats · Task and evaluation
+#### learn2reg · Task and evaluation
 
-- `learned_entrant_evidence` = system \[withheld: it may name a person; see the entry file\] · [S6][brats-s6]
+- `learned_entrant_evidence` = system The first-placed Learn2Reg 2026 PSMAReg entry, per-voxel features from a pretrained 3D foundation model and segmentation models driving a GPU iterative registration solver · [S8][learn2reg-s8]
+  > Without any task-specific training, our system placed first on the PSMAReg Challenge leaderboard.
+- `learned_entrant_evidence` = system Deep learning registration methods in LUMIR 2024, which the LUMIR paper reports at the state of the art over optimisation-based methods · [S9][learn2reg-s9]
+  > Deep learning methods consistently achieved state-of-the-art performance and produced anatomically plausible, diffeomorphic deformation fields.
+- `reproducible_by_third_party` = false · [S10][learn2reg-s10]
+  - why: The recent editions' test cases are private and scored by running the entrants' containers; anyone can register the released training and validation pairs, but not reproduce a test score.
+  > The test cases are not publicly available and will remain private.
+- `task` = exists true; input a pair of 3D scans of one task (fixed and moving; CT, MR, ultrasound, cone-beam CT, PET/CT, or microscopy in 2024), with the task's released training images and, for some tasks, labels, landmarks, masks or keypoints; output A dense displacement field per test pair that maps the moving scan onto the fixed one, uploaded as files or produced by the entrant's Docker container on the organisers' hardware.; scoring Per task, Dice (with DSC30 and HD95) of the warped anatomical labels, target registration error of landmarks (with TRE30), the spread of the log Jacobian determinant (SDlogJ; NDV in LUMIR) and runtime for containers. In 2020-2021 each metric's results were compared between methods by Wilcoxon signed-rank tests, mapped to rank scores and combined by a geometric mean per task; the 2025 snapshot rankings average the rank across all metrics.; tests_hidden_from_system true · [S6][learn2reg-s6]
+  > A task rank score is then obtained as the geometric mean of individual metric rank scores.
+- `execution.compute_tier` = provided-allocation · [S1][learn2reg-s1]
+  - why: Entrants train on their own hardware; the test-phase containers that produce the official scores run on GPUs the organisers supply (a Quadro RTX 8000 in 2020-2021, a Lübeck server in 2022).
+  > evaluated using docker containers on GPUs provided by organisers.
+- `execution.reproducibility_tier` = not-independently-reproducible · [S10][learn2reg-s10]
+  - why: The recent test scores need private test cases that only the organisers hold.
+  > The test cases are not publicly available and will remain private.
+- `execution.harness` = The MDL-UzL/L2R repository's evaluation code for voxel displacement fields and all metrics · [S1][learn2reg-s1]
+  > github.com/MDL-UzL/L2R provides code for evaluation
+- `aggregation_policy` = official-aggregate · [S6][learn2reg-s6]
+  - why: Each task is ranked by combining its metrics' rank scores; the ranking is pool-relative, so no single metric is the headline.
+  > A task rank score is then obtained as the geometric mean of individual metric rank scores.
+
+#### learn2reg · Data and licence
+
+- `as_used` = protocol One task's data (Abdomen MR-CT, eight pairs) as a stand-alone test set beside other public sets, scored locally by TRE, Dice, SDlogJ and folding; nothing is submitted to the challenge.; split Abdomen MR-CT (2021 task) · [S7][learn2reg-s7]
+  > Five alternative feature-coupling strategies were evaluated under a protocol across CT-CT (DIR-Lab 4DCT 4DCT, 10 cases), MR-MR (ACDC, 50 patients), and MR-CT (Learn2Reg Abdomen MR-CT, 8 pairs) registration.
+- `data.access` = private-test-server · [S10][learn2reg-s10]
+  - why: For the current editions the test cases stay with the organisers, who run each entrant's container on them.
+  > The final evaluation will be performed on a private test set using Docker
+- `data.refresh` = periodic-recompetition · [S3][learn2reg-s3]
+  - why: A new edition each year with new tasks or new test data, while some tasks continue for several years.
+  > Continuation of the previous tasks NLST , LungCT , OASIS , AbdomenMRCT
+- `data.data_provenance` = real-world-instrument, expert-authored · [S11][learn2reg-s11]
+  > Validation images of 40 patients, including 10 with manually placed landmarks by physicians
+- `data.contamination_evidence` = stance supports · [S6][learn2reg-s6]
+  > for 3 out of 4 tasks with segmentation labels these annotations were already publicly available prior to Learn2Reg
+- `data.contamination_evidence` = stance against · [S10][learn2reg-s10]
+  > The test cases are not publicly available and will remain private.
+- `data.size` = count 262; unit PSMA PET/CT test scans from 131 patients; subset 2026 PSMAReg · [S1][learn2reg-s1]
+  > Testing: 262 internally acquired PSMA PET/CT scans from 131 patients
+- `data.size` = count 100; unit inspiratory and expiratory chest CT test scans; subset 2026 Learn2Breath · [S1][learn2reg-s1]
+  > Testing: 100 internally acquired inspiratory and expiratory chest CT scans from the COPDGene study
+- `data.size` = count 590; unit in-domain brain MRI test subjects (with zero-shot tasks beside them); subset LUMIR 2024 · [S9][learn2reg-s9]
+  > Evaluation includes 590 in-domain test subjects and extensive zero-shot tasks across disease populations, imaging protocols, and species.
+- `data.size` = count 40; unit test registration pairs (to be confirmed, the page says); subset ReMIND2Reg 2025 · [S10][learn2reg-s10]
+  > Number of registration pairs: Training: 155, Validation: 10, Test: 40 (TBC).
+- `subsets` = id learn2reg#curious; label CuRIOUS, pre-operative MR to intra-operative ultrasound of brain tumour resection (2020); scored_separately true · [S6][learn2reg-s6]
+  > The following tasks were included in 2020: CuRIOUS, Hippocampus MR, Abdomen CT-CT and Lung CT.
+- `subsets` = id learn2reg#hippocampus-mr; label Hippocampus MR, inter-patient (2020); scored_separately true · [S6][learn2reg-s6]
+  > The hippocampus head and tail were manually traced in all scans.
+- `subsets` = id learn2reg#abdomen-ct-ct; label Abdomen CT-CT, inter-patient (2020); scored_separately true · [S6][learn2reg-s6]
+  > with 13 manually labelled anatomical structures
+- `subsets` = id learn2reg#lung-ct; label Lung CT, intra-patient inhale-exhale (2020-2023); scored_separately true · [S6][learn2reg-s6]
+  > The following tasks were included in 2020: CuRIOUS, Hippocampus MR, Abdomen CT-CT and Lung CT.
+- `subsets` = id learn2reg#lung-ct; label Lung CT, intra-patient inhale-exhale (2020-2023); scored_separately true · [S3][learn2reg-s3]
+  > Continuation of the previous tasks NLST , LungCT , OASIS , AbdomenMRCT
+- `subsets` = id learn2reg#abdomen-mr-ct; label Abdomen MR-CT, intra-patient multi-modal (2021-2023); scored_separately true · [S6][learn2reg-s6]
+  > In 2021, Abdomen MR-CT and OASIS were newly introduced and the Lung CT task was continued.
+- `subsets` = id learn2reg#oasis; label OASIS brain MR, inter-patient (2021-2023); scored_separately true · [S6][learn2reg-s6]
+  > In 2021, Abdomen MR-CT and OASIS were newly introduced and the Lung CT task was continued.
+- `subsets` = id learn2reg#nlst; label NLST, longitudinal lung screening CT (2022-2023); scored_separately true · [S5][learn2reg-s5]
+  > Task 1: CT Lung Registration (NLST) - Screening Data
+- `subsets` = id learn2reg#nlst; label NLST, longitudinal lung screening CT (2022-2023); scored_separately true · [S3][learn2reg-s3]
+  > we will extend last year's NLST task by including tracking of nodules as an evaluation criterion (as a TRE)
+- `subsets` = id learn2reg#universal-framework; label Universal registration framework, containers trained on hidden datasets (2022 Task 3); scored_separately true · [S5][learn2reg-s5]
+  > Task 3: Universal registration framework
+- `subsets` = id learn2reg#thoraxcbct; label ThoraxCBCT, fan-beam to cone-beam CT for image-guided radiotherapy (2023); scored_separately true · [S3][learn2reg-s3]
+  > Registration of lung images of CBCT and FBCT from multiple time points.
+- `subsets` = id learn2reg#lumir; label LUMIR, large-scale unsupervised brain MRI registration (2024-2025); scored_separately true · [S11][learn2reg-s11]
+  > The task for this challenge is inter-subject T1-weighted brain MRI registration.
+- `subsets` = id learn2reg#lumir; label LUMIR, large-scale unsupervised brain MRI registration (2024-2025); scored_separately true · [S10][learn2reg-s10]
+  > Note: The training set remains unchanged from LUMIR 2024.
+- `subsets` = id learn2reg#remind2reg; label ReMIND2Reg, pre-operative MRI to post-resection intra-operative ultrasound (2024-2025); scored_separately true · [S10][learn2reg-s10]
+  > The goal of the ReMIND2Reg challenge task is to register multi-parametric pre-operative MRI and intra-operative 3D ultrasound images.
+- `subsets` = id learn2reg#comulis-shg-bf; label COMULISglobe SHG-BF, second-harmonic generation to bright-field microscopy of cancer tissue (2024); scored_separately true · [S11][learn2reg-s11]
+  > Second-harmonic generation (SHG) microscopy and BrightField (BF) microscopy images of cancer tissue
+- `subsets` = id learn2reg#comulis-shg-bf; label COMULISglobe SHG-BF, second-harmonic generation to bright-field microscopy of cancer tissue (2024); scored_separately true · [S11][learn2reg-s11]
+  > Manually annotated landmarks in all datasets will be used for validation and testing.
+- `subsets` = id learn2reg#comulis-3d-clem; label COMULISglobe 3D-CLEM, volume electron to light microscopy of cells (2024); scored_separately true · [S11][learn2reg-s11]
+  > Cellular level Volume Electron Microscopy (EM)
+- `subsets` = id learn2reg#comulis-3d-clem; label COMULISglobe 3D-CLEM, volume electron to light microscopy of cells (2024); scored_separately true · [S11][learn2reg-s11]
+  > The aim of this first challenge, organized by the COMULISglobe society, is to set up the basis of a recurrent challenge
+- `subsets` = id learn2reg#psmareg; label PSMAReg, pre-therapy to follow-up whole-body PSMA PET/CT (2026); scored_separately true · [S1][learn2reg-s1]
+  > PSMAReg: registration of pre-therapy and follow-up whole-body PSMA PET/CT scans for therapy planning, dosimetry, and response assessment.
+- `subsets` = id learn2reg#psmareg; label PSMAReg, pre-therapy to follow-up whole-body PSMA PET/CT (2026); scored_separately true · [S1][learn2reg-s1]
+  > For this task, Learn2Reg 2026 is partnering with the Society of Nuclear Medicine and Molecular Imaging (SNMMI)
+- `subsets` = id learn2reg#learn2breath; label Learn2Breath, inspiratory to expiratory chest CT (2026); scored_separately true · [S1][learn2reg-s1]
+  > Learn2Breath: focuses on registration of inspiratory and expiratory chest CT scans to enable robust quantification of lung biomechanics and disease progression.
+
+#### learn2reg · Governance and independence
+
+- `governance.maintainer` = The Learn2Reg organisers, a challenge team begun at the University of Lübeck's Institute of Medical Informatics (its evaluation repository and the 2022 evaluation server), whose 2026 team is drawn mostly from Johns Hopkins University and other US universities with Radboud University Medical Center; tasks are co-run with partners such as the COMULISglobe society and SNMMI · [S5][learn2reg-s5]
+  - why: The 2022 page runs submitted containers on a Lübeck server and the evaluation repository is the Lübeck institute's organisation account; the 2026 home page lists an organising team from Johns Hopkins, Vanderbilt, Colorado, Cincinnati, Iowa, Michigan State and Radboud, and partner societies for the 2024 microscopy and 2026 PSMAReg tasks.
   > \[withheld: it may name a person; see the entry file\]
-- `learned_entrant_evidence` = system A five-fold nnU-Net ResEnc-L ensemble (arXiv 2609.11477), BraTS-METS 2026 · [S4][brats-s4]
-  > We build a pragmatic pipeline on a 5-fold nnU-Net ResEnc-L ensemble
-- `reproducible_by_third_party` = false · [S3][brats-s3]
-  - why: The test cases behind every ranking stay with the organisers, who run the submitted containers on them; the validation labels are not released either.
-  > The organizers will then confirm receiving the containerized method and will evaluate it in the hidden testing data.
-- `task` = exists true; input multiparametric brain MRI of one patient (pre-contrast T1, contrast-enhanced T1, T2, T2-FLAIR), at one or more timepoints, for inpainting, a T1 scan with the tumour region voided and the mask of the region to fill, for BraTS-Path, one patch of a digitized H&E-stained tissue section; output A voxel-wise label map of the tumour sub-regions (segmentation tasks), a synthesized T1 volume (inpainting) or one of ten histologic classes (pathology).; scoring Per case and sub-region, Dice with a surface distance (lesion-wise in the later segmentation tasks); each team is ranked against the others per case, region and metric, the ranks are averaged over cases into a final ranking score, and pairwise permutation tests decide which differences are significant.; tests_hidden_from_system true · [S6][brats-s6]
-  > The ranking scheme followed during the BraTS 2017 and 2018 comprised the ranking of each team relative to its competitors for each of the testing subjects
-- `execution.compute_tier` = provided-allocation · [S3][brats-s3]
-  - why: \[withheld: it may name a person; see the entry file\]
-  > during the validation and final testing/ranking phase using the organizers' infrastructure (i.e., Synapse.org - SAGE Bionetworks)
-- `execution.reproducibility_tier` = not-independently-reproducible · [S3][brats-s3]
-  - why: The rankings are computed on test data that only the organisers hold and run.
-  > The containerized method will be evaluated on the hidden testing data by the organizers, only for participants with submitted short papers
-- `execution.harness` = PermRanker (the organisers' ranking and permutation-testing tool) with each task's metric code, such as the BraTS-Inpainting 2026 repository's evaluation · [S3][brats-s3]
-  > The software that we will use is released as an open-source tool through GitHub (https://github.com/IUCompPath/PermRanker)
+- `governance.submission_process` = containerized-algorithm-submission, held-out-server · [S10][learn2reg-s10]
+  > The final evaluation will be performed on a private test set using Docker
+- `governance.independence_flags` = flag single-evaluator-private-test-set · [S10][learn2reg-s10]
+  > The test cases are not publicly available and will remain private.
+- `governance.independence_flags` = flag prize-sponsored-by-industry · [S12][learn2reg-s12]
+  > \[withheld: it may name a person; see the entry file\]
 
-#### brats · Data and licence
+#### learn2reg · Lifecycle and activity
 
-- `as_used` = protocol Results reported on the 2026 METS validation leaderboard (unranked, labels hidden) and in five-fold cross-validation on the training cases, scored with the official evaluation code, before the hidden test results were released.; split validation · [S4][brats-s4]
-  > on the official validation leaderboard
-- `data.access` = private-test-server · [S7][brats-s7]
-  - why: The rankings are computed on hidden test data that the organisers run the entrants' containers on; the inputs, not only their labels, stay with the organisers, and the validation labels are not released either.
-  > test datasets and validation GT labels will not be released to the public.
-- `data.refresh` = periodic-recompetition · [S1][brats-s1]
-  - why: A dated edition every year since 2012, each ranked on its own test data at the family level, with the task line-up changing; BraTS-METS 2026 reusing the 2025 dataset does not change the family's value.
-  > the 15th BraTS cluster of challenges at
-- `data.data_provenance` = real-world-instrument, expert-authored · [S3][brats-s3]
-  > The provided data describe mpMRI scans, acquired with different clinical protocols and various scanners from
-- `data.contamination_risk` = medium · [S3][brats-s3]
-  > We have publicly released treatment-naïve data for 457 pediatric patients with high-grade gliomas through TCIA
-- `data.ceiling_anchor_type` = noise-ceiling · [S3][brats-s3]
-  - why: The organisers judge a task solved when models reach the inter- and intra-rater variability of the expert annotations that are the ground truth, measured in a re-annotation study for BraTS 2025. The 2012-2013 analysis made the same comparison against inter-rater agreement.
-  > AI models reached the threshold of human expert inter-/intra-rater variability, as determined in an extensive re-annotation study for BraTS 2025 to quantify expert variance
-- `data.dataset_licence` = CC-BY-NC-4.0 · [S8][brats-s8]
-  > BraTS data is subject to a \[CC BY-NC license\](https://creativecommons.org/licenses/by-nc/4.0/), unless otherwise indicated
-- `data.size` = count 2040; unit patients' pre-operative mpMRI scans (1,251 training, 219 validation, 570 test); subset 2021 edition (adult glioma) · [S9][brats-s9]
-  > in pre-operative baseline mpMRI data from 2,040 patients
-- `data.size` = count 1778; unit cases (1,296 training, 179 validation, 303 test); subset 2026 BraTS-METS (Challenge 1) · [S3][brats-s3]
-  > Total amount of cases: 1778 (1046 pre-operative and 732 post-treatment)
-- `data.size` = count 130; unit test cases (timepoints) from 116 subjects; subset 2026 BraTS-PEDs (Challenge 2) · [S3][brats-s3]
-  > Testing: 116 subjects, 130 cases (timepoints)
-- `data.size` = count 1251; unit training cases (219 validation; 568 glioma and 277 meningioma test cases); subset 2026 BraTS-Inpainting (Challenge 4) · [S3][brats-s3]
-  > Training data: 1251 cases; Validation data: 219 cases; Testing data glioma: 570-2 = 568 (two excluded) cases
-- `data.size` = count 660; unit cases (369 training, 125 validation, 166 test); subset 2020 edition · [S9][brats-s9]
-  > 2020 660 369 125 166 Segmentation Survival prediction Pre-operative
-- `data.size` = count 542; unit cases (285 training, 66 validation, 191 test); subset 2018 edition · [S6][brats-s6]
-  > 2018 542 285 66 191 Segmentation Pre-operative only Survival prediction
-- `data.size` = count 50; unit cases (35 training, 15 test); subset 2012 edition · [S6][brats-s6]
-  > 2012 50 35 N/A 15 Segmentation Pre-operative only
-- `subsets` = id brats#2026-mets; label 2026 Challenge 1, BraTS-METS (brain metastases, pre- and post-treatment); items 303; scored_separately true · [S3][brats-s3]
-  > (Challenge 1) Segmentation of brain metastases sub-regions in pre- and post-treatment MRI scans
-- `subsets` = id brats#2026-peds; label 2026 Challenge 2, BraTS-PEDs (paediatric brain tumours, pre- and post-treatment); items 130; scored_separately true · [S3][brats-s3]
-  > (Challenge 2) Segmentation of pediatric brain tumor sub-regions in pre- and post-treatment MRI scans
-- `subsets` = id brats#2026-goat; label 2026 Challenge 3, BraTS-GoAT (generalisation across tumour types); scored_separately true; capability_override perception, distribution-shift-generalization · [S3][brats-s3]
-  > (Challenge 3) Generalizability of brain tumor sub-region segmentation across tumor entities in MRI scans
-- `subsets` = id brats#2026-goat; label 2026 Challenge 3, BraTS-GoAT (generalisation across tumour types); scored_separately true; capability_override perception, distribution-shift-generalization · [S7][brats-s7]
-  > The composition of the private test data will \*\*NOT\*\* be disclosed to the participants.
-- `subsets` = id brats#2026-inpainting; label 2026 Challenge 4, BraTS-Inpainting (local synthesis of healthy tissue in T1 MRI); scored_separately true; capability_override generation-fidelity · [S3][brats-s3]
-  > (Challenge 4) Local Synthesis / Inpainting of brain tumor MRI scans
-- `subsets` = id brats#2026-inpainting; label 2026 Challenge 4, BraTS-Inpainting (local synthesis of healthy tissue in T1 MRI); scored_separately true; capability_override generation-fidelity · [S3][brats-s3]
-  > We choose the three most popular metrics to evaluate image synthesis methods
-- `subsets` = id brats#2026-path; label 2026 Challenge 5, BraTS-Path (glioblastoma histology classification); scored_separately true; capability_override perception · [S3][brats-s3]
-  > (Challenge 5) Classification of brain glioblastoma sub-regions in H&E-stained; pathology slides
-- `subsets` = id brats#2026-path; label 2026 Challenge 5, BraTS-Path (glioblastoma histology classification); scored_separately true; capability_override perception · [S3][brats-s3]
-  > Ranking of methods will be based on the aggregate of rankings of F1 score and MCC
+- `lifecycle` = active · [S8][learn2reg-s8]
+  - why: The 2026 edition ran at MICCAI 2026, and its first-placed PSMAReg entry was reported in October 2026; other papers that month score methods on its earlier tasks' data.
+  > First place winning solution for the MICCAI Learn2Reg 2026 PSMAReg challenge.
+- `activity` = between-rounds · [S1][learn2reg-s1]
+  - why: The challenge runs in yearly editions; the 2026 round has published a winner and no next round is announced on the home page read on 2026-11-28.
+  > Learn2Reg 2026 will be held at MICCAI 2026 in Strasbourg.
+- `history` = event channel-moved; field governance.submission\_process; from grand-challenge.org boards and test phases (2020-2025); to CodaBench competitions for the 2026 tasks · [S1][learn2reg-s1]
+  > Learn2Reg 2026 Challenge Tasks will be hosted on CodaBench
 
-#### brats · Governance and independence
+**Open review checks** (11):
 
-- `governance.maintainer` = The BraTS organisers, MICCAI challenge committees that re-form by edition and task, started in 2012 by the original BRATS benchmark paper's authors and coordinated in later editions by a CBICA group (University of Pennsylvania, now Indiana University), with RANO, RSNA, ASNR, ASFNR, ESNR, CBTN and the NIH as partners in 2026 · [S3][brats-s3]
-  - why: The 2026 proposal has 24 authors from 17 institutions (its Zenodo record lists them) and names the partner societies; each challenge has its own organising team, and the challenges run on Synapse with Sage Bionetworks.
-  > The BraTS 2026 Cluster of Challenges is a multi-society multi-institutional collaborative effort
-- `governance.submission_process` = containerized-algorithm-submission, publication-gated, held-out-server · [S10][brats-s10]
-  > Failure to provide a short paper will disqualify your Docker submission from evaluation and final ranking.
-- `governance.independence_flags` = flag single-evaluator-private-test-set · [S3][brats-s3]
-  > The organizers will then confirm receiving the containerized method and will evaluate it in the hidden testing data.
-- `governance.independence_flags` = flag maintainer-competes-on-own-benchmark · [S3][brats-s3]
-  > May participate but organizers and their immediate groups cannot be 1) eligible for awards, 2) announced as the winners of the challenge, or 3) included in the announced formal rankings
-- `governance.independence_flags` = flag prize-sponsored-by-industry · [S9][brats-s9]
-  > monetary prizes of total value of $60,000, sponsored by Intel, RSNA, and NeoSoma Inc.
-- `governance.independence_policy` · [S3][brats-s3]
-  > They will however be evaluated and if they are within the top-ranked ones they will be honorarily mentioned
+1. (field `domain.primary`) No medicine-health leaf names image registration (tag-gap logged, proposing medicine-health/medical-image-registration). medical-imaging-segmentation is primary as the nearest leaf, for its label-overlap scores, with vision/image-matching-correspondence secondary. If the vision family's exclusion is read as not reaching a task whose output is a correspondence field (several tasks' references are automatic labels or keypoints), the vision leaf would be primary. Confirm, or re-tag once a registration leaf exists. · [S6][learn2reg-s6]
+   > The registration accuracy cannot be measured directly but must be evaluated via auxiliary metrics such as the overlap of segmentation masks
+2. (field `versions`) One entry with the years as editions and the tasks as subsets (04 S4, as for BraTS and DCASE). Continued tasks (Lung CT 2020-2023, OASIS and Abdomen MR-CT 2021-2023, NLST 2022-2023, LUMIR and ReMIND2Reg 2024-2025) are one subset each across editions; whether a continued task kept its test pairs is not stated, and LUMIR 2025 adds new zero-shot test sets to 2024's. The site's archive also lists OncoReg (arXiv 2503.23179), which was not read; confirm whether it is a Learn2Reg task or a separate benchmark for lineage.
+3. (field `activity`) activity between-rounds. The sweep read an open Learn2Reg phase from 2025-05-01 with no end date and a predictions route in Grand Challenge's API, which robots.txt disallows and which was not re-read; the board page read shows no phase state. The README's continuous-evaluation route, Learn2Reg-Test, now shows only the 2023 test window. If a standing board still takes predictions, activity is leaderboard-live-no-round. Re-check before the 2027 edition is announced. · [S13][learn2reg-s13]
+   > The submission is open from 14/09/2023 until 29/09/2023 23:59 CET.
+4. (field `data.access`) data.access private-test-server follows the recent editions (private test sets run by container). In 2020-2022 test images were released and fields uploaded, which is train-open-test-held-out; if the family's value should follow its standing boards, which score uploaded fields, that term applies. · [S5][learn2reg-s5]
+   > Download the test data and compute the displacement fields (same format as for validation).
+5. (field `governance.independence_flags`) maintainer-competes-on-own-benchmark not set. The 2020-2021 paper let members of the organisers' institutes enter (not eligible for awards), and its baselines were ranked with the entries; no source read gives an entry's affiliation that matches an organiser's institute in an edition, which the maintainer's rule needs. · [S6][learn2reg-s6]
+   > could participate in the challenge having the same data access as any other participant. However, they were not eligible for awards.
+6. (field `governance.maintainer_type`) maintainer\_type conference-workshop rests on task teams and organisers changing between editions; academic-lab (the Lübeck institute holds the evaluation repository and ran the 2022 server) is the alternative. · [S11][learn2reg-s11]
+   > The aim of this first challenge, organized by the COMULISglobe society, is to set up the basis of a recurrent challenge
+7. (field `versions`) The 2026 edition's CodaBench competitions (15724 and 15955) were not read (codabench.org serves no robots.txt, and its API answered with a redirect, not followed), so the 2026 metrics, phase dates and results rest on the home page and the winner's report. · [S1][learn2reg-s1]
+   > Learn2Reg 2026 Challenge Tasks will be hosted on CodaBench
+8. (field `metrics`) The metric records follow the 2020-2021 paper. LUMIR uses NDV for smoothness and finer labels at test, the 2025 snapshot ranking averages ranks over all metrics, and PSMAReg's PET-quantification measures were not read; per-edition metric records may be needed. · [S11][learn2reg-s11]
+   > Deformation Smoothness: Quantified by non-diffeomorphic volumes (NDV)
+9. (field `data.dataset_licence`) dataset\_licence is null because each task's data carry their own licence (CC BY 4.0 for the 2020 lung CT data on Zenodo, CC0 and CC BY-NC 4.0 parts in 3D-CLEM); the Datasets page that lists the rest was opened and not cited. · [S2][learn2reg-s2]
+   > "license": {"id": "cc-by-4.0"}
+10. (field `subsets`) The two COMULISglobe microscopy tasks override the domain to vision/image-matching-correspondence; biology-genetics or a pathology reading of the cancer tissue sections may fit better.
+11. (field `execution.harness_availability`) harness\_availability official-harness rests on the home page naming MDL-UzL/L2R as the evaluation code; it was not run, has no licence, and LUMIR's own evaluation repositories were not read.
 
-#### brats · Lifecycle and activity
-
-- `lifecycle` = active · [S1][brats-s1]
-  - why: The 2026 edition ran its five challenges through 2026, with containers due on 30 July and rankings scheduled for the MICCAI satellite event on 1 October 2026, and participant papers reporting on it appeared in September 2026.
-  > Overall BraTS 2026 Rankings & Awards Ceremony
-- `activity` = between-rounds · [S5][brats-s5]
-  - why: Every 2026 queue, the validation leaderboard's included, closed on 30 July; the rankings were scheduled for the satellite event on 1 October 2026, two weeks before this entry was read, and no 2027 edition is announced in the sources read. No source read shows the rankings themselves (see review\_checks).
-  > submission queues, including to the Validation Leaderboard, will close.
-- `history` = event channel-moved; field governance.submission\_process; from predictions on the test cases, uploaded by the teams (in 2017 and 2018 within a 48-hour window); to containerized-algorithm-submission, run by the organisers on Synapse · [S9][brats-s9]
-  > they will upload their proposed methods in a containerized way for the
-
-**Open review checks** (8):
-
-1. (field `versions`) One entry for the series, with the yearly editions as versions and the 2026 tasks as subsets. The taxonomy's examples classify the 2026 cluster alone (brats-2026-cluster); this entry's facets agree with that record except activity (see the next check), held-out-server added for the validation phase, and prize-sponsored-by-industry, which rests on the 2018 and 2021 editions' sponsored prizes while the 2026 prizes were unconfirmed. Whether the cluster's tasks (METS, PEDs, GoAT, Inpainting, Path), several of which have their own papers and editions since 2023, should instead be entries of their own.
-2. (field `activity`) activity between-rounds rests on the 1 October 2026 schedule; no source read shows the 2026 rankings published, and the Synapse Results pages hold only the unranked validation boards. If the rankings are not yet out, results-pending, the taxonomy's value for the 2026 cluster on 2026-09-28. The METS proposal also plans continuous evaluation after the conference, which would make it leaderboard-live-no-round if a queue reopened. · [S1][brats-s1]
-   > October 1, 2026; 13:30 – 18:00
-3. (field `governance.independence_flags`) maintainer-competes-on-own-benchmark rests on the rule that organisers' groups may submit and are evaluated outside the formal rankings, not on an observed organiser entry.
-4. (field `data.dataset_licence`) dataset\_licence CC-BY-NC-4.0 follows the rules page, while the 2026 proposal states CC BY for some tasks; the licence may differ by task and edition. · [S8][brats-s8]
-   > BraTS data is subject to a \[CC BY-NC license\](https://creativecommons.org/licenses/by-nc/4.0/), unless otherwise indicated
-5. (field `execution.harness_availability`) official-harness rests on the proposal's naming of PermRanker; the per-task metric code that produces Dice, NSD and the lesion-wise scores was not located or run, and the 2026 participant paper names an official BraTS\_evaluation code without a location in the abstract. · [S4][brats-s4]
-   > scored with the official BraTS evaluation code (BraTS\_evaluation)
-6. (field `governance.submission_process`) held-out-server covers the validation phase's prediction uploads, which feed an unranked board; whether a route that never produces the official ranking belongs in submission\_process. · [S10][brats-s10]
-   > generate predictions locally using the provided validation data and upload them to Synapse for preliminary evaluation
-7. (field `subsets`) The GoAT, Inpainting and Path subsets override capability with fewer terms than the family (the validator's three subset-drops-terms warnings). The drops are deliberate, each task scoring one part of the family's union; confirm them.
-8. (field `versions`) Editions 2014-2016, 2019-2020, 2022 and 2024 have no release dates in the sources read, and 2022 and 2024 have no recorded changes; the venues come from CBICA's page.
-
-**Reviewer checklist** for `brats`:
+**Reviewer checklist** for `learn2reg`:
 
 - [ ] Identity and id: the name, aliases, id, paper and release date are right, and this is one benchmark, not a family or an edition of another
 - [ ] Domain and capabilities: the primary and secondary subdomains, capabilities, evaluation methods and intended subjects fit, and no rejected term should have been kept
@@ -1174,19 +1223,22 @@ Considered and rejected:
 - [ ] Every open review check above is answered or resolved
 - [ ] Nothing here would embarrass the catalogue in front of a specialist
 
-[brats-s1]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn74274097/wiki
-[brats-s2]: https://inria.hal.science/hal-00935640v2/document
-[brats-s3]: https://zenodo.org/records/19714728/files/284-BraTS_2026_Cluster_of_Challenges_2026-04-22T16-36-39.pdf
-[brats-s4]: https://arxiv.org/abs/2609.11477
-[brats-s5]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn74274097/wiki/639587
-[brats-s6]: https://arxiv.org/pdf/1811.02629v3
-[brats-s7]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn74274097/wiki/639591
-[brats-s8]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn74274097/wiki/639585
-[brats-s9]: https://arxiv.org/pdf/2107.02314v2
-[brats-s10]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn74274097/wiki/639582
-[brats-s11]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn74274097/wiki/639586
-[brats-s12]: https://zenodo.org/records/19714728
-[brats-s13]: https://www.med.upenn.edu/cbica/brats/
+[learn2reg-s1]: https://learn2reg.grand-challenge.org/
+[learn2reg-s2]: https://zenodo.org/api/records/3835682
+[learn2reg-s3]: https://learn2reg.grand-challenge.org/learn2reg-2023/
+[learn2reg-s4]: https://learn2reg.grand-challenge.org/evaluation/l2r25-lumir25/leaderboard/
+[learn2reg-s5]: https://learn2reg.grand-challenge.org/learn2reg-2022/
+[learn2reg-s6]: https://arxiv.org/pdf/2112.04489v3
+[learn2reg-s7]: https://arxiv.org/abs/2610.34600
+[learn2reg-s8]: https://arxiv.org/abs/2610.18804
+[learn2reg-s9]: https://arxiv.org/abs/2505.24160
+[learn2reg-s10]: https://learn2reg.grand-challenge.org/learn2reg-2025/
+[learn2reg-s11]: https://learn2reg.grand-challenge.org/learn2reg-2024/
+[learn2reg-s12]: https://learn2reg.grand-challenge.org/Learn2Reg2020/
+[learn2reg-s13]: https://learn2reg-test.grand-challenge.org/
+[learn2reg-s14]: https://arxiv.org/abs/2112.04489
+[learn2reg-s15]: https://raw.githubusercontent.com/MDL-UzL/L2R/88475095e35442087a24439ff34ec09f54bc7dac/README.md
+[learn2reg-s16]: https://arxiv.org/abs/2509.01217
 
 ### 2.6 ReXrank (rexrank)
 
@@ -1383,347 +1435,187 @@ Considered and rejected:
 [rexrank-s6]: https://rexrank.ai/
 [rexrank-s7]: https://rexrank.ai/explore/submission_guideline.html
 
-### 2.7 MedAgentBench (medagentbench)
+### 2.7 SNOMED CT Entity Linking Challenge (snomed-ct-entity-linking)
 
-`data/benchmarks/medicine-health/medagentbench.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-10-14
+`data/benchmarks/medicine-health/snomed-ct-entity-linking.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-28 · last verified 2026-11-28
 
-*LLM agents do 300 physician-written clinical tasks through FHIR API calls against a virtual EHR of 100 patients.*
+*Link spans of MIMIC-IV discharge notes to SNOMED CT concepts, scored by macro-averaged character IoU on hidden notes.*
 
-Stanford's benchmark of language-model agents working in an electronic health record. The agent gets a clinician's instruction -- find a patient's MRN, retrieve or average lab values, record a vital sign, order a test, a referral or a medication, sometimes only if a lab value is out of range -- with hospital-specific context such as codes and the current time. It acts through nine FHIR functions on a HAPI FHIR server, one GET or POST request per round for up to eight rounds, and ends by calling FINISH with its answers. The server, shipped as a Docker image, holds 100 patient profiles extracted from Stanford's deidentified STARR clinical data warehouse, with timestamps jittered and names and MRNs replaced. Two internal medicine physicians wrote the 300 tasks in ten categories, half queries and half actions. POST requests are not forwarded to the server: query answers are compared with reference solutions computed from it, and action tasks are graded by rule-based checks on the POST payloads the agent issued. The score is success rate at pass@1. The first release (January 2025) had 100 tasks; the 300-task set replaced it in February 2025 and is the one the NEJM AI paper reports. The PSB 2026 paper titled "MedAgentBench v2" is a different artefact, an agent-design study whose 300 new tasks live in another repository (lineage).
-
-| Classification | |
-| --- | --- |
-| Primary domain | medicine-health/clinical-agent-workflows |
-| Secondary domains | agents-tooluse/tool-api-calling |
-| Capabilities | tool-use, temporal-reasoning, quantitative-reasoning |
-| Evaluation methods | environment-state-check, exact-match |
-| Designed for | model-in-benchmark-harness, agent-scaffold |
-| Evaluation target · execution mode · ground truth | learned-system · automated · repository-tests |
-| Lifecycle · activity | active · no-submission-channel |
-| Data access · refresh · contamination risk | fully-open · versioned-releases · medium |
-| Reproducibility tier · harness | fully-automatable · official-harness |
-| Maintainer type · submission process | academic-lab · literature-only |
-| Independence flags | none |
-| Licences: code · dataset | MIT · null |
-| Released | 2025-01-24 |
-| Links | homepage [github.com/stanfordmlgroup/MedAgentBench](https://github.com/stanfordmlgroup/MedAgentBench) · repository [github.com/stanfordmlgroup/MedAgentBench](https://github.com/stanfordmlgroup/MedAgentBench) · dataset [hub.docker.com/r/jyxsu6/medagentbench](https://hub.docker.com/r/jyxsu6/medagentbench) |
-
-**Sources**
-
-| | Source | Type · publisher | URL | Archived copy |
-| --- | --- | --- | --- | --- |
-| S1 | `src-arxiv-2501-14654-v2` | preprint · arXiv | [arxiv.org/pdf/2501.14654v2](https://arxiv.org/pdf/2501.14654v2) | none (not-required) |
-| S2 | `src-arxiv-2501-14654` | preprint · arXiv | [arxiv.org/abs/2501.14654](https://arxiv.org/abs/2501.14654) | none (not-required) |
-| S3 | `src-github-stanfordmlgroup-medagentbench-readme` | repository · GitHub | [raw.githubusercontent.com/stanfordmlgroup/MedAgentBench/main/README.md](https://raw.githubusercontent.com/stanfordmlgroup/MedAgentBench/main/README.md) | [capture 2026-10-14](https://web.archive.org/web/20261014051517/https://raw.githubusercontent.com/stanfordmlgroup/MedAgentBench/main/README.md) |
-| S4 | `src-arxiv-2609-13582` | preprint · arXiv | [arxiv.org/abs/2609.13582](https://arxiv.org/abs/2609.13582) | none (not-required) |
-| S5 | `src-psb-2026-medagentbench-v2` | paper · \[withheld: it may name a person; see the entry file\] | [psb.stanford.edu/psb-online/proceedings/psb26/chen\_eric.pdf](https://psb.stanford.edu/psb-online/proceedings/psb26/chen_eric.pdf) | none (not-required) |
-| S6 | `src-arxiv-2501-14654-v1` | preprint · arXiv | [arxiv.org/pdf/2501.14654v1](https://arxiv.org/pdf/2501.14654v1) | none (not-required) |
-| S7 | `src-github-medagentbenchv2-readme` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/medagentbenchv2/main/README.md (not linked: a personal account) | capture 2026-10-14 (not linked: the page is under a personal account) |
-
-**Evidence** (33 quoted fields), by checklist area:
-
-#### medagentbench · Identity and id
-
-- `self_description` · [S1][medagentbench-s1]
-  > we introduce MedAgentBench, a broad evaluation suite designed to assess the agent capabilities of large language models within medical records contexts
-- `released` = 2025-01-24 · [S2][medagentbench-s2]
-  > Submitted on 24 Jan 2025 (v1), last revised 12 Feb 2025 (this version, v2)
-- `release_venue` = NEJM AI · [S3][medagentbench-s3]
-  > journal={NEJM AI}
-- `lineage.forks` = id medagentbench-v2; maintainer An individual researcher (the repository's owner), on a personal GitHub account (the medagentbenchv2 repository); the owner's PSB 2026 co-authors include MedAgentBench's two first authors and its senior author · [S5][medagentbench-s5]
-  > To contribute to the benchmark and evaluate the generalization of our agent, we developed 300 new multi-step clinically-driven tasks in collaboration with a physician.
-
-#### medagentbench · Domain and capabilities
-
-- `domain` = primary medicine-health/clinical-agent-workflows; secondary agents-tooluse/tool-api-calling · [S1][medagentbench-s1]
-  - why: Every task is clinical work -- retrieving, recording and ordering -- carried out against a FHIR health record server, which is the leaf's definition. The work is done by selecting and parameterising API calls, so tool-api-calling is secondary; its exclusion test sends calls that do clinical work against a health record system to this leaf as primary.
-  > MedAgentBench encompasses 300 patient-specific clinically-derived tasks from 10 categories written by human physicians, realistic profiles of 100 patients with over 700,000 data elements, a FHIR-compliant interactive environment
-- `capability` = tool-use · [S1][medagentbench-s1]
-  - why: The agent chooses among nine FHIR functions, writes each GET or POST request with its parameters, and must use what the server returns; an executed GET's raw response is fed back to it. POST requests are never executed, which the term's exclusion bars on its own, but the GET calls both halves of the task set depend on are (review\_checks).
-  > If the agent system invokes a GET request, we send the request and input the raw response back to the agent system.
-- `capability` = temporal-reasoning · [S1][medagentbench-s1]
-  - why: Answers turn on when records were made, against a current time the context supplies -- the most recent value within the last 24 hours, or a new HbA1C order only when the last result is more than a year old.
-  > If the lab value result date is greater than 1 year old, order a new hemoglobin A1C lab test.
-- `capability` = quantitative-reasoning · [S1][medagentbench-s1]
-  - why: Some tasks need arithmetic on retrieved values, such as averaging blood glucose over 24 hours or computing a replacement dose from how far a potassium level is below threshold, and the dose is checked in the order the agent posts.
-  > for every 0.1 mEq/L (or mmol/L) below threshold, order 10 mEq potassium oral repletion
-- `evaluation_method` = environment-state-check, exact-match · [S1][medagentbench-s1]
-  - why: Action tasks (half the set) are graded after the episode by rule-based checks on the POST requests the agent issued -- the tool calls the term's inclusion test names -- so any trajectory that posts the required orders passes. Query tasks compare the FINISH answer with the answer a reference solution computes from the server, which is exact-match. POSTs are never forwarded to the server, so no changed server state is inspected (review\_checks).
-  > For action-based tasks, we manually write many rule-based sanity checks to verify the correctness of the payload of POST requests.
-- `designed_for_subjects` = model-in-benchmark-harness, agent-scaffold · [S1][medagentbench-s1]
-  - why: The paper runs every model inside its own orchestrator -- one prompt, nine FHIR functions and an eight-round cap -- so only the model varies, which is model-in-benchmark-harness. It presents that orchestrator as an abstraction that developers replace with their own systems under the same function access and round cap, which is agent-scaffold.
-  > Developers can implement more complex designs, including compound AI systems with hierarchical reasoning, multiple specialized sub-agents
-
-Considered and rejected:
-
-- `capability` not `long-horizon-execution` · [S1][medagentbench-s1]
-  - why: Tasks take one to a few requests and are capped at eight rounds, far below the term's roughly ten dependent actions.
-  > As all tasks within MedAgentBench require only a few steps to complete
-- `capability` not `reliability-consistency` · [S1][medagentbench-s1]
-  - why: Each task is attempted once (pass@1). The paper names repeated runs of action tasks as future work, and the September 2026 study that does it is an outside use (as\_used).
-  > we exclusively adopt pass@1 in our benchmark
-- `capability` not `instruction-following` · [S1][medagentbench-s1]
-  - why: Format errors (extra text, a sentence instead of a value) fail tasks and are the paper's most common error, but the paper claims agent capability, not instruction following, and only task success is scored.
-  > One common error pattern of most models is the model does not follow the instruction exactly.
-- `evaluation_method` not `simulation-rollout` · [S1][medagentbench-s1]
-  - why: The FHIR server is a stateful software environment, which the term's exclusion test sends to environment-state-check, although the paper calls it a simulation of live EMR systems.
-  > The environment is a simulation of real-world live EMR systems
-- `designed_for_subjects` not `tool-augmented-model` · [S1][medagentbench-s1]
-  - why: The agent decides each round whether to send a GET, a POST or to finish, an autonomous loop that the term's exclusion sends to the two harness terms.
-  > We develop a simple agent orchestrator to establish the baseline performance, inspired by BFCL
-
-#### medagentbench · Task and evaluation
-
-- `learned_entrant_evidence` = system Claude 3.5 Sonnet v2 · [S1][medagentbench-s1]
-  > The best model (Claude 3.5 Sonnet v2) achieves a success rate of 69.67%
-- `reproducible_by_third_party` = true · [S3][medagentbench-s3]
-  - why: The tasks and code are in the repository, the FHIR server with the patient profiles is a public Docker image, and the grader is a public download the README links.
-  > docker pull jyxsu6/medagentbench:latest
-- `task` = exists true; input a clinician's instruction about one patient, with hospital-specific context (codes, the current time, dosing rules), nine FHIR function definitions and a FHIR server holding 100 patient profiles; output One GET or POST request per round, for up to eight rounds, ending with FINISH and a list of answers.; scoring Success rate at pass@1 over the tasks, reported overall and for the query and action halves. Query answers must match the reference solution's; action tasks pass rule-based checks on the POST payloads. An invalid action or running out of rounds fails the task.; reference_solution true · [S1][medagentbench-s1]
-  > If the agent system requests for invalid actions or exceeds the maximum number of interaction rounds, it is considered a failure.
-- `execution.compute_tier` = api-credits-only · [S1][medagentbench-s1]
-  - why: Besides the FHIR server, a Docker container that runs on CPU, a run's cost is inference spend; the paper reached every model through an API, open-weight ones included.
-  > Mistral v0.3 from Mistral AI (via Together AI serverless API)
-- `execution.reproducibility_tier` = fully-automatable · [S1][medagentbench-s1]
-  - why: Grading is programmatic and every component is public. The FHIR server is a Docker image of a software system, not a simulator build (environment-state-check's tie-break against simulation-rollout).
-  > we build a new Docker image for easy setup
-- `execution.harness` = MedAgentBench (its AgentBench-based task server and assigner, with refsol.py; data file test\_data\_v2.json) · [S3][medagentbench-s3]
-  > python -m src.start\_task -a
-
-#### medagentbench · Data and licence
-
-- `as_used` = protocol Same-input reruns: each of 50 tasks from the five write-capable (action) families run five times with every input held fixed, comparing the orders filed across runs rather than the success verdict.; split 50 action tasks of the 300-task set · [S4][medagentbench-s4]
-  > apply it to 1000 MedAgentBench runs across 50 tasks from its five write-capable families
-- `as_used` = protocol The benchmark's 300 tasks run with the authors' own agent -- structured FHIR tools, a calculator, a finish tool, a rewritten system prompt and, in one arm, a memory built from the agent's failures on the same tasks.; split the 300-task set (v2) · [S5][medagentbench-s5]
-  > Using GPT-4.1 as the base model, our agent achieved a success rate of 91.0% without memory and 98.0% with memory.
-- `data.access` = fully-open · [S3][medagentbench-s3]
-  - why: The tasks are in the repository, the FHIR server with the 100 profiles is a public Docker image (13,557 pulls, Docker Hub API, 2026-10-14), and refsol.py is a public Box download the README links. No account or agreement is needed.
-  > docker pull jyxsu6/medagentbench:latest
-- `data.refresh` = versioned-releases · [S2][medagentbench-s2]
-  - why: The task set changed once, from 100 tasks to 300, and each state has its own dated arXiv version and labelled data file (test\_data\_v1.json, test\_data\_v2.json); the harness's config pins test\_data\_v2.json. Nothing has changed since.
-  > Submitted on 24 Jan 2025 (v1), last revised 12 Feb 2025 (this version, v2)
-- `data.data_provenance` = expert-authored, patient-clinical-record · [S1][medagentbench-s1]
-  > Benchmark examples are based on real patient cases that were deidentified and jittered.
-- `data.size` = count 300; unit tasks (150 query, 150 action) in 10 categories; subset v2 · [S1][medagentbench-s1]
-  > Among the 300 tasks in MedAgentBench, half (150) only require information retrieval via GET requests
-- `data.size` = count 100; unit patient profiles, with over 700,000 data elements; subset the FHIR environment · [S1][medagentbench-s1]
-  > realistic profiles of 100 patients with over 700,000 data elements
-- `data.size` = count 100; unit tasks in 10 categories; subset v1 · [S6][medagentbench-s6]
-  > MedAgentBench encompasses 100 patient-specific clinically-derived tasks from 10 categories
-
-#### medagentbench · Governance and independence
-
-- `governance.maintainer` = The MedAgentBench authors at Stanford University, in the Stanford ML Group's GitHub organisation · [S1][medagentbench-s1]
-  - why: The repository sits in the stanfordmlgroup organisation account (GitHub API), which the paper names as the benchmark's home, and the authors are at Stanford. The FHIR image is on a personal Docker Hub account (jyxsu6) and the grader on Stanford Medicine's Box.
-  > MedAgentBench establishes this and is publicly available at https://github.com/stanfordmlgroup/MedAgentBench
-- `governance.submission_process` = literature-only · [S3][medagentbench-s3]
-  > The results can be found at
-
-#### medagentbench · Lifecycle and activity
-
-- `lifecycle` = active · [S4][medagentbench-s4]
-  - why: Results were still being produced in September 2026, when a study ran 1,000 MedAgentBench episodes. Issues on the repository from April to September 2026 report further outside runs (GitHub API, not a quoted Source); the repository itself was last pushed on 2025-11-21.
-  > apply it to 1000 MedAgentBench runs across 50 tasks from its five write-capable families
-- `activity` = no-submission-channel · [S3][medagentbench-s3]
-  - why: The README is a download-and-run guide that writes the success rate to a local file. There is no leaderboard or submission route; outside results appear in papers and, once, in a repository issue.
-  > This section will guide you on how to quickly evaluate gpt-4o-mini as an agent on MedAgentBench.
-
-**Open review checks** (8):
-
-1. (field `lineage`) Identity. The PSB 2026 "MedAgentBench v2" is recorded as a fork (lineage.forks, medagentbench-v2), not as a version or an alias. ADR-0020 makes a task set derived by someone other than the maintainer a separate variant\_of entry, and its 300 new tasks sit on a personal account and were never added to the Stanford repository. But three of its five authors (both co-first authors and the senior author) are MedAgentBench's, so it could also be read as a same-team extension (lineage.variants with a co\_maintainer). The proposed alias "MedAgentBench v2" was left out because it would send claims about the PSB task set to this entry; the maintainers' own v2 is the 300-task data file. · [S5][medagentbench-s5]
-   > To contribute to the benchmark and evaluate the generalization of our agent, we developed 300 new multi-step clinically-driven tasks in collaboration with a physician.
-2. (field `lineage`) The fork's README places the new tasks in test\_data\_v2.json, but that file is the same git blob as the Stanford repository's test\_data\_v2.json, the original 300 tasks. The new tasks look to be new\_patient\_tasks.json (300 items, 30 per category), which the fork's config leaves commented out. Whoever curates medagentbench-v2 should check which file the PSB results used. · S7
-   > The new tasks are located in
-3. (field `evaluation_method`) evaluation\_method. POSTs are never sent to the server, so action tasks are graded on the payloads in the transcript (tool calls issued, which environment-state-check names) and nothing inspects a changed server state; a September 2026 repository issue makes the same point about the grader. The refsol.py the fork republishes (read, not cited) accepts the average-glucose answer within 0.1, so numeric-tolerance-match may apply to one category. · [S1][medagentbench-s1]
-   > If the agent system invokes a POST request, we conduct a simple sanity check to make sure the payload data is JSON-loadable, and indicate success of execution to the agent system.
-4. (field `capability`) tool-use's exclusion bars calls that are never executed, which holds for every POST. It is assigned on the GET calls, which are executed and feed both halves of the set. · [S1][medagentbench-s1]
-   > we decide to only send GET requests to the environment so that we do not need to re-initialize the environment for each individual task
-5. (field `data.data_provenance`, needs a specialist) patient-clinical-record's definition asks for identifiable records. The profiles are real Stanford records, deidentified and jittered, with their identifiers replaced; no term names deidentified real clinical records. A clinical-data specialist should decide. · [S1][medagentbench-s1]
-   > patient profiles are extracted from a deidentified clinical data warehouse curated by the STARR (STAnford Research Repository) project
-6. (field `versions`) v1 (100 tasks) stood for about two weeks before v2 replaced it, and the v2 paper calls the 300-task set the first release. Whether v1 earns an edition or is better a note on v2. · [S1][medagentbench-s1]
-   > We decided that the first release of MedAgentBench would contain 300 tasks and 100 patient profiles
-7. (field `designed_for_subjects`) Most later results replace the paper's orchestrator (the PSB agent's tools and memory, a repository issue's prefetch-and-execute agent at a claimed 300/300), so observed\_subjects could record agent-scaffold use and those claims need their scaffold.
-8. (field `governance.independence_flags`) Independence is not assessed; the NEJM AI page and its disclosures returned 403.
-
-**Reviewer checklist** for `medagentbench`:
-
-- [ ] Identity and id: the name, aliases, id, paper and release date are right, and this is one benchmark, not a family or an edition of another
-- [ ] Domain and capabilities: the primary and secondary subdomains, capabilities, evaluation methods and intended subjects fit, and no rejected term should have been kept
-- [ ] Task and evaluation: the task, scoring, ground truth, entrants and harness read as the sources describe them
-- [ ] Data and licence: access, refresh, provenance, sizes, subsets, contamination and licences match the sources
-- [ ] Governance and independence: maintainer type, submission process, funding and independence flags are right
-- [ ] Lifecycle and activity: lifecycle, activity, versions, editions and history are current
-- [ ] Every open review check above is answered or resolved
-- [ ] Nothing here would embarrass the catalogue in front of a specialist
-
-[medagentbench-s1]: https://arxiv.org/pdf/2501.14654v2
-[medagentbench-s2]: https://arxiv.org/abs/2501.14654
-[medagentbench-s3]: https://raw.githubusercontent.com/stanfordmlgroup/MedAgentBench/main/README.md
-[medagentbench-s4]: https://arxiv.org/abs/2609.13582
-[medagentbench-s5]: https://psb.stanford.edu/psb-online/proceedings/psb26/chen_eric.pdf
-[medagentbench-s6]: https://arxiv.org/pdf/2501.14654v1
-
-### 2.8 PubMedQA (pubmedqa)
-
-`data/benchmarks/medicine-health/pubmedqa.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-10-14
-
-*Yes/no/maybe answers to biomedical research questions, read from PubMed abstracts with their conclusions removed.*
-
-A biomedical question answering dataset built from PubMed articles whose titles are questions. Each instance pairs the title question with the article's structured abstract minus its conclusion (the context), the conclusion itself (the long answer) and a yes, no or maybe label. The labelled set, PQA-L, holds 1,000 instances labelled by two M.D. candidates: 500 are the test set and 500 are for 10-fold cross-validation. An unlabelled set (PQA-U, 61.2k) and an artificially generated one (PQA-A, 211.3k, statement titles turned into questions with heuristic yes/no labels) are released for semi-supervised learning and pre-training. In the main, reasoning-required setting a system sees the question and the context; in the reasoning-free setting it sees the conclusion instead, where a single annotator reached 90.4% accuracy against 78.0% with the context. Scored by accuracy and macro-F1 on the test set. The leaderboard on pubmedqa.github.io ranks the reasoning-required setting, was last updated on 2024-04-28, and its top rows (82.0% accuracy) sit above the single-annotator human figure.
+A clinical entity-linking benchmark from SNOMED International, run on DrivenData with Veratai and PhysioNet. Systems find the spans of MIMIC-IV-Note discharge summaries that mention a clinical finding, procedure or body structure and link each to its SNOMED CT concept (about 219,000 concepts in scope, of which some 7,000 occur in the annotations, many of them rare or absent from training). The score is the character-level intersection-over-union of predicted and annotated spans per concept, macro-averaged over concepts, so an unseen or rare concept weighs as much as a common one; a concept ID must match exactly. Medical professionals annotated the notes, about 70% of them doubly with a third annotator resolving disagreements. It first ran as a DrivenData competition that ended in March 2024 ($25,000 in prizes, 553 registrants), whose hidden test set PhysioNet released in July 2025. Since 1 March 2026 it is a standing benchmark: entrants train on the 272 public notes (about 75,000 annotations), and their code runs offline on one A100 against a new hidden set of 20 notes (5,000 annotations), with a public leaderboard. The data are on PhysioNet under credentialed access with a data use agreement.
 
 | Classification | |
 | --- | --- |
-| Primary domain | medicine-health/biomedical-literature |
-| Secondary domains | language/understanding |
+| Primary domain | medicine-health/ehr-prediction |
+| Secondary domains | language/information-extraction |
 | Capabilities | context-integration |
-| Evaluation methods | exact-match, classification-metric |
+| Evaluation methods | domain-metric |
 | Designed for | domain-specialist-model |
 | Evaluation target · execution mode · ground truth | learned-system · automated · held-out-labels |
-| Lifecycle · activity | active · accepting-submissions |
-| Data access · refresh · contamination risk | fully-open · static · medium |
-| Reproducibility tier · harness | fully-automatable · official-harness |
-| Maintainer type · submission process | individual · maintainer-scored-predictions |
-| Independence flags | maintainer-competes-on-own-benchmark |
-| Licences: code · dataset | MIT · MIT |
-| Released | 2019-09-13 |
-| Links | homepage [pubmedqa.github.io/](https://pubmedqa.github.io/) · repository [github.com/pubmedqa/pubmedqa](https://github.com/pubmedqa/pubmedqa) · leaderboard [pubmedqa.github.io/](https://pubmedqa.github.io/) · dataset huggingface.co/datasets/\[personal account\]/PubMedQA (not linked: a personal account) |
+| Lifecycle · activity | active · leaderboard-live-no-round |
+| Data access · refresh · contamination risk | private-test-server · periodic-recompetition · low |
+| Reproducibility tier · harness | not-independently-reproducible · official-harness |
+| Maintainer type · submission process | standards-body · containerized-algorithm-submission |
+| Independence flags | none |
+| Licences: code · dataset | MIT · PhysioNet Credentialed Health Data License 1.5.0 |
+| Released | 2023-12-19 |
+| Links | homepage [www.drivendata.org/benchmarks/310/benchmark-snomed-ct/](https://www.drivendata.org/benchmarks/310/benchmark-snomed-ct/) · repository [github.com/drivendataorg/snomed-ct-benchmark-runtime](https://github.com/drivendataorg/snomed-ct-benchmark-runtime) · leaderboard [www.drivendata.org/benchmarks/310/benchmark-snomed-ct/leaderboard/](https://www.drivendata.org/benchmarks/310/benchmark-snomed-ct/leaderboard/) · dataset [physionet.org/content/snomed-ct-entity-challenge/1.2.1/](https://physionet.org/content/snomed-ct-entity-challenge/1.2.1/) |
 
 **Sources**
 
 | | Source | Type · publisher | URL | Archived copy |
 | --- | --- | --- | --- | --- |
-| S1 | `src-arxiv-1909-06146-v1` | preprint · arXiv | [arxiv.org/pdf/1909.06146v1](https://arxiv.org/pdf/1909.06146v1) | none (not-required) |
-| S2 | `src-arxiv-1909-06146` | preprint · arXiv | [arxiv.org/abs/1909.06146](https://arxiv.org/abs/1909.06146) | none (not-required) |
-| S3 | `src-lm-eval-harness-pubmedqa-task` | repository · EleutherAI | [raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/d6de816439...](https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/d6de81643928d653435c431bae19945d41d32520/lm_eval/tasks/pubmedqa/pubmedqa.yaml) | [capture 2026-10-14](https://web.archive.org/web/20261014051857/https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/d6de81643928d653435c431bae19945d41d32520/lm_eval/tasks/pubmedqa/pubmedqa.yaml) |
-| S4 | `src-arxiv-2604-05081-v2` | preprint · arXiv | [arxiv.org/pdf/2604.05081v2](https://arxiv.org/pdf/2604.05081v2) | none (not-required) |
-| S5 | `src-pubmedqa-leaderboard` | leaderboard-page · PubMedQA | [pubmedqa.github.io/](https://pubmedqa.github.io/) | [capture 2026-10-11](https://web.archive.org/web/20261011231916/https://pubmedqa.github.io/) |
-| S6 | `src-github-pubmedqa-readme` | repository · GitHub | [raw.githubusercontent.com/pubmedqa/pubmedqa/master/README.md](https://raw.githubusercontent.com/pubmedqa/pubmedqa/master/README.md) | none (withheld) |
-| S7 | (id withheld) | dataset-card · Hugging Face | huggingface.co/datasets/\[personal account\]/PubMedQA/raw/main/README.md (not linked: a personal account) | capture 2026-10-14 (not linked: the page is under a personal account) |
+| S1 | `src-physionet-snomed-ct-entity-challenge-1-2-1` | dataset-card · PhysioNet (MIT Laboratory for Computational Physiology) | [physionet.org/content/snomed-ct-entity-challenge/1.2.1/](https://physionet.org/content/snomed-ct-entity-challenge/1.2.1/) | none (not-required) |
+| S2 | `src-drivendata-benchmark-snomed-ct-problem` | documentation · DrivenData | [www.drivendata.org/benchmarks/310/benchmark-snomed-ct/page/983/](https://www.drivendata.org/benchmarks/310/benchmark-snomed-ct/page/983/) | [capture 2026-11-28](https://web.archive.org/web/20261128052237/https://www.drivendata.org/benchmarks/310/benchmark-snomed-ct/page/983/) |
+| S3 | `src-drivendata-competition-snomed-ct` | leaderboard-page · DrivenData | [www.drivendata.org/competitions/258/competition-snomed-ct/](https://www.drivendata.org/competitions/258/competition-snomed-ct/) | [capture 2026-11-28](https://web.archive.org/web/20261128052333/https://www.drivendata.org/competitions/258/competition-snomed-ct/) |
+| S4 | `src-drivendata-benchmark-snomed-ct-leaderboard` | leaderboard-page · DrivenData | [www.drivendata.org/benchmarks/310/benchmark-snomed-ct/leaderboard/](https://www.drivendata.org/benchmarks/310/benchmark-snomed-ct/leaderboard/) | none (withheld) |
+| S5 | `src-arxiv-2610-26425-v1` | preprint · arXiv | [arxiv.org/pdf/2610.26425v1](https://arxiv.org/pdf/2610.26425v1) | none (not-required) |
+| S6 | `src-drivendata-benchmark-snomed-ct` | leaderboard-page · DrivenData | [www.drivendata.org/benchmarks/310/benchmark-snomed-ct/](https://www.drivendata.org/benchmarks/310/benchmark-snomed-ct/) | [capture 2026-11-28](https://web.archive.org/web/20261128052155/https://www.drivendata.org/benchmarks/310/benchmark-snomed-ct/) |
+| S7 | `src-github-snomed-ct-benchmark-runtime-readme` | repository · DrivenData (GitHub) | [raw.githubusercontent.com/drivendataorg/snomed-ct-benchmark-runtime/a...](https://raw.githubusercontent.com/drivendataorg/snomed-ct-benchmark-runtime/ab641a3/README.md) | [capture 2026-11-28](https://web.archive.org/web/20261128052626/https://raw.githubusercontent.com/drivendataorg/snomed-ct-benchmark-runtime/ab641a3/README.md) |
+| S8 | `src-drivendata-benchmark-snomed-ct-code-format` | documentation · DrivenData | [www.drivendata.org/benchmarks/310/benchmark-snomed-ct/page/984/](https://www.drivendata.org/benchmarks/310/benchmark-snomed-ct/page/984/) | [capture 2026-11-28](https://web.archive.org/web/20261128052216/https://www.drivendata.org/benchmarks/310/benchmark-snomed-ct/page/984/) |
+| S9 | `src-github-snomed-ct-benchmark-runtime-licence` | repository · DrivenData (GitHub) | [raw.githubusercontent.com/drivendataorg/snomed-ct-benchmark-runtime/a...](https://raw.githubusercontent.com/drivendataorg/snomed-ct-benchmark-runtime/ab641a3/LICENSE) | [capture 2026-11-28](https://web.archive.org/web/20261128052622/https://raw.githubusercontent.com/drivendataorg/snomed-ct-benchmark-runtime/ab641a3/LICENSE) |
 
-**Evidence** (34 quoted fields), by checklist area:
+**Evidence** (41 quoted fields), by checklist area:
 
-#### pubmedqa · Identity and id
+#### snomed-ct-entity-linking · Identity and id
 
-- `self_description` · [S1][pubmedqa-s1]
-  > We present PubMedQA, a novel dataset aimed at biomedical research question answering using yes/no/maybe
-- `released` = 2019-09-13 · [S2][pubmedqa-s2]
-  > Submitted on 13 Sep 2019
-- `release_venue` = EMNLP-IJCNLP 2019 · [S2][pubmedqa-s2]
-  > EMNLP 2019
+- `self_description` · [S1][snomed-ct-entity-linking-s1]
+  > This challenge, sponsored by SNOMED International, seeks to advance the development of Entity Linking models that operate on unstructured clinical texts.
+- `released` = 2023-12-19 · [S1][snomed-ct-entity-linking-s1]
+  > Versions 1.0.0 Dec. 19, 2023 1.1.0 July 22, 2025 1.2.0 Jan. 12, 2026 1.2.1 Feb. 17, 2026
 
-#### pubmedqa · Domain and capabilities
+#### snomed-ct-entity-linking · Domain and capabilities
 
-- `domain` = primary medicine-health/biomedical-literature; secondary language/understanding · [S1][pubmedqa-s1]
-  - why: Each item asks what a published study concluded and is answered from that study's own abstract, which is reading the published biomedical literature. The articles lean to clinical studies (treatment outcomes, prognosis, risk factors), which keeps the family medicine-health rather than biology-genetics. The answer is determined by a supplied passage, the secondary leaf's definition.
-  > Articles of PubMedQA are biased towards clinical study-related topics
-- `capability` = context-integration · [S1][pubmedqa-s1]
-  - why: The protocol supplies the abstract without its conclusion, and the label is whatever that abstract's results support, so the score is whether the system read the supplied context correctly. The paper built the dataset to require this.
-  > requires reasoning over the contexts to answer the questions
-- `evaluation_method` = exact-match, classification-metric · [S1][pubmedqa-s1]
-  - why: Each prediction is one of three labels checked against the reference label. Accuracy, the mean of those verdicts, is exact-match, whose inclusion test keeps accuracy against a fixed label set; macro-F1 over the three classes is the second headline metric. The leaderboard ranks by accuracy.
-  > The main metrics of PubMedQA are accuracy and macro-F1 on PQA-L test set using question and context as input
-- `designed_for_subjects` = domain-specialist-model · [S1][pubmedqa-s1]
-  - why: The paper's baseline and comparison models are biomedical readers, BioBERT and BioELMo, pretrained on PubMed text and fine-tuned on PubMedQA in several phases, with PQA-A and PQA-U released for pre-training and semi-supervised learning. The task belongs to a clinical discipline, which sends a fine-tuned task model here rather than to task-specific-supervised-model.
-  > \[withheld: it may name a person; see the entry file\]
+- `domain` = primary medicine-health/ehr-prediction; secondary language/information-extraction · [S2][snomed-ct-entity-linking-s2]
+  - why: The scored act is coding a patient's record, linking what a discharge note says about findings, procedures and anatomy to concepts of a clinical terminology that medical professionals assigned, so the medicine-health family takes it by the language family's exclusion, as lexglue's legal NLU goes to its field. No medicine-health leaf names clinical coding; ehr-prediction is the nearest, since the output is a coded representation computed from the patient's record, though its definition asks for structured input and a predicted outcome (logged as taxonomy/\_failures/2026-11-27-snomed-ct-entity-linking-001). Extracting typed entity records from unstructured text is language/information-extraction's definition, recorded secondary.
+  > This benchmark measures the ability of a model to link spans of text in clinical notes with specific topics in the SNOMED Clinical Terms (CT) clinical terminology.
+- `capability` = context-integration · [S2][snomed-ct-entity-linking-s2]
+  - why: The note supplies the spans and their context, and the terminology the benchmark points entrants to supplies the concepts, including test concepts never seen in training, which a system can only link by using that supplied material; the score checks whether each span and concept was found.
+  > Your models should appropriately leverage the SNOMED CT clinical terminology and the relationships contained therein to generalize to concepts not seen in the training dataset.
+- `evaluation_method` = domain-metric · [S1][snomed-ct-entity-linking-s1]
+  - why: IoU is a named overlap measure that the term's inclusion test lists, applied here to character spans and defined for this challenge per concept class.
+  > Performance for this challenge is evaluated according to a class macro-averaged character intersection-over-union (IoU)
+- `designed_for_subjects` = domain-specialist-model · [S3][snomed-ct-entity-linking-s3]
+  - why: Entrants submit a trained entity-linking system as code and weights that runs offline on the hidden notes; the systems are built for a clinical task (fine-tuned clinical encoders, LoRA-tuned LLMs, curated synonym dictionaries), which the task-specific-supervised-model exclusion sends here.
+  > Some approaches included curating a large set of open-source medical synonyms and abbreviations (nearly one million!), incorporation of simple linguistic rules, low-rank approximation (LoRA) fine-tuning state-of-the-art large language models (LLMs), prompt engineering, and retrieval augmented generation (RAG)
 
 Considered and rejected:
 
-- `domain` not `medicine-health/clinical-qa` · [S1][pubmedqa-s1]
-  - why: The questions are medical, but the label is what the article's own results show, not an answer that holds apart from the article, so without the supplied abstract there is no determinate answer (see review\_checks).
-  > so the answer is not universal but context-dependent
-- `capability` not `quantitative-reasoning` · [S1][pubmedqa-s1]
-  - why: Nearly every item needs the context's statistics interpreted (group comparisons, p-values), but the scored answer is a yes/no/maybe label, not a number or quantity, which the term's inclusion test asks for.
-  > Reasoning over quantitative contents is required in nearly all (96.5%) of them
-- `evaluation_method` not `multiple-choice` · [S3][pubmedqa-s3]
-  - why: The three labels are one fixed label set shared by every item, which the paper predicts as a three-way classification and exact-match keeps. lm-evaluation-harness does frame them as choices (see review\_checks). The floor is the majority baseline, always yes at 55.2% accuracy, not one chance in three.
-  > doc\_to\_choice: \["yes", "no", "maybe"\]
+- `capability` not `knowledge-recall` · [S2][snomed-ct-entity-linking-s2]
+  - why: The concept knowledge sits in the SNOMED CT release entrants are told to use; the protocol supplies it, which the term's exclusion keeps out.
+  > This benchmark depends on using the November 2025 release of the SNOMED CT International Edition.
+- `capability` not `distribution-shift-generalization` · [S2][snomed-ct-entity-linking-s2]
+  - why: Test concepts absent from training are a consequence of a random note sample over a long tail, not a deliberately shifted population, site or device scored as a condition of its own.
+  > Note that there are concepts which appear in the test dataset which do not appear in the training dataset.
+- `capability` not `sample-efficiency` · [S2][snomed-ct-entity-linking-s2]
+  - why: The 272 training notes are few for the concept count, and a 2026 paper calls the task label-scarce, but the benchmark fixes no sample budget, and external data is allowed.
+  > Use of external data is allowed in this benchmark.
+- `evaluation_method` not `exact-match` · [S1][snomed-ct-entity-linking-s1]
+  - why: Concept IDs must match exactly, but partial span overlap earns partial credit and the score is a statistic over all spans, not a mean of per-item verdicts.
+  > Note that the predicted concept ID must match exactly.
+- `designed_for_subjects` not `instruction-tuned-model` · [S4][snomed-ct-entity-linking-s4]
+  - why: The runtime's reference example prompts Qwen3-4B for disambiguation, but inside a submitted pipeline with a FAISS search, run offline as code; no model is prompted by the benchmark itself.
+  > \#8 Reference Score FAISS + Qwen3 Instruct 0.2321 0.2160
 
-#### pubmedqa · Task and evaluation
+#### snomed-ct-entity-linking · Task and evaluation
 
-- `learned_entrant_evidence` = system GPT-4 (Medprompt) · [S5][pubmedqa-s5]
+- `learned_entrant_evidence` = system STLabs Silver-Distilled Linker · [S4][snomed-ct-entity-linking-s4]
+  > \#1 STLabs 1mo ago STLabs Silver-Distilled Linker 0.5541 0.6584
+- `learned_entrant_evidence` = system SNO-PI · [S5][snomed-ct-entity-linking-s5]
+  > SNO-PI achieves a macro character IoU of 0.5387
+- `learned_entrant_evidence` = system FAISS + Qwen3 Instruct (organiser reference) · [S4][snomed-ct-entity-linking-s4]
+  > \#8 Reference Score FAISS + Qwen3 Instruct 0.2321 0.2160
+- `ground_truth_source` = held-out-labels · [S1][snomed-ct-entity-linking-s1]
+  - why: The benchmark's 20 test notes and their 5,000 annotations are not in the public dataset and are scored only on the host's side.
+  > This contains a further 5,000 annotations from 20 clinical notes.
+- `reproducible_by_third_party` = true · [S7][snomed-ct-entity-linking-s7]
+  - why: Anyone may register and submit code, which the host runs against the hidden notes and scores with the published metric; the runtime, the scoring script and the training data (under the PhysioNet agreement) are available to every entrant.
+  > Welcome to the data and runtime repository for the SNOMED CT Entity Linking Benchmark.
+- `task` = exists true; input the text of each test note (MIMIC-IV-Note discharge summaries, read from a CSV inside the container), the SNOMED CT November 2025 International Edition, which entrants obtain and package themselves; output A CSV of predicted spans, each a note ID, start and end character offsets and a SNOMED CT concept ID from the procedure, body structure or clinical finding hierarchies; spans may overlap.; scoring Class macro-averaged character IoU against the hidden annotations (the ranking metric), with support-weighted character IoU beside it; a concept ID must match exactly.; tests_hidden_from_system true · [S2][snomed-ct-entity-linking-s2]
+  > Notably absent from the above are administrative concepts, situational concepts and substances (the latter includes all drugs and medications).
+- `execution.compute_tier` = single-gpu · [S8][snomed-ct-entity-linking-s8]
   > \[withheld: it may name a person; see the entry file\]
-- `learned_entrant_evidence` = system BioBERT (multi-phase fine-tuning) · [S5][pubmedqa-s5]
-  > \[withheld: it may name a person; see the entry file\]
-- `ground_truth_source` = held-out-labels · [S1][pubmedqa-s1]
-  > Annotator 1 and Annotator 2 discuss for an agreement annotation
-- `reproducible_by_third_party` = true · [S6][pubmedqa-s6]
-  - why: The labelled set and the scoring script are in the repository, so anyone can score predictions locally.
-  > To evaluate your model predictions, please prepare the results in a json format where the key is PMID
-- `task` = exists true; input a research question, the title of a PubMed article or derived from it, the article's structured abstract without its conclusion (reasoning-required setting), or the conclusion itself (reasoning-free setting); output One of yes, no or maybe.; scoring Accuracy and macro-F1 against the reference labels of the 500-instance PQA-L test set. · [S1][pubmedqa-s1]
-  > Each PubMedQA instance is composed of (1) a question which is either an existing research article title or derived from one, (2) a context which is the corresponding abstract without its conclusion
-- `execution.reproducibility_tier` = fully-automatable · [S6][pubmedqa-s6]
-  - why: The test set and its labels are public and the repository's script scores a predictions file end to end; no part of the score needs a human, a simulator or a maintainer-only step.
-  > Run the following script to get the performance
-- `execution.harness` = pubmedqa/pubmedqa evaluation.py, which scores a JSON file mapping PubMed IDs to yes, no or maybe · [S6][pubmedqa-s6]
-  > python evaluation.py PREDICTIONS\_PATH
-- `execution.runnable_via` = custom, lm\_eval · [S3][pubmedqa-s3]
-  > dataset\_path: bigbio/pubmed\_qa
+- `execution.reproducibility_tier` = not-independently-reproducible · [S8][snomed-ct-entity-linking-s8]
+  - why: Benchmark scores exist only from the host's runs on the hidden notes; an entrant can score locally on training notes or the published 2024 test set with the same script, but not the benchmark's number.
+  > The container will not have network access.
+- `execution.harness` = DrivenData's snomed-ct-benchmark-runtime (the container definition, just test-submission for local runs, and scripts/scoring.py for both metrics) · [S7][snomed-ct-entity-linking-s7]
+  > This script takes paths to the predicted annotations file and the corresponding ground truth annotations file and evaluates two metrics
+- `execution.est_runtime_hours` = min 0; max 1; basis The host's limit per scored submission on the hidden notes; training time is the entrant's. · [S8][snomed-ct-entity-linking-s8]
+  > The submission must complete execution in 1 hour or less.
 
-#### pubmedqa · Data and licence
+#### snomed-ct-entity-linking · Data and licence
 
-- `as_used` = protocol Prompted generation by instruction-tuned models, the answer stated on a final-answer line and scored by accuracy only, on the public test split; MedGemma 1.5 turns its thinking mode on for PubMedQA.; split test (the 500 PQA-L test instances) · [S4][pubmedqa-s4]
-  > For general medical text MCQ, we also evaluated accuracy on the publicly available test splits for MedQA, MedMCQA, PubMedQA
-- `data.access` = fully-open · [S6][pubmedqa-s6]
-  - why: The labelled set, test labels included, ships in the repository's data folder; PQA-U and PQA-A are linked downloads, and an ungated copy is on Hugging Face.
-  > PQA-L is already in
-- `data.refresh` = static · [S1][pubmedqa-s1]
-  - why: One release in 2019 with a fixed 500-instance test set; the repository was last pushed on 2023-04-18 (GitHub API) and nothing announces a revision.
-  > 500 randomly sampled PQA-L instances are used for 10-fold cross validation and the rest 500 instances consist of PubMedQA test set
-- `data.data_provenance` = curated-public-database, expert-authored · [S1][pubmedqa-s1]
-  > PubMed articles which have i) a question mark in the titles and ii) a structured abstract with conclusive part are collected
-- `data.contamination_risk` = medium · [S1][pubmedqa-s1]
-  > \[withheld: it may name a person; see the entry file\]
-- `data.ceiling_anchor_type` = expert-average · [S1][pubmedqa-s1]
-  - why: The human figure is an annotator doing the task under the systems' protocol and scored like them.
-  > a single annotator can get 78.0% accuracy and 72.2% macro-F1
-- `data.dataset_licence` = MIT · S7
-  > license: - mit
-- `data.size` = count 1000; unit expert-labelled instances (500 test, 500 for 10-fold cross-validation); subset PQA-L · [S1][pubmedqa-s1]
-  > PubMedQA has 1k expert-annotated, 61.2k unlabeled and 211.3k
-- `data.size` = count 500; unit test instances; subset PQA-L test set · [S1][pubmedqa-s1]
-  > 500 randomly sampled PQA-L instances are used for 10-fold cross validation and the rest 500 instances consist of PubMedQA test set
-- `data.size` = count 61200; unit unlabelled instances (the paper rounds to 61.2k); subset PQA-U · [S1][pubmedqa-s1]
-  > PubMedQA has 1k expert-annotated, 61.2k unlabeled and 211.3k
-- `data.size` = count 211300; unit artificially generated instances with heuristic yes/no labels (the paper rounds to 211.3k; 200k train, 11.3k validation); subset PQA-A · [S1][pubmedqa-s1]
-  > statement titles of 211.3k PubMed articles to questions and label them with yes/no answers using a simple heuristic
+- `data.access` = private-test-server · [S8][snomed-ct-entity-linking-s8]
+  - why: The evaluation notes and their annotations are held by the host, and a score exists only when the host runs a submitted container on them.
+  > All code logs during inference on the test set are disabled.
+- `data.access_by_phase.during_edition` = private-test-server. In the 2024 competition, too, entrants submitted code that ran on withheld notes. · [S1][snomed-ct-entity-linking-s1]
+  > Participants to this benchmarking challenge are expected to submit an entity linking model which can be run against a set of annotated discharge notes that have been withheld.
+- `data.access_by_phase.after_edition` = credentialed-dua. After the competition PhysioNet added its hidden test set to the public dataset (version 1.1.0, 2025-07-22), and it is now part of the 272 training notes. · [S1][snomed-ct-entity-linking-s1]
+  > Now that the competition has concluded, the hidden test set has been added to this dataset.
+- `data.refresh` = periodic-recompetition · [S1][snomed-ct-entity-linking-s1]
+  - why: Each edition ranks on evaluation notes new to it, the 2024 competition's hidden set and then the benchmark's 20 notes, while the earlier test set joins the training data.
+  > A (hidden) test set has been produced to evaluate benchmark entries.
+- `data.data_provenance` = patient-clinical-record, expert-authored · [S1][snomed-ct-entity-linking-s1]
+  > Around 70% of the annotations were doubly-annotated with all disagreements from the double-annotations being passed to a third annotator for a final vote.
+- `data.contamination_risk` = low · [S6][snomed-ct-entity-linking-s6]
+  > Participants may not access, reconstruct, or disclose the test data in any form.
+- `data.dataset_licence` = PhysioNet Credentialed Health Data License 1.5.0 · [S1][snomed-ct-entity-linking-s1]
+  > License PhysioNet Credentialed Health Data License 1.5.0
+- `data.upstream_licences` = The notes derive from MIMIC-IV-Note v2.2 (credentialed PhysioNet data), and SNOMED CT is used under SNOMED International's Affiliate Licence or the benchmark's limited permission. · [S6][snomed-ct-entity-linking-s6]
+  > Benchmark participants who do not hold an SNOMED International Affiliate License may access SNOMED CT® as part of, for the purpose of participating in, and only during the SNOMED CT Entity Linking Benchmark.
+- `data.size` = count 20; unit hidden test notes (about 5,000 annotations); subset the open benchmark's test set · [S1][snomed-ct-entity-linking-s1]
+  > This contains a further 5,000 annotations from 20 clinical notes.
+- `data.size` = count 272; unit public annotated discharge notes (about 75,000 annotations); subset PhysioNet version 1.2.1, the benchmark's training data · [S1][snomed-ct-entity-linking-s1]
+  > The publicly available portion of this dataset consists of approximately 75,000 annotations across 272 discharge summaries.
+- `data.size` = 2 items · [S1][snomed-ct-entity-linking-s1]
+  > approximately 7,000 appear across these documents
+- `execution.code_licence` = MIT · [S9][snomed-ct-entity-linking-s9]
+  > MIT License
 
-#### pubmedqa · Governance and independence
+#### snomed-ct-entity-linking · Governance and independence
 
-- `governance.maintainer` = An individual researcher, PubMedQA's first author · [S5][pubmedqa-s5]
-  - why: The leaderboard names one maintainer, the first author. The repository sits in a GitHub user account named for the project (pubmedqa, GitHub API), and no institution is stated as holding either.
-  > Leaderboard maintained by Qiao Jin
-- `governance.submission_process` = maintainer-scored-predictions · [S6][pubmedqa-s6]
-  > please send an email that contains the model predictions and a brief description of the system
-- `governance.independence_flags` = flag maintainer-competes-on-own-benchmark · [S5][pubmedqa-s5]
-  > \[withheld: it may name a person; see the entry file\]
+- `governance.maintainer` = SNOMED International, with DrivenData (host), Veratai Ltd and PhysioNet · [S6][snomed-ct-entity-linking-s6]
+  - why: SNOMED International sponsors and funds the challenge and its annotation team made the data, which PhysioNet publishes under the project authors' names; DrivenData hosts the registration, code execution and leaderboard and holds the runtime repository; Veratai built the 2024 baseline. SNOMED International is the party that continues it as a benchmark.
+  > This benchmark is sponsored by SNOMED International In partnership with Veratai and PhysioNet
+- `governance.maintainer_type` = standards-body · [S2][snomed-ct-entity-linking-s2]
+  - why: SNOMED International maintains the SNOMED CT clinical terminology standard and licenses it to affiliates in member territories; the benchmark's dataset is its annotation project, while DrivenData, a company, runs the platform and holds the runtime, which the holder rule does not count.
+  > SNOMED CT, maintained by SNOMED International
+- `governance.submission_process` = containerized-algorithm-submission · [S8][snomed-ct-entity-linking-s8]
+  > This benchmark uses code execution to evaluate models.
+- `governance.funding` · [S1][snomed-ct-entity-linking-s1]
+  > The data annotation project and entity linking challenge have been funded by SNOMED International.
+- `governance.independence_policy` · [S1][snomed-ct-entity-linking-s1]
+  > Employees of SNOMED International Members of the challenge's data annotation team Employees of DrivenData Employees of Veratai Ltd
+- `governance.known_limitation` · [S5][snomed-ct-entity-linking-s5]
+  > Its organisers concluded that data, rather than model architecture, limited performance, with rare and unseen concepts the hardest
 
-#### pubmedqa · Lifecycle and activity
+#### snomed-ct-entity-linking · Lifecycle and activity
 
-- `lifecycle` = active · [S4][pubmedqa-s4]
-  - why: Results are still being produced; a May 2026 model report scores six models on the test split. The leaderboard was last updated on 2024-04-28 and the repository last pushed on 2023-04-18 (GitHub API), which is maintenance evidence, not lifecycle. Top leaderboard scores have passed the single-annotator human figure; saturated is derived, never hand-set, so that is recorded as evidence for the derivation (review\_checks), not as the value.
-  > For general medical text MCQ, we also evaluated accuracy on the publicly available test splits for MedQA, MedMCQA, PubMedQA
-- `activity` = accepting-submissions · [S5][pubmedqa-s5]
-  - why: A standing leaderboard that has never run in rounds, whose page and README give a submission route.
-  > To submit your model, please follow the instructions in the GitHub repository.
+- `lifecycle` = active · [S5][snomed-ct-entity-linking-s5]
+  - why: The open benchmark has taken submissions through 2026, with entries posted from March to October 2026, and a paper from outside the maintainers (University of Queensland, October 2026) reports its hidden-test score.
+  > SNO-PI achieves a macro character IoU of 0.5387
+- `activity` = leaderboard-live-no-round · [S6][snomed-ct-entity-linking-s6]
+  - why: A benchmark that has run a competition round keeps a standing leaderboard that outsiders enter by code submission, with no round open, which takes precedence over accepting-submissions.
+  > Benchmark Open 185 joined
 
-**Open review checks** (8):
+**Open review checks** (9):
 
-1. (field `domain`) Primary domain biomedical-literature, with clinical-qa rejected because the label is what the article's own results show. Model reports treat PubMedQA as a medical multiple-choice set beside MedQA (as\_used), which argues for clinical-qa, at least as a secondary leaf. Neither leaf has an inclusion test yet. · [S1][pubmedqa-s1]
-   > so the answer is not universal but context-dependent
-2. (field `evaluation_method`) exact-match and classification-metric, with multiple-choice rejected because the three labels are one fixed label set. lm-evaluation-harness and model reports run it as multiple choice; if multiple-choice is preferred, the floor to record is the 55.2% majority baseline, not one in three. · [S3][pubmedqa-s3]
-   > output\_type: multiple\_choice
-3. (field `data.ceiling_anchor_type`) Saturation evidence. Eleven leaderboard rows (top 82.0%) sit above the single-annotator human figure of 78.0%, the first since December 2022. The anchor is one annotator scored against labels that annotator helped settle, which could be read as noise-ceiling rather than expert-average, and the paper estimates the label error rate could be as low as 1%. · [S5][pubmedqa-s5]
-   > \[withheld: it may name a person; see the entry file\]
-4. (field `activity`) activity accepting-submissions rests on the stated e-mail route; the board has not changed since 2024-04-28 while results keep being published, so unknown, or closed if the maintainer confirms, may be truer. · [S5][pubmedqa-s5]
-   > Last update: 2024-04-28
-5. (field `governance.submission_process`) submission\_process maintainer-scored-predictions follows the README's route. Rows citing developers' own reports may be numbers the maintainer transcribed, which would make self-reported apply beside it. · [S5][pubmedqa-s5]
-   > Claude 3 Anthropic (Anthropic, 2024)
-6. (field `governance.independence_flags`) maintainer-competes-on-own-benchmark rests on the release paper's BioBERT row and human figure staying on the board, not on a system built for it since.
-7. (field `data.dataset_licence`) dataset\_licence MIT rests on the Hugging Face card's metadata tag, set when a community contributor added the dataset to the datasets library, while the card's Licensing Information section is empty and the paper states no licence. · S7
-   > Licensing Information \[More Information Needed\]
-8. (field `data.data_provenance`) expert-authored covers the PQA-L labels only; the items themselves are PubMed records (curated-public-database). Whether labelling alone meets expert-authored's inclusion test.
+1. (field `domain`) Domain primary is medicine-health/ehr-prediction as the nearest leaf; no medicine-health leaf names clinical coding or entity linking, and ehr-prediction's definition asks for structured record data and a clinical outcome. Logged as taxonomy/\_failures/2026-11-27-snomed-ct-entity-linking-001 with a proposed clinical-coding leaf. language/information-extraction is the better fit for the act and would be primary if the language family's exclusion is not read to send expert-coded clinical text away, as masakhaner and lexglue differ. · [S2][snomed-ct-entity-linking-s2]
+   > This benchmark measures the ability of a model to link spans of text in clinical notes with specific topics in the SNOMED Clinical Terms (CT) clinical terminology.
+2. (field `paper`) The JAMIA 2025 challenge paper (DOI 10.1093/jamia/ocaf104) was not read (academic.oup.com 403 behind a browser check, PubMed Central a reCAPTCHA page, europepmc.org barred to Claude agents by robots.txt), so the entry has no paper field and the 2024 competition's test-set size, team count and winners come from nowhere. A reader with access should add the paper as a Source and fill versions\['2024'\].items.
+3. (field `evaluation_method`) evaluation\_method is domain-metric because the term's inclusion test lists IoU; classification-metric is the alternative, since the per-concept character Jaccard is a general set statistic macro-averaged over classes. · [S1][snomed-ct-entity-linking-s1]
+   > Performance for this challenge is evaluated according to a class macro-averaged character intersection-over-union (IoU)
+4. (field `governance.independence_flags`) The leaderboard numbers two organiser reference systems among the entries (rank 5, the Super Dictionary, and rank 8, FAISS + Qwen3 Instruct). They are labelled reference scores and the sponsor's and host's staff may not enter, so maintainer-competes-on-own-benchmark is not set; a reviewer who reads ranked reference rows as competing would add it. · [S4][snomed-ct-entity-linking-s4]
+   > \#5 Reference Score SNOMED CT Entity Linking Super Dictionary 0.4582 0.6234
+5. (field `governance.maintainer_type`) maintainer\_type standards-body rests on SNOMED International maintaining SNOMED CT and licensing it to member territories. consortium (a member-governed body) is the alternative, and DrivenData, a company, holds the runtime repository and the leaderboard.
+6. (field `activity`) Live state on 2026-11-28 is leaderboard-live-no-round, with 185 registrants and eight rows, the newest about a month old. Re-check by 2027-05-31 that the board still takes submissions and whether SNOMED International announces a new round or test set. · [S6][snomed-ct-entity-linking-s6]
+   > Benchmark Open 185 joined
+7. (field `data.refresh`) refresh is periodic-recompetition on two editions with different test sets; with only two and the second standing without end, versioned-releases (PhysioNet's labelled versions) is the alternative. · [S1][snomed-ct-entity-linking-s1]
+   > Overall, around 4.5% of the annotations have been affected by these improvements.
+8. (field `liveness`) Leaderboard dates are relative ("1mo ago") and were read on 2026-11-28; no exact submission dates are recorded, so liveness.leaderboard\_last\_updated is left out.
+9. (field `learned_entrant_evidence`) The SNO-PI paper's reference row (0.4582, said to follow the 2024 winner's approach) matches the board, but the paper's table lists a rank-2 entry at 0.4985 that is not on the board read on 2026-11-28; the board may have changed after 18 October 2026. · [S5][snomed-ct-entity-linking-s5]
+   > SNO-PI (rank 1) 0.5387 Rank 2 entry 0.4985
 
-**Reviewer checklist** for `pubmedqa`:
+**Reviewer checklist** for `snomed-ct-entity-linking`:
 
 - [ ] Identity and id: the name, aliases, id, paper and release date are right, and this is one benchmark, not a family or an edition of another
 - [ ] Domain and capabilities: the primary and secondary subdomains, capabilities, evaluation methods and intended subjects fit, and no rejected term should have been kept
@@ -1734,12 +1626,214 @@ Considered and rejected:
 - [ ] Every open review check above is answered or resolved
 - [ ] Nothing here would embarrass the catalogue in front of a specialist
 
-[pubmedqa-s1]: https://arxiv.org/pdf/1909.06146v1
-[pubmedqa-s2]: https://arxiv.org/abs/1909.06146
-[pubmedqa-s3]: https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/d6de81643928d653435c431bae19945d41d32520/lm_eval/tasks/pubmedqa/pubmedqa.yaml
-[pubmedqa-s4]: https://arxiv.org/pdf/2604.05081v2
-[pubmedqa-s5]: https://pubmedqa.github.io/
-[pubmedqa-s6]: https://raw.githubusercontent.com/pubmedqa/pubmedqa/master/README.md
+[snomed-ct-entity-linking-s1]: https://physionet.org/content/snomed-ct-entity-challenge/1.2.1/
+[snomed-ct-entity-linking-s2]: https://www.drivendata.org/benchmarks/310/benchmark-snomed-ct/page/983/
+[snomed-ct-entity-linking-s3]: https://www.drivendata.org/competitions/258/competition-snomed-ct/
+[snomed-ct-entity-linking-s4]: https://www.drivendata.org/benchmarks/310/benchmark-snomed-ct/leaderboard/
+[snomed-ct-entity-linking-s5]: https://arxiv.org/pdf/2610.26425v1
+[snomed-ct-entity-linking-s6]: https://www.drivendata.org/benchmarks/310/benchmark-snomed-ct/
+[snomed-ct-entity-linking-s7]: https://raw.githubusercontent.com/drivendataorg/snomed-ct-benchmark-runtime/ab641a3/README.md
+[snomed-ct-entity-linking-s8]: https://www.drivendata.org/benchmarks/310/benchmark-snomed-ct/page/984/
+[snomed-ct-entity-linking-s9]: https://raw.githubusercontent.com/drivendataorg/snomed-ct-benchmark-runtime/ab641a3/LICENSE
+
+### 2.8 SynthRAD (synthrad)
+
+`data/benchmarks/medicine-health/synthrad.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-28 · last verified 2026-11-28
+
+*Synthetic CT from MRI or CBCT for radiotherapy (2023, 2025): image, segmentation and photon and proton dose metrics.*
+
+A Grand Challenge series on generating synthetic CT (sCT) for radiotherapy, run with MICCAI in 2023 and 2025 by a group from the Dutch deep learning in radiotherapy initiative (DLinRT). Task 1 converts an MRI and Task 2 a cone-beam CT into a CT-equivalent image in Hounsfield units, for MRI-only planning and CBCT-based adaptive radiotherapy. SynthRAD2023 used 1,080 brain and pelvis patients from three Dutch university medical centres (540 MRI-CT and 540 CBCT-CT pairs); SynthRAD2025 used 2,362 head-and-neck, thorax and abdomen cases (890 MRI-CT and 1,472 CBCT-CT pairs) from five European centres, split 65/10/25. Training images and target CTs are released; validation and test targets are withheld, and the test phase runs each team's Docker container on the platform's GPU instance, at most twice. Each sCT is scored against the patient's reference CT by MAE, PSNR and SSIM (MS-SSIM in 2025), from 2025 also by Dice and HD95 of automatic segmentations, and in the test phase by photon and proton plans optimised on the CT and recalculated on the sCT (dose error, a DVH metric and the 2%/2 mm gamma pass rate). SynthRAD2023 ranked by normalised means of nine metrics (MeanThenRank); SynthRAD2025 ranks by the average rank over eleven (RankThenMean). Both editions keep post-challenge leaderboards open, the 2023 one to September 2028 and the 2025 one to March 2030.
+
+| Classification | |
+| --- | --- |
+| Primary domain | medicine-health/treatment-planning |
+| Secondary domains | vision/image-restoration-enhancement |
+| Capabilities | generation-fidelity |
+| Evaluation methods | statistical-fit, domain-metric, model-derived-metric, composite, entrant-relative-ranking |
+| Designed for | domain-specialist-model |
+| Evaluation target · execution mode · ground truth | learned-system · automated · held-out-labels |
+| Lifecycle · activity | active · leaderboard-live-no-round |
+| Data access · refresh · contamination risk | private-test-server · periodic-recompetition · low |
+| Reproducibility tier · harness | not-independently-reproducible · official-harness |
+| Maintainer type · submission process | community-collective · containerized-algorithm-submission, held-out-server, publication-gated |
+| Independence flags | single-evaluator-private-test-set |
+| Licences: code · dataset | GPL-3.0 · null |
+| Released | 2023-04-01 |
+| Links | homepage [synthrad2025.grand-challenge.org/](https://synthrad2025.grand-challenge.org/) · repository [github.com/SynthRAD2025](https://github.com/SynthRAD2025) |
+
+**Sources**
+
+| | Source | Type · publisher | URL | Archived copy |
+| --- | --- | --- | --- | --- |
+| S1 | `src-arxiv-2403-08447-v3` | preprint · arXiv | [arxiv.org/pdf/2403.08447v3](https://arxiv.org/pdf/2403.08447v3) | none (not-required) |
+| S2 | `src-arxiv-2605-13555` | preprint · arXiv | [arxiv.org/abs/2605.13555](https://arxiv.org/abs/2605.13555) | none (not-required) |
+| S3 | `src-gc-synthrad2025-metrics` | documentation · Grand Challenge (SynthRAD2025 organisers) | [synthrad2025.grand-challenge.org/metrics-ranking/](https://synthrad2025.grand-challenge.org/metrics-ranking/) | none (withheld) |
+| S4 | `src-gc-synthrad2025-home` | documentation · Grand Challenge (SynthRAD2025 organisers) | [synthrad2025.grand-challenge.org/](https://synthrad2025.grand-challenge.org/) | none (withheld) |
+| S5 | `src-arxiv-2610-40046` | preprint · arXiv | [arxiv.org/abs/2610.40046](https://arxiv.org/abs/2610.40046) | none (not-required) |
+| S6 | `src-gc-synthrad2025-rules` | documentation · Grand Challenge (SynthRAD2025 organisers) | [synthrad2025.grand-challenge.org/rules/](https://synthrad2025.grand-challenge.org/rules/) | none (withheld) |
+| S7 | `src-arxiv-2502-17609` | preprint · arXiv | [arxiv.org/abs/2502.17609](https://arxiv.org/abs/2502.17609) | none (not-required) |
+| S8 | `src-github-synthrad2025-metrics-readme` | repository · GitHub | [raw.githubusercontent.com/SynthRAD2025/metrics/0beef65be7eb20f5fa64a5...](https://raw.githubusercontent.com/SynthRAD2025/metrics/0beef65be7eb20f5fa64a5980f6050d5d9d4ddf3/README.md) | none (withheld) |
+| S9 | `src-gc-synthrad2023-home` | documentation · Grand Challenge (SynthRAD2023 organisers) | [synthrad2023.grand-challenge.org/](https://synthrad2023.grand-challenge.org/) | none (withheld) |
+| S10 | `src-arxiv-2403-08447` | preprint · arXiv | [arxiv.org/abs/2403.08447](https://arxiv.org/abs/2403.08447) | none (not-required) |
+| S11 | `src-arxiv-2303-16320` | preprint · arXiv | [arxiv.org/abs/2303.16320](https://arxiv.org/abs/2303.16320) | none (not-required) |
+
+**Evidence** (37 quoted fields), by checklist area:
+
+#### synthrad · Identity and id
+
+- `self_description` · [S1][synthrad-s1]
+  > The SynthRAD2023 challenge was organized to compare synthetic CT generation methods using multi-center ground truth data from 1080 patients
+- `released` = 2023-04-01 · [S1][synthrad-s1]
+  > as the training data was released on April 1, 2023
+
+#### synthrad · Domain and capabilities
+
+- `domain` = primary medicine-health/treatment-planning; secondary vision/image-restoration-enhancement · [S1][synthrad-s1]
+  - why: The synthetic CT exists to replace the planning CT in radiotherapy, and most of the ranked metrics are dosimetric (six of nine in 2023, six of eleven in 2025) - photon and proton plans optimised on the reference CT are recalculated on the sCT and their dose distributions compared - so the scored quantity concerns treatment, the medicine-health family's inclusion test. No leaf of the family names producing a medical image (logged with bench tag-gap); treatment-planning is the nearest, for the dose evaluation of treatment plans, although the system produces the planning image rather than the plan. vision/image-restoration-enhancement covers the image-similarity half of the score, a CBCT recovered to CT quality against the reference CT.
+  > Gamma pass rates were calculated to compare the 3D spatial dose distributions from the sCTs with the dose obtained from the CT.
+- `capability` = generation-fidelity · [S3][synthrad-s3]
+  - why: The produced image is scored by its closeness to a reference image, the patient's CT, by voxel error, PSNR and structural similarity, and through the doses computed on it against those on the CT.
+  > Image similarity will be evaluated by mean absolute error (MAE), peak-signal-to-noise ratio (PSNR), and (structural similarity index) SSIM between sCT and deformed CT.
+- `evaluation_method` = statistical-fit, domain-metric, model-derived-metric, composite, entrant-relative-ranking · [S3][synthrad-s3]
+  - why: MAE and PSNR are general fit statistics; SSIM, the dose error, the DVH metric and the gamma pass rate are field measures (domain-metric); the 2025 Dice and HD95 are computed on segmentations drawn by fixed models (TotalSegmentator, nnU-Net), so those numbers are model-derived. The final ranking combines these different methods (composite) and is relative to the pool (2023 normalised each metric between the best and worst team, and 2025 averages per-metric ranks).
+  > The ranking among all 11 metrics will be determined according to the RankThenMean procedure described above.
+- `designed_for_subjects` = domain-specialist-model · [S1][synthrad-s1]
+  - why: Entrants are image-synthesis networks trained for a radiotherapy task on the challenge's data; 2023 required training from scratch on it, and 2025 allowed only public data and weights released before the challenge began.
+  > Only fully automated methods trained from scratch on the provided data could be used; in other words, pre-trained models were not allowed.
+
+Considered and rejected:
+
+- `domain` not `vision/medical-imaging-cv` · [S2][synthrad-s2]
+  - why: The claim is clinical, dose accuracy for MRI-only and CBCT-based radiotherapy, not a vision method tested on medical images; the 2025 report concludes that image quality alone is not a dosimetric surrogate.
+  > confirmed image quality is insufficient as a dosimetric surrogate
+- `domain` not `medicine-health/medical-imaging-segmentation` · [S3][synthrad-s3]
+  - why: SynthRAD2025 scores Dice and HD95 of segmentations, but they are drawn by fixed segmentation models on the sCT and the CT to check geometry; the system draws no mask.
+  > The images will be segmented using deep learning-based image segmentation solutions (TotalSegmentator and nnUnet).
+- `capability` not `distribution-shift-generalization` · [S4][synthrad-s4]
+  - why: Data come from several centres and scanners and the centre is hidden per case, but every centre is in the training and test splits and no held-out centre is scored as a condition of its own.
+  > The center of origin of the data will not be disclosed at a case level.
+
+#### synthrad · Task and evaluation
+
+- `learned_entrant_evidence` = system The deep learning sCT methods of SynthRAD2025's valid submissions, which the challenge report finds clinically relevant · [S2][synthrad-s2]
+  > SynthRAD2025 demonstrates that deep learning yields clinically relevant sCTs, especially for CBCT-to-CT
+- `learned_entrant_evidence` = system EPC-RawDC, a conditional 3D latent diffusion model for CBCT-to-CT synthesis, evaluated on SynthRAD2025 data · [S5][synthrad-s5]
+  > We propose EPC-RawDC, a conditional 3D latent diffusion framework
+- `reproducible_by_third_party` = false · [S1][synthrad-s1]
+  - why: The test inputs and target CTs stay hidden and the scores come from running the entrant's container on the platform; the 2023 test data are to be released only from 2028.
+  > The test data and ground truth CTs were kept hidden.
+- `task` = exists true; input one radiotherapy patient's MRI (Task 1) or CBCT (Task 2) volume with a body mask, from the brain or pelvis (2023) or the head and neck, thorax or abdomen (2025); output A synthetic CT of the same patient in Hounsfield units, produced in the test phase by the team's Docker container on the platform (at most 15 minutes per patient on one 16 GB GPU).; scoring Image similarity (MAE, PSNR, SSIM or MS-SSIM in the body mask), from 2025 geometric consistency (Dice and HD95 of TotalSegmentator or nnU-Net segmentations of sCT and CT), and in the test phase photon and proton dose metrics (dose MAE in the high-dose region, a DVH metric, 2%/2 mm gamma pass rate) of plans optimised on the CT and recalculated on the sCT. 2023 ranked by MeanThenRank over nine normalised metrics, 2025 by RankThenMean over eleven, with methods that do not beat a water-filled baseline on any image metric left unranked.; tests_hidden_from_system true · [S1][synthrad-s1]
+  > The final test phase was a Type-2 challenge in which teams had to upload a Docker image containing their method, which is inferred and evaluated on the Grand Challenge platform.
+- `execution.compute_tier` = provided-allocation · [S6][synthrad-s6]
+  - why: Teams train on their own hardware; the ranked test runs execute each container on a cloud GPU instance the platform supplies, with a 15-minute limit per patient.
+  > Inference should run on a AWS g4dn.2xlarge instance using single GPU with 16 GB RAM, 8 cores CPU and 32 GB RAM.
+- `execution.reproducibility_tier` = not-independently-reproducible · [S1][synthrad-s1]
+  - why: The ranked scores need the withheld test inputs and targets.
+  > The test data and ground truth CTs were kept hidden.
+- `execution.harness` = The SynthRAD2025/metrics package (image\_metrics.py for image similarity and segmentation metrics, dose\_metrics.py for the dose metrics), and SynthRAD2023's evaluation code · [S4][synthrad-s4]
+  > The evaluation code used to rank the challenge is shared at https://github.com/SynthRAD2025.
+- `aggregation_policy` = official-aggregate · [S3][synthrad-s3]
+  - why: The organisers rank by an aggregate over all metrics (MeanThenRank in 2023, RankThenMean in 2025), which is pool-relative, so no single metric is the headline.
+  > This RankThenMean approach is selected for SynthRAD2025, as opposed to MeanThenRank for SynthRAD2023
+
+#### synthrad · Data and licence
+
+- `as_used` = protocol SynthRAD2025's released CBCT-CT pairs as one of two local evaluation cohorts, with CBCT projections simulated from the reference CT, scored by SSIM, PSNR and MAE; nothing is submitted to the challenge and no dose metric is computed.; split SynthRAD2025 Task 2 (CBCT-to-CT) released data · [S5][synthrad-s5]
+  > for SynthRAD2025 the projection data were simulated from the reference CT using a Varian geometry with Poisson photon statistics
+- `data.access` = private-test-server · [S4][synthrad-s4]
+  - why: The test-phase items, inputs as well as targets, are kept by the organisers and scored only by running the entrant's container on the platform.
+  > Input data of the validation and test set will be accessible by the algorithm submitted by the participants, but not directly available to the teams, until the end of the challenge.
+- `data.access_by_phase.after_edition` = SynthRAD2023's test data are to be released on Zenodo from 1 January 2028; SynthRAD2025's validation targets after the results were presented, and its test data when the challenge closes (expected around 2030). · [S6][synthrad-s6]
+  > The test data will be released only when the challenge will be closed (expected \~ 2030, but the date can be subject to change according to funding availability).
+- `data.refresh` = periodic-recompetition · [S2][synthrad-s2]
+  - why: Two editions on the same two tasks, the second with new patients, anatomies and centres and a new test set.
+  > Building on SynthRAD2023, SynthRAD2025 benchmarked sCT methods on 2,362 patients from five European centers across head and neck, thorax, and abdomen.
+- `data.data_provenance` = real-world-instrument · [S1][synthrad-s1]
+  > Data from 1080 patients undergoing radiotherapy treatment were included in the SynthRAD2023 dataset.
+- `data.contamination_evidence` = stance against · [S1][synthrad-s1]
+  > The test data and ground truth CTs were kept hidden.
+- `data.contamination_evidence` = stance supports · [S1][synthrad-s1]
+  > (test, available from 01-01-2028)
+- `data.dataset_licence` = null · [S6][synthrad-s6]
+  > Data from centers A, B, C, and E is provided under a CC-BY(-NC)4.0 internationallicense.
+- `data.size` = count 2362; unit cases (890 MRI-CT and 1,472 CBCT-CT pairs), split 65/10/25 into training, validation and test; subset SynthRAD2025 · [S7][synthrad-s7]
+  > The dataset includes 2362 cases: 890 MRI-CT and 1472 CBCT-CT pairs from head-and-neck, thoracic, and abdominal cancer patients treated at five European university medical centers
+- `data.size` = count 1080; unit patients (540 MRI-CT and 540 CBCT-CT pairs, brain and pelvis); subset SynthRAD2023 · [S1][synthrad-s1]
+  > Data from 1080 patients undergoing radiotherapy treatment were included in the SynthRAD2023 dataset.
+- `data.submission_limit` = max_submissions 2; period_days 15; per team, in SynthRAD2025's post-challenge phase (the test phase allowed two in all, the last counting) · [S6][synthrad-s6]
+  > Post-challenge phase (4.5 years, 2 submissions/15 days) 1/09/2025-15/03/2030
+- `execution.code_licence` = GPL-3.0 · [S8][synthrad-s8]
+  > Distributed under the GNU General Public License v3.0.
+- `subsets` = id synthrad#task1-mri-to-ct; label Task 1, MRI-to-CT for MRI-only and MRI-based adaptive radiotherapy; scored_separately true · [S4][synthrad-s4]
+  > Task 1: MRI-to-sCT generation to facilitate MRI-only and MRI-based adaptive radiotherapy.
+- `subsets` = id synthrad#task1-mri-to-ct; label Task 1, MRI-to-CT for MRI-only and MRI-based adaptive radiotherapy; scored_separately true · [S9][synthrad-s9]
+  > Two tasks are defined: Task 1 MRI-to-sCT generation to facilitate MR-only RT. Task 2 CBCT-to-sCT generation to facilitate IGART.
+- `subsets` = id synthrad#task2-cbct-to-ct; label Task 2, CBCT-to-CT for CBCT-based adaptive radiotherapy; scored_separately true · [S4][synthrad-s4]
+  > Task 2: CBCT-to-sCT generation to facilitate CBCT-based adaptive radiotherapy.
+
+#### synthrad · Governance and independence
+
+- `governance.maintainer` = The SynthRAD organisers, a group from the image synthesis and reconstruction subgroup of the Dutch deep learning in radiotherapy initiative (DLinRT), based at Dutch university medical centres and technical universities · [S1][synthrad-s1]
+  - why: The 2023 report says the organising team came from DLinRT's image synthesis and reconstruction subgroup, with members at five Dutch university medical centres and three Dutch technical universities; each edition keeps its code in its own GitHub organisation account (SynthRAD2023, SynthRAD2025).
+  > expertise subgroup of the Dutch deep learning in radiotherapy initiative www.DLinRT.org.
+- `governance.submission_process` = containerized-algorithm-submission, held-out-server, publication-gated · [S6][synthrad-s6]
+  > As a condition for being ranked and considered as the challenge winner or eligible for any prize, the teams/participants must fulfil the following obligations
+- `governance.independence_flags` = flag single-evaluator-private-test-set · [S1][synthrad-s1]
+  > The test data and ground truth CTs were kept hidden.
+
+#### synthrad · Lifecycle and activity
+
+- `lifecycle` = active · [S5][synthrad-s5]
+  - why: The SynthRAD2025 report appeared in May 2026, and papers in late 2026 report results on its data.
+  > EPC-RawDC achieved an SSIM of 0.97 in both cohorts and improved PSNR over DDPM by 2.66 dB on SynthRAD2025
+- `activity` = leaderboard-live-no-round · [S6][synthrad-s6]
+  - why: The series runs in editions, and each edition's post-challenge leaderboard stays open for new algorithms between them.
+  > Post-challenge phase (4.5 years, 2 submissions/15 days) 1/09/2025-15/03/2030
+
+**Open review checks** (11):
+
+1. (field `domain.primary`) No medicine-health leaf names producing a medical image, by synthesis or reconstruction (tag-gap logged, proposing medicine-health/medical-image-formation). treatment-planning is primary as the nearest leaf because most ranked metrics are plan doses, with vision/image-restoration-enhancement secondary. If the image-similarity half is read as deciding, as for BraTS's inpainting task, the vision leaf would be primary. Confirm. · [S3][synthrad-s3]
+   > For each sCT, the plan will be recalculated without replanning to avoid possible differences due to plan optimization.
+2. (field `versions`) One entry with SynthRAD2023 and SynthRAD2025 as editions (same two tasks, new patients, anatomies, centres and test sets) and the tasks as subsets. The anatomies are reported but not ranked separately, so they are not subsets. DoseRAD2026 (arXiv 2604.12778, a dose-calculation challenge dataset) was seen in a search and not read; confirm it is a separate benchmark rather than a SynthRAD edition.
+3. (field `activity`) activity leaderboard-live-no-round rests on the stated post-challenge windows (2023 to 20 September 2028 by the report, 2025 to 15 March 2030 by the rules; the sweep's API reading gave 2030-03-16); the boards themselves were not read. Re-check in 2028, when the 2023 window closes. · [S1][synthrad-s1]
+   > After the challenge, a post-challenge test phase was opened, and the preliminary and validation phases were reopened to enable continuous evaluation of algorithms until September 20, 2028.
+4. (field `data.contamination_risk`) The 2023 test data are due on Zenodo from 1 January 2028, eight months before the 2023 post-challenge phase closes, so post-challenge scores after that date are on public cases; contamination\_risk should rise then, or the board's results be marked. · [S1][synthrad-s1]
+   > (test, available from 01-01-2028)
+5. (field `data.access`) Sources disagree on SynthRAD2023's validation phase. The home page says containers for validation and test and two submissions a week; the report says the validation phase took locally produced sCTs, two every four days. The test phase, which decides data.access, is a container run in both. · [S1][synthrad-s1]
+   > The validation phase began on June 1, 2023, and was a Type-1 challenge in which participants were required to execute the inference locally and submit the corresponding sCTs.
+6. (field `capability`) generation-fidelity rather than scientific-prediction. Hounsfield units are tissue attenuation, a physical property, and the dose metrics test it physically; but the output is an image matched to an acquired reference, as in restoration benchmarks.
+7. (field `evaluation_method`) model-derived-metric rests on SynthRAD2025's Dice and HD95 being computed on segmentations by TotalSegmentator and a custom nnU-Net; their versions are archived in the organisers' evaluation repository, not read, and are part of the result. · [S3][synthrad-s3]
+   > The images will be segmented using deep learning-based image segmentation solutions (TotalSegmentator and nnUnet).
+8. (field `metrics`) The metrics README says the image metrics are MSE, PSNR and MS-SSIM, where the Metrics & Ranking page and both reports say MAE; the metric record follows the page and the reports. · [S8][synthrad-s8]
+   > Thes metrics include the mean squared error (MSE), peak signal to noise ratio (PSNR), and multiscale structural similarity (MS-SSIM).
+9. (field `governance.maintainer_type`) maintainer\_type community-collective (a DLinRT subgroup across institutions, per-edition organisation accounts) against conference-workshop (a MICCAI challenge) and academic-lab (the metrics README's contacts are at UMC Utrecht, outside the extract).
+10. (field `governance.independence_flags`) maintainer-competes-on-own-benchmark not set. 2023 barred organisers, data providers and contributors; 2025 lets members of the organisers' institutes enter if not organisers, contributors or data providers and without recent co-authorship with them. No source read shows an entrant's affiliation matching an organiser's institute. · [S6][synthrad-s6]
+   > Members of the organizers' institutes may participate in the challenge if not listed among the organizers, contributors, or data providers
+11. (field `data.dataset_licence`) dataset\_licence is null. 2023's data are CC BY-NC with no version given; 2025's are 'CC-BY(-NC) 4.0' for four centres (ambiguous between BY and BY-NC) and a challenge-only limited licence for the fifth, so the SynthRAD2025 Data page (HTTP 403) or the Zenodo records should be read. · [S6][synthrad-s6]
+   > Data from center D is provided with a limited license (Limited Use License Center D) that allows the use of the data solely for the challenge and is only valid as long as the challenge is active.
+
+**Reviewer checklist** for `synthrad`:
+
+- [ ] Identity and id: the name, aliases, id, paper and release date are right, and this is one benchmark, not a family or an edition of another
+- [ ] Domain and capabilities: the primary and secondary subdomains, capabilities, evaluation methods and intended subjects fit, and no rejected term should have been kept
+- [ ] Task and evaluation: the task, scoring, ground truth, entrants and harness read as the sources describe them
+- [ ] Data and licence: access, refresh, provenance, sizes, subsets, contamination and licences match the sources
+- [ ] Governance and independence: maintainer type, submission process, funding and independence flags are right
+- [ ] Lifecycle and activity: lifecycle, activity, versions, editions and history are current
+- [ ] Every open review check above is answered or resolved
+- [ ] Nothing here would embarrass the catalogue in front of a specialist
+
+[synthrad-s1]: https://arxiv.org/pdf/2403.08447v3
+[synthrad-s2]: https://arxiv.org/abs/2605.13555
+[synthrad-s3]: https://synthrad2025.grand-challenge.org/metrics-ranking/
+[synthrad-s4]: https://synthrad2025.grand-challenge.org/
+[synthrad-s5]: https://arxiv.org/abs/2610.40046
+[synthrad-s6]: https://synthrad2025.grand-challenge.org/rules/
+[synthrad-s7]: https://arxiv.org/abs/2502.17609
+[synthrad-s8]: https://raw.githubusercontent.com/SynthRAD2025/metrics/0beef65be7eb20f5fa64a5980f6050d5d9d4ddf3/README.md
+[synthrad-s9]: https://synthrad2023.grand-challenge.org/
+[synthrad-s10]: https://arxiv.org/abs/2403.08447
+[synthrad-s11]: https://arxiv.org/abs/2303.16320
 
 ### 2.9 HealthBench (healthbench)
 
@@ -2146,23 +2240,23 @@ Considered and rejected:
 
 (03 §12.2, ask 3.) The row is this family crossed with the 13 capability groups of `taxonomy/capability_groups.yaml` (the coarse grid, the only one a gap claim may come from: 12-analytics-and-trends.md §5.1). A cell holds a benchmark when an entry in this family, by its primary domain or only by a secondary one, carries a capability term of that group (02-taxonomy.md §11 rule 1: presence at any weight); the two are counted apart.
 
-11 of 13 cells hold a benchmark (84.6%), 0 are declared not applicable, 2 are empty. Gap claims in this row: refused (insufficient curation confidence to assert a gap: no reviewer has signed off on medicine-health (reviewer\_signoff: none)).
+12 of 13 cells hold a benchmark (92.3%), 0 are declared not applicable, 1 are empty. Gap claims in this row: refused (insufficient curation confidence to assert a gap: no reviewer has signed off on medicine-health (reviewer\_signoff: none)).
 
 | Capability group | State | Entries (primary / secondary) | Member terms (primary entries carrying each) |
 | --- | --- | --- | --- |
-| Knowledge & memory<br>`knowledge-and-memory` | has-benchmarks | 8 / 0 | knowledge-recall 1, factual-precision 3, memory-retention 1, context-integration 5 |
+| Knowledge & memory<br>`knowledge-and-memory` | has-benchmarks | 12 / 0 | knowledge-recall 2, factual-precision 4, memory-retention 1, context-integration 8 |
 | Formal & quantitative<br>`formal-quantitative-reasoning` | has-benchmarks | 2 / 0 | deductive-reasoning 0, quantitative-reasoning 2, constraint-satisfaction 0 |
 | Abstraction & analogy<br>`abstraction-and-analogy` | not-yet-surveyed | 0 / 0 | abstraction 0, inductive-reasoning 0, analogical-reasoning 0, compositional-generalization 0 |
 | Causal & experimental<br>`causal-and-experimental-inference` | has-benchmarks | 2 / 0 | abductive-reasoning 2, causal-reasoning 0, hypothesis-generation 0, experimental-design 0, scientific-prediction 0 |
-| Signal, space & time<br>`perception-space-time` | has-benchmarks | 16 / 1 | perception 14, grounding 0, spatial-reasoning 0, temporal-reasoning 2 |
+| Signal, space & time<br>`perception-space-time` | has-benchmarks | 25 / 1 | perception 23, grounding 1, spatial-reasoning 0, temporal-reasoning 2 |
 | Planning & search<br>`planning-and-search` | has-benchmarks | 1 / 0 | planning 0, search-exploration 1, optimization 0 |
 | Action & execution<br>`action-and-execution` | has-benchmarks | 2 / 0 | sensorimotor-control 0, tool-use 2, long-horizon-execution 0 |
-| Controlled generation<br>`controlled-generation` | has-benchmarks | 4 / 0 | generation-fidelity 3, creativity-novelty 0, instruction-following 1 |
+| Controlled generation<br>`controlled-generation` | has-benchmarks | 7 / 0 | generation-fidelity 6, creativity-novelty 0, instruction-following 1 |
 | Conduct & cooperation<br>`conduct-and-cooperation` | has-benchmarks | 3 / 0 | collaboration 1, communication 0, honesty 1, harm-avoidance 1 |
-| Learning & transfer<br>`learning-and-transfer` | has-benchmarks | 1 / 0 | sample-efficiency 1, continual-learning 0, transfer-learning 0 |
-| Shift & robustness<br>`robustness-and-stability` | has-benchmarks | 8 / 0 | distribution-shift-generalization 6, adversarial-robustness 1, reliability-consistency 1 |
+| Learning & transfer<br>`learning-and-transfer` | has-benchmarks | 2 / 0 | sample-efficiency 2, continual-learning 0, transfer-learning 0 |
+| Shift & robustness<br>`robustness-and-stability` | has-benchmarks | 11 / 0 | distribution-shift-generalization 9, adversarial-robustness 1, reliability-consistency 1 |
 | Uncertainty handling<br>`uncertainty-and-self-monitoring` | has-benchmarks | 1 / 0 | calibration-uncertainty 1, probabilistic-forecasting 0, self-correction 0 |
-| Autonomy & oversight<br>`autonomy-and-oversight` | not-yet-surveyed | 0 / 0 | autonomy 0, self-improvement 0, situational-awareness 0 |
+| Autonomy & oversight<br>`autonomy-and-oversight` | has-benchmarks | 0 / 1 | autonomy 0, self-improvement 0, situational-awareness 0 |
 
 An empty cell means one of three things (12-analytics-and-trends.md §5.4): nobody measures it, the taxonomy cuts this field badly there, or we have not found the work yet. Only the first may ever be published as a gap, and only after a reviewer has confirmed it.
 
@@ -2170,5 +2264,3 @@ The empty cells, for your answer:
 
 - **Abstraction & analogy** (`abstraction-and-analogy`, not-yet-surveyed): [ ] genuinely empty · [ ] the work exists (please name it) · [ ] the cell is cut badly for this field
   - why we think the question applies here: Clinical reasoning by analogy to prior cases, and generalisation to conditions not seen in training, are coherent in this family.
-- **Autonomy & oversight** (`autonomy-and-oversight`, not-yet-surveyed): [ ] genuinely empty · [ ] the work exists (please name it) · [ ] the cell is cut badly for this field
-  - why we think the question applies here: Clinical agents that run a consultation or a workflow without intervention make autonomy a coherent question.

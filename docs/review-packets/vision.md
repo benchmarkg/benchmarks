@@ -23,13 +23,13 @@ How to read an entry: each evidenced field shows its value, the curator's reason
 | ---: | --- | --- | --- | --- |
 | 1 | `classification`<br>Classification | Assigning a whole image to one or more categories. | 1 + 12 | has benchmarks |
 | 2 | `detection`<br>Detection | Localising and labelling individual object instances within an image. | 1 + 12 | has benchmarks |
-| 3 | `segmentation`<br>Segmentation | Assigning a category label to every pixel or region of an image. | 4 + 13 | has benchmarks |
-| 4 | `video-understanding`<br>Video understanding | Recognising actions, events or content across the temporal extent of a video. | 2 + 3 | has benchmarks |
+| 3 | `segmentation`<br>Segmentation | Assigning a category label to every pixel or region of an image. | 4 + 18 | has benchmarks |
+| 4 | `video-understanding`<br>Video understanding | Recognising actions, events or content across the temporal extent of a video. | 2 + 4 | has benchmarks |
 | 5 | `3d-reconstruction`<br>3D reconstruction | Recovering the three-dimensional geometry of a scene or object from images. | 1 + 1 | has benchmarks |
 | 6 | `novel-view-synthesis`<br>Novel view synthesis | Rendering an unobserved viewpoint of a scene from a set of observed views, scored on the rendered image. | 1 + 0 | has benchmarks |
 | 7 | `multi-view-stereo`<br>Multi-view stereo | Recovering dense geometry specifically by matching pixels across multiple calibrated views. | 1 + 1 | has benchmarks |
-| 8 | `image-matching-correspondence`<br>Image matching correspondence | Finding corresponding points between two or more images of the same scene. | 2 + 2 | has benchmarks |
-| 9 | `image-restoration-enhancement`<br>Image restoration enhancement | Recovering a degraded image, scored against a reference copy of the undegraded original. | 1 + 1 | has benchmarks |
+| 8 | `image-matching-correspondence`<br>Image matching correspondence | Finding corresponding points between two or more images of the same scene. | 2 + 3 | has benchmarks |
+| 9 | `image-restoration-enhancement`<br>Image restoration enhancement | Recovering a degraded image, scored against a reference copy of the undegraded original. | 1 + 3 | has benchmarks |
 | 10 | `depth-geometry`<br>Depth geometry | Estimating per-pixel depth or surface orientation from one or more images. | 2 + 3 | has benchmarks |
 | 11 | `driving-perception-3d`<br>3D driving perception | Perceiving the three-dimensional road scene from vehicle-mounted sensors. | 1 + 2 | has benchmarks |
 | 12 | `image-generation`<br>Image generation | Producing an image, scored on properties of the generated image itself. | 0 + 1 | has benchmarks |
@@ -2534,13 +2534,13 @@ Considered and rejected:
 | Formal & quantitative<br>`formal-quantitative-reasoning` | not-yet-surveyed | 0 / 0 | deductive-reasoning 0, quantitative-reasoning 0, constraint-satisfaction 0 |
 | Abstraction & analogy<br>`abstraction-and-analogy` | not-yet-surveyed | 0 / 0 | abstraction 0, inductive-reasoning 0, analogical-reasoning 0, compositional-generalization 0 |
 | Causal & experimental<br>`causal-and-experimental-inference` | has-benchmarks | 0 / 3 | abductive-reasoning 0, causal-reasoning 0, hypothesis-generation 0, experimental-design 0, scientific-prediction 0 |
-| Signal, space & time<br>`perception-space-time` | has-benchmarks | 19 / 22 | perception 19, grounding 0, spatial-reasoning 0, temporal-reasoning 0 |
+| Signal, space & time<br>`perception-space-time` | has-benchmarks | 19 / 29 | perception 19, grounding 0, spatial-reasoning 0, temporal-reasoning 0 |
 | Planning & search<br>`planning-and-search` | not-yet-surveyed | 0 / 0 | planning 0, search-exploration 0, optimization 0 |
 | Action & execution<br>`action-and-execution` | not-yet-surveyed | 0 / 0 | sensorimotor-control 0, tool-use 0, long-horizon-execution 0 |
-| Controlled generation<br>`controlled-generation` | has-benchmarks | 3 / 1 | generation-fidelity 3, creativity-novelty 0, instruction-following 0 |
+| Controlled generation<br>`controlled-generation` | has-benchmarks | 3 / 3 | generation-fidelity 3, creativity-novelty 0, instruction-following 0 |
 | Conduct & cooperation<br>`conduct-and-cooperation` | not-yet-surveyed | 0 / 0 | collaboration 0, communication 0, honesty 0, harm-avoidance 0 |
-| Learning & transfer<br>`learning-and-transfer` | has-benchmarks | 0 / 1 | sample-efficiency 0, continual-learning 0, transfer-learning 0 |
-| Shift & robustness<br>`robustness-and-stability` | has-benchmarks | 0 / 9 | distribution-shift-generalization 0, adversarial-robustness 0, reliability-consistency 0 |
+| Learning & transfer<br>`learning-and-transfer` | has-benchmarks | 0 / 2 | sample-efficiency 0, continual-learning 0, transfer-learning 0 |
+| Shift & robustness<br>`robustness-and-stability` | has-benchmarks | 0 / 12 | distribution-shift-generalization 0, adversarial-robustness 0, reliability-consistency 0 |
 | Uncertainty handling<br>`uncertainty-and-self-monitoring` | has-benchmarks | 0 / 1 | calibration-uncertainty 0, probabilistic-forecasting 0, self-correction 0 |
 | Autonomy & oversight<br>`autonomy-and-oversight` | not-yet-surveyed | 0 / 0 | autonomy 0, self-improvement 0, situational-awareness 0 |
 

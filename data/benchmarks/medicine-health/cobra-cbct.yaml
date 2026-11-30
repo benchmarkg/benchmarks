@@ -1,0 +1,524 @@
+# data/benchmarks/medicine-health/cobra-cbct.yaml
+#
+# P1-S12 sweep follow-up: a new entry from the 2026-11-16 medicine-health sweep's new-candidate finding.
+# Filled from COBRA2026's pages on cobra2026.grand-challenge.org (home, Metrics & Ranking, Timeline & Rules), scripts
+# and styles stripped; the COBRA2026 dataset paper, read as the text of its arXiv v1 PDF (2607.20037) with the cited
+# sentences alone as the extract, and its abstract page; and the README of the cobra-challenge-2026/evaluation
+# repository at its head commit 98014af. The Dataset page answered HTTP 403 (curation.unreachable); the Organizers
+# page, Grand Challenge's API (robots.txt disallows /api/) and the empty preliminary-test and test boards were not
+# read. Drafted before any submission phase opens, as an announced challenge (lifecycle proposed, activity
+# round-scheduled): the task, data and metrics are defined, and no entrant has been scored. Every quote below is
+# checked by the quote-substring validator against those Sources' committed extracts.
+
+id: cobra-cbct
+name: COBRA
+aliases:
+  - COBRA2026
+  - Cobra2026
+  - Cone-Beam CT Reconstruction for Radiation Therapy
+tagline: CBCT reconstruction from raw radiotherapy projections, scored on HU accuracy, CBCT
+  consistency and feature similarity.
+description: >
+  A Grand Challenge on reconstructing cone-beam CT (CBCT) from raw projections for radiotherapy, introduced
+  at MIDL 2026 with its final event at MIDL 2027. Each case is the raw projection stack of one pelvic
+  CBCT acquired during routine radiotherapy at one of six European centres on Elekta or Varian linacs,
+  with its acquisition geometry, and a matching stack simulated from the deformably registered planning
+  CT with modelled scatter, noise and breathing motion. A fully automatic method reconstructs a volume
+  from each, aiming at planning-CT quality so that the daily CBCT could be used to re-plan treatment.
+  The dataset holds 867 patients (692 training, 52 validation and 123 test cases) under CC BY-NC 4.0.
+  Reconstructions are scored in three groups: intensity accuracy (MAE and PSNR against the deformed planning
+  CT), geometric consistency (LC2 and NMI against an FDK reconstruction of the same projections) and,
+  in the test phase, perceptual similarity (cosine similarity of features from two frozen medical foundation
+  models). Submissions are ranked by RankThenMean over the metrics, averaged within and then across the
+  groups. Validation (type 1, uploaded reconstructions) opens on 1 December 2026; the test phase (Docker
+  containers on the platform, at most two) runs from 29 January to 15 February 2027, and a post-challenge
+  phase to March 2032.
+self_description:
+  source: src-gc-cobra2026-home
+  quote: COBRA is the first large-scale CBCT reconstruction benchmark to combine authentic clinical
+    projection data with controlled synthetic evaluation.
+external_ids:
+  arxiv: '2607.20037'
+paper:
+  title: 'COBRA2026: a large-scale multicenter pelvic cone-beam computed tomography projection dataset'
+  arxiv: '2607.20037'
+  version_read: v1
+  source: src-arxiv-2607-20037-v1
+released: 2026-07-13
+released_note: The challenge site, registration and the training cases opened on this date, after
+  the challenge's introduction at MIDL 2026; the dataset paper followed on 22 July 2026.
+released_source: src-gc-cobra2026-timetablerules
+released_quote: Training phase (no submission limit) 13 Jul 2026 – 15 Feb 2027
+release_venue: MIDL 2026 (introduced); final event at MIDL 2027
+
+# --- Taxonomy --------------------------------------------------------------------------------
+
+domain:
+  primary: medicine-health/treatment-planning
+  secondary:
+    - vision/image-restoration-enhancement
+domain_basis:
+  reason: The challenge's claim is clinical, an in-room CBCT good enough to plan radiotherapy on,
+    and its intensity group scores the Hounsfield-unit accuracy that dose calculation reads, which
+    the medicine-health family's exclusion test makes decisive over the metric. No leaf of the
+    family names reconstructing a medical image (logged with bench tag-gap); treatment-planning is
+    the nearest, for the planning use the reconstruction is judged by, although no plan or dose is
+    scored. vision/image-restoration-enhancement covers the operation, recovering a degraded
+    acquisition scored against a reference image.
+  source: src-gc-cobra2026-home
+  quote: Can you turn a noisy, scatter-corrupted cone-beam scan into an image good enough to plan a
+    radiation treatment on?
+domain_considered_and_rejected:
+  - term: vision/medical-imaging-cv
+    reason: Reconstruction is a long-standing imaging problem, but the challenge claims a clinical
+      use (daily re-planning in adaptive radiotherapy) on clinical multi-vendor data, not a vision
+      method tested on medical images.
+    source: src-gc-cobra2026-home
+    quote: We provide raw cone-beam projections acquired during routine radiotherapy at six clinical
+      centers, on both Elekta and Varian systems
+  - term: vision/3d-reconstruction
+    reason: The output is a volume, but the vocabulary's term scores recovered scene geometry from
+      images; here intensities in Hounsfield units are reconstructed from X-ray projections and
+      scored against a reference image.
+
+capability:
+  - perception
+  - generation-fidelity
+capability_basis:
+  perception:
+    reason: The input is raw X-ray projections with their geometry, and the score measures the
+      anatomy and attenuation recovered from them.
+    source: src-gc-cobra2026-home
+    quote: There is no pixel-perfect reference image for a real clinical scan, even in principle.
+  generation-fidelity:
+    reason: The reconstructed volume is scored by its closeness to reference images, the deformed
+      planning CT (voxel error, PSNR, learned-feature similarity) and the FDK reconstruction (LC2,
+      NMI).
+    source: src-gc-cobra2026-evaluation
+    quote: COBRA evaluates reconstructions using three complementary groups of metrics rather than
+      relying on a single measure.
+capability_considered_and_rejected:
+  - term: distribution-shift-generalization
+    reason: Real and simulated projections, two vendors and six centres are all in the training
+      data; no held-out centre or vendor is scored as a condition of its own in the sources read.
+  - term: scientific-prediction
+    reason: Hounsfield units encode attenuation, a physical property, but the output is an image
+      matched to reference images, which the vocabulary keeps in generation-fidelity.
+
+evaluation_method:
+  - statistical-fit
+  - model-derived-metric
+  - composite
+  - entrant-relative-ranking
+evaluation_method_basis:
+  reason: MAE and PSNR are general error statistics, and LC2 and NMI general correlation and
+    information statistics; the two perceptual scores are computed by fixed pretrained networks
+    (anatomix, FlexiCT-3D), so they are model-derived. The ranking averages ranks over the three
+    groups of different methods (composite), and ranks move with the pool.
+  source: src-github-cobra-evaluation-readme
+  quote: Average the three group ranks to obtain the final score.
+designed_for_subjects:
+  - domain-specialist-model
+  - classical-algorithm
+designed_for_subjects_basis:
+  reason: The dataset is built for conventional (analytical and iterative) and learning-based
+    reconstruction, and the challenge provides an FDK baseline; learned entrants must be trained for
+    this radiotherapy imaging task on the challenge's or public data.
+  source: src-arxiv-2607-20037
+  quote: created for the development and evaluation of conventional and learning-based
+    reconstruction and image-correction methods
+
+lifecycle: proposed
+lifecycle_basis:
+  reason: Announced, with its data and metrics released, but no result has been produced; the first
+    submission phases open on 1 December 2026.
+  source: src-gc-cobra2026-timetablerules
+  quote: Validation phase (up to 3 submissions/week) 01 Dec 2026 – 15 Feb 2027
+activity: round-scheduled
+activity_note: On 2026-11-28 only the training phase is open (data and registration, no
+  submissions). Validation (up to three a week) and the preliminary test (five in all) open on 1
+  December 2026; the test phase, with Docker containers, runs from 29 January to 15 February 2027
+  (the sweep's listing record gave 15 January); results are due on 22 March 2027 and a
+  post-challenge phase runs from 1 April 2027 to 1 March 2032.
+activity_basis:
+  reason: The first round is announced with dates and has not opened.
+  source: src-gc-cobra2026-timetablerules
+  quote: Test phase (dockerized algorithms, max 2 submissions) 29 Jan 2027 – 15 Feb 2027
+
+# --- Admissibility (04 S5; 00 S6 A5) ---------------------------------------------------------
+
+learned_entrant_evidence:
+  - system: None scored yet. The dataset paper presents COBRA2026 as a deep learning challenge, so
+      learned reconstruction methods are its intended entrants (15 S A3's case of a benchmark whose
+      point is learned entrants); no leaderboard row or participant paper exists before the
+      validation phase
+    source: src-arxiv-2607-20037-v1
+    observed_on: 2026-11-28
+    quote: will form the basis of the COBRA2026 deep learning challenge, which aims to stimulate the
+      development and systematic evaluation of methods for high-quality CBCT reconstruction
+    note: Replace with a scored learned entrant once the validation or test boards have rows
+      (review_checks).
+evaluation_target: learned-system
+execution_mode: automated
+ground_truth_source: held-out-labels
+ground_truth_source_note: For real projections, the planning CT deformed onto the CBCT anatomy and
+  the FDK reconstruction of the same projections, both held by the organisers for the test cases;
+  for simulated projections the deformed planning CT they were simulated from is an exact reference.
+reproducible_by_third_party: false
+reproducible_by_third_party_basis:
+  reason: The test phase runs each team's container on test data the teams never see.
+  source: src-gc-cobra2026-timetablerules
+  quote: During the test phase, teams submit their dockerized reconstruction algorithms to the
+    challenge website without access to the test data.
+
+task:
+  exists: true
+  input:
+    - the raw CBCT projection stack of one pelvic radiotherapy acquisition (Elekta or Varian), with
+      its acquisition geometry and imaging parameters
+    - the same case's projections simulated from the deformed planning CT
+  output: Two reconstructed CBCT volumes per case, one from the real and one from the simulated
+    projections, each of the reference volume's shape; in the test phase produced by the team's
+    Docker container on the platform, at most 20 minutes per case.
+  scoring: Intensity accuracy (MAE in HU and PSNR against the deformed planning CT), geometric
+    consistency (LC2 and NMI against the FDK reconstruction) and, in the test phase, perceptual
+    similarity (CS_Anatomix and CS_FlexiCT), all within the field-of-view mask and averaged over
+    cases; RankThenMean ranks each metric's mean, averages within each group and then across groups,
+    with the synthetic-data rank breaking ties.
+  tests_hidden_from_system: true
+  source: src-github-cobra-evaluation-readme
+  quote: 'For every case, participants submit **two** reconstructed CBCT volumes: one reconstructed from
+    the **real** projections and one reconstructed from the **simulated** projections of that case.'
+
+# --- Data ------------------------------------------------------------------------------------
+
+data:
+  access: private-test-server
+  access_note: The training cases (projections, geometry, clinical and FDK reconstructions, planning
+    CTs) are released under CC BY-NC 4.0 and indexed on Zenodo. The validation phase is type 1, so
+    its projections are released and reconstructions uploaded; the test cases are processed only by
+    submitted containers on the platform. The Dataset page, which gives the download terms, answered
+    HTTP 403.
+  access_basis:
+    reason: The test inputs and references stay with the organisers and are reached only by the
+      entrants' containers.
+    source: src-gc-cobra2026-timetablerules
+    quote: During the test phase, teams submit their dockerized reconstruction algorithms to the
+      challenge website without access to the test data.
+  refresh: null
+  refresh_note: One edition so far; the year in its name suggests a series, but no later edition is
+    announced, so neither static nor periodic-recompetition is recorded.
+  data_provenance:
+    - real-world-instrument
+    - simulation-generated
+  data_provenance_note: Clinical CBCT projections and planning CTs from routine pelvic radiotherapy
+    at six centres, and physics-simulated projections (forward projection with modelled scatter,
+    noise and breathing motion) from each deformed planning CT, one simulated case per patient.
+  data_provenance_source: src-gc-cobra2026-home
+  data_provenance_quote: Physics-simulated projections from planning CTs
+  contamination_risk: low
+  contamination_risk_note: The test cases have not been released and the data are new in 2026; no
+    source read says when the test projections and references will be published.
+  contamination_evidence:
+    - source: src-gc-cobra2026-timetablerules
+      stance: against
+      quote: During the test phase, teams submit their dockerized reconstruction algorithms to the
+        challenge website without access to the test data.
+  ceiling_anchor_type: none-known
+  ceiling_anchor_type_note: The headline is a pool-relative rank aggregate; on real cases the
+    references are imperfect (a registered planning CT from another day, an FDK reconstruction with
+    artifacts), so even a perfect reconstruction cannot reach the metrics' bounds, and no source
+    sets an achievable ceiling.
+  dataset_licence: CC-BY-NC-4.0
+  dataset_licence_source: src-arxiv-2607-20037
+  dataset_licence_quote: The dataset is released under the CC BY-NC 4.0 license, indexed on Zenodo
+    (doi:https://doi.org/10.5281/zenodo.21322350)
+  size:
+    - count: 867
+      unit: pelvic radiotherapy patients (692 training, 52 validation, 123 test), each with real and
+        simulated projections
+      subset: COBRA2026
+      source: src-arxiv-2607-20037
+      quote: The approximately 950 GB dataset is divided into training, validation, and test sets
+        containing 692, 52, and 123 cases, respectively.
+  submission_limit:
+    max_submissions: 3
+    period_days: 7
+    per: team, in the validation phase (1 December 2026 to 15 February 2027)
+    source: src-gc-cobra2026-timetablerules
+  submission_limit_note: The preliminary test phase allows five submissions in all, the test phase
+    two (the last counting), and the post-challenge phase two per 60 days.
+  submission_limit_source: src-gc-cobra2026-timetablerules
+  submission_limit_quote: Validation phase (up to 3 submissions/week) 01 Dec 2026 – 15 Feb 2027
+
+# --- Governance ------------------------------------------------------------------------------
+
+governance:
+  maintainer: The COBRA organisers, a multi-centre European team whose dataset paper's affiliations
+    include university hospitals and universities in Switzerland, Germany, France, the Netherlands,
+    Austria and Sweden, with the evaluation code's contacts at the Medical University of Vienna
+  maintainer_basis:
+    reason: The dataset paper lists radiation-oncology departments and imaging groups across six
+      countries, among them Vienna and LMU Munich; the challenge's code sits in the
+      cobra-challenge-2026 organisation account.
+    source: src-arxiv-2607-20037-v1
+    quote: Department of Radiation Oncology, Medical University of Vienna, Vienna, Austria
+  maintainer_type: community-collective
+  maintainer_type_note: A multi-institution group with no stated legal form, holding its code in a
+    shared organisation account. conference-workshop (a MIDL challenge) and academic-lab (the Vienna
+    contacts) were considered.
+  submission_process:
+    - containerized-algorithm-submission
+    - held-out-server
+    - publication-gated
+  submission_process_note: The ranked test phase runs each team's Docker container on the platform;
+    the validation phase scores uploaded reconstructions against references the teams do not hold.
+    Being ranked requires an LNCS method paper and a form, and the top three must share code,
+    weights or a Docker image.
+  submission_process_source: src-gc-cobra2026-timetablerules
+  submission_process_quote: As a condition for being ranked and considered as a challenge winner or
+    eligible for any prize, the teams/participants must fulfil the following obligations
+  independence_flags:
+    - flag: single-evaluator-private-test-set
+      source: src-gc-cobra2026-timetablerules
+      quote: During the test phase, teams submit their dockerized reconstruction algorithms to the
+        challenge website without access to the test data.
+  independence_flags_note: The organisers hold the test data and run every ranked evaluation.
+    Members of the organisers' institutes may enter but are neither eligible for awards nor listed
+    on the leaderboard. Cash prizes depend on funding and no sponsor is named; the two scanner
+    vendors whose systems acquired the data are not named as sponsors in the sources read.
+  independence_assessed: true
+
+# --- Execution -------------------------------------------------------------------------------
+
+execution:
+  compute_tier: provided-allocation
+  compute_tier_basis:
+    reason: Teams train on their own hardware; the ranked test runs execute each container on a
+      cloud instance the platform supplies, with a 20-minute limit per case.
+    source: src-gc-cobra2026-timetablerules
+    quote: Inference should run on an AWS g4dn.2xlarge instance using a single GPU with 16 GB VRAM,
+      8 CPU cores, and 32 GB RAM.
+  reproducibility_tier: not-independently-reproducible
+  reproducibility_tier_basis:
+    reason: The ranked scores need test data that only the organisers hold.
+    source: src-gc-cobra2026-timetablerules
+    quote: During the test phase, teams submit their dockerized reconstruction algorithms to the
+      challenge website without access to the test data.
+  reproducibility_blockers:
+    - private-test-set
+  harness_availability: official-harness
+  harness: The cobra-challenge-2026/evaluation container (MAE, PSNR, NMI, LC2, CS_Anatomix,
+    CS_FlexiCT per case and their means)
+  harness_note: Read, not run. The perceptual metrics need the two models' weights, downloaded
+    separately (the FlexiCT-3D checkpoints are CC BY-NC-ND 4.0 by the README), and precomputed
+    reference embeddings shipped with the ground truth; the RankThenMean step is applied outside the
+    container.
+  harness_source: src-gc-cobra2026-evaluation
+  harness_quote: 'The evaluation pipeline, including all the metrics mentioned below, is now available
+    on GitHub: https://github.com/cobra-challenge-2026/evaluation'
+  code_licence: Apache-2.0
+  code_licence_note: The README and GitHub's licence metadata; its NOTICE keeps parts under the
+    DINOv3 licence and the model weights under their own terms.
+  code_licence_source: src-github-cobra-evaluation-readme
+  code_licence_quote: Distributed under the Apache License 2.0.
+  runnable_via:
+    - custom
+  maintainer_rerun_policy: unstated
+
+comparability:
+  # Beyond the fallback profile: which subset (real or simulated projections) and phase (validation scores omit
+  # the perceptual group; post-challenge scores are not the round's), and what the entrant was trained on (public
+  # data and weights released before 13 July 2026 allowed; private CBCT data forbidden).
+  material_extra:
+    - subset_used
+    - training_data_policy
+
+aggregation_policy: official-aggregate
+aggregation_policy_basis:
+  reason: The organisers rank by RankThenMean over the metrics, averaged within and across the three
+    groups; it is pool-relative, so no metric is the headline.
+  source: src-github-cobra-evaluation-readme
+  quote: Submissions are ranked with the **RankThenMean** procedure
+
+liveness:
+  repo_last_commit: 2026-11-27
+  last_checked: 2026-11-28
+
+homepage: https://cobra2026.grand-challenge.org/
+repository: https://github.com/cobra-challenge-2026
+dataset_url: https://doi.org/10.5281/zenodo.21322350
+dataset_url_note: The Zenodo DOI from the dataset paper's abstract; the record was not opened.
+leaderboard_url: null
+leaderboard_url_note: The site lists preliminary-test and test boards, which have no rows before the
+  phases open; they were not read.
+
+versions:
+  - version: '2026'
+    label: COBRA2026 (final event at MIDL 2027)
+    version_kind: edition
+    released: 2026-07-13
+    items: 867
+    changes: The first edition. Pelvic CBCT projections from six centres on Elekta and Varian
+      systems, each with a simulated twin; three metric groups (intensity, geometric consistency,
+      perceptual) and RankThenMean; validation from 1 December 2026, test from 29 January to 15
+      February 2027.
+    breaking: true
+    frozen: true
+    sources:
+      - src-gc-cobra2026-timetablerules
+      - src-gc-cobra2026-home
+      - src-arxiv-2607-20037
+      - src-arxiv-2607-20037-v1
+
+subsets:
+  - id: cobra-cbct#real-projections
+    label: Reconstruction from clinical (real) CBCT projections
+    scored_separately: true
+    evidence:
+      - source: src-github-cobra-evaluation-readme
+        quote: Every prediction (real and simulated) is scored separately.
+      - source: src-gc-cobra2026-home
+        quote: We provide raw cone-beam projections acquired during routine radiotherapy at six
+          clinical centers, on both Elekta and Varian systems
+    notes: Scored against the deformed planning CT and the FDK reconstruction; no exact reference
+      exists. The official rank pools real and simulated cases.
+  - id: cobra-cbct#simulated-projections
+    label: Reconstruction from projections simulated from the planning CT
+    scored_separately: true
+    evidence:
+      - source: src-github-cobra-evaluation-readme
+        quote: If two submissions share the same final score, the team with the superior rank on the
+          synthetic data subset ranks higher
+      - source: src-gc-cobra2026-evaluation
+        quote: Synthetic data on the other hand, provides an exact ground truth, but does not fully
+          represent the artifacts and image characteristics of clinical CBCT scans.
+    notes: An exact reference; its rank breaks ties in the official ranking.
+
+metrics:
+  - cobra-mae
+  - cobra-psnr
+  - cobra-lc2
+  - cobra-nmi
+  - cobra-cs-anatomix
+  - cobra-cs-flexict
+metrics_note: The six per-case metrics the evaluation container writes, two per group; no metric is
+  the headline, because the ranking averages ranks over all of them by group.
+
+tags:
+  - cbct
+  - image-reconstruction
+  - radiotherapy
+  - adaptive-radiotherapy
+  - ct
+  - challenge
+  - midl
+
+# --- Curation --------------------------------------------------------------------------------
+
+curation:
+  added_by: agent (P1-S12 sweep follow-up)
+  added_on: 2026-11-28
+  last_verified: 2026-11-28
+  verification_status: ai-drafted-unverified
+  sources:
+    - src-gc-cobra2026-home
+    - src-gc-cobra2026-evaluation
+    - src-gc-cobra2026-timetablerules
+    - src-arxiv-2607-20037-v1
+    - src-arxiv-2607-20037
+    - src-github-cobra-evaluation-readme
+  sources_note: >
+    The dataset paper's v1 PDF and abstract page (DOIs, not archived) with the cited sentences alone as
+    extracts, clear of the author block, the corresponding author's e-mail address and the submitter line.
+    The three challenge pages are withheld from archiving because their 'Email organizers' link is an
+    organiser's personal e-mail address (the Metrics & Ranking page also links two personal GitHub accounts);
+    their text names no person. The evaluation README is withheld for its contacts' names and e-mail addresses.
+    robots.txt for cobra2026.grand-challenge.org disallows /api/ and account paths and names no AI agent.
+  confidence: medium
+  review_checks:
+    - check: The id is cobra-cbct, not the bare cobra the sweep proposed. The challenge calls itself
+        COBRA, an acronym other benchmarks also use, and its edition name COBRA2026 carries the
+        year; cobra-cbct names the family without the year and keeps the acronym distinct.
+        Allocation is the lead's (04 S3).
+      field: id
+    - check: No medicine-health leaf names reconstructing a medical image (tag-gap logged with
+        SynthRAD's, proposing medicine-health/medical-image-formation). treatment-planning is
+        primary by the clinical claim, but no plan or dose is scored, only image fidelity;
+        vision/image-restoration-enhancement is the alternative primary if the scored quantity is
+        read as deciding. Confirm.
+      field: domain.primary
+      source: src-gc-cobra2026-home
+      quote: Can you turn a noisy, scatter-corrupted cone-beam scan into an image good enough to
+        plan a radiation treatment on?
+    - check: Live-competition state on 2026-11-28. Re-check on 1 December 2026, when validation and
+        the preliminary test open (activity accepting-submissions), after the test phase opens on 29
+        January 2027 (the sweep's listing record gave 15 January; the site's timeline is used), and
+        after results on 22 March 2027, when lifecycle should become active.
+      field: activity
+      source: src-gc-cobra2026-timetablerules
+      quote: Announcement of results and invitation to present 22 Mar 2027
+    - check: learned_entrant_evidence records the intended entrants (a 'deep learning challenge'),
+        not a scored system, under 15 S A3's case of benchmarks whose point is learned entrants.
+        Replace it with a validation or test board row, or a participant paper, once one exists; if
+        a scored entrant is required for admission, hold the entry until then.
+      field: learned_entrant_evidence
+      source: src-arxiv-2607-20037-v1
+      quote: will form the basis of the COBRA2026 deep learning challenge, which aims to stimulate
+        the development and systematic evaluation of methods for high-quality CBCT reconstruction
+    - check: ground_truth_source is held-out-labels for the registered planning CTs and FDK
+        reconstructions; the simulated half has an exact reference produced by the organisers'
+        simulation, for which simulation could be recorded instead.
+      field: ground_truth_source
+    - check: The Metrics & Ranking page says 'NCC and NMI' in one sentence where its metric list and
+        the README give LC2 and NMI; the metric records follow LC2. The page gives no ranking
+        procedure, which comes from the README only.
+      field: metrics
+      source: src-gc-cobra2026-evaluation
+      quote: For this reason, NCC and NMI are used together with the other metric groups.
+    - check: The two perceptual metrics are computed by fixed pretrained models whose weights
+        (FlexiCT-3D under CC BY-NC-ND 4.0) are fetched separately and run in fp16; the model
+        versions and precision are part of the result and are not pinned in the sources read.
+      field: evaluation_method
+    - check: data.refresh is null with one edition; set periodic-recompetition if a second edition
+        is announced, or static if COBRA stays a single challenge with a standing post-challenge
+        board (to March 2032).
+      field: data.refresh
+    - check: The Dataset page answered HTTP 403, so the download terms, the Zenodo record's contents
+        and whether or when the test cases will be released were not read; the licence comes from
+        the dataset paper.
+      field: data.access
+    - check: maintainer_type community-collective against academic-lab (the evaluation contacts at
+        the Medical University of Vienna) or conference-workshop (a MIDL challenge); the Organizers
+        page was not read.
+      field: governance.maintainer_type
+    - check: COBRA uses SynthRAD's ranking procedure and the same kind of rules (organisers'
+        institutes, LNCS papers, AWS inference limits); its README says the procedure was validated
+        in the SynthRAD series. It is a new dataset and a different task (reconstruction from
+        projections rather than synthesis from images), so no lineage edge is recorded; a reviewer
+        may want a see-also link.
+      field: lineage
+      source: src-github-cobra-evaluation-readme
+      quote: The approach was validated in the SynthRAD challenge series, where it proved stable and
+        robust to outliers without normalization.
+  unreachable:
+    - url: https://cobra2026.grand-challenge.org/dataset/
+      http_status: 403
+      consequence: The download terms and release plan for the validation and test cases come from
+        the rules page and the dataset paper instead.
+  personal_data_excluded:
+    - source: src-gc-cobra2026-home
+      what: An organiser's personal e-mail address in the 'Email organizers' link.
+    - source: src-gc-cobra2026-evaluation
+      what: An organiser's personal e-mail address in the 'Email organizers' link and two links to
+        personal GitHub accounts.
+    - source: src-gc-cobra2026-timetablerules
+      what: An organiser's personal e-mail address in the 'Email organizers' link.
+    - source: src-github-cobra-evaluation-readme
+      what: Two organisers' names and e-mail addresses in the contact section and links to personal
+        GitHub accounts.
+    - source: src-arxiv-2607-20037-v1
+      what: The fourteen authors' names, the corresponding author's e-mail address and cited
+        authors' names.
+    - source: src-arxiv-2607-20037
+      what: The author list and the submitter line.
