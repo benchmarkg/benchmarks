@@ -313,7 +313,6 @@ def test_a_country_named_a_republic_makes_no_surname():
     assert p.reason('TEST_DATASETS = {"Togo": "togo-eval", "People\'s Republic of China": "china-crop"}') is None
 
 
-
 def test_a_company_named_scientific_makes_no_surname():
     """bixbench3's maintainer is Edison Scientific. Read as a person's name, it made "edison" and "scientific" URL
     tokens, which withheld the maintainer and the benchmark's homepage on advances.edisonscientific.com (found
@@ -324,6 +323,52 @@ def test_a_company_named_scientific_makes_no_surname():
     assert 'Scientific' not in p.surnames and not {'edison', 'scientific'} & set(p.url_tokens)
     assert p.url_ok('https://advances.edisonscientific.com/benchmarks/widgetbench')
     assert p.reason('Edison Scientific selects the models and runs them.') is None
+
+
+def test_a_language_makes_no_run_of_proper_names_and_no_surname():
+    """belebele lists "Egyptian Arabic", "Moroccan Arabic" and "Levantine Arabic", and wmt-general-mt and iwslt name
+    their language pairs. Read as names, each language made a run of proper names and a list of three made "Arabic"
+    a surname, which withheld language lists and track notes (found 2026-11-30)."""
+    entries = [{'id': 'widgetbench', 'name': 'WidgetBench',
+                'data': {'languages': ['Egyptian Arabic', 'Moroccan Arabic', 'Levantine Arabic']},
+                'description': 'Dialects: Egyptian Arabic, Moroccan Arabic and Levantine Arabic.'}]
+    p = rp.People(entries, {}, ['widgetbench', 'WidgetBench'])
+    assert 'Arabic' not in p.surnames
+    assert p.reason('Egyptian Arabic') is None
+    assert p.reason('English to Arabic, Serbian and Czech, scored per pair') is None
+    assert p.reason('Thanks to Hollis Drummondine for the data') == 'a run of proper names'
+
+
+def test_a_hyphenated_place_before_co_authors_is_no_person():
+    """controlbench's description reads "a group at the University of Illinois Urbana-Champaign with co-authors at
+    ...". The co-authors signal made "Urbana-Champaign" a person's name, which withheld every line naming the
+    university (found 2026-11-30)."""
+    entries = [{'id': 'widgetbench', 'name': 'WidgetBench',
+                'description': 'Problems from a group at the University of Illinois Urbana-Champaign with co-authors '
+                               'at the University of Michigan.'}]
+    p = rp.People(entries, {}, ['widgetbench', 'WidgetBench'])
+    assert 'Urbana-Champaign' not in p.names
+    assert p.reason('IMIRSEL, University of Illinois at Urbana-Champaign (2005-2021)') is None
+    still = p.reason('Quarrington-Vale with co-authors at the University of Michigan')
+    assert still == "a person's group or co-authors"
+
+
+def test_organisations_and_places_read_as_names_are_no_persons():
+    """agentharm's maintainer is "UK AI Security Institute, with Gray Swan AI", aci-bench names the "Corti Symphony"
+    scribe, and other entries name "Macao Polytechnic University", "École Polytechnique", the United Nations,
+    Chesapeake Bay, Sakana's Fugu report and an HKU Jockey Club lab. Each was read as a person's name or made a
+    surname (found 2026-11-30)."""
+    entries = [{'id': 'widgetbench', 'name': 'WidgetBench',
+                'governance': {'maintainer': 'UK AI Security Institute, with Gray Swan AI'},
+                'description': 'Scribes such as Corti Symphony; authors at Macao Polytechnic University and École '
+                               'Polytechnique.'}]
+    p = rp.People(entries, {}, ['widgetbench', 'WidgetBench'])
+    assert 'Gray Swan' not in p.names and not {'Symphony', 'Polytechnic', 'Polytechnique'} & p.surnames
+    for text in ('from Gray Swan AI and the UK AI Security Institute', "Symphony's pairwise comparisons",
+                 'The Hong Kong Polytechnic University', 'WMO, a United Nations agency', 'Chesapeake Bay land cover',
+                 'the Sakana Fugu report', 'an HKU Jockey Club lab'):
+        assert p.reason(text) is None, text
+
 
 def test_the_finished_packet_is_refused_rather_than_written_when_a_line_fails(corpus, monkeypatch):
     renderer = rp.Renderer(corpus)

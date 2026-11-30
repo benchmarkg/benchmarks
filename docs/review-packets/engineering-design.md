@@ -1130,7 +1130,7 @@ Considered and rejected:
 
 *101 engineering design tasks across nine domains, each design checked by running it through domain simulators.*
 
-\[withheld: it may name a person; see the entry file\]
+A benchmark of 101 engineering design tasks across nine domains, from a team at the University of Illinois Urbana-Champaign: control design (18 tasks), signal processing (18), digital hardware (17), structural design (13), robotics (10), operating systems (8), mechanical systems (7), computer architecture (5) and analog integrated circuits (5). Each task states design goals, constraints and performance requirements in a prompt of 779 tokens on average, and 23 tasks add images. The model answers once in a fixed structured format whose configuration field holds the design: a set of parameters, a controller's transfer function, a SPICE netlist, Verilog or code. A script per task parses the design, runs it through domain tools (MATLAB toolboxes, SPICE and Cadence Spectre, finite-element and topology-optimisation code, an SSD simulator, Webots) and returns pass or fail for meeting every requirement, a rubric score from 0 to 100 (473 gradable items in all) and a log. Each task ships a reference design that meets every requirement. Each model runs three trials per task, and the paper reports the average pass rate, the average score and a reasoning-robustness ratio, the tasks passed in all three trials over those passed in any. In the paper o3 leads at a 34.38% pass rate, chat models such as GPT-4o sit near 15%, and no model passes an analog IC task. Scoring 34 tasks needs MATLAB or Cadence; the other 67 form EngDesign-Open, which runs in the repository's Docker image. The stated split was 48 and 53 until October 2025, when four tasks' evaluators moved from MATLAB to Octave and the README and the paper's v2 restated it as 34 and 67. The project page keeps a leaderboard of the paper's twelve model configurations, last updated 2025-06-18; others publish results in their own papers.
 
 | Classification | |
 | --- | --- |
@@ -1312,9 +1312,9 @@ Considered and rejected:
 
 #### engdesign · Governance and independence
 
-- `governance.maintainer` = \[withheld: it may name a person; see the entry file\] · [S2][engdesign-s2]
-  - why: \[withheld: it may name a person; see the entry file\]
-  > \[withheld: it may name a person; see the entry file\]
+- `governance.maintainer` = The EngDesign team (University of Illinois Urbana-Champaign) · [S2][engdesign-s2]
+  - why: The project page credits the EngDesign Team, and most of the paper's authors are at the University of Illinois Urbana-Champaign, with others at Pennsylvania, UC San Diego, Michigan and Amazon AGI.
+  > 1University of Illinois at Urbana-Champaign, 2University of Pennsylvania, 3University of California San Diego, 4University of Michigan, 5Amazon AGI
 - `governance.maintainer_type` = academic-lab · S7
   > received\_events","type":"User"
 - `governance.submission_process` = maintainer-run · S8

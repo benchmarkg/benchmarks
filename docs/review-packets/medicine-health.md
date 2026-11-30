@@ -370,7 +370,7 @@ Considered and rejected:
   > GPT-4 captured many relevant clinical facts and thus had the highest medcon.
 - `learned_entrant_evidence` = system WangLab's GPT-4 with retrieved in-context examples (MEDIQA-Chat 2023 Task B) · [S4][aci-bench-s4]
   > used GPT-4 with in-context examples retrieved from the training set based on their similarity to the test dialogues
-- `learned_entrant_evidence` = system \[withheld: it may name a person; see the entry file\] · [S6][aci-bench-s6]
+- `learned_entrant_evidence` = system Corti Symphony, Heidi and Tandem Health ambient scribes · [S6][aci-bench-s6]
   > five notes per encounter where sampled for each system on ACI-BENCH
 - `ground_truth_source` = held-out-labels · [S1][aci-bench-s1]
   > Clinical notes were generated using an automatic note generation system and checked and re-written by domain experts

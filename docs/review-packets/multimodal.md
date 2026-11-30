@@ -1314,8 +1314,8 @@ Considered and rejected:
 
 #### slomo · Governance and independence
 
-- `governance.maintainer` = \[withheld: it may name a person; see the entry file\] · [S3][slomo-s3]
-  - why: \[withheld: it may name a person; see the entry file\]
+- `governance.maintainer` = The SLoMO workshop organisers, from the University of Oxford, École Polytechnique, IIIT Hyderabad, Google DeepMind and other institutions · [S3][slomo-s3]
+  - why: The EvalAI challenges are hosted by a team named for the workshop, and the 2026 page lists organisers from the University of Oxford, École Polytechnique (IP Paris), IIIT Hyderabad, Google DeepMind, École des Ponts ParisTech, Shanghai Jiao Tong University and MBZUAI. The QA slides name that track's organisers from École Polytechnique and MBZUAI, and the AD track's presenter is from IIIT Hyderabad.
   > "team\_name":"SLoMO Workshop"
 - `governance.maintainer_type` = conference-workshop · S1
   - why: Each edition is a workshop's competition, continued as the 2026 workshop's format.
@@ -1360,7 +1360,7 @@ Considered and rejected:
    > Access is granted manually after the organizers review your request.
 9. (field `activity`) activity between-rounds. Both EvalAI challenges have ended, no third edition is announced, and the 2025 Space still reports a running runtime; if it takes submissions, or EvalAI reopens a post-competition phase, leaderboard-live-no-round applies. Re-check in early 2027 for a CVPR or ICCV 2027 edition. · S8
    > "runtime":{"stage":"RUNNING"
-10. (field `governance.maintainer_type`) \[withheld: it may name a person; see the entry file\]
+10. (field `governance.maintainer_type`) maintainer\_type conference-workshop. Most organisers served in both editions, and each track appears to be run by the group behind its dataset (the QA slides name organisers from École Polytechnique and MBZUAI; the AD presenter is from IIIT Hyderabad), so academic-lab per track is the alternative.
 
 **Reviewer checklist** for `slomo`:
 
@@ -2071,7 +2071,7 @@ A corpus of 31,783 photographs of everyday activities, events and scenes taken f
 | S4 | `src-arxiv-1505-04870` | preprint · arXiv | [arxiv.org/abs/1505.04870](https://arxiv.org/abs/1505.04870) | none (not-required) |
 | S5 | `src-arxiv-2504-13181-v2` | preprint · arXiv | [arxiv.org/pdf/2504.13181v2](https://arxiv.org/pdf/2504.13181v2) | none (not-required) |
 | S6 | `src-arxiv-2502-14786-v1` | preprint · arXiv | [arxiv.org/pdf/2502.14786v1](https://arxiv.org/pdf/2502.14786v1) | none (not-required) |
-| S7 | `src-illinois-denotationgraph` | documentation · \[withheld: it may name a person; see the entry file\] | [shannon.cs.illinois.edu/DenotationGraph/](https://shannon.cs.illinois.edu/DenotationGraph/) | none (withheld) |
+| S7 | `src-illinois-denotationgraph` | documentation · University of Illinois at Urbana-Champaign | [shannon.cs.illinois.edu/DenotationGraph/](https://shannon.cs.illinois.edu/DenotationGraph/) | none (withheld) |
 | S8 | `src-github-clip-benchmark-readme` | repository · GitHub | [raw.githubusercontent.com/LAION-AI/CLIP\_benchmark/523dc98bae2d3b377bb...](https://raw.githubusercontent.com/LAION-AI/CLIP_benchmark/523dc98bae2d3b377bb1c1a43214f569b34989a6/README.md) | none (withheld) |
 | S9 | `src-arxiv-1412-2306` | preprint · arXiv | [arxiv.org/abs/1412.2306](https://arxiv.org/abs/1412.2306) | none (not-required) |
 
@@ -2182,7 +2182,7 @@ Considered and rejected:
 
 #### flickr30k · Governance and independence
 
-- `governance.maintainer` = \[withheld: it may name a person; see the entry file\] · [S1][flickr30k-s1]
+- `governance.maintainer` = University of Illinois at Urbana-Champaign (the defining paper's natural language processing group), which distributes the data from its dataset page · [S1][flickr30k-s1]
   - why: The paper releases its code, data set and denotation graph from the University of Illinois NLP group's site, and the dataset page that holds the request form is on an Illinois host. The 1,000-image split is the arXiv 1412.2306 authors', at another university; its authors publish no Flickr30k data of their own in the sources read.
   > are available for research purposes at http://nlp.cs.illinois.edu/ Denotation.html
 - `governance.submission_process` = literature-only · [S5][flickr30k-s5]
