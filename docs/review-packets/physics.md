@@ -1905,7 +1905,7 @@ Seventy-one research-scale physics challenges, written by more than fifty active
 
 #### critpt · Governance and independence
 
-- `governance.maintainer` = \[withheld: it may name a person; see the entry file\] · [S1][critpt-s1]
+- `governance.maintainer` = The CritPt team (Argonne National Laboratory and the University of Illinois Urbana-Champaign, with contributors from more than thirty institutions) · [S1][critpt-s1]
   - why: The equal-contribution lead authors are at Argonne and UIUC, as are most of the core team.
   > Affiliation: Argonne National Laboratory
 - `governance.submission_process` = held-out-server · [S1][critpt-s1]

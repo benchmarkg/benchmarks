@@ -59,7 +59,7 @@ refuses:
     @-handle;
   - a run of two or more capitalised words, joined by spaces or initials, none of which the corpus ever writes
     in lower case (URLs aside) and none of them a NOT_A_NAME word (organisations, places, months, eponymous
-    terms such as Pearson): that is how "<Given> <Family>" reads, and how few other things do;
+    terms such as Pearson, languages): that is how "<Given> <Family>" reads, and how few other things do;
   - any name, surname or handle the corpus itself shows to be a person's, collected at run time and never
     written down: the names in every `maintainer` field, the surnames that "et al", "and colleagues" or "'s
     group" point at, Source `authors`, the name before an arXiv "[view email]", the last word of every run of
@@ -275,6 +275,7 @@ ORG_WORDS = frozenset('''
     January February March April May June July August September October November December Monday Tuesday
     Wednesday Thursday Friday Saturday Sunday Jan Feb Mar Apr Jun Jul Aug Sep Sept Oct Nov Dec Mon Tue Wed Thu
     Fri Sat Sun Isaac Sierra Tonic Stroke Primus Helmholtz Analytics Study Republic Scientific
+    Polytechnic Polytechnique Nations Chesapeake Club Swan Sakana Symphony
     '''.split())
 # Methods, measures and laws named after people, which the data writes capitalised and never about a person. They
 # never make a run of proper names, and never count as a surname on their own; a full name ending in one does.
@@ -284,7 +285,20 @@ EPONYMS = frozenset('''
     Frechet Fréchet Hausdorff Pareto Nash Turing Hessian Kalman Poisson Bernoulli Dirichlet Kolmogorov Smirnov
     Reynolds Newton Euler Riemann Hilbert
     '''.split())
-NOT_A_NAME = ORG_WORDS | EPONYMS
+# Languages, which the data writes capitalised (a `data.languages` list, a track's notes) and never about a person.
+# Like EPONYMS, they never make a run of proper names and never count as a surname on their own. A language that
+# is also a common given name or surname (English, French, German, Welsh, Catalan, Danish, Thai, Luo, Zulu and others)
+# is left out, so that it still counts.
+LANGUAGES = frozenset('''
+    Afrikaans Albanian Amharic Arabic Armenian Assamese Azerbaijani Basque Bokmål Bulgarian Burmese Cantonese
+    Cebuano Chichewa Chinese Creole Croatian Czech Dutch Estonian Filipino Finnish Fulfulde Gaelic Hausa
+    Hebrew Hungarian Icelandic Igbo Ilocano Indonesian Italian Japanese Javanese Kannada Kazakh Khmer Kinyarwanda
+    Kirundi Kiswahili Korean Kurdish Kyrgyz Latvian Lithuanian Luganda Macedonian Malagasy Malayalam Maltese
+    Mandarin Mongolian Nepali Norwegian Pashto Persian Pidgin Polish Romanian Russian Serbian Setswana Shanghainese
+    Sinhala Slovak Slovenian Somali Spanish Sundanese Swahili Swedish Tagalog Tajik Telugu Tibetan Tigrinya Turkish
+    Ukrainian Urdu Uzbek Vietnamese Xhosa Yoruba
+    '''.split())
+NOT_A_NAME = ORG_WORDS | EPONYMS | LANGUAGES
 # Place names whose words are also common surnames: blanked before a text is read for a run of proper names.
 PLACES = ('Hong Kong', 'Santa Cruz')
 WITHHELD = '[withheld: it may name a person; see the entry file]'
@@ -343,12 +357,14 @@ def _slug(s: str) -> str:
 
 def _signalled(text: str) -> set[str]:
     """The capitalised words a person signal points at: "<Name> et al", "<Name> and colleagues", "<Name>'s
-    group". Not after "of" or "the" ("the Institute of Automation's laboratory"), and not a NOT_A_NAME word."""
+    group". Not after "of" or "the" ("the Institute of Automation's laboratory"), and not a NOT_A_NAME word nor a
+    hyphenated word made of them ("the University of Illinois Urbana-Champaign with co-authors at ...")."""
     out = set()
     for pat in (POSSESSIVE, COLLEAGUES, CITED):
         for m in pat.finditer(text):
             before = text[max(0, m.start() - 5):m.start()]
-            if m.group(1) not in NOT_A_NAME and not re.search(r'\b(?:of|the|The)\s+$', before):
+            if (not all(part in NOT_A_NAME for part in m.group(1).split('-'))
+                    and not re.search(r'\b(?:of|the|The)\s+$', before)):
                 out.add(m.group(1))
     return out
 

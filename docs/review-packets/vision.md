@@ -98,19 +98,19 @@ A benchmark for estimating the 6D pose (3D rotation and translation) of rigid ob
 | --- | --- | --- | --- | --- |
 | S1 | `src-arxiv-1808-08319-v1` | preprint · arXiv | [arxiv.org/pdf/1808.08319v1](https://arxiv.org/pdf/1808.08319v1) | none (not-required) |
 | S2 | `src-arxiv-1808-08319` | preprint · arXiv | [arxiv.org/abs/1808.08319](https://arxiv.org/abs/1808.08319) | none (not-required) |
-| S3 | `src-bop-home` | documentation · \[withheld: it may name a person; see the entry file\] | [bop.felk.cvut.cz/home/](https://bop.felk.cvut.cz/home/) | none (withheld) |
-| S4 | `src-bop-challenges` | documentation · \[withheld: it may name a person; see the entry file\] | [bop.felk.cvut.cz/challenges/](https://bop.felk.cvut.cz/challenges/) | none (withheld) |
-| S5 | `src-cmp-sixd-workshop-2026` | documentation · \[withheld: it may name a person; see the entry file\] | [cmp.felk.cvut.cz/sixd/workshop\_2026/](https://cmp.felk.cvut.cz/sixd/workshop_2026/) | none (withheld) |
+| S3 | `src-bop-home` | documentation · The BOP team (Czech Technical University in Prague) | [bop.felk.cvut.cz/home/](https://bop.felk.cvut.cz/home/) | none (withheld) |
+| S4 | `src-bop-challenges` | documentation · The BOP team (Czech Technical University in Prague) | [bop.felk.cvut.cz/challenges/](https://bop.felk.cvut.cz/challenges/) | none (withheld) |
+| S5 | `src-cmp-sixd-workshop-2026` | documentation · Czech Technical University in Prague (CMP) | [cmp.felk.cvut.cz/sixd/workshop\_2026/](https://cmp.felk.cvut.cz/sixd/workshop_2026/) | none (withheld) |
 | S6 | `src-arxiv-2403-09799` | preprint · arXiv | [arxiv.org/abs/2403.09799](https://arxiv.org/abs/2403.09799) | none (not-required) |
-| S7 | `src-bop-tasks` | documentation · \[withheld: it may name a person; see the entry file\] | [bop.felk.cvut.cz/tasks/](https://bop.felk.cvut.cz/tasks/) | none (withheld) |
+| S7 | `src-bop-tasks` | documentation · The BOP team (Czech Technical University in Prague) | [bop.felk.cvut.cz/tasks/](https://bop.felk.cvut.cz/tasks/) | none (withheld) |
 | S8 | `src-arxiv-2009-07378` | preprint · arXiv | [arxiv.org/abs/2009.07378](https://arxiv.org/abs/2009.07378) | none (not-required) |
 | S9 | `src-arxiv-2611-34862` | preprint · arXiv | [arxiv.org/abs/2611.34862](https://arxiv.org/abs/2611.34862) | none (not-required) |
 | S10 | `src-arxiv-2601-06883` | preprint · arXiv | [arxiv.org/abs/2601.06883](https://arxiv.org/abs/2601.06883) | none (not-required) |
-| S11 | `src-bop-leaderboards` | leaderboard-page · \[withheld: it may name a person; see the entry file\] | [bop.felk.cvut.cz/leaderboards/](https://bop.felk.cvut.cz/leaderboards/) | none (withheld) |
-| S12 | `src-bop-challenge-2019` | documentation · \[withheld: it may name a person; see the entry file\] | [bop.felk.cvut.cz/challenges/bop-challenge-2019/](https://bop.felk.cvut.cz/challenges/bop-challenge-2019/) | none (withheld) |
-| S13 | `src-bop-challenge-sixd-2017` | documentation · \[withheld: it may name a person; see the entry file\] | [bop.felk.cvut.cz/challenges/sixd-challenge-2017/](https://bop.felk.cvut.cz/challenges/sixd-challenge-2017/) | [capture 2026-11-28](https://web.archive.org/web/20261128062354/https://bop.felk.cvut.cz/challenges/sixd-challenge-2017/) |
+| S11 | `src-bop-leaderboards` | leaderboard-page · The BOP team (Czech Technical University in Prague) | [bop.felk.cvut.cz/leaderboards/](https://bop.felk.cvut.cz/leaderboards/) | none (withheld) |
+| S12 | `src-bop-challenge-2019` | documentation · The BOP team (Czech Technical University in Prague) | [bop.felk.cvut.cz/challenges/bop-challenge-2019/](https://bop.felk.cvut.cz/challenges/bop-challenge-2019/) | none (withheld) |
+| S13 | `src-bop-challenge-sixd-2017` | documentation · The BOP team (Czech Technical University in Prague) | [bop.felk.cvut.cz/challenges/sixd-challenge-2017/](https://bop.felk.cvut.cz/challenges/sixd-challenge-2017/) | [capture 2026-11-28](https://web.archive.org/web/20261128062354/https://bop.felk.cvut.cz/challenges/sixd-challenge-2017/) |
 | S14 | `src-arxiv-2504-02812-v4` | preprint · arXiv | [arxiv.org/pdf/2504.02812v4](https://arxiv.org/pdf/2504.02812v4) | none (not-required) |
-| S15 | `src-bop-datasets` | documentation · \[withheld: it may name a person; see the entry file\] | [bop.felk.cvut.cz/datasets/](https://bop.felk.cvut.cz/datasets/) | none (withheld) |
+| S15 | `src-bop-datasets` | documentation · The BOP team (Czech Technical University in Prague) | [bop.felk.cvut.cz/datasets/](https://bop.felk.cvut.cz/datasets/) | none (withheld) |
 | S16 | `src-github-bop-toolkit-readme` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/bop\_toolkit/cea62d651c7e395b2e1962b9749e4e89693c6ac4/README.md (not linked: a personal account) | none (withheld) |
 | S17 | `src-arxiv-2302-13075` | preprint · arXiv | [arxiv.org/abs/2302.13075](https://arxiv.org/abs/2302.13075) | none (not-required) |
 | S18 | `src-arxiv-2504-02812` | preprint · arXiv | [arxiv.org/abs/2504.02812](https://arxiv.org/abs/2504.02812) | none (not-required) |

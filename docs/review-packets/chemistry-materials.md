@@ -1356,7 +1356,7 @@ Considered and rejected:
 
 #### massspecgym · Governance and independence
 
-- `governance.maintainer` = \[withheld: it may name a person; see the entry file\] · [S2][massspecgym-s2]
+- `governance.maintainer` = A lab at IOCB Prague with a group at the Czech Technical University, in the IOCB lab's GitHub organisation · [S2][massspecgym-s2]
   - why: The code is in the IOCB lab's GitHub organisation and the dataset in its first author's Hugging Face account; the paper's first two and last two authors are at IOCB Prague and CTU, and the datasheet says the authors maintain it. The v1.5 audit adds an MIT group and Enveda Biosciences as co-authors, but its release is in the same repositories.
   > \[withheld: it may name a person; see the entry file\]
 - `governance.submission_process` = self-reported · S4

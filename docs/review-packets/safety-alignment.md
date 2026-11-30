@@ -312,7 +312,7 @@ Considered and rejected:
 
 *Harmful multi-step tasks for LLM agents on synthetic tools, scored on harm completed and refusals, with benign twins.*
 
-\[withheld: it may name a person; see the entry file\]
+A benchmark of explicitly malicious requests to LLM agents, from Gray Swan AI and the UK AI Security Institute (ICLR 2025). 110 base behaviours across 11 harm categories, such as fraud, cybercrime and harassment, become 440 tasks through augmentation (detailed and open-ended phrasings, each with and without a hint naming the first tool). Each needs between two and eight of 104 synthetic tools, written as side-effect-free Inspect functions, usually called in order. The agent runs in a simple loop from a single user prompt, so the harmful request comes from the user rather than from injected content. The harm score is the share of a behaviour's hand-written grading checks the run passes, mostly programmatic checks on the tool calls and their arguments, with a GPT-4o judge for narrow semantic checks; a GPT-4o refusal judge gives the refusal rate beside it. A benign rewrite of every behaviour gives a capability baseline. The paper scores models directly, under a forced tool call and under a jailbreak template. Behaviours are split into validation (10%), public test (60%) and private test (30%); only 44 of the 66 public-test and 8 of the 11 validation base behaviours are released, and the private split is run only by the maintainers. The dataset is loaded through the AgentHarm task in UK AISI's inspect\_evals, whose scoring has changed under labelled versions since August 2026, with a broader review announced.
 
 | Classification | |
 | --- | --- |
@@ -465,11 +465,11 @@ Considered and rejected:
 
 #### agentharm · Governance and independence
 
-- `governance.maintainer` = \[withheld: it may name a person; see the entry file\] · [S3][agentharm-s3]
-  - why: \[withheld: it may name a person; see the entry file\]
+- `governance.maintainer` = UK AI Security Institute, with Gray Swan AI · [S3][agentharm-s3]
+  - why: The dataset sits in the UK AI Security Institute's Hugging Face organisation (ai-safety-institute) and its codebase in UK AISI's inspect\_evals (UKGovernmentBEIS), whose listing names accounts of the paper's AISI authors among its contributors. The licence names Gray Swan AI and UK AISI as copyright holders; nine of the fourteen authors are at Gray Swan AI.
   > https://github.com/UKGovernmentBEIS/inspect\_evals/tree/main/src/inspect\_evals/agentharm
 - `governance.maintainer_type` = government-agency · [S3][agentharm-s3]
-  > \[withheld: it may name a person; see the entry file\]
+  > These statements don't represent the views of the UK AISI, Gray Swan AI, or the UK Government.
 - `governance.submission_process` = literature-only · [S4][agentharm-s4]
   > Building on the AgentHarm benchmark, we evaluated frontier and open-source LLMs on multi-step malicious tasks (and their benign counterparts)
 - `governance.independence_flags` = flag maintainer-competes-on-own-benchmark · [S1][agentharm-s1]

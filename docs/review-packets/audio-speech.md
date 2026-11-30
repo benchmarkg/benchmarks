@@ -1389,7 +1389,7 @@ Considered and rejected:
 - `activity` = between-rounds · [S6][mirex-s6]
   - why: The 2026 results date (2026-10-15) has passed, the organisers' results repositories carry 2026 tables, and ISMIR 2026 (8-12 November), where MIREX reports, has been held; no 2027 round was found.
   > 2026: computed with \`scripts/main\_beat\_tracking.py\`; identical to mirex-evaluation \`audio\_beat\_detection\` (checked 2026-10-15)
-- `history` = event maintainer-changed; field governance.maintainer; from \[withheld: it may name a person; see the entry file\]; to the Future MIREX team · [S4][mirex-s4]
+- `history` = event maintainer-changed; field governance.maintainer; from IMIRSEL, University of Illinois at Urbana-Champaign (2005-2021); to the Future MIREX team · [S4][mirex-s4]
   > After a break of 3 years, we want to bring back the MIREX (Music Information Retrieval Evaluation eXchange) competition starting from 2024.
 - `history` = date 2024-09-15; event channel-moved; field execution.submission\_channel; from algorithms sent to IMIRSEL, run by its staff and volunteers; to the Future MIREX submission site · [S12][mirex-s12]
   > Submit your system and the extended abstract to the new submission portal
