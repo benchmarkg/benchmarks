@@ -199,11 +199,13 @@ ORG_ACCOUNTS = {
     libero-project llm-eval-mental-health omni-math os-world perception-test-challenge ptchallenge-workshop
     pubmedqa regnlp robo-arena s2s-ai-challenge smart-buildings-2026 stockbench usccolumbia video-mme vis-nlp
     hkust-nlp supergpqa
+    edisonscientific
     '''.split()),
     'huggingface': frozenset('''
     opencompass opengvlab
     adyen agc2024-p agc2025 ai-safety-institute aialliance aibic atomind behavior-1k bigcode cais
     bop-benchmark fudancvl slomo-workshop
+    edisonscientific
     cardinaloperations chime9-echi cmtbenchmark coastalcph cruxeval-org csebuetnlp dataset-org dbd-research-group
     intellabs software-mansion
     dl3dv earthspeciesproject eleutherai eth-nlped facebook futurehouse gaia-benchmark gamma-lab-umd google
@@ -272,7 +274,7 @@ ORG_WORDS = frozenset('''
     Navier Stokes Prolific Moonshot Aperture Bokeh Boehringer Ingelheim Zeiss Fondazione
     January February March April May June July August September October November December Monday Tuesday
     Wednesday Thursday Friday Saturday Sunday Jan Feb Mar Apr Jun Jul Aug Sep Sept Oct Nov Dec Mon Tue Wed Thu
-    Fri Sat Sun Isaac Sierra Tonic Stroke Primus Helmholtz Analytics Study Republic
+    Fri Sat Sun Isaac Sierra Tonic Stroke Primus Helmholtz Analytics Study Republic Scientific
     '''.split())
 # Methods, measures and laws named after people, which the data writes capitalised and never about a person. They
 # never make a run of proper names, and never count as a surname on their own; a full name ending in one does.
