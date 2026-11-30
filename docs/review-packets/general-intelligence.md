@@ -2101,7 +2101,7 @@ A benchmark for language models built against test-set contamination and the bia
 | S2 | `src-github-livebench-datasheet` | repository · GitHub | [raw.githubusercontent.com/LiveBench/LiveBench/1d1006a0d10ece52c2e706f...](https://raw.githubusercontent.com/LiveBench/LiveBench/1d1006a0d10ece52c2e706f8a208a659b5bbb96f/docs/DATASHEET.md) | none (withheld) |
 | S3 | `src-arxiv-2406-19314` | preprint · arXiv | [arxiv.org/abs/2406.19314](https://arxiv.org/abs/2406.19314) | none (not-required) |
 | S4 | `src-github-livebench-changelog` | repository · GitHub | [raw.githubusercontent.com/LiveBench/LiveBench/1d1006a0d10ece52c2e706f...](https://raw.githubusercontent.com/LiveBench/LiveBench/1d1006a0d10ece52c2e706f8a208a659b5bbb96f/changelog.md) | [capture 2026-11-16](https://web.archive.org/web/20261116172159/https://raw.githubusercontent.com/LiveBench/LiveBench/1d1006a0d10ece52c2e706f8a208a659b5bbb96f/changelog.md) |
-| S5 | `src-livebench-ai-main-js` | documentation · LiveBench | [livebench.ai/static/js/main.c61c63f5.js](https://livebench.ai/static/js/main.c61c63f5.js) | none (failed) |
+| S5 | `src-livebench-ai-main-js` | documentation · LiveBench | [livebench.ai/static/js/main.099aad9b.js](https://livebench.ai/static/js/main.099aad9b.js) | none (pending) |
 | S6 | `src-livebench-ai-v1-table-2026-06-25` | leaderboard-page · LiveBench | [livebench.ai/v1/table\_2026\_06\_25.csv](https://livebench.ai/v1/table_2026_06_25.csv) | [capture 2026-11-14](https://web.archive.org/web/20261114115017/https://livebench.ai/v1/table_2026_06_25.csv) |
 | S7 | `src-arxiv-2505-09388-v1` | preprint · arXiv | [arxiv.org/pdf/2505.09388v1](https://arxiv.org/pdf/2505.09388v1) | none (not-required) |
 | S8 | `src-github-livebench-readme` | repository · GitHub | [raw.githubusercontent.com/LiveBench/LiveBench/1d1006a0d10ece52c2e706f...](https://raw.githubusercontent.com/LiveBench/LiveBench/1d1006a0d10ece52c2e706f8a208a659b5bbb96f/README.md) | [capture 2026-11-16](https://web.archive.org/web/20261116172441/https://raw.githubusercontent.com/LiveBench/LiveBench/1d1006a0d10ece52c2e706f8a208a659b5bbb96f/README.md) |
@@ -2346,7 +2346,7 @@ Considered and rejected:
 [livebench-s2]: https://raw.githubusercontent.com/LiveBench/LiveBench/1d1006a0d10ece52c2e706f8a208a659b5bbb96f/docs/DATASHEET.md
 [livebench-s3]: https://arxiv.org/abs/2406.19314
 [livebench-s4]: https://raw.githubusercontent.com/LiveBench/LiveBench/1d1006a0d10ece52c2e706f8a208a659b5bbb96f/changelog.md
-[livebench-s5]: https://livebench.ai/static/js/main.c61c63f5.js
+[livebench-s5]: https://livebench.ai/static/js/main.099aad9b.js
 [livebench-s6]: https://livebench.ai/v1/table_2026_06_25.csv
 [livebench-s7]: https://arxiv.org/pdf/2505.09388v1
 [livebench-s8]: https://raw.githubusercontent.com/LiveBench/LiveBench/1d1006a0d10ece52c2e706f8a208a659b5bbb96f/README.md
