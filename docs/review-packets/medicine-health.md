@@ -207,7 +207,7 @@ Considered and rejected:
 - `data.size` = count 20; unit development cases (IDs 1-20) · [S1][archehr-qa-s1]
   > dev/: 20 cases (IDs 1–20)
 - `data.size` = 5 items · [S1][archehr-qa-s1]
-  > \[withheld: it may name a person; see the entry file\]
+  > Cases with IDs 1–134 correspond to those described in the accompanying Scientific Data paper
 - `execution.code_licence` = MIT · S6
   > MIT License
 - `subsets` = id archehr-qa#2026-question-interpretation; label 2026 subtask 1, question interpretation; items 47; scored_separately true; capability_override generation-fidelity · [S4][archehr-qa-s4]
@@ -257,7 +257,7 @@ Considered and rejected:
 
 1. (field `domain`) Domain primary is medicine-health/clinical-qa, whose definition asks for a determinate answer; here the evidence set is determinate but the answer is free text scored against one clinician reference, and the 2026 question-interpretation subtask answers nothing. Logged as taxonomy/\_failures/2026-11-27-archehr-qa-001 with a proposed leaf for question answering over a patient's own record. language/understanding is secondary by the lexglue reading of the language family's exclusion. · [S4][archehr-qa-s4]
    > a single reference output may not capture the full range of clinically acceptable responses
-2. (field `paper`) \[withheld: it may name a person; see the entry file\]
+2. (field `paper`) The Scientific Data article (DOI 10.1038/s41597-026-06639-z), the dataset's version of record, was not read because www.nature.com's robots.txt disallows ClaudeBot, Claude-Web and anthropic-ai; paper cites arXiv 2506.04156 v1 (2025-06-04), the only arXiv version, which may differ from the journal text. paper.doi records the journal DOI.
 3. (field `activity`) The Codabench competitions were not read. The API record for competition 5302 answered HTTP 302 to a bot-check page, which was not bypassed, so activity rests on PhysioNet calling the 2025 board archived and on the task site's notice that 2026 concluded. If any board still scores new submissions, activity becomes leaderboard-live-no-round. Re-check after 2027-01-31 for a 2027 call, which would make it round-scheduled or accepting-submissions. · [S1][archehr-qa-s1]
    > Codabench competition page (archived leaderboard with submission results)
 4. (field `versions`) The 2025 participation counts disagree. The 2025 overview reports 29 teams and 75 systems; the dataset preprint reports 76 submissions from 30 teams. The entry follows the overview. · [S5][archehr-qa-s5]
@@ -318,7 +318,7 @@ A corpus for benchmarking automatic visit-note generation from doctor-patient co
 
 | | Source | Type · publisher | URL | Archived copy |
 | --- | --- | --- | --- | --- |
-| S1 | `src-scidata-aci-bench-2023` | paper · \[withheld: it may name a person; see the entry file\] | [europepmc.org/article/PMC/PMC10482860](https://europepmc.org/article/PMC/PMC10482860) | none (not-required) |
+| S1 | `src-scidata-aci-bench-2023` | paper · Scientific Data (Nature Portfolio) | [europepmc.org/article/PMC/PMC10482860](https://europepmc.org/article/PMC/PMC10482860) | none (not-required) |
 | S2 | `src-arxiv-2306-02022` | preprint · arXiv | [arxiv.org/abs/2306.02022](https://arxiv.org/abs/2306.02022) | none (not-required) |
 | S3 | `src-github-aci-bench-readme` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/aci-bench/main/README.md (not linked: a personal account) | none (withheld) |
 | S4 | `src-acl-2023-clinicalnlp-1-52` | paper · Association for Computational Linguistics | [aclanthology.org/2023.clinicalnlp-1.52.pdf](https://aclanthology.org/2023.clinicalnlp-1.52.pdf) | none (not-required) |
@@ -337,8 +337,8 @@ A corpus for benchmarking automatic visit-note generation from doctor-patient co
   > Here we present the Ambient Clinical Intelligence Benchmark (aci-bench) corpus, the largest dataset to date tackling the problem of AI-assisted note generation from visit dialogue
 - `released` = 2023-06-03 · [S2][aci-bench-s2]
   > Submitted on 3 Jun 2023
-- `release_venue` = \[withheld: it may name a person; see the entry file\] · S3
-  > \[withheld: it may name a person; see the entry file\]
+- `release_venue` = Scientific Data (2023) · S3
+  > Nature Scientific Data, 2023.
 
 #### aci-bench · Domain and capabilities
 
