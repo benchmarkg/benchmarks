@@ -2099,7 +2099,7 @@ Considered and rejected:
 #### ideallab-engibench · Governance and independence
 
 - `governance.maintainer` = IDEAL Lab, ETH Zurich · [S10][ideallab-engibench-s10]
-  - why: \[withheld: it may name a person; see the entry file\]
+  - why: The documentation site is signed by the lab, the repositories and datasets sit in its IDEALLab organisation, and the paper commits the lab and ETH Zurich's Scientific IT Services to long-term maintenance. The problems and baselines were developed at the University of Maryland before the paper.
   > By ETH Zurich's IDEAL Lab
 - `governance.maintainer_type` = academic-lab · [S4][ideallab-engibench-s4]
   > are committed to the long-term maintenance of the project

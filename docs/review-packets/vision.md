@@ -2338,7 +2338,7 @@ A collection of biomedical image classification datasets from Shanghai Jiao Tong
 
 | | Source | Type · publisher | URL | Archived copy |
 | --- | --- | --- | --- | --- |
-| S1 | `src-nature-s41597-022-01721-8` | paper · \[withheld: it may name a person; see the entry file\] | [www.nature.com/articles/s41597-022-01721-8](https://www.nature.com/articles/s41597-022-01721-8) | none (not-required) |
+| S1 | `src-nature-s41597-022-01721-8` | paper · Scientific Data | [www.nature.com/articles/s41597-022-01721-8](https://www.nature.com/articles/s41597-022-01721-8) | none (not-required) |
 | S2 | `src-arxiv-2010-14925` | preprint · arXiv | [arxiv.org/abs/2010.14925](https://arxiv.org/abs/2010.14925) | none (not-required) |
 | S3 | `src-github-medmnist-readme` | repository · GitHub | [raw.githubusercontent.com/MedMNIST/MedMNIST/805b74237fb5bd2db376fd94e...](https://raw.githubusercontent.com/MedMNIST/MedMNIST/805b74237fb5bd2db376fd94e50646b6a8905d9d/README.md) | none (withheld) |
 | S4 | `src-arxiv-2609-06838` | preprint · arXiv | [arxiv.org/abs/2609.06838](https://arxiv.org/abs/2609.06838) | none (not-required) |
@@ -2359,7 +2359,7 @@ A collection of biomedical image classification datasets from Shanghai Jiao Tong
   > We introduce MedMNIST v2, a large-scale MNIST-like dataset collection of standardized biomedical images, including 12 datasets for 2D and 6 datasets for 3D.
 - `released` = 2020-10-28 · [S2][medmnist-s2]
   > \[Submitted on 28 Oct 2020 (v1), last revised 20 May 2021 (this version, v4)\]
-- `release_venue` = \[withheld: it may name a person; see the entry file\] · [S2][medmnist-s2]
+- `release_venue` = ISBI 2021 (v1); Scientific Data 10, 41 (2023) (v2) · [S2][medmnist-s2]
   > Comments: ISBI 2021.
 - `lineage.forks` = id medmnist-c; maintainer The MedMNIST-C authors (arXiv 2406.17536; ADSMI workshop at MICCAI 2024) · [S10][medmnist-s10]
   > we create and open-source MedMNIST-C, a benchmark dataset based on the MedMNIST+ collection covering 12 datasets and 9 imaging modalities

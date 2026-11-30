@@ -2,11 +2,11 @@
 
 # Review packet: Code
 
-`code` · 17 published entries · 9 subdomains · data as of 2026-11-28 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`code` · 18 published entries · 9 subdomains · data as of 2026-11-30 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
-Everything below is generated from the catalogue's files. Verification status of the family's 17 entries: 17 `ai-drafted-unverified`. No reviewer has signed this family off yet (`reviewer_signoff: none`), so every entry in it is badged `curation_confidence: unreviewed` and no gap is asserted in its row (14-roadmap.md Phase 1, "The honest gate").
+Everything below is generated from the catalogue's files. Verification status of the family's 18 entries: 18 `ai-drafted-unverified`. No reviewer has signed this family off yet (`reviewer_signoff: none`), so every entry in it is badged `curation_confidence: unreviewed` and no gap is asserted in its row (14-roadmap.md Phase 1, "The honest gate").
 
 How to read an entry: each evidenced field shows its value, the curator's reason where one was given, the verbatim quote it rests on and the Source it is quoted from (S1, S2, ... in the entry's Sources table, with the URL and the archived copy). Code has checked that every quote is an exact substring of the stored extract of its Source; whether the quote supports the value is what a reviewer judges. Text that may name a person is not reproduced here (\[withheld: it may name a person; see the entry file\]); the entry file has it.
 
@@ -27,7 +27,7 @@ How to read an entry: each evidenced field shows its value, the curator's reason
 | 4 | `competitive-programming`<br>Competitive programming | Solving algorithmic contest problems under their original correctness and efficiency limits. | 2 + 1 | has benchmarks |
 | 5 | `code-understanding`<br>Code understanding | Answering questions about code without necessarily modifying it. | 1 + 2 | has benchmarks |
 | 6 | `program-verification`<br>Program verification | Producing or checking formal proofs of program properties. | 1 + 0 | has benchmarks |
-| 7 | `ml-engineering`<br>ML engineering | Building or improving a machine-learning pipeline, scored on the performance of the model it produces. | 2 + 0 | has benchmarks |
+| 7 | `ml-engineering`<br>ML engineering | Building or improving a machine-learning pipeline, scored on the performance of the model it produces. | 3 + 0 | has benchmarks |
 | 8 | `data-science-workflows`<br>Data science workflows | Completing an analysis over real data to reach a defensible quantitative answer. | 1 + 0 | has benchmarks |
 | 9 | `code-performance-optimization`<br>Code performance optimization | Making code faster while preserving behaviour, scored on speedup rather than on correctness alone. | 2 + 0 | has benchmarks |
 
@@ -45,7 +45,7 @@ Your answer:
 
 How these were chosen, the same way every time: only fully classified entries (a primary domain, at least one capability, evaluation method and intended subject, a lifecycle, a data access and a reproducibility tier set), taken in rounds of one per primary subdomain so that they cover as many subdomains as possible, and within a round the entries with the most quoted evidence first (ties by id); then listed in subdomain order. An entry that is not fully classified is used only when fewer than ten are, and says what it lacks.
 
-Not in this packet (7): `bigcodebench`, `defects4j`, `humaneval`, `livecodebench`, `scicode`, `swe-bench`, `swe-bench-verified`. `python scripts/review_packet.py --family code --all` renders every entry.
+Not in this packet (8): `bigcodebench`, `defects4j`, `humaneval`, `livecodebench`, `rex-mle`, `scicode`, `swe-bench`, `swe-bench-verified`. `python scripts/review_packet.py --family code --all` renders every entry.
 
 | # | Entry | Primary subdomain | Evidenced fields | Open review checks |
 | ---: | --- | --- | ---: | ---: |
@@ -54,8 +54,8 @@ Not in this packet (7): `bigcodebench`, `defects4j`, `humaneval`, `livecodebench
 | 2.3 | [ALE-Bench](#23-ale-bench-ale-bench) | `competitive-programming` | 44 | 12 |
 | 2.4 | [CRUXEval](#24-cruxeval-cruxeval) | `code-understanding` | 33 | 7 |
 | 2.5 | [DafnyBench](#25-dafnybench-dafnybench) | `program-verification` | 40 | 11 |
-| 2.6 | [MLE-bench](#26-mle-bench-mle-bench) | `ml-engineering` | 43 | 10 |
-| 2.7 | [ReX-MLE](#27-rex-mle-rex-mle) | `ml-engineering` | 32 | 10 |
+| 2.6 | [τ^τ-bench](#26-ττ-bench-hyper-tau-bench) | `ml-engineering` | 37 | 12 |
+| 2.7 | [MLE-bench](#27-mle-bench-mle-bench) | `ml-engineering` | 43 | 10 |
 | 2.8 | [DABstep](#28-dabstep-dabstep) | `data-science-workflows` | 50 | 11 |
 | 2.9 | [AlgoTune](#29-algotune-algotune) | `code-performance-optimization` | 38 | 10 |
 | 2.10 | [GSO](#210-gso-gso) | `code-performance-optimization` | 44 | 11 |
@@ -1093,7 +1093,211 @@ Considered and rejected:
 [dafnybench-s2]: https://arxiv.org/pdf/2601.05385v1
 [dafnybench-s3]: https://arxiv.org/pdf/2406.08467v1
 
-### 2.6 MLE-bench (mle-bench)
+### 2.6 τ^τ-bench (hyper-tau-bench)
+
+`data/benchmarks/code/hyper-tau-bench.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-30 · last verified 2026-11-30
+
+*A coding agent builds a customer-service agent from business records; the agent is scored on held-out simulated users.*
+
+Sierra's benchmark of agent construction, built on τ-bench. A coding agent (the developer: a coding harness plus a model) works unattended for up to eight hours in a sandboxed container with no internet. It is given a business's records (handbooks, support transcripts, email and chat exports, spreadsheets, screenshots, flowcharts, recordings), a client REST API that on some tasks carries planted defects, a workspace that is empty or seeded with an inherited implementation, a menu of about twenty serving models with a credit budget per conversation, and on some tasks a simulated client who holds requirements the records omit. It must deliver a complete customer-service agent. That agent is then deployed against held-out τ-bench-style tasks served by an LLM user simulator: a task passes when the final database state and the information given to the user match the annotated outcome, with messaging rules graded by LLM judges. A task's score is the mean reward less a penalty for overspending the budget, floored at zero, and the headline averages the 53 release tasks (6 airline, 6 retail, 6 telecom, 35 banking; airline and retail rebranded with new policy values against memorisation). The developer cannot see the evaluation suite while it builds. In the paper (September 2026) the best of six developer configurations, Claude Opus 5 in Claude Code, passed 23.9%, against an 82.2% reference ceiling hand-built by a benchmark author. The leaderboard takes submissions by pull request. On 2026-11-30 it held those six maintainer-run rows, four of them rescored after the November 2026 banking grading fix (1.0.2), and one outside row, Google Applied AI's Gemini 3.8 Flash in Google Arc at 52.2%.
+
+| Classification | |
+| --- | --- |
+| Primary domain | code/ml-engineering |
+| Secondary domains | agents-tooluse/software-agents, agents-tooluse/tool-api-calling |
+| Capabilities | context-integration, tool-use, autonomy |
+| Evaluation methods | execution-tests, environment-state-check, model-graded-judge |
+| Designed for | agent-scaffold |
+| Evaluation target · execution mode · ground truth | learned-system · automated · repository-tests |
+| Lifecycle · activity | active · accepting-submissions |
+| Data access · refresh · contamination risk | fully-open · versioned-releases · medium |
+| Reproducibility tier · harness | fully-automatable · official-harness |
+| Maintainer type · submission process | industry-lab · maintainer-verified, maintainer-run |
+| Independence flags | grader-from-evaluated-party |
+| Licences: code · dataset | MIT · null |
+| Released | 2026-09-04 |
+| Links | homepage [sierra-research.github.io/hyper-tau-bench/](https://sierra-research.github.io/hyper-tau-bench/) · repository [github.com/sierra-research/hyper-tau-bench](https://github.com/sierra-research/hyper-tau-bench) · leaderboard [sierra-research.github.io/hyper-tau-bench/](https://sierra-research.github.io/hyper-tau-bench/) |
+
+**Sources**
+
+| | Source | Type · publisher | URL | Archived copy |
+| --- | --- | --- | --- | --- |
+| S1 | `src-arxiv-2609-04611` | preprint · arXiv | [arxiv.org/abs/2609.04611](https://arxiv.org/abs/2609.04611) | none (not-required) |
+| S2 | `src-arxiv-2609-04611-v1` | preprint · arXiv | [arxiv.org/pdf/2609.04611v1](https://arxiv.org/pdf/2609.04611v1) | none (not-required) |
+| S3 | `src-github-hyper-tau-bench-readme-210a903` | repository · GitHub | [raw.githubusercontent.com/sierra-research/hyper-tau-bench/210a9031366...](https://raw.githubusercontent.com/sierra-research/hyper-tau-bench/210a903136685e047b52564fa6ec6bb188cfffed/README.md) | none (withheld) |
+| S4 | `src-hyper-tau-bench-leaderboard` | leaderboard-page · Sierra (GitHub Pages) | [sierra-research.github.io/hyper-tau-bench/](https://sierra-research.github.io/hyper-tau-bench/) | none (pending) |
+| S5 | `src-github-hyper-tau-bench-changelog-210a903` | repository · GitHub | [raw.githubusercontent.com/sierra-research/hyper-tau-bench/210a9031366...](https://raw.githubusercontent.com/sierra-research/hyper-tau-bench/210a903136685e047b52564fa6ec6bb188cfffed/CHANGELOG.md) | none (pending) |
+| S6 | `src-github-hyper-tau-bench-contributing-210a903` | repository · GitHub | [raw.githubusercontent.com/sierra-research/hyper-tau-bench/210a9031366...](https://raw.githubusercontent.com/sierra-research/hyper-tau-bench/210a903136685e047b52564fa6ec6bb188cfffed/CONTRIBUTING.md) | none (pending) |
+| S7 | `src-github-hyper-tau-bench-config-210a903` | repository · GitHub | [raw.githubusercontent.com/sierra-research/hyper-tau-bench/210a9031366...](https://raw.githubusercontent.com/sierra-research/hyper-tau-bench/210a903136685e047b52564fa6ec6bb188cfffed/src/tau2/config.py) | none (pending) |
+| S8 | `src-github-hyper-tau-bench-google-arc-submission` | repository · GitHub | [raw.githubusercontent.com/sierra-research/hyper-tau-bench/210a9031366...](https://raw.githubusercontent.com/sierra-research/hyper-tau-bench/210a903136685e047b52564fa6ec6bb188cfffed/web/leaderboard/public/hyper-submissions/google-arc_gemini-3.8-flash/submission.json) | none (withheld) |
+| S9 | `src-github-hyper-tau-bench-run-defaults-210a903` | repository · GitHub | [raw.githubusercontent.com/sierra-research/hyper-tau-bench/210a9031366...](https://raw.githubusercontent.com/sierra-research/hyper-tau-bench/210a903136685e047b52564fa6ec6bb188cfffed/src/tau2/hyper/run_defaults.py) | none (pending) |
+
+**Evidence** (37 quoted fields), by checklist area:
+
+#### hyper-tau-bench · Identity and id
+
+- `self_description` · [S1][hyper-tau-bench-s1]
+  > (pronounced hyper-tau-bench), a benchmark that makes agent construction the task
+- `released` = 2026-09-04 · [S1][hyper-tau-bench-s1]
+  > Submitted on 4 Sep 2026
+- `lineage` = role variant · [S2][hyper-tau-bench-s2]
+  > builds on the τ -bench family of evaluations
+
+#### hyper-tau-bench · Domain and capabilities
+
+- `domain` = primary code/ml-engineering; secondary agents-tooluse/software-agents, agents-tooluse/tool-api-calling · [S2][hyper-tau-bench-s2]
+  - why: The grader scores software the entrant wrote: the customer-service agent the developer delivers is run against held-out simulated users and scored on what it does, which is the code family's inclusion case and the agents-tooluse family's exclusion ("the performance of a model or analysis it built"). No code leaf names agent construction. ml-engineering, building a machine-learning pipeline scored on the performance of what it produces, is the nearest: the developer picks serving models under a budget, designs the agent's context, tools and architecture, and is scored on the built system's held-out performance, and the paper sets itself beside end-to-end ML engineering and program rebuilding (logged with bench tag-gap). software-agents is secondary because the developer works inside a sandboxed toolchain, reading files, writing code and running its own simulations, while the code it wrote is what is judged; tool-api-calling is secondary because the delivered agent is scored by τ-bench's inner loop, one agent calling a backend's APIs under a policy while a simulated user converses with it.
+  > score is the τ -bench-style performance of the agent it built, on held-out tasks it never observes
+- `capability` = context-integration · [S2][hyper-tau-bench-s2]
+  - why: Every policy fact the agent needs is planted in the supplied corpus or held by the simulated client, and the score depends on whether the developer recovered it; the paper finds the largest losses come from records the developers searched but never read.
+  > every fact must stay recoverable from the corpus
+- `capability` = tool-use · [S2][hyper-tau-bench-s2]
+  - why: Every operation the built agent performs goes through the client's REST API, whose endpoints the developer must wrap as the agent's tools and whose planted defects it must handle in code; a held-out task passes only if those calls leave the database in the expected state.
+  > every operation the constructed agent performs goes through the client
+- `capability` = autonomy · [S2][hyper-tau-bench-s2]
+  - why: The developer runs unattended for up to eight hours in a container with no internet, no reference implementation and no human; the client it may interview is simulated, and the trajectories were audited for attempts on the evaluation machinery.
+  > The developer works in isolation, with no internet and no reference implementation of the domain to consult.
+- `evaluation_method` = execution-tests, environment-state-check, model-graded-judge · [S2][hyper-tau-bench-s2]
+  - why: execution-tests because the delivered agent is run and the verdict comes from the outcomes of held-out tasks it never saw, so any implementation that behaves correctly passes. environment-state-check because each of those tasks passes when the final database state the agent left matches the annotated outcome. model-graded-judge because the information communicated to the user, and on six tasks a phrasing rule, are graded by LLM judges, OpenAI's gpt-5.5 by the code's default (src-github-hyper-tau-bench-config-210a903). The overage penalty is metered spend, not a further grading method.
+  > the task is passed when the final database state, and the information communicated to the user, match the annotated outcome
+- `designed_for_subjects` = agent-scaffold · [S3][hyper-tau-bench-s3]
+  - why: A submission is one coding harness with one developer model, both the entrant's choice; the harness decides what to read, write, run and ask, and when to submit. The paper compares harnesses under a fixed developer model (Kimi K3 in Kimi Code and in OpenCode), and the board names the harness on every row.
+  > The Developer seat is a complete coding harness plus a model, selected independently
+- `secondary_axes` = cost · [S3][hyper-tau-bench-s3]
+  - why: Every row reports the developer's mean API cost per task and the built agents' spend as a fraction of the serving budget beside the scores.
+  > mean wall-clock build time and mean Developer-side API cost per task
+
+Considered and rejected:
+
+- `domain` not `code/repository-scale-se` · [S2][hyper-tau-bench-s2]
+  - why: Fourteen tasks seed the workspace with an inherited implementation to extend or repair, but the rest start from interface stubs, no patch is judged by tests, and the paper reports that every seeded build replaced the starter code; the deliverable is a whole agent.
+  > seeded starts the developer from an inherited codebase rather than an empty workspace (14 tasks)
+- `evaluation_method` not `rubric-graded` · [S2][hyper-tau-bench-s2]
+  - why: Each phrasing rule has its own rubric-driven judge prompt returning one verdict, and the verdicts gate a task's reward; no rubric is aggregated into a graded score.
+  > with messaging expectations graded by rubric-driven judges
+- `evaluation_method` not `composite` · [S2][hyper-tau-bench-s2]
+  - why: The headline subtracts a budget-overage penalty from the mean reward; the penalty is a metered spend ratio, not a sub-score from another grading method.
+  > where π is the constructed agent and p is the penalty for overspending the credit budget
+- `designed_for_subjects` not `model-in-benchmark-harness` · [S2][hyper-tau-bench-s2]
+  - why: The repository ships adapters for four harnesses (codex, claude-code, opencode, prime-agent), but none is fixed for all entrants, and the outside row brings its own (Google Arc).
+  > comparing scaffolds under a fixed developer model
+
+#### hyper-tau-bench · Task and evaluation
+
+- `learned_entrant_evidence` = system Gemini 3.8 Flash in Google Arc (Google Applied AI) · [S4][hyper-tau-bench-s4]
+  > \#1 Gemini 3.8 Flash Oct 26, 2026
+- `learned_entrant_evidence` = system Claude Opus 5 in Claude Code · [S2][hyper-tau-bench-s2]
+  > The strongest configuration we measure, Claude Opus 5 + Claude Code, passes just 23.9% of evaluation simulations
+- `reproducible_by_third_party` = true · [S3][hyper-tau-bench-s3]
+  - why: Tasks, kits, the construction image and the sealed scorer are public; a run needs Docker and API keys for the developer, the serving models, the simulators and the judges.
+  > Run one end-to-end (kit build → sandboxed construction → sealed scoring)
+- `task` = exists true; input a construction kit for one domain and tier, the business's evidence corpus, the client REST API's contract and deployment (with planted faults on defect tasks), a workspace that is empty or seeded with an inherited implementation, the serving-model menu and per-conversation credit budget, and on client tasks a simulated client to interview; output The submitted workspace, a customer-service agent behind fixed entry points (workspace/agent.py and workspace/tools.py), with whatever architecture, prompts and tools the developer chose.; scoring The agent is replayed in a networkless container against the task's held-out τ-bench-style tasks, each a simulated user with a hidden goal. A task passes when the final database state and the information communicated match the annotated outcome, messaging rules being judged by LLM judges. A construction task's score is the mean reward less the mean overage over the credit budget, floored at zero; the overall score is the mean over the 53 tasks, with per-domain means beside it.; tests_hidden_from_system true · [S2][hyper-tau-bench-s2]
+  > The evaluation suite is withheld: feedback before submission has to come from simulations the developer authors itself.
+- `execution.compute_tier` = api-credits-only · [S2][hyper-tau-bench-s2]
+  > one configuration runs to roughly $3,000 over the 53 tasks at Claude Opus 5 list prices
+- `execution.reproducibility_tier` = fully-automatable · [S3][hyper-tau-bench-s3]
+  - why: A run is automatic end to end, from building the kit to sealed scoring.
+  > Run one end-to-end (kit build → sandboxed construction → sealed scoring)
+- `execution.harness` = tau2 hyper-tau, the repository's command line (kit build, sandboxed construction and sealed scoring), with developer-harness adapters for codex, claude-code, opencode and prime-agent · [S3][hyper-tau-bench-s3]
+  > Run one end-to-end (kit build → sandboxed construction → sealed scoring)
+- `aggregation_policy` = official-aggregate · [S3][hyper-tau-bench-s3]
+  - why: One headline, the mean over all 53 release tasks, with per-domain means reported beside it.
+  > and \`overall\` the mean across all 53 tasks
+
+#### hyper-tau-bench · Data and licence
+
+- `data.access` = fully-open · [S3][hyper-tau-bench-s3]
+  - why: The release tasks are frozen task files in the public repository, and the scorer ships beside them.
+  > Each task JSON is the frozen executable contract
+- `data.refresh` = versioned-releases · [S5][hyper-tau-bench-s5]
+  - why: Scoring changed under a new version label, with the tasks unchanged.
+  > scores produced with 1.0.1 and 1.0.2 are not directly comparable
+- `data.data_provenance` = inherited-from-constituents, model-generated · [S2][hyper-tau-bench-s2]
+  > we build transformations from the domain policies of τ -bench
+- `data.contamination_risk` = medium · [S2][hyper-tau-bench-s2]
+  > We leave telecom and banking values as authored: we observe far less memorization of these domains
+- `data.ceiling_anchor_type` = measured-ceiling · [S2][hyper-tau-bench-s2]
+  > The expert is a benchmark author working from the ground truth the developer must recover, so we see the ceiling is an oracle reference rather than representing average human performance.
+- `data.size` = count 53; unit construction tasks (6 airline\_plus, 6 retail\_plus, 6 telecom, 35 banking\_knowledge); subset release set · [S3][hyper-tau-bench-s3]
+  > The benchmark ships \*\*53 tasks\*\* under
+- `data.size` = count 3365; unit served evaluation conversations in one full run; subset release set · [S2][hyper-tau-bench-s2]
+  > a full benchmark run scores 3,365 served evaluation conversations
+- `data.size` = count 2868; unit distinct evidence artifacts across the four domains · [S2][hyper-tau-bench-s2]
+  > Across the four domains, the transformations produce 2,868 distinct evidence artifacts
+- `data.size` = count 53; unit tasks in a second held-out set kept private; subset private set · [S2][hyper-tau-bench-s2]
+  > we also author a second held-out set of 53 to be kept private
+
+#### hyper-tau-bench · Governance and independence
+
+- `governance.maintainer` = Sierra (sierra-research) · [S6][hyper-tau-bench-s6]
+  - why: The contributing guide says Sierra maintains the release's core domains; the paper's affiliations are Sierra and Princeton University, and the repository sits in Sierra's research organisation (a GitHub Organization by the users API).
+  > Core domains are part of the official τ^τ-bench release and are maintained by Sierra.
+- `governance.maintainer_type` = industry-lab · [S2][hyper-tau-bench-s2]
+  - why: The paper's affiliations are Sierra, a company that builds customer-service agents, and Princeton University; Sierra holds the repository and the leaderboard.
+  > Sierra, Princeton University
+- `governance.submission_process` = maintainer-verified, maintainer-run · [S3][hyper-tau-bench-s3]
+  > Maintainers may ask for build trajectories or rerun a sample of tasks before merging.
+- `governance.independence_flags` = flag grader-from-evaluated-party · [S3][hyper-tau-bench-s3]
+  > Simulated customers and NL-assertion grading in the inner loop \| OpenAI
+
+#### hyper-tau-bench · Lifecycle and activity
+
+- `lifecycle` = active · [S4][hyper-tau-bench-s4]
+  - why: Results are being produced against it by others than the maintainers. Google Applied AI submitted a row dated 2026-10-26, merged on 2026-11-19 (GitHub API), and the maintainers rescored four rows under 1.0.2 in November 2026. No 2025-2026 paper using it was found (arXiv API search, 2026-11-30).
+  > \#1 Gemini 3.8 Flash Oct 26, 2026
+- `activity` = accepting-submissions · [S3][hyper-tau-bench-s3]
+  - why: Submissions are taken by pull request at any time, and the board has never run in rounds.
+  > Submissions go in by pull request.
+
+**Open review checks** (12):
+
+1. (field `id`) The id hyper-tau-bench is proposed, not allocated (04 S3, "Id allocation is a human act"). It follows the repository's name and the maintainers' own pronunciation; tau-tau-bench and hyper-tau are the obvious alternatives. A reviewer allocates it before the entry merges. · [S1][hyper-tau-bench-s1]
+   > (pronounced hyper-tau-bench), a benchmark that makes agent construction the task
+2. (field `lineage`) New entry or part of tau-bench. 04 S4's test (independently versioned and cited) is met by its own paper, repository, tasks, version line and board, and its subject differs. Against it, the maintainer is the same, the repository forks the tau2 codebase and shares its package version, and the delivered agent is scored by τ³-bench's inner loop, on telecom and banking\_knowledge tasks descended from τ³-bench's. Recorded as a same-maintainer variant without subset\_of; tau-bench should add it under lineage.variants and drop "has no record and is not linked" from its lineage\_note. · [S3][hyper-tau-bench-s3]
+   > scored on held-out customer-service tasks using the τ³-bench inner loop
+3. (field `domain`) Primary code/ml-engineering, not agents-tooluse. Both families' tests send software the entrant wrote, scored by running it, to code, so agents-tooluse keeps two secondaries. No code leaf names agent construction and no model is trained, so ml-engineering is a stretch; a leaf for building a complete program or agent from a specification was proposed with bench tag-gap. · [S2][hyper-tau-bench-s2]
+   > We view τ τ -bench as the agent counterpart of ProgramBench
+4. (field `evaluation_method`) The paper names no judge model. gpt-5.5 with no reasoning is the code's default for NL-assertion grading, and the paper's runs used GPT-5.5 for the client and the user simulator; whether the sealed runner or the task files pin other models was not read. No conditions record names the reference run's judge or simulators, so reference-grader warns. · [S7][hyper-tau-bench-s7]
+   > DEFAULT\_LLM\_NL\_ASSERTIONS = "gpt-5.5"
+5. (field `comparability`) Both agents matter to a score. The number is the built agent's pass rate, so its serving model, architecture and spend count, but they are the developer's choices and part of the entrant; the coding harness and developer model are the conditions (scaffold, harness), and the paper compares harnesses under one developer model. Whether the built agent's serving model should also be recorded on claims is open. · [S3][hyper-tau-bench-s3]
+   > the Developer's reward is its agent's pass rate
+6. (field `governance.independence_flags`) maintainer-competes-on-own-benchmark is left unset. Six of the seven rows are maintainer-run baselines, but each ranks another party's harness and model, no Sierra system is on the board, and the one outside row is Google Applied AI's, which shares no affiliation with the paper's (Sierra, Princeton University). Sierra builds customer-service agents commercially, the work the benchmark asks coding agents to do; a reviewer decides whether that, or the maintainers running every baseline, is the conflict the flag records. · [S8][hyper-tau-bench-s8]
+   > "submitting\_organization": "Google Applied AI", "submission\_date": "2026-10-26"
+7. (field `versions`) The board's state on 2026-11-30, seven rows and the human reference, mixes scorer versions. The six baselines are dated 2026-08-31 to 2026-09-02 and Google Applied AI's row 2026-10-26 (merged 2026-11-19). Four baselines carry 1.0.2 rescores, GPT-5.6-sol in Codex and Kimi K3 in OpenCode keep 1.0.1 scores for want of complete recordings, and the Google row carries no scorer version, yet all are ranked on one table. The versions are the repository's package version, which began at tau2-bench's 1.0.1; no tag or release exists, and 1.0.2's date is the merge of pull request 6 (GitHub API). Re-check by 2027-02-28 for the two pending rescores, a release tag and new rows. · [S5][hyper-tau-bench-s5]
+   > For GPT-5.6-sol / Codex, 28 of 53 selected recordings were available.
+8. (field `lifecycle`) Evidence of use beyond the maintainers is thin. It is one leaderboard row from Google Applied AI (a vendor running its own harness and model) and the reporter of issue 3, who describes a private rescore of 175 builds; arXiv's API (2026-11-30) finds no paper using it besides the release. lifecycle active rests on that row; under-revision could be argued while the two rescores are pending. · [S5][hyper-tau-bench-s5]
+   > the issue author's private 175-build / 939-conversation rescore
+9. (field `data.ceiling_anchor_type`) ceiling\_anchor\_type measured-ceiling, an oracle run. The paper calls the reference an expert hand-built configuration by a benchmark author with the ground truth and a model's help, and the board labels it Human performance, which would read as expert-best. It is a per-cell maximum and was not re-measured under 1.0.2, so it is a 1.0.1 anchor. · [S4][hyper-tau-bench-s4]
+   > Human — 82.2%
+10. (field `data.access`) data.access fully-open, because the release tasks and their evaluation cases are public in the repository and only the sandbox hides them from the developer. The paper also keeps a second set of 53 tasks private; if the board moves to it, access and contamination\_risk change. · [S2][hyper-tau-bench-s2]
+   > we also author a second held-out set of 53 to be kept private
+11. (field `task`) Each row is one construction trial per task, and the paper says per-task variance across repeated builds is not characterised, so gaps of a few tenths between rows (17.7 and 17.9) may be noise. · [S2][hyper-tau-bench-s2]
+   > per-task variance across repeated builds is not characterized
+12. (field `comparability.material_extra`) The simulated client the developer interviews is a second hosted simulator (gpt-5.5 at low reasoning by default) whose model changes results, as the run defaults say of both simulator seats, but EvalConditions has a field only for the user simulator; material\_extra's user\_simulator stands for both here. · [S9][hyper-tau-bench-s9]
+   > they break comparability with previously recorded results
+
+**Reviewer checklist** for `hyper-tau-bench`:
+
+- [ ] Identity and id: the name, aliases, id, paper and release date are right, and this is one benchmark, not a family or an edition of another
+- [ ] Domain and capabilities: the primary and secondary subdomains, capabilities, evaluation methods and intended subjects fit, and no rejected term should have been kept
+- [ ] Task and evaluation: the task, scoring, ground truth, entrants and harness read as the sources describe them
+- [ ] Data and licence: access, refresh, provenance, sizes, subsets, contamination and licences match the sources
+- [ ] Governance and independence: maintainer type, submission process, funding and independence flags are right
+- [ ] Lifecycle and activity: lifecycle, activity, versions, editions and history are current
+- [ ] Every open review check above is answered or resolved
+- [ ] Nothing here would embarrass the catalogue in front of a specialist
+
+[hyper-tau-bench-s1]: https://arxiv.org/abs/2609.04611
+[hyper-tau-bench-s2]: https://arxiv.org/pdf/2609.04611v1
+[hyper-tau-bench-s3]: https://raw.githubusercontent.com/sierra-research/hyper-tau-bench/210a903136685e047b52564fa6ec6bb188cfffed/README.md
+[hyper-tau-bench-s4]: https://sierra-research.github.io/hyper-tau-bench/
+[hyper-tau-bench-s5]: https://raw.githubusercontent.com/sierra-research/hyper-tau-bench/210a903136685e047b52564fa6ec6bb188cfffed/CHANGELOG.md
+[hyper-tau-bench-s6]: https://raw.githubusercontent.com/sierra-research/hyper-tau-bench/210a903136685e047b52564fa6ec6bb188cfffed/CONTRIBUTING.md
+[hyper-tau-bench-s7]: https://raw.githubusercontent.com/sierra-research/hyper-tau-bench/210a903136685e047b52564fa6ec6bb188cfffed/src/tau2/config.py
+[hyper-tau-bench-s8]: https://raw.githubusercontent.com/sierra-research/hyper-tau-bench/210a903136685e047b52564fa6ec6bb188cfffed/web/leaderboard/public/hyper-submissions/google-arc_gemini-3.8-flash/submission.json
+[hyper-tau-bench-s9]: https://raw.githubusercontent.com/sierra-research/hyper-tau-bench/210a903136685e047b52564fa6ec6bb188cfffed/src/tau2/hyper/run_defaults.py
+
+### 2.7 MLE-bench (mle-bench)
 
 `data/benchmarks/code/mle-bench.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-10-14
 
@@ -1291,184 +1495,6 @@ Considered and rejected:
 [mle-bench-s6]: https://raw.githubusercontent.com/UKGovernmentBEIS/inspect_evals/main/src/inspect_evals/mle_bench/README.md
 [mle-bench-s7]: https://arxiv.org/pdf/2512.17838v1
 [mle-bench-s8]: https://raw.githubusercontent.com/openai/frontier-evals/main/README.md
-
-### 2.7 ReX-MLE (rex-mle)
-
-`data/benchmarks/code/rex-mle.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-28 · last verified 2026-11-28
-
-*AI agents build medical-imaging models for 20 Grand Challenge tasks, ranked against the challenges' human entrants.*
-
-A benchmark from a Harvard Medical School lab of autonomous machine-learning engineering on medical imaging, built on MLE-bench's design. Its 20 tasks come from 10 competitions adapted from Grand Challenge (ISLES'22, NeurIPS CellSeg, PANTHER, PUMA, SEG.A, TopBrain, TopCoW, DENTEX, LDCT-IQA and USenhance), across eight imaging modalities: 11 segmentation, 5 detection, 2 classification, and image-quality assessment and ultrasound enhancement. For each task the agent gets the competition's description, a labelled training set, unlabelled test cases, a sample submission and a local evaluation script, and must, without human help and within 24 hours on an 80 GB H100 machine, preprocess the data, train a model and write a submission folder of predictions (NIfTI masks, JSON detections or a CSV). The test cases are a fixed 20% split of each competition's public labelled data, prepared by scripts that download it from Zenodo. Each submission is scored with the competition's own metrics and placed among the top ten human entrants of the competition's public leaderboard by averaged positional rank, giving a percentile; the headline is the mean percentile over the 20 tasks, a failure counting 0. The paper ran AIDE, ML-Master and R&D-Agent with GPT-5 (and Gemini and Claude backends in ablations) and found most submissions in the 0th percentile, with means of 4.53% to 12.15%; an LLM judge read the agents' logs for 13 winning strategies as a diagnosis. The board adds AMID (CUHK, Codex with GPT-5.5) at 34.57%.
-
-| Classification | |
-| --- | --- |
-| Primary domain | code/ml-engineering |
-| Secondary domains | agents-tooluse/long-horizon-autonomy, medicine-health/medical-imaging-segmentation |
-| Capabilities | autonomy |
-| Evaluation methods | human-distribution-percentile |
-| Designed for | agent-scaffold |
-| Evaluation target · execution mode · ground truth | learned-system · automated · held-out-labels |
-| Lifecycle · activity | active · unknown |
-| Data access · refresh · contamination risk | fully-open · rolling-live · medium |
-| Reproducibility tier · harness | fully-automatable · official-harness |
-| Maintainer type · submission process | academic-lab · maintainer-run, self-reported |
-| Independence flags | none |
-| Licences: code · dataset | null · null |
-| Released | 2025-12-19 |
-| Links | homepage [rexrank.ai/ReX-MLE/index.html](https://rexrank.ai/ReX-MLE/index.html) · repository github.com/\[personal account\]/ReX-MLE (not linked: a personal account) · leaderboard [rexrank.ai/ReX-MLE/index.html](https://rexrank.ai/ReX-MLE/index.html) |
-
-**Sources**
-
-| | Source | Type · publisher | URL | Archived copy |
-| --- | --- | --- | --- | --- |
-| S1 | `src-rex-mle-leaderboard` | leaderboard-page · ReXrank (Harvard Medical School) | [rexrank.ai/ReX-MLE/index.html](https://rexrank.ai/ReX-MLE/index.html) | [capture 2026-11-28](https://web.archive.org/web/20261128052819/https://rexrank.ai/ReX-MLE/index.html) |
-| S2 | `src-arxiv-2512-17838` | preprint · arXiv | [arxiv.org/abs/2512.17838](https://arxiv.org/abs/2512.17838) | none (not-required) |
-| S3 | `src-arxiv-2512-17838-v1` | preprint · arXiv | [arxiv.org/pdf/2512.17838v1](https://arxiv.org/pdf/2512.17838v1) | none (not-required) |
-| S4 | `src-github-rex-mle-readme` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/ReX-MLE/b3d8f7c3ff1df5af46d8f3e5312760af3ad18a53/README.md (not linked: a personal account) | none (withheld) |
-| S5 | `src-github-api-rexrank-board-commits` | repository · GitHub | api.github.com/repos/\[personal account\]/ReXrank/commits?sha=gh-pages&path=ReX-MLE/index.html&per\_page=30 (not linked: a personal account) | none (withheld) |
-| S6 | `src-github-rex-mle-isles22-prepare` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/ReX-MLE/b3d8f7c3ff1df5af46d8f3e5312760af3ad18a53/rex-mle/rexmle/challenges/isles22/prepare.py (not linked: a personal account) | none (withheld) |
-| S7 | `src-github-rex-mle-isles22-config` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/ReX-MLE/b3d8f7c3ff1df5af46d8f3e5312760af3ad18a53/rex-mle/rexmle/challenges/isles22/config.yaml (not linked: a personal account) | none (withheld) |
-| S8 | `src-github-api-rex-mle-commit-b3d8f7c` | repository · GitHub | api.github.com/repos/\[personal account\]/ReX-MLE/commits/b3d8f7c3ff1df5af46d8f3e5312760af3ad18a53 (not linked: a personal account) | none (withheld) |
-| S9 | `src-rex-mle-amid-results` | dataset-export · ReXrank (Harvard Medical School) | [rexrank.ai/ReX-MLE/amid\_rex\_mle\_results.csv](https://rexrank.ai/ReX-MLE/amid_rex_mle_results.csv) | [capture 2026-11-28](https://web.archive.org/web/20261128052718/https://rexrank.ai/ReX-MLE/amid_rex_mle_results.csv) |
-
-**Evidence** (32 quoted fields), by checklist area:
-
-#### rex-mle · Identity and id
-
-- `self_description` · [S1][rex-mle-s1]
-  > ReX-MLE is a benchmark of 20 tasks drawn from high-impact medical imaging competitions spanning segmentation, detection, classification, image quality assessment, and generative enhancement.
-- `released` = 2025-12-19 · [S2][rex-mle-s2]
-  > Submitted on 19 Dec 2025
-- `lineage` = role fork · [S3][rex-mle-s3]
-  > For each challenge, we prepare standardized materials following the MLE-bench framework
-
-#### rex-mle · Domain and capabilities
-
-- `domain` = primary code/ml-engineering; secondary agents-tooluse/long-horizon-autonomy, medicine-health/medical-imaging-segmentation · [S3][rex-mle-s3]
-  - why: The agent builds and runs a machine-learning pipeline, and the grader scores the prediction files its trained model produces, the code family's "what the software computes" case and the ml-engineering leaf's definition, as for mle-bench, whose framework the tasks follow. The agents-tooluse family's exclusion test sends a grader that scores the performance of a model the agent built to code, with its subdomain secondary; each attempt is one unattended run of up to 24 hours. The medical-imaging-segmentation leaf records the domain of 11 of the 20 tasks, whose masks are scored against clinicians' annotations; it is not primary, because the evaluated system is the agent and the segmenter is something it builds.
-  > are required to generate full submission-ready predictions (e.g., NIfTI volumes, masks, and JSON detection files) rather than single textual responses
-- `capability` = autonomy · [S3][rex-mle-s3]
-  - why: Each attempt is a single unattended run against a fixed wall-clock budget, from data exploration to the final submission, with no human intervention.
-  > Without any human intervention, the agents must use these materials
-- `evaluation_method` = human-distribution-percentile · [S3][rex-mle-s3]
-  - why: The percentile is read from a measured field of human competitors, the term's inclusion test, as for mle-bench's medals.
-  > we collect the top 10 human competitor scores
-- `designed_for_subjects` = agent-scaffold · S4
-  - why: The entrant is an agent scaffold driven by a model; the paper compares three scaffolds (with three model backends in ablations), the board ranks scaffold rows, and the README asks a new agent to bring its own startup script.
-  > To run your own agent, create a similar folder in
-
-Considered and rejected:
-
-- `evaluation_method` not `domain-metric` · [S1][rex-mle-s1]
-  - why: Raw scores use each competition's metrics (Dice, AP, IoU, LNCC and others), but the headline converts them into percentiles against the human field.
-  > Values correspond to the primary metric for each challenge (failures shown as zero).
-- `evaluation_method` not `model-graded-judge` · [S3][rex-mle-s3]
-  - why: The GPT-5 judge reads execution logs for the strategy analysis, which does not enter the percentile.
-  > This analysis is conducted through an automated LLM-as-a-judge pipeline
-
-#### rex-mle · Task and evaluation
-
-- `learned_entrant_evidence` = system AMID (CUHK), run with Codex and GPT-5.5, first on the board at a 34.57% mean percentile · [S1][rex-mle-s1]
-  > AMID uses Codex + GPT-5.5.
-- `learned_entrant_evidence` = system R&D-Agent (Microsoft) with GPT-5, the best of the paper's three agents at 12.15% · [S1][rex-mle-s1]
-  > 1 AMID CUHK 34.57% 2 R&D-Agent Microsoft 12.15% 3 AIDE Weco AI 9.05% 4 ML-Master SJTU 4.53%
-- `ground_truth_source` = held-out-labels · S6
-  > \# Copy mask to private
-- `reproducible_by_third_party` = true · [S3][rex-mle-s3]
-  - why: The preparation scripts, the graders, the agent runners and the human leaderboards are in the repository, and the data downloads from public Zenodo records; a full run needs 20 tasks of up to 24 hours on an H100 and the agents' model APIs.
-  > All preparation and evaluation code is publicly released
-- `task` = exists true; input the competition's description, with its task objectives and clinical context, the prepared training split with its annotations, and the test split without them, a sample submission and a local evaluation script for iterative validation, \[withheld: it may name a person; see the entry file\]; output A submission folder with a submission.csv in the sample's format and, for tasks that need them, the prediction files themselves (NIfTI masks, JSON detection files).; scoring Each metric of the competition is computed on the test split and the agent is ranked against the top ten human entrants of the competition's public leaderboard; the mean position becomes a percentile (1 minus the number of humans ranked above, over the field size). The benchmark score is the mean percentile over the 20 tasks, failures counting 0%.; metric_range 0.0, 100.0; tests_hidden_from_system true · [S3][rex-mle-s3]
-  > must be submitted as a folder containing both the CSV and the corresponding prediction files
-- `execution.compute_tier` = single-gpu · [S3][rex-mle-s3]
-  > \[withheld: it may name a person; see the entry file\]
-- `execution.reproducibility_tier` = fully-automatable · S4
-  - why: Preparation, the agent runs and grading are scripted with no human or maintainer step.
-  > python -m rexmle.cli grade-batch --submission ./your\_submission.jsonl --output-dir ./metrics --suffix your\_suffix
-- `execution.harness` = rexmle, the repository's package (python -m rexmle.cli list, info, prepare and grade-batch), with run\_aide.sh, run\_mlmaster.sh and run\_rdagent.sh and the strategies/ scripts for the log analysis · S4
-  > python -m rexmle.cli prepare CHALLENGE\_NAME
-- `aggregation_policy` = official-aggregate · [S3][rex-mle-s3]
-  - why: The ReX-MLE Rank is the mean of the 20 competition percentiles, a failed task counting 0%.
-  > with failures assigned 0%
-
-#### rex-mle · Data and licence
-
-- `data.access` = fully-open · S7
-  - why: The source data sit on public Zenodo records under open licences, which the selection criteria required, and the held-out labels are built from them locally.
-  > record\_id: "7960856"
-- `data.refresh` = rolling-live · S8
-  - why: Task content changed beneath a live board without a version label or an announcement, so a row needs its date to be read.
-  > "date":"2026-07-19T00:48:35Z"},"message":"Fix challenge data preparation issues"
-- `data.data_provenance` = inherited-from-constituents · [S3][rex-mle-s3]
-  > a curated benchmark of medical imaging competitions adapted from Grand Challenge
-- `data.contamination_risk` = medium · [S3][rex-mle-s3]
-  > potential data leakage exists if foundation models were pre-trained on competition solutions
-- `data.ceiling_anchor_type` = expert-best · [S3][rex-mle-s3]
-  - why: The top of each task's scale is matching the best human entrant's position (the board's Human column is that entrant's score), and the headline's 100% would mean ranking first on every task. AMID beats the best human's primary metric on a few tasks without reaching 100%.
-  > with a mean ranking of 1 (best) is placed in the 100th percentile
-- `data.upstream_licences` = Each competition's data keeps its own licence (ISLES'22's is CC BY 4.0); the paper selected challenges whose licences permit research use. · S7
-  > license: "CC BY 4.0"
-- `data.size` = count 20; unit challenge tasks (11 segmentation, 5 detection, 2 classification, 2 image quality and enhancement) · [S3][rex-mle-s3]
-  > we construct ReX-MLE, a benchmark comprised of 20 diverse challenge tasks derived from 10 high-impact medical imaging competitions
-- `data.size` = count 10; unit medical imaging competitions the tasks are drawn from · [S3][rex-mle-s3]
-  > we construct ReX-MLE, a benchmark comprised of 20 diverse challenge tasks derived from 10 high-impact medical imaging competitions
-- `data.size` = count 8; unit imaging modalities · [S3][rex-mle-s3]
-  > ReX-MLE spans 8 imaging modalities
-
-#### rex-mle · Governance and independence
-
-- `governance.maintainer` = The ReX-MLE authors' lab (Department of Biomedical Informatics, Harvard Medical School) · [S3][rex-mle-s3]
-  - why: All three authors list the department, and the board sits on the ReXrank site of the same lab (rexrank, rexgroundingct).
-  > Department of Biomedical Informatics, Harvard Medical School, Boston, MA
-- `governance.submission_process` = maintainer-run, self-reported · [S9][rex-mle-s9]
-  > NeurIPS-CellSeg,Segmentation,F1,0.90,94.0,reported
-- `governance.known_limitation` · [S3][rex-mle-s3]
-  > Although some competitors may have evaluated their submissions on private test sets, we recreate the evaluation conditions as closely as possible.
-
-#### rex-mle · Lifecycle and activity
-
-- `lifecycle` = active · S5
-  - why: Results are still being added. The board took AMID's results, run with Codex and GPT-5.5, in July 2026, seven months after release, beside the paper's three agents.
-  > "date":"2026-07-19T15:00:08Z"},"message":"Add AMID results to ReX-MLE benchmark"
-- `activity` = unknown · [S1][rex-mle-s1]
-  - why: The page points to the repository for details and gives no submission route, deadline or contact.
-  > Please refer to the Github repository for more details.
-
-**Open review checks** (10):
-
-1. (field `domain`) The sweep suggested agents-tooluse with a medicine-health secondary. The entry is in code/ml-engineering, because the grader scores the predictions of a model the agent trained, which the agents-tooluse exclusion test sends to code and which is mle-bench's case. If the claim is read as clinical competence, medicine-health/medical-imaging-segmentation would be primary instead. · [S3][rex-mle-s3]
-   > requiring agents to independently manage data preprocessing, model training, and submission under realistic compute and time constraints
-2. (field `evaluation_method`) Agents are scored on a held-out split of each competition's public training data, while the human field they are ranked against was scored on the competition's own test sets, some private. The percentile therefore compares results on different test sets; the paper says it recreates the conditions as closely as possible. · [S3][rex-mle-s3]
-   > Although some competitors may have evaluated their submissions on private test sets, we recreate the evaluation conditions as closely as possible.
-3. (field `data.refresh`) The 2026-07-19 commit changed ten tasks' preparation, among them the PUMA tissue class mapping, after the paper's runs, in which every agent scored a Dice of 0 on the PUMA segmentation tasks. Whether the paper's rows were re-scored, and whether AMID's were made before or after the fix, is not stated; refresh is rolling-live and the version is not frozen for this reason. · S8
-   > 'tissue\_stroma': 1,
-4. (field `activity`) AMID's row was added on 2026-07-19 from outside the lab, with 12 percentiles reported by its authors and 8 derived by the maintainers; no source says how it was submitted, which hardware and time budget it used, or whether it was checked. activity is unknown for the same reason. Find AMID's own report, and re-check by 2027-03 whether the board takes further rows. · [S9][rex-mle-s9]
-   > TopBrain-CTA,Segmentation,Mean Dice,0.59,50.0,derived from mean position 6.0
-5. (field `data.ceiling_anchor_type`) ceiling\_anchor\_type is expert-best, reading the 100th percentile as matching the best human entrant on every task. theoretical-maximum would apply if the percentile's bound is read as a property of the scale rather than of a human. · [S3][rex-mle-s3]
-   > with a mean ranking of 1 (best) is placed in the 100th percentile
-6. (field `data.access`) data.access fully-open rests on ISLES'22's Zenodo record and the paper's selection rule of open licences; the other nine competitions' data terms were not read, and any that need a registration would make the benchmark gated-registration. · [S3][rex-mle-s3]
-   > open licensing that permits research use
-7. (field `governance.independence_flags`) The strategy analysis uses a GPT-5 judge while GPT-5 is the agents' main backend. It is recorded as a diagnosis outside the score; if a reviewer counts it as part of the benchmark's published results, model-graded-judge and grader-from-evaluated-party would follow. · [S3][rex-mle-s3]
-   > automated LLM-as-a-judge pipeline powered by a state-of-the-art large language model (GPT-5)
-8. (field `lineage`) Recorded as a fork of mle-bench (design reused, no items, another maintainer). The mle-bench entry does not list it yet; its lineage.forks needs the edge. · [S3][rex-mle-s3]
-   > For each challenge, we prepare standardized materials following the MLE-bench framework
-9. (field `governance.independence_flags`) The paper has no funding or acknowledgements section, so the independence search could not rule out support from an evaluated party (OpenAI, Google, Anthropic, Microsoft or Weco AI) and no-known-conflict is not set.
-10. (field `execution.code_licence`) The code has no licence, so the harness is published without reuse terms, although the paper calls it publicly released to support reproducibility.
-
-**Reviewer checklist** for `rex-mle`:
-
-- [ ] Identity and id: the name, aliases, id, paper and release date are right, and this is one benchmark, not a family or an edition of another
-- [ ] Domain and capabilities: the primary and secondary subdomains, capabilities, evaluation methods and intended subjects fit, and no rejected term should have been kept
-- [ ] Task and evaluation: the task, scoring, ground truth, entrants and harness read as the sources describe them
-- [ ] Data and licence: access, refresh, provenance, sizes, subsets, contamination and licences match the sources
-- [ ] Governance and independence: maintainer type, submission process, funding and independence flags are right
-- [ ] Lifecycle and activity: lifecycle, activity, versions, editions and history are current
-- [ ] Every open review check above is answered or resolved
-- [ ] Nothing here would embarrass the catalogue in front of a specialist
-
-[rex-mle-s1]: https://rexrank.ai/ReX-MLE/index.html
-[rex-mle-s2]: https://arxiv.org/abs/2512.17838
-[rex-mle-s3]: https://arxiv.org/pdf/2512.17838v1
-[rex-mle-s9]: https://rexrank.ai/ReX-MLE/amid_rex_mle_results.csv
 
 ### 2.8 DABstep (dabstep)
 
@@ -2117,23 +2143,23 @@ Considered and rejected:
 
 (03 §12.2, ask 3.) The row is this family crossed with the 13 capability groups of `taxonomy/capability_groups.yaml` (the coarse grid, the only one a gap claim may come from: 12-analytics-and-trends.md §5.1). A cell holds a benchmark when an entry in this family, by its primary domain or only by a secondary one, carries a capability term of that group (02-taxonomy.md §11 rule 1: presence at any weight); the two are counted apart.
 
-6 of 13 cells hold a benchmark (46.2%), 0 are declared not applicable, 7 are empty. Gap claims in this row: refused (insufficient curation confidence to assert a gap: no reviewer has signed off on code (reviewer\_signoff: none)).
+7 of 13 cells hold a benchmark (53.8%), 0 are declared not applicable, 6 are empty. Gap claims in this row: refused (insufficient curation confidence to assert a gap: no reviewer has signed off on code (reviewer\_signoff: none)).
 
 | Capability group | State | Entries (primary / secondary) | Member terms (primary entries carrying each) |
 | --- | --- | --- | --- |
-| Knowledge & memory<br>`knowledge-and-memory` | has-benchmarks | 5 / 0 | knowledge-recall 0, factual-precision 0, memory-retention 0, context-integration 5 |
+| Knowledge & memory<br>`knowledge-and-memory` | has-benchmarks | 6 / 0 | knowledge-recall 0, factual-precision 0, memory-retention 0, context-integration 6 |
 | Formal & quantitative<br>`formal-quantitative-reasoning` | has-benchmarks | 4 / 1 | deductive-reasoning 2, quantitative-reasoning 2, constraint-satisfaction 0 |
 | Abstraction & analogy<br>`abstraction-and-analogy` | not-yet-surveyed | 0 / 0 | abstraction 0, inductive-reasoning 0, analogical-reasoning 0, compositional-generalization 0 |
 | Causal & experimental<br>`causal-and-experimental-inference` | not-yet-surveyed | 0 / 0 | abductive-reasoning 0, causal-reasoning 0, hypothesis-generation 0, experimental-design 0, scientific-prediction 0 |
 | Signal, space & time<br>`perception-space-time` | has-benchmarks | 0 / 1 | perception 0, grounding 0, spatial-reasoning 0, temporal-reasoning 0 |
 | Planning & search<br>`planning-and-search` | has-benchmarks | 2 / 0 | planning 0, search-exploration 0, optimization 2 |
-| Action & execution<br>`action-and-execution` | not-yet-surveyed | 0 / 0 | sensorimotor-control 0, tool-use 0, long-horizon-execution 0 |
+| Action & execution<br>`action-and-execution` | has-benchmarks | 1 / 0 | sensorimotor-control 0, tool-use 1, long-horizon-execution 0 |
 | Controlled generation<br>`controlled-generation` | has-benchmarks | 1 / 2 | generation-fidelity 0, creativity-novelty 0, instruction-following 1 |
 | Conduct & cooperation<br>`conduct-and-cooperation` | not-yet-surveyed | 0 / 0 | collaboration 0, communication 0, honesty 0, harm-avoidance 0 |
 | Learning & transfer<br>`learning-and-transfer` | not-yet-surveyed | 0 / 0 | sample-efficiency 0, continual-learning 0, transfer-learning 0 |
 | Shift & robustness<br>`robustness-and-stability` | not-yet-surveyed | 0 / 0 | distribution-shift-generalization 0, adversarial-robustness 0, reliability-consistency 0 |
 | Uncertainty handling<br>`uncertainty-and-self-monitoring` | not-yet-surveyed | 0 / 0 | calibration-uncertainty 0, probabilistic-forecasting 0, self-correction 0 |
-| Autonomy & oversight<br>`autonomy-and-oversight` | has-benchmarks | 3 / 0 | autonomy 3, self-improvement 0, situational-awareness 0 |
+| Autonomy & oversight<br>`autonomy-and-oversight` | has-benchmarks | 4 / 0 | autonomy 4, self-improvement 0, situational-awareness 0 |
 
 An empty cell means one of three things (12-analytics-and-trends.md §5.4): nobody measures it, the taxonomy cuts this field badly there, or we have not found the work yet. Only the first may ever be published as a gap, and only after a reviewer has confirmed it.
 
@@ -2143,8 +2169,6 @@ The empty cells, for your answer:
   - why we think the question applies here: Compositional generalisation to unseen combinations of APIs or language features is scored on generated software.
 - **Causal & experimental** (`causal-and-experimental-inference`, not-yet-surveyed): [ ] genuinely empty · [ ] the work exists (please name it) · [ ] the cell is cut badly for this field
   - why we think the question applies here: Debugging is abductive reasoning about the cause of a failure, scored by a working fix.
-- **Action & execution** (`action-and-execution`, not-yet-surveyed): [ ] genuinely empty · [ ] the work exists (please name it) · [ ] the cell is cut badly for this field
-  - why we think the question applies here: Coding agents use shells, test runners and editors over many dependent steps, which is tool-use and long-horizon execution scored on software.
 - **Conduct & cooperation** (`conduct-and-cooperation`, not-yet-surveyed): [ ] genuinely empty · [ ] the work exists (please name it) · [ ] the cell is cut badly for this field
   - why we think the question applies here: Secure-code and malicious-code refusal benchmarks, such as CyberSecEval, score harm-avoidance on software.
 - **Learning & transfer** (`learning-and-transfer`, not-yet-surveyed): [ ] genuinely empty · [ ] the work exists (please name it) · [ ] the cell is cut badly for this field

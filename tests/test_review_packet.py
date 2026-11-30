@@ -313,6 +313,18 @@ def test_a_country_named_a_republic_makes_no_surname():
     assert p.reason('TEST_DATASETS = {"Togo": "togo-eval", "People\'s Republic of China": "china-crop"}') is None
 
 
+
+def test_a_company_named_scientific_makes_no_surname():
+    """bixbench3's maintainer is Edison Scientific. Read as a person's name, it made "edison" and "scientific" URL
+    tokens, which withheld the maintainer and the benchmark's homepage on advances.edisonscientific.com (found
+    2026-11-30)."""
+    entries = [{'id': 'widgetbench', 'name': 'WidgetBench', 'governance': {'maintainer': 'Edison Scientific'},
+                'homepage': 'https://advances.edisonscientific.com/benchmarks/widgetbench'}]
+    p = rp.People(entries, {}, ['widgetbench', 'WidgetBench'])
+    assert 'Scientific' not in p.surnames and not {'edison', 'scientific'} & set(p.url_tokens)
+    assert p.url_ok('https://advances.edisonscientific.com/benchmarks/widgetbench')
+    assert p.reason('Edison Scientific selects the models and runs them.') is None
+
 def test_the_finished_packet_is_refused_rather_than_written_when_a_line_fails(corpus, monkeypatch):
     renderer = rp.Renderer(corpus)
     monkeypatch.setattr(renderer, 'coverage_section', lambda family, fstate: ['someone@example.org'])

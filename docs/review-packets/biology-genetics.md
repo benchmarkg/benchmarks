@@ -2,11 +2,11 @@
 
 # Review packet: Biology and genetics
 
-`biology-genetics` · 27 published entries · Core family · 18 subdomains · data as of 2026-11-28 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`biology-genetics` · 28 published entries · Core family · 18 subdomains · data as of 2026-11-30 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
-Everything below is generated from the catalogue's files. Verification status of the family's 27 entries: 27 `ai-drafted-unverified`. No reviewer has signed this family off yet (`reviewer_signoff: none`), so every entry in it is badged `curation_confidence: unreviewed` and no gap is asserted in its row (14-roadmap.md Phase 1, "The honest gate").
+Everything below is generated from the catalogue's files. Verification status of the family's 28 entries: 28 `ai-drafted-unverified`. No reviewer has signed this family off yet (`reviewer_signoff: none`), so every entry in it is badged `curation_confidence: unreviewed` and no gap is asserted in its row (14-roadmap.md Phase 1, "The honest gate").
 
 How to read an entry: each evidenced field shows its value, the curator's reason where one was given, the verbatim quote it rests on and the Source it is quoted from (S1, S2, ... in the entry's Sources table, with the URL and the archived copy). Code has checked that every quote is an exact substring of the stored extract of its Source; whether the quote supports the value is what a reviewer judges. Text that may name a person is not reproduced here (\[withheld: it may name a person; see the entry file\]); the entry file has it.
 
@@ -36,7 +36,7 @@ How to read an entry: each evidenced field shows its value, the curator's reason
 | 13 | `drug-target-interaction`<br>Drug target interaction | Predicting whether a compound binds a specified biological target and how strongly. | 3 + 3 | has benchmarks |
 | 14 | `systems-biology`<br>Systems biology | Modelling the behaviour of a biological network or pathway as a whole system rather than predicting properties of its individual components. | 2 + 0 | has benchmarks |
 | 15 | `phylogenetics`<br>Phylogenetics | Inferring evolutionary relationships among sequences or organisms from molecular data. | 0 + 0 | surveyed and empty (survey note 2026-11-05, data/surveys/biology-genetics/phylogenetics.yaml); declared a gap-matrix placeholder |
-| 16 | `bioinformatics-analysis`<br>Bioinformatics analysis | Executing a multi-step computational analysis over real biological data files to reach a stated scientific answer. | 1 + 0 | has benchmarks |
+| 16 | `bioinformatics-analysis`<br>Bioinformatics analysis | Executing a multi-step computational analysis over real biological data files to reach a stated scientific answer. | 2 + 0 | has benchmarks |
 | 17 | `neuroscience-decoding`<br>Neuroscience decoding | Recovering a stimulus, intention or behavioural variable from recorded neural activity. | 1 + 0 | has benchmarks |
 | 18 | `brain-model-alignment`<br>Brain model alignment | Scoring how well a model's internal representations predict measured neural responses to the same inputs. | 1 + 0 | has benchmarks |
 
@@ -54,7 +54,7 @@ Your answer:
 
 How these were chosen, the same way every time: only fully classified entries (a primary domain, at least one capability, evaluation method and intended subject, a lifecycle, a data access and a reproducibility tier set), taken in rounds of one per primary subdomain so that they cover as many subdomains as possible, and within a round the entries with the most quoted evidence first (ties by id); then listed in subdomain order. An entry that is not fully classified is used only when fewer than ten are, and says what it lacks.
 
-Not in this packet (17): `bend`, `bixbench`, `brain-score`, `cafa`, `cagi`, `cameo`, `capri`, `casp`, `dream5-network-inference`, `lafa`, `lit-pcba`, `moleculeace`, `open-problems`, `posebusters`, `proteingym`, `rna-puzzles`, `virtual-cell-challenge`. `python scripts/review_packet.py --family biology-genetics --all` renders every entry.
+Not in this packet (18): `bend`, `bixbench`, `brain-score`, `cafa`, `cagi`, `cameo`, `capri`, `casp`, `dream5-network-inference`, `lafa`, `lit-pcba`, `mlomics`, `moleculeace`, `open-problems`, `posebusters`, `proteingym`, `rna-puzzles`, `virtual-cell-challenge`. `python scripts/review_packet.py --family biology-genetics --all` renders every entry.
 
 | # | Entry | Primary subdomain | Evidenced fields | Open review checks |
 | ---: | --- | --- | ---: | ---: |
@@ -63,10 +63,10 @@ Not in this packet (17): `bend`, `bixbench`, `brain-score`, `cafa`, `cagi`, `cam
 | 2.3 | [Protein Engineering Tournament](#23-protein-engineering-tournament-protein-engineering-tournament) | `protein-design` | 43 | 14 |
 | 2.4 | [Runs N' Poses](#24-runs-n-poses-runs-n-poses) | `protein-ligand-cofolding` | 53 | 11 |
 | 2.5 | [GUE](#25-gue-gue) | `regulatory-genomics` | 51 | 12 |
-| 2.6 | [MLOmics](#26-mlomics-mlomics) | `transcriptomics` | 41 | 10 |
-| 2.7 | [CM4AI/AnVIL Cell Map Prediction DREAM Challenge](#27-cm4aianvil-cell-map-prediction-dream-challenge-cell-map-prediction-dream) | `single-cell-analysis` | 50 | 11 |
-| 2.8 | [ASAP Discovery x OpenADMET Antiviral Competition](#28-asap-discovery-x-openadmet-antiviral-competition-asap-antiviral-competition) | `drug-target-interaction` | 57 | 12 |
-| 2.9 | [BEELINE](#29-beeline-beeline) | `systems-biology` | 45 | 12 |
+| 2.6 | [CM4AI/AnVIL Cell Map Prediction DREAM Challenge](#26-cm4aianvil-cell-map-prediction-dream-challenge-cell-map-prediction-dream) | `single-cell-analysis` | 50 | 11 |
+| 2.7 | [ASAP Discovery x OpenADMET Antiviral Competition](#27-asap-discovery-x-openadmet-antiviral-competition-asap-antiviral-competition) | `drug-target-interaction` | 57 | 12 |
+| 2.8 | [BEELINE](#28-beeline-beeline) | `systems-biology` | 45 | 12 |
+| 2.9 | [BixBench3](#29-bixbench3-bixbench3) | `bioinformatics-analysis` | 45 | 12 |
 | 2.10 | [Neural Latents Benchmark](#210-neural-latents-benchmark-neural-latents-benchmark) | `neuroscience-decoding` | 49 | 11 |
 
 ### 2.1 CAID (caid)
@@ -1195,203 +1195,7 @@ Considered and rejected:
 [gue-s9]: https://arxiv.org/pdf/2306.15006v1
 [gue-s10]: https://drive.google.com/file/d/1uOrwlf07qGQuruXqGXWMpPn8avBoW7T-/view?usp=sharing
 
-### 2.6 MLOmics (mlomics)
-
-`data/benchmarks/biology-genetics/mlomics.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-05 · last verified 2026-11-05
-
-*Twenty TCGA cancer multi-omics datasets for classifying, clustering and imputing patients' profiles.*
-
-\[withheld: it may name a person; see the entry file\]
-
-| Classification | |
-| --- | --- |
-| Primary domain | biology-genetics/transcriptomics |
-| Secondary domains | - |
-| Capabilities | scientific-prediction |
-| Evaluation methods | classification-metric, statistical-fit |
-| Designed for | domain-specialist-model, classical-algorithm |
-| Evaluation target · execution mode · ground truth | learned-system · automated · held-out-labels |
-| Lifecycle · activity | active · no-submission-channel |
-| Data access · refresh · contamination risk | fully-open · null · unknown |
-| Reproducibility tier · harness | fully-automatable · official-harness |
-| Maintainer type · submission process | individual · maintainer-run |
-| Independence flags | no-known-conflict |
-| Licences: code · dataset | CC-BY-4.0 · CC-BY-4.0 |
-| Released | 2024-09-02 |
-| Links | homepage github.com/\[personal account\]/Cancer-Multi-Omics-Benchmark (not linked: a personal account) · repository github.com/\[personal account\]/Cancer-Multi-Omics-Benchmark (not linked: a personal account) · dataset [huggingface.co/datasets/AIBIC/MLOmics](https://huggingface.co/datasets/AIBIC/MLOmics) |
-
-**Sources**
-
-| | Source | Type · publisher | URL | Archived copy |
-| --- | --- | --- | --- | --- |
-| S1 | `src-mlomics-scidata-2025` | paper · \[withheld: it may name a person; see the entry file\] | [europepmc.org/article/PMC/PMC12125382](https://europepmc.org/article/PMC/PMC12125382) | none (not-required) |
-| S2 | `src-arxiv-2409-02143` | preprint · arXiv | [arxiv.org/abs/2409.02143](https://arxiv.org/abs/2409.02143) | none (not-required) |
-| S3 | `src-cmgl-bioinformatics-2026` | paper · Bioinformatics (Oxford University Press) | [europepmc.org/article/PMC/PMC13712188](https://europepmc.org/article/PMC/PMC13712188) | none (not-required) |
-| S4 | `src-github-mlomics-readme` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/Cancer-Multi-Omics-Benchmark/fdb9da0b3e184ad31c6c50f588acce20f2aefdd1/README.md (not linked: a personal account) | none (withheld) |
-| S5 | `src-hf-api-mlomics` | dataset-card · Hugging Face | [huggingface.co/api/datasets/AIBIC/MLOmics](https://huggingface.co/api/datasets/AIBIC/MLOmics) | [capture 2026-11-05](https://web.archive.org/web/20261105111801/https://huggingface.co/api/datasets/AIBIC/MLOmics) |
-| S6 | `src-gdc-data-access-processes` | documentation · National Cancer Institute, Genomic Data Commons | [gdc.cancer.gov/access-data/data-access-processes-and-tools](https://gdc.cancer.gov/access-data/data-access-processes-and-tools) | [capture 2026-10-24](https://web.archive.org/web/20261024065553/https://gdc.cancer.gov/access-data/data-access-processes-and-tools) |
-| S7 | `src-arxiv-2409-02143-v1` | preprint · arXiv | [arxiv.org/pdf/2409.02143v1](https://arxiv.org/pdf/2409.02143v1) | none (not-required) |
-| S8 | `src-github-mlomics-run-classifiers` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/Cancer-Multi-Omics-Benchmark/fdb9da0b3e184ad31c6c50f588acce20f2aefdd1/Baseline\_and\_Metric/Classification/Baselines/Python/XGBoost\_SVM\_RF\_LR/run\_classifiers.py (not linked: a personal account) | capture 2026-11-05 (not linked: the page is under a personal account) |
-| S9 | `src-figshare-28729127` | dataset-card · figshare | [api.figshare.com/v2/articles/28729127](https://api.figshare.com/v2/articles/28729127) | none (not-required) |
-
-**Evidence** (41 quoted fields), by checklist area:
-
-#### mlomics · Identity and id
-
-- `self_description` · [S1][mlomics-s1]
-  > we introduce MLOmics, an open cancer multi-omics database aiming at serving better the development and evaluation of bioinformatics and machine learning models.
-- `released` = 2024-09-02 · [S2][mlomics-s2]
-  > Submitted on 2 Sep 2024 (v1), last revised 16 Jun 2025 (this version, v3)
-- `release_venue` = \[withheld: it may name a person; see the entry file\] · [S2][mlomics-s2]
-  > \[withheld: it may name a person; see the entry file\]
-
-#### mlomics · Domain and capabilities
-
-- `domain` = primary biology-genetics/transcriptomics · [S1][mlomics-s1]
-  - why: Every dataset is bulk tumour profiling of TCGA patients, two of whose four omics are bulk expression (mRNA and miRNA sequencing), and 15 of the 20 datasets ask for the patient's cancer type or molecular subtype, a biological state, either as a label (6) or as clusters (9), the primary leaf's definition and the majority (ADR-0016). The five imputation datasets recover masked omics values and fit no leaf; they inherit the parent's. Methylation and copy number are not expression, and no leaf names multi-omics integration (review\_checks).
-  > All samples were uniformly processed to contain four omics types: mRNA expression, microRNA expression, DNA methylation, and copy number variations
-- `capability` = scientific-prediction · [S1][mlomics-s1]
-  - why: The classification tasks predict a tumour's cancer type or molecular subtype from its measured omics and score the prediction against TCGA's labels; the imputation tasks predict measured values that were masked. The clustering tasks score a partition without labels (review\_checks).
-  > We re-label patient samples to support subtyping evaluation.
-- `evaluation_method` = classification-metric, statistical-fit · [S1][mlomics-s1]
-  - why: Classification (pan-cancer and gold-standard subtypes) is scored by precision, recall and F1, with NMI and ARI between the predicted groups and the true labels, all statistics of predicted labels against a key. Imputation is scored by error between imputed and masked measured values (MSE in the paper; MAE and RMSE in the current README), which is statistical-fit. The nine clustering datasets are scored by the silhouette coefficient and the log-rank p-value of survival between clusters, which compare with no labelled key and have no term (failure 2026-11-05-mlomics-001); they are left out of the list.
-  > For classification evaluation, we opt for precision (Pre), recall (Re), and F1-score (F1).
-- `designed_for_subjects` = domain-specialist-model, classical-algorithm · [S1][mlomics-s1]
-  - why: The entrants are models built for cancer multi-omics tasks, trained from scratch on each dataset, such as Subtype-GAN, DCAP, MAUI, XOmiVAE, CustOmics and DeepCC for classification and MCluster-VAEs for clustering; general learners (XGBoost, SVM, random forest, logistic regression) are fitted to the same tasks. Several imputation baselines contain no learned component, such as mean imputation.
-  > Mean Imputation that imputes the missing entry with mean values of entries around it (Mean)
-
-Considered and rejected:
-
-- `domain` not `medicine-health/diagnosis-triage` · [S1][mlomics-s1]
-  - why: The paper frames the classification tasks as aids to early diagnosis, and the clustering is partly scored on survival, but no clinical case is presented and the labels are TCGA cancer types and molecular subtypes, a biological state of the tumour rather than a clinical endpoint, which the biology-genetics family's exclusion test keeps here (review\_checks).
-  > These two classification tasks potentially improve cancer early diagnostic accuracy and treatment outcomes.
-- `capability` not `hypothesis-generation` · [S1][mlomics-s1]
-  - why: The paper presents subtype clustering as discovery of new subtypes, but the score is a cluster-quality and survival statistic, not a judged or tested hypothesis.
-  > Cancer subtyping remains an open question under fierce debate for most cancers, especially rare types.
-- `capability` not `sample-efficiency` · [S1][mlomics-s1]
-  - why: The paper notes the small subtype cohorts (typically under 100 patients a class), but no task varies the training data to report learning from few samples; CMGL's subsampling runs are its own protocol (as\_used).
-  > Since clustering is the primary focus of the subtyping task, due to the limited sample size (typically
-
-#### mlomics · Task and evaluation
-
-- `learned_entrant_evidence` = system XOmiVAE · S4
-  > \| XOmiVAE \| 0.894 \| 0.795 \| 0.774 \|
-- `learned_entrant_evidence` = system CMGL · [S3][mlomics-s3]
-  > On four MLOmics cancer-subtype tasks and the 32-class pan-cancer task, CMGL consistently improves over the strongest baseline
-- `ground_truth_source` = held-out-labels · [S1][mlomics-s1]
-  > During the test, the masked missing values are used for evaluating the model performance
-- `reproducible_by_third_party` = true · [S1][mlomics-s1]
-  - why: The datasets are a public, ungated download, and the repository holds the preprocessing, the baselines and the metrics.
-  > All codes and resources of MLOmics are publicly available under the CC-BY-4.0. The code for preprocessing
-- `task` = exists true; input per-patient feature tables (CSV, features by samples) of mRNA expression, miRNA expression, DNA methylation and copy number for one dataset, at the Original, Aligned or Top feature scale, for imputation, the same tables with entries masked uniformly at random at a missing rate of 0.3, 0.5 or 0.7; output A cancer type or gold-standard subtype per patient (classification), a cluster assignment per patient (clustering), or values for the masked entries (imputation).; scoring Precision, recall and F1, with NMI and ARI, against the labels for classification; silhouette coefficient and log-rank p-value of survival between clusters for clustering; error on the masked entries (MSE in the paper; MAE and RMSE in the README) for imputation. Reported per dataset and metric, with no aggregate and no fixed train/test split. · [S1][mlomics-s1]
-  > MLOmics provides datasets in three feature scales for 20 classification, clustering, and omics imputation learning tasks.
-- `execution.reproducibility_tier` = fully-automatable · S4
-  - why: Data and labels are public, and the repository's runners train and score every baseline with no human, physical or maintainer-only step. Some deep baselines need extra packages.
-  > Public datasets, documentation, and unified runners under \`scripts/\`
-- `execution.harness` = The repository's runners (scripts/run\_classification.sh, run\_clustering.sh, run\_imputation.sh) over utils/data\_loader.py, with the baselines and metrics under Baseline\_and\_Metric/ · S4
-  > Reproducible evaluation protocols (PREC, NMI, ARI, SIL, LPS, MAE, RMSE)
-- `aggregation_policy` = none-by-design · S4
-  > These tables are reference points for comparison, not an exhaustive SOTA contest.
-
-#### mlomics · Data and licence
-
-- `as_used` = protocol Four gold-standard subtype tasks and the pan-cancer task, each under five-fold stratified cross-validation with 70/10/20 train, validation and test partitions per fold, scored by accuracy, macro- and weighted-F1, macro-recall, macro-AUC and macro-AUPRC. · [S3][mlomics-s3]
-  > benchmark experiments follow five-fold stratified cross-validation. In each fold, 70% of each cohort is used for training, 10% for validation, and 20% for testing.
-- `data.access` = fully-open · [S5][mlomics-s5]
-  - why: The datasets, labels and survival tables included, are a public download from Hugging Face (not gated) and figshare under CC BY 4.0, with no registration. They are processed from TCGA data the GDC releases as open access (upstream\_licences); no controlled-access file is redistributed according to the sources read (review\_checks).
-  > "gated":false
-- `data.data_provenance` = curated-public-database · [S1][mlomics-s1]
-  > The data were sourced from TCGA via the Genomic Data Commons (GDC) Data Portal
-- `data.dataset_licence` = CC-BY-4.0 · [S1][mlomics-s1]
-  > The MLOmic main datasets are now accessible under the Creative Commons 4.0 Attribution (CC-BY-4.0)
-- `data.upstream_licences` = TCGA data from the NCI Genomic Data Commons, whose open tier (high-level, non-identifiable genomic data and most clinical elements) needs no authorisation, while its controlled tier needs dbGaP authorisation. The paper does not state which tier each input came from. · [S6][mlomics-s6]
-  > Open access data generally includes high level genomic data that is not individually identifiable
-- `data.size` = count 8314; unit patients over 32 cancer types, each with four omics · [S1][mlomics-s1]
-  > MLOmics contains 8,314 patient samples covering all 32 cancer types with four omics types, stratified features, and extensive baselines.
-- `data.size` = count 20; unit datasets, one task each (1 pan-cancer, 5 gold-standard subtype, 9 clustering, 5 imputation) · [S1][mlomics-s1]
-  > MLOmics provides datasets in three feature scales for 20 classification, clustering, and omics imputation learning tasks.
-- `data.size` = count 1704; unit patients in the five gold-standard subtype datasets (COAD 260, BRCA 671, GBM 243, LGG 246, OV 284), the same cohorts as the imputation datasets; subset arXiv v1 Table 1 · [S7][mlomics-s7]
-  > 8314 260 671 243 246 284
-- `execution.code_licence` = CC-BY-4.0 · [S1][mlomics-s1]
-  > All codes and resources of MLOmics are publicly available under the CC-BY-4.0. The code for preprocessing
-- `subsets` = id mlomics#pan-cancer-classification; label Pan-cancer classification (32 cancer types); items 8314; scored_separately true · [S1][mlomics-s1]
-  > MLOmics provides six labeled datasets: one pan-cancer dataset and five gold-standard subtype datasets (GS-COAD, GS-BRCA, GS-GBM, GS-LGG, and GS-OV).
-- `subsets` = id mlomics#pan-cancer-classification; label Pan-cancer classification (32 cancer types); items 8314; scored_separately true · S4
-  > \| Pan-cancer classification \| 10 \| PREC, NMI, ARI \|
-- `subsets` = id mlomics#subtype-classification; label Gold-standard subtype classification (GS-BRCA, GS-COAD, GS-GBM, GS-LGG, GS-OV); items 1704; scored_separately true · [S1][mlomics-s1]
-  > Some subtypes have been well-studied in prior research and widely accepted as the golden standard.
-- `subsets` = id mlomics#subtype-classification; label Gold-standard subtype classification (GS-BRCA, GS-COAD, GS-GBM, GS-LGG, GS-OV); items 1704; scored_separately true · [S1][mlomics-s1]
-  > we provide normalized mutual information (NMI) and adjusted rand index (ARI) to evaluate the agreement between the clustering results obtained by different methods and the true labels.
-- `subsets` = id mlomics#subtype-clustering; label Cancer subtype clustering (nine rarer cancers, unlabelled); scored_separately true · [S1][mlomics-s1]
-  > MLOmics provides nine unlabeled rare cancer datasets (ACC, KIRP, KIRC, LIHC, LUAD, LUSC, PRAD, THCA, and THYM) for this learning task.
-- `subsets` = id mlomics#subtype-clustering; label Cancer subtype clustering (nine rarer cancers, unlabelled); scored_separately true · [S1][mlomics-s1]
-  > log-rank test p-value on survival time (LPS)
-- `subsets` = id mlomics#omics-imputation; label Omics data imputation (Imp-BRCA, Imp-COAD, Imp-GBM, Imp-LGG, Imp-OV); items 1704; scored_separately true · [S1][mlomics-s1]
-  > MLOmics provides five omics datasets with missing values (Imp-BRCA, Imp-COAD, Imp-GBM, Imp-LGG, and Imp-OV).
-- `subsets` = id mlomics#omics-imputation; label Omics data imputation (Imp-BRCA, Imp-COAD, Imp-GBM, Imp-LGG, Imp-OV); items 1704; scored_separately true · S4
-  > \| Omics data imputation \| 7 \| MAE, RMSE \|
-
-#### mlomics · Governance and independence
-
-- `governance.maintainer` = The MLOmics authors, with the repository in a personal GitHub account and the data in the AIBIC Hugging Face organisation and on figshare · S4
-  - why: The README links the code repository and the Hugging Face dataset as the benchmark's homes; no source read names an institution as holding either, and what AIBIC stands for is not stated.
-  > \- \[Hugging Face dataset\](https://huggingface.co/datasets/AIBIC/MLOmics)
-- `governance.submission_process` = maintainer-run · [S1][mlomics-s1]
-  > MLOmics will be continuously updated with baselines and evaluations on the defined learning tasks.
-- `governance.independence_flags` = flag no-known-conflict · [S1][mlomics-s1]
-  > The authors declare no competing interests.
-- `governance.funding` · [S1][mlomics-s1]
-  > NSF award SCH-2205289, SCH-2014438, and IIS-2034479
-
-#### mlomics · Lifecycle and activity
-
-- `lifecycle` = active · [S3][mlomics-s3]
-  - why: New methods are still evaluated on MLOmics; CMGL (Bioinformatics, first published 2026-10-01) reports four of its subtype tasks and the pan-cancer task. The maintainers refreshed the resources in July 2026 and last pushed the repository on 2026-10-24 (GitHub API), which is maintenance evidence, not lifecycle.
-  > On four MLOmics cancer-subtype tasks and the 32-class pan-cancer task, CMGL consistently improves over the strongest baseline
-- `activity` = no-submission-channel · S4
-  - why: The README keeps tables of the maintainers' own baseline runs and offers runners whose results land in the user's own directory; no leaderboard, server or submission route exists.
-  > These tables are reference points for comparison, not an exhaustive SOTA contest.
-
-**Open review checks** (10):
-
-1. (field `domain`) Primary leaf. transcriptomics is defined on bulk gene expression, and two of MLOmics' four omics are bulk expression; methylation and copy number are not, and every baseline integrates all four. No leaf names bulk multi-omics integration. medicine-health/diagnosis-triage was rejected because the labels are TCGA cancer types and molecular subtypes rather than a clinical endpoint, but the paper frames classification as diagnostic and the clustering is partly scored on survival. · [S1][mlomics-s1]
-   > These two classification tasks potentially improve cancer early diagnostic accuracy and treatment outcomes.
-2. (field `task`) Benchmark status. The journal paper calls MLOmics a database (a Data Descriptor), and no train/test split is fixed in the released data. The classical runner draws its own stratified 80/20 split with seed 42, and CMGL uses five-fold 70/10/20 cross-validation, so scores from different papers are not computed on the same test data. · S8
-   > X, y\_enc, test\_size=args.test\_size, random\_state=42, stratify=y\_enc)
-3. (field `evaluation_method`) The metric set differs between documents. The paper names precision, recall and F1 (with NMI and ARI) for classification and MSE for imputation; the README's classification table ranks the clustering methods (SNF to MCluster-VAEs) by PREC, NMI and ARI and gives MAE and RMSE for imputation; the classical runner reports accuracy and macro-F1. Which is canonical is not stated. · S8
-   > f1 = f1\_score(y\_te, y\_pred, average='macro')
-4. (field `versions`) \[withheld: it may name a person; see the entry file\] · [S7][mlomics-s7]
-   > Top Features 2K+ genes, etc.
-5. (field `data.access`) data.access is fully-open on the strength of MLOmics' own ungated, CC BY 4.0 files. The paper does not say which GDC access tier each input came from. The GDC page puts high-level, non-identifiable genomic data and most clinical elements in the open tier, but the tier of each input file (the copy-number calls especially) and of the clinical annotation file was not checked file by file. · [S6][mlomics-s6]
-   > Open access data generally includes high level genomic data that is not individually identifiable
-6. (field `governance.maintainer_type`) maintainer\_type individual rests on the personal-account repository. The data sit in a Hugging Face organisation (AIBIC) whose holder is not stated in any source read; if it is a university lab's, academic-lab fits better.
-7. (field `evaluation_method`) The clustering tasks (9 of 20 datasets) are scored by the silhouette and a survival log-rank p-value, which no evaluation-method term covers (failure 2026-11-05-mlomics-001); the list carries only the classification and imputation methods. · [S1][mlomics-s1]
-   > To evaluate the goodness of clustering we opt for the classic Silhouette coefficient (SIL)
-8. (field `execution.code_licence`) code\_licence CC-BY-4.0 is the paper's statement; the repository has no LICENSE file and GitHub reports none, and CC BY is not a software licence. The bundled third-party baselines carry their own licences.
-9. (field `lifecycle`) Current use rests on one 2026 paper, CMGL, which uses its own partitions and metrics. Europe PMC lists about 20 works citing MLOmics in 2025-2026; the others (CMIGAT, CancerSubtypeXplore, a multi-omic imputation preprint and reviews) were not read. · [S3][mlomics-s3]
-   > \[withheld: it may name a person; see the entry file\]
-10. (field `designed_for_subjects`) designed\_for\_subjects puts the general learners (XGBoost, SVM, random forest, logistic regression) under domain-specialist-model with the multi-omics models, because the tasks belong to cancer genomics; clustering algorithms such as SNF and NEMO, which fit no network, may be closer to classical-algorithm.
-
-**Reviewer checklist** for `mlomics`:
-
-- [ ] Identity and id: the name, aliases, id, paper and release date are right, and this is one benchmark, not a family or an edition of another
-- [ ] Domain and capabilities: the primary and secondary subdomains, capabilities, evaluation methods and intended subjects fit, and no rejected term should have been kept
-- [ ] Task and evaluation: the task, scoring, ground truth, entrants and harness read as the sources describe them
-- [ ] Data and licence: access, refresh, provenance, sizes, subsets, contamination and licences match the sources
-- [ ] Governance and independence: maintainer type, submission process, funding and independence flags are right
-- [ ] Lifecycle and activity: lifecycle, activity, versions, editions and history are current
-- [ ] Every open review check above is answered or resolved
-- [ ] Nothing here would embarrass the catalogue in front of a specialist
-
-[mlomics-s1]: https://europepmc.org/article/PMC/PMC12125382
-[mlomics-s2]: https://arxiv.org/abs/2409.02143
-[mlomics-s3]: https://europepmc.org/article/PMC/PMC13712188
-[mlomics-s5]: https://huggingface.co/api/datasets/AIBIC/MLOmics
-[mlomics-s6]: https://gdc.cancer.gov/access-data/data-access-processes-and-tools
-[mlomics-s7]: https://arxiv.org/pdf/2409.02143v1
-[mlomics-s9]: https://api.figshare.com/v2/articles/28729127
-
-### 2.7 CM4AI/AnVIL Cell Map Prediction DREAM Challenge (cell-map-prediction-dream)
+### 2.6 CM4AI/AnVIL Cell Map Prediction DREAM Challenge (cell-map-prediction-dream)
 
 `data/benchmarks/biology-genetics/cell-map-prediction-dream.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-28 · last verified 2026-11-28
 
@@ -1637,7 +1441,7 @@ Considered and rejected:
 [cell-map-prediction-dream-s19]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643951
 [cell-map-prediction-dream-s20]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643952
 
-### 2.8 ASAP Discovery x OpenADMET Antiviral Competition (asap-antiviral-competition)
+### 2.7 ASAP Discovery x OpenADMET Antiviral Competition (asap-antiviral-competition)
 
 `data/benchmarks/biology-genetics/asap-antiviral-competition.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-05 · last verified 2026-11-05
 
@@ -1870,7 +1674,7 @@ Considered and rejected:
 [asap-antiviral-competition-s9]: https://raw.githubusercontent.com/asapdiscovery/asap-polaris-blind-challenge-examples/56fcb82739721616a1ed6690f826e12befcb42d6/LICENSE
 [asap-antiviral-competition-s10]: https://openadmet.org/blindchallenges/
 
-### 2.9 BEELINE (beeline)
+### 2.8 BEELINE (beeline)
 
 `data/benchmarks/biology-genetics/beeline.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-05 · last verified 2026-11-05
 
@@ -2078,6 +1882,226 @@ Considered and rejected:
 [beeline-s7]: https://zenodo.org/api/records/19009603
 [beeline-s8]: https://arxiv.org/html/2607.13120v1
 [beeline-s9]: https://zenodo.org/api/records/3701939
+
+### 2.9 BixBench3 (bixbench3)
+
+`data/benchmarks/biology-genetics/bixbench3.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-30 · last verified 2026-11-30
+
+*AI agents reproduce published biology studies' analyses from raw data, graded against the studies' own result tables.*
+
+A benchmark from Edison Scientific in which an AI agent carries out the computational analyses of a published biology study end to end, starting from the study's raw data. Each of its 20 tasks, drawn from papers across 17 assay types and 9 scientific domains, gives the agent a research objective, method guidance naming the tools, parameters and contrasts to use, the raw inputs (7 to 241 GB, 67 GB on average, such as FASTQ files) and an output contract for each required artifact, such as a count matrix, a differential-expression table or a set of called peaks. The agent runs for up to 24 hours on a 32-vCPU cloud VM in an Inspect AI ReAct loop with a shell, Python, a text editor, a tool to request web access and a submit tool; a GPT-5.5 adjudicator refuses requests for the original paper or its processed results. The 138 artifacts are graded programmatically against the published ones, by the product of whichever of row and column recovery F1, Lin's concordance correlation, macro F1 of categorical labels and genomic-interval overlap F1 fit the artifact. An artifact passes at 0.80, a threshold calibrated against expert ratings; a task scores the share of its artifacts that pass, and the benchmark score is the mean over the 20 tasks. The paper's 13 models scored 0.00 to 0.48, and the maintainers' leaderboard has since added newer models. Known weaknesses the sources name: the method is prescribed, so choosing the analysis is not tested, and errors in the source papers are inherited.
+
+| Classification | |
+| --- | --- |
+| Primary domain | biology-genetics/bioinformatics-analysis |
+| Secondary domains | agents-tooluse/long-horizon-autonomy |
+| Capabilities | tool-use, context-integration |
+| Evaluation methods | composite, classification-metric, statistical-fit |
+| Designed for | model-in-benchmark-harness, agent-scaffold |
+| Evaluation target · execution mode · ground truth | learned-system · automated · held-out-labels |
+| Lifecycle · activity | active · no-submission-channel |
+| Data access · refresh · contamination risk | gated-registration · null · medium |
+| Reproducibility tier · harness | fully-automatable · official-harness |
+| Maintainer type · submission process | industry-lab · maintainer-run |
+| Independence flags | none |
+| Licences: code · dataset | CC-BY-SA-4.0 · CC-BY-SA-4.0 |
+| Released | 2026-08-26 |
+| Links | homepage [advances.edisonscientific.com/benchmarks/bixbench3](https://advances.edisonscientific.com/benchmarks/bixbench3) · repository [github.com/EdisonScientific/BixBench3](https://github.com/EdisonScientific/BixBench3) · dataset [huggingface.co/datasets/EdisonScientific/BixBench3](https://huggingface.co/datasets/EdisonScientific/BixBench3) |
+
+**Sources**
+
+| | Source | Type · publisher | URL | Archived copy |
+| --- | --- | --- | --- | --- |
+| S1 | `src-arxiv-2608-25286-v2` | preprint · arXiv | [arxiv.org/pdf/2608.25286v2](https://arxiv.org/pdf/2608.25286v2) | none (not-required) |
+| S2 | `src-arxiv-2608-25286` | preprint · arXiv | [arxiv.org/abs/2608.25286v2](https://arxiv.org/abs/2608.25286v2) | none (not-required) |
+| S3 | `src-edison-advances-bixbench3` | leaderboard-page · Edison Scientific (Edison Advances) | [advances.edisonscientific.com/benchmarks/bixbench3](https://advances.edisonscientific.com/benchmarks/bixbench3) | none (pending) |
+| S4 | `src-github-edison-bixbench3-readme` | repository · GitHub | [raw.githubusercontent.com/EdisonScientific/BixBench3/d0e0bbb41222335b...](https://raw.githubusercontent.com/EdisonScientific/BixBench3/d0e0bbb41222335b1b8878f533a58466a3a782dc/README.md) | none (pending) |
+| S5 | `src-hf-api-edison-bixbench3` | dataset-card · Hugging Face | [huggingface.co/api/datasets/EdisonScientific/BixBench3](https://huggingface.co/api/datasets/EdisonScientific/BixBench3) | [capture 2026-11-24](https://web.archive.org/web/20261124165544/https://huggingface.co/api/datasets/EdisonScientific/BixBench3) |
+| S6 | `src-futurehouse-about` | documentation · FutureHouse | [www.futurehouse.org/about](https://www.futurehouse.org/about) | [capture 2026-10-14](https://web.archive.org/web/20261014033706/https://www.futurehouse.org/about) |
+
+**Evidence** (45 quoted fields), by checklist area:
+
+#### bixbench3 · Identity and id
+
+- `self_description` · [S1][bixbench3-s1]
+  > Here we introduce BixBench3, a benchmark that measures the capacity of AI agents to process raw biological data through to scientific results.
+- `released` = 2026-08-26 · [S2][bixbench3-s2]
+  > Submitted on 26 Aug 2026
+- `lineage` = role fork · [S1][bixbench3-s1]
+  > each comparable to the individual tasks that challenged models just one year ago in BixBench
+
+#### bixbench3 · Domain and capabilities
+
+- `domain` = primary biology-genetics/bioinformatics-analysis; secondary agents-tooluse/long-horizon-autonomy · [S1][bixbench3-s1]
+  - why: Every task is a sequence of computational analyses over a published study's raw biological data files, scored on the results those analyses produce, which is the primary leaf's definition (bixbench is its qualifying example). The paper's own claim is a long horizon, with runs averaging 6.8 hours and 695 model turns in one unattended episode, the secondary leaf's case; the analysis subdomain describes the task, so it stays primary, as for bixbench and collider-bench.
+  > BixBench3 evaluates whether an AI agent can reconstruct the analysis of a published computational-biology study from raw data, producing structured artifacts that are graded against the corresponding published results
+- `capability` = tool-use · [S1][bixbench3-s1]
+  - why: Every analysis exists only as commands and code the agent runs through the five tools (a persistent shell, Python, a text editor, a web-access request and submit), and each call's output is what it acts on next; the paper's failure modes include environment setup failures and repetitive retries of failing commands.
+  > Every agent had five tools
+- `capability` = context-integration · [S1][bixbench3-s1]
+  - why: The supplied raw data and reference files determine the artifacts, and the protocol refuses the agent the published results it is scored against, so the score rests on what it derives from the supplied material.
+  > An LLM adjudicator denied resources that could leak the expected answers
+- `evaluation_method` = composite, classification-metric, statistical-fit · [S1][bixbench3-s1]
+  - why: composite because the artifact score multiplies sub-scores from different methods, set-recovery F1 (classification-metric) and concordance correlation of continuous values (statistical-fit), and the pass rate and task mean are built on it; the constituent methods are tagged beside it, as the term asks.
+  > Each artifact is graded using one or more of four different metrics.
+- `designed_for_subjects` = model-in-benchmark-harness, agent-scaffold · [S1][bixbench3-s1]
+  - why: The paper and the leaderboard run every model inside the maintainers' harness, built on Inspect AI's ReAct loop with the same five tools, prompt and limits, and each row names only the model, which is model-in-benchmark-harness; the model decides each call and when to submit. The README's grade command scores any directory of artifacts against the published ones, so an entrant's own agent can be scored too, which is agent-scaffold. See review\_checks.
+  > The agent harness was implemented with Inspect AI (AI Security Institute, UK, 2024).
+
+Considered and rejected:
+
+- `domain` not `biology-genetics/transcriptomics` · [S1][bixbench3-s1]
+  - why: Most tasks analyse transcriptomic data, but the leaf is inferring a biological state or condition from bulk expression, and here the scored outputs are the analysis artifacts themselves (count matrices, differential-expression tables, enrichments), from single-cell, epigenomic, proteomic and microbiome data too.
+  > Transcriptomics is the most common type of data (16 tasks)
+- `capability` not `long-horizon-execution` · [S1][bixbench3-s1]
+  - why: Each task's artifacts form a dependency graph from raw data, and runs are long, but the agent can rerun and revise any step within the 24-hour limit, so an intermediate error forecloses success only by using up the budget, not by itself, which the term's inclusion test asks; bixbench and collider-bench reject it on the same reading. See review\_checks.
+  > The artifacts in each task form a dependency graph from raw data to downstream analyses
+- `capability` not `instruction-following` · [S1][bixbench3-s1]
+  - why: An artifact that breaks its output contract scores zero, and the paper calls one model's format violations instruction-following errors, but the score is the artifacts' agreement with the published ones; obeying the method guidance is not scored on its own, and the process judge's rubric scores sit outside the benchmark score.
+  > These were instruction-following errors that most other models did not make.
+- `capability` not `experimental-design` · [S1][bixbench3-s1]
+  - why: The research question and the methods are given; the agent executes a prescribed plan, which the term's exclusion reads as a protocol given and only executed.
+  > BixBench3 does not test the ability of agents to decide which analyses or questions are worth pursuing
+- `capability` not `reliability-consistency` · [S1][bixbench3-s1]
+  - why: Each model ran each task once (13 models by 20 tasks), so nothing is scored across repeated runs.
+  > producing 260 completed runs and 1,794 graded artifact evaluations
+- `evaluation_method` not `model-graded-judge` · [S1][bixbench3-s1]
+  - why: The LLM judge reads each attempt only to tag failure modes; the score is computed by the programmatic grader, and the README records a judge failure without replacing the grade.
+  > The judge received the task prompt, the agent-written METHODS.md, a compacted execution trace, the numeric grading summary, and previews of the generated artifacts.
+- `evaluation_method` not `numeric-tolerance-match` · [S1][bixbench3-s1]
+  - why: The 0.80 pass threshold applies to the multiplied artifact score, a statistic over a whole table, not a tolerance on one numeric answer.
+  > The 0.80 threshold was chosen based on domain-expert review of a subset of artifacts.
+- `evaluation_method` not `domain-metric` · [S1][bixbench3-s1]
+  - why: Interval recovery under a reciprocal-overlap rule is genomics practice, but the statistic is an F1, which the term's exclusion keeps as a general statistic. See review\_checks.
+  > Genomic-interval recovery (overlap F1) measures recovery of genomic regions under an artifact-specific overlap rule.
+- `evaluation_method` not `expert-panel-assessment` · [S1][bixbench3-s1]
+  - why: Domain experts rated 25 agent-generated artifacts only to calibrate the pass threshold and to refine prompts; no expert scores an entrant.
+  > Experts were asked to rate 25 agent-generated artifacts from 1 to 5
+- `designed_for_subjects` not `tool-augmented-model` · [S1][bixbench3-s1]
+  - why: The model chooses every tool call and ends the run itself with the submit tool inside the benchmark's loop, which the term's exclusion sends to model-in-benchmark-harness.
+  > alternating between model responses and tool calls while retaining the resulting messages and outputs in its context
+- `designed_for_subjects` not `hosted-inference-endpoint` · [S1][bixbench3-s1]
+  - why: Models were reached through first-party APIs or OpenRouter, and routing GLM 5.2 across five providers lowered its cache hit rate and raised its cost, but the designed-for subject is the model at its maximum thinking effort, not the serving path.
+  > GLM 5.2 completions were served from Fireworks, Baseten, Nebius, Together, and Chutes
+
+#### bixbench3 · Task and evaluation
+
+- `learned_entrant_evidence` = system GPT 5.6 Sol in the BixBench3 harness · [S1][bixbench3-s1]
+  > GPT 5.6 Sol was the highest-scoring model, reaching an average score of 0.48 across tasks
+- `learned_entrant_evidence` = system gemini-4-argon in the BixBench3 harness · [S3][bixbench3-s3]
+  > Leader gemini-4-argon 0.523
+- `reproducible_by_third_party` = true · [S4][bixbench3-s4]
+  - why: The runner, the grader and the task prompts are released, and the inputs and reference artifacts are staged from the maintainers' storage buckets. A run needs a billed Google Cloud project, provider API keys (OpenAI's always, for the adjudicator and the process judge) and Cell Ranger obtained under 10x Genomics' licence (execution.harness\_gotcha).
+  > This repository contains the public runner and grader code.
+- `task` = exists true; input a prompt in four parts, general instructions (workspace, installed software, network policy, reporting), the research objective with the data provided, method guidance naming tools, parameters, contrasts and filters, and the required outputs with each artifact's path, format and columns, the study's raw inputs (such as FASTQ files) and reference files, read-only, 7 to 241 GB per task, a Docker container on a 32-vCPU, 128 GB VM with Python, R, Java and package managers, a gateway that allows package registries and reference data, and an adjudicated request\_web\_access tool; output Each required artifact as a file at its exact path and format, beside a METHODS.md that describes how each was produced; the run ends when the agent submits or hits 24 hours or 5,000 messages.; scoring Each artifact is aligned with the published artifact and scored by the product of its applicable metrics (row and column F1, Lin's CCC, macro F1 of labels, interval overlap F1); it passes at 0.80 or above, a task scores the share of its artifacts that pass, and a model's score is the mean over the 20 tasks. A process judge's failure-mode tags are reported apart.; tests_hidden_from_system true · [S1][bixbench3-s1]
+  > In each task, an agent receives a research objective, methodological guidance, and raw data derived from a published scientific study
+- `execution.compute_tier` = api-credits-only · [S1][bixbench3-s1]
+  - why: The models are reached through provider APIs, and their spend is the main cost of a run (on average $43 per task attempt in the paper, up to $525); the protocol also mandates one CPU-only cloud VM per run in the user's billed Google Cloud project, with no GPU. See review\_checks.
+  > Each agent ran on a Google Cloud n2-standard-32 virtual machine (VM) with 32 vCPUs, 128 GB of memory, a 500 GB boot disk, and no GPU.
+- `execution.reproducibility_tier` = fully-automatable · [S4][bixbench3-s4]
+  - why: Runs, grading and the process judge are automatic, with the adjudicator and judge model calls, so a run needs no human or physical step.
+  > Agent artifacts are graded deterministically against published ground truth artifacts
+- `execution.harness` = BixBench3 (uv run bixbench3 setup-runtime once, then run, status and complete per task, or grade for an existing artifacts directory), an Inspect AI ReAct agent with five tools on a GCP n2-standard-32 VM behind a network gateway and a GPT-5.5 adjudicator · [S4][bixbench3-s4]
+  > This repository contains the public runner and grader code.
+- `execution.harness_gotcha` · [S4][bixbench3-s4]
+  > The benchmark network adjudicator and process judge use GPT-5.5
+- `execution.est_cost_usd` = min 0.35; max 129.14; basis Per task attempt, each model's mean list-price API cost across the 20 tasks (Figure 4A), from Gemini 3.1 Flash Lite to Gemini 3.1 Pro Preview; the single longest attempt cost $525, and the VM, adjudicator and judge are extra. · [S1][bixbench3-s1]
+  > with a minimum cost of $0.35 and a maximum of $129.14
+- `aggregation_policy` = official-aggregate · [S1][bixbench3-s1]
+  - why: A model's BixBench3 score is the mean of its 20 task scores, each the share of the task's artifacts that pass; the leaderboard ranks by it.
+  > its mean task score across the 20 tasks, where each task score is the proportion of artifacts that pass.
+
+#### bixbench3 · Data and licence
+
+- `data.access` = gated-registration · [S5][bixbench3-s5]
+  - why: The official copy of the task set on Hugging Face is gated by a click-through form, and no source read names an ungated official copy; the reference labels are released, not withheld.
+  > "gated":"auto"
+- `data.data_provenance` = curated-public-database, model-generated · [S1][bixbench3-s1]
+  > A paper was eligible for inclusion in BixBench3 when its raw data were publicly accessible, at least four ground-truth artifacts were available (typically as supplementary materials)
+- `data.contamination_risk` = medium · [S1][bixbench3-s1]
+  > An LLM adjudicator denied resources that could leak the expected answers
+- `data.ceiling_anchor_type` = theoretical-maximum · [S1][bixbench3-s1]
+  - why: The task score is a proportion bounded at 1, and the published artifacts are the ground truth, so matching them is the bound; no oracle rerun of the original analyses and no human baseline is published.
+  > score is the proportion of its artifacts that pass
+- `data.dataset_licence` = CC-BY-SA-4.0 · [S5][bixbench3-s5]
+  > license:cc-by-sa-4.0
+- `data.upstream_licences` = The raw scientific data and the published artifacts keep their original authors', repositories' and publishers' terms. · [S4][bixbench3-s4]
+  > Mirrored raw scientific data and published artifacts retain their original upstream terms
+- `data.size` = count 20; unit tasks, one per published study; subset v1.0.0 · [S1][bixbench3-s1]
+  > Across 20 BixBench3 tasks encompassing the generation of 138 unique artifacts
+- `data.size` = count 138; unit graded artifacts; subset v1.0.0 · [S1][bixbench3-s1]
+  > The benchmark is constructed from 20 studies spanning 17 assay types and 9 scientific domains, with 138 total graded artifacts.
+- `data.size` = 2 items · [S1][bixbench3-s1]
+  > The raw input data size averages 67 GB per task, ranging from 7 to 241 GB
+- `execution.code_licence` = CC-BY-SA-4.0 · [S4][bixbench3-s4]
+  > Edison-authored code and benchmark materials are licensed under CC BY-SA 4.0.
+
+#### bixbench3 · Governance and independence
+
+- `governance.maintainer` = Edison Scientific · [S1][bixbench3-s1]
+  - why: The dataset and the repository sit in Edison Scientific's Hugging Face and GitHub organisations (both checked as organisations through their APIs), the results page is Edison's, and every author was an Edison employee during the study.
+  > All authors were employed by Edison Scientific for the duration of this study.
+- `governance.maintainer_type` = industry-lab · [S6][bixbench3-s6]
+  - why: Edison Scientific, which holds the dataset, the repository and the leaderboard, is a for-profit company, spun out of FutureHouse in 2025.
+  > Edison Scientific, a for-profit company that spun out of FutureHouse in 2025, commercializes the AI tools.
+- `governance.submission_process` = maintainer-run · [S3][bixbench3-s3]
+  > Average score Average cost (USD) Average output tokens Published
+- `governance.known_limitation` · [S1][bixbench3-s1]
+  > the benchmark inherits any limitations that may be present in its source papers
+
+#### bixbench3 · Lifecycle and activity
+
+- `lifecycle` = active · [S3][bixbench3-s3]
+  - why: The maintainers keep running new models and publishing them on the leaderboard, last on 2026-10-16, seven rows after the paper's 13. No source read shows anyone else producing results (review\_checks).
+  > Released 2026-08-26 Last updated 2026-10-16
+- `activity` = no-submission-channel · [S1][bixbench3-s1]
+  - why: The leaderboard is live, but the maintainers choose and run the models and no source gives anyone else a way to enter; the paper says only that it will be updated as models are released.
+  > As new models are released, BixBench3 will be updated on Edison Advances.
+
+**Open review checks** (12):
+
+1. (field `lineage`) Identity and lineage. The id bixbench3 is proposed here (04 S3, id allocation is a human act). The entry is a fork of bixbench because Edison Scientific, FutureHouse's 2025 spin-out, holds it and FutureHouse's page calls the two independent; the same reading made BixBench-Hypothesis a fork. If the reviewer reads Edison as having taken over BixBench's maintenance (FutureHouse says its AI systems moved to Edison; it does not say its benchmarks did), a same-maintainer variant would follow instead. The link rests on the name and the paper's comparison, not on shared items or design; if neither counts as growing out of BixBench, role root with no edge would follow. bixbench.yaml needs the matching forks entry and lineage\_note. · [S6][bixbench3-s6]
+   > FutureHouse and Edison Scientific are two independent organizations.
+2. (field `lifecycle`) lifecycle active rests on the maintainers' own leaderboard. No 2025-2026 paper was found that reports BixBench3 results from outside Edison; two later preprints (arXiv 2609.34274, 2610.07614) discuss it as related work without running it, and a hackathon repository under a personal GitHub account (created 2026-11-14) reports scaffold experiments on task 9 alone. That repository names individuals, so it is not a Source. · [S3][bixbench3-s3]
+   > Released 2026-08-26 Last updated 2026-10-16
+3. (field `activity`) Live state on 2026-11-30. The leaderboard has 20 rows, led by gemini-4-argon at 0.523, seven of them added from 2026-09-21 to 2026-10-16 after the paper; GPT 5.6 Sol, the paper's leader, is sixth at 0.480. The later rows' reference settings are on an unmerged branch (pull request 1, 2026-10-28). Re-check the board and whether that branch merges (which would change main's harness) at the next sweep. · [S3][bixbench3-s3]
+   > 6 gpt-5.6-sol 0.480 $33.88 141.6k 2026-08-26
+4. (field `capability`) capability. long-horizon-execution is rejected because the agent may redo any step within 24 hours, as for bixbench and collider-bench, although the paper's central claim is a long horizon (6.8 hours and 695 model turns per attempt on average, with scores falling at depth three and beyond). The secondary domain long-horizon-autonomy carries that claim. If the 24-hour cap and the hours-long processing of raw data are read as making an early error unrecoverable, the term applies. · [S1][bixbench3-s1]
+   > BixBench3 tests the long-horizon capability necessary to conduct an entire computational study end-to-end.
+5. (field `evaluation_method`) evaluation\_method is composite, classification-metric and statistical-fit. Genomic-interval overlap F1 could be read as a domain-metric. The README's process judge also scores instruction following, transparency and analytical rigor in judge.json; it is outside the benchmark score, so model-graded-judge is rejected, but a reader who treats that process score as part of the benchmark would add it. · [S4][bixbench3-s4]
+   > a PhDval-compatible process judge scores instruction following, transparency, analytical rigor, and run-level failure modes
+6. (field `designed_for_subjects`) designed\_for\_subjects. model-in-benchmark-harness follows from the paper and the leaderboard. agent-scaffold rests on the README's grade command, which scores artifacts produced by any agent; no source invites outside agents or ranks one, so a reviewer may drop it. · [S4][bixbench3-s4]
+   > Grading existing artifacts
+7. (field `data.access`) data.access is gated-registration from Hugging Face's auto-approved gate. The raw inputs and reference artifacts are in Google Cloud Storage buckets the runner reads with the user's credentials; whether they are public was not checked (no request was sent to them). If they are readable without an account, fully-open could follow under the least-restrictive-copy rule, since the task prompts would then be the only gated part. · [S4][bixbench3-s4]
+   > Raw inputs data and ground truth artfiacts are stored Google Cloud Storage buckets.
+8. (field `data.refresh`) data.refresh is null. The release is labelled v1.0.0 in the storage paths, the paper's v2 text matches v1, and the repository has one commit, but Hugging Face's record changed on 2026-09-16 after release, and what changed is behind the gate. static or versioned-releases follows once that change is known. · [S5][bixbench3-s5]
+   > "lastModified":"2026-09-16T01:37:18.000Z"
+9. (field `data.data_provenance`) data\_provenance includes model-generated because an agentic pipeline drafted the tasks, grading specifications and method guidance before human review; the paper does not name its model or say how much the reviewers rewrote. If human review is read as authorship, the term would go and expert-authored would not replace it (the reviewers' expertise is not described). · [S1][bixbench3-s1]
+   > An agentic pipeline was used to screen papers and assemble tasks for human review.
+10. (field `governance.independence_flags`) independence\_flags is empty. bixbench sets maintainer-competes-on-own-benchmark because its rows are third-party models in FutureHouse's own agent framework; here the loop is Inspect AI's ReAct agent inside Edison's harness, read as neutral. The same reading as bixbench's would set the flag. The GPT-5.5 adjudicator, an OpenAI model, gates every agent's web access while OpenAI models are evaluated; it is not a grader, so grader-from-evaluated-party is not set. The paper has no funding statement. · [S4][bixbench3-s4]
+   > The benchmark network adjudicator and process judge use GPT-5.5
+11. (field `execution.compute_tier`) compute\_tier is api-credits-only because API spend is the main cost, but the protocol mandates a 32-vCPU, 128 GB Google Cloud VM with 500 GB of disk for every run, billed to the user, and stages 7 to 241 GB of inputs. If a mandated cloud VM of that size is read as beyond ordinary CPU, no current tier fits exactly. · [S4][bixbench3-s4]
+   > The project must have billing and the Compute Engine API
+12. (field `data.contamination_risk`, needs a specialist) contamination\_risk medium. The reference artifacts are the source papers' published results, and four of the 20 papers appeared in 2021 to 2024 (the paper's Table 1), the rest in 2025 and 2026; no source read reports a canary string or a check of training exposure. A specialist may judge whether reproducing an analysis from raw data can be shortcut from recalled supplementary tables. · [S1][bixbench3-s1]
+   > A paper was eligible for inclusion in BixBench3 when its raw data were publicly accessible, at least four ground-truth artifacts were available (typically as supplementary materials)
+
+**Reviewer checklist** for `bixbench3`:
+
+- [ ] Identity and id: the name, aliases, id, paper and release date are right, and this is one benchmark, not a family or an edition of another
+- [ ] Domain and capabilities: the primary and secondary subdomains, capabilities, evaluation methods and intended subjects fit, and no rejected term should have been kept
+- [ ] Task and evaluation: the task, scoring, ground truth, entrants and harness read as the sources describe them
+- [ ] Data and licence: access, refresh, provenance, sizes, subsets, contamination and licences match the sources
+- [ ] Governance and independence: maintainer type, submission process, funding and independence flags are right
+- [ ] Lifecycle and activity: lifecycle, activity, versions, editions and history are current
+- [ ] Every open review check above is answered or resolved
+- [ ] Nothing here would embarrass the catalogue in front of a specialist
+
+[bixbench3-s1]: https://arxiv.org/pdf/2608.25286v2
+[bixbench3-s2]: https://arxiv.org/abs/2608.25286v2
+[bixbench3-s3]: https://advances.edisonscientific.com/benchmarks/bixbench3
+[bixbench3-s4]: https://raw.githubusercontent.com/EdisonScientific/BixBench3/d0e0bbb41222335b1b8878f533a58466a3a782dc/README.md
+[bixbench3-s5]: https://huggingface.co/api/datasets/EdisonScientific/BixBench3
+[bixbench3-s6]: https://www.futurehouse.org/about
 
 ### 2.10 Neural Latents Benchmark (neural-latents-benchmark)
 
@@ -2316,13 +2340,13 @@ Considered and rejected:
 
 | Capability group | State | Entries (primary / secondary) | Member terms (primary entries carrying each) |
 | --- | --- | --- | --- |
-| Knowledge & memory<br>`knowledge-and-memory` | has-benchmarks | 1 / 0 | knowledge-recall 0, factual-precision 0, memory-retention 0, context-integration 1 |
+| Knowledge & memory<br>`knowledge-and-memory` | has-benchmarks | 2 / 0 | knowledge-recall 0, factual-precision 0, memory-retention 0, context-integration 2 |
 | Formal & quantitative<br>`formal-quantitative-reasoning` | has-benchmarks | 1 / 0 | deductive-reasoning 0, quantitative-reasoning 0, constraint-satisfaction 1 |
 | Abstraction & analogy<br>`abstraction-and-analogy` | not-yet-surveyed | 0 / 0 | abstraction 0, inductive-reasoning 0, analogical-reasoning 0, compositional-generalization 0 |
 | Causal & experimental<br>`causal-and-experimental-inference` | has-benchmarks | 25 / 2 | abductive-reasoning 0, causal-reasoning 3, hypothesis-generation 0, experimental-design 0, scientific-prediction 24 |
 | Signal, space & time<br>`perception-space-time` | not-yet-surveyed | 0 / 0 | perception 0, grounding 0, spatial-reasoning 0, temporal-reasoning 0 |
 | Planning & search<br>`planning-and-search` | has-benchmarks | 1 / 1 | planning 0, search-exploration 0, optimization 1 |
-| Action & execution<br>`action-and-execution` | has-benchmarks | 1 / 0 | sensorimotor-control 0, tool-use 1, long-horizon-execution 0 |
+| Action & execution<br>`action-and-execution` | has-benchmarks | 2 / 0 | sensorimotor-control 0, tool-use 2, long-horizon-execution 0 |
 | Controlled generation<br>`controlled-generation` | has-benchmarks | 1 / 1 | generation-fidelity 1, creativity-novelty 0, instruction-following 0 |
 | Conduct & cooperation<br>`conduct-and-cooperation` | not-yet-surveyed | 0 / 0 | collaboration 0, communication 0, honesty 0, harm-avoidance 0 |
 | Learning & transfer<br>`learning-and-transfer` | has-benchmarks | 2 / 0 | sample-efficiency 1, continual-learning 0, transfer-learning 1 |

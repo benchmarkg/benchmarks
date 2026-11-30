@@ -1,0 +1,651 @@
+# data/benchmarks/reasoning-general/csqa2.yaml
+#
+# P1-S12 sweep follow-up: a new entry from the 2026-11 reasoning-general sweep's finding on commonsenseqa.
+# Promotes the Epoch stub data/benchmarks/_stubs/csqa2.yaml (Epoch string CSQA2). Filled from the CommonsenseQA 2.0
+# paper, arXiv 2201.05320 read as its v1 PDF (its only version; src-arxiv-2201-05320-v1, a Source already on main
+# whose extract holds the few quotes cited from it) and as its NeurIPS 2021 Datasets and Benchmarks proceedings PDF;
+# the repository's README and its baselines README at master's head commit 3f57a4a (allenai/csqa2, an organisation
+# account); the project page on GitHub Pages; the IAG paper (EMNLP 2023), for the leaderboard and the released
+# split sizes; a KDD 2026 truthfulness-detection paper (arXiv 2509.17932 v2) and an EACL 2026 confidence-estimation
+# benchmark (arXiv 2601.08134 v2) as evidence of current use; and Epoch's benchmark export. Read beside them and not
+# quoted: GitHub's API records of the repository (licence, commits, tree) and of the allenai account, the three
+# data files (counted on 2026-11-30: 9,264, 2,541 and 2,473 lines), the proceedings abstract page, Hugging Face's
+# search for copies, and the task lists of lm-evaluation-harness and inspect_evals (no CSQA2 task in either). The
+# leaderboard's host, leaderboard.allenai.org, did not resolve (review_checks). Every quote below is checked by the
+# quote-substring validator against those Sources' committed extracts.
+#
+# Its own benchmark, not a version of commonsenseqa: a new task (yes/no questions written in a game against a model
+# in the loop) with its own items, paper, release and leaderboard, held by the Allen Institute for AI. Placed in
+# reasoning-general/commonsense beside CommonsenseQA and HellaSwag: answering needs everyday knowledge that the
+# question does not supply, and no passage is given.
+
+id: csqa2
+name: CommonsenseQA 2.0
+aliases:
+  - CSQA2
+  - CSQA2.0
+aliases_note: CSQA2 is the paper's abbreviation and Epoch's string; CSQA2.0 is how the IAG paper
+  writes it. The README and the project page call the set "CommonsenseQA" without the number, which
+  is commonsenseqa's name, so a bare "CommonsenseQA" is never this benchmark.
+tagline: Yes/no commonsense questions that players wrote to fool a model in the loop; test answers
+  withheld.
+description: >
+  A commonsense question answering set of yes/no questions and assertions from the Allen Institute for
+  AI (NeurIPS 2021 Datasets and Benchmarks), collected through a game. Amazon Mechanical Turk players
+  were shown a topic (one of 1,875 ConceptNet concepts) and a relational phrase ("is capable of", "larger
+  than", "because" and others), and earned points for questions that a RoBERTa-large model in the loop
+  answered wrongly; the model was retrained five times during collection. Other players validated each
+  question, and a linear model over their answers set the final label. The paper keeps 14,343 of 144,682
+  authored questions, split 9,282, 2,544 and 2,517 by topic so that training shares no topic with development
+  and test. Humans reach 94.1% by majority vote; fine-tuned UNICORN-11B scores 70.2% and few-shot GPT-3
+  52.9% on test. The released data, version 2.01 (June 2021), holds 9,264 training, 2,541 development
+  and 2,473 test questions, the test file without answers, under CC BY 4.0. Test scores came from AI2's
+  leaderboard, where IAG held first place from November 2022 with 78.08; the leaderboard's host no longer
+  resolves. Chance is 50%. No common harness has a CSQA2 task, and recent work uses the public development
+  set or samples questions from the released files.
+self_description:
+  source: src-arxiv-2201-05320-v1
+  quote: Using our method, we collected COMMONSENSEQA 2.0 (CSQA2) containing 14,343 yes/no
+    questions.
+external_ids:
+  epoch: CSQA2
+  arxiv: '2201.05320'
+paper:
+  title: 'CommonsenseQA 2.0: Exposing the Limits of AI through Gamification'
+  arxiv: '2201.05320'
+  version_read: v1
+  source: src-arxiv-2201-05320-v1
+released: 2021-06-07
+released_note: The data's release as the README's changelog dates it, "07/06/2021" read day first
+  because the line was already in the README on 2021-06-09. GitHub's API dates the repository's
+  creation to 2021-06-07 and the data files' commits to 2021-06-09. The paper followed in the
+  NeurIPS 2021 Datasets and Benchmarks proceedings (round 1) and on arXiv on 2022-01-14, the date
+  Epoch's export and the stub carry.
+released_source: src-github-csqa2-readme
+released_quote: '`07/06/2021` Version 2.01 is out.'
+release_venue: NeurIPS 2021 (Datasets and Benchmarks track, round 1)
+release_venue_source: src-neurips-2021-csqa2
+release_venue_quote: 35th Conference on Neural Information Processing Systems (NeurIPS 2021) Track
+  on Datasets and Benchmarks.
+
+# --- Taxonomy --------------------------------------------------------------------------------
+
+domain:
+  primary: reasoning-general/commonsense
+domain_basis:
+  reason: Each item is a bare yes/no question or assertion about everyday concepts, with no passage
+    and no options, so answering needs everyday knowledge stated nowhere in the prompt, the leaf's
+    definition. The paper builds the set to expose models' lack of common sense, a reasoning
+    competence studied in its own right, not a field's content.
+  source: src-neurips-2021-csqa2
+  quote: In the results above, knowledge needed for answering questions must be encoded in the model
+    weights.
+domain_considered_and_rejected:
+  - term: language/understanding
+    reason: Its definition is answering from a supplied passage, and CSQA2 supplies none. The
+      paper's Google-snippet runs prepend web snippets as context, an experiment beside the task,
+      not its protocol.
+  - term: language/retrieval-qa
+    reason: Retrieval is not in the protocol. The paper's snippet-augmented baselines and IAG's
+      leaderboard entry retrieve web text as their method, which comparability records
+      (tools_allowed).
+    source: src-neurips-2021-csqa2
+    quote: we issue a Google web query for each question, and add the top-k snippets as additional
+      context before the question
+capability:
+  - knowledge-recall
+capability_basis:
+  knowledge-recall:
+    reason: The protocol gives the question and nothing else, so the answer must come from what the
+      system already holds; the paper says so of its main results and treats added Google snippets
+      as a separate condition. Long-tail facts were filtered only where a web snippet nearly matched
+      the question.
+    source: src-neurips-2021-csqa2
+    quote: In the results above, knowledge needed for answering questions must be encoded in the
+      model weights.
+capability_considered_and_rejected:
+  - term: adversarial-robustness
+    reason: The questions were written to beat a RoBERTa-large model in the loop during collection,
+      not chosen against the system under test; the set is static and scored by plain accuracy, as
+      HellaSwag's adversarial filtering is read.
+    source: src-neurips-2021-csqa2
+    quote: Despite using RoBERTA-Large [24] as the model in the loop, the resulting dataset proves
+      to be challenging for state-of-the-art models that are orders of magnitude larger.
+  - term: distribution-shift-generalization
+    reason: The split is by topic prompt, so development and test topics are unseen in training, but
+      it is the only split and no in-distribution score is reported beside it; the term needs the
+      shifted score as a condition of its own.
+    source: src-neurips-2021-csqa2
+    quote: We preform a topic prompt split where the training-set is disjoint from the development
+      and test sets in terms of topic prompts.
+  - term: reliability-consistency
+    reason: The paper's contrast sets score whether a model answers every perturbed variant of a
+      question correctly, but they are a diagnostic beside the benchmark, the variants are different
+      inputs, and the term needs the identical task repeated.
+    source: src-neurips-2021-csqa2
+    quote: we took 60 questions from the development set and authored additional questions that are
+      minor perturbations of the original question
+  - term: causal-reasoning
+    reason: Cause and effect is one family of relational prompts and of the paper's skill
+      annotations, but those items ask for a cause or effect known from experience; none turns on an
+      intervention or a confound.
+    source: src-neurips-2021-csqa2
+    quote: GPT-3 is relatively weaker in causal reasoning, while fine-tuned UNICORN is weaker in
+      size comparisons.
+
+evaluation_method:
+  - exact-match
+evaluation_method_basis:
+  reason: Each item has one gold answer, yes or no (true or false for an assertion), and the score
+    is plain accuracy over items, accuracy against a fixed label set, which the term covers. Chance
+    is 50%; Epoch's export gives a random baseline of 0.5.
+  source: src-github-csqa2-readme
+  quote: 'Natural language question or assertion to which the answer is yes or no (for assertions: yes
+    is considered true, and no is considered false)'
+evaluation_method_considered_and_rejected:
+  - term: multiple-choice
+    reason: The two answers are fixed for the task, not options supplied with each item, as BoolQ is
+      read. Papers that prompt "(A) yes (B) no", as RMCB does, turn it into two-option multiple
+      choice (review_checks).
+    source: src-arxiv-2601-08134-v2
+    quote: The input question is formatted into a standardized yes/no multiple-choice prompt using
+      the following template
+  - term: classification-metric
+    reason: The reported number is plain accuracy, a mean of per-item verdicts, not F1, MCC or
+      another statistic of the confusion matrix.
+designed_for_subjects:
+  - task-specific-supervised-model
+  - base-model
+designed_for_subjects_basis:
+  reason: The data ships a training split (9,282 questions in the paper, 9,264 released), and the
+    paper's T5 and UNICORN baselines are fine-tuned on it. GPT-3, the other headline baseline, is a
+    pretrained model prompted with five training examples and asked for a completion, so the
+    protocol admits raw continuation too.
+  source: src-neurips-2021-csqa2
+  quote: While we fine-tune the previous baselines on the full CSQA2 training set, we evaluate GPT-3
+    in a few-shot inference setting.
+designed_for_subjects_considered_and_rejected:
+  - term: instruction-tuned-model
+    reason: Prompted instruction-tuned models are how CSQA2 is used in 2025-2026
+      (observed_subjects), not what the 2021 paper built it for.
+  - term: retrieval-augmented-system
+    reason: The paper's snippet-augmented T5 and UNICORN runs and IAG's leaderboard entry retrieve
+      web text, but retrieval is an entrant's method beside the task, recorded as a comparability
+      condition (tools_allowed).
+observed_subjects:
+  values:
+    - instruction-tuned-model
+  basis: The KDD 2026 truthfulness-detection paper scores Llama-2-7B-Chat, Gemma-2-2B-it,
+    Llama-3.2-3B-Instruct and Qwen3-4B (and larger instruction-tuned models) on CSQA2 through their
+    log-likelihoods and internal activations. RMCB (EACL 2026) has six open-weight reasoning models
+    answer 1,000 CSQA2 questions and annotates each answer's correctness; reasoning-model is not
+    tagged because no reasoning budget is a condition of either study.
+  source: src-arxiv-2509-17932-v2
+as_used:
+  - protocol: Training-free truthfulness detection in NoVo's setting. Each candidate answer is
+      appended to the question under NoVo's instruction, a method picks the answer from the model's
+      log-likelihoods or internal activations, selected with 30 labelled training examples, and
+      accuracy is reported.
+    split: validation (the development set; 2,541 questions in the paper's statistics table)
+    source: src-arxiv-2509-17932-v2
+    quote: For each dataset, NoVo provides an optimal instruction along with 30 labeled samples for
+      exploitation.
+    note: A study of truthfulness signals inside models, not a leaderboard; its CSQA2 accuracies
+      (column CQA2) measure detection methods on each model beside a log-likelihood baseline, and
+      are not comparable with the leaderboard's test accuracy.
+  - protocol: RMCB samples 1,000 CSQA2 questions (seed 23) into its training set, prompts each as
+      two-option multiple choice ("(A) yes (B) no"), and has six open-weight reasoning models
+      answer, annotating each answer as correct or not to train confidence estimators.
+    source: src-arxiv-2601-08134-v2
+    quote: Each dataset contributes exactly 1,000 unique examples (seed=23) to form a balanced
+      10,000-sample training set.
+    note: The questions come from a third-party copy on Hugging Face, not the maintainer's
+      repository, and which CSQA2 split they were drawn from is not stated. The models' accuracies
+      are a by-product of the annotation.
+
+lifecycle: active
+lifecycle_basis:
+  reason: Results are still produced on the instrument in 2025-2026. The KDD 2026 paper reports
+    CSQA2 accuracy for instruction-tuned models, and RMCB (EACL 2026) has six reasoning models
+    answer its questions. Both use it as one dataset among several for another aim, and no model
+    report read lists it (review_checks). The leaderboard's disappearance is activity evidence and
+    the repository's quiet since 2024 maintenance evidence, not lifecycle. saturated is derived,
+    never hand-set.
+  source: src-arxiv-2509-17932-v2
+  quote: CommonsenseQA 2.0 (CSQA2) [29] for commonsense reasoning
+activity: closed
+activity_note: AI2's leaderboard (leaderboard.allenai.org/csqa2) ranked test-set submissions; the
+  IAG paper reports holding its first place from 2022-11-01 with 78.08. On 2026-11-30 the
+  leaderboard's host name did not resolve (NXDOMAIN), as robothor-challenge's entry also found for
+  the same host on 2026-11-05. No source announces an end, and no other route to a test score was
+  found. The repository last changed on 2024-03-26 (GitHub API).
+activity_basis:
+  reason: A route existed, a leaderboard that scored test predictions against the withheld answers,
+    and none is open now; the whole leaderboard host is gone from DNS.
+  source: src-acl-2023-emnlp-main-1
+  quote: Notably, our best models have won the first place in the official leaderboards of CSQA2.0
+    (since Nov 1, 2022) and StrategyQA (since Jan 8, 2023).
+
+# --- Admissibility (04 S5; 00 S6 A5) ---------------------------------------------------------
+
+learned_entrant_evidence:
+  - system: UNICORN-11B, fine-tuned on the training split (the paper's best baseline)
+    source: src-neurips-2021-csqa2
+    observed_on: 2026-11-30
+    quote: Our best baseline, the T5-based UNICORN with 11B parameters achieves an accuracy of
+      70.2%, substantially higher than GPT-3 (52.9%) in a few-shot inference setup.
+  - system: IAG-GPT, an ensemble with retrieval (Huawei Poisson Lab), first on the leaderboard from
+      November 2022 by its own paper
+    source: src-acl-2023-emnlp-main-1
+    observed_on: 2026-11-30
+    quote: has set a new record of 78.08
+evaluation_target: learned-system
+execution_mode: automated
+ground_truth_source: held-out-labels
+ground_truth_source_note: Each answer is the label a linear verification model assigned from the
+  players' validations, with validator accuracy and experience as features; questions it judged bad
+  or labelled with low confidence were dropped, and 92% of the kept questions are labelled correctly
+  on its own development set. The test answers are held by the maintainers; training and development
+  answers are public.
+ground_truth_source_basis:
+  reason: The gold answer is a model-aggregated crowd label, and the test split's labels are
+    withheld.
+  source: src-neurips-2021-csqa2
+  quote: Then, we label the question according to the prediction of the question verification model.
+reproducible_by_third_party: false
+reproducible_by_third_party_basis:
+  reason: The test file ships without answers, so a test score came only from the maintainers'
+    leaderboard, whose host no longer resolves. Development accuracy, which is how CSQA2 is reported
+    now, anyone can compute.
+  source: src-github-csqa2-readme
+  quote: '`CSQA2_test_no_answers.jsonl.gz` - all test set examples without answer or validations'
+
+task:
+  exists: true
+  input:
+    - a yes/no question or an assertion about everyday concepts, with no passage and no answer
+      options
+  output: Yes or no (for an assertion, true or false).
+  scoring: Accuracy, the proportion answered correctly; the paper reports development and test
+    accuracy, and the leaderboard ranked the test set.
+  source: src-github-csqa2-readme
+  quote: 'Natural language question or assertion to which the answer is yes or no (for assertions: yes
+    is considered true, and no is considered false)'
+
+# --- Data ------------------------------------------------------------------------------------
+
+data:
+  access: train-open-test-held-out
+  access_note: The repository's dataset folder, public with no gate, holds the training and
+    development files with answers and players' validations and the test questions without them. The
+    third-party copies on Hugging Face that were checked hold the training and development splits
+    only.
+  access_basis:
+    reason: The test inputs are released and their answers withheld, so an entrant ran the system
+      and submitted predictions for the leaderboard to score.
+    source: src-github-csqa2-readme
+    quote: '`CSQA2_test_no_answers.jsonl.gz` - all test set examples without answer or validations'
+  refresh: static
+  refresh_basis:
+    reason: One release, version 2.01 in June 2021; GitHub's API shows the dataset folder committed
+      on 2021-06-09 and unchanged since. The paper's counts (14,343) differ from the release's
+      (14,278) with no dated revision between them, a difference before release rather than a change
+      after it (review_checks).
+    source: src-github-csqa2-readme
+    quote: '`07/06/2021` Version 2.01 is out.'
+  data_provenance:
+    - crowd-authored
+  data_provenance_note: Amazon Mechanical Turk workers, players 70% of the time and validators
+    otherwise, wrote and validated every question in the game. The topic prompts are ConceptNet
+    concepts and the relational prompts a hand-made list of 33 phrases; a RoBERTa-large model in the
+    loop, first fine-tuned on Twenty Questions and on assertions built from ConceptNet triples,
+    answered each question. Questions close to a Google snippet (421) and sensitive ones were
+    filtered out, keeping 14,343 of 144,682. curated-public-database is not tagged, because
+    ConceptNet supplies prompts, not items or answers.
+  data_provenance_source: src-neurips-2021-csqa2
+  data_provenance_quote: We used Amazon Mechanical Turk (AMT) workers to compose and validate
+    questions.
+  contamination_risk: medium
+  contamination_risk_note: The test answers were never released, but the training and development
+    sets, on which results are now reported, have been public with answers since June 2021 in the
+    repository and in copies on Hugging Face, and the test questions are public too, so a training
+    route is plausible. No source read evidences contamination or rules it out.
+  ceiling_anchor_type: crowd-average
+  ceiling_anchor_type_note: 94.1% is the majority vote of players validating questions they had not
+    seen, without the author's answer or the model's prediction, scored against the final labels;
+    one player's average is 90.3%. The labels come from the same kind of player validations through
+    the verification model, so the figure measures agreement with a crowd label (review_checks).
+  ceiling_anchor_type_basis:
+    reason: The human figure is measured performance of non-specialist crowd players, combined by
+      majority vote and scored like a system.
+    source: src-neurips-2021-csqa2
+    quote: Humans obtained an average accuracy of 90.3% per question, and when using the majority
+      vote per question reached an accuracy of 94.1%
+  dataset_licence: CC-BY-4.0
+  dataset_licence_note: The project page licenses the dataset "CC BY" with a link to the CC BY 4.0
+    deed; GitHub's licence metadata reports CC-BY-4.0 for the repository from its one LICENSE file,
+    the CC BY 4.0 text (API, read 2026-11-30), and RMCB cites the dataset as released under CC BY
+    4.0. The sweep's CC-BY-4.0 is confirmed.
+  dataset_licence_source: src-allenai-github-io-csqa2
+  dataset_licence_quote: 'License: CC BY'
+  size:
+    - count: 14343
+      unit: yes/no questions, as the paper counts them (9,282 training, 2,544 development, 2,517
+        test)
+      subset: the NeurIPS 2021 paper
+      source: src-arxiv-2201-05320-v1
+      quote: Overall, from the 144,682 questions that were authored, we selected a total of 14,343
+        examples.
+    - count: 2517
+      unit: test questions, as the paper splits them
+      subset: the NeurIPS 2021 paper
+      source: src-neurips-2021-csqa2
+      quote: We split the data into a training/development/test set containing 9, 282/2, 544/2, 517
+        examples, respectively.
+    - count: 2473
+      unit: test questions, answers withheld
+      subset: version 2.01, the release (the leaderboard's split)
+      note: The IAG paper gives the paper's total beside the release's splits, which sum to 14,278;
+        the repository's test file has 2,473 lines (counted on 2026-11-30).
+      source: src-acl-2023-emnlp-main-1
+      quote: CSQA2.0 consists of 14343 examples about everyday commonsense knowledge (9264/2541/2473
+        for train/dev/test)
+    - count: 2541
+      unit: development questions with answers
+      subset: version 2.01, the release (the split reported now)
+      source: src-acl-2023-emnlp-main-1
+      quote: CSQA2.0 consists of 14343 examples about everyday commonsense knowledge (9264/2541/2473
+        for train/dev/test)
+    - count: 9264
+      unit: training questions with answers
+      subset: version 2.01, the release
+      source: src-acl-2023-emnlp-main-1
+      quote: CSQA2.0 consists of 14343 examples about everyday commonsense knowledge (9264/2541/2473
+        for train/dev/test)
+  languages:
+    - en
+
+# --- Governance ------------------------------------------------------------------------------
+
+governance:
+  maintainer: Allen Institute for AI (Ai2), the CommonsenseQA 2.0 authors' team
+  maintainer_basis:
+    reason: The project page says an AI2 team created the dataset and that the repository is
+      maintained by allenai, the organisation account (an Organization named Ai2 in GitHub's users
+      API) holding the data, the code and the page, and the leaderboard was AI2's. The paper's
+      authors list the Allen Institute for AI, Tel-Aviv University and the University of Washington.
+    source: src-allenai-github-io-csqa2
+    quote: This dataset was created by a team of NLP researchers at Allen Institute for AI.
+  maintainer_type: nonprofit
+  maintainer_type_note: The Allen Institute for AI holds the dataset, the repository, the project
+    page and the leaderboard's host; it is a single nonprofit research institute, which no source
+    read states (as fantom's entry records). academic-lab is the alternative if the Tel-Aviv
+    University authors are read as co-holders (review_checks).
+  submission_process:
+    - held-out-server
+  submission_process_note: Entrants ran their systems on the released test questions and submitted
+    predictions to AI2's leaderboard, which scored them against the withheld answers and published
+    the ranking; the IAG paper cites the board's public submissions page and its own first place
+    there. The board's terms (prediction format, submission limits, whether a paper was required)
+    were not read, because its host no longer resolves.
+  submission_process_source: src-acl-2023-emnlp-main-1
+  submission_process_quote: https://leaderboard.allenai.org/csqa2/ submissions/public
+  independence_flags:
+    - flag: single-evaluator-private-test-set
+      source: src-github-csqa2-readme
+      quote: '`CSQA2_test_no_answers.jsonl.gz` - all test set examples without answer or validations'
+  independence_flags_note: AI2 held the test answers and its leaderboard scored every test entry.
+    maintainer-competes-on-own-benchmark is not set, because the leaderboard's rows could not be
+    read and the paper does not state the affiliation behind UNICORN, its best baseline
+    (review_checks). The work was partly supported by the Yandex Initiative for Machine Learning and
+    a European Union grant; no Yandex system is evaluated, so funded-by-evaluated-party is not set.
+  independence_assessed: true
+
+# --- Execution -------------------------------------------------------------------------------
+
+execution:
+  reproducibility_tier: not-independently-reproducible
+  reproducibility_tier_basis:
+    reason: The headline is test accuracy, which only the maintainers' leaderboard could compute
+      from the withheld answers, and the leaderboard is gone. Development accuracy, which is what is
+      reported now, anyone can compute from the public file.
+    source: src-github-csqa2-readme
+    quote: '`CSQA2_test_no_answers.jsonl.gz` - all test set examples without answer or validations'
+  reproducibility_blockers:
+    - private-test-set
+  harness_availability: reference-implementation-only
+  harness_availability_note: The repository holds the paper's GPT-3 few-shot code (baselines/gpt3.py
+    and the davinci experiment scripts) and the GPT-3 predictions in its supplementary zip, but not
+    the T5 and UNICORN fine-tuning code, and its baseline README leaves "other details" to come. No
+    third-party harness has a CSQA2 task; the task lists of lm-evaluation-harness and inspect_evals
+    (read 2026-11-30) have only commonsense_qa, which is commonsenseqa. The official score needed
+    the leaderboard.
+  harness: The csqa2 repository's GPT-3 baseline (baselines/gpt3.py and davinci_expt.sh), for the
+    paper's few-shot runs
+  harness_source: src-github-csqa2-baselines-readme
+  harness_quote: To replicate results on the test set from the paper, execute
+  harness_gotcha:
+    source: src-github-csqa2-baselines-readme
+    quote: --train_file ${DATA_DIR}/CSQA2_5_7_2021_train.json --test_file
+      ${DATA_DIR}/CSQA2_5_7_2021_dev.json
+  harness_gotcha_note: The command offered "to replicate results on the test set" reads files named
+    for a 2021-05-07 snapshot, passes the development file as the test file, and samples 2,517
+    questions, the paper's test count; the released files are named differently and hold 2,473 test
+    questions without answers. A number from it is a development-set score on a pre-release
+    snapshot.
+  code_licence: null
+  code_licence_note: GitHub's licence metadata reports CC-BY-4.0 for the whole repository, from its
+    one LICENSE file, the CC BY 4.0 text (API, read 2026-11-30), a content licence rather than a
+    software one; no source read states a separate licence for the code.
+  runnable_via:
+    - custom
+  runnable_via_note: custom is the repository's GPT-3 code. lm-evaluation-harness and inspect_evals
+    have no CSQA2 task; papers use their own prompts (RMCB's "(A) yes (B) no") or NoVo's setting
+    (as_used).
+  maintainer_rerun_policy: unstated
+
+comparability:
+  # Beyond the fallback profile: the split (the leaderboard's test set, or the development set reported now) and
+  # the data (the paper's pre-release counts or release 2.01); whether the system was fine-tuned on the training
+  # split (the paper's T5 and UNICORN) or prompted, and with how many examples (GPT-3 with five); and whether web
+  # snippets or retrieval were added (the paper's Google-snippet runs, IAG's entry), which raise the score.
+  material_extra:
+    - subset_used
+    - training_data_policy
+    - shots
+    - tools_allowed
+
+liveness:
+  repo_last_commit: 2024-03-26
+  reproduction_script_present: true
+  last_checked: 2026-11-30
+
+homepage: https://allenai.github.io/csqa2/
+repository: https://github.com/allenai/csqa2
+dataset_url: https://github.com/allenai/csqa2/tree/master/dataset
+leaderboard_url: https://leaderboard.allenai.org/csqa2/submissions/public
+
+versions:
+  - version: '2.01'
+    label: CommonsenseQA 2.0, data version 2.01 (the release)
+    version_kind: revision
+    released: 2021-06-07
+    items: 14278
+    changes: The only release the README's changelog records, and the files in the repository since
+      2021-06-09; 9,264 training, 2,541 development and 2,473 test questions, 65 fewer than the
+      paper's 9,282, 2,544 and 2,517. Neither the README nor the paper says what changed from the
+      paper's data, which the baseline README's command names as a 2021-05-07 snapshot.
+    breaking: false
+    frozen: true
+    sources:
+      - src-github-csqa2-readme
+      - src-acl-2023-emnlp-main-1
+      - src-github-csqa2-baselines-readme
+
+lineage:
+  role: root
+  role_note: >
+    CommonsenseQA 2.0 is not a version of CommonsenseQA (commonsenseqa) but a new task: yes/no questions
+    written in a game against a model in the loop, in place of five-choice questions built on ConceptNet
+    triples, with its own items, paper, release and leaderboard. By 04 S4 that is a separate benchmark
+    linked by lineage. Its paper numbers the earlier dataset "CommonsenseQA 1.0" and itself 2.0, and both
+    come from the Allen Institute for AI and Tel-Aviv University. No supersession edge is drawn: the
+    paper names the succession but nowhere says CSQA2 replaces CommonsenseQA, which is still used on its
+    own, and the holders differ (review_checks). No variant or fork was found.
+  role_source: src-arxiv-2201-05320-v1
+  role_quote: The average total cost per question is $0.17 (compared to $0.33 in CommonsenseQA 1.0
+    [29]).
+lineage_note: The "CommonsenseQA 1.0" of this paper is the NAACL 2019 release, which commonsenseqa
+  records as version 1.11, not that entry's three-choice version '1.0'; commonsenseqa's lineage_note
+  names this entry. Derivatives by other maintainers (NoVo's packaging of the development set, the
+  copies on Hugging Face, any translations) were not surveyed as forks.
+
+history:
+  - event: channel-closed
+    field: governance.submission_process
+    from: test predictions submitted to AI2's leaderboard (leaderboard.allenai.org/csqa2) and scored
+      against the withheld answers
+    source: src-acl-2023-emnlp-main-1
+    quote: https://leaderboard.allenai.org/csqa2/ submissions/public
+    note: The leaderboard is attested in 2023 by the IAG paper. On 2026-11-30 its host name did not
+      resolve (NXDOMAIN), as on 2026-11-05 (robothor-challenge's entry). No source dates or
+      announces the closure, so the date is null.
+
+tags:
+  - commonsense
+  - yes-no-questions
+  - gamification
+  - model-in-the-loop
+  - adversarial-data-collection
+  - crowdsourced
+  - leaderboard
+
+# --- Curation --------------------------------------------------------------------------------
+
+curation:
+  added_by: agent (P1-S12 sweep follow-up)
+  added_on: 2026-11-30
+  last_verified: 2026-11-30
+  verification_status: ai-drafted-unverified
+  sources:
+    - src-arxiv-2201-05320-v1
+    - src-neurips-2021-csqa2
+    - src-github-csqa2-readme
+    - src-github-csqa2-baselines-readme
+    - src-allenai-github-io-csqa2
+    - src-acl-2023-emnlp-main-1
+    - src-arxiv-2509-17932-v2
+    - src-arxiv-2601-08134-v2
+    - src-epoch-benchmark-data
+  sources_note: >
+    The paper's arXiv v1 PDF (a DOI, not archived), a Source already on main whose extract was built for
+    commonsenseqa, for the few quotes it holds; the same paper's NeurIPS proceedings PDF for the rest,
+    withheld from archiving because its author block gives the authors' e-mail addresses, read with windows
+    clear of it. The README and the baselines README at 3f57a4a and the project page on GitHub Pages are
+    pending archiving (an organisation account; none names an individual). The IAG paper (EMNLP 2023,
+    a DOI) is the only source read for the leaderboard; the KDD 2026 and EACL 2026 papers' PDFs (DOIs)
+    are evidence of current use; Epoch's export holds the CSQA2 string. Not cited: the arXiv abstract
+    page record src-arxiv-2201-05320, scaffolded from Epoch's export with no extract.
+  confidence: medium
+  review_checks:
+    - check: "Lineage. By 04 S4 CSQA2 is a separate benchmark (new task format, items, paper, release
+        and leaderboard). Its paper calls the earlier dataset \"CommonsenseQA 1.0\", but no source says
+        CSQA2 replaces it, and the holders differ (AI2 holds CSQA2, Tel-Aviv University's NLP group held
+        CommonsenseQA, though both papers come from the two institutions), so no supersedes edge is drawn
+        and the relation is in lineage notes on both entries. Open: whether the naming is enough to add
+        supersedes [commonsenseqa] here, with the matching superseded_by on commonsenseqa."
+      field: lineage
+      source: src-arxiv-2201-05320-v1
+      quote: The average total cost per question is $0.17 (compared to $0.33 in CommonsenseQA 1.0
+        [29]).
+    - check: The leaderboard was not read. Its host, leaderboard.allenai.org, did not resolve on
+        2026-11-30 (NXDOMAIN, a DNS failure with no HTTP status, so not in curation.unreachable);
+        its address and its top entry come only from the IAG paper. activity is closed on that;
+        unknown is the alternative if the board moved. Its rows, dates and terms are not in this
+        entry. Re-check the host and any AI2 notice before verifying, and by 2027-05.
+      field: activity
+      source: src-acl-2023-emnlp-main-1
+      quote: https://leaderboard.allenai.org/csqa2/ submissions/public
+    - check: released is 2021-06-07, the README's changelog date for version 2.01 read day first
+        (the line was in the README on 2021-06-09, so 6 July is impossible). Epoch's export and the
+        stub carry 2022-01-14, the arXiv submission; the proceedings PDF states no date. Choose
+        which release date the catalogue uses.
+      field: released
+      source: src-github-csqa2-readme
+      quote: '`07/06/2021` Version 2.01 is out.'
+    - check: Sizes disagree. The paper has 14,343 questions (9,282, 2,544, 2,517); release 2.01 has
+        14,278 (9,264, 2,541, 2,473), per the IAG paper and the files counted here. The baseline
+        README's command samples 2,517 questions from a 2021-05-07 snapshot, so the paper's numbers
+        are pre-release; no source explains the 65. versions records 2.01 as a revision although it
+        is the only release, to pin the "2.01" string; drop it if a single release should carry no
+        versions.
+      field: versions
+      source: src-github-csqa2-baselines-readme
+      quote: SAMPLE_SIZE=2517
+    - check: lifecycle active rests on two 2026 papers that use CSQA2 as one dataset among several
+        for another aim (truthfulness detection, confidence estimation); no model report or harness
+        read runs it. dormant or mature could be argued; a wider search may find more.
+      field: lifecycle
+      source: src-arxiv-2509-17932-v2
+      quote: CommonsenseQA 2.0 (CSQA2) [29] for commonsense reasoning
+    - check: saturated is derived and not hand-set. Evidence for the derivation. The leaderboard's
+        best score read is IAG's 78.08 (from November 2022, with web retrieval) against humans' 94.1
+        and chance 50; no current frontier model's score on the test set was read, and the 2026
+        papers' development accuracies measure other things.
+      field: lifecycle
+      source: src-acl-2023-emnlp-main-1
+      quote: has set a new record of 78.08
+    - check: The independence flags. single-evaluator-private-test-set is set on AI2 holding the
+        test answers and scoring the leaderboard. maintainer-competes-on-own-benchmark is not set,
+        as the leaderboard's rows were not read and the paper does not state UNICORN's affiliation;
+        check both. The Yandex Initiative for Machine Learning supported the work, and no Yandex
+        system is evaluated.
+      field: governance.independence_flags
+      source: src-neurips-2021-csqa2
+      quote: This research was partially supported by The Yandex Initiative for Machine Learning
+    - check: maintainer_type nonprofit rests on AI2 being a nonprofit research institute, which no
+        source read states; academic-lab is the alternative if Tel-Aviv University's authors are
+        read as co-holders.
+      field: governance.maintainer_type
+      source: src-allenai-github-io-csqa2
+      quote: csqa2 is maintained by allenai.
+    - check: evaluation_method exact-match (accuracy against a fixed yes/no label set, as BoolQ is
+        read). multiple-choice is the alternative, since papers prompt a choice between two lettered
+        options.
+      field: evaluation_method
+      source: src-arxiv-2601-08134-v2
+      quote: The input question is formatted into a standardized yes/no multiple-choice prompt using
+        the following template
+    - check: ceiling_anchor_type crowd-average. The 94.1% majority vote is scored against labels
+        that were themselves aggregated from players' validations by a model, so noise-ceiling is a
+        possible reading; 92% of the kept labels are right on the verification model's development
+        set.
+      field: data.ceiling_anchor_type
+      source: src-neurips-2021-csqa2
+      quote: Out of the questions that pass this verification step, 92% are labeled correctly in the
+        development set of the verification model.
+    - check: Epoch's export lists CSQA2 outside its capabilities index with a random baseline of 0.5
+        and no data file named; the hand-mapped common_sense_qa_2_external.csv holds rows from this
+        paper and from 2023 papers. Whether those rows are test or development scores, and whether
+        they are the paper's data or release 2.01, was not read.
+      field: external_ids.epoch
+      source: src-epoch-benchmark-data
+      quote: CSQA2,False,,,1.0,0.5,1.0,2022-01-14,
+    - check: Name. The README and the project page call the set "CommonsenseQA", commonsenseqa's
+        name, so joins must use "CommonsenseQA 2.0", "CSQA2" or "CSQA2.0"; a "2.0" or "2.01" string
+        belongs here, never to commonsenseqa's versions.
+      field: aliases
+      source: src-github-csqa2-readme
+      quote: CommonsenseQA is a yes/no question answering challange set which was collected using a
+        game called
+  personal_data_excluded:
+    - source: src-neurips-2021-csqa2
+      what: the author block (the seven authors' names and their e-mail addresses) and the reference
+        list's author names
+    - source: src-acl-2023-emnlp-main-1
+      what: the author block with its e-mail addresses and the in-text citations' author names
+    - source: src-arxiv-2509-17932-v2
+      what: the author block with its e-mail addresses and the running headers that name the authors
+    - source: src-arxiv-2601-08134-v2
+      what: the author block with its e-mail addresses, the in-text citation naming CSQA2's authors,
+        and the dataset-sources table's personal Hugging Face accounts

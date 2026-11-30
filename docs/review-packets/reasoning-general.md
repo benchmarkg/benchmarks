@@ -2,11 +2,11 @@
 
 # Review packet: General reasoning
 
-`reasoning-general` · 12 published entries · 10 subdomains · data as of 2026-11-18 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`reasoning-general` · 13 published entries · 10 subdomains · data as of 2026-11-30 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
-Everything below is generated from the catalogue's files. Verification status of the family's 12 entries: 12 `ai-drafted-unverified`. No reviewer has signed this family off yet (`reviewer_signoff: none`), so every entry in it is badged `curation_confidence: unreviewed` and no gap is asserted in its row (14-roadmap.md Phase 1, "The honest gate").
+Everything below is generated from the catalogue's files. Verification status of the family's 13 entries: 13 `ai-drafted-unverified`. No reviewer has signed this family off yet (`reviewer_signoff: none`), so every entry in it is badged `curation_confidence: unreviewed` and no gap is asserted in its row (14-roadmap.md Phase 1, "The honest gate").
 
 How to read an entry: each evidenced field shows its value, the curator's reason where one was given, the verbatim quote it rests on and the Source it is quoted from (S1, S2, ... in the entry's Sources table, with the URL and the archived copy). Code has checked that every quote is an exact substring of the stored extract of its Source; whether the quote supports the value is what a reviewer judges. Text that may name a person is not reproduced here (\[withheld: it may name a person; see the entry file\]); the entry file has it.
 
@@ -21,7 +21,7 @@ How to read an entry: each evidenced field shows its value, the curator's reason
 
 | # | Subdomain | Definition | Entries (primary + secondary) | Page |
 | ---: | --- | --- | --- | --- |
-| 1 | `commonsense`<br>Commonsense | Questions that require everyday knowledge not stated anywhere in the prompt. | 2 + 2 | has benchmarks |
+| 1 | `commonsense`<br>Commonsense | Questions that require everyday knowledge not stated anywhere in the prompt. | 3 + 2 | has benchmarks |
 | 2 | `logical-deduction`<br>Logical deduction | Deriving conclusions that follow necessarily from stated premises. | 2 + 1 | has benchmarks |
 | 3 | `causal-inference`<br>Causal inference | Distinguishing causal from merely associational relationships, or reasoning about interventions. | 1 + 2 | has benchmarks |
 | 4 | `abstraction-induction`<br>Abstraction induction | Inferring a general rule from instances and then stating or applying it. | 1 + 3 | has benchmarks |
@@ -46,20 +46,20 @@ Your answer:
 
 How these were chosen, the same way every time: only fully classified entries (a primary domain, at least one capability, evaluation method and intended subject, a lifecycle, a data access and a reproducibility tier set), taken in rounds of one per primary subdomain so that they cover as many subdomains as possible, and within a round the entries with the most quoted evidence first (ties by id); then listed in subdomain order. An entry that is not fully classified is used only when fewer than ten are, and says what it lacks.
 
-Not in this packet (2): `counterbench`, `test-of-time`. `python scripts/review_packet.py --family reasoning-general --all` renders every entry.
+Not in this packet (3): `counterbench`, `enigmaeval`, `test-of-time`. `python scripts/review_packet.py --family reasoning-general --all` renders every entry.
 
 | # | Entry | Primary subdomain | Evidenced fields | Open review checks |
 | ---: | --- | --- | ---: | ---: |
 | 2.1 | [CommonsenseQA](#21-commonsenseqa-commonsenseqa) | `commonsense` | 40 | 11 |
-| 2.2 | [HellaSwag](#22-hellaswag-hellaswag) | `commonsense` | 51 | 12 |
-| 2.3 | [BIG-Bench Hard](#23-big-bench-hard-big-bench-hard) | `logical-deduction` | 81 | 12 |
-| 2.4 | [FOLIO](#24-folio-folio) | `logical-deduction` | 19 | 2 |
-| 2.5 | [CLadder](#25-cladder-cladder) | `causal-inference` | 37 | 9 |
-| 2.6 | [List Functions](#26-list-functions-list-functions) | `abstraction-induction` | 39 | 11 |
-| 2.7 | [SpatialViz-Bench](#27-spatialviz-bench-spatialviz-bench) | `spatial-reasoning` | 39 | 12 |
-| 2.8 | [PlanBench](#28-planbench-planbench) | `planning` | 52 | 8 |
-| 2.9 | [FANToM](#29-fantom-fantom) | `theory-of-mind` | 40 | 8 |
-| 2.10 | [EnigmaEval](#210-enigmaeval-enigmaeval) | `puzzle-solving` | 48 | 10 |
+| 2.2 | [CommonsenseQA 2.0](#22-commonsenseqa-20-csqa2) | `commonsense` | 40 | 12 |
+| 2.3 | [HellaSwag](#23-hellaswag-hellaswag) | `commonsense` | 51 | 12 |
+| 2.4 | [BIG-Bench Hard](#24-big-bench-hard-big-bench-hard) | `logical-deduction` | 81 | 12 |
+| 2.5 | [FOLIO](#25-folio-folio) | `logical-deduction` | 19 | 2 |
+| 2.6 | [CLadder](#26-cladder-cladder) | `causal-inference` | 37 | 9 |
+| 2.7 | [List Functions](#27-list-functions-list-functions) | `abstraction-induction` | 39 | 11 |
+| 2.8 | [SpatialViz-Bench](#28-spatialviz-bench-spatialviz-bench) | `spatial-reasoning` | 39 | 12 |
+| 2.9 | [PlanBench](#29-planbench-planbench) | `planning` | 52 | 8 |
+| 2.10 | [FANToM](#210-fantom-fantom) | `theory-of-mind` | 40 | 8 |
 
 ### 2.1 CommonsenseQA (commonsenseqa)
 
@@ -232,7 +232,7 @@ Multiple-choice questions that need everyday knowledge the question does not sta
 9. (field `curation.sources`) Two Sources are read from Wayback captures. The site page's url is its capture, with repointed\_from the dead page, and it is withheld because the page gives two authors' e-mail addresses; the leaderboard keeps its own url with the capture as archive\_url. The leaderboard's table loads by script, so its rows were read from the spreadsheet the page links "to view all references"; that the two hold the same rows is assumed. · [S8][commonsenseqa-s8]
    > To view all references please refer to this document
 10. (field `subsets`) The question token split (site, Hugging Face, README \`qtoken\`) is taken to be the paper's question concept split; its size was not read.
-11. (field `versions`) A "2.0" or "CSQA2" string belongs to CommonsenseQA 2.0 (the csqa2 stub), never to this entry's versions, and CSQA2's paper calls version 1.11 "CommonsenseQA 1.0", so a "1.0" in a source that follows it is not this entry's version '1.0'. Whether csqa2, once promoted, is linked as superseded\_by (the same groups, the 2.0 name) or only by a related-benchmark note is the reviewer's call. · [S13][commonsenseqa-s13]
+11. (field `versions`) A "2.0", "2.01" or "CSQA2" string belongs to CommonsenseQA 2.0 (csqa2), never to this entry's versions, and CSQA2's paper calls version 1.11 "CommonsenseQA 1.0", so a "1.0" in a source that follows it is not this entry's version '1.0'. csqa2 is linked by lineage notes only; whether to add superseded\_by (the same institutions and the 2.0 name, against a different holder and task format) is the reviewer's call. · [S13][commonsenseqa-s13]
    > The average total cost per question is $0.17 (compared to $0.33 in CommonsenseQA 1.0 \[29\]).
 
 **Reviewer checklist** for `commonsenseqa`:
@@ -259,7 +259,216 @@ Multiple-choice questions that need everyday knowledge the question does not sta
 [commonsenseqa-s12]: https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/d6de81643928d653435c431bae19945d41d32520/lm_eval/tasks/commonsense_qa/default.yaml
 [commonsenseqa-s13]: https://arxiv.org/pdf/2201.05320v1
 
-### 2.2 HellaSwag (hellaswag)
+### 2.2 CommonsenseQA 2.0 (csqa2)
+
+`data/benchmarks/reasoning-general/csqa2.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-30 · last verified 2026-11-30
+
+*Yes/no commonsense questions that players wrote to fool a model in the loop; test answers withheld.*
+
+A commonsense question answering set of yes/no questions and assertions from the Allen Institute for AI (NeurIPS 2021 Datasets and Benchmarks), collected through a game. Amazon Mechanical Turk players were shown a topic (one of 1,875 ConceptNet concepts) and a relational phrase ("is capable of", "larger than", "because" and others), and earned points for questions that a RoBERTa-large model in the loop answered wrongly; the model was retrained five times during collection. Other players validated each question, and a linear model over their answers set the final label. The paper keeps 14,343 of 144,682 authored questions, split 9,282, 2,544 and 2,517 by topic so that training shares no topic with development and test. Humans reach 94.1% by majority vote; fine-tuned UNICORN-11B scores 70.2% and few-shot GPT-3 52.9% on test. The released data, version 2.01 (June 2021), holds 9,264 training, 2,541 development and 2,473 test questions, the test file without answers, under CC BY 4.0. Test scores came from AI2's leaderboard, where IAG held first place from November 2022 with 78.08; the leaderboard's host no longer resolves. Chance is 50%. No common harness has a CSQA2 task, and recent work uses the public development set or samples questions from the released files.
+
+| Classification | |
+| --- | --- |
+| Primary domain | reasoning-general/commonsense |
+| Secondary domains | - |
+| Capabilities | knowledge-recall |
+| Evaluation methods | exact-match |
+| Designed for | task-specific-supervised-model, base-model |
+| Evaluation target · execution mode · ground truth | learned-system · automated · held-out-labels |
+| Lifecycle · activity | active · closed |
+| Data access · refresh · contamination risk | train-open-test-held-out · static · medium |
+| Reproducibility tier · harness | not-independently-reproducible · reference-implementation-only |
+| Maintainer type · submission process | nonprofit · held-out-server |
+| Independence flags | single-evaluator-private-test-set |
+| Licences: code · dataset | null · CC-BY-4.0 |
+| Released | 2021-06-07 |
+| Links | homepage [allenai.github.io/csqa2/](https://allenai.github.io/csqa2/) · repository [github.com/allenai/csqa2](https://github.com/allenai/csqa2) · leaderboard [leaderboard.allenai.org/csqa2/submissions/public](https://leaderboard.allenai.org/csqa2/submissions/public) · dataset [github.com/allenai/csqa2/tree/master/dataset](https://github.com/allenai/csqa2/tree/master/dataset) |
+
+**Sources**
+
+| | Source | Type · publisher | URL | Archived copy |
+| --- | --- | --- | --- | --- |
+| S1 | `src-arxiv-2201-05320-v1` | preprint · arXiv | [arxiv.org/pdf/2201.05320v1](https://arxiv.org/pdf/2201.05320v1) | none (not-required) |
+| S2 | `src-github-csqa2-readme` | repository · GitHub | [raw.githubusercontent.com/allenai/csqa2/3f57a4a6a1d51fe6a9b462b59be67...](https://raw.githubusercontent.com/allenai/csqa2/3f57a4a6a1d51fe6a9b462b59be67c08d41fdc39/README.md) | none (pending) |
+| S3 | `src-neurips-2021-csqa2` | paper · Proceedings of the Neural Information Processing Systems Track on Datasets and Benchmarks 1 (NeurIPS Datasets and Benchmarks 2021) | [datasets-benchmarks-proceedings.neurips.cc/paper\_files/paper/2021/fil...](https://datasets-benchmarks-proceedings.neurips.cc/paper_files/paper/2021/file/3ef815416f775098fe977004015c6193-Paper-round1.pdf) | none (withheld) |
+| S4 | `src-arxiv-2601-08134-v2` | preprint · arXiv | [arxiv.org/pdf/2601.08134v2](https://arxiv.org/pdf/2601.08134v2) | none (not-required) |
+| S5 | `src-arxiv-2509-17932-v2` | preprint · arXiv | [arxiv.org/pdf/2509.17932v2](https://arxiv.org/pdf/2509.17932v2) | none (not-required) |
+| S6 | `src-acl-2023-emnlp-main-1` | paper · Association for Computational Linguistics | [aclanthology.org/2023.emnlp-main.1.pdf](https://aclanthology.org/2023.emnlp-main.1.pdf) | none (not-required) |
+| S7 | `src-allenai-github-io-csqa2` | documentation · Allen Institute for AI (GitHub Pages, allenai/csqa2) | [allenai.github.io/csqa2/](https://allenai.github.io/csqa2/) | none (pending) |
+| S8 | `src-github-csqa2-baselines-readme` | repository · GitHub | [raw.githubusercontent.com/allenai/csqa2/3f57a4a6a1d51fe6a9b462b59be67...](https://raw.githubusercontent.com/allenai/csqa2/3f57a4a6a1d51fe6a9b462b59be67c08d41fdc39/baselines/README.md) | none (pending) |
+| S9 | `src-epoch-benchmark-data` | dataset-export · Epoch AI | [epoch.ai/data/benchmark\_data.zip](https://epoch.ai/data/benchmark_data.zip) | [capture 2026-09-17](https://web.archive.org/web/20260917172847/https://epoch.ai/data/benchmark_data.zip) |
+
+**Evidence** (40 quoted fields), by checklist area:
+
+#### csqa2 · Identity and id
+
+- `self_description` · [S1][csqa2-s1]
+  > Using our method, we collected COMMONSENSEQA 2.0 (CSQA2) containing 14,343 yes/no questions.
+- `released` = 2021-06-07 · [S2][csqa2-s2]
+  > \`07/06/2021\` Version 2.01 is out.
+- `release_venue` = NeurIPS 2021 (Datasets and Benchmarks track, round 1) · [S3][csqa2-s3]
+  > 35th Conference on Neural Information Processing Systems (NeurIPS 2021) Track on Datasets and Benchmarks.
+- `lineage.role` = root · [S1][csqa2-s1]
+  > The average total cost per question is $0.17 (compared to $0.33 in CommonsenseQA 1.0 \[29\]).
+
+#### csqa2 · Domain and capabilities
+
+- `domain` = primary reasoning-general/commonsense · [S3][csqa2-s3]
+  - why: Each item is a bare yes/no question or assertion about everyday concepts, with no passage and no options, so answering needs everyday knowledge stated nowhere in the prompt, the leaf's definition. The paper builds the set to expose models' lack of common sense, a reasoning competence studied in its own right, not a field's content.
+  > In the results above, knowledge needed for answering questions must be encoded in the model weights.
+- `capability` = knowledge-recall · [S3][csqa2-s3]
+  - why: The protocol gives the question and nothing else, so the answer must come from what the system already holds; the paper says so of its main results and treats added Google snippets as a separate condition. Long-tail facts were filtered only where a web snippet nearly matched the question.
+  > In the results above, knowledge needed for answering questions must be encoded in the model weights.
+- `evaluation_method` = exact-match · [S2][csqa2-s2]
+  - why: Each item has one gold answer, yes or no (true or false for an assertion), and the score is plain accuracy over items, accuracy against a fixed label set, which the term covers. Chance is 50%; Epoch's export gives a random baseline of 0.5.
+  > Natural language question or assertion to which the answer is yes or no (for assertions: yes is considered true, and no is considered false)
+- `designed_for_subjects` = task-specific-supervised-model, base-model · [S3][csqa2-s3]
+  - why: The data ships a training split (9,282 questions in the paper, 9,264 released), and the paper's T5 and UNICORN baselines are fine-tuned on it. GPT-3, the other headline baseline, is a pretrained model prompted with five training examples and asked for a completion, so the protocol admits raw continuation too.
+  > While we fine-tune the previous baselines on the full CSQA2 training set, we evaluate GPT-3 in a few-shot inference setting.
+
+Considered and rejected:
+
+- `domain` not `language/retrieval-qa` · [S3][csqa2-s3]
+  - why: Retrieval is not in the protocol. The paper's snippet-augmented baselines and IAG's leaderboard entry retrieve web text as their method, which comparability records (tools\_allowed).
+  > we issue a Google web query for each question, and add the top-k snippets as additional context before the question
+- `capability` not `adversarial-robustness` · [S3][csqa2-s3]
+  - why: The questions were written to beat a RoBERTa-large model in the loop during collection, not chosen against the system under test; the set is static and scored by plain accuracy, as HellaSwag's adversarial filtering is read.
+  > Despite using RoBERTA-Large \[24\] as the model in the loop, the resulting dataset proves to be challenging for state-of-the-art models that are orders of magnitude larger.
+- `capability` not `distribution-shift-generalization` · [S3][csqa2-s3]
+  - why: The split is by topic prompt, so development and test topics are unseen in training, but it is the only split and no in-distribution score is reported beside it; the term needs the shifted score as a condition of its own.
+  > We preform a topic prompt split where the training-set is disjoint from the development and test sets in terms of topic prompts.
+- `capability` not `reliability-consistency` · [S3][csqa2-s3]
+  - why: The paper's contrast sets score whether a model answers every perturbed variant of a question correctly, but they are a diagnostic beside the benchmark, the variants are different inputs, and the term needs the identical task repeated.
+  > we took 60 questions from the development set and authored additional questions that are minor perturbations of the original question
+- `capability` not `causal-reasoning` · [S3][csqa2-s3]
+  - why: Cause and effect is one family of relational prompts and of the paper's skill annotations, but those items ask for a cause or effect known from experience; none turns on an intervention or a confound.
+  > GPT-3 is relatively weaker in causal reasoning, while fine-tuned UNICORN is weaker in size comparisons.
+- `evaluation_method` not `multiple-choice` · [S4][csqa2-s4]
+  - why: The two answers are fixed for the task, not options supplied with each item, as BoolQ is read. Papers that prompt "(A) yes (B) no", as RMCB does, turn it into two-option multiple choice (review\_checks).
+  > The input question is formatted into a standardized yes/no multiple-choice prompt using the following template
+
+#### csqa2 · Task and evaluation
+
+- `learned_entrant_evidence` = system UNICORN-11B, fine-tuned on the training split (the paper's best baseline) · [S3][csqa2-s3]
+  > Our best baseline, the T5-based UNICORN with 11B parameters achieves an accuracy of 70.2%, substantially higher than GPT-3 (52.9%) in a few-shot inference setup.
+- `learned_entrant_evidence` = system IAG-GPT, an ensemble with retrieval (Huawei Poisson Lab), first on the leaderboard from November 2022 by its own paper · [S6][csqa2-s6]
+  > has set a new record of 78.08
+- `ground_truth_source` = held-out-labels · [S3][csqa2-s3]
+  - why: The gold answer is a model-aggregated crowd label, and the test split's labels are withheld.
+  > Then, we label the question according to the prediction of the question verification model.
+- `reproducible_by_third_party` = false · [S2][csqa2-s2]
+  - why: The test file ships without answers, so a test score came only from the maintainers' leaderboard, whose host no longer resolves. Development accuracy, which is how CSQA2 is reported now, anyone can compute.
+  > \`CSQA2\_test\_no\_answers.jsonl.gz\` - all test set examples without answer or validations
+- `task` = exists true; input a yes/no question or an assertion about everyday concepts, with no passage and no answer options; output Yes or no (for an assertion, true or false).; scoring Accuracy, the proportion answered correctly; the paper reports development and test accuracy, and the leaderboard ranked the test set. · [S2][csqa2-s2]
+  > Natural language question or assertion to which the answer is yes or no (for assertions: yes is considered true, and no is considered false)
+- `execution.reproducibility_tier` = not-independently-reproducible · [S2][csqa2-s2]
+  - why: The headline is test accuracy, which only the maintainers' leaderboard could compute from the withheld answers, and the leaderboard is gone. Development accuracy, which is what is reported now, anyone can compute from the public file.
+  > \`CSQA2\_test\_no\_answers.jsonl.gz\` - all test set examples without answer or validations
+- `execution.harness` = The csqa2 repository's GPT-3 baseline (baselines/gpt3.py and davinci\_expt.sh), for the paper's few-shot runs · [S8][csqa2-s8]
+  > To replicate results on the test set from the paper, execute
+- `execution.harness_gotcha` · [S8][csqa2-s8]
+  > --train\_file ${DATA\_DIR}/CSQA2\_5\_7\_2021\_train.json --test\_file ${DATA\_DIR}/CSQA2\_5\_7\_2021\_dev.json
+
+#### csqa2 · Data and licence
+
+- `as_used` = protocol Training-free truthfulness detection in NoVo's setting. Each candidate answer is appended to the question under NoVo's instruction, a method picks the answer from the model's log-likelihoods or internal activations, selected with 30 labelled training examples, and accuracy is reported.; split validation (the development set; 2,541 questions in the paper's statistics table) · [S5][csqa2-s5]
+  > For each dataset, NoVo provides an optimal instruction along with 30 labeled samples for exploitation.
+- `as_used` = protocol RMCB samples 1,000 CSQA2 questions (seed 23) into its training set, prompts each as two-option multiple choice ("(A) yes (B) no"), and has six open-weight reasoning models answer, annotating each answer as correct or not to train confidence estimators. · [S4][csqa2-s4]
+  > Each dataset contributes exactly 1,000 unique examples (seed=23) to form a balanced 10,000-sample training set.
+- `data.access` = train-open-test-held-out · [S2][csqa2-s2]
+  - why: The test inputs are released and their answers withheld, so an entrant ran the system and submitted predictions for the leaderboard to score.
+  > \`CSQA2\_test\_no\_answers.jsonl.gz\` - all test set examples without answer or validations
+- `data.refresh` = static · [S2][csqa2-s2]
+  - why: One release, version 2.01 in June 2021; GitHub's API shows the dataset folder committed on 2021-06-09 and unchanged since. The paper's counts (14,343) differ from the release's (14,278) with no dated revision between them, a difference before release rather than a change after it (review\_checks).
+  > \`07/06/2021\` Version 2.01 is out.
+- `data.data_provenance` = crowd-authored · [S3][csqa2-s3]
+  > We used Amazon Mechanical Turk (AMT) workers to compose and validate questions.
+- `data.ceiling_anchor_type` = crowd-average · [S3][csqa2-s3]
+  - why: The human figure is measured performance of non-specialist crowd players, combined by majority vote and scored like a system.
+  > Humans obtained an average accuracy of 90.3% per question, and when using the majority vote per question reached an accuracy of 94.1%
+- `data.dataset_licence` = CC-BY-4.0 · [S7][csqa2-s7]
+  > License: CC BY
+- `data.size` = count 14343; unit yes/no questions, as the paper counts them (9,282 training, 2,544 development, 2,517 test); subset the NeurIPS 2021 paper · [S1][csqa2-s1]
+  > Overall, from the 144,682 questions that were authored, we selected a total of 14,343 examples.
+- `data.size` = count 2517; unit test questions, as the paper splits them; subset the NeurIPS 2021 paper · [S3][csqa2-s3]
+  > We split the data into a training/development/test set containing 9, 282/2, 544/2, 517 examples, respectively.
+- `data.size` = count 2473; unit test questions, answers withheld; subset version 2.01, the release (the leaderboard's split) · [S6][csqa2-s6]
+  > CSQA2.0 consists of 14343 examples about everyday commonsense knowledge (9264/2541/2473 for train/dev/test)
+- `data.size` = count 2541; unit development questions with answers; subset version 2.01, the release (the split reported now) · [S6][csqa2-s6]
+  > CSQA2.0 consists of 14343 examples about everyday commonsense knowledge (9264/2541/2473 for train/dev/test)
+- `data.size` = count 9264; unit training questions with answers; subset version 2.01, the release · [S6][csqa2-s6]
+  > CSQA2.0 consists of 14343 examples about everyday commonsense knowledge (9264/2541/2473 for train/dev/test)
+
+#### csqa2 · Governance and independence
+
+- `governance.maintainer` = Allen Institute for AI (Ai2), the CommonsenseQA 2.0 authors' team · [S7][csqa2-s7]
+  - why: The project page says an AI2 team created the dataset and that the repository is maintained by allenai, the organisation account (an Organization named Ai2 in GitHub's users API) holding the data, the code and the page, and the leaderboard was AI2's. The paper's authors list the Allen Institute for AI, Tel-Aviv University and the University of Washington.
+  > This dataset was created by a team of NLP researchers at Allen Institute for AI.
+- `governance.submission_process` = held-out-server · [S6][csqa2-s6]
+  > https://leaderboard.allenai.org/csqa2/ submissions/public
+- `governance.independence_flags` = flag single-evaluator-private-test-set · [S2][csqa2-s2]
+  > \`CSQA2\_test\_no\_answers.jsonl.gz\` - all test set examples without answer or validations
+
+#### csqa2 · Lifecycle and activity
+
+- `lifecycle` = active · [S5][csqa2-s5]
+  - why: Results are still produced on the instrument in 2025-2026. The KDD 2026 paper reports CSQA2 accuracy for instruction-tuned models, and RMCB (EACL 2026) has six reasoning models answer its questions. Both use it as one dataset among several for another aim, and no model report read lists it (review\_checks). The leaderboard's disappearance is activity evidence and the repository's quiet since 2024 maintenance evidence, not lifecycle. saturated is derived, never hand-set.
+  > CommonsenseQA 2.0 (CSQA2) \[29\] for commonsense reasoning
+- `activity` = closed · [S6][csqa2-s6]
+  - why: A route existed, a leaderboard that scored test predictions against the withheld answers, and none is open now; the whole leaderboard host is gone from DNS.
+  > Notably, our best models have won the first place in the official leaderboards of CSQA2.0 (since Nov 1, 2022) and StrategyQA (since Jan 8, 2023).
+- `history` = event channel-closed; field governance.submission\_process; from test predictions submitted to AI2's leaderboard (leaderboard.allenai.org/csqa2) and scored against the withheld answers · [S6][csqa2-s6]
+  > https://leaderboard.allenai.org/csqa2/ submissions/public
+
+**Open review checks** (12):
+
+1. (field `lineage`) Lineage. By 04 S4 CSQA2 is a separate benchmark (new task format, items, paper, release and leaderboard). Its paper calls the earlier dataset "CommonsenseQA 1.0", but no source says CSQA2 replaces it, and the holders differ (AI2 holds CSQA2, Tel-Aviv University's NLP group held CommonsenseQA, though both papers come from the two institutions), so no supersedes edge is drawn and the relation is in lineage notes on both entries. Open: whether the naming is enough to add supersedes \[commonsenseqa\] here, with the matching superseded\_by on commonsenseqa. · [S1][csqa2-s1]
+   > The average total cost per question is $0.17 (compared to $0.33 in CommonsenseQA 1.0 \[29\]).
+2. (field `activity`) The leaderboard was not read. Its host, leaderboard.allenai.org, did not resolve on 2026-11-30 (NXDOMAIN, a DNS failure with no HTTP status, so not in curation.unreachable); its address and its top entry come only from the IAG paper. activity is closed on that; unknown is the alternative if the board moved. Its rows, dates and terms are not in this entry. Re-check the host and any AI2 notice before verifying, and by 2027-05. · [S6][csqa2-s6]
+   > https://leaderboard.allenai.org/csqa2/ submissions/public
+3. (field `released`) released is 2021-06-07, the README's changelog date for version 2.01 read day first (the line was in the README on 2021-06-09, so 6 July is impossible). Epoch's export and the stub carry 2022-01-14, the arXiv submission; the proceedings PDF states no date. Choose which release date the catalogue uses. · [S2][csqa2-s2]
+   > \`07/06/2021\` Version 2.01 is out.
+4. (field `versions`) Sizes disagree. The paper has 14,343 questions (9,282, 2,544, 2,517); release 2.01 has 14,278 (9,264, 2,541, 2,473), per the IAG paper and the files counted here. The baseline README's command samples 2,517 questions from a 2021-05-07 snapshot, so the paper's numbers are pre-release; no source explains the 65. versions records 2.01 as a revision although it is the only release, to pin the "2.01" string; drop it if a single release should carry no versions. · [S8][csqa2-s8]
+   > SAMPLE\_SIZE=2517
+5. (field `lifecycle`) lifecycle active rests on two 2026 papers that use CSQA2 as one dataset among several for another aim (truthfulness detection, confidence estimation); no model report or harness read runs it. dormant or mature could be argued; a wider search may find more. · [S5][csqa2-s5]
+   > CommonsenseQA 2.0 (CSQA2) \[29\] for commonsense reasoning
+6. (field `lifecycle`) saturated is derived and not hand-set. Evidence for the derivation. The leaderboard's best score read is IAG's 78.08 (from November 2022, with web retrieval) against humans' 94.1 and chance 50; no current frontier model's score on the test set was read, and the 2026 papers' development accuracies measure other things. · [S6][csqa2-s6]
+   > has set a new record of 78.08
+7. (field `governance.independence_flags`) The independence flags. single-evaluator-private-test-set is set on AI2 holding the test answers and scoring the leaderboard. maintainer-competes-on-own-benchmark is not set, as the leaderboard's rows were not read and the paper does not state UNICORN's affiliation; check both. The Yandex Initiative for Machine Learning supported the work, and no Yandex system is evaluated. · [S3][csqa2-s3]
+   > This research was partially supported by The Yandex Initiative for Machine Learning
+8. (field `governance.maintainer_type`) maintainer\_type nonprofit rests on AI2 being a nonprofit research institute, which no source read states; academic-lab is the alternative if Tel-Aviv University's authors are read as co-holders. · [S7][csqa2-s7]
+   > csqa2 is maintained by allenai.
+9. (field `evaluation_method`) evaluation\_method exact-match (accuracy against a fixed yes/no label set, as BoolQ is read). multiple-choice is the alternative, since papers prompt a choice between two lettered options. · [S4][csqa2-s4]
+   > The input question is formatted into a standardized yes/no multiple-choice prompt using the following template
+10. (field `data.ceiling_anchor_type`) ceiling\_anchor\_type crowd-average. The 94.1% majority vote is scored against labels that were themselves aggregated from players' validations by a model, so noise-ceiling is a possible reading; 92% of the kept labels are right on the verification model's development set. · [S3][csqa2-s3]
+   > Out of the questions that pass this verification step, 92% are labeled correctly in the development set of the verification model.
+11. (field `external_ids.epoch`) Epoch's export lists CSQA2 outside its capabilities index with a random baseline of 0.5 and no data file named; the hand-mapped common\_sense\_qa\_2\_external.csv holds rows from this paper and from 2023 papers. Whether those rows are test or development scores, and whether they are the paper's data or release 2.01, was not read. · [S9][csqa2-s9]
+   > CSQA2,False,,,1.0,0.5,1.0,2022-01-14,
+12. (field `aliases`) Name. The README and the project page call the set "CommonsenseQA", commonsenseqa's name, so joins must use "CommonsenseQA 2.0", "CSQA2" or "CSQA2.0"; a "2.0" or "2.01" string belongs here, never to commonsenseqa's versions. · [S2][csqa2-s2]
+   > CommonsenseQA is a yes/no question answering challange set which was collected using a game called
+
+**Reviewer checklist** for `csqa2`:
+
+- [ ] Identity and id: the name, aliases, id, paper and release date are right, and this is one benchmark, not a family or an edition of another
+- [ ] Domain and capabilities: the primary and secondary subdomains, capabilities, evaluation methods and intended subjects fit, and no rejected term should have been kept
+- [ ] Task and evaluation: the task, scoring, ground truth, entrants and harness read as the sources describe them
+- [ ] Data and licence: access, refresh, provenance, sizes, subsets, contamination and licences match the sources
+- [ ] Governance and independence: maintainer type, submission process, funding and independence flags are right
+- [ ] Lifecycle and activity: lifecycle, activity, versions, editions and history are current
+- [ ] Every open review check above is answered or resolved
+- [ ] Nothing here would embarrass the catalogue in front of a specialist
+
+[csqa2-s1]: https://arxiv.org/pdf/2201.05320v1
+[csqa2-s2]: https://raw.githubusercontent.com/allenai/csqa2/3f57a4a6a1d51fe6a9b462b59be67c08d41fdc39/README.md
+[csqa2-s3]: https://datasets-benchmarks-proceedings.neurips.cc/paper_files/paper/2021/file/3ef815416f775098fe977004015c6193-Paper-round1.pdf
+[csqa2-s4]: https://arxiv.org/pdf/2601.08134v2
+[csqa2-s5]: https://arxiv.org/pdf/2509.17932v2
+[csqa2-s6]: https://aclanthology.org/2023.emnlp-main.1.pdf
+[csqa2-s7]: https://allenai.github.io/csqa2/
+[csqa2-s8]: https://raw.githubusercontent.com/allenai/csqa2/3f57a4a6a1d51fe6a9b462b59be67c08d41fdc39/baselines/README.md
+[csqa2-s9]: https://epoch.ai/data/benchmark_data.zip
+
+### 2.3 HellaSwag (hellaswag)
 
 `data/benchmarks/reasoning-general/hellaswag.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-09 · last verified 2026-11-09
 
@@ -490,7 +699,7 @@ Considered and rejected:
 [hellaswag-s14]: https://epoch.ai/data/benchmark_data.zip
 [hellaswag-s15]: https://arxiv.org/abs/2504.07825
 
-### 2.3 BIG-Bench Hard (big-bench-hard)
+### 2.4 BIG-Bench Hard (big-bench-hard)
 
 `data/benchmarks/reasoning-general/big-bench-hard.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-09 · last verified 2026-11-09
 
@@ -785,7 +994,7 @@ Considered and rejected:
 [big-bench-hard-s12]: https://arxiv.org/abs/2206.04615
 [big-bench-hard-s13]: https://epoch.ai/data/benchmark_data.zip
 
-### 2.4 FOLIO (folio)
+### 2.5 FOLIO (folio)
 
 `data/benchmarks/reasoning-general/folio.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-10 · last verified 2026-10-10
 
@@ -917,7 +1126,7 @@ Considered and rejected:
 [folio-s7]: https://arxiv.org/html/2606.02837v2
 [folio-s8]: https://arxiv.org/html/2410.09207v1
 
-### 2.5 CLadder (cladder)
+### 2.6 CLadder (cladder)
 
 `data/benchmarks/reasoning-general/cladder.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-10-14
 
@@ -1103,7 +1312,7 @@ Considered and rejected:
 [cladder-s7]: https://api.github.com/users/causalNLP
 [cladder-s8]: https://api.github.com/repos/causalNLP/cladder
 
-### 2.6 List Functions (list-functions)
+### 2.7 List Functions (list-functions)
 
 `data/benchmarks/reasoning-general/list-functions.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-09 · last verified 2026-11-09
 
@@ -1297,7 +1506,7 @@ Considered and rejected:
 [list-functions-s7]: https://raw.githubusercontent.com/google/BIG-bench/ead529883f0c5ae137d30132d491ebf0a7d17d70/README.md
 [list-functions-s8]: https://arxiv.org/pdf/2609.13948v1
 
-### 2.7 SpatialViz-Bench (spatialviz-bench)
+### 2.8 SpatialViz-Bench (spatialviz-bench)
 
 `data/benchmarks/reasoning-general/spatialviz-bench.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-09 · last verified 2026-11-09
 
@@ -1505,7 +1714,7 @@ Considered and rejected:
 [spatialviz-bench-s11]: https://epoch.ai/data/benchmark_data.zip
 [spatialviz-bench-s12]: https://arxiv.org/pdf/2507.07610v1
 
-### 2.8 PlanBench (planbench)
+### 2.9 PlanBench (planbench)
 
 `data/benchmarks/reasoning-general/planbench.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-10-14
 
@@ -1715,7 +1924,7 @@ Considered and rejected:
 [planbench-s4]: https://arxiv.org/pdf/2206.10498v1
 [planbench-s6]: https://arxiv.org/pdf/2512.09629v2
 
-### 2.9 FANToM (fantom)
+### 2.10 FANToM (fantom)
 
 `data/benchmarks/reasoning-general/fantom.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-10-14
 
@@ -1906,215 +2115,6 @@ Considered and rejected:
 [fantom-s5]: https://arxiv.org/pdf/2610.18610v1
 [fantom-s8]: https://hyunw.kim/fantom/
 
-### 2.10 EnigmaEval (enigmaeval)
-
-`data/benchmarks/reasoning-general/enigmaeval.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-09 · last verified 2026-11-09
-
-**Not fully classified:** no `execution.reproducibility_tier`.
-
-*Scale AI's 1,184 puzzle-hunt puzzles in text and images, each answered with a word or phrase; 1,161 public since 2026.*
-
-Scale AI's benchmark of puzzles from eight online puzzle hunts and puzzle events, from beginner pub events to the MIT Mystery Hunt, written with the Center for AI Safety and MIT. Each puzzle comes without instructions: the solver must work out what kind of puzzle it is and chain many steps of wordplay, logic, mathematics and cultural reference, and the answer is a word or short phrase (sometimes a pair or a list). Most puzzles need images such as grids, diagrams and pictures; puzzles needing audio, video, interaction with a web page or a physical presence were excluded. Each puzzle is given in two formats, the original pages as images and a human transcription into text with the images attached, so that a failure of reasoning can be told apart from a failure to parse the document. The 2025 paper's set has 1,184 puzzles, 949 normal and 235 hard (five or more non-trivial steps with little verification), with 77 meta-puzzles in the normal split that are given the answers of their component puzzles. An answer is extracted from the response's final "Answer:" line and string-matched to the official solution; accuracy is reported per split in the paper, and as one pass@1 accuracy with a 95% confidence interval on Scale's leaderboard. At release o1 solved 7.0% of the normal split and no model solved a hard puzzle; the leaderboard's best row in November 2026 is 39.28%. The set was kept private, with Scale evaluating models itself, until an open-source version with 23 fewer puzzles (1,161) was released on Hugging Face on 2026-07-23. The puzzles' official solutions have always been public on the hunts' own sites. Epoch AI reproduces the leaderboard's combined accuracy.
-
-| Classification | |
-| --- | --- |
-| Primary domain | reasoning-general/puzzle-solving |
-| Secondary domains | multimodal/visual-qa |
-| Capabilities | abstraction |
-| Evaluation methods | exact-match |
-| Designed for | instruction-tuned-model |
-| Evaluation target · execution mode · ground truth | learned-system · automated · held-out-labels |
-| Lifecycle · activity | active · unknown |
-| Data access · refresh · contamination risk | gated-registration · versioned-releases · medium |
-| Reproducibility tier · harness | null · none |
-| Maintainer type · submission process | industry-lab · maintainer-run |
-| Independence flags | none |
-| Licences: code · dataset | null · MIT |
-| Released | 2025-02-13 |
-| Links | homepage [labs.scale.com/leaderboard/enigma\_eval](https://labs.scale.com/leaderboard/enigma_eval) · leaderboard [labs.scale.com/leaderboard/enigma\_eval](https://labs.scale.com/leaderboard/enigma_eval) · dataset [huggingface.co/datasets/ScaleAI/EnigmaEval](https://huggingface.co/datasets/ScaleAI/EnigmaEval) |
-
-**Sources**
-
-| | Source | Type · publisher | URL | Archived copy |
-| --- | --- | --- | --- | --- |
-| S1 | `src-arxiv-2502-08859` | preprint · arXiv | [arxiv.org/abs/2502.08859](https://arxiv.org/abs/2502.08859) | none (not-required) |
-| S2 | `src-arxiv-2502-08859-v2` | preprint · arXiv | [arxiv.org/pdf/2502.08859v2](https://arxiv.org/pdf/2502.08859v2) | none (not-required) |
-| S3 | `src-epoch-benchmarks-enigmaeval` | documentation · Epoch AI | [epoch.ai/benchmarks/enigmaeval](https://epoch.ai/benchmarks/enigmaeval) | [capture 2026-11-09](https://web.archive.org/web/20261109131453/https://epoch.ai/benchmarks/enigmaeval) |
-| S4 | `src-scale-labs-enigmaeval-leaderboard` | leaderboard-page · Scale AI | [labs.scale.com/leaderboard/enigma\_eval](https://labs.scale.com/leaderboard/enigma_eval) | none (withheld) |
-| S5 | `src-hf-api-enigmaeval` | dataset-card · Hugging Face | [huggingface.co/api/datasets/ScaleAI/EnigmaEval](https://huggingface.co/api/datasets/ScaleAI/EnigmaEval) | [capture 2026-11-09](https://web.archive.org/web/20261109131640/https://huggingface.co/api/datasets/ScaleAI/EnigmaEval) |
-| S6 | `src-epoch-benchmark-data` | dataset-export · Epoch AI | [epoch.ai/data/benchmark\_data.zip](https://epoch.ai/data/benchmark_data.zip) | [capture 2026-09-17](https://web.archive.org/web/20260917172847/https://epoch.ai/data/benchmark_data.zip) |
-
-**Evidence** (48 quoted fields), by checklist area:
-
-#### enigmaeval · Identity and id
-
-- `self_description` · [S1][enigmaeval-s1]
-  > We introduce EnigmaEval, a dataset of problems and solutions derived from puzzle competitions and events that probes models' ability to perform implicit knowledge synthesis and multi-step deductive reasoning.
-- `released` = 2025-02-13 · [S1][enigmaeval-s1]
-  > Submitted on 13 Feb 2025 (v1), last revised 14 Feb 2025 (this version, v2)
-
-#### enigmaeval · Domain and capabilities
-
-- `domain` = primary reasoning-general/puzzle-solving; secondary multimodal/visual-qa · [S2][enigmaeval-s2]
-  - why: Each item is a posed puzzle answered once with a word or phrase, with no environment responding, which is the puzzle-solving leaf's protocol. The benchmark's own claim is creative, lateral reasoning on unstructured puzzles, set against knowledge benchmarks, and its transcribed format exists to measure that reasoning apart from parsing. Most items need an image beside the text, which multimodal/visual-qa records as secondary.
-  > While HLE probes structured academic knowledge, ENIGMAEVAL tests the integration of reasoning capabilities in creative problem-solving scenarios.
-- `domain` = primary reasoning-general/puzzle-solving; secondary multimodal/visual-qa · [S2][enigmaeval-s2]
-  > This design choice enable us to distinguish between performance limitations we observe stem from
-- `capability` = abstraction · [S2][enigmaeval-s2]
-  - why: The puzzles state no rule or task. The solver must first find the way to see the puzzle (the hidden mechanism linking its clues) before any answer is available, which is the term's test; the paper puts the difficulty there rather than in recall or calculation.
-  > Notably, they come without explicit instructions, forcing solvers to explore multiple creative approaches at each step
-- `evaluation_method` = exact-match · [S2][enigmaeval-s2]
-  - why: Each extracted answer is compared with the official solution by string matching, right or wrong, with no partial credit.
-  > We evaluate models by comparing their answers to ground-truth solutions through string matching.
-- `designed_for_subjects` = instruction-tuned-model · [S2][enigmaeval-s2]
-  - why: The prompts are chat system and user prompts with images attached, and the paper evaluates API-served vision-language models (o1, GPT-4o, Gemini 2.0, Claude 3.5 Sonnet and Claude 3 Opus, Pixtral Large, Llama 3.2 90B Vision) at their default temperature.
-  > We run the evaluation on a range of leading LLMs with multimodal capabilities.
-
-Considered and rejected:
-
-- `domain` not `games-planning/puzzle-games` · [S2][enigmaeval-s2]
-  - why: The protocol decides. A puzzle is posed and one answer submitted; puzzles that need interaction with a web page were excluded, and nothing responds to the solver.
-  > we excluded puzzles that rely on these modalities, as well as those requiring interaction with a web application
-- `capability` not `deductive-reasoning` · [S1][enigmaeval-s1]
-  - why: The paper claims multi-step deductive reasoning, but the term's test needs correctness decidable from the stated premises alone, and the puzzles appeal to cultural references and world knowledge (review\_checks).
-  > We introduce EnigmaEval, a dataset of problems and solutions derived from puzzle competitions and events that probes models' ability to perform implicit knowledge synthesis and multi-step deductive reasoning.
-- `capability` not `perception` · [S2][enigmaeval-s2]
-  - why: Most puzzles are images, and the raw-image format leaves models to read the pages, but the score is the puzzle's answer, not what was recovered from the image; the transcribed format is built to take parsing out (review\_checks).
-  > model performance could drop dramatically from the transcribed puzzles to their original PDF versions
-- `evaluation_method` not `model-graded-judge` · [S2][enigmaeval-s2]
-  - why: o1 reviewed correct answers for plagiarism of the official walkthroughs, an audit after scoring whose flags were all found false on manual inspection; it does not set any score.
-  > We used O1 to audit its own correct model-generated answers to check for plagiarism
-- `designed_for_subjects` not `tool-augmented-model` · [S2][enigmaeval-s2]
-  - why: No tool is given. The paper warns that a model with web search could find a puzzle's published solution by its name, a route the protocol leaves out rather than one it measures.
-  > Models with web search capabilities could also solve the puzzle by searching the name of the puzzle.
-
-#### enigmaeval · Task and evaluation
-
-- `learned_entrant_evidence` = system o1 (o1-2024-12-17) · [S2][enigmaeval-s2]
-  > with even the leading model (O1) only reaching 7.0% on the normal split and 0% on the hard split
-- `learned_entrant_evidence` = system claude-fable-5-high · [S4][enigmaeval-s4]
-  > 1 claude-fable-5-high 39.28± 2.80
-- `reproducible_by_third_party` = true · [S4][enigmaeval-s4]
-  - why: Since 2026-07-23 the 1,161 released puzzles can be downloaded after a click-through gate, and the paper prints its prompts and answer formats, so a third party can run and score a model.
-  > The complete dataset is available here.
-- `task` = exists true; input one puzzle, either as images of its original PDF pages (or a full-page screenshot of a web puzzle), or as a human transcription in text with \[image\_N\] placeholders and the images attached, a system prompt of general puzzle-solving tips (indexing, acrostics, alphanumeric codes and the like), expanded for the MIT Mystery Hunt and trimmed for text-only puzzles, for a meta-puzzle, the correct answers of the puzzles it draws on; output A step-by-step solution ending in a line "Answer:" with a word or short phrase, a pair, or a comma-separated list.; scoring The extracted answer is string-matched to the official solution, 1 or 0 per puzzle. Accuracy is reported per split (normal, hard) and per input format in the paper, averaged over three runs, and as one pass@1 accuracy with a 95% confidence interval on the leaderboard. · [S2][enigmaeval-s2]
-  > The puzzle may not have specific instructions, but you know that the answer to the puzzle is a word or short phrase
-- `execution.compute_tier` = api-credits-only · [S2][enigmaeval-s2]
-  - why: A run is inference on hosted vision-language models over every puzzle, three times in the paper; string matching runs on ordinary hardware.
-  > OpenAI: o1-2024-12-17, gpt-4o-2024-11-20
-- `aggregation_policy` = official-aggregate · [S4][enigmaeval-s4]
-  - why: Each puzzle scores 1 or 0, and the board's headline is the share solved.
-  > Model performance is measured using accuracy (pass@1) with a 95% confidence interval.
-
-#### enigmaeval · Data and licence
-
-- `as_used` = protocol Epoch reproduces Scale's leaderboard numbers as one combined accuracy over all puzzles, keeping the confidence-interval half-width in its export, with each thinking mode or reasoning effort mapped as its own entry; the paper reports the normal and hard splits separately. · [S3][enigmaeval-s3]
-  > Our chart reports the combined accuracy across all puzzles, scored by exact match of the final answer
-- `data.access` = gated-registration · [S5][enigmaeval-s5]
-  - why: The released set, answers included on the leaderboard's own wording, sits behind Hugging Face's automatic gate, which needs an account and acceptance of terms.
-  > "lastModified":"2026-07-23T17:05:45.000Z","private":false,"gated":"auto"
-- `data.refresh` = versioned-releases · [S4][enigmaeval-s4]
-  - why: The one change to the items is carried by a dated announcement that states it.
-  > Note that the paper predates the open-source dataset, which contains 23 fewer puzzles.
-- `data.data_provenance` = web-scraped · [S2][enigmaeval-s2]
-  - why: The puzzles were harvested from public archives, not written for the benchmark.
-  > We scraped puzzles from online archives in their original format
-- `data.contamination_evidence` = stance supports · [S2][enigmaeval-s2]
-  > The puzzles in this benchmark have publicly accessible step-by-step solutions online.
-- `data.contamination_evidence` = stance supports · [S2][enigmaeval-s2]
-  > However, our structured dataset release could enable solution memorization.
-- `data.contamination_evidence` = stance supports · [S3][enigmaeval-s3]
-  > and marks those rows with contamination caveats on the leaderboard
-- `data.contamination_evidence` = stance against · [S2][enigmaeval-s2]
-  > We used O1 to audit its own correct model-generated answers to check for plagiarism
-- `data.ceiling_anchor_type` = theoretical-maximum · [S2][enigmaeval-s2]
-  > falling far short of experienced human puzzle hunters
-- `data.dataset_licence` = MIT · [S5][enigmaeval-s5]
-  > "tags":\["task\_categories:visual-question-answering","language:en","license:mit"
-- `data.upstream_licences` = Each puzzle's own terms, a Creative Commons licence or the consent its author gave Scale; the paper credits the licences beside the authors' names, which are not quoted here. · [S2][enigmaeval-s2]
-  > We restricted our benchmark to puzzles for which we obtained explicit consent from the authors or that were released under Creative Commons (CC) licenses.
-- `data.size` = count 1161; unit puzzles; subset the open-source release of 2026-07-23 · [S4][enigmaeval-s4]
-  > EnigmaEval comprises 1161 puzzles collected from eight diverse sources
-- `data.size` = count 1184; unit puzzles; subset the paper's set (February 2025) · [S2][enigmaeval-s2]
-  > ENIGMAEVAL comprises 1184 puzzles, represented in two formats
-- `data.size` = count 949; unit puzzles; subset Normal, the paper's set · [S2][enigmaeval-s2]
-  > Split (N) Normal (949) Hard (235)
-- `data.size` = count 235; unit puzzles; subset Hard, the paper's set · [S2][enigmaeval-s2]
-  > Split (N) Normal (949) Hard (235)
-- `data.size` = count 77; unit meta-puzzles; subset Meta-puzzles, within Normal · [S2][enigmaeval-s2]
-  > After filtering, our dataset contains 77 meta-puzzles, all in the normal split.
-- `data.size` = count 112; unit puzzles with no image (847 with one image, 202 with several); subset the open-source release · [S5][enigmaeval-s5]
-  > non-image\\n112\\n\\n\\nsingle-image\\n847\\n\\n\\nmulti-image\\n202\\n\\n\\ntotal\\n1161
-- `subsets` = id enigmaeval#normal; label Normal; items 949; scored_separately true · [S2][enigmaeval-s2]
-  > Split (N) Normal (949) Hard (235)
-- `subsets` = id enigmaeval#hard; label Hard; items 235; scored_separately true · [S2][enigmaeval-s2]
-  > Hard puzzles typically require five or more non-trivial steps with minimal verification
-- `subsets` = id enigmaeval#hard; label Hard; items 235; scored_separately true · [S2][enigmaeval-s2]
-  > Split (N) Normal (949) Hard (235)
-- `subsets` = id enigmaeval#meta-puzzles; label Meta-puzzles (with the component answers given); parent enigmaeval#normal; items 77; scored_separately true · [S2][enigmaeval-s2]
-  > For meta-puzzles, we evaluate accuracy by providing the model with correct component solutions
-- `subsets` = id enigmaeval#meta-puzzles; label Meta-puzzles (with the component answers given); parent enigmaeval#normal; items 77; scored_separately true · [S2][enigmaeval-s2]
-  > Table C.1: Solve rates for the 77 meta-puzzles
-- `subsets` = id enigmaeval#raw-format; label Raw format (images of the original pages); scored_separately true · [S2][enigmaeval-s2]
-  > testing end-to-end performance
-- `subsets` = id enigmaeval#raw-format; label Raw format (images of the original pages); scored_separately true · [S2][enigmaeval-s2]
-  > Model Normal Acc. on Raw Format (%) O1 6.1
-
-#### enigmaeval · Governance and independence
-
-- `governance.maintainer` = Scale AI (with the Center for AI Safety, a co-author) · [S5][enigmaeval-s5]
-  - why: Scale AI curated the data, holds the released dataset under its Hugging Face organisation and runs the leaderboard. The paper was written with authors from the Center for AI Safety and MIT, which hold none of the benchmark's artefacts in the sources read.
-  > "id":"ScaleAI/EnigmaEval","author":"ScaleAI"
-- `governance.submission_process` = maintainer-run · [S2][enigmaeval-s2]
-  > we keep the benchmark private and will continuously update it with the leading frontier models
-- `governance.known_limitation` · [S2][enigmaeval-s2]
-  > Models with web search capabilities could also solve the puzzle by searching the name of the puzzle.
-
-#### enigmaeval · Lifecycle and activity
-
-- `lifecycle` = active · [S4][enigmaeval-s4]
-  - why: Scale's leaderboard ranks 2026 models, its rows created between November 2025 and March 2026 (the page data), Scale released an open-source version in July 2026, and Epoch tracks the board. The headline is far from saturated (39.28% at the top).
-  > 3 gemini-3.1-pro-preview-high 36.78± 2.71
-- `activity` = unknown · [S2][enigmaeval-s2]
-  > To request that your model be evaluated on ENIGMAEVAL, please fill out this form.
-- `history` = date 2026-07-23; event access-changed; field data.access; from private-test-server; to gated-registration · [S4][enigmaeval-s4]
-  > Update July 23, 2026 An open-source version of EnigmaEval has been released to benefit the machine learning community.
-
-**Open review checks** (10):
-
-1. (field `domain`) Domain. reasoning-general/puzzle-solving is primary on the paper's claim (creative, lateral reasoning, with a transcribed format to separate it from parsing) and the leaf's protocol rule, with multimodal/visual-qa secondary. The title calls the puzzles multimodal, Epoch says the benchmark evaluates multimodal reasoning, Hugging Face files it as visual question answering and 1,049 of 1,161 released puzzles carry images, so multimodal/visual-qa primary is the main alternative. · [S2][enigmaeval-s2]
-   > for measuring continuing progress on multimodal reasoning
-2. (field `capability`) capability is abstraction alone. deductive-reasoning, which the paper claims in its abstract, was rejected because the puzzles lean on cultural knowledge, so correctness is not decidable from stated premises; perception was rejected for the raw-image format, where the paper shows OCR as a bottleneck for some models, and could be a capability\_override on that subset.
-3. (field `data.access`) data.access is gated-registration on the leaderboard's word that the release is the complete dataset; the card (gated) was not read to confirm that the answers are in it. If Scale's board still scores the paper's 1,184 puzzles, 23 of which are unreleased, the headline is private-test-server and reproducible\_by\_third\_party false. The board's five rows were created before the release, and neither page says which set they were scored on. · [S4][enigmaeval-s4]
-   > The complete dataset is available here.
-4. (field `data.contamination_risk`) contamination\_risk medium against high. The official solutions are public online and the paper concedes pretraining exposure, and the set itself is public since July 2026; no source evidences training on it. Epoch says Scale marks post-release rows with contamination caveats, but the five rows read carry none. · [S2][enigmaeval-s2]
-   > Many frontier models may have seen these during pretraining.
-5. (field `activity`) activity is unknown. The paper's request form is a route onto Scale's board (accepting-submissions if still open); the current page mentions none, which would make it no-submission-channel if the form has closed (that term needs a benchmark that never had a route, so closed may fit better).
-6. (field `versions`) versions treat the open release as a breaking revision of the paper's set (23 puzzles dropped, counts per split unstated). Epoch still describes 1,184 puzzles, so Epoch's series may mix the two sets without a pin. · [S3][enigmaeval-s3]
-   > EnigmaEval, created by Scale AI with the Center for AI Safety and MIT, evaluates long-form multimodal reasoning on 1,184 puzzles drawn from puzzle hunts.
-7. (field `data.dataset_licence`) dataset\_licence is the MIT tag on the Hugging Face record, while the paper's puzzles carry their authors' Creative Commons terms, some non-commercial, or permission given to Scale. Which terms bind a user of the release needs the card, which was not read.
-8. (field `governance.independence_flags`) independence\_flags is empty. Scale held the set and ran every evaluation until July 2026 (single-evaluator-private-test-set for that period), and whether Scale sells data or evaluation services to the developers it ranks is not stated in any source read; neither was searched beyond these pages.
-9. (field `leaderboard_url`) The leaderboard shows five rows only; the paper's models and Epoch's longer series are not on it. Epoch's export is the only record read of earlier board rows, and the mapping stanza leaves the unit of its uncertainty unsettled (standard error against 95% interval half-width).
-10. (field `curation.sources`) Personal data. The paper's acknowledgements, Figure 2 credits and Table 1, and the leaderboard's acknowledgements, name the individual puzzle writers and hunt organisers; the extracts leave them out and the leaderboard Source is withheld from archiving. A personal-account GitHub repository for the private set was found and not read.
-
-**Reviewer checklist** for `enigmaeval`:
-
-- [ ] Identity and id: the name, aliases, id, paper and release date are right, and this is one benchmark, not a family or an edition of another
-- [ ] Domain and capabilities: the primary and secondary subdomains, capabilities, evaluation methods and intended subjects fit, and no rejected term should have been kept
-- [ ] Task and evaluation: the task, scoring, ground truth, entrants and harness read as the sources describe them
-- [ ] Data and licence: access, refresh, provenance, sizes, subsets, contamination and licences match the sources
-- [ ] Governance and independence: maintainer type, submission process, funding and independence flags are right
-- [ ] Lifecycle and activity: lifecycle, activity, versions, editions and history are current
-- [ ] Every open review check above is answered or resolved
-- [ ] Nothing here would embarrass the catalogue in front of a specialist
-
-[enigmaeval-s1]: https://arxiv.org/abs/2502.08859
-[enigmaeval-s2]: https://arxiv.org/pdf/2502.08859v2
-[enigmaeval-s3]: https://epoch.ai/benchmarks/enigmaeval
-[enigmaeval-s4]: https://labs.scale.com/leaderboard/enigma_eval
-[enigmaeval-s5]: https://huggingface.co/api/datasets/ScaleAI/EnigmaEval
-[enigmaeval-s6]: https://epoch.ai/data/benchmark_data.zip
-
 ## 3. The coverage row and the gap question: are these cells empty, or do we not know about the work?
 
 > Here is the row of the coverage matrix for your domain. Are these cells genuinely empty, or do we just not know about the work?
@@ -2125,7 +2125,7 @@ Considered and rejected:
 
 | Capability group | State | Entries (primary / secondary) | Member terms (primary entries carrying each) |
 | --- | --- | --- | --- |
-| Knowledge & memory<br>`knowledge-and-memory` | has-benchmarks | 4 / 1 | knowledge-recall 2, factual-precision 0, memory-retention 0, context-integration 2 |
+| Knowledge & memory<br>`knowledge-and-memory` | has-benchmarks | 5 / 1 | knowledge-recall 3, factual-precision 0, memory-retention 0, context-integration 2 |
 | Formal & quantitative<br>`formal-quantitative-reasoning` | has-benchmarks | 6 / 1 | deductive-reasoning 5, quantitative-reasoning 2, constraint-satisfaction 0 |
 | Abstraction & analogy<br>`abstraction-and-analogy` | has-benchmarks | 2 / 3 | abstraction 1, inductive-reasoning 1, analogical-reasoning 0, compositional-generalization 0 |
 | Causal & experimental<br>`causal-and-experimental-inference` | has-benchmarks | 2 / 0 | abductive-reasoning 0, causal-reasoning 2, hypothesis-generation 0, experimental-design 0, scientific-prediction 0 |

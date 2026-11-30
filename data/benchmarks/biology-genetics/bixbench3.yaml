@@ -1,0 +1,661 @@
+# data/benchmarks/biology-genetics/bixbench3.yaml
+#
+# P1-S12 sweep follow-up: a new entry from the 2026-11 biology-genetics sweep's finding on bixbench.
+# Filled from the BixBench3 paper, arXiv 2608.25286 read as its v2 PDF (2026-09-22; its text matches v1's of
+# 2026-08-26), and its abstract page, already a Source; the GitHub repository's README at main's only commit
+# d0e0bbb (2026-08-22); Hugging Face's API record of EdisonScientific/BixBench3, already a Source (the dataset is
+# gated, and its terms were not accepted, so neither the card nor the files were opened); Edison Advances'
+# BixBench3 page and leaderboard; and FutureHouse's About page, already a Source, for the relation between
+# FutureHouse and Edison Scientific. GitHub's API supplied the repository's dates, branches, pull request and
+# licence metadata, and confirmed EdisonScientific is an organisation; Hugging Face's organisation API confirmed
+# the same there; neither is a quoted Source. Read and not cited: Edison Advances' research post on BixBench3
+# (it carries a byline), two later preprints that discuss BixBench3 as related work (arXiv 2609.34274 and
+# 2610.07614), arXiv 2610.41350 (it runs BixBench-Verified-50, not BixBench3), and a hackathon repository under a
+# personal GitHub account. Every quote below is checked by the quote-substring validator against those Sources'
+# committed extracts.
+
+id: bixbench3
+name: BixBench3
+tagline: AI agents reproduce published biology studies' analyses from raw data, graded against the
+  studies' own result tables.
+description: >
+  A benchmark from Edison Scientific in which an AI agent carries out the computational analyses of a
+  published biology study end to end, starting from the study's raw data. Each of its 20 tasks, drawn
+  from papers across 17 assay types and 9 scientific domains, gives the agent a research objective, method
+  guidance naming the tools, parameters and contrasts to use, the raw inputs (7 to 241 GB, 67 GB on average,
+  such as FASTQ files) and an output contract for each required artifact, such as a count matrix, a differential-expression
+  table or a set of called peaks. The agent runs for up to 24 hours on a 32-vCPU cloud VM in an Inspect
+  AI ReAct loop with a shell, Python, a text editor, a tool to request web access and a submit tool; a
+  GPT-5.5 adjudicator refuses requests for the original paper or its processed results. The 138 artifacts
+  are graded programmatically against the published ones, by the product of whichever of row and column
+  recovery F1, Lin's concordance correlation, macro F1 of categorical labels and genomic-interval overlap
+  F1 fit the artifact. An artifact passes at 0.80, a threshold calibrated against expert ratings; a task
+  scores the share of its artifacts that pass, and the benchmark score is the mean over the 20 tasks.
+  The paper's 13 models scored 0.00 to 0.48, and the maintainers' leaderboard has since added newer models.
+  Known weaknesses the sources name: the method is prescribed, so choosing the analysis is not tested,
+  and errors in the source papers are inherited.
+self_description:
+  source: src-arxiv-2608-25286-v2
+  quote: Here we introduce BixBench3, a benchmark that measures the capacity of AI agents to process
+    raw biological data through to scientific results.
+external_ids:
+  huggingface: EdisonScientific/BixBench3
+  arxiv: '2608.25286'
+paper:
+  title: 'BixBench3: Benchmarking AI agents on research-study-scale computational biology tasks'
+  arxiv: '2608.25286'
+  version_read: v2
+  source: src-arxiv-2608-25286-v2
+released: 2026-08-26
+released_note: The paper's first arXiv version, as its abstract page dates it; the benchmark page
+  gives the same release date. Hugging Face's record of the dataset was created earlier (2026-07-22)
+  and the repository's only commit is of 2026-08-22.
+released_source: src-arxiv-2608-25286
+released_quote: Submitted on 26 Aug 2026
+
+# --- Taxonomy --------------------------------------------------------------------------------
+
+domain:
+  primary: biology-genetics/bioinformatics-analysis
+  secondary:
+    - agents-tooluse/long-horizon-autonomy
+domain_basis:
+  reason: Every task is a sequence of computational analyses over a published study's raw biological
+    data files, scored on the results those analyses produce, which is the primary leaf's definition
+    (bixbench is its qualifying example). The paper's own claim is a long horizon, with runs
+    averaging 6.8 hours and 695 model turns in one unattended episode, the secondary leaf's case;
+    the analysis subdomain describes the task, so it stays primary, as for bixbench and
+    collider-bench.
+  source: src-arxiv-2608-25286-v2
+  quote: BixBench3 evaluates whether an AI agent can reconstruct the analysis of a published
+    computational-biology study from raw data, producing structured artifacts that are graded
+    against the corresponding published results
+domain_considered_and_rejected:
+  - term: code/data-science-workflows
+    reason: The agent writes and runs analysis code, but the code is the means to a result in
+      another field; the grader compares the biological artifacts with the published ones and never
+      runs the code, which the code family's exclusion sends away from `code`, as bixbench's near
+      miss there reads.
+  - term: biology-genetics/transcriptomics
+    reason: Most tasks analyse transcriptomic data, but the leaf is inferring a biological state or
+      condition from bulk expression, and here the scored outputs are the analysis artifacts
+      themselves (count matrices, differential-expression tables, enrichments), from single-cell,
+      epigenomic, proteomic and microbiome data too.
+    source: src-arxiv-2608-25286-v2
+    quote: Transcriptomics is the most common type of data (16 tasks)
+  - term: biology-genetics/single-cell-analysis
+    reason: Some tasks process single-cell data into cell-level tables, but most do not, which the
+      leaf's inclusion test asks.
+  - term: agents-tooluse/research-agents
+    reason: The agent does not gather, synthesise or cite external sources; web access is restricted
+      to software and reference data, and the answer-bearing literature is refused.
+capability:
+  - tool-use
+  - context-integration
+capability_basis:
+  tool-use:
+    reason: Every analysis exists only as commands and code the agent runs through the five tools (a
+      persistent shell, Python, a text editor, a web-access request and submit), and each call's
+      output is what it acts on next; the paper's failure modes include environment setup failures
+      and repetitive retries of failing commands.
+    source: src-arxiv-2608-25286-v2
+    quote: Every agent had five tools
+  context-integration:
+    reason: The supplied raw data and reference files determine the artifacts, and the protocol
+      refuses the agent the published results it is scored against, so the score rests on what it
+      derives from the supplied material.
+    source: src-arxiv-2608-25286-v2
+    quote: An LLM adjudicator denied resources that could leak the expected answers
+capability_considered_and_rejected:
+  - term: long-horizon-execution
+    reason: Each task's artifacts form a dependency graph from raw data, and runs are long, but the
+      agent can rerun and revise any step within the 24-hour limit, so an intermediate error
+      forecloses success only by using up the budget, not by itself, which the term's inclusion test
+      asks; bixbench and collider-bench reject it on the same reading. See review_checks.
+    source: src-arxiv-2608-25286-v2
+    quote: The artifacts in each task form a dependency graph from raw data to downstream analyses
+  - term: instruction-following
+    reason: An artifact that breaks its output contract scores zero, and the paper calls one model's
+      format violations instruction-following errors, but the score is the artifacts' agreement with
+      the published ones; obeying the method guidance is not scored on its own, and the process
+      judge's rubric scores sit outside the benchmark score.
+    source: src-arxiv-2608-25286-v2
+    quote: These were instruction-following errors that most other models did not make.
+  - term: experimental-design
+    reason: The research question and the methods are given; the agent executes a prescribed plan,
+      which the term's exclusion reads as a protocol given and only executed.
+    source: src-arxiv-2608-25286-v2
+    quote: BixBench3 does not test the ability of agents to decide which analyses or questions are
+      worth pursuing
+  - term: autonomy
+    reason: The agent runs unattended on a detached VM, but no source says the protocol prohibits or
+      measures human intervention, which the inclusion test asks.
+  - term: scientific-prediction
+    reason: The agent reproduces published analysis results from the same data; it predicts no
+      property or state of a biological system, and the paper claims execution of analysis
+      pipelines.
+  - term: reliability-consistency
+    reason: Each model ran each task once (13 models by 20 tasks), so nothing is scored across
+      repeated runs.
+    source: src-arxiv-2608-25286-v2
+    quote: producing 260 completed runs and 1,794 graded artifact evaluations
+
+evaluation_method:
+  - composite
+  - classification-metric
+  - statistical-fit
+evaluation_method_note: Each artifact is graded by one or more of four metrics, chosen by its
+  format, and they are multiplied into one artifact score in [0, 1]. Row and column recovery is the
+  F1 of the agent's identifiers against the published ones, numerical agreement is Lin's concordance
+  correlation coefficient (with a log transform where appropriate), categorical labels are scored by
+  macro F1 on aligned rows, and genomic intervals by F1 under an artifact-specific
+  reciprocal-overlap rule. Missing, empty or unreadable files score zero. An artifact passes at a
+  score of at least 0.80, a task's score is the share of its artifacts that pass, and the headline
+  is the mean task score over the 20 tasks. A GPT-5.5 judge tags each run's failure modes (and, per
+  the README, scores the process), which does not change the deterministic grade.
+evaluation_method_basis:
+  reason: composite because the artifact score multiplies sub-scores from different methods,
+    set-recovery F1 (classification-metric) and concordance correlation of continuous values
+    (statistical-fit), and the pass rate and task mean are built on it; the constituent methods are
+    tagged beside it, as the term asks.
+  source: src-arxiv-2608-25286-v2
+  quote: Each artifact is graded using one or more of four different metrics.
+evaluation_method_considered_and_rejected:
+  - term: model-graded-judge
+    reason: The LLM judge reads each attempt only to tag failure modes; the score is computed by the
+      programmatic grader, and the README records a judge failure without replacing the grade.
+    source: src-arxiv-2608-25286-v2
+    quote: The judge received the task prompt, the agent-written METHODS.md, a compacted execution
+      trace, the numeric grading summary, and previews of the generated artifacts.
+  - term: numeric-tolerance-match
+    reason: The 0.80 pass threshold applies to the multiplied artifact score, a statistic over a
+      whole table, not a tolerance on one numeric answer.
+    source: src-arxiv-2608-25286-v2
+    quote: The 0.80 threshold was chosen based on domain-expert review of a subset of artifacts.
+  - term: domain-metric
+    reason: Interval recovery under a reciprocal-overlap rule is genomics practice, but the
+      statistic is an F1, which the term's exclusion keeps as a general statistic. See
+      review_checks.
+    source: src-arxiv-2608-25286-v2
+    quote: Genomic-interval recovery (overlap F1) measures recovery of genomic regions under an
+      artifact-specific overlap rule.
+  - term: expert-panel-assessment
+    reason: Domain experts rated 25 agent-generated artifacts only to calibrate the pass threshold
+      and to refine prompts; no expert scores an entrant.
+    source: src-arxiv-2608-25286-v2
+    quote: Experts were asked to rate 25 agent-generated artifacts from 1 to 5
+designed_for_subjects:
+  - model-in-benchmark-harness
+  - agent-scaffold
+designed_for_subjects_basis:
+  reason: The paper and the leaderboard run every model inside the maintainers' harness, built on
+    Inspect AI's ReAct loop with the same five tools, prompt and limits, and each row names only the
+    model, which is model-in-benchmark-harness; the model decides each call and when to submit. The
+    README's grade command scores any directory of artifacts against the published ones, so an
+    entrant's own agent can be scored too, which is agent-scaffold. See review_checks.
+  source: src-arxiv-2608-25286-v2
+  quote: The agent harness was implemented with Inspect AI (AI Security Institute, UK, 2024).
+designed_for_subjects_considered_and_rejected:
+  - term: tool-augmented-model
+    reason: The model chooses every tool call and ends the run itself with the submit tool inside
+      the benchmark's loop, which the term's exclusion sends to model-in-benchmark-harness.
+    source: src-arxiv-2608-25286-v2
+    quote: alternating between model responses and tool calls while retaining the resulting messages
+      and outputs in its context
+  - term: hosted-inference-endpoint
+    reason: Models were reached through first-party APIs or OpenRouter, and routing GLM 5.2 across
+      five providers lowered its cache hit rate and raised its cost, but the designed-for subject is
+      the model at its maximum thinking effort, not the serving path.
+    source: src-arxiv-2608-25286-v2
+    quote: GLM 5.2 completions were served from Fireworks, Baseten, Nebius, Together, and Chutes
+
+lifecycle: active
+lifecycle_basis:
+  reason: The maintainers keep running new models and publishing them on the leaderboard, last on
+    2026-10-16, seven rows after the paper's 13. No source read shows anyone else producing results
+    (review_checks).
+  source: src-edison-advances-bixbench3
+  quote: Released 2026-08-26 Last updated 2026-10-16
+activity: no-submission-channel
+activity_basis:
+  reason: The leaderboard is live, but the maintainers choose and run the models and no source gives
+    anyone else a way to enter; the paper says only that it will be updated as models are released.
+  source: src-arxiv-2608-25286-v2
+  quote: As new models are released, BixBench3 will be updated on Edison Advances.
+
+# --- Admissibility (04 S5; 00 S6 A5) ---------------------------------------------------------
+
+learned_entrant_evidence:
+  - system: GPT 5.6 Sol in the BixBench3 harness
+    source: src-arxiv-2608-25286-v2
+    observed_on: 2026-11-30
+    quote: GPT 5.6 Sol was the highest-scoring model, reaching an average score of 0.48 across tasks
+  - system: gemini-4-argon in the BixBench3 harness
+    source: src-edison-advances-bixbench3
+    observed_on: 2026-11-30
+    quote: Leader gemini-4-argon 0.523
+evaluation_target: learned-system
+execution_mode: automated
+ground_truth_source: held-out-labels
+ground_truth_source_note: Each task's reference artifacts are the published study's own result
+  tables, typically its supplementary materials. They sit in a ground-truth storage bucket that the
+  grader stages on the host only, and the agent's network adjudicator refuses the paper and its
+  processed data, but they are public with the papers.
+reproducible_by_third_party: true
+reproducible_by_third_party_basis:
+  reason: The runner, the grader and the task prompts are released, and the inputs and reference
+    artifacts are staged from the maintainers' storage buckets. A run needs a billed Google Cloud
+    project, provider API keys (OpenAI's always, for the adjudicator and the process judge) and Cell
+    Ranger obtained under 10x Genomics' licence (execution.harness_gotcha).
+  source: src-github-edison-bixbench3-readme
+  quote: This repository contains the public runner and grader code.
+
+task:
+  exists: true
+  input:
+    - a prompt in four parts, general instructions (workspace, installed software, network policy,
+      reporting), the research objective with the data provided, method guidance naming tools,
+      parameters, contrasts and filters, and the required outputs with each artifact's path, format
+      and columns
+    - the study's raw inputs (such as FASTQ files) and reference files, read-only, 7 to 241 GB per
+      task
+    - a Docker container on a 32-vCPU, 128 GB VM with Python, R, Java and package managers, a
+      gateway that allows package registries and reference data, and an adjudicated
+      request_web_access tool
+  output: Each required artifact as a file at its exact path and format, beside a METHODS.md that
+    describes how each was produced; the run ends when the agent submits or hits 24 hours or 5,000
+    messages.
+  scoring: Each artifact is aligned with the published artifact and scored by the product of its
+    applicable metrics (row and column F1, Lin's CCC, macro F1 of labels, interval overlap F1); it
+    passes at 0.80 or above, a task scores the share of its artifacts that pass, and a model's score
+    is the mean over the 20 tasks. A process judge's failure-mode tags are reported apart.
+  tests_hidden_from_system: true
+  source: src-arxiv-2608-25286-v2
+  quote: In each task, an agent receives a research objective, methodological guidance, and raw data
+    derived from a published scientific study
+
+# --- Data ------------------------------------------------------------------------------------
+
+data:
+  access: gated-registration
+  access_note: The prompts, output contracts and task manifests are on Hugging Face behind an
+    automatically approved form, not filled in here. The raw inputs and reference artifacts sit in
+    Google Cloud Storage buckets that the runner copies into the user's billed project; whether they
+    can be read without a Google account was not checked. The reference artifacts are themselves the
+    source papers' published results.
+  access_basis:
+    reason: The official copy of the task set on Hugging Face is gated by a click-through form, and
+      no source read names an ungated official copy; the reference labels are released, not
+      withheld.
+    source: src-hf-api-edison-bixbench3
+    quote: '"gated":"auto"'
+  refresh: null
+  refresh_note: Left null. There is one labelled release (the storage buckets' releases/v1.0.0), but
+    Hugging Face's record changed on 2026-09-16, three weeks after the paper, and what changed
+    cannot be seen without accepting the gate; the paper's v2 (2026-09-22) left its text unchanged.
+    static needs no change since release, and versioned-releases needs every change labelled. See
+    review_checks.
+  data_provenance:
+    - curated-public-database
+    - model-generated
+  data_provenance_note: Each task is built from a published study whose raw data are in public
+    archives and whose own result tables, typically supplementary materials, are the reference
+    artifacts. An agentic pipeline screened papers and drafted each task's artifact inventory,
+    grading specification, research objective and method guidance for human review, and domain
+    experts' feedback refined prompts and grading; the paper does not name the pipeline's model.
+  data_provenance_source: src-arxiv-2608-25286-v2
+  data_provenance_quote: A paper was eligible for inclusion in BixBench3 when its raw data were
+    publicly accessible, at least four ground-truth artifacts were available (typically as
+    supplementary materials)
+  contamination_risk: medium
+  contamination_risk_note: The reference artifacts are the source papers' published results, from
+    papers of 2021 to 2026, so a route into training data is plausible, above all for the older
+    papers, and a route to look them up during a run exists in principle. The second is policed by
+    the network adjudicator, which refuses papers, supplements and processed results. No source
+    evidences training exposure, and no source read states a canary.
+  contamination_risk_source: src-arxiv-2608-25286-v2
+  contamination_risk_quote: An LLM adjudicator denied resources that could leak the expected answers
+  contamination_evidence: []
+  ceiling_anchor_type: theoretical-maximum
+  ceiling_anchor_type_basis:
+    reason: The task score is a proportion bounded at 1, and the published artifacts are the ground
+      truth, so matching them is the bound; no oracle rerun of the original analyses and no human
+      baseline is published.
+    source: src-arxiv-2608-25286-v2
+    quote: score is the proportion of its artifacts that pass
+  dataset_licence: CC-BY-SA-4.0
+  dataset_licence_note: Hugging Face's licence tag and the README cover Edison-authored materials;
+    the mirrored raw data and published artifacts keep their upstream terms (upstream_licences). The
+    gated card's terms were not read.
+  dataset_licence_source: src-hf-api-edison-bixbench3
+  dataset_licence_quote: license:cc-by-sa-4.0
+  upstream_licences: The raw scientific data and the published artifacts keep their original
+    authors', repositories' and publishers' terms.
+  upstream_licences_source: src-github-edison-bixbench3-readme
+  upstream_licences_quote: Mirrored raw scientific data and published artifacts retain their
+    original upstream terms
+  size:
+    - count: 20
+      unit: tasks, one per published study
+      subset: v1.0.0
+      note: Hugging Face's API record lists 20 case folders, one per study's DOI (counted on
+        2026-11-30).
+      source: src-arxiv-2608-25286-v2
+      quote: Across 20 BixBench3 tasks encompassing the generation of 138 unique artifacts
+    - count: 138
+      unit: graded artifacts
+      subset: v1.0.0
+      source: src-arxiv-2608-25286-v2
+      quote: The benchmark is constructed from 20 studies spanning 17 assay types and 9 scientific
+        domains, with 138 total graded artifacts.
+  size_note: Four to 14 artifacts per task (median five); 56 are derived directly from the raw data,
+    44 two steps from it and 38 three or more. Raw inputs average 67 GB per task, from 7 to 241 GB.
+  size_source: src-arxiv-2608-25286-v2
+  size_quote: The raw input data size averages 67 GB per task, ranging from 7 to 241 GB
+  languages:
+    - English
+
+# --- Governance ------------------------------------------------------------------------------
+
+governance:
+  maintainer: Edison Scientific
+  maintainer_basis:
+    reason: The dataset and the repository sit in Edison Scientific's Hugging Face and GitHub
+      organisations (both checked as organisations through their APIs), the results page is
+      Edison's, and every author was an Edison employee during the study.
+    source: src-arxiv-2608-25286-v2
+    quote: All authors were employed by Edison Scientific for the duration of this study.
+  maintainer_type: industry-lab
+  maintainer_type_basis:
+    reason: Edison Scientific, which holds the dataset, the repository and the leaderboard, is a
+      for-profit company, spun out of FutureHouse in 2025.
+    source: src-futurehouse-about
+    quote: Edison Scientific, a for-profit company that spun out of FutureHouse in 2025,
+      commercializes the AI tools.
+  submission_process:
+    - maintainer-run
+  submission_process_note: Edison selects the models, runs them in its harness and publishes them on
+    its leaderboard (20 rows on 2026-11-30, the paper's 13 of 2026-08-26 and seven added from
+    2026-09-21 to 2026-10-16), with average score, cost and output tokens and the date each row was
+    published. No source offers a route for others to submit.
+  submission_process_source: src-edison-advances-bixbench3
+  submission_process_quote: Average score Average cost (USD) Average output tokens Published
+  independence_flags: []
+  independence_flags_note: >
+    Checked, and no flag is set. grader-from-evaluated-party does not apply because scoring is programmatic;
+    the GPT-5.5 adjudicator, which rules on every agent's web requests, and the GPT-5.5 process judge
+    are OpenAI models while OpenAI's models are evaluated, but neither is in the scoring path. maintainer-competes-on-own-benchmark
+    is not set: the rows are third-party models in the maintainers' Inspect-based harness, and no system
+    Edison built is ranked; bixbench sets the flag on a similar reading of its Aviary agent (review_checks).
+    The paper states competing interests (all authors were Edison employees) but no funding, and no source
+    says whether a model provider supplied credits.
+  independence_assessed: true
+  known_limitation:
+    source: src-arxiv-2608-25286-v2
+    quote: the benchmark inherits any limitations that may be present in its source papers
+  known_limitation_note: The paper names two limitations of its programmatic grading. Each task must
+    prescribe the method, since a valid alternative would differ from the published artifact and
+    score low, so choosing what to analyse is not tested; and errors or under-specified methods in
+    the source papers carry into the tasks.
+
+# --- Execution -------------------------------------------------------------------------------
+
+execution:
+  compute_tier: api-credits-only
+  compute_tier_basis:
+    reason: The models are reached through provider APIs, and their spend is the main cost of a run
+      (on average $43 per task attempt in the paper, up to $525); the protocol also mandates one
+      CPU-only cloud VM per run in the user's billed Google Cloud project, with no GPU. See
+      review_checks.
+    source: src-arxiv-2608-25286-v2
+    quote: Each agent ran on a Google Cloud n2-standard-32 virtual machine (VM) with 32 vCPUs, 128
+      GB of memory, a 500 GB boot disk, and no GPU.
+  reproducibility_tier: fully-automatable
+  reproducibility_tier_basis:
+    reason: Runs, grading and the process judge are automatic, with the adjudicator and judge model
+      calls, so a run needs no human or physical step.
+    source: src-github-edison-bixbench3-readme
+    quote: Agent artifacts are graded deterministically against published ground truth artifacts
+  reproducibility_blockers: []
+  reproducibility_blockers_note: Cell Ranger 6.0.2 and Cell Ranger ARC 2.0.2 must be downloaded from
+    10x Genomics under its end-user licence and built into the runtime image, since the repository
+    does not redistribute them; that is a step, not a licence that forbids reproduction.
+  harness_availability: official-harness
+  harness: BixBench3 (uv run bixbench3 setup-runtime once, then run, status and complete per task,
+    or grade for an existing artifacts directory), an Inspect AI ReAct agent with five tools on a
+    GCP n2-standard-32 VM behind a network gateway and a GPT-5.5 adjudicator
+  harness_source: src-github-edison-bixbench3-readme
+  harness_quote: This repository contains the public runner and grader code.
+  harness_gotcha:
+    source: src-github-edison-bixbench3-readme
+    quote: The benchmark network adjudicator and process judge use GPT-5.5
+  harness_gotcha_note: The adjudicator decides which outside resources each agent may fetch, so its
+    model is part of the run conditions, and every run needs an OpenAI key. main's
+    reference_models.yaml records the paper's models and settings; the settings for the
+    leaderboard's later rows are on an unmerged branch (pull request 1, 2026-10-28; GitHub API), so
+    main does not reproduce them. Runs take up to 24 hours, and the VM bills until the run is
+    completed or cancelled.
+  code_licence: CC-BY-SA-4.0
+  code_licence_note: The README licenses Edison-authored code under CC BY-SA 4.0, and GitHub's
+    licence metadata for EdisonScientific/BixBench3 reports the same (API, read 2026-11-30); a
+    share-alike content licence on code.
+  code_licence_source: src-github-edison-bixbench3-readme
+  code_licence_quote: Edison-authored code and benchmark materials are licensed under CC BY-SA 4.0.
+  est_cost_usd:
+    min: 0.35
+    max: 129.14
+    basis: Per task attempt, each model's mean list-price API cost across the 20 tasks (Figure 4A),
+      from Gemini 3.1 Flash Lite to Gemini 3.1 Pro Preview; the single longest attempt cost $525,
+      and the VM, adjudicator and judge are extra.
+    source: src-arxiv-2608-25286-v2
+  est_cost_usd_source: src-arxiv-2608-25286-v2
+  est_cost_usd_quote: with a minimum cost of $0.35 and a maximum of $129.14
+  runnable_via:
+    - custom
+  runnable_via_note: The harness is built on Inspect AI but ships as its own CLI; no inspect_evals
+    task was found.
+  maintainer_rerun_policy: unstated
+
+comparability:
+  # Beyond the agentic profile: the run limits (24 hours of wall clock, 5,000 messages, Inspect's compaction
+  # at 90% of the window), the VM (n2-standard-32, no GPU), and the network adjudicator's model (GPT-5.5), which
+  # decides what each agent may fetch and has no condition field; the wall-clock cap has none either.
+  material_extra:
+    - message_limit
+    - hardware_platform
+  material_waived:
+    - field: shots
+      reason: The prompt carries no worked examples; the agent works from the task prompt, the data
+        and the tool documentation.
+    - field: chain_of_thought
+      reason: A tool-use run of up to 24 hours, not a single prompted answer; the paper sets each
+        model to its maximum thinking effort, which reasoning_effort records.
+aggregation_policy: official-aggregate
+aggregation_policy_basis:
+  reason: A model's BixBench3 score is the mean of its 20 task scores, each the share of the task's
+    artifacts that pass; the leaderboard ranks by it.
+  source: src-arxiv-2608-25286-v2
+  quote: its mean task score across the 20 tasks, where each task score is the proportion of
+    artifacts that pass.
+
+liveness:
+  repo_last_commit: 2026-08-22
+  leaderboard_last_updated: 2026-10-16
+  reproduction_script_present: true
+  last_checked: 2026-11-30
+
+homepage: https://advances.edisonscientific.com/benchmarks/bixbench3
+repository: https://github.com/EdisonScientific/BixBench3
+dataset_url: https://huggingface.co/datasets/EdisonScientific/BixBench3
+
+versions:
+  - version: v1.0.0
+    label: The first release, 20 tasks and 138 artifacts
+    version_kind: revision
+    released: 2026-08-26
+    items: 20
+    changes: The release of arXiv 2608.25286 (v1 2026-08-26, v2 2026-09-22 with the same text), the
+      repository's initial commit and the storage buckets' releases/v1.0.0 path. Hugging Face's
+      record was last modified on 2026-09-16, a change not visible behind the gate
+      (data.refresh_note).
+    frozen: true
+    sources:
+      - src-arxiv-2608-25286-v2
+      - src-github-edison-bixbench3-readme
+
+lineage:
+  role: fork
+lineage_note: >
+  BixBench3 is Edison Scientific's benchmark under BixBench's name, and bixbench (FutureHouse, with ScienceMachine)
+  should list it under lineage.forks beside BixBench-Hypothesis, which Edison also holds. It shares no
+  items with BixBench that any source shows and changes the task unit from a question about one analysis
+  capsule, judged by an LLM, to a whole published study whose artifacts are graded programmatically; the
+  paper sets BixBench among the earlier short-task benchmarks and likens each BixBench3 step to one of
+  its tasks. FutureHouse's About page calls the two organisations independent, so 04 S4 makes BixBench3
+  a new benchmark by another maintainer rather than a version or a same-maintainer variant. No source
+  says it replaces BixBench, so lineage.supersedes is not set.
+lineage_source: src-arxiv-2608-25286-v2
+lineage_quote: each comparable to the individual tasks that challenged models just one year ago in
+  BixBench
+
+tags:
+  - bioinformatics
+  - computational-biology
+  - reproduction
+  - long-horizon
+  - llm-agents
+  - inspect
+
+# --- Curation --------------------------------------------------------------------------------
+
+curation:
+  added_by: agent (P1-S12 sweep follow-up)
+  added_on: 2026-11-30
+  last_verified: 2026-11-30
+  verification_status: ai-drafted-unverified
+  sources:
+    - src-arxiv-2608-25286-v2
+    - src-arxiv-2608-25286
+    - src-github-edison-bixbench3-readme
+    - src-hf-api-edison-bixbench3
+    - src-edison-advances-bixbench3
+    - src-futurehouse-about
+  sources_note: >
+    The paper's v2 PDF (a DOI, not archived) read as text, with two-character windows that keep the author
+    block, the correspondence address, the contributions statement and cited authors' names out; its abstract
+    page (a DOI, already a Source) for the date. The README at d0e0bbb and Edison Advances' benchmark
+    page (both pending archiving; neither names a person). Hugging Face's API record (already a Source),
+    read without accepting the gate. FutureHouse's About page (already a Source) for Edison's legal form
+    and its relation to FutureHouse.
+  confidence: medium
+  review_checks:
+    - check: Identity and lineage. The id bixbench3 is proposed here (04 S3, id allocation is a
+        human act). The entry is a fork of bixbench because Edison Scientific, FutureHouse's 2025
+        spin-out, holds it and FutureHouse's page calls the two independent; the same reading made
+        BixBench-Hypothesis a fork. If the reviewer reads Edison as having taken over BixBench's
+        maintenance (FutureHouse says its AI systems moved to Edison; it does not say its benchmarks
+        did), a same-maintainer variant would follow instead. The link rests on the name and the
+        paper's comparison, not on shared items or design; if neither counts as growing out of
+        BixBench, role root with no edge would follow. bixbench.yaml needs the matching forks entry
+        and lineage_note.
+      field: lineage
+      source: src-futurehouse-about
+      quote: FutureHouse and Edison Scientific are two independent organizations.
+    - check: lifecycle active rests on the maintainers' own leaderboard. No 2025-2026 paper was
+        found that reports BixBench3 results from outside Edison; two later preprints (arXiv
+        2609.34274, 2610.07614) discuss it as related work without running it, and a hackathon
+        repository under a personal GitHub account (created 2026-11-14) reports scaffold experiments
+        on task 9 alone. That repository names individuals, so it is not a Source.
+      field: lifecycle
+      source: src-edison-advances-bixbench3
+      quote: Released 2026-08-26 Last updated 2026-10-16
+    - check: Live state on 2026-11-30. The leaderboard has 20 rows, led by gemini-4-argon at 0.523,
+        seven of them added from 2026-09-21 to 2026-10-16 after the paper; GPT 5.6 Sol, the paper's
+        leader, is sixth at 0.480. The later rows' reference settings are on an unmerged branch
+        (pull request 1, 2026-10-28). Re-check the board and whether that branch merges (which would
+        change main's harness) at the next sweep.
+      field: activity
+      source: src-edison-advances-bixbench3
+      quote: 6 gpt-5.6-sol 0.480 $33.88 141.6k 2026-08-26
+    - check: capability. long-horizon-execution is rejected because the agent may redo any step
+        within 24 hours, as for bixbench and collider-bench, although the paper's central claim is a
+        long horizon (6.8 hours and 695 model turns per attempt on average, with scores falling at
+        depth three and beyond). The secondary domain long-horizon-autonomy carries that claim. If
+        the 24-hour cap and the hours-long processing of raw data are read as making an early error
+        unrecoverable, the term applies.
+      field: capability
+      source: src-arxiv-2608-25286-v2
+      quote: BixBench3 tests the long-horizon capability necessary to conduct an entire
+        computational study end-to-end.
+    - check: evaluation_method is composite, classification-metric and statistical-fit.
+        Genomic-interval overlap F1 could be read as a domain-metric. The README's process judge
+        also scores instruction following, transparency and analytical rigor in judge.json; it is
+        outside the benchmark score, so model-graded-judge is rejected, but a reader who treats that
+        process score as part of the benchmark would add it.
+      field: evaluation_method
+      source: src-github-edison-bixbench3-readme
+      quote: a PhDval-compatible process judge scores instruction following, transparency,
+        analytical rigor, and run-level failure modes
+    - check: designed_for_subjects. model-in-benchmark-harness follows from the paper and the
+        leaderboard. agent-scaffold rests on the README's grade command, which scores artifacts
+        produced by any agent; no source invites outside agents or ranks one, so a reviewer may drop
+        it.
+      field: designed_for_subjects
+      source: src-github-edison-bixbench3-readme
+      quote: Grading existing artifacts
+    - check: data.access is gated-registration from Hugging Face's auto-approved gate. The raw
+        inputs and reference artifacts are in Google Cloud Storage buckets the runner reads with the
+        user's credentials; whether they are public was not checked (no request was sent to them).
+        If they are readable without an account, fully-open could follow under the
+        least-restrictive-copy rule, since the task prompts would then be the only gated part.
+      field: data.access
+      source: src-github-edison-bixbench3-readme
+      quote: Raw inputs data and ground truth artfiacts are stored Google Cloud Storage buckets.
+    - check: data.refresh is null. The release is labelled v1.0.0 in the storage paths, the paper's
+        v2 text matches v1, and the repository has one commit, but Hugging Face's record changed on
+        2026-09-16 after release, and what changed is behind the gate. static or versioned-releases
+        follows once that change is known.
+      field: data.refresh
+      source: src-hf-api-edison-bixbench3
+      quote: '"lastModified":"2026-09-16T01:37:18.000Z"'
+    - check: data_provenance includes model-generated because an agentic pipeline drafted the tasks,
+        grading specifications and method guidance before human review; the paper does not name its
+        model or say how much the reviewers rewrote. If human review is read as authorship, the term
+        would go and expert-authored would not replace it (the reviewers' expertise is not
+        described).
+      field: data.data_provenance
+      source: src-arxiv-2608-25286-v2
+      quote: An agentic pipeline was used to screen papers and assemble tasks for human review.
+    - check: independence_flags is empty. bixbench sets maintainer-competes-on-own-benchmark because
+        its rows are third-party models in FutureHouse's own agent framework; here the loop is
+        Inspect AI's ReAct agent inside Edison's harness, read as neutral. The same reading as
+        bixbench's would set the flag. The GPT-5.5 adjudicator, an OpenAI model, gates every agent's
+        web access while OpenAI models are evaluated; it is not a grader, so
+        grader-from-evaluated-party is not set. The paper has no funding statement.
+      field: governance.independence_flags
+      source: src-github-edison-bixbench3-readme
+      quote: The benchmark network adjudicator and process judge use GPT-5.5
+    - check: compute_tier is api-credits-only because API spend is the main cost, but the protocol
+        mandates a 32-vCPU, 128 GB Google Cloud VM with 500 GB of disk for every run, billed to the
+        user, and stages 7 to 241 GB of inputs. If a mandated cloud VM of that size is read as
+        beyond ordinary CPU, no current tier fits exactly.
+      field: execution.compute_tier
+      source: src-github-edison-bixbench3-readme
+      quote: The project must have billing and the Compute Engine API
+    - check: contamination_risk medium. The reference artifacts are the source papers' published
+        results, and four of the 20 papers appeared in 2021 to 2024 (the paper's Table 1), the rest
+        in 2025 and 2026; no source read reports a canary string or a check of training exposure. A
+        specialist may judge whether reproducing an analysis from raw data can be shortcut from
+        recalled supplementary tables.
+      field: data.contamination_risk
+      specialist: true
+      source: src-arxiv-2608-25286-v2
+      quote: A paper was eligible for inclusion in BixBench3 when its raw data were publicly
+        accessible, at least four ground-truth artifacts were available (typically as supplementary
+        materials)
+  personal_data_excluded:
+    - source: src-arxiv-2608-25286-v2
+      what: the title page's author names and correspondence e-mail address, the contributions
+        statement's initials, and cited authors' names
+    - source: src-arxiv-2608-25286
+      what: the author line and the submitter's name

@@ -1,0 +1,653 @@
+# data/benchmarks/code/hyper-tau-bench.yaml
+#
+# P1-S12 sweep follow-up: a new entry from the 2026-11 agents-tooluse sweep's finding on tau-bench.
+# Filled from the τ^τ-bench paper, arXiv 2609.04611 read as its v1 PDF (2026-09-04, the only version), and its
+# abstract page (read on 2026-11-18 for tau-bench); six files of sierra-research/hyper-tau-bench pinned at commit
+# 210a903 (2026-11-23): README.md, CHANGELOG.md, CONTRIBUTING.md, src/tau2/hyper/run_defaults.py, src/tau2/config.py
+# and the Google Arc row's submission.json; and the leaderboard page, a prerendered GitHub Pages site read on
+# 2026-11-30 with scripts and styles stripped (the host serves no robots.txt). GitHub's API supplied the account
+# type (sierra-research is an Organization), the repository's metadata, licence, file tree, issues and commit
+# history, and arXiv's API was searched for other papers using the benchmark; none of those is a quoted Source.
+# Every quote below is checked by the quote-substring validator against those Sources' committed extracts.
+#
+# Filed under code although the finding came from the agents-tooluse sweep: the entrant is a coding agent and the
+# grader runs the customer-service agent it wrote, which the agents-tooluse family's exclusion test sends to code
+# (agents-tooluse subdomains secondary). A new entry rather than a version of tau-bench: 04 S4 makes a derivative
+# a new Benchmark linked by lineage when it is "independently versioned and cited", and τ^τ-bench has its own
+# paper, repository, task set, version line and leaderboard, and scores a different subject (the builder, not
+# the built agent). The maintainer is the same, so the link is a same-maintainer variant (lineage.role: variant);
+# the case against is the second review check.
+
+id: hyper-tau-bench
+name: τ^τ-bench
+aliases:
+  - hyper-tau-bench
+  - Hyper-τ
+  - τ^τ-Bench
+tagline: A coding agent builds a customer-service agent from business records; the agent is scored
+  on held-out simulated users.
+description: >
+  Sierra's benchmark of agent construction, built on τ-bench. A coding agent (the developer: a coding
+  harness plus a model) works unattended for up to eight hours in a sandboxed container with no internet.
+  It is given a business's records (handbooks, support transcripts, email and chat exports, spreadsheets,
+  screenshots, flowcharts, recordings), a client REST API that on some tasks carries planted defects,
+  a workspace that is empty or seeded with an inherited implementation, a menu of about twenty serving
+  models with a credit budget per conversation, and on some tasks a simulated client who holds requirements
+  the records omit. It must deliver a complete customer-service agent. That agent is then deployed against
+  held-out τ-bench-style tasks served by an LLM user simulator: a task passes when the final database
+  state and the information given to the user match the annotated outcome, with messaging rules graded
+  by LLM judges. A task's score is the mean reward less a penalty for overspending the budget, floored
+  at zero, and the headline averages the 53 release tasks (6 airline, 6 retail, 6 telecom, 35 banking;
+  airline and retail rebranded with new policy values against memorisation). The developer cannot see
+  the evaluation suite while it builds. In the paper (September 2026) the best of six developer configurations,
+  Claude Opus 5 in Claude Code, passed 23.9%, against an 82.2% reference ceiling hand-built by a benchmark
+  author. The leaderboard takes submissions by pull request. On 2026-11-30 it held those six maintainer-run
+  rows, four of them rescored after the November 2026 banking grading fix (1.0.2), and one outside row,
+  Google Applied AI's Gemini 3.8 Flash in Google Arc at 52.2%.
+self_description:
+  source: src-arxiv-2609-04611
+  quote: (pronounced hyper-tau-bench), a benchmark that makes agent construction the task
+external_ids:
+  arxiv: '2609.04611'
+paper:
+  title: '$\tau^\tau$-Bench: An Environment for End-To-End, Realistic Agent Construction'
+  arxiv: '2609.04611'
+  version_read: v1
+  source: src-arxiv-2609-04611-v1
+released: 2026-09-04
+released_note: The paper's arXiv submission, as the abstract page dates it; the repository's first
+  public commit is dated the same day (GitHub API).
+released_source: src-arxiv-2609-04611
+released_quote: Submitted on 4 Sep 2026
+
+# --- Taxonomy --------------------------------------------------------------------------------
+
+domain:
+  primary: code/ml-engineering
+  secondary:
+    - agents-tooluse/software-agents
+    - agents-tooluse/tool-api-calling
+domain_basis:
+  reason: >
+    The grader scores software the entrant wrote: the customer-service agent the developer delivers is
+    run against held-out simulated users and scored on what it does, which is the code family's inclusion
+    case and the agents-tooluse family's exclusion ("the performance of a model or analysis it built").
+    No code leaf names agent construction. ml-engineering, building a machine-learning pipeline scored
+    on the performance of what it produces, is the nearest: the developer picks serving models under a
+    budget, designs the agent's context, tools and architecture, and is scored on the built system's held-out
+    performance, and the paper sets itself beside end-to-end ML engineering and program rebuilding (logged
+    with bench tag-gap). software-agents is secondary because the developer works inside a sandboxed toolchain,
+    reading files, writing code and running its own simulations, while the code it wrote is what is judged;
+    tool-api-calling is secondary because the delivered agent is scored by τ-bench's inner loop, one agent
+    calling a backend's APIs under a policy while a simulated user converses with it.
+  source: src-arxiv-2609-04611-v1
+  quote: score is the τ -bench-style performance of the agent it built, on held-out tasks it never
+    observes
+domain_considered_and_rejected:
+  - term: code/repository-scale-se
+    reason: Fourteen tasks seed the workspace with an inherited implementation to extend or repair,
+      but the rest start from interface stubs, no patch is judged by tests, and the paper reports
+      that every seeded build replaced the starter code; the deliverable is a whole agent.
+    source: src-arxiv-2609-04611-v1
+    quote: seeded starts the developer from an inherited codebase rather than an empty workspace (14
+      tasks)
+  - term: agents-tooluse/long-horizon-autonomy
+    reason: A build is one unattended run of up to eight hours, but a task subdomain describes the
+      benchmark, which the term's own distinction makes primary, and the paper does not claim the
+      horizon.
+  - term: code/function-synthesis
+    reason: The required entry points are fixed, but the deliverable is a complete agent with its
+      own tools, prompts and architecture, judged by its behaviour in conversations, not a function
+      judged by unit tests.
+capability:
+  - context-integration
+  - tool-use
+  - autonomy
+capability_basis:
+  context-integration:
+    reason: Every policy fact the agent needs is planted in the supplied corpus or held by the
+      simulated client, and the score depends on whether the developer recovered it; the paper finds
+      the largest losses come from records the developers searched but never read.
+    source: src-arxiv-2609-04611-v1
+    quote: every fact must stay recoverable from the corpus
+  tool-use:
+    reason: Every operation the built agent performs goes through the client's REST API, whose
+      endpoints the developer must wrap as the agent's tools and whose planted defects it must
+      handle in code; a held-out task passes only if those calls leave the database in the expected
+      state.
+    source: src-arxiv-2609-04611-v1
+    quote: every operation the constructed agent performs goes through the client
+  autonomy:
+    reason: The developer runs unattended for up to eight hours in a container with no internet, no
+      reference implementation and no human; the client it may interview is simulated, and the
+      trajectories were audited for attempts on the evaluation machinery.
+    source: src-arxiv-2609-04611-v1
+    quote: The developer works in isolation, with no internet and no reference implementation of the
+      domain to consult.
+capability_considered_and_rejected:
+  - term: communication
+    reason: The developer's questions to the client move the score (builds that ask four or more
+      questions average 0.50, builds that never ask 0.16), but what is scored is the built agent's
+      outcomes on held-out tasks, not what the client understood; the information the built agent
+      gives users is part of each task's check, a property of the deliverable.
+  - term: collaboration
+    reason: The simulated client holds facts and answers questions but does nothing towards the
+      deliverable, and no joint outcome is scored; the paper's "cooperative agent building" names
+      the engagement, not a shared score.
+  - term: constraint-satisfaction
+    reason: Latency is a hard gate and the serving models come from a fixed menu, but the credit
+      budget is a graded deduction from the score, not a condition whose violation fails the task,
+      and the policy conditions belong to the inner loop's checks of the built agent.
+  - term: optimization
+    reason: The developer must trade quality against serving cost, but systems are ranked on reward
+      against held-out ground truth less an overage penalty, which the term's exclusion (accuracy
+      against a held-out key) removes.
+  - term: long-horizon-execution
+    reason: A build takes hundreds of dependent steps, but a wrong turn can be undone before
+      submission, so an intermediate error does not make full success unattainable.
+  - term: experimental-design
+    reason: The paper faults developers for running too few experiments on architecture and spend,
+      but no protocol or experiment is the scored artifact.
+
+evaluation_method:
+  - execution-tests
+  - environment-state-check
+  - model-graded-judge
+evaluation_method_basis:
+  reason: >
+    execution-tests because the delivered agent is run and the verdict comes from the outcomes of held-out
+    tasks it never saw, so any implementation that behaves correctly passes. environment-state-check because
+    each of those tasks passes when the final database state the agent left matches the annotated outcome.
+    model-graded-judge because the information communicated to the user, and on six tasks a phrasing rule,
+    are graded by LLM judges, OpenAI's gpt-5.5 by the code's default (src-github-hyper-tau-bench-config-210a903).
+    The overage penalty is metered spend, not a further grading method.
+  source: src-arxiv-2609-04611-v1
+  quote: the task is passed when the final database state, and the information communicated to the
+    user, match the annotated outcome
+evaluation_method_considered_and_rejected:
+  - term: rubric-graded
+    reason: Each phrasing rule has its own rubric-driven judge prompt returning one verdict, and the
+      verdicts gate a task's reward; no rubric is aggregated into a graded score.
+    source: src-arxiv-2609-04611-v1
+    quote: with messaging expectations graded by rubric-driven judges
+  - term: composite
+    reason: The headline subtracts a budget-overage penalty from the mean reward; the penalty is a
+      metered spend ratio, not a sub-score from another grading method.
+    source: src-arxiv-2609-04611-v1
+    quote: where π is the constructed agent and p is the penalty for overspending the credit budget
+  - term: simulation-rollout
+    reason: The held-out episodes run in a stateful software environment (a domain database behind
+      an API) checked by a program, which the term's exclusion sends to environment-state-check.
+designed_for_subjects:
+  - agent-scaffold
+designed_for_subjects_basis:
+  reason: A submission is one coding harness with one developer model, both the entrant's choice;
+    the harness decides what to read, write, run and ask, and when to submit. The paper compares
+    harnesses under a fixed developer model (Kimi K3 in Kimi Code and in OpenCode), and the board
+    names the harness on every row.
+  source: src-github-hyper-tau-bench-readme-210a903
+  quote: The Developer seat is a complete coding harness plus a model, selected independently
+designed_for_subjects_considered_and_rejected:
+  - term: model-in-benchmark-harness
+    reason: The repository ships adapters for four harnesses (codex, claude-code, opencode,
+      prime-agent), but none is fixed for all entrants, and the outside row brings its own (Google
+      Arc).
+    source: src-arxiv-2609-04611-v1
+    quote: comparing scaffolds under a fixed developer model
+  - term: full-product-pipeline
+    reason: Codex, Claude Code and Google Arc are shipped products, but every row names the harness,
+      the model and its reasoning effort, and the protocol is built around that pair rather than an
+      opaque product.
+  - term: multi-agent-system
+    reason: The simulated client and the simulated users are supplied identically to every entrant
+      and belong to the environment; a built agent may orchestrate sub-agents, but it is the
+      entrant's deliverable, not the entrant.
+
+lifecycle: active
+lifecycle_basis:
+  reason: Results are being produced against it by others than the maintainers. Google Applied AI
+    submitted a row dated 2026-10-26, merged on 2026-11-19 (GitHub API), and the maintainers
+    rescored four rows under 1.0.2 in November 2026. No 2025-2026 paper using it was found (arXiv
+    API search, 2026-11-30).
+  source: src-hyper-tau-bench-leaderboard
+  quote: '#1 Gemini 3.8 Flash Oct 26, 2026'
+activity: accepting-submissions
+activity_basis:
+  reason: Submissions are taken by pull request at any time, and the board has never run in rounds.
+  source: src-github-hyper-tau-bench-readme-210a903
+  quote: Submissions go in by pull request.
+
+# --- Admissibility (04 S5; 00 S6 A5) ---------------------------------------------------------
+
+learned_entrant_evidence:
+  - system: Gemini 3.8 Flash in Google Arc (Google Applied AI)
+    source: src-hyper-tau-bench-leaderboard
+    observed_on: 2026-11-30
+    quote: '#1 Gemini 3.8 Flash Oct 26, 2026'
+  - system: Claude Opus 5 in Claude Code
+    source: src-arxiv-2609-04611-v1
+    observed_on: 2026-11-30
+    quote: The strongest configuration we measure, Claude Opus 5 + Claude Code, passes just 23.9% of
+      evaluation simulations
+evaluation_target: learned-system
+execution_mode: automated
+ground_truth_source: repository-tests
+ground_truth_source_note: Each held-out task's annotated outcome (the final database state and the
+  information the user must receive), in the repository; LLM judges grade the messaging rules.
+reproducible_by_third_party: true
+reproducible_by_third_party_basis:
+  reason: Tasks, kits, the construction image and the sealed scorer are public; a run needs Docker
+    and API keys for the developer, the serving models, the simulators and the judges.
+  source: src-github-hyper-tau-bench-readme-210a903
+  quote: Run one end-to-end (kit build → sandboxed construction → sealed scoring)
+
+task:
+  exists: true
+  input:
+    - a construction kit for one domain and tier, the business's evidence corpus, the client REST
+      API's contract and deployment (with planted faults on defect tasks), a workspace that is empty
+      or seeded with an inherited implementation, the serving-model menu and per-conversation credit
+      budget, and on client tasks a simulated client to interview
+  output: The submitted workspace, a customer-service agent behind fixed entry points
+    (workspace/agent.py and workspace/tools.py), with whatever architecture, prompts and tools the
+    developer chose.
+  scoring: The agent is replayed in a networkless container against the task's held-out
+    τ-bench-style tasks, each a simulated user with a hidden goal. A task passes when the final
+    database state and the information communicated match the annotated outcome, messaging rules
+    being judged by LLM judges. A construction task's score is the mean reward less the mean overage
+    over the credit budget, floored at zero; the overall score is the mean over the 53 tasks, with
+    per-domain means beside it.
+  tests_hidden_from_system: true
+  source: src-arxiv-2609-04611-v1
+  quote: 'The evaluation suite is withheld: feedback before submission has to come from simulations the
+    developer authors itself.'
+
+# --- Data ------------------------------------------------------------------------------------
+
+data:
+  access: fully-open
+  access_note: >
+    The 53 release tasks, their evidence bundles, seeded workspaces and client-API deployments, and the
+    held-out evaluation tasks (the domains' task files; telecom's and banking_knowledge's descend from
+    τ³-bench's but differ in size from its 1.0.1 files) are in the public repository, and anyone can run
+    the sealed scorer (GitHub's tree and contents APIs at 210a903 and tau2-bench v1.0.1, read 2026-11-30;
+    not quoted Sources). The developer cannot see the evaluation suite inside the sandbox, which is the
+    protocol's blinding, not a gate. The paper's second set of 53 tasks, kept private, appears on the
+    board in no source read.
+  access_basis:
+    reason: The release tasks are frozen task files in the public repository, and the scorer ships
+      beside them.
+    source: src-github-hyper-tau-bench-readme-210a903
+    quote: Each task JSON is the frozen executable contract
+  refresh: versioned-releases
+  refresh_note: The one change since release, a banking grading fix, came as package version 1.0.2
+    with a changelog that pairs old and new scores; no release tag exists (see versions).
+  refresh_basis:
+    reason: Scoring changed under a new version label, with the tasks unchanged.
+    source: src-github-hyper-tau-bench-changelog-210a903
+    quote: scores produced with 1.0.1 and 1.0.2 are not directly comparable
+  data_provenance:
+    - inherited-from-constituents
+    - model-generated
+  data_provenance_note: Each domain's policy comes from τ-bench (airline and retail rebranded with
+    every policy value replaced, telecom and banking_knowledge as authored) and was decomposed by
+    hand into atomic facts. Models generated the evidence artifacts from groups of facts, three
+    human auditors reviewed each transformation, and the seeded workspaces are imperfect sampled
+    solutions kept after human audit. The held-out evaluation tasks are the domains' τ-bench-style
+    tasks.
+  data_provenance_source: src-arxiv-2609-04611-v1
+  data_provenance_quote: we build transformations from the domain policies of τ -bench
+  contamination_risk: medium
+  contamination_risk_note: >
+    The domains descend from public benchmarks, and the paper names recall of public policy values as
+    the route. Airline and retail are rebranded with every value replaced, while telecom and banking values
+    are kept, where the authors observed far less memorisation. The construction container has no internet
+    and keeps ground truth out of the runtime image; flagged attempts on task data or the grader appeared
+    in 17-42% of runs, and none succeeded. The release tasks and their evaluation cases are public in
+    the repository, a route into future training data that nothing checks.
+  contamination_risk_source: src-arxiv-2609-04611-v1
+  contamination_risk_quote: 'We leave telecom and banking values as authored: we observe far less memorization
+    of these domains'
+  contamination_evidence: []
+  ceiling_anchor_type: measured-ceiling
+  ceiling_anchor_type_note: The reference ceiling (82.2% overall) is the strongest hand-built
+    configuration measured for each task's domain and tier, written by a benchmark author working
+    from the ground truth with a model's help. The paper calls it an oracle reference; the board
+    labels it Human performance. It was outside the 1.0.2 replay.
+  ceiling_anchor_type_source: src-arxiv-2609-04611-v1
+  ceiling_anchor_type_quote: The expert is a benchmark author working from the ground truth the
+    developer must recover, so we see the ceiling is an oracle reference rather than representing
+    average human performance.
+  dataset_licence: null
+  dataset_licence_note: No licence is stated for the task data apart from the repository's MIT
+    licence, which covers code and data together (GitHub's licence metadata, read 2026-11-30; not a
+    quoted Source).
+  size:
+    - count: 53
+      unit: construction tasks (6 airline_plus, 6 retail_plus, 6 telecom, 35 banking_knowledge)
+      subset: release set
+      source: src-github-hyper-tau-bench-readme-210a903
+      quote: The benchmark ships **53 tasks** under
+    - count: 3365
+      unit: served evaluation conversations in one full run
+      subset: release set
+      source: src-arxiv-2609-04611-v1
+      quote: a full benchmark run scores 3,365 served evaluation conversations
+    - count: 2868
+      unit: distinct evidence artifacts across the four domains
+      source: src-arxiv-2609-04611-v1
+      quote: Across the four domains, the transformations produce 2,868 distinct evidence artifacts
+    - count: 53
+      unit: tasks in a second held-out set kept private
+      subset: private set
+      source: src-arxiv-2609-04611-v1
+      quote: we also author a second held-out set of 53 to be kept private
+  languages:
+    - en
+
+# --- Governance ------------------------------------------------------------------------------
+
+governance:
+  maintainer: Sierra (sierra-research)
+  maintainer_basis:
+    reason: The contributing guide says Sierra maintains the release's core domains; the paper's
+      affiliations are Sierra and Princeton University, and the repository sits in Sierra's research
+      organisation (a GitHub Organization by the users API).
+    source: src-github-hyper-tau-bench-contributing-210a903
+    quote: Core domains are part of the official τ^τ-bench release and are maintained by Sierra.
+  maintainer_type: industry-lab
+  maintainer_type_basis:
+    reason: The paper's affiliations are Sierra, a company that builds customer-service agents, and
+      Princeton University; Sierra holds the repository and the leaderboard.
+    source: src-arxiv-2609-04611-v1
+    quote: Sierra, Princeton University
+  submission_process:
+    - maintainer-verified
+    - maintainer-run
+  submission_process_note: Submitters run one coding harness and developer model on all 53 release
+    tasks under the sealed runner, add a submission.json with the scores, build time, build cost and
+    serve-credit ratio, and open a pull request naming the harness version, runner image and date;
+    maintainers may ask for build trajectories or rerun a sample of tasks before merging. The six
+    baseline rows are the maintainers' own runs, the paper's six configurations.
+  submission_process_source: src-github-hyper-tau-bench-readme-210a903
+  submission_process_quote: Maintainers may ask for build trajectories or rerun a sample of tasks
+    before merging.
+  independence_flags:
+    - flag: grader-from-evaluated-party
+      source: src-github-hyper-tau-bench-readme-210a903
+      quote: Simulated customers and NL-assertion grading in the inner loop | OpenAI
+  independence_flags_note: >
+    The inner loop's judges and its user simulator are OpenAI models (gpt-5.5 by the code's defaults),
+    as is the simulated client the developer interviews, and OpenAI's GPT-5.6-sol and GPT-5.6-terra are
+    ranked as developer models in Codex; OpenAI models are also on the menu the built agents serve from.
+    maintainer-competes-on-own-benchmark is not set: six of the seven rows are maintainer-run baselines,
+    but each ranks another party's harness and model, no Sierra system is on the board, and the outside
+    row's organisation (Google Applied AI) is not among the paper's affiliations (Sierra, Princeton University);
+    see review_checks. No funding statement was found; the acknowledgements thank individuals only.
+  independence_assessed: true
+
+# --- Execution -------------------------------------------------------------------------------
+
+execution:
+  compute_tier: api-credits-only
+  compute_tier_note: API spend for the developer model, the built agents' serving models, the
+    simulated client and users and the judges; the construction container needs 2 vCPUs, 4 GB of
+    memory and no GPU, under Docker.
+  compute_tier_source: src-arxiv-2609-04611-v1
+  compute_tier_quote: one configuration runs to roughly $3,000 over the 53 tasks at Claude Opus 5
+    list prices
+  reproducibility_tier: fully-automatable
+  reproducibility_tier_note: The simulated client, the user simulator and the judges are hosted
+    models, so a rerun depends on their availability, the hosted-dependency blocker the vocabulary
+    does not yet have (as for tau-bench). Serving the built agents' models through other routes than
+    the shipped routing gives scores the README says are not comparable with the board.
+  reproducibility_tier_basis:
+    reason: A run is automatic end to end, from building the kit to sealed scoring.
+    source: src-github-hyper-tau-bench-readme-210a903
+    quote: Run one end-to-end (kit build → sandboxed construction → sealed scoring)
+  reproducibility_blockers: []
+  harness_availability: official-harness
+  harness: tau2 hyper-tau, the repository's command line (kit build, sandboxed construction and
+    sealed scoring), with developer-harness adapters for codex, claude-code, opencode and
+    prime-agent
+  harness_source: src-github-hyper-tau-bench-readme-210a903
+  harness_quote: Run one end-to-end (kit build → sandboxed construction → sealed scoring)
+  code_licence: MIT
+  code_licence_note: GitHub's licence metadata for sierra-research/hyper-tau-bench reads MIT, and
+    the LICENSE file is the MIT text under an organisation's copyright line (read 2026-11-30); not a
+    quoted Source.
+  runnable_via:
+    - custom
+  maintainer_rerun_policy: unstated
+
+comparability:
+  # The pairs resolve to agentic ([execution-tests | environment-state-check, agent-scaffold]: scaffold, harness,
+  # sandbox and the rest are material) and model-graded ([model-graded-judge, agent-scaffold]: judge model,
+  # version and prompt). The score depends on both agents: the coding agent (harness and developer model; the paper
+  # has Kimi K3 at 16.1 in Kimi Code and 17.9 in OpenCode) and the agent it builds, whose serving model,
+  # architecture and spend are the developer's choices and so part of the entrant, not conditions. Beyond the
+  # profiles: the user simulator and its version (gpt-5.5 by default; the run defaults say a changed simulator breaks
+  # comparability), which here also stands for the simulated client, which has no field; and provider_snapshot,
+  # because the README says scores served through other routes than the shipped model routing are not comparable
+  # with the board. The scorer version (1.0.1 or 1.0.2) is the benchmark version, not a condition.
+  material_extra:
+    - user_simulator
+    - user_simulator_version
+    - provider_snapshot
+
+aggregation_policy: official-aggregate
+aggregation_policy_basis:
+  reason: One headline, the mean over all 53 release tasks, with per-domain means reported beside
+    it.
+  source: src-github-hyper-tau-bench-readme-210a903
+  quote: and `overall` the mean across all 53 tasks
+secondary_axes:
+  - cost
+secondary_axes_note: Each row also reports mean build time, which has no axis term.
+secondary_axes_basis:
+  reason: Every row reports the developer's mean API cost per task and the built agents' spend as a
+    fraction of the serving budget beside the scores.
+  source: src-github-hyper-tau-bench-readme-210a903
+  quote: mean wall-clock build time and mean Developer-side API cost per task
+
+liveness:
+  repo_last_commit: 2026-11-23
+  leaderboard_last_updated: 2026-11-23
+  reproduction_script_present: true
+  last_checked: 2026-11-30
+
+homepage: https://sierra-research.github.io/hyper-tau-bench/
+repository: https://github.com/sierra-research/hyper-tau-bench
+leaderboard_url: https://sierra-research.github.io/hyper-tau-bench/
+leaderboard_url_note: The prerendered page holds the rows, read as src-hyper-tau-bench-leaderboard;
+  they are built from web/leaderboard/public/hyper-submissions/ in the repository, one
+  submission.json per row.
+
+versions:
+  - version: 1.0.1
+    label: 'release-v1: the initial public release, 53 tasks'
+    version_kind: revision
+    released: 2026-09-04
+    items: 53
+    changes: The release with the paper, 53 construction tasks over airline_plus, retail_plus,
+      telecom and banking_knowledge, scored with the repository at package version 1.0.1. The six
+      maintainer baselines were scored with it, and the board keeps those numbers as release-v1
+      scores beside any rescore.
+    superseded_by: 1.0.2
+    frozen: true
+    sources:
+      - src-arxiv-2609-04611-v1
+      - src-github-hyper-tau-bench-changelog-210a903
+      - src-github-hyper-tau-bench-readme-210a903
+  - version: 1.0.2
+    label: '1.0.2: banking construction scoring correction'
+    version_kind: revision
+    released: 2026-11-18
+    items: 53
+    changes: Banking construction grading now leaves a reference wrapper's audit table out of both
+      database views, which had failed otherwise correct agents; tasks and held-out cases are
+      unchanged, other domains grade as before, and banking and overall scores are not comparable
+      with 1.0.1. Four baseline rows were rescored by replaying saved recordings (Claude Opus 5 in
+      Claude Code from 23.94% to 27.61% overall); GPT-5.6-sol in Codex and Kimi K3 in OpenCode
+      lacked complete recordings and keep their 1.0.1 scores, and Google Arc's submitted score
+      carries no scorer version. Merged on 2026-11-18 (pull request 6, GitHub API); no release tag
+      exists.
+    breaking: true
+    supersedes_version: 1.0.1
+    frozen: true
+    sources:
+      - src-github-hyper-tau-bench-changelog-210a903
+      - src-github-hyper-tau-bench-readme-210a903
+
+lineage:
+  role: variant
+lineage_note: >
+  A separately versioned and cited benchmark by τ-bench's maintainers (04 S4), with its own paper, repository,
+  task set, version line and leaderboard, and a different subject: the coding agent that builds a customer-service
+  agent, not the agent itself. It is built on τ-bench. The delivered agent is scored by τ³-bench's inner
+  loop, telecom and banking_knowledge are τ³-bench's domains, and airline_plus and retail_plus are rebuilt
+  from its airline and retail domains with new brands and policy values. The same maintainer makes it
+  a variant rather than a fork; subset_of is not set, because no item set is a part of tau-bench's. tau-bench
+  should list it under lineage.variants (see review_checks).
+lineage_source: src-arxiv-2609-04611-v1
+lineage_quote: builds on the τ -bench family of evaluations
+
+tags:
+  - agent-construction
+  - coding-agents
+  - customer-service
+  - user-simulation
+  - llm-judge
+  - cost-budget
+
+# --- Curation --------------------------------------------------------------------------------
+
+curation:
+  added_by: agent (P1-S12 sweep follow-up)
+  added_on: 2026-11-30
+  last_verified: 2026-11-30
+  verification_status: ai-drafted-unverified
+  sources:
+    - src-arxiv-2609-04611-v1
+    - src-arxiv-2609-04611
+    - src-github-hyper-tau-bench-readme-210a903
+    - src-github-hyper-tau-bench-changelog-210a903
+    - src-github-hyper-tau-bench-contributing-210a903
+    - src-github-hyper-tau-bench-run-defaults-210a903
+    - src-github-hyper-tau-bench-config-210a903
+    - src-github-hyper-tau-bench-google-arc-submission
+    - src-hyper-tau-bench-leaderboard
+  sources_note: >
+    The paper's v1 PDF (a DOI, not archived) read as text, with the affiliation line quoted with no window
+    and every other window kept clear of the author block, the contact address, the acknowledgements,
+    cited authors' names and the personal names in sample artifacts; its abstract page (a DOI) as tau-bench
+    read it, for the date and the pronunciation. Five repository files at 210a903 (raw.githubusercontent.com),
+    the README withheld from archiving for its citation block and the Google Arc submission.json for its
+    contact address; the leaderboard page pending archiving. Not read: the 53 task files, the build trajectories,
+    the issue and pull-request threads (they name people), the private second task set and any release,
+    of which there is none.
+  confidence: medium
+  review_checks:
+    - check: The id hyper-tau-bench is proposed, not allocated (04 S3, "Id allocation is a human
+        act"). It follows the repository's name and the maintainers' own pronunciation;
+        tau-tau-bench and hyper-tau are the obvious alternatives. A reviewer allocates it before the
+        entry merges.
+      field: id
+      source: src-arxiv-2609-04611
+      quote: (pronounced hyper-tau-bench), a benchmark that makes agent construction the task
+    - check: New entry or part of tau-bench. 04 S4's test (independently versioned and cited) is met
+        by its own paper, repository, tasks, version line and board, and its subject differs.
+        Against it, the maintainer is the same, the repository forks the tau2 codebase and shares
+        its package version, and the delivered agent is scored by τ³-bench's inner loop, on telecom
+        and banking_knowledge tasks descended from τ³-bench's. Recorded as a same-maintainer variant
+        without subset_of; tau-bench should add it under lineage.variants and drop "has no record
+        and is not linked" from its lineage_note.
+      field: lineage
+      source: src-github-hyper-tau-bench-readme-210a903
+      quote: scored on held-out customer-service tasks using the τ³-bench inner loop
+    - check: Primary code/ml-engineering, not agents-tooluse. Both families' tests send software the
+        entrant wrote, scored by running it, to code, so agents-tooluse keeps two secondaries. No
+        code leaf names agent construction and no model is trained, so ml-engineering is a stretch;
+        a leaf for building a complete program or agent from a specification was proposed with bench
+        tag-gap.
+      field: domain
+      source: src-arxiv-2609-04611-v1
+      quote: We view τ τ -bench as the agent counterpart of ProgramBench
+    - check: The paper names no judge model. gpt-5.5 with no reasoning is the code's default for
+        NL-assertion grading, and the paper's runs used GPT-5.5 for the client and the user
+        simulator; whether the sealed runner or the task files pin other models was not read. No
+        conditions record names the reference run's judge or simulators, so reference-grader warns.
+      field: evaluation_method
+      source: src-github-hyper-tau-bench-config-210a903
+      quote: DEFAULT_LLM_NL_ASSERTIONS = "gpt-5.5"
+    - check: Both agents matter to a score. The number is the built agent's pass rate, so its
+        serving model, architecture and spend count, but they are the developer's choices and part
+        of the entrant; the coding harness and developer model are the conditions (scaffold,
+        harness), and the paper compares harnesses under one developer model. Whether the built
+        agent's serving model should also be recorded on claims is open.
+      field: comparability
+      source: src-github-hyper-tau-bench-readme-210a903
+      quote: the Developer's reward is its agent's pass rate
+    - check: maintainer-competes-on-own-benchmark is left unset. Six of the seven rows are
+        maintainer-run baselines, but each ranks another party's harness and model, no Sierra system
+        is on the board, and the one outside row is Google Applied AI's, which shares no affiliation
+        with the paper's (Sierra, Princeton University). Sierra builds customer-service agents
+        commercially, the work the benchmark asks coding agents to do; a reviewer decides whether
+        that, or the maintainers running every baseline, is the conflict the flag records.
+      field: governance.independence_flags
+      source: src-github-hyper-tau-bench-google-arc-submission
+      quote: '"submitting_organization": "Google Applied AI", "submission_date": "2026-10-26"'
+    - check: The board's state on 2026-11-30, seven rows and the human reference, mixes scorer
+        versions. The six baselines are dated 2026-08-31 to 2026-09-02 and Google Applied AI's row
+        2026-10-26 (merged 2026-11-19). Four baselines carry 1.0.2 rescores, GPT-5.6-sol in Codex
+        and Kimi K3 in OpenCode keep 1.0.1 scores for want of complete recordings, and the Google
+        row carries no scorer version, yet all are ranked on one table. The versions are the
+        repository's package version, which began at tau2-bench's 1.0.1; no tag or release exists,
+        and 1.0.2's date is the merge of pull request 6 (GitHub API). Re-check by 2027-02-28 for the
+        two pending rescores, a release tag and new rows.
+      field: versions
+      source: src-github-hyper-tau-bench-changelog-210a903
+      quote: For GPT-5.6-sol / Codex, 28 of 53 selected recordings were available.
+    - check: Evidence of use beyond the maintainers is thin. It is one leaderboard row from Google
+        Applied AI (a vendor running its own harness and model) and the reporter of issue 3, who
+        describes a private rescore of 175 builds; arXiv's API (2026-11-30) finds no paper using it
+        besides the release. lifecycle active rests on that row; under-revision could be argued
+        while the two rescores are pending.
+      field: lifecycle
+      source: src-github-hyper-tau-bench-changelog-210a903
+      quote: the issue author's private 175-build / 939-conversation rescore
+    - check: ceiling_anchor_type measured-ceiling, an oracle run. The paper calls the reference an
+        expert hand-built configuration by a benchmark author with the ground truth and a model's
+        help, and the board labels it Human performance, which would read as expert-best. It is a
+        per-cell maximum and was not re-measured under 1.0.2, so it is a 1.0.1 anchor.
+      field: data.ceiling_anchor_type
+      source: src-hyper-tau-bench-leaderboard
+      quote: Human — 82.2%
+    - check: data.access fully-open, because the release tasks and their evaluation cases are public
+        in the repository and only the sandbox hides them from the developer. The paper also keeps a
+        second set of 53 tasks private; if the board moves to it, access and contamination_risk
+        change.
+      field: data.access
+      source: src-arxiv-2609-04611-v1
+      quote: we also author a second held-out set of 53 to be kept private
+    - check: Each row is one construction trial per task, and the paper says per-task variance
+        across repeated builds is not characterised, so gaps of a few tenths between rows (17.7 and
+        17.9) may be noise.
+      field: task
+      source: src-arxiv-2609-04611-v1
+      quote: per-task variance across repeated builds is not characterized
+    - check: The simulated client the developer interviews is a second hosted simulator (gpt-5.5 at
+        low reasoning by default) whose model changes results, as the run defaults say of both
+        simulator seats, but EvalConditions has a field only for the user simulator;
+        material_extra's user_simulator stands for both here.
+      field: comparability.material_extra
+      source: src-github-hyper-tau-bench-run-defaults-210a903
+      quote: they break comparability with previously recorded results
+  personal_data_excluded:
+    - source: src-arxiv-2609-04611-v1
+      what: the title page's author names and contact address, the acknowledgements' names, cited
+        authors' names and the personal names and addresses in the sample artifacts
+    - source: src-github-hyper-tau-bench-readme-210a903
+      what: the citation block's author names
+    - source: src-github-hyper-tau-bench-google-arc-submission
+      what: the submitter's contact e-mail address
