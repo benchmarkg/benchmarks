@@ -19,7 +19,7 @@ sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, 'scripts'))
 import check_warnings_triaged as C  # noqa: E402
 
-TODAY = dt.date(2026, 11, 30)
+TODAY = dt.date(2026, 12, 1)
 SUBSET = 'alpha#full replaces capability with fewer terms, dropping sample-efficiency: confirm the drop'
 
 
@@ -100,7 +100,7 @@ def test_a_resolved_line_is_listed_and_fails_only_when_strict(tmp_path):
     ({'decided_by': None}, 'keys must be'),
     ({'decided_by': ''}, 'no decided_by'),
     ({'decided_on': '2026-11'}, 'is not a date'),
-    ({'decided_on': dt.date(2026, 12, 1)}, 'is after today'),
+    ({'decided_on': TODAY + dt.timedelta(days=1)}, 'is after today'),
     ({'findings': []}, '`findings` lists the lines'),
     ({'suppress': True}, 'keys must be'),
 ])
