@@ -2,7 +2,7 @@
 
 # Review packet: Agents and tool use
 
-`agents-tooluse` · 20 published entries · 11 subdomains · data as of 2026-11-18 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`agents-tooluse` · 20 published entries · 11 subdomains · data as of 2026-12-02 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
@@ -64,7 +64,7 @@ Not in this packet (10): `appworld`, `bfcl`, `browsecomp`, `geobenchx`, `holisti
 
 ### 2.1 GAIA (gaia)
 
-`data/benchmarks/agents-tooluse/gaia.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-10-14
+`data/benchmarks/agents-tooluse/gaia.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-02
 
 *466 assistant questions that need web browsing, files, code or multimodality, each scored on one short exact answer.*
 
@@ -534,11 +534,11 @@ Considered and rejected:
 
 ### 2.3 AndroidWorld (androidworld)
 
-`data/benchmarks/agents-tooluse/androidworld.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-10-14
+`data/benchmarks/agents-tooluse/androidworld.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-02
 
 *Agents operate 20 real Android apps on an emulator in 116 parameterised tasks, scored by checks on device state.*
 
-A benchmarking environment from Google DeepMind and Google for agents that operate an Android phone. It runs a Pixel 6 emulator on Android 13 with 20 apps, open-source apps at fixed versions from F-Droid beside built-in system apps such as Settings and Contacts, and defines 116 hand-written task templates: creating a calendar event, sending a text, editing a note, or answering a question about the data in an app. Each template is instantiated with parameters generated at random from a seed, and each task has its own setup, success check and teardown. The check reads the device's state through adb (app databases, files, system settings), or examines UI elements where the state cannot be read; information-retrieval tasks compare the agent's answer with one computed from the state the setup wrote. Agents see a screenshot and the accessibility tree and act by tapping, swiping, typing and the navigation keys, within a per-task step budget of about twice the human step count. In the paper, the best agent (M3A with GPT-4 Turbo on the accessibility tree) completed 30.6% of the tasks, against 80.0% for two software engineers. MiniWoB++ is ported into the environment as MobileMiniWoB++ (92 tasks) and scored separately. The leaderboard is a Google Sheet of community-submitted, self-reported results that names each row's agent, model and screen representation; by September 2026 five rows reported 100%.
+A benchmarking environment from Google DeepMind and Google for agents that operate an Android phone. It runs a Pixel 6 emulator on Android 13 with 20 apps, open-source apps at fixed versions from F-Droid beside built-in system apps such as Settings and Contacts, and defines 116 hand-written task templates: creating a calendar event, sending a text, editing a note, or answering a question about the data in an app. Each template is instantiated with parameters generated at random from a seed, and each task has its own setup, success check and teardown. The check reads the device's state through adb (app databases, files, system settings), or examines UI elements where the state cannot be read; information-retrieval tasks compare the agent's answer with one computed from the state the setup wrote. Agents see a screenshot and the accessibility tree and act by tapping, swiping, typing and the navigation keys, within a per-task step budget of about twice the human step count. In the paper, the best agent (M3A with GPT-4 Turbo on the accessibility tree) completed 30.6% of the tasks, against 80.0% for two software engineers. MiniWoB++ is ported into the environment as MobileMiniWoB++ (92 tasks) and scored separately. The leaderboard is a Google Sheet of community-submitted, self-reported results that names each row's agent, model and screen representation; by September 2026 five rows reported 100%, and in November 2026 the maintainers archived it.
 
 | Classification | |
 | --- | --- |
@@ -548,7 +548,7 @@ A benchmarking environment from Google DeepMind and Google for agents that opera
 | Evaluation methods | environment-state-check, exact-match |
 | Designed for | agent-scaffold, human-nonexpert |
 | Evaluation target · execution mode · ground truth | learned-system · automated · repository-tests |
-| Lifecycle · activity | active · accepting-submissions |
+| Lifecycle · activity | mature · closed |
 | Data access · refresh · contamination risk | fully-open · versioned-releases · medium |
 | Reproducibility tier · harness | fully-automatable · official-harness |
 | Maintainer type · submission process | industry-lab · self-reported |
@@ -564,8 +564,9 @@ A benchmarking environment from Google DeepMind and Google for agents that opera
 | S1 | `src-arxiv-2405-14573-v5` | preprint · arXiv | [arxiv.org/pdf/2405.14573v5](https://arxiv.org/pdf/2405.14573v5) | none (not-required) |
 | S2 | `src-arxiv-2405-14573` | preprint · arXiv | [arxiv.org/abs/2405.14573](https://arxiv.org/abs/2405.14573) | none (not-required) |
 | S3 | `src-github-android-world-readme` | repository · GitHub | [raw.githubusercontent.com/google-research/android\_world/main/README.md](https://raw.githubusercontent.com/google-research/android_world/main/README.md) | [capture 2026-10-14](https://web.archive.org/web/20261014100040/https://raw.githubusercontent.com/google-research/android_world/main/README.md) |
-| S4 | `src-androidworld-leaderboard` | leaderboard-page · The AndroidWorld team (Google DeepMind and Google) | [docs.google.com/spreadsheets/d/1cchzP9dlTZ3WXQTfYNhh3avxoLipqHN75v1Tb...](https://docs.google.com/spreadsheets/d/1cchzP9dlTZ3WXQTfYNhh3avxoLipqHN75v1Tb86uhHo/gviz/tq?tqx=out:csv&gid=0) | [capture 2026-10-14](https://web.archive.org/web/20261014095351/https://docs.google.com/spreadsheets/d/1cchzP9dlTZ3WXQTfYNhh3avxoLipqHN75v1Tb86uhHo/gviz/tq?tqx=out:csv&gid=0) |
+| S4 | `src-androidworld-leaderboard-2026-12-02` | leaderboard-page · The AndroidWorld team (Google DeepMind and Google) | [docs.google.com/spreadsheets/d/1cchzP9dlTZ3WXQTfYNhh3avxoLipqHN75v1Tb...](https://docs.google.com/spreadsheets/d/1cchzP9dlTZ3WXQTfYNhh3avxoLipqHN75v1Tb86uhHo/gviz/tq?tqx=out:csv&gid=0) | [capture 2026-12-02](https://web.archive.org/web/20261202161227/https://docs.google.com/spreadsheets/d/1cchzP9dlTZ3WXQTfYNhh3avxoLipqHN75v1Tb86uhHo/gviz/tq?tqx=out:csv&gid=0) |
 | S5 | `src-arxiv-2602-07787-v1` | preprint · arXiv | [arxiv.org/pdf/2602.07787v1](https://arxiv.org/pdf/2602.07787v1) | none (not-required) |
+| S6 | `src-androidworld-leaderboard` | leaderboard-page · The AndroidWorld team (Google DeepMind and Google) | [docs.google.com/spreadsheets/d/1cchzP9dlTZ3WXQTfYNhh3avxoLipqHN75v1Tb...](https://docs.google.com/spreadsheets/d/1cchzP9dlTZ3WXQTfYNhh3avxoLipqHN75v1Tb86uhHo/gviz/tq?tqx=out:csv&gid=0) | [capture 2026-10-14](https://web.archive.org/web/20261014095351/https://docs.google.com/spreadsheets/d/1cchzP9dlTZ3WXQTfYNhh3avxoLipqHN75v1Tb86uhHo/gviz/tq?tqx=out:csv&gid=0) |
 
 **Evidence** (38 quoted fields), by checklist area:
 
@@ -620,7 +621,7 @@ Considered and rejected:
   > On ANDROIDWORLD, M3A achieves a 30.6% success rate
 - `learned_entrant_evidence` = system Minitap mobile-use (multi-agent) · [S5][androidworld-s5]
   > a multi-agent system that achieves 100% success on the AndroidWorld benchmark, the first to fully solve all 116 tasks and surpassing human performance (80%)
-- `learned_entrant_evidence` = system AutoGLM-Mobile (9B) · [S4][androidworld-s4]
+- `learned_entrant_evidence` = system AutoGLM-Mobile (9B) · [S6][androidworld-s6]
   > "AutoGLM-Mobile","Model","✗","9B","AutoGLM-Mobile","Screenshot + A11y tree","80.2"
 - `reproducible_by_third_party` = true · [S1][androidworld-s1]
   - why: The environment, the tasks and their checks are open source, the emulator is free, and the apps come from F-Droid at fixed versions; a run needs API access for model-based agents.
@@ -646,7 +647,7 @@ Considered and rejected:
   > As of 11/18/2024, the max\_steps/step\_budget for each task in AndroidWorld have been updated
 - `data.data_provenance` = expert-authored, synthetic-procedural, model-generated · [S3][androidworld-s3]
   > contains a highly reproducible benchmark of 116 hand-crafted tasks across 20 apps, which are dynamically instantiated with randomly-generated parameters to create millions of unique task variations
-- `data.contamination_risk` = medium · [S4][androidworld-s4]
+- `data.contamination_risk` = medium · [S6][androidworld-s6]
   > Training data consists of apps and tasks from the AndroidWorld benchmark.
 - `data.ceiling_anchor_type` = crowd-average · [S1][androidworld-s1]
   > remains significantly lower than the human success rate of 80.0%
@@ -671,30 +672,31 @@ Considered and rejected:
   - why: The authors are at Google DeepMind and Google, and the repository sits in the google-research organisation; the README adds that it is not an officially supported Google product.
   > 1Google DeepMind 2Google
 - `governance.submission_process` = self-reported · [S4][androidworld-s4]
-  > Community-submitted results. No independent verification is performed. Scores are self-reported and may be inaccurate.
-- `governance.independence_flags` = flag maintainer-competes-on-own-benchmark · [S4][androidworld-s4]
+  > Scores are self-reported and unverified.
+- `governance.independence_flags` = flag maintainer-competes-on-own-benchmark · [S6][androidworld-s6]
   > "AndroidWorld","AI agent","✔","-","GPT-4 Turbo","A11y tree","30.6"
 
 #### androidworld · Lifecycle and activity
 
-- `lifecycle` = active · [S4][androidworld-s4]
-  - why: Results are still being produced and added; the leaderboard's newest rows are dated September 2026, one of them updated on 2026-09-30, and the repository was last pushed on 2026-10-13 (GitHub API).
-  > \[09/30/2026\] 91.4
-- `activity` = accepting-submissions · [S4][androidworld-s4]
-  - why: The leaderboard has never run in rounds, and it lists community-submitted rows dated up to September 2026. No source read says how to submit (see review\_checks).
-  > Community-submitted results. No independent verification is performed. Scores are self-reported and may be inaccurate.
+- `lifecycle` = mature · [S4][androidworld-s4]
+  - why: The maintainers froze the leaderboard in November 2026 and keep it as a historical record, while the environment and its tasks stay open in the repository (last commit 2026-10-23, GitHub API). A frozen leaderboard on an instrument that stays available is mature's test (ADR-0019).
+  > This sheet is preserved as a historical record of community baselines.
+- `activity` = closed · [S4][androidworld-s4]
+  - why: A route for outside results existed, the community leaderboard, and the maintainers have stopped it.
+  > AndroidWorld is now considered saturated and is no longer accepting new entries.
 
 **Open review checks** (9):
 
 1. (field `domain.primary`) computer-use-gui's inclusion test speaks of desktop applications operated by mouse and keyboard; AndroidWorld is a phone operated by touch gestures. Whether mobile GUIs belong in this leaf, as tagged, or need a leaf of their own.
 2. (field `evaluation_method`) exact-match is tagged for the information-retrieval tasks, whose answers are compared with values computed from the state the setup wrote; they could instead count as environment-state-check, and composite was rejected because the success rate counts pass/fail per task rather than weighting sub-scores. · [S1][androidworld-s1]
    > For validation, we define the expected answer format within the prompt and use a few supported functions
-3. (field `designed_for_subjects`) The sheet ranks end-to-end GUI models ('Model') and multi-call agents ('AI agent') in one table, distinguished only by a column and its legend. Whether the Model rows warrant observed\_subjects beside agent-scaffold, and whether model-in-benchmark-harness should apply to the paper's model comparisons inside M3A. · [S4][androidworld-s4]
+3. (field `designed_for_subjects`) The sheet ranks end-to-end GUI models ('Model') and multi-call agents ('AI agent') in one table, distinguished only by a column and its legend. Whether the Model rows warrant observed\_subjects beside agent-scaffold, and whether model-in-benchmark-harness should apply to the paper's model comparisons inside M3A. · [S6][androidworld-s6]
    > A relatively simple prompt involving one LLM /VLM call
 4. (field `comparability.material_extra`) The screen representation (screenshot, accessibility tree, or both) and the task-parameter seed both move scores, but EvalConditions has no field for either; sampling.seed is the model's sampling seed, not the task generator's. Both are left out of material\_extra. · [S1][androidworld-s1]
    > Across three seeds, we observe significant performance variations
-5. (field `activity`) accepting-submissions rests on community rows dated up to September 2026; no source read says how results reach the sheet (the README only links it).
-6. (field `governance.independence_flags`) maintainer-competes-on-own-benchmark rests on the paper's own M3A baseline row. Gemini 2.5 Computer Use and google/artemis are Google systems on the board, but who submitted them is not stated. · [S4][androidworld-s4]
+5. (field `activity`) closed rests on the sheet's archive notice of November 2026, read on 2026-12-02. Re-check whether the maintainers open a successor board or release a harder version (then a new version, and activity follows it); mature rather than active assumes no ordinary results stream continues elsewhere. · [S4][androidworld-s4]
+   > AndroidWorld is now considered saturated and is no longer accepting new entries.
+6. (field `governance.independence_flags`) maintainer-competes-on-own-benchmark rests on the paper's own M3A baseline row. Gemini 2.5 Computer Use and google/artemis are Google systems on the board, but who submitted them is not stated. · [S6][androidworld-s6]
    > Open-source project available at https://github.com/google/artemis
 7. (field `data.ceiling_anchor_type`) human-nonexpert and crowd-average treat the two software engineers as non-specialists, since using phone apps has no credential; if their recruitment counts as selection for the tasks' knowledge, both become the expert terms (human-expert, expert-average). · [S1][androidworld-s1]
    > we enlisted two software engineers to complete the tasks using an Android emulator
@@ -718,6 +720,7 @@ Considered and rejected:
 [androidworld-s3]: https://raw.githubusercontent.com/google-research/android_world/main/README.md
 [androidworld-s4]: https://docs.google.com/spreadsheets/d/1cchzP9dlTZ3WXQTfYNhh3avxoLipqHN75v1Tb86uhHo/gviz/tq?tqx=out:csv&gid=0
 [androidworld-s5]: https://arxiv.org/pdf/2602.07787v1
+[androidworld-s6]: https://docs.google.com/spreadsheets/d/1cchzP9dlTZ3WXQTfYNhh3avxoLipqHN75v1Tb86uhHo/gviz/tq?tqx=out:csv&gid=0
 
 ### 2.4 OSWorld (osworld)
 
@@ -2126,7 +2129,7 @@ Considered and rejected:
 
 ### 2.10 AgentBench (agentbench)
 
-`data/benchmarks/agents-tooluse/agentbench.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-10-14
+`data/benchmarks/agents-tooluse/agentbench.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-02
 
 *LLMs as agents in eight multi-turn environments, from a bash shell to web shopping, under one weighted overall score.*
 
