@@ -50,7 +50,7 @@ Not in this packet (10): `collider-bench`, `icecube-neutrinos-in-deep-ice`, `jet
 
 | # | Entry | Primary subdomain | Evidenced fields | Open review checks |
 | ---: | --- | --- | ---: | ---: |
-| 2.1 | [Fast Calorimeter Simulation Challenge 2022](#21-fast-calorimeter-simulation-challenge-2022-calochallenge-2022) | `simulation-surrogates` | 37 | 7 |
+| 2.1 | [Fast Calorimeter Simulation Challenge 2022](#21-fast-calorimeter-simulation-challenge-2022-calochallenge-2022) | `simulation-surrogates` | 36 | 8 |
 | 2.2 | [AirfRANS](#22-airfrans-airfrans) | `fluid-dynamics` | 43 | 5 |
 | 2.3 | [FAIR Universe HiggsML Uncertainty Challenge](#23-fair-universe-higgsml-uncertainty-challenge-fair-universe-higgsml) | `particle-physics` | 36 | 12 |
 | 2.4 | [TrackML Particle Tracking Challenge](#24-trackml-particle-tracking-challenge-trackml) | `particle-physics` | 38 | 11 |
@@ -81,7 +81,7 @@ A community challenge, announced in February 2022, for deep generative models th
 | Data access · refresh · contamination risk | fully-open · versioned-releases · medium |
 | Reproducibility tier · harness | fully-automatable · official-harness |
 | Maintainer type · submission process | community-collective · maintainer-scored-predictions, sandboxed-rerun |
-| Independence flags | maintainer-competes-on-own-benchmark |
+| Independence flags | none |
 | Licences: code · dataset | null · CC-BY-4.0 |
 | Released | 2022-03-17 |
 | Links | homepage [calochallenge.github.io/homepage/](https://calochallenge.github.io/homepage/) · repository [github.com/CaloChallenge/homepage](https://github.com/CaloChallenge/homepage) |
@@ -99,7 +99,7 @@ A community challenge, announced in February 2022, for deep generative models th
 | S7 | `src-github-calochallenge-evaluate` | repository · GitHub | [raw.githubusercontent.com/CaloChallenge/homepage/main/code/evaluate.py](https://raw.githubusercontent.com/CaloChallenge/homepage/main/code/evaluate.py) | [capture 2026-10-14](https://web.archive.org/web/20261014154404/https://raw.githubusercontent.com/CaloChallenge/homepage/main/code/evaluate.py) |
 | S8 | `src-arxiv-2410-21611` | preprint · arXiv | [arxiv.org/abs/2410.21611](https://arxiv.org/abs/2410.21611) | none (not-required) |
 
-**Evidence** (37 quoted fields), by checklist area:
+**Evidence** (36 quoted fields), by checklist area:
 
 #### calochallenge-2022 · Identity and id
 
@@ -198,8 +198,6 @@ Considered and rejected:
   > homepage is maintained by CaloChallenge
 - `governance.submission_process` = maintainer-scored-predictions, sandboxed-rerun · [S3][calochallenge-2022-s3]
   > All submitted files were checked for NaN entries
-- `governance.independence_flags` = flag maintainer-competes-on-own-benchmark · [S3][calochallenge-2022-s3]
-  > \[withheld: it may name a person; see the entry file\]
 
 #### calochallenge-2022 · Lifecycle and activity
 
@@ -212,7 +210,7 @@ Considered and rejected:
 - `history` = event channel-closed; field execution.submission\_channel; from generated samples sent to the organisers for scoring · [S1][calochallenge-2022-s1]
   > The results of the CaloChallenge are summarized in the final write-up.
 
-**Open review checks** (7):
+**Open review checks** (8):
 
 1. (field `domain.primary`) Primary domain. simulation-surrogates' definition fits verbatim, and the fair-universe entry rejected that leaf only because no emulator was scored against its simulator. But the surrogates/fluid-dynamics distinction says a benchmark with one physical system as its subject takes that subject's leaf whatever the method. If calorimeter showers count as one system (two detectors, three particle types), particle-physics would be primary, though its definition (analysing detector data to recover physics quantities) does not describe generating showers. · [S3][calochallenge-2022-s3]
    > we are interested in surrogate models that are faithful (i.e. reproduce the showers of Geant4 as close as possible)
@@ -225,6 +223,7 @@ Considered and rejected:
 6. (field `subsets`) Identity. The entry is the 2022 challenge with its four datasets as subsets. The Par04 datasets with varying incident angles, published beside datasets 2 and 3 but outside the challenge, are not included; a later CaloChallenge, if one runs, would be an edition here or an entry of its own. · [S4][calochallenge-2022-s4]
    > Although samples with varying incident angles are available, only perpendicular incidence is considered here.
 7. (field `data.contamination_risk`) contamination\_risk medium because the evaluation files are public beside the training files; no source considers training on them.
+8. (field `governance.independence_flags`) maintainer-competes-on-own-benchmark is not set, by the maintainer's 2026-11-18 rule (an affiliation the maintainers list, not shared authors, must show the overlap). All seven organisers are among the authors of submissions, but each submission section is credited to named authors, and no source read states a submission's lab or company on its own, so tying one to an organiser's institute means matching names against the marked author list. A reviewer who reads the author-list marks as stated affiliations of the submissions would restore the flag, though one organiser institute is a national laboratory with many groups, which the rule would leave open too.
 
 **Reviewer checklist** for `calochallenge-2022`:
 
