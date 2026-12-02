@@ -2,7 +2,7 @@
 
 # Review packet: Vision
 
-`vision` · 32 published entries · 16 subdomains · data as of 2026-11-28 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`vision` · 32 published entries · 16 subdomains · data as of 2026-12-02 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
@@ -1279,7 +1279,7 @@ Considered and rejected:
 
 ### 2.6 NTIRE Challenges (ntire)
 
-`data/benchmarks/vision/ntire.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-10-14
+`data/benchmarks/vision/ntire.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-02
 
 *Yearly CVPR workshop challenges since 2017 on image and video restoration and enhancement, each track ranked on its own.*
 
@@ -1836,7 +1836,7 @@ Considered and rejected:
 
 ### 2.8 nuScenes (nuscenes)
 
-`data/benchmarks/vision/nuscenes.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-10-14
+`data/benchmarks/vision/nuscenes.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-02
 
 *1,000 Boston and Singapore drives with camera, lidar and radar: 3D detection by NDS and more, on hidden test labels.*
 
