@@ -2,7 +2,7 @@
 
 # Review packet: General reasoning
 
-`reasoning-general` · 13 published entries · 10 subdomains · data as of 2026-11-30 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`reasoning-general` · 13 published entries · 10 subdomains · data as of 2026-12-02 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
@@ -996,7 +996,7 @@ Considered and rejected:
 
 ### 2.5 FOLIO (folio)
 
-`data/benchmarks/reasoning-general/folio.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-10 · last verified 2026-10-10
+`data/benchmarks/reasoning-general/folio.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-10 · last verified 2026-12-02
 
 *Expert-written premise sets with first-order-logic annotations; decide whether a conclusion is True, False or Unknown.*
 
@@ -1128,7 +1128,7 @@ Considered and rejected:
 
 ### 2.6 CLadder (cladder)
 
-`data/benchmarks/reasoning-general/cladder.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-10-14
+`data/benchmarks/reasoning-general/cladder.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-02
 
 *Yes/no causal questions generated from causal graphs across Pearl's three rungs, answered by a causal inference engine.*
 
@@ -1716,7 +1716,7 @@ Considered and rejected:
 
 ### 2.9 PlanBench (planbench)
 
-`data/benchmarks/reasoning-general/planbench.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-10-14
+`data/benchmarks/reasoning-general/planbench.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-02
 
 *LLM planning in IPC domains (Blocksworld, Logistics and their obfuscated Mystery versions), plans checked by VAL.*
 
@@ -1926,7 +1926,7 @@ Considered and rejected:
 
 ### 2.10 FANToM (fantom)
 
-`data/benchmarks/reasoning-general/fantom.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-10-14
+`data/benchmarks/reasoning-general/fantom.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-02
 
 *Theory of mind in conversations that characters leave and rejoin, scored for consistency across six question types.*
 
