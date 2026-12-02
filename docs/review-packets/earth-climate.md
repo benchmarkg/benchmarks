@@ -1593,7 +1593,7 @@ Considered and rejected:
 
 ### 2.8 CY-Bench (cy-bench)
 
-`data/benchmarks/earth-climate/cy-bench.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-10-14
+`data/benchmarks/earth-climate/cy-bench.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-02
 
 *Pre-harvest maize and wheat yield forecasts for subnational regions of over 25 countries, scored leave-one-year-out.*
 
