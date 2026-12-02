@@ -726,7 +726,7 @@ Considered and rejected:
 
 #### trackml · Task and evaluation
 
-- `learned_entrant_evidence` = system outrunner (2nd in the Accuracy phase), a dense neural network that predicts which hit pairs belong to the same track · [S1][trackml-s1]
+- `learned_entrant_evidence` = system The Accuracy phase's second-placed solution, a dense neural network that predicts which hit pairs belong to the same track · [S1][trackml-s1]
   > A neural network model composed of multiple wide dense layers is trained to predict the probability of the pair to be on the same track
 - `reproducible_by_third_party` = false · [S4][trackml-s4]
   - why: The test truth stayed with the organisers in both phases, the Throughput test events were never released, and both scoring servers have closed. Anyone can score held-back training events with the released truth and the helper library's scoring function, but not the official test sets.
