@@ -2,7 +2,7 @@
 
 # Review packet: Robotics and embodiment
 
-`robotics-embodiment` · 25 published entries · Core family · 15 subdomains · data as of 2026-11-19 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`robotics-embodiment` · 25 published entries · Core family · 15 subdomains · data as of 2026-12-02 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
@@ -499,7 +499,7 @@ Considered and rejected:
 
 ### 2.3 RoboTwin (robotwin)
 
-`data/benchmarks/robotics-embodiment/robotwin.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-10-14
+`data/benchmarks/robotics-embodiment/robotwin.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-02
 
 *50 simulated dual-arm manipulation tasks, scored in clean and in domain-randomized scenes, with a standing leaderboard.*
 
@@ -529,14 +529,16 @@ A simulation benchmark and data generator for dual-arm (bimanual) manipulation. 
 | S1 | `src-arxiv-2506-18088-v2` | preprint · arXiv | [arxiv.org/pdf/2506.18088v2](https://arxiv.org/pdf/2506.18088v2) | none (not-required) |
 | S2 | `src-arxiv-2409-02920` | preprint · arXiv | [arxiv.org/abs/2409.02920](https://arxiv.org/abs/2409.02920) | none (not-required) |
 | S3 | `src-robotwin-leaderboard` | leaderboard-page · The RoboTwin Team | [robotwin-platform.github.io/leaderboard](https://robotwin-platform.github.io/leaderboard) | none (withheld) |
-| S4 | `src-robotwin-leaderboard-data` | dataset-export · The RoboTwin Team | [robotwin-platform.github.io/data/robotwin\_leaderboard.json](https://robotwin-platform.github.io/data/robotwin_leaderboard.json) | [capture 2026-10-14](https://web.archive.org/web/20261014024038/https://robotwin-platform.github.io/data/robotwin_leaderboard.json) |
+| S4 | `src-robotwin-leaderboard-data-2026-12-02` | dataset-export · The RoboTwin Team | [robotwin-platform.github.io/data/robotwin\_leaderboard.json](https://robotwin-platform.github.io/data/robotwin_leaderboard.json) | none (withheld) |
 | S5 | `src-arxiv-2506-23351` | preprint · arXiv | [arxiv.org/abs/2506.23351](https://arxiv.org/abs/2506.23351) | none (not-required) |
-| S6 | `src-arxiv-2506-18088` | preprint · arXiv | [arxiv.org/abs/2506.18088](https://arxiv.org/abs/2506.18088) | none (not-required) |
-| S7 | `src-github-robotwin-readme` | repository · GitHub | [raw.githubusercontent.com/RoboTwin-Platform/RoboTwin/main/README.md](https://raw.githubusercontent.com/RoboTwin-Platform/RoboTwin/main/README.md) | [capture 2026-10-14](https://web.archive.org/web/20261014022720/https://raw.githubusercontent.com/RoboTwin-Platform/RoboTwin/main/README.md) |
-| S8 | `src-hf-api-robotwin2-0` | dataset-card · Hugging Face | huggingface.co/api/datasets/\[personal account\]/RoboTwin2.0 (not linked: a personal account) | capture 2026-10-14 (not linked: the page is under a personal account) |
-| S9 | `src-arxiv-2504-13059-v1` | preprint · arXiv | [arxiv.org/pdf/2504.13059v1](https://arxiv.org/pdf/2504.13059v1) | none (not-required) |
-| S10 | `src-arxiv-2603-01229-html` | preprint · arXiv | [arxiv.org/html/2603.01229v4](https://arxiv.org/html/2603.01229v4) | none (not-required) |
-| S11 | `src-arxiv-2609-26292-html` | preprint · arXiv | [arxiv.org/html/2609.26292v1](https://arxiv.org/html/2609.26292v1) | none (not-required) |
+| S6 | `src-robotwin-leaderboard-data` | dataset-export · The RoboTwin Team | [robotwin-platform.github.io/data/robotwin\_leaderboard.json](https://robotwin-platform.github.io/data/robotwin_leaderboard.json) | [capture 2026-10-14](https://web.archive.org/web/20261014024038/https://robotwin-platform.github.io/data/robotwin_leaderboard.json) |
+| S7 | `src-arxiv-2506-18088` | preprint · arXiv | [arxiv.org/abs/2506.18088](https://arxiv.org/abs/2506.18088) | none (not-required) |
+| S8 | `src-github-robotwin-readme` | repository · GitHub | [raw.githubusercontent.com/RoboTwin-Platform/RoboTwin/main/README.md](https://raw.githubusercontent.com/RoboTwin-Platform/RoboTwin/main/README.md) | [capture 2026-10-14](https://web.archive.org/web/20261014022720/https://raw.githubusercontent.com/RoboTwin-Platform/RoboTwin/main/README.md) |
+| S9 | `src-hf-api-robotwin2-0` | dataset-card · Hugging Face | huggingface.co/api/datasets/\[personal account\]/RoboTwin2.0 (not linked: a personal account) | capture 2026-10-14 (not linked: the page is under a personal account) |
+| S10 | `src-arxiv-2504-13059-v1` | preprint · arXiv | [arxiv.org/pdf/2504.13059v1](https://arxiv.org/pdf/2504.13059v1) | none (not-required) |
+| S11 | `src-robotwin-leaderboard-2026-12-02` | leaderboard-page · The RoboTwin Team | [robotwin-platform.github.io/leaderboard](https://robotwin-platform.github.io/leaderboard) | none (withheld) |
+| S12 | `src-arxiv-2603-01229-html` | preprint · arXiv | [arxiv.org/html/2603.01229v4](https://arxiv.org/html/2603.01229v4) | none (not-required) |
+| S13 | `src-arxiv-2609-26292-html` | preprint · arXiv | [arxiv.org/html/2609.26292v1](https://arxiv.org/html/2609.26292v1) | none (not-required) |
 
 **Evidence** (28 quoted fields), by checklist area:
 
@@ -546,9 +548,9 @@ A simulation benchmark and data generator for dual-arm (bimanual) manipulation. 
   > RoboTwin 2.0 is a scalable framework for bimanual manipulation, integrating an expert data generation pipeline with a 50-task benchmark built on the RoboTwin Object Dataset (731 objects, 147 categories)
 - `released` = 2024-09-04 · [S2][robotwin-s2]
   > Submitted on 4 Sep 2024
-- `lineage.variants` = id rmbench; relation the same team's memory-dependent dual-arm manipulation benchmark, built on the RoboTwin 2.0 platform; n_items 9 · [S10][robotwin-s10]
+- `lineage.variants` = id rmbench; relation the same team's memory-dependent dual-arm manipulation benchmark, built on the RoboTwin 2.0 platform; n_items 9 · [S12][robotwin-s12]
   > we propose RMBench, a robotic manipulation benchmark built on the RoboTwin 2.0 \[9\] platform.
-- `lineage.forks` = id robotwin-phys; maintainer the RoboTwin-Phys authors (arXiv 2609.26292), Peking University with Memo · [S11][robotwin-s11]
+- `lineage.forks` = id robotwin-phys; maintainer the RoboTwin-Phys authors (arXiv 2609.26292), Peking University with Memo · [S13][robotwin-s13]
   > We present RoboTwin-Phys, a systematic benchmark for physical-condition diversity built on the 50-task bimanual platform of RoboTwin-2.0.
 
 #### robotwin · Domain and capabilities
@@ -571,40 +573,40 @@ A simulation benchmark and data generator for dual-arm (bimanual) manipulation. 
 
 #### robotwin · Task and evaluation
 
-- `learned_entrant_evidence` = system PatchWAM · [S4][robotwin-s4]
+- `learned_entrant_evidence` = system PatchWAM · [S6][robotwin-s6]
   > Add PatchWAM co-train results (91.56 / 66.72%).
-- `reproducible_by_third_party` = true · [S6][robotwin-s6]
+- `reproducible_by_third_party` = true · [S7][robotwin-s7]
   - why: The data generator, tasks, dataset and code are released, and evaluation runs through one public script.
   > We release the data generator, benchmark, dataset, and code to support scalable research in robust bimanual manipulation
 - `task` = exists true; input camera observations (point clouds for 3D policies) and proprioception from a simulated dual-arm robot, Aloha-AgileX in the benchmark, with the task's language instruction for policies that take one; output Continuous actions for both arms and grippers, step by step, until the task succeeds or the trial ends.; scoring Success rate per task over 100 trials in each condition, Easy (clean scenes) and Hard (domain-randomized), averaged over the 50 tasks; the leaderboard ranks by the mean of the two. · [S1][robotwin-s1]
   > policies are tested with 100 rollouts under two conditions: Easy (clean) and Hard (domain-randomized with clutter, lighting, textures, and height variations)
-- `execution.reproducibility_tier` = automatable-with-simulator · [S7][robotwin-s7]
+- `execution.reproducibility_tier` = automatable-with-simulator · [S8][robotwin-s8]
   - why: A run is fully automatic, but only inside RoboTwin's simulator, which the evaluation scheduler starts for each task.
   > The scheduler starts a policy server and simulator per task on your GPU pool.
-- `execution.harness` = RoboTwin's scripts/eval\_policy.sh, over XPolicyLab policy adapters · [S7][robotwin-s7]
+- `execution.harness` = RoboTwin's scripts/eval\_policy.sh, over XPolicyLab policy adapters · [S8][robotwin-s8]
   > All evaluation goes through \`scripts/eval\_policy.sh\`.
 
 #### robotwin · Data and licence
 
-- `as_used` = protocol The leaderboard's main track trains one policy on all 50 tasks' 2,500 clean demonstrations, where the paper fine-tunes one checkpoint per task, and ranks by the mean of Easy and Hard success; the paper's single-task results sit on the same board. · [S3][robotwin-s3]
-  > Co-train: one policy jointly trained on all 50 tasks
-- `data.access` = fully-open · [S7][robotwin-s7]
+- `as_used` = protocol The leaderboard's main track trains one policy on all 50 tasks' 2,500 clean demonstrations, where the paper fine-tunes one checkpoint per task, and ranks by the mean of Easy and Hard success; the paper's single-task results sit on the same board. · [S4][robotwin-s4]
+  > "label": "Co-train", "description": "one policy jointly trained on all 50 tasks"
+- `data.access` = fully-open · [S8][robotwin-s8]
   - why: The tasks, simulator code, pre-collected trajectories and evaluation scripts are public downloads, the dataset under MIT on Hugging Face.
   > We provide over 100,000 pre-collected trajectories as part of the open-source release
-- `data.refresh` = versioned-releases · [S7][robotwin-s7]
+- `data.refresh` = versioned-releases · [S8][robotwin-s8]
   - why: The task set changed between labelled versions (15 tasks in 1.0, 50 in 2.0), and later fixes to the evaluation code and embodiment assets, and the board's changes of track and ranking, are dated announcements in the README and the board's news.
   > Latest Version: RoboTwin 2.0
 - `data.data_provenance` = simulation-generated, model-generated · [S1][robotwin-s1]
   > The code agent synthesizes task programs from instructions, while the observer monitors execution in simulation, detects failures, and suggests corrections
-- `data.dataset_licence` = MIT · S8
+- `data.dataset_licence` = MIT · S9
   > "cardData":{"license":"mit"}
 - `data.size` = count 50; unit tasks; subset RoboTwin 2.0 · [S1][robotwin-s1]
   > Evaluations are conducted on all 50 benchmark tasks using the Aloha AgileX dual-arm embodiment
 - `data.size` = count 2500; unit training demonstrations on the leaderboard (50 clean per task); subset leaderboard · [S3][robotwin-s3]
   > Training data is fixed to 50 demo\_clean trajectories × 50 tasks (2,500 demos total) on Aloha-AgileX, then evaluated 100 trials/task under demo\_clean and demo\_randomized.
-- `data.size` = count 15; unit tasks; subset RoboTwin 1.0 · [S9][robotwin-s9]
+- `data.size` = count 15; unit tasks; subset RoboTwin 1.0 · [S10][robotwin-s10]
   > which includes 15 tasks in total
-- `execution.code_licence` = MIT · [S7][robotwin-s7]
+- `execution.code_licence` = MIT · [S8][robotwin-s8]
   > This repository is released under the MIT license.
 
 #### robotwin · Governance and independence
@@ -612,25 +614,25 @@ A simulation benchmark and data generator for dual-arm (bimanual) manipulation. 
 - `governance.maintainer` = The RoboTwin Team (the RoboTwin-Platform organisation, led jointly by SJTU's AI Institute and HKU MMLab) · [S1][robotwin-s1]
   - why: The paper names SJTU's AI Institute and HKU MMLab as equally leading organisations among sixteen; the code sits in the RoboTwin-Platform GitHub organisation and the board is credited to the RoboTwin Team.
   > ‡ Equally leading organizations
-- `governance.submission_process` = maintainer-run, publication-gated, open-source-gated · [S3][robotwin-s3]
+- `governance.submission_process` = maintainer-run, publication-gated, open-source-gated · [S11][robotwin-s11]
   > To be listed on this leaderboard, a model must provide publicly released code, publicly released weights, and a technical report (arXiv paper or equivalent public document) describing the method.
 
 #### robotwin · Lifecycle and activity
 
 - `lifecycle` = active · [S4][robotwin-s4]
-  - why: Outside teams' results keep being listed, nine rows from August to October 2026, the latest on 2026-10-11, the board data's last update. The repository was last pushed on 2026-09-24 (GitHub API).
-  > Add ViGAR co-train results (82.00 / 67.02%).
+  - why: Outside teams' results keep being listed. On 2026-12-02 the board data held 39 rows, 23 of them credited to contributors other than the RoboTwin Team, listed from 2026-08-15 to 2026-12-02, the board data's last update. The repository was last pushed on 2026-12-01 (GitHub API).
+  > Add Noe-0-Preview co-train results from Noematrix (94.30 / 87.44%; average 90.87%).
 - `activity` = leaderboard-live-no-round · [S5][robotwin-s5]
   - why: RoboTwin ran the CVPR 2025 Dual-Arm Collaboration Challenge in rounds, now kept on legacy branches, and no round is open. The standing leaderboard lists outside models that meet its listing policy, entered by contacting the project lead, which for a benchmark that has run rounds is leaderboard-live-no-round.
   > the competition consisted of three stages: Simulation Round 1, Simulation Round 2, and a final Real-World Round
-- `history` = date 2025-08-06; event channel-opened; field governance.submission\_process; to maintainer-run · [S7][robotwin-s7]
+- `history` = date 2025-08-06; event channel-opened; field governance.submission\_process; to maintainer-run · [S8][robotwin-s8]
   > We release RoboTwin 2.0 Leaderboard
 
 **Open review checks** (8):
 
 1. (field `versions`) The entry is the RoboTwin family with 1.0 and 2.0 as editions (the ECCV 2024 early version folded into 1.0). The taxonomy's examples and corpus classification call it robotwin-2-0; whether the id or those refs should change, and whether 2.0 should be its own entry.
-2. (field `governance.submission_process`) The outside submission route is untagged. The page says results are reproduced through the XPolicyLab interface (sandboxed-rerun?), but the board data credits each row to the team that produced the numbers (self-reported?). · [S3][robotwin-s3]
-   > Results here are reproduced via the XPolicyLab standard interface.
+2. (field `governance.submission_process`) The outside submission route is untagged. The page now says only that results use the XPolicyLab standard interface (on 2026-10-14 it said they were reproduced via it, the basis for sandboxed-rerun?), and the board data credits each row to the team that produced the numbers (self-reported?). · [S11][robotwin-s11]
+   > Results use the XPolicyLab standard interface.
 3. (field `capability`) distribution-shift-generalization rests on clean-only training data; pretrained models may have seen RoboTwin's randomized trajectories, which no source checks.
 4. (field `capability`) sample-efficiency is rejected although the paper reads its success rates as few-shot adaptation at a fixed 50 demonstrations per task.
 5. (field `domain`) embodied-instruction-following is not tagged as secondary. Instructions are a randomization axis, and the single-task baselines (ACT, DP, DP3) take none.
@@ -654,11 +656,13 @@ A simulation benchmark and data generator for dual-arm (bimanual) manipulation. 
 [robotwin-s3]: https://robotwin-platform.github.io/leaderboard
 [robotwin-s4]: https://robotwin-platform.github.io/data/robotwin_leaderboard.json
 [robotwin-s5]: https://arxiv.org/abs/2506.23351
-[robotwin-s6]: https://arxiv.org/abs/2506.18088
-[robotwin-s7]: https://raw.githubusercontent.com/RoboTwin-Platform/RoboTwin/main/README.md
-[robotwin-s9]: https://arxiv.org/pdf/2504.13059v1
-[robotwin-s10]: https://arxiv.org/html/2603.01229v4
-[robotwin-s11]: https://arxiv.org/html/2609.26292v1
+[robotwin-s6]: https://robotwin-platform.github.io/data/robotwin_leaderboard.json
+[robotwin-s7]: https://arxiv.org/abs/2506.18088
+[robotwin-s8]: https://raw.githubusercontent.com/RoboTwin-Platform/RoboTwin/main/README.md
+[robotwin-s10]: https://arxiv.org/pdf/2504.13059v1
+[robotwin-s11]: https://robotwin-platform.github.io/leaderboard
+[robotwin-s12]: https://arxiv.org/html/2603.01229v4
+[robotwin-s13]: https://arxiv.org/html/2609.26292v1
 
 ### 2.4 LocoMuJoCo (locomujoco)
 
@@ -1252,7 +1256,7 @@ Considered and rejected:
 
 ### 2.7 BEHAVIOR-1K (behavior-1k)
 
-`data/benchmarks/robotics-embodiment/behavior-1k.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-10-14
+`data/benchmarks/robotics-embodiment/behavior-1k.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-02
 
 *1,000 household activities simulated in OmniGibson, with a yearly challenge on full-length mobile-manipulation tasks.*
 
@@ -1289,8 +1293,11 @@ Considered and rejected:
 | S8 | `src-arxiv-2512-06951` | preprint · arXiv | [arxiv.org/abs/2512.06951](https://arxiv.org/abs/2512.06951) | none (not-required) |
 | S9 | `src-behavior-challenge-submission` | documentation · Stanford Vision and Learning Lab | [behavior.stanford.edu/challenge/submission.html](https://behavior.stanford.edu/challenge/submission.html) | [capture 2026-10-14](https://web.archive.org/web/20261014022344/https://behavior.stanford.edu/challenge/submission.html#final-submission-package) |
 | S10 | `src-behavior-1k-install` | documentation · Stanford Vision and Learning Lab | [behavior.stanford.edu/getting\_started/installation.html](https://behavior.stanford.edu/getting_started/installation.html) | [capture 2026-10-14](https://web.archive.org/web/20261014021955/https://behavior.stanford.edu/getting_started/installation.html#troubleshooting) |
-| S11 | `src-hf-behavior-1k-leaderboard-readme` | repository · Hugging Face (behavior-1k/2026-challenge-leaderboard) | [huggingface.co/spaces/behavior-1k/2026-challenge-leaderboard/raw/d5cd...](https://huggingface.co/spaces/behavior-1k/2026-challenge-leaderboard/raw/d5cd72b36cef0e3799423ddd83acf88ca96a66f0/README.md) | [capture 2026-10-14](https://web.archive.org/web/20261014023122/https://huggingface.co/spaces/behavior-1k/2026-challenge-leaderboard/raw/d5cd72b36cef0e3799423ddd83acf88ca96a66f0/README.md) |
+| S11 | `src-hf-behavior-1k-leaderboard-readme-2026-12-02` | repository · Hugging Face (behavior-1k/2026-challenge-leaderboard) | [huggingface.co/spaces/behavior-1k/2026-challenge-leaderboard/raw/3daf...](https://huggingface.co/spaces/behavior-1k/2026-challenge-leaderboard/raw/3daf4a386930f80f9f156ce579f0fddf418bcf6d/README.md) | [capture 2026-12-02](https://web.archive.org/web/20261202174544/https://huggingface.co/spaces/behavior-1k/2026-challenge-leaderboard/raw/3daf4a386930f80f9f156ce579f0fddf418bcf6d/README.md) |
 | S12 | `src-behavior-challenge-2025-leaderboard` | leaderboard-page · Stanford Vision and Learning Lab | [behavior.stanford.edu/challenge/archive/2025/leaderboard.html](https://behavior.stanford.edu/challenge/archive/2025/leaderboard.html) | [capture 2026-09-30](https://web.archive.org/web/20260930172036/https://behavior.stanford.edu/challenge/archive/2025/leaderboard.html) |
+| S13 | `src-behavior-challenge-site-2026-12-02` | documentation · Stanford Vision and Learning Lab | [behavior.stanford.edu/challenge/](https://behavior.stanford.edu/challenge/) | none (withheld) |
+| S14 | `src-hf-behavior-1k-leaderboard-readme` | repository · Hugging Face (behavior-1k/2026-challenge-leaderboard) | [huggingface.co/spaces/behavior-1k/2026-challenge-leaderboard/raw/d5cd...](https://huggingface.co/spaces/behavior-1k/2026-challenge-leaderboard/raw/d5cd72b36cef0e3799423ddd83acf88ca96a66f0/README.md) | [capture 2026-10-14](https://web.archive.org/web/20261014023122/https://huggingface.co/spaces/behavior-1k/2026-challenge-leaderboard/raw/d5cd72b36cef0e3799423ddd83acf88ca96a66f0/README.md) |
+| S15 | `src-hf-behavior-1k-2026-leaderboard-results-2026-12-02` | dataset-export · Hugging Face (behavior-1k/2026-challenge-leaderboard) | [huggingface.co/spaces/behavior-1k/2026-challenge-leaderboard/raw/3daf...](https://huggingface.co/spaces/behavior-1k/2026-challenge-leaderboard/raw/3daf4a386930f80f9f156ce579f0fddf418bcf6d/data/results.jsonl) | [capture 2026-12-02](https://web.archive.org/web/20261202174522/https://huggingface.co/spaces/behavior-1k/2026-challenge-leaderboard/raw/3daf4a386930f80f9f156ce579f0fddf418bcf6d/data/results.jsonl) |
 
 **Evidence** (35 quoted fields), by checklist area:
 
@@ -1385,7 +1392,7 @@ Considered and rejected:
 #### behavior-1k · Lifecycle and activity
 
 - `lifecycle` = active · [S6][behavior-1k-s6]
-  - why: The 2025 challenge drew 18 teams and published a leaderboard whose held-out rows the organisers verified, the 2026 challenge took entries until 16 October 2026, and the repository was last pushed on 2026-10-13 (GitHub API).
+  - why: The 2025 challenge drew 18 teams and published a leaderboard whose held-out rows the organisers verified, the 2026 challenge took entries until 16 October 2026, and the repository was last pushed on 2026-12-01 (GitHub API, read on 2026-12-02).
   > we have received submissions from 18 teams across academia, industry, and individuals
 - `activity` = results-pending · [S7][behavior-1k-s7]
   - why: The 2026 round closed at its deadline (16 October 2026 on the challenge page; the portal's own cutoff is 2026-10-17 23:59 UTC), and the submission portal says submissions are closed. The winners, due on 4 November 2026, had not been posted by 2026-11-17.
@@ -1413,7 +1420,8 @@ Considered and rejected:
    > We gratefully acknowledge the support of our sponsors who make this challenge possible
 7. (field `released`) released is the first day of CoRL 2022 (14 December 2022), combined from the arXiv comment and PMLR's conference dates; PMLR dates the volume 2023. · [S3][behavior-1k-s3]
    > month = {14--18 Dec}
-8. (field `activity`) Re-read once the 2026 winners are posted (due 2026-11-04, not posted by 2026-11-17): activity then becomes between-rounds, and versions\['2026'\] frozen.
+8. (field `activity`) Re-read once the 2026 winners are posted (due 2026-11-04, still not posted on 2026-12-02, when the home page still gave that date): activity then becomes between-rounds, and versions\['2026'\] frozen. between-rounds is arguable already: the Space's results file held six rows marked verified on 2026-12-02, but nothing says they are the hidden-instance scores that decide the final ranking, and no winner is named, so results-pending stands. · [S13][behavior-1k-s13]
+   > Winners Announcement: 11/04/2026
 
 **Reviewer checklist** for `behavior-1k`:
 
@@ -1436,8 +1444,11 @@ Considered and rejected:
 [behavior-1k-s8]: https://arxiv.org/abs/2512.06951
 [behavior-1k-s9]: https://behavior.stanford.edu/challenge/submission.html
 [behavior-1k-s10]: https://behavior.stanford.edu/getting_started/installation.html
-[behavior-1k-s11]: https://huggingface.co/spaces/behavior-1k/2026-challenge-leaderboard/raw/d5cd72b36cef0e3799423ddd83acf88ca96a66f0/README.md
+[behavior-1k-s11]: https://huggingface.co/spaces/behavior-1k/2026-challenge-leaderboard/raw/3daf4a386930f80f9f156ce579f0fddf418bcf6d/README.md
 [behavior-1k-s12]: https://behavior.stanford.edu/challenge/archive/2025/leaderboard.html
+[behavior-1k-s13]: https://behavior.stanford.edu/challenge/
+[behavior-1k-s14]: https://huggingface.co/spaces/behavior-1k/2026-challenge-leaderboard/raw/d5cd72b36cef0e3799423ddd83acf88ca96a66f0/README.md
+[behavior-1k-s15]: https://huggingface.co/spaces/behavior-1k/2026-challenge-leaderboard/raw/3daf4a386930f80f9f156ce579f0fddf418bcf6d/data/results.jsonl
 
 ### 2.8 nuPlan (nuplan)
 
