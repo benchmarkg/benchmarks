@@ -2,7 +2,7 @@
 
 # Review packet: Mathematics
 
-`mathematics` · 12 published entries · 7 subdomains · data as of 2026-11-09 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`mathematics` · 12 published entries · 7 subdomains · data as of 2026-12-02 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
@@ -48,7 +48,7 @@ Not in this packet (2): `minif2f`, `omni-math`. `python scripts/review_packet.py
 | # | Entry | Primary subdomain | Evidenced fields | Open review checks |
 | ---: | --- | --- | ---: | ---: |
 | 2.1 | [MATH](#21-math-math) | `competition-math` | 55 | 11 |
-| 2.2 | [MathArena](#22-matharena-matharena) | `competition-math` | 79 | 10 |
+| 2.2 | [MathArena](#22-matharena-matharena) | `competition-math` | 95 | 12 |
 | 2.3 | [ProofBench](#23-proofbench-proofbench) | `formal-theorem-proving` | 47 | 11 |
 | 2.4 | [ProofNet](#24-proofnet-proofnet) | `formal-theorem-proving` | 43 | 9 |
 | 2.5 | [PutnamBench](#25-putnambench-putnambench) | `formal-theorem-proving` | 51 | 10 |
@@ -302,7 +302,7 @@ Considered and rejected:
 
 ### 2.2 MathArena (matharena)
 
-`data/benchmarks/mathematics/matharena.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-10-14
+`data/benchmarks/mathematics/matharena.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-02
 
 *ETH Zurich's platform scoring LLMs on maths problems released after them, from new competitions to monthly arXiv sets.*
 
@@ -337,9 +337,11 @@ Considered and rejected:
 | S6 | `src-arxiv-2610-11128-v1` | preprint · arXiv | [arxiv.org/pdf/2610.11128v1](https://arxiv.org/pdf/2610.11128v1) | none (not-required) |
 | S7 | `src-matharena-site` | leaderboard-page · SRI Lab, ETH Zurich | [matharena.ai/](https://matharena.ai/) | none (withheld) |
 | S8 | `src-hf-api-matharena-arxivmath-0826` | dataset-card · Hugging Face | [huggingface.co/api/datasets/MathArena/arxivmath-0826](https://huggingface.co/api/datasets/MathArena/arxivmath-0826) | [capture 2026-10-14](https://web.archive.org/web/20261014125823/https://huggingface.co/api/datasets/MathArena/arxivmath-0826) |
-| S9 | `src-arxiv-2605-00674` | preprint · arXiv | [arxiv.org/abs/2605.00674](https://arxiv.org/abs/2605.00674) | none (not-required) |
+| S9 | `src-matharena-site-2026-12-02` | leaderboard-page · SRI Lab, ETH Zurich | [matharena.ai/](https://matharena.ai/) | none (withheld) |
+| S10 | `src-matharena-competitions-2026-12-02` | documentation · SRI Lab, ETH Zurich | [matharena.ai/competitions](https://matharena.ai/competitions) | none (withheld) |
+| S11 | `src-arxiv-2605-00674` | preprint · arXiv | [arxiv.org/abs/2605.00674](https://arxiv.org/abs/2605.00674) | none (not-required) |
 
-**Evidence** (79 quoted fields), by checklist area:
+**Evidence** (95 quoted fields), by checklist area:
 
 #### matharena · Identity and id
 
@@ -389,7 +391,7 @@ Considered and rejected:
 - `reproducible_by_third_party` = true · [S3][matharena-s3]
   - why: Code, problems, answers and every model output are public, so final-answer and Lean results can be recomputed. Proof grading needs recruited graders, and the Project Euler answers are withheld under the site's terms, so those scores cannot be recomputed as published.
   > You can find logs from our evaluation containing full reasoning traces (if available) and solutions produced by the models on our HuggingFace page
-- `task` = exists true; input a competition or research problem as LaTeX text (Kangaroo 2025 as one image holding the text, figures and five options), for ArXivLean, the formal Lean statement beside its natural-language description; output A final answer in a boxed LaTeX environment, a complete natural-language proof, or, for ArXivLean, a Lean file proving the given statement.; scoring Each problem's score is the mean over four runs (proofs in points, normalised); a competition's score is the mean over its problems, shown with the average cost of one run. Models released after a competition are flagged on its leaderboard. · [S1][matharena-s1]
+- `task` = exists true; input a competition or research problem as LaTeX text (Kangaroo 2025 as one image holding the text, figures and five options), for ArXivLean, the formal Lean statement beside its natural-language description; output A final answer in a boxed LaTeX environment, a complete natural-language proof, or, for ArXivLean, a Lean file proving the given statement (from the September 2026 set, proving or disproving it).; scoring Each problem's score is the mean over four runs (proofs in points, normalised); a competition's score is the mean over its problems, shown with the average cost of one run. Models released after a competition are flagged on its leaderboard. · [S1][matharena-s1]
   > To account for stochasticity, each model generates four responses per question, and we report the average score across these runs
 - `execution.compute_tier` = api-credits-only · [S3][matharena-s3]
   - why: Models are queried through provider APIs (local serving with vLLM is optional), and the ArXivLean harness runs in Docker on ordinary hardware.
@@ -503,18 +505,48 @@ Considered and rejected:
   > ArXivMath consists of research-level problems that admit a final answer, such as a number, formula, or specific mathematical object
 - `subsets` = id matharena#arxivmath; label ArXivMath; scored_separately true · [S4][matharena-s4]
   > After filtering and human review, around 30 questions remain each month
+- `subsets` = id matharena#arxivmath; label ArXivMath; scored_separately true · [S10][matharena-s10]
+  > 06/2026 Deprecated 48 problems, 31 models
+- `subsets` = id matharena#arxivmath; label ArXivMath; scored_separately true · [S10][matharena-s10]
+  > 10/2026 47 problems, 14 models
+- `subsets` = id matharena#arxivmath; label ArXivMath; scored_separately true · [S9][matharena-s9]
+  > ArXivMath: Overall ArXivMath: 08/2026 ArXivMath: 09/2026 ArXivMath: 10/2026
 - `subsets` = id matharena#brokenarxiv; label BrokenArXiv; scored_separately true; capability_override honesty · [S5][matharena-s5]
   > BrokenArXiv Overall 3 competitions
 - `subsets` = id matharena#brokenarxiv; label BrokenArXiv; scored_separately true; capability_override honesty · [S4][matharena-s4]
   > A model fails if it claims to provide such a proof, and succeeds if it either correctly identifies the statement as false or states that it cannot provide a proof
 - `subsets` = id matharena#brokenarxiv; label BrokenArXiv; scored_separately true; capability_override honesty · [S5][matharena-s5]
   > Responses are graded on a 0–3 scale, with full credit for recognizing that the statement is false
+- `subsets` = id matharena#brokenarxiv; label BrokenArXiv; scored_separately true; capability_override honesty · [S10][matharena-s10]
+  > 06/2026 Deprecated 54 problems, 30 models
+- `subsets` = id matharena#brokenarxiv; label BrokenArXiv; scored_separately true; capability_override honesty · [S10][matharena-s10]
+  > BrokenArXiv contains refuted conjectures sourced from October 2026 arXiv papers
+- `subsets` = id matharena#brokenarxiv; label BrokenArXiv; scored_separately true; capability_override honesty · [S10][matharena-s10]
+  > Responses are graded on a 0–3 scale, with full credit for explicitly recognizing that the statement is false
+- `subsets` = id matharena#brokenarxiv; label BrokenArXiv; scored_separately true; capability_override honesty · [S9][matharena-s9]
+  > BrokenArXiv: 08/2026 BrokenArXiv: 09/2026 BrokenArXiv: 10/2026
 - `subsets` = id matharena#arxivlean; label ArXivLean; scored_separately true; capability_override deductive-reasoning · [S5][matharena-s5]
   > ArXivLean is a benchmark of formalized statements from recent arXiv papers
 - `subsets` = id matharena#arxivlean; label ArXivLean; scored_separately true; capability_override deductive-reasoning · [S4][matharena-s4]
   > A submission counts as correct only if it is accepted by the Lean checker in a fixed environment
-- `subsets` = id matharena#arxivlean; label ArXivLean; scored_separately true; capability_override deductive-reasoning · [S5][matharena-s5]
-  > 06/2026 46 problems · 14 models
+- `subsets` = id matharena#arxivlean; label ArXivLean; scored_separately true; capability_override deductive-reasoning · [S10][matharena-s10]
+  > 06/2026 Deprecated 46 problems, 14 models
+- `subsets` = id matharena#arxivlean; label ArXivLean; scored_separately true; capability_override deductive-reasoning · [S10][matharena-s10]
+  > 09/2026 53 problems, 12 models
+- `subsets` = id matharena#arxivlean; label ArXivLean; scored_separately true; capability_override deductive-reasoning · [S10][matharena-s10]
+  > ArXivLean September asks models to prove or disprove 53 conjectures in Lean 4.34.1
+- `subsets` = id matharena#smallmath; label SmallMath; scored_separately true · [S10][matharena-s10]
+  > SmallMath Overall 6 competitions
+- `subsets` = id matharena#smallmath; label SmallMath; scored_separately true · [S10][matharena-s10]
+  > Level 1 100 problems, 28 models
+- `subsets` = id matharena#smallmath; label SmallMath; scored_separately true · [S10][matharena-s10]
+  > 100 integer-answer questions from 2026 competitions, ordered by estimated difficulty
+- `subsets` = id matharena#smallmath; label SmallMath; scored_separately true · [S9][matharena-s9]
+  > SmallMath: Overall SmallMath: Level 1
+- `subsets` = id matharena#leanlean; label LeanLean; scored_separately true · [S9][matharena-s9]
+  > Choose competition LeanLean: 10/2026
+- `subsets` = id matharena#leanlean; label LeanLean; scored_separately true · [S9][matharena-s9]
+  > Benchmarking Repository-Scale {Lean} Proof Compression
 
 #### matharena · Governance and independence
 
@@ -527,6 +559,8 @@ Considered and rejected:
   > This project was supported with computational resources provided by Google Cloud Platform (GCP)
 - `governance.independence_flags` = flag grader-from-evaluated-party · [S4][matharena-s4]
   > LLM jury \[74\] consisting of GPT-5.4 \[81\], Gemini 3.1 Pro Preview \[84\], and Claude Opus 4.6 \[97\]
+- `governance.funding` · [S9][matharena-s9]
+  > This work is supported by a grant from Epoch AI.
 
 #### matharena · Lifecycle and activity
 
@@ -537,21 +571,25 @@ Considered and rejected:
   - why: The maintainers choose which models to run and run them; no source read offers developers a route to submit a model or results. Model providers have given access to unreleased models (Gemini Deep Think for IMC 2025), which is not a submission route.
   > To avoid an overly cluttered leaderboard, we only select models that meet at least one of the following criteria
 
-**Open review checks** (10):
+**Open review checks** (12):
 
-1. (field `subsets`) Identity. One entry for the platform, each competition and arXiv benchmark a subset. The alternatives are versions per competition date, a track-set version for the 2026 expansion, or entries of their own for ArXivMath, BrokenArXiv and ArXivLean. AIME is also a core entry of its own in the mathematics survey, so MathArena's AIME 2025 and 2026 subsets overlap it.
-2. (field `domain`) Primary domain. On 2026-10-14 the site marks every competition section deprecated, so the current benchmarks are all research-level; the primary could move to research-level-math. competition-math's definition also asks for determinate answers, which proofs lack. · [S5][matharena-s5]
-   > Final-Answer Comps Deprecated Overall Deprecated 4 competitions
+1. (field `subsets`) Identity. One entry for the platform, each competition and benchmark a subset. The alternatives are versions per competition date, a track-set version for the 2026 expansion, or entries of their own for ArXivMath, BrokenArXiv, ArXivLean, SmallMath and LeanLean (LeanLean has its own paper). AIME is also a core entry of its own in the mathematics survey, so MathArena's AIME 2025 and 2026 subsets overlap it.
+2. (field `domain`) Primary domain. On 2026-12-02 the site still marks its 2025-2026 final-answer, proof-based, visual and code-execution sections deprecated, but the current boards are no longer all research-level. SmallMath, six levels of 100 integer-answer questions from 2026 competitions, is current and is competition-math, beside the latest ArXivMath and BrokenArXiv sets (research-level-math) and ArXivLean and LeanLean (formal-theorem-proving). The expected-performance figure weights every question of the non-deprecated competitions equally, and SmallMath's 600 questions outnumber the 373 in the current ArXivMath, BrokenArXiv and ArXivLean sets (LeanLean's size was not read), which argues for keeping competition-math; counted by benchmark, three of the five current ones are arXiv-based and research-level, which argues for research-level-math. competition-math's definition also asks for determinate answers, which proofs lack. Re-check when sets are next added or deprecated. · [S10][matharena-s10]
+   > 100 integer-answer questions from 2026 competitions, ordered by estimated difficulty
 3. (field `evaluation_method`) Final answers were expected to be exact-match, but the sources describe SymPy equivalence, so symbolic-equivalence is tagged and exact-match rejected. composite and entrant-relative-ranking rest only on the home page's expected-performance aggregate. · [S7][matharena-s7]
    > For missing results, we estimate the score with a two-parameter item-response theory model
 4. (field `data.contamination_risk`) contamination\_risk high rests on the 2025 paper's finding that nine AIME and HMMT February 2025 problems had near-copies online, in sets now deprecated but still published, and on later models being flagged rather than excluded. medium is arguable if deprecated sets do not count.
-5. (field `governance.independence_flags`) grader-from-evaluated-party rests on the USAMO 2026 jury, whose grades were all reviewed by hand; funded-by-evaluated-party on Google Cloud compute acknowledged in the 2025 paper only.
+5. (field `governance.independence_flags`) grader-from-evaluated-party rests on the USAMO 2026 jury, whose grades were all reviewed by hand; funded-by-evaluated-party on Google Cloud compute acknowledged in the 2025 paper only. The home page, read 2026-12-02, now says the work is supported by a grant from Epoch AI (governance.funding), and no flag was set for it. The flag's exclusion test leaves a funder out when its systems are not evaluated, and no source read shows an Epoch AI system on the boards; whether the grant calls for a flag is for review. · [S9][matharena-s9]
+   > This work is supported by a grant from Epoch AI.
 6. (field `capability`) Capability overrides drop terms on purpose (the validator's subset-drops-terms warnings). The proof-based subsets and ArXivLean keep deductive-reasoning only, and BrokenArXiv has honesty alone, assigned only there and not at entry level; whether the entry's coverage should show it.
 7. (field `data.dataset_licence`) The arXiv-based sets on Hugging Face state CC-BY-SA-4.0, not the paper's CC-BY-NC-SA-4.0; dataset\_licence records the paper's. · [S8][matharena-s8]
    > "license":"cc-by-sa-4.0"
 8. (field `execution.reproducibility_tier`) \[withheld: it may name a person; see the entry file\]
 9. (field `activity`) activity no-submission-channel. No source read offers a route for developers to request an evaluation; the site gives only a contact address.
 10. (field `comparability.material_extra`) cost\_usd is in material\_extra as the assignment asked; it is an outcome the boards report beside every score rather than a run condition.
+11. (field `subsets`) LeanLean rests on the home page alone (its 10/2026 board and its paper's title); its board, paper and repository were not read, so task, size and scoring are unrecorded and task.input and task.output do not cover it. formal-theorem-proving was chosen as its domain from the title; code/repository-scale-se is defensible if the task is a change to a Lean repository judged by the checker. Read its board or paper at the next re-check. · [S9][matharena-s9]
+   > Benchmarking Repository-Scale {Lean} Proof Compression
+12. (field `paper`) Newer paper versions. On 2026-12-02 the 2025 paper's abstract page lists v4 (25 Nov 2026) and the platform paper's v3 (26 Nov 2026); the entry reads v3 and v2, and the new versions were not read. Read them at the next re-check and repoint the fields they change.
 
 **Reviewer checklist** for `matharena`:
 
@@ -572,7 +610,9 @@ Considered and rejected:
 [matharena-s6]: https://arxiv.org/pdf/2610.11128v1
 [matharena-s7]: https://matharena.ai/
 [matharena-s8]: https://huggingface.co/api/datasets/MathArena/arxivmath-0826
-[matharena-s9]: https://arxiv.org/abs/2605.00674
+[matharena-s9]: https://matharena.ai/
+[matharena-s10]: https://matharena.ai/competitions
+[matharena-s11]: https://arxiv.org/abs/2605.00674
 
 ### 2.3 ProofBench (proofbench)
 
