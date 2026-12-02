@@ -289,13 +289,13 @@ A commonsense question answering set of yes/no questions and assertions from the
 | | Source | Type · publisher | URL | Archived copy |
 | --- | --- | --- | --- | --- |
 | S1 | `src-arxiv-2201-05320-v1` | preprint · arXiv | [arxiv.org/pdf/2201.05320v1](https://arxiv.org/pdf/2201.05320v1) | none (not-required) |
-| S2 | `src-github-csqa2-readme` | repository · GitHub | [raw.githubusercontent.com/allenai/csqa2/3f57a4a6a1d51fe6a9b462b59be67...](https://raw.githubusercontent.com/allenai/csqa2/3f57a4a6a1d51fe6a9b462b59be67c08d41fdc39/README.md) | none (pending) |
+| S2 | `src-github-csqa2-readme` | repository · GitHub | [raw.githubusercontent.com/allenai/csqa2/3f57a4a6a1d51fe6a9b462b59be67...](https://raw.githubusercontent.com/allenai/csqa2/3f57a4a6a1d51fe6a9b462b59be67c08d41fdc39/README.md) | [capture 2026-12-02](https://web.archive.org/web/20261202012953/https://raw.githubusercontent.com/allenai/csqa2/3f57a4a6a1d51fe6a9b462b59be67c08d41fdc39/README.md) |
 | S3 | `src-neurips-2021-csqa2` | paper · Proceedings of the Neural Information Processing Systems Track on Datasets and Benchmarks 1 (NeurIPS Datasets and Benchmarks 2021) | [datasets-benchmarks-proceedings.neurips.cc/paper\_files/paper/2021/fil...](https://datasets-benchmarks-proceedings.neurips.cc/paper_files/paper/2021/file/3ef815416f775098fe977004015c6193-Paper-round1.pdf) | none (withheld) |
 | S4 | `src-arxiv-2601-08134-v2` | preprint · arXiv | [arxiv.org/pdf/2601.08134v2](https://arxiv.org/pdf/2601.08134v2) | none (not-required) |
 | S5 | `src-arxiv-2509-17932-v2` | preprint · arXiv | [arxiv.org/pdf/2509.17932v2](https://arxiv.org/pdf/2509.17932v2) | none (not-required) |
 | S6 | `src-acl-2023-emnlp-main-1` | paper · Association for Computational Linguistics | [aclanthology.org/2023.emnlp-main.1.pdf](https://aclanthology.org/2023.emnlp-main.1.pdf) | none (not-required) |
-| S7 | `src-allenai-github-io-csqa2` | documentation · Allen Institute for AI (GitHub Pages, allenai/csqa2) | [allenai.github.io/csqa2/](https://allenai.github.io/csqa2/) | none (pending) |
-| S8 | `src-github-csqa2-baselines-readme` | repository · GitHub | [raw.githubusercontent.com/allenai/csqa2/3f57a4a6a1d51fe6a9b462b59be67...](https://raw.githubusercontent.com/allenai/csqa2/3f57a4a6a1d51fe6a9b462b59be67c08d41fdc39/baselines/README.md) | none (pending) |
+| S7 | `src-allenai-github-io-csqa2` | documentation · Allen Institute for AI (GitHub Pages, allenai/csqa2) | [allenai.github.io/csqa2/](https://allenai.github.io/csqa2/) | [capture 2026-12-02](https://web.archive.org/web/20261202012919/https://allenai.github.io/csqa2/) |
+| S8 | `src-github-csqa2-baselines-readme` | repository · GitHub | [raw.githubusercontent.com/allenai/csqa2/3f57a4a6a1d51fe6a9b462b59be67...](https://raw.githubusercontent.com/allenai/csqa2/3f57a4a6a1d51fe6a9b462b59be67c08d41fdc39/baselines/README.md) | [capture 2026-12-02](https://web.archive.org/web/20261202012946/https://raw.githubusercontent.com/allenai/csqa2/3f57a4a6a1d51fe6a9b462b59be67c08d41fdc39/baselines/README.md) |
 | S9 | `src-epoch-benchmark-data` | dataset-export · Epoch AI | [epoch.ai/data/benchmark\_data.zip](https://epoch.ai/data/benchmark_data.zip) | [capture 2026-09-17](https://web.archive.org/web/20260917172847/https://epoch.ai/data/benchmark_data.zip) |
 
 **Evidence** (40 quoted fields), by checklist area:
