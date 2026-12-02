@@ -1800,7 +1800,7 @@ Considered and rejected:
 
 ### 2.9 HELM Capabilities (helm-capabilities)
 
-`data/benchmarks/general-intelligence/helm-capabilities.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-10-14
+`data/benchmarks/general-intelligence/helm-capabilities.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-02
 
 *Stanford CRFM's leaderboard of five public LLM benchmarks run on 68 models, ranked by the mean of their 0-1 scores.*
 
