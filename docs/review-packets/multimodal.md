@@ -2,7 +2,7 @@
 
 # Review packet: Multimodal
 
-`multimodal` · 16 published entries · 7 subdomains · data as of 2026-11-28 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`multimodal` · 16 published entries · 7 subdomains · data as of 2026-12-02 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
@@ -563,7 +563,7 @@ Considered and rejected:
 
 ### 2.3 RefCOCO (refcoco)
 
-`data/benchmarks/multimodal/refcoco.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-10-14
+`data/benchmarks/multimodal/refcoco.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-02
 
 *Referring expression comprehension on COCO photos: box the object a phrase describes (RefCOCO, RefCOCO+, RefCOCOg).*
 
@@ -752,7 +752,7 @@ Considered and rejected:
 
 ### 2.4 ChartQA (chartqa)
 
-`data/benchmarks/multimodal/chartqa.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-10-14
+`data/benchmarks/multimodal/chartqa.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-02
 
 *Question answering over real-world charts, human-written and T5-generated questions, scored by relaxed accuracy.*
 
