@@ -2,7 +2,7 @@
 
 # Review packet: Games and planning
 
-`games-planning` · 12 published entries · 10 subdomains · data as of 2026-11-18 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`games-planning` · 12 published entries · 10 subdomains · data as of 2026-12-02 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
@@ -63,7 +63,7 @@ Not in this packet (2): `gtbench`, `nle`. `python scripts/review_packet.py --fam
 
 ### 2.1 Kaggle Game Arena — Chess (kaggle-game-arena)
 
-`data/benchmarks/games-planning/kaggle-game-arena.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-04 · last verified 2026-10-04
+`data/benchmarks/games-planning/kaggle-game-arena.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-04 · last verified 2026-12-02
 
 *Language models play each other at chess, all against all, and are rated by the results.*
 
@@ -178,7 +178,7 @@ A chess benchmark for language models from Google DeepMind and Kaggle. Every pai
 
 ### 2.2 Hanabi Challenge (hanabi)
 
-`data/benchmarks/games-planning/hanabi.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-10-14
+`data/benchmarks/games-planning/hanabi.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-02
 
 *Cooperative imperfect-information card play for 2-5 agents, scored 0-25 in self-play and with unfamiliar teammates.*
 
@@ -352,7 +352,7 @@ Considered and rejected:
 
 ### 2.3 Atari 100k (atari-100k)
 
-`data/benchmarks/games-planning/atari-100k.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-10-14
+`data/benchmarks/games-planning/atari-100k.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-02
 
 *26 Atari 2600 games, each learned from scratch in 100k agent steps (400k frames), scored by human-normalised score.*
 
