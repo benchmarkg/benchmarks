@@ -48,7 +48,7 @@ Not in this packet (9): `buildingsbench`, `chaosbench`, `climatebench`, `digital
 
 | # | Entry | Primary subdomain | Evidenced fields | Open review checks |
 | ---: | --- | --- | ---: | ---: |
-| 2.1 | [S2S AI Challenge](#21-s2s-ai-challenge-s2s-ai-challenge) | `weather-forecasting` | 47 | 11 |
+| 2.1 | [S2S AI Challenge](#21-s2s-ai-challenge-s2s-ai-challenge) | `weather-forecasting` | 47 | 12 |
 | 2.2 | [ClimSim](#22-climsim-climsim) | `climate-projection` | 50 | 11 |
 | 2.3 | [CropHarvest](#23-cropharvest-cropharvest) | `remote-sensing` | 54 | 10 |
 | 2.4 | [GEO-Bench](#24-geo-bench-geo-bench) | `remote-sensing` | 55 | 10 |
@@ -212,7 +212,7 @@ Considered and rejected:
 - `governance.submission_process` = maintainer-scored-predictions, open-source-gated · [S1][s2s-ai-challenge-s1]
   > Submissions, which are not made public on November 1st 2021, will be removed from the leaderboard.
 - `governance.independence_flags` = flag maintainer-competes-on-own-benchmark · [S1][s2s-ai-challenge-s1]
-  > \[withheld: it may name a person; see the entry file\]
+  > s2s-ai-challenge-ECMWF-internal-testers
 - `governance.independence_flags` = flag grader-from-evaluated-party · [S1][s2s-ai-challenge-s1]
   > \[withheld: it may name a person; see the entry file\]
 - `governance.known_limitation` · [S2][s2s-ai-challenge-s2]
@@ -233,23 +233,25 @@ Considered and rejected:
 - `history` = date 2025-12-20; event repository-moved; field repository; from [renkulab.io/gitlab/aaron.spring/s2s-ai-challenge-template](https://renkulab.io/gitlab/aaron.spring/s2s-ai-challenge-template); to github.com/\[personal account\]/s2s-ai-challenge-template (not linked: a personal account) · S7
   > "description":"migrated from https://gitlab.renkulab.io/aaron.spring/s2s-ai-challenge-template"
 
-**Open review checks** (11):
+**Open review checks** (12):
 
 1. (field `lifecycle`) lifecycle mature rests on the formal ending (ADR-0019) and on use after it, arXiv 2306.15956 (2023/2024) by name and the 2025 AIES paper by inference. If the 2025 paper is not on the challenge's protocol, the last named use is 2024, and a reviewer may prefer null (the sources silent on current use) over mature. · [S1][s2s-ai-challenge-s1]
    > The s2s-ai-competition is officially over.
 2. (field `as_used`) The 2025 AIES paper is tied to the challenge only by its authors, its 23 regions, its weeks 3-4 and 5-6 RPSS and a 12.3% temperature gain against the 12.4% the results paper reports for the UConn team's later work. Its full text, closed access, would show whether it uses the 2020 test year and the challenge's reference. · [S2][s2s-ai-challenge-s2]
    > Further work since the competition showed that using the average of the ECMWF hindcast realizations as a feature in all the models could significantly improve the forecast accuracy by 12.4% for temperature at week 3 + 4
 3. (field `governance.maintainer_type`) maintainer\_type government-agency or individual. WMO and ECMWF are intergovernmental bodies, but no source read calls them public bodies, and the code repositories sit in the contractor's personal account, which the individual term's holder test would read as key-person risk; ECMWF holds the data.
-4. (field `governance.independence_flags`) grader-from-evaluated-party rests on one ECMWF reviewer being both an expert reviewer and a member of the ECMWF team that entered. That team was not among the five reviewed, and the review was pass/fail, so whether a grader in the official scoring path had a stake is arguable. The site thanks the other ECMWF reviewer under a name that differs only in the given name from an organiser who is on the team; they may be one person. · [S1][s2s-ai-challenge-s1]
+4. (field `governance.independence_flags`) maintainer-competes-on-own-benchmark rests on an organisation, by the maintainer's 2026-11-18 rule (an affiliation the maintainers list, not shared authors, shows the overlap). The site names ECMWF among the organisers, and the leaderboard lists a team entered under ECMWF's name, s2s-ai-challenge-ECMWF-internal-testers; no comparison of team members with organisers is needed. ECMWF is one intergovernmental organisation with many groups, and the challenge's lead organiser is the WMO's S2S Project, so whether an ECMWF team is the maintainer's own entry is for a reviewer; if it is not, the flag goes. · [S1][s2s-ai-challenge-s1]
+   > Organized by: WMO/WWRP, WCRP, S2S Project in collaboration with SDSC and ECMWF
+5. (field `governance.independence_flags`) grader-from-evaluated-party rests on one ECMWF reviewer being both an expert reviewer and a member of the ECMWF team that entered. That team was not among the five reviewed, and the review was pass/fail, so whether a grader in the official scoring path had a stake is arguable. The site thanks the other ECMWF reviewer under a name that differs only in the given name from an organiser who is on the team; they may be one person. · [S1][s2s-ai-challenge-s1]
    > \[withheld: it may name a person; see the entry file\]
-5. (field `designed_for_subjects`, needs a specialist) designed\_for\_subjects domain-specialist-model, not scientific-surrogate-model. The entrants post-process dynamical forecasts; a forecast-verification specialist may read a calibrated forecast system as standing in for the forecast system, which would bring the \`forecasting\` profile and its lead\_time and resolution\_window into force.
-6. (field `ground_truth_source`) ground\_truth\_source held-out-labels follows cy-bench for observed labels, although the 2020 observations were public and not held out; experimental was the alternative for CPC's gauge and station analyses.
-7. (field `data.dataset_licence`) dataset\_licence is null. The challenge data are a subset of the S2S database at ECMWF, whose terms were not read, and the CPC observations come through IRIDL; neither licence was found in the sources read.
-8. (field `data.access`) data.access fully-open rests on the climetlab README and an object-store index that answered a HEAD request; no file was downloaded, and the RenkuLab datasets' git LFS objects may not have moved to GitHub, which the old gitlab.renkulab.io host (timed out on 2026-11-04) cannot confirm.
-9. (field `activity`) activity closed or leaderboard-live-no-round. The template README says the scorer stays active for post-competition entries, the site's undated legacy notice says it stops working, and the leaderboard's newest scored row is from 2021-11-03 with a last update on 2022-11-07. When the bot stopped is not stated. · S6
+6. (field `designed_for_subjects`, needs a specialist) designed\_for\_subjects domain-specialist-model, not scientific-surrogate-model. The entrants post-process dynamical forecasts; a forecast-verification specialist may read a calibrated forecast system as standing in for the forecast system, which would bring the \`forecasting\` profile and its lead\_time and resolution\_window into force.
+7. (field `ground_truth_source`) ground\_truth\_source held-out-labels follows cy-bench for observed labels, although the 2020 observations were public and not held out; experimental was the alternative for CPC's gauge and station analyses.
+8. (field `data.dataset_licence`) dataset\_licence is null. The challenge data are a subset of the S2S database at ECMWF, whose terms were not read, and the CPC observations come through IRIDL; neither licence was found in the sources read.
+9. (field `data.access`) data.access fully-open rests on the climetlab README and an object-store index that answered a HEAD request; no file was downloaded, and the RenkuLab datasets' git LFS objects may not have moved to GitHub, which the old gitlab.renkulab.io host (timed out on 2026-11-04) cannot confirm.
+10. (field `activity`) activity closed or leaderboard-live-no-round. The template README says the scorer stays active for post-competition entries, the site's undated legacy notice says it stops working, and the leaderboard's newest scored row is from 2021-11-03 with a last update on 2022-11-07. When the bot stopped is not stated. · S6
    > However, the \`s2saichallengescorer\` still remains active.
-10. (field `versions`) The v0.3.1 release is undated in the sources read, and versions 0.1 to 0.3 are not recorded; the site's CHANGELOG link points to the old GitLab.
-11. (field `comparability`) No EvalConditions record was written, because this task may not write data/conditions. By chaosbench's pattern they would hold lead\_time "weeks 3-4 (14 days) or weeks 5-6 (28 days), or both averaged" and training\_data\_policy "any public data before each 2020 start date".
+11. (field `versions`) The v0.3.1 release is undated in the sources read, and versions 0.1 to 0.3 are not recorded; the site's CHANGELOG link points to the old GitLab.
+12. (field `comparability`) No EvalConditions record was written, because this task may not write data/conditions. By chaosbench's pattern they would hold lead\_time "weeks 3-4 (14 days) or weeks 5-6 (28 days), or both averaged" and training\_data\_policy "any public data before each 2020 start date".
 
 **Reviewer checklist** for `s2s-ai-challenge`:
 
@@ -983,8 +985,10 @@ A benchmark of geo-spatial reasoning over map services: 700 multiple-choice ques
 | S5 | `src-mapeval-site` | documentation · The MapEval authors | [mapeval.github.io/](https://mapeval.github.io/) | none (withheld) |
 | S6 | `src-hf-api-mapeval-visual` | dataset-card · Hugging Face | [huggingface.co/api/datasets/MapEval/MapEval-Visual](https://huggingface.co/api/datasets/MapEval/MapEval-Visual) | [capture 2026-11-04](https://web.archive.org/web/20261104111648/https://huggingface.co/api/datasets/MapEval/MapEval-Visual) |
 | S7 | `src-hf-api-mapeval-textual` | dataset-card · Hugging Face | [huggingface.co/api/datasets/MapEval/MapEval-Textual](https://huggingface.co/api/datasets/MapEval/MapEval-Textual) | [capture 2026-11-04](https://web.archive.org/web/20261104111642/https://huggingface.co/api/datasets/MapEval/MapEval-Textual) |
-| S8 | `src-arxiv-2603-00631` | preprint · arXiv | [arxiv.org/abs/2603.00631](https://arxiv.org/abs/2603.00631) | none (not-required) |
-| S9 | `src-hf-api-mapeval-api` | dataset-card · Hugging Face | [huggingface.co/api/datasets/MapEval/MapEval-API](https://huggingface.co/api/datasets/MapEval/MapEval-API) | [capture 2026-11-04](https://web.archive.org/web/20261104105516/https://huggingface.co/api/datasets/MapEval/MapEval-API) |
+| S8 | `src-arxiv-2509-05933-v2` | preprint · arXiv | [arxiv.org/pdf/2509.05933v2](https://arxiv.org/pdf/2509.05933v2) | none (not-required) |
+| S9 | `src-arxiv-2603-00631` | preprint · arXiv | [arxiv.org/abs/2603.00631](https://arxiv.org/abs/2603.00631) | none (not-required) |
+| S10 | `src-arxiv-2501-00316-v2-2026-12-02` | preprint · arXiv | [arxiv.org/pdf/2501.00316v2](https://arxiv.org/pdf/2501.00316v2) | none (not-required) |
+| S11 | `src-hf-api-mapeval-api` | dataset-card · Hugging Face | [huggingface.co/api/datasets/MapEval/MapEval-API](https://huggingface.co/api/datasets/MapEval/MapEval-API) | [capture 2026-11-04](https://web.archive.org/web/20261104105516/https://huggingface.co/api/datasets/MapEval/MapEval-API) |
 
 **Evidence** (48 quoted fields), by checklist area:
 
@@ -1114,8 +1118,8 @@ Considered and rejected:
   > We gratefully acknowledge the support of Qatar Computing Research Institute (QCRI) for providing access to APIs and computational resources
 - `governance.submission_process` = maintainer-run · [S5][mapeval-s5]
   > Dataset Leaderboard MapQaTor MapQA Ecosystem
-- `governance.independence_flags` = flag maintainer-competes-on-own-benchmark · [S4][mapeval-s4]
-  > \[withheld: it may name a person; see the entry file\]
+- `governance.independence_flags` = flag maintainer-competes-on-own-benchmark · [S8][mapeval-s8]
+  > 4Qatar Computing Research Institute (QCRI)
 - `governance.known_limitation` · [S1][mapeval-s1]
   > updates to these APIs may render the dataset less relevant for real-time applications, making it more suitable for archival purposes
 
@@ -1132,7 +1136,7 @@ Considered and rejected:
 
 1. (field `domain.primary`) Primary domain: geospatial-reasoning follows the leaf's definition and the benchmark's claim, but the earth-climate family's inclusion test asks for an Earth-system quantity (weather, climate, land surface, hazard, ecology, energy), and MapEval's subject is human geography on a commercial map service - places, ratings, opening hours and routes. Either the family's test should admit geospatial reasoning over the built environment or the leaf belongs in another family; no other family names such a benchmark. · [S1][mapeval-s1]
    > no studies have rigorously tested the capabilities of foundation models in location or geo-spatial reasoning
-2. (field `domain.secondary`) multimodal/visual-qa could be primary, since MapEval-Visual holds 400 of the 700 unique questions, and agents-tooluse/tool-api-calling could be, since LiTS uses MapEval as its tool-use task. Both were read as task formats under one geo-spatial claim. · [S8][mapeval-s8]
+2. (field `domain.secondary`) multimodal/visual-qa could be primary, since MapEval-Visual holds 400 of the 700 unique questions, and agents-tooluse/tool-api-calling could be, since LiTS uses MapEval as its tool-use task. Both were read as task formats under one geo-spatial claim. · [S9][mapeval-s9]
    > We demonstrate composability on MATH500 (language reasoning), Crosswords (environment planning), and MapEval (tool use)
 3. (field `execution.harness_gotcha`) MapEval-API's tools call a server on localhost:5000 that the MapEval-API repository does not include. Whether the MapQaTor backend's database dump holds the 13,000-place cache, and so whether the API task can be rerun as published, was not checked; reproducible\_by\_third\_party and reproducibility\_tier assume it. · [S1][mapeval-s1]
    > Information for over 13,000 locations was cached using Google Maps place ids
@@ -1140,8 +1144,8 @@ Considered and rejected:
    > where an expert gathers either visual snapshots or textual data from Google Maps to create multiple-choice questions with ground truth labels
 5. (field `data.data_provenance`) Items most LLMs answered easily were filtered out, and the filtering models are not named, so scores for those models (and their successors) may be depressed by construction. · [S1][mapeval-s1]
    > We filtered out samples where the majority of the LLMs could easily provide the correct answer
-6. (field `governance.independence_flags`) maintainer-competes-on-own-benchmark rests on MapAgent, a later paper by four of the eight authors that reports gains on MapEval; the release paper evaluates none of the authors' own models. · [S4][mapeval-s4]
-   > \[withheld: it may name a person; see the entry file\]
+6. (field `governance.independence_flags`) maintainer-competes-on-own-benchmark rests on an institute affiliation, by the maintainer's 2026-11-18 rule (an affiliation the maintainers list, not shared authors, shows the overlap). MapEval and MapAgent, a later paper that reports gains on MapEval, both list the Qatar Computing Research Institute (QCRI), and MapAgent gives it as one of its own affiliations (src-arxiv-2509-05933-v2). The university most of both papers' authors share does not count, and a faculty of another university that both list is not a lab. QCRI is one national research institute with many groups, so whether it is the shared lab the rule means is for a reviewer; if it is not, the flag goes. QCRI also supplied MapEval's API access and compute, which funded-by-evaluated-party would weigh if MapAgent counts as a QCRI system. The release paper evaluates none of the authors' own models. · [S10][mapeval-s10]
+   > 5Qatar Computing Research Institute (QCRI)
 7. (field `governance.submission_process`) submission\_process maintainer-run rests on the site's "Leaderboard" button, which opens images of the paper's own three tables; literature-only is the alternative if those count as the release paper's baselines. · [S5][mapeval-s5]
    > Dataset Leaderboard MapQaTor MapQA Ecosystem
 8. (field `aggregation_policy`) aggregation\_policy none-by-design rests on the paper running different model types per task and reporting no combined score; no source says in so many words that no aggregate is intended. · [S1][mapeval-s1]
@@ -1169,8 +1173,10 @@ Considered and rejected:
 [mapeval-s5]: https://mapeval.github.io/
 [mapeval-s6]: https://huggingface.co/api/datasets/MapEval/MapEval-Visual
 [mapeval-s7]: https://huggingface.co/api/datasets/MapEval/MapEval-Textual
-[mapeval-s8]: https://arxiv.org/abs/2603.00631
-[mapeval-s9]: https://huggingface.co/api/datasets/MapEval/MapEval-API
+[mapeval-s8]: https://arxiv.org/pdf/2509.05933v2
+[mapeval-s9]: https://arxiv.org/abs/2603.00631
+[mapeval-s10]: https://arxiv.org/pdf/2501.00316v2
+[mapeval-s11]: https://huggingface.co/api/datasets/MapEval/MapEval-API
 
 ### 2.6 WildfireSpreadTS (wildfirespreadts)
 

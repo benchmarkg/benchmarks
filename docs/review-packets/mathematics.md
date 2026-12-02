@@ -51,7 +51,7 @@ Not in this packet (2): `minif2f`, `omni-math`. `python scripts/review_packet.py
 | 2.2 | [MathArena](#22-matharena-matharena) | `competition-math` | 79 | 10 |
 | 2.3 | [ProofBench](#23-proofbench-proofbench) | `formal-theorem-proving` | 47 | 11 |
 | 2.4 | [ProofNet](#24-proofnet-proofnet) | `formal-theorem-proving` | 43 | 9 |
-| 2.5 | [PutnamBench](#25-putnambench-putnambench) | `formal-theorem-proving` | 51 | 10 |
+| 2.5 | [PutnamBench](#25-putnambench-putnambench) | `formal-theorem-proving` | 50 | 11 |
 | 2.6 | [ASyMOB](#26-asymob-asymob) | `symbolic-manipulation` | 48 | 11 |
 | 2.7 | [GSM8K](#27-gsm8k-gsm8k) | `applied-modeling` | 50 | 12 |
 | 2.8 | [Mamo](#28-mamo-mamo) | `applied-modeling` | 42 | 10 |
@@ -1023,7 +1023,7 @@ Considered and rejected:
 | Data access · refresh · contamination risk | fully-open · rolling-live · high |
 | Reproducibility tier · harness | fully-automatable · official-harness |
 | Maintainer type · submission process | academic-lab · maintainer-verified, publication-gated, maintainer-run |
-| Independence flags | maintainer-competes-on-own-benchmark |
+| Independence flags | none |
 | Licences: code · dataset | null · Apache-2.0 (Lean 4 and Isabelle formalisations); MIT (Coq formalisations) |
 | Released | 2024-07-15 |
 | Links | homepage [trishullab.github.io/PutnamBench/](https://trishullab.github.io/PutnamBench/) · repository [github.com/trishullab/PutnamBench](https://github.com/trishullab/PutnamBench) · leaderboard [trishullab.github.io/PutnamBench/leaderboard.html](https://trishullab.github.io/PutnamBench/leaderboard.html) |
@@ -1042,7 +1042,7 @@ Considered and rejected:
 | S8 | `src-arxiv-2606-06468-v1` | preprint · arXiv | [arxiv.org/pdf/2606.06468v1](https://arxiv.org/pdf/2606.06468v1) | none (not-required) |
 | S9 | `src-github-putnambench-lean-toolchain` | repository · GitHub | [raw.githubusercontent.com/trishullab/PutnamBench/main/lean4/lean-tool...](https://raw.githubusercontent.com/trishullab/PutnamBench/main/lean4/lean-toolchain) | [capture 2026-10-14](https://web.archive.org/web/20261014125612/https://raw.githubusercontent.com/trishullab/PutnamBench/main/lean4/lean-toolchain) |
 
-**Evidence** (51 quoted fields), by checklist area:
+**Evidence** (50 quoted fields), by checklist area:
 
 #### putnambench · Identity and id
 
@@ -1167,8 +1167,6 @@ Considered and rejected:
   > The University of Texas at Austin
 - `governance.submission_process` = maintainer-verified, publication-gated, maintainer-run · [S5][putnambench-s5]
   > The proof bundle was submitted privately for independent PutnamBench verification
-- `governance.independence_flags` = flag maintainer-competes-on-own-benchmark · [S2][putnambench-s2]
-  > \[withheld: it may name a person; see the entry file\]
 - `governance.funding` · [S2][putnambench-s2]
   > This work was supported by NSF awards CCF-2212559 and CCF-2403211
 - `governance.known_limitation` · [S4][putnambench-s4]
@@ -1183,7 +1181,7 @@ Considered and rejected:
   - why: A continuously open leaderboard with no rounds, which takes results sent with a preprint or publication; outside rows were added in September and October 2026.
   > will readily receive evaluation results which are accompanied by a preprint or publication
 
-**Open review checks** (10):
+**Open review checks** (11):
 
 1. (field `lifecycle`) Saturation. Several systems report all 672 Lean problems (Aleph Prover, Humanfia, NEAR AI, Forall) and one all 640 Isabelle problems, and the featured board now orders full solvers by cost. saturated is derived and needs claims; most of these rows rest on privately shared proofs. · [S5][putnambench-s5]
    > 672/672 Lean solutions reported
@@ -1202,6 +1200,7 @@ Considered and rejected:
    > Evaluated against PutnamBench commit b3e08943b1728842194fe2df693f02c763da4294 using Lean v4.31.0 and Mathlib commit fabf563a7c95a166b8d7b6efca11c8b4dc9d911f
 9. (field `versions`) The two version records (the 2024 release and main as read) are this entry's; the project names no versions, and intermediate states (658 Lean problems in April 2025) are pinned only by the commits rows cite.
 10. (field `execution.harness_availability`) official-harness rests on the repository's Lean project and its pinned toolchain; the repository ships no script that runs a prover and counts proofs, so reference-implementation-only is arguable.
+11. (field `governance.independence_flags`) maintainer-competes-on-own-benchmark is not set, by the maintainer's 2026-11-18 rule (an affiliation the maintainers list, not shared authors, must show the overlap). COPRA, a baseline the paper ran and still a leaderboard row, shares four of the paper's authors, but that rests on its reference's author list; the paper gives every author the same university and names no lab. The trishullab GitHub organisation holds PutnamBench, but no source read places COPRA in it (the leaderboard file links COPRA's paper); a source showing that would be an organisation-account fact and would bring the flag back.
 
 **Reviewer checklist** for `putnambench`:
 
