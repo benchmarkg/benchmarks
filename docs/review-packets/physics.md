@@ -2,7 +2,7 @@
 
 # Review packet: Physics
 
-`physics` · 20 published entries · Core family · 10 subdomains · data as of 2026-11-27 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`physics` · 20 published entries · Core family · 10 subdomains · data as of 2026-12-02 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
@@ -1617,11 +1617,11 @@ A living benchmark for symbolic regression (SR), the search for a closed-form ex
 
 ### 2.9 Fusion Equilibrium Challenge (fusion-equilibrium-challenge)
 
-`data/benchmarks/physics/fusion-equilibrium-challenge.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-10-14
+`data/benchmarks/physics/fusion-equilibrium-challenge.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-02
 
 *Tokamak equilibrium reconstruction without magnetic sensors: DIII-D flux maps, then zero-shot transfer to MAST.*
 
-A NeurIPS 2026 competition, run by Sophelio with General Atomics and the University of Texas at Austin, on shots from two tokamaks: DIII-D (General Atomics) and MAST (UKAEA). From a shot's coil currents, plasma current and Thomson-scattering electron temperature and density profiles, with no magnetic diagnostics, a model predicts at every EFIT timestep the 65x65 poloidal flux map psi(R,Z) and the two scalars a flux map cannot contain, q95 and betaN. The scorer derives the plasma boundary and seven shape scalars from the submitted flux with the same code it applies to EFIT's reconstruction, which is the ground truth. Challenge 1 ranks S\_model on DIII-D, a weighted blend of R2 on psi, R2 on q95 and betaN, a normalised Hausdorff distance between boundaries and the agreement of the derived scalars. Challenge 2 ranks G\_ratio, the MAST score over the DIII-D score, for a model given no MAST training data. Training shots and test inputs are on Hugging Face under CC BY 4.0; the targets are withheld and scored on Codabench, in a development phase on a public test fold (2026-07-27 to 2026-10-18) and a blind final phase on private folds (2026-10-19 to 2026-10-26), with results due at NeurIPS in December 2026.
+A NeurIPS 2026 competition, run by Sophelio with General Atomics and the University of Texas at Austin, on shots from two tokamaks: DIII-D (General Atomics) and MAST (UKAEA). From a shot's coil currents, plasma current and Thomson-scattering electron temperature and density profiles, with no magnetic diagnostics, a model predicts at every EFIT timestep the 65x65 poloidal flux map psi(R,Z) and the two scalars a flux map cannot contain, q95 and betaN. The scorer derives the plasma boundary and seven shape scalars from the submitted flux with the same code it applies to EFIT's reconstruction, which is the ground truth. Challenge 1 ranks S\_model on DIII-D, a weighted blend of R2 on psi, R2 on q95 and betaN, a normalised Hausdorff distance between boundaries and the agreement of the derived scalars. Challenge 2 ranks G\_ratio, the MAST score over the DIII-D score, for a model given no MAST training data. Training shots and test inputs are on Hugging Face under CC BY 4.0; the targets are withheld and scored on Codabench, in a development phase on a public test fold (2026-07-27 to 2026-10-18) and a blind final phase on private folds (2026-10-19 to 2026-10-28, extended from 2026-10-26 after a Codabench outage). The final results were published on 2026-11-14, ahead of the NeurIPS session in December 2026.
 
 | Classification | |
 | --- | --- |
@@ -1646,13 +1646,16 @@ A NeurIPS 2026 competition, run by Sophelio with General Atomics and the Univers
 | --- | --- | --- | --- | --- |
 | S1 | `src-arxiv-2609-01750-v1` | preprint · arXiv | [arxiv.org/pdf/2609.01750v1](https://arxiv.org/pdf/2609.01750v1) | none (not-required) |
 | S2 | `src-fusion-equilibrium-challenge-site` | documentation · Sophelio | [fusion-equilibrium-challenge.sophelio.io/](https://fusion-equilibrium-challenge.sophelio.io/) | [capture 2026-10-03](https://web.archive.org/web/20261003033652/https://fusion-equilibrium-challenge.sophelio.io/) |
-| S3 | `src-codabench-fusion-equilibrium-challenge-17739-2026-11` | leaderboard-page · Codabench | [www.codabench.org/api/competitions/17739/](https://www.codabench.org/api/competitions/17739/) | [capture 2026-11-17](https://web.archive.org/web/20261117212147/https://www.codabench.org/api/competitions/17739/) |
-| S4 | `src-fusion-equilibrium-challenge-site-2026-11` | documentation · Sophelio | [fusion-equilibrium-challenge.sophelio.io/](https://fusion-equilibrium-challenge.sophelio.io/) | [capture 2026-11-17](https://web.archive.org/web/20261117212213/https://fusion-equilibrium-challenge.sophelio.io/) |
-| S5 | `src-codabench-fusion-equilibrium-challenge-17739` | leaderboard-page · Codabench | [www.codabench.org/api/competitions/17739/](https://www.codabench.org/api/competitions/17739/) | [capture 2026-10-14](https://web.archive.org/web/20261014062153/https://www.codabench.org/api/competitions/17739/) |
-| S6 | `src-github-fusion-equilibrium-challenge-starter-readme` | repository · GitHub | [raw.githubusercontent.com/Sophelio/fusion-equilibrium-challenge-start...](https://raw.githubusercontent.com/Sophelio/fusion-equilibrium-challenge-starter/main/README.md) | [capture 2026-10-14](https://web.archive.org/web/20261014063349/https://raw.githubusercontent.com/Sophelio/fusion-equilibrium-challenge-starter/main/README.md) |
-| S7 | `src-fusion-equilibrium-challenge-data` | documentation · Sophelio | [fusion-equilibrium-challenge.sophelio.io/data/](https://fusion-equilibrium-challenge.sophelio.io/data/) | [capture 2026-10-14](https://web.archive.org/web/20261014062550/https://fusion-equilibrium-challenge.sophelio.io/data/) |
-| S8 | `src-sophelio-site` | documentation · Sophelio | [sophelio.io/](https://sophelio.io/) | [capture 2026-10-14](https://web.archive.org/web/20261014064224/https://sophelio.io/) |
-| S9 | `src-arxiv-2609-01750` | preprint · arXiv | [arxiv.org/abs/2609.01750](https://arxiv.org/abs/2609.01750) | none (not-required) |
+| S3 | `src-fusion-equilibrium-challenge-timeline-2026-12-02` | documentation · Sophelio | [fusion-equilibrium-challenge.sophelio.io/timeline-prizes/](https://fusion-equilibrium-challenge.sophelio.io/timeline-prizes/) | [capture 2026-12-02](https://web.archive.org/web/20261202180613/https://fusion-equilibrium-challenge.sophelio.io/timeline-prizes/) |
+| S4 | `src-codabench-fusion-equilibrium-challenge-17739` | leaderboard-page · Codabench | [www.codabench.org/api/competitions/17739/](https://www.codabench.org/api/competitions/17739/) | [capture 2026-10-14](https://web.archive.org/web/20261014062153/https://www.codabench.org/api/competitions/17739/) |
+| S5 | `src-github-fusion-equilibrium-challenge-starter-readme` | repository · GitHub | [raw.githubusercontent.com/Sophelio/fusion-equilibrium-challenge-start...](https://raw.githubusercontent.com/Sophelio/fusion-equilibrium-challenge-starter/main/README.md) | [capture 2026-10-14](https://web.archive.org/web/20261014063349/https://raw.githubusercontent.com/Sophelio/fusion-equilibrium-challenge-starter/main/README.md) |
+| S6 | `src-fusion-equilibrium-challenge-data` | documentation · Sophelio | [fusion-equilibrium-challenge.sophelio.io/data/](https://fusion-equilibrium-challenge.sophelio.io/data/) | [capture 2026-10-14](https://web.archive.org/web/20261014062550/https://fusion-equilibrium-challenge.sophelio.io/data/) |
+| S7 | `src-sophelio-site-2026-12-02` | documentation · Sophelio | [sophelio.io/](https://sophelio.io/) | [capture 2026-12-02](https://web.archive.org/web/20261202180635/https://sophelio.io/) |
+| S8 | `src-codabench-fusion-equilibrium-challenge-17739-2026-11` | leaderboard-page · Codabench | [www.codabench.org/api/competitions/17739/](https://www.codabench.org/api/competitions/17739/) | [capture 2026-11-17](https://web.archive.org/web/20261117212147/https://www.codabench.org/api/competitions/17739/) |
+| S9 | `src-fusion-equilibrium-challenge-site-2026-11` | documentation · Sophelio | [fusion-equilibrium-challenge.sophelio.io/](https://fusion-equilibrium-challenge.sophelio.io/) | [capture 2026-11-17](https://web.archive.org/web/20261117212213/https://fusion-equilibrium-challenge.sophelio.io/) |
+| S10 | `src-fusion-equilibrium-challenge-results-2026-12-02` | leaderboard-page · Sophelio | [fusion-equilibrium-challenge.sophelio.io/results/](https://fusion-equilibrium-challenge.sophelio.io/results/) | none (withheld) |
+| S11 | `src-arxiv-2609-01750` | preprint · arXiv | [arxiv.org/abs/2609.01750](https://arxiv.org/abs/2609.01750) | none (not-required) |
+| S12 | `src-sophelio-site` | documentation · Sophelio | [sophelio.io/](https://sophelio.io/) | [capture 2026-10-14](https://web.archive.org/web/20261014064224/https://sophelio.io/) |
 
 **Evidence** (39 quoted fields), by checklist area:
 
@@ -1696,52 +1699,52 @@ Considered and rejected:
 
 - `learned_entrant_evidence` = system MLP on PCA targets (the organisers' Baseline 3) · [S1][fusion-equilibrium-challenge-s1]
   > A 3-layer fully-connected network (128 units, ReLU, dropout 0.1, Adam
-- `reproducible_by_third_party` = false · [S5][fusion-equilibrium-challenge-s5]
+- `reproducible_by_third_party` = false · [S4][fusion-equilibrium-challenge-s4]
   - why: The official scores need targets that only the organisers hold. Anyone can score held-out training shots locally with the scorer's own functionals, which is a proxy, not the score.
   > Private-fold EFIT reconstructions are never released; leakage or memorization is disqualifying.
-- `task` = exists true; input one shot's coil currents (shaping, ohmic and toroidal-field), plasma current, and core and edge Thomson-scattering electron temperature and density profiles, each on its own time base, with the machine's coil and Thomson-chord geometry, the shot's EFIT timestamps and the coordinates of the 65x65 flux grid; output At every EFIT timestamp, the 65x65 poloidal flux map psi(R,Z) and the scalars q95 and betaN, one .npz file per machine; nothing else is submitted.; scoring S\_model per machine = 0.55 R2(psi) + 0.15 R2(q95, betaN) + 0.10 (1 - D\_LCFS) + 0.20 Consistency, the R2 terms pooled over grid points, timesteps and shots and clipped at 0, D\_LCFS clipped at 1, and the flux's global sign normalised once per machine. Challenge 1 ranks S\_model on DIII-D; Challenge 2 ranks G\_ratio = S\_model(MAST) / S\_model(DIII-D) among entries with a DIII-D S\_model of at least 0.85.; tests_hidden_from_system true · [S5][fusion-equilibrium-challenge-s5]
+- `task` = exists true; input one shot's coil currents (shaping, ohmic and toroidal-field), plasma current, and core and edge Thomson-scattering electron temperature and density profiles, each on its own time base, with the machine's coil and Thomson-chord geometry, the shot's EFIT timestamps and the coordinates of the 65x65 flux grid; output At every EFIT timestamp, the 65x65 poloidal flux map psi(R,Z) and the scalars q95 and betaN, one .npz file per machine; nothing else is submitted.; scoring S\_model per machine = 0.55 R2(psi) + 0.15 R2(q95, betaN) + 0.10 (1 - D\_LCFS) + 0.20 Consistency, the R2 terms pooled over grid points, timesteps and shots and clipped at 0, D\_LCFS clipped at 1, and the flux's global sign normalised once per machine. Challenge 1 ranks S\_model on DIII-D; Challenge 2 ranks G\_ratio = S\_model(MAST) / S\_model(DIII-D) among entries with a DIII-D S\_model of at least 0.85.; tests_hidden_from_system true · [S4][fusion-equilibrium-challenge-s4]
   > That is the whole contract — the flux map plus the only two scalars a flux map cannot contain.
-- `execution.compute_tier` = trivial-cpu · [S5][fusion-equilibrium-challenge-s5]
+- `execution.compute_tier` = trivial-cpu · [S4][fusion-equilibrium-challenge-s4]
   - why: Scoring is CPU-only, and every reference baseline trains in under two hours on one commodity GPU or CPU. Training is the entrant's cost; final-phase reproduction packages must rebuild within 24 GPU-hours on one 80 GB A100-class GPU.
   > Scoring runs automatically on submission (CPU-only).
-- `execution.reproducibility_tier` = not-independently-reproducible · [S5][fusion-equilibrium-challenge-s5]
+- `execution.reproducibility_tier` = not-independently-reproducible · [S4][fusion-equilibrium-challenge-s4]
   - why: Every official score needs the withheld targets, which only the organisers hold, so nobody else can produce one. The starter kit scores held-out training shots with the same functionals as a proxy.
   > Private-fold EFIT reconstructions are never released; leakage or memorization is disqualifying.
-- `execution.harness` = fusion\_scoring/ and local\_score.py in the starter kit (the Codabench scorer's own functionals); the scorer runs on Codabench as ghcr.io/sophelio/fusion-eq-scorer · [S6][fusion-equilibrium-challenge-s6]
+- `execution.harness` = fusion\_scoring/ and local\_score.py in the starter kit (the Codabench scorer's own functionals); the scorer runs on Codabench as ghcr.io/sophelio/fusion-eq-scorer · [S5][fusion-equilibrium-challenge-s5]
   > the functionals are the same code Codabench runs, not a reimplementation
 
 #### fusion-equilibrium-challenge · Data and licence
 
-- `data.access` = train-open-test-held-out · [S5][fusion-equilibrium-challenge-s5]
+- `data.access` = train-open-test-held-out · [S4][fusion-equilibrium-challenge-s4]
   - why: The test folds' inputs are released and their EFIT targets are not, so entrants run their models and upload predictions for scoring.
   > The \*\*Final\*\* phase swaps in two private folds of comparable size, blind until it closes.
-- `data.refresh` = versioned-releases · [S6][fusion-equilibrium-challenge-s6]
+- `data.refresh` = versioned-releases · [S5][fusion-equilibrium-challenge-s5]
   - why: Every change is pinned to the labelled data version or a dated maintainer announcement.
   > There will be no v1.1.1 release: v1.1.0 plus these fixes is the final data for the competition
 - `data.data_provenance` = real-world-instrument, simulation-generated · [S1][fusion-equilibrium-challenge-s1]
   > The dataset is assembled from the DIII-D National Fusion Facility (General Atomics)
-- `data.contamination_risk` = medium · [S5][fusion-equilibrium-challenge-s5]
+- `data.contamination_risk` = medium · [S4][fusion-equilibrium-challenge-s4]
   > The withheld MAST targets are drawn from that archive, so using it is training on the test set.
 - `data.ceiling_anchor_type` = theoretical-maximum · [S2][fusion-equilibrium-challenge-s2]
   - why: S\_model is bounded in \[0, 1\] and EFIT's reconstruction is the ground truth itself, so reaching the bound means matching the incumbent's labels. The scorer's check that a perfect prediction scores exactly 1 is a self-test of the harness, not evidence that 1 is reachable from the inputs. The development board's best DIII-D S\_model is 0.997.
   > It blends flux-map accuracy, the two predicted scalars, boundary alignment, and the consistency of the seven ψ-derived scalars into one number in \[0, 1\].
-- `data.dataset_licence` = CC-BY-4.0 · [S7][fusion-equilibrium-challenge-s7]
+- `data.dataset_licence` = CC-BY-4.0 · [S6][fusion-equilibrium-challenge-s6]
   > Dataset released under CC BY 4.0 for open research.
-- `data.size` = count 9121; unit shots (7,915 DIII-D, 1,206 MAST); subset the released training and public test folds, v1.1.0 · [S7][fusion-equilibrium-challenge-s7]
+- `data.size` = count 9121; unit shots (7,915 DIII-D, 1,206 MAST); subset the released training and public test folds, v1.1.0 · [S6][fusion-equilibrium-challenge-s6]
   > 9,121 shots, 98 GB total
-- `data.size` = count 7041; unit DIII-D training shots, with targets; subset diii\_d\_train · [S7][fusion-equilibrium-challenge-s7]
+- `data.size` = count 7041; unit DIII-D training shots, with targets; subset diii\_d\_train · [S6][fusion-equilibrium-challenge-s6]
   > The challenge releases 7,915 DIII-D shots (7,041 train + 874 public test) and 1,206 MAST shots (zero-shot transfer set)
-- `data.size` = count 262434; unit scored frames (flux maps) in a complete public-test submission, 193,359 DIII-D and 69,075 MAST; subset development phase, public test folds · [S5][fusion-equilibrium-challenge-s5]
+- `data.size` = count 262434; unit scored frames (flux maps) in a complete public-test submission, 193,359 DIII-D and 69,075 MAST; subset development phase, public test folds · [S4][fusion-equilibrium-challenge-s4]
   > 262,434 in all
 - `data.size` = count 8794; unit DIII-D shots, with 2,414 MAST shots, across all folds; subset the whole corpus, private folds included · [S1][fusion-equilibrium-challenge-s1]
   > The release contains 8,794 DIII-D shots and 2,414 MAST shots
-- `execution.code_licence` = MIT · [S6][fusion-equilibrium-challenge-s6]
+- `execution.code_licence` = MIT · [S5][fusion-equilibrium-challenge-s5]
   > Starter-kit code is MIT-licensed
 - `subsets` = id fusion-equilibrium-challenge#challenge-1-diii-d; label Challenge 1, intra-machine reconstruction on DIII-D; scored_separately true · [S1][fusion-equilibrium-challenge-s1]
   > Two complementary awards reward intra-machine reconstruction fidelity (Smodel) on DIII-D
 - `subsets` = id fusion-equilibrium-challenge#challenge-2-diii-d-to-mast; label Challenge 2, zero-shot transfer from DIII-D to MAST; scored_separately true · [S2][fusion-equilibrium-challenge-s2]
   > Take that model to a completely different machine it has never seen — with zero training data.
-- `subsets` = id fusion-equilibrium-challenge#challenge-2-diii-d-to-mast; label Challenge 2, zero-shot transfer from DIII-D to MAST; scored_separately true · [S5][fusion-equilibrium-challenge-s5]
+- `subsets` = id fusion-equilibrium-challenge#challenge-2-diii-d-to-mast; label Challenge 2, zero-shot transfer from DIII-D to MAST; scored_separately true · [S4][fusion-equilibrium-challenge-s4]
   > with a DIII-D composite \`S ≥ 0.85\` (raised 2026-08-18 from
 
 #### fusion-equilibrium-challenge · Governance and independence
@@ -1749,40 +1752,41 @@ Considered and rejected:
 - `governance.maintainer` = Sophelio, with General Atomics (DIII-D) and the University of Texas at Austin · [S2][fusion-equilibrium-challenge-s2]
   - why: The site presents the challenge as Sophelio's, and the dataset, the starter kit and the Codabench competition sit in Sophelio's accounts. The paper's authors are at Sophelio, General Atomics and UT Austin.
   > A Sophelio initiative for NeurIPS 2026 Competition Track.
-- `governance.maintainer_type` = industry-lab · [S8][fusion-equilibrium-challenge-s8]
-  - why: The holder of the dataset, the starter kit and the competition is a company.
-  > Sophelio, an award-winning applied AI and machine-learning company
+- `governance.maintainer_type` = industry-lab · [S7][fusion-equilibrium-challenge-s7]
+  - why: The holder of the dataset, the starter kit and the competition is Sophelio LLC, a for-profit company selling AI and machine-learning solutions, which is industry-lab's inclusion test (read 2026-12-02).
+  > ©2021 – 2025 Sophelio LLC \| All Rights Reserved
 - `governance.submission_process` = held-out-server, maintainer-verified · [S1][fusion-equilibrium-challenge-s1]
   > so that organizers can independently rebuild and re-score the entry
-- `governance.independence_flags` = flag single-evaluator-private-test-set · [S5][fusion-equilibrium-challenge-s5]
+- `governance.independence_flags` = flag single-evaluator-private-test-set · [S4][fusion-equilibrium-challenge-s4]
   > Private-fold EFIT reconstructions are never released; leakage or memorization is disqualifying.
 - `governance.funding` · [S1][fusion-equilibrium-challenge-s1]
   > Organizer time, cluster compute, and storage are covered by existing institutional grants at the participating laboratories; no external sponsor is required to run the challenge.
-- `governance.participation` · [S5][fusion-equilibrium-challenge-s5]
-  > "participants\_count":233,"submissions\_count":2271
+- `governance.participation` · [S8][fusion-equilibrium-challenge-s8]
+  > "participants\_count":262,"submissions\_count":3032
 
 #### fusion-equilibrium-challenge · Lifecycle and activity
 
 - `lifecycle` = active · [S3][fusion-equilibrium-challenge-s3]
-  - why: The competition's final results were published on 2026-11-14 and its NeurIPS session follows in December 2026; Codabench's record counts 262 participants and 3,032 submissions.
-  > "participants\_count":262,"submissions\_count":3032
-- `activity` = closed · [S4][fusion-equilibrium-challenge-s4]
-  - why: The blind Final closed on 2026-10-28, two days late after a Codabench outage, and the final results were published on 2026-11-14. No Codabench phase is open and no further round is announced (read 2026-11-17).
-  > The competition has closed; final standings are published
-- `history` = date 2026-10-28; event channel-closed; field governance.submission\_process · [S4][fusion-equilibrium-challenge-s4]
+  - why: Results are still being produced. The final results were published on 2026-11-14, and the timeline still lists the NeurIPS session with results (December 2026) and a lessons-learned paper with selected winners (Q1 2027) as to come (read 2026-12-02), which active's inclusion test covers. mature, whose definition covers a competition its maintainer has ended with a settled record, is the other reading, since the results page calls the results final (see review\_checks).
+  > Dec 2026 NeurIPS competition session & results
+- `activity` = closed · [S3][fusion-equilibrium-challenge-s3]
+  - why: The blind Final closed on 2026-10-28, two days late after a Codabench outage, and the final results were published on 2026-11-14. No Codabench phase is open, and the timeline's remaining steps are the NeurIPS session and a paper, not a further round (read 2026-12-02). closed's inclusion test decides (a submission route existed and none is open now); results-pending's exclusion test rules that term out once the results are published and no further round is expected.
+  > Nov 14, 2026 Complete Final results published after reproduction and rules review of the leading entries
+- `history` = date 2026-10-28; event channel-closed; field governance.submission\_process · [S9][fusion-equilibrium-challenge-s9]
   > Phase 2 (final) closes — extended from Oct 26 after the Codabench outage
 
 **Open review checks** (9):
 
 1. (field `evaluation_method`) composite rests on S\_model blending different metrics. Every constituent is an error against EFIT's reference and is counted under statistical-fit, so a strict reading of composite's exclusion ("every constituent shares one method") would drop it; reading D\_LCFS as domain-metric would keep it, but that metric is the challenge's own.
-2. (field `data.contamination_risk`) contamination\_risk is medium. The maintainers say the withheld MAST targets come from the public FAIR-MAST archive and bar that route by rule, checked by rebuilding the top five entries. A reviewer who reads that statement as an evidenced route into a scored split would make it high, with this Source as contamination\_evidence. · [S5][fusion-equilibrium-challenge-s5]
+2. (field `data.contamination_risk`) contamination\_risk is medium. The maintainers say the withheld MAST targets come from the public FAIR-MAST archive and bar that route by rule, checked by rebuilding the top five entries. A reviewer who reads that statement as an evidenced route into a scored split would make it high, with this Source as contamination\_evidence. · [S4][fusion-equilibrium-challenge-s4]
    > The withheld MAST targets are drawn from that archive, so using it is training on the test set.
-3. (field `data.size`) Shot counts differ by source. The abstract has 9,113 DIII-D and 2,416 MAST (the README's 9,113 "source shots", before the diverted-plasma filter); the paper body 8,794 and 2,414 (all folds); the site 7,915 and 1,206 (the released folds); the 2026-10-09 announcement 879 and 1,205 private shots, which give 2,411 MAST, not 2,414. · [S6][fusion-equilibrium-challenge-s6]
+3. (field `data.size`) Shot counts differ by source. The abstract has 9,113 DIII-D and 2,416 MAST (the README's 9,113 "source shots", before the diverted-plasma filter); the paper body 8,794 and 2,414 (all folds); the site 7,915 and 1,206 (the released folds); the 2026-10-09 announcement 879 and 1,205 private shots, which give 2,411 MAST, not 2,414. · [S5][fusion-equilibrium-challenge-s5]
    > validated to make the correct, unambiguous call on all 9,113 DIII-D source shots
 4. (field `execution.reproducibility_tier`) The paper says the private fold's ground truth stays confidential until the end of Phase 2; Codabench's rules and terms say it is never released. If the targets are released after the final phase, reproducibility\_tier and the private-test-set blocker change for later use. · [S1][fusion-equilibrium-challenge-s1]
    > remain confidential until the end of Phase 2
-5. (field `activity`) activity reads closed: a one-off competition whose final results are published. Re-read after the December 2026 NeurIPS session; lifecycle may read mature then.
-6. (field `execution.harness_availability`) official-harness rests on the starter kit's fusion\_scoring/ being the scorer's own modules, run locally on held-out training shots. The README also says the scorer itself is not in the kit, which could read as reference-implementation-only. · [S6][fusion-equilibrium-challenge-s6]
+5. (field `lifecycle`) lifecycle reads active and activity closed (read 2026-12-02). The final results were published on 2026-11-14 and the results page calls them final, but the NeurIPS session (December 2026) and a lessons-learned paper with selected winners (Q1 2027) are still to come. mature is the other reading now, since its definition covers a competition its maintainer has ended with a settled record. Re-read after the December 2026 NeurIPS session; lifecycle may read mature then. · [S10][fusion-equilibrium-challenge-s10]
+   > These results are final.
+6. (field `execution.harness_availability`) official-harness rests on the starter kit's fusion\_scoring/ being the scorer's own modules, run locally on held-out training shots. The README also says the scorer itself is not in the kit, which could read as reference-implementation-only. · [S5][fusion-equilibrium-challenge-s5]
    > The scorer runs on Codabench against held-out ground truth; it is not part of this starter kit.
 7. (field `governance.independence_flags`) No source names who funds the two $500 awards, so prize-sponsored-by-industry is unset. Sophelio is a company and runs the challenge, and the paper says no external sponsor is needed. · [S1][fusion-equilibrium-challenge-s1]
    > no external sponsor is required to run the challenge.
@@ -1802,13 +1806,16 @@ Considered and rejected:
 
 [fusion-equilibrium-challenge-s1]: https://arxiv.org/pdf/2609.01750v1
 [fusion-equilibrium-challenge-s2]: https://fusion-equilibrium-challenge.sophelio.io/
-[fusion-equilibrium-challenge-s3]: https://www.codabench.org/api/competitions/17739/
-[fusion-equilibrium-challenge-s4]: https://fusion-equilibrium-challenge.sophelio.io/
-[fusion-equilibrium-challenge-s5]: https://www.codabench.org/api/competitions/17739/
-[fusion-equilibrium-challenge-s6]: https://raw.githubusercontent.com/Sophelio/fusion-equilibrium-challenge-starter/main/README.md
-[fusion-equilibrium-challenge-s7]: https://fusion-equilibrium-challenge.sophelio.io/data/
-[fusion-equilibrium-challenge-s8]: https://sophelio.io/
-[fusion-equilibrium-challenge-s9]: https://arxiv.org/abs/2609.01750
+[fusion-equilibrium-challenge-s3]: https://fusion-equilibrium-challenge.sophelio.io/timeline-prizes/
+[fusion-equilibrium-challenge-s4]: https://www.codabench.org/api/competitions/17739/
+[fusion-equilibrium-challenge-s5]: https://raw.githubusercontent.com/Sophelio/fusion-equilibrium-challenge-starter/main/README.md
+[fusion-equilibrium-challenge-s6]: https://fusion-equilibrium-challenge.sophelio.io/data/
+[fusion-equilibrium-challenge-s7]: https://sophelio.io/
+[fusion-equilibrium-challenge-s8]: https://www.codabench.org/api/competitions/17739/
+[fusion-equilibrium-challenge-s9]: https://fusion-equilibrium-challenge.sophelio.io/
+[fusion-equilibrium-challenge-s10]: https://fusion-equilibrium-challenge.sophelio.io/results/
+[fusion-equilibrium-challenge-s11]: https://arxiv.org/abs/2609.01750
+[fusion-equilibrium-challenge-s12]: https://sophelio.io/
 
 ### 2.10 CritPt (critpt)
 
