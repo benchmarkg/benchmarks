@@ -479,7 +479,7 @@ Considered and rejected:
 - `governance.submission_process` = held-out-server, maintainer-run · [S1][blizzard-challenge-s1]
   > Participants were asked to synthesise and submit all the material in the test set
 - `governance.independence_flags` = flag maintainer-competes-on-own-benchmark · [S9][blizzard-challenge-s9]
-  > \[withheld: it may name a person; see the entry file\]
+  > The GIPSA-Lab Text-To-Speech System for the Blizzard Challenge 2023
 - `governance.independence_flags` = flag grader-from-evaluated-party · [S3][blizzard-challenge-s3]
   > Yet, the listening test completion rate by Blizzard participants is low
 
