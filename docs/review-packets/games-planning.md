@@ -55,7 +55,7 @@ Not in this packet (2): `gtbench`, `nle`. `python scripts/review_packet.py --fam
 | 2.3 | [Atari 100k](#23-atari-100k-atari-100k) | `video-games` | 24 | 8 |
 | 2.4 | [VideoGameBench](#24-videogamebench-videogamebench) | `video-games` | 45 | 11 |
 | 2.5 | [StarCraft Multi-Agent Challenge](#25-starcraft-multi-agent-challenge-smac) | `real-time-strategy` | 41 | 10 |
-| 2.6 | [Craftax](#26-craftax-craftax) | `open-ended-environments` | 36 | 7 |
+| 2.6 | [Craftax](#26-craftax-craftax) | `open-ended-environments` | 37 | 8 |
 | 2.7 | [Procgen Benchmark](#27-procgen-benchmark-procgen) | `procedural-generalization` | 54 | 10 |
 | 2.8 | [Melting Pot](#28-melting-pot-melting-pot) | `multi-agent-social` | 37 | 6 |
 | 2.9 | [BALROG](#29-balrog-balrog) | `multi-game-suites` | 56 | 10 |
@@ -915,7 +915,7 @@ Considered and rejected:
 
 ### 2.6 Craftax (craftax)
 
-`data/benchmarks/games-planning/craftax.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-10-14
+`data/benchmarks/games-planning/craftax.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-02
 
 *Open-ended RL in JAX: an extended Crafter, scored by achievements unlocked within a fixed budget of environment steps.*
 
@@ -944,14 +944,16 @@ An open-ended reinforcement-learning environment written in JAX. Craftax-Classic
 | --- | --- | --- | --- | --- |
 | S1 | `src-arxiv-2402-16801-v2` | preprint · arXiv | [arxiv.org/pdf/2402.16801v2](https://arxiv.org/pdf/2402.16801v2) | none (not-required) |
 | S2 | `src-arxiv-2402-16801` | preprint · arXiv | [arxiv.org/abs/2402.16801](https://arxiv.org/abs/2402.16801) | none (not-required) |
-| S3 | `src-github-craftax-readme` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/Craftax/main/README.md (not linked: a personal account) | capture 2026-10-14 (not linked: the page is under a personal account) |
+| S3 | `src-github-craftax-readme-2026-12-02` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/Craftax/main/README.md (not linked: a personal account) | none (withheld) |
 | S4 | `src-arxiv-2606-00151-v2` | preprint · arXiv | [arxiv.org/pdf/2606.00151v2](https://arxiv.org/pdf/2606.00151v2) | none (not-required) |
-| S5 | `src-github-craftax-releases` | repository · GitHub | api.github.com/repos/\[personal account\]/Craftax/releases (not linked: a personal account) | capture 2026-10-14 (not linked: the page is under a personal account) |
-| S6 | `src-github-craftax-release-v1-6-1` | repository · GitHub | api.github.com/repos/\[personal account\]/Craftax/releases/tags/v1.6.1 (not linked: a personal account) | capture 2026-11-17 (not linked: the page is under a personal account) |
-| S7 | `src-github-craftax-release-v1-7-0` | repository · GitHub | api.github.com/repos/\[personal account\]/Craftax/releases/tags/v1.7.0 (not linked: a personal account) | capture 2026-11-17 (not linked: the page is under a personal account) |
-| S8 | `src-github-craftax-readme-v1-7-0` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/Craftax/d8499d3da008f21c8b67404aae72551c9b1d636a/README.md (not linked: a personal account) | capture 2026-11-17 (not linked: the page is under a personal account) |
+| S5 | `src-github-craftax-readme` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/Craftax/main/README.md (not linked: a personal account) | capture 2026-10-14 (not linked: the page is under a personal account) |
+| S6 | `src-arxiv-2609-34214` | preprint · arXiv | [arxiv.org/abs/2609.34214](https://arxiv.org/abs/2609.34214) | none (not-required) |
+| S7 | `src-github-craftax-releases` | repository · GitHub | api.github.com/repos/\[personal account\]/Craftax/releases (not linked: a personal account) | capture 2026-10-14 (not linked: the page is under a personal account) |
+| S8 | `src-github-craftax-release-v1-6-1` | repository · GitHub | api.github.com/repos/\[personal account\]/Craftax/releases/tags/v1.6.1 (not linked: a personal account) | capture 2026-11-17 (not linked: the page is under a personal account) |
+| S9 | `src-github-craftax-release-v1-7-0` | repository · GitHub | api.github.com/repos/\[personal account\]/Craftax/releases/tags/v1.7.0 (not linked: a personal account) | capture 2026-11-17 (not linked: the page is under a personal account) |
+| S10 | `src-github-craftax-readme-v1-7-0` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/Craftax/d8499d3da008f21c8b67404aae72551c9b1d636a/README.md (not linked: a personal account) | capture 2026-11-17 (not linked: the page is under a personal account) |
 
-**Evidence** (36 quoted fields), by checklist area:
+**Evidence** (37 quoted fields), by checklist area:
 
 #### craftax · Identity and id
 
@@ -959,7 +961,7 @@ An open-ended reinforcement-learning environment written in JAX. Craftax-Classic
   > we present the main Craftax benchmark, a significant extension of the Crafter mechanics with elements inspired from NetHack
 - `released` = 2024-02-26 · [S2][craftax-s2]
   > Submitted on 26 Feb 2024
-- `lineage` = role fork · S3
+- `lineage` = role fork · S5
   > Craftax reimplements and significantly extends the game mechanics of Crafter, taking inspiration from roguelike games such as NetHack
 
 #### craftax · Domain and capabilities
@@ -986,7 +988,7 @@ An open-ended reinforcement-learning environment written in JAX. Craftax-Classic
   - why: Every number is reward from episodes run in the Craftax environment, reported as a fraction of the maximum reward that completing every achievement gives, so the score is bounded.
   > We report reward as a percentage of the maximum achievable reward (obtained by completing every achievement) of 226
 - `designed_for_subjects` = rl-policy · S3
-  - why: The environment is built for reinforcement-learning policies trained under its budgets, and every result read, the paper's baselines, the scoreboard and RePPO, is a policy trained on it. The taxonomy's rl-policy example calls Craftax a near miss because prompted language agents are evaluated on it; no source read here shows one (see review\_checks).
+  - why: The environment is built for reinforcement-learning policies trained under its budgets, and the paper's baselines, every scoreboard row and RePPO's runs are policies trained on it. The README now also renders observations as text for language agents, a use beside the two budgets and the scoreboard; the taxonomy's rl-policy example calls Craftax a near miss on that account, the subject depending on the claim (see review\_checks).
   > Craftax is an RL environment written entirely in JAX
 
 Considered and rejected:
@@ -1006,17 +1008,17 @@ Considered and rejected:
 
 #### craftax · Task and evaluation
 
-- `learned_entrant_evidence` = system PPO-GTrXL (TransformerXL PPO) · S3
+- `learned_entrant_evidence` = system PPO-GTrXL (TransformerXL PPO) · S5
   > PPO-GTrXL \| 18.3
-- `reproducible_by_third_party` = true · S3
+- `reproducible_by_third_party` = true · S5
   - why: The environment is open source and installs from PyPI, and the baselines' training code is public; any policy can be trained and scored on fresh worlds.
   > pip install craftax
 - `task` = exists true; input the symbolic observation at each step: a one-hot encoding of the blocks and creatures in view, with inventory, health, hunger and attributes (8,268 values in Craftax, 1,345 in Craftax-Classic); pixel observations exist but the benchmarks do not use them; output One of 43 discrete actions per step (17 in Craftax-Classic), until the player dies or the episode ends.; scoring Reward for the first completion of each achievement in an episode, worth 1, 3, 5 or 8 by category, minus 0.1 per point of damage and plus 0.1 per point recovered; reported as a percentage of the maximum, 226, after training within the benchmark's budget (1B or 1M interactions), averaged over seeds. · [S1][craftax-s1]
   > We also penalise the agent by 0.1 for every point of damage taken and reward it by 0.1 for every point recovered
-- `execution.reproducibility_tier` = automatable-with-simulator · S3
+- `execution.reproducibility_tier` = automatable-with-simulator · S5
   - why: Runs are automatic, but only inside the Craftax environment at a given package version, which compiles with JAX and runs fastest on a GPU.
   > Craftax is an RL environment written entirely in JAX
-- `execution.harness` = craftax (the gymnax environments, e.g. Craftax-Symbolic-v1, whose reward is the score), with the Craftax\_Baselines training scripts · S3
+- `execution.harness` = craftax (the gymnax environments, e.g. Craftax-Symbolic-v1, whose reward is the score), with the Craftax\_Baselines training scripts · S5
   > make\_craftax\_env\_from\_name("Craftax-Symbolic-v1", auto\_reset=True)
 
 #### craftax · Data and licence
@@ -1026,7 +1028,7 @@ Considered and rejected:
 - `data.access` = generated-on-demand · [S1][craftax-s1]
   - why: There is no stored set of levels. Each reset generates a new world of nine floors from a random key, so the scored episodes are produced afresh in every run.
   > resetting in Craftax is significantly more expensive as it involves generating 9 floors with multiple passes of Perlin Noise and room generation
-- `data.refresh` = versioned-releases · S3
+- `data.refresh` = versioned-releases · S5
   - why: The environment changes in labelled package releases, and fixes that change rewards or dynamics are tied to a version in the README's errata (v1.5.0, v1.6.0), so a claim can name the version it ran on.
   > Prior to version 1.6.0 there were two minor bugs for reward on death in Craftax-Classic.
 - `data.data_provenance` = synthetic-procedural · [S1][craftax-s1]
@@ -1040,6 +1042,8 @@ Considered and rejected:
   > There are 22 achievements in Craftax-Classic and 65 in Craftax
 - `subsets` = id craftax#craftax-1b; label Craftax-1B; scored_separately true · [S1][craftax-s1]
   > we propose the Craftax-1B Challenge, where a budget of 1 billion environment interactions is permitted on the Craftax-Symbolic environment
+- `subsets` = id craftax#craftax-1b; label Craftax-1B; scored_separately true · S3
+  > PPO-LSTM \| 19.5
 - `subsets` = id craftax#craftax-1m; label Craftax-1M; scored_separately true · [S1][craftax-s1]
   > we propose the Craftax-1M Challenge, where a budget of 1 million environment interactions is permitted
 - `subsets` = id craftax#craftax-classic; label Craftax-Classic; scored_separately true · [S1][craftax-s1]
@@ -1049,34 +1053,37 @@ Considered and rejected:
 
 #### craftax · Governance and independence
 
-- `governance.maintainer` = An individual researcher (the paper's first author and the repository's owner) · S3
+- `governance.maintainer` = An individual researcher (the paper's first author and the repository's owner) · S5
   - why: The repository and the baselines repository sit in the first author's personal GitHub account (a User account, GitHub API), and the LICENSE file's copyright is his. The paper's authors were at the University of Oxford and UCL; that line of the PDF sits beside the correspondence address and is not quoted.
   > \[withheld: it may name a person; see the entry file\]
-- `governance.submission_process` = self-reported, maintainer-run · S3
+- `governance.submission_process` = self-reported, maintainer-run · S5
   > Note that all scores from outside the original Craftax paper are reported and have not been verified.
-- `governance.independence_flags` = flag maintainer-competes-on-own-benchmark · S3
+- `governance.independence_flags` = flag maintainer-competes-on-own-benchmark · S5
   > \[withheld: it may name a person; see the entry file\]
 
 #### craftax · Lifecycle and activity
 
 - `lifecycle` = active · [S4][craftax-s4]
-  - why: Results are still produced on it, among them an ICML 2026 paper that runs the Craftax-1B protocol (revised September 2026), and the scoreboard holds entries citing 2025 papers (Simulus, Efficient MBRL). The package's latest release, v1.6.1, is dated 2026-06-20 and the repository was last pushed that day (GitHub API), which is maintenance evidence, not lifecycle.
+  - why: Results are still produced on it, among them an ICML 2026 paper that runs the Craftax-1B protocol (revised September 2026), and the scoreboard holds entries citing 2025 papers (Simulus, Efficient MBRL). The package's latest release, v1.7.0, was published on 2026-10-27 and the repository was last pushed that day (GitHub API, read 2026-12-02), which is maintenance evidence, not lifecycle.
   > we reported mean and standard deviation across seeds as % of the max reward (226)
-- `activity` = accepting-submissions · S3
+- `activity` = accepting-submissions · S5
   - why: The README's scoreboard, which has never run in rounds, takes new results by pull request with a reference to their source.
   > If you would like to add an algorithm please open a PR and provide a reference to the source of the results.
 
-**Open review checks** (7):
+**Open review checks** (8):
 
 1. (field `domain`) Primary is open-ended-environments, as the family's example has it, but homographs.yaml calls Craftax a procedural-generalization entry. The paper scores on in-distribution levels with no held-out set, so procedural-generalization was rejected even as secondary; it could come back as secondary on the paper's hope of generalisation across generated worlds. · [S1][craftax-s1]
    > In this way we hope to not only facilitate generalisation across different procedurally generated worlds
 2. (field `capability`) The taxonomy's examples tag Craftax with continual-learning, compositional-generalization, creativity-novelty and self-improvement; each fails its own inclusion test on the sources read and is rejected with the reason. Either the examples or this entry should change.
-3. (field `designed_for_subjects`) rl-policy is tagged although its own example calls Craftax a near miss for prompted language agents. Every result read is a trained policy; no source read shows a language agent on Craftax, so observed\_subjects is left empty.
-4. (field `data.ceiling_anchor_type`) measured-ceiling rests on one author's perfect run in one world, in a GUI with unlimited time per move; whether that establishes 226 as reachable across worlds, or the anchor is theoretical-maximum, is a judgement. · [S1][craftax-s1]
+3. (field `designed_for_subjects`) rl-policy alone is kept as the designed-for subject, by its inclusion test for a benchmark (an environment designed for trained policies). The two proposed budgets and the scoreboard are for trained policies, and the taxonomy's craftax example makes a language agent's subject depend on the claim. Since the README of v1.7.0 (2026-10-27) the package also renders observations as glyph text for language agents; agent-scaffold beside rl-policy is the defensible alternative, on the maintainers' stated support. Re-check at the next README or release. · S3
+   > Both Craftax and Craftax-Classic also support rendering observation as text for language agents
+4. (field `observed_subjects`) observed\_subjects is left empty. GlyphBench, which the README recommends, reports language-model agents on Craftax, but its abstract does not say whether those runs prompted the models in a harness (agent-scaffold) or post-trained them on Craftax by RL (rl-policy on such a claim). Reading its full text decides it; with prompted runs, observed\_subjects would be rl-policy and agent-scaffold. · [S6][craftax-s6]
+   > glyph observations outperform native text and pixels in our Craftax experiments
+5. (field `data.ceiling_anchor_type`) measured-ceiling rests on one author's perfect run in one world, in a GUI with unlimited time per move; whether that establishes 226 as reachable across worlds, or the anchor is theoretical-maximum, is a judgement. · [S1][craftax-s1]
    > run where every achievement was completed
-5. (field `data.access`) data.access is generated-on-demand here, where nle.yaml has fully-open for the same situation (worlds generated from seeds); the family's two entries should agree.
-6. (field `governance.independence_flags`) maintainer-competes-on-own-benchmark rests on the maintainers' baseline rows on the scoreboard, as robocasa's flag does; whether baselines of standard algorithms count. The README's request for "a reference to the source of the results" was not read as publication-gated.
-7. (field `lineage`) Multi-Agent Craftax (arXiv 2511.04904) was not read; it is a separate entry or an extension recorded in lineage.
+6. (field `data.access`) data.access is generated-on-demand here, where nle.yaml has fully-open for the same situation (worlds generated from seeds); the family's two entries should agree.
+7. (field `governance.independence_flags`) maintainer-competes-on-own-benchmark rests on the maintainers' baseline rows on the scoreboard, as robocasa's flag does; whether baselines of standard algorithms count. The README's request for "a reference to the source of the results" was not read as publication-gated.
+8. (field `lineage`) Multi-Agent Craftax (arXiv 2511.04904) was not read; it is a separate entry or an extension recorded in lineage.
 
 **Reviewer checklist** for `craftax`:
 
@@ -1092,6 +1099,7 @@ Considered and rejected:
 [craftax-s1]: https://arxiv.org/pdf/2402.16801v2
 [craftax-s2]: https://arxiv.org/abs/2402.16801
 [craftax-s4]: https://arxiv.org/pdf/2606.00151v2
+[craftax-s6]: https://arxiv.org/abs/2609.34214
 
 ### 2.7 Procgen Benchmark (procgen)
 
