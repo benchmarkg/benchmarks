@@ -419,7 +419,7 @@ Considered and rejected:
 - `execution.reproducibility_tier` = requires-human-raters · [S1][blizzard-challenge-s1]
   - why: Every measure needs recruited listeners; 2025 had no automatic measure at all.
   > As a low-resource variety without automatic metrics or pretrained models, Bildts required evaluation by human listeners exclusively
-- `execution.harness` = The 2025 listening-test recipes and analysis scripts (github.com/seblemaguer/bc2025\_evaluation\_recipes, on the replikant toolkit); they run a listening test, but the official score is the listeners' judgement. · [S1][blizzard-challenge-s1]
+- `execution.harness` = \[withheld: it may name a person; see the entry file\] · [S1][blizzard-challenge-s1]
   > as well as the scripts for analysing the results, are available online
 - `execution.submission_channel` · [S4][blizzard-challenge-s4]
   > April 12, 2027 Deadline for participants to submit their systems
