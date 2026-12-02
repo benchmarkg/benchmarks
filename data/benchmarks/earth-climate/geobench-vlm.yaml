@@ -313,12 +313,25 @@ execution:
     source: src-hf-geobench-vlm-card
     quote: Each folder has its own `qa.json` file that provides questions associated images and
       answers.
-  harness_availability: reference-implementation-only
+  harness_availability: official-harness
   harness_availability_note: The repository's eval_geobenchvlm scripts (released June 2025) run five
     open baselines (LLaVA-1.5, LLaVA-1.6, LLaVA-OneVision, Qwen2-VL, InternVL2) over each prompt and
-    save their raw answers as JSON. They contain no code that turns answers into accuracy, and none
-    for the referring, segmentation or captioning tasks (read at main, 2026-10-14).
-  harness: eval_geobenchvlm (inference scripts for five open baselines)
+    save their raw answers as JSON. A commit of 2026-11-14 added score_single.py, which takes the
+    first letter of each answer as the chosen option, combines a question's five prompts by majority
+    vote (ties broken by a seed) and reports each task's accuracy and their mean. No code scores the
+    temporal tasks, and none the referring, segmentation or captioning tasks, and no source read
+    says how the paper reduced the five prompts for its own figures (read at commit 10b6fdd490,
+    main's head, 2026-12-02).
+  harness_availability_basis:
+    reason: Since 2026-11-14 the maintainers' repository holds score_single.py, which eval.md gives
+      as the scoring step and which turns a model's answers on the Single split into each task's
+      accuracy and their mean, the paper's headline measure. The official-harness inclusion test
+      (runnable code the maintainer publishes that produces the official score) decided it; the
+      scorer covers the Single split only (see review_checks).
+    source: src-github-geo-bench-vlm-score-single-2026-12-02
+    quote: Score GEOBench-VLM Single predictions.
+  harness: eval_geobenchvlm (inference scripts for five open baselines, and score_single.py for the
+    Single split's multiple-choice tasks)
   code_licence: Apache-2.0
   code_licence_note: GitHub's licence metadata for The-AI-Alliance/GEO-Bench-VLM, read 2026-10-14;
     not a quoted Source.
@@ -362,6 +375,7 @@ curation:
     - src-arxiv-2411-19325-v2
     - src-arxiv-2411-19325
     - src-github-geo-bench-vlm-readme
+    - src-github-geo-bench-vlm-score-single-2026-12-02
     - src-geobench-vlm-site
     - src-hf-api-geobench-vlm
     - src-hf-geobench-vlm-card
@@ -391,6 +405,15 @@ curation:
       field: data.access
       source: src-hf-geobench-vlm-card
       quote: This repository does not include xBD dataset images by default.
+    - check: harness_availability official-harness rests on score_single.py (added 2026-11-14), the
+        maintainers' published scorer for the Single split's multiple-choice tasks.
+        reference-implementation-only is the alternative if the harness must reproduce the official
+        score in full, since no code scores the temporal, referring, segmentation or captioning
+        tasks and no source read says the paper's figures reduce the five prompts by the same
+        majority vote. Re-check the repository for scorers of the other tasks.
+      field: execution.harness_availability
+      source: src-github-geo-bench-vlm-score-single-2026-12-02
+      quote: seed for breaking ties in the majority vote
     - check: maintainer_type community-collective (shared AI Alliance organisation accounts) or
         academic-lab (MBZUAI, where most authors and the README's contact are).
       field: governance.maintainer_type

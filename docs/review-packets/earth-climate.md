@@ -54,7 +54,7 @@ Not in this packet (9): `buildingsbench`, `chaosbench`, `climatebench`, `digital
 | 2.4 | [GEO-Bench](#24-geo-bench-geo-bench) | `remote-sensing` | 55 | 10 |
 | 2.5 | [MapEval](#25-mapeval-mapeval) | `geospatial-reasoning` | 48 | 11 |
 | 2.6 | [WildfireSpreadTS](#26-wildfirespreadts-wildfirespreadts) | `hazard-prediction` | 37 | 10 |
-| 2.7 | [LifeCLEF](#27-lifeclef-lifeclef) | `ecology-biodiversity` | 49 | 10 |
+| 2.7 | [LifeCLEF](#27-lifeclef-lifeclef) | `ecology-biodiversity` | 49 | 11 |
 | 2.8 | [CY-Bench](#28-cy-bench-cy-bench) | `agriculture` | 37 | 7 |
 | 2.9 | [Learning to Run a Power Network (L2RPN)](#29-learning-to-run-a-power-network-l2rpn-l2rpn) | `energy-systems` | 50 | 9 |
 | 2.10 | [Smart Buildings Challenge](#210-smart-buildings-challenge-smart-buildings-challenge) | `energy-systems` | 50 | 13 |
@@ -1396,7 +1396,9 @@ A lab of CLEF, the Conference and Labs of the Evaluation Forum, that runs machin
 | S10 | `src-ceur-vol-4283-paper320` | paper · CEUR Workshop Proceedings (CEUR-WS.org), Vol-4283, CLEF 2026 Working Notes | [ceur-ws.org/Vol-4283/paper320.pdf](https://ceur-ws.org/Vol-4283/paper320.pdf) | none (withheld) |
 | S11 | `src-animalclef-2026-site` | documentation · ImageCLEF / LifeCLEF (imageclef.org) | [www.imageclef.org/AnimalCLEF2026](https://www.imageclef.org/AnimalCLEF2026) | none (withheld) |
 | S12 | `src-hal-05408591` | paper · HAL INRAE (the record of a chapter in LNCS 16089, Springer) | [hal.inrae.fr/hal-05408591v1](https://hal.inrae.fr/hal-05408591v1) | none (not-required) |
-| S13 | `src-lifeclef-2024-site` | documentation · ImageCLEF / LifeCLEF (imageclef.org) | [www.imageclef.org/LifeCLEF2024](https://www.imageclef.org/LifeCLEF2024) | none (withheld) |
+| S13 | `src-lifeclef-2027-site-2026-12-02` | documentation · ImageCLEF / LifeCLEF (imageclef.org) | [www.imageclef.org/LifeCLEF2027](https://www.imageclef.org/LifeCLEF2027) | none (withheld) |
+| S14 | `src-lifeclef-2024-site` | documentation · ImageCLEF / LifeCLEF (imageclef.org) | [www.imageclef.org/LifeCLEF2024](https://www.imageclef.org/LifeCLEF2024) | none (withheld) |
+| S15 | `src-lifeclef-site-2026-12-02` | documentation · ImageCLEF / LifeCLEF (imageclef.org) | [www.imageclef.org/LifeCLEF](https://www.imageclef.org/LifeCLEF) | [capture 2026-12-02](https://web.archive.org/web/20261202183650/https://www.imageclef.org/LifeCLEF) |
 
 **Evidence** (49 quoted fields), by checklist area:
 
@@ -1535,7 +1537,7 @@ Considered and rejected:
   - why: The lab runs yearly editions; the 2026 competitions closed on 7 May 2026 (BirdCLEF+ on 3 June), the workshop met at CLEF 2026 on 21-22 September, and the working notes were published on 2026-10-04. No round is open and none is dated.
   > published 2026-10-04
 
-**Open review checks** (10):
+**Open review checks** (11):
 
 1. (field `subsets`) The entry is the yearly lab, with the 2026 tasks as subsets. BirdCLEF+ also runs as its own Kaggle series, the overlap analysis lists it as a separate audio-speech family (birdclef-2026), and taxonomy examples cite it as \`birdclef-plus\`; it could be an entry of its own, with this one linking to it. · [S7][lifeclef-s7]
    > As in previous years, the competition was hosted on the Kaggle platform
@@ -1553,6 +1555,8 @@ Considered and rejected:
    > The challenge was hosted on Kaggle in a code competition format with hidden test data.
 9. The three CEUR-WS papers are withheld from archiving for their authors' e-mail contact lines, as the curation rule for personal data asks, although CEUR-WS already publishes them permanently under a URN; a reviewer may prefer to archive them.
 10. (field `execution.compute_tier`) compute\_tier is null because the tasks differ; BirdCLEF+ alone would be provided-allocation (Kaggle's CPU-only notebooks), and no source states what the other tasks cost an entrant.
+11. (field `activity`) activity between-rounds. The LifeCLEF 2027 page announces five challenges with the schedule "TBD" and dates only the CLEF 2027 conference (14-17 September 2027). round-scheduled would follow if that conference date is read as the round's date; re-read the 2027 page for competition dates, and switch to round-scheduled when one is announced, or to accepting-submissions when a challenge opens. · [S13][lifeclef-s13]
+   > Tentative Schedule TBD
 
 **Reviewer checklist** for `lifeclef`:
 
@@ -1577,7 +1581,9 @@ Considered and rejected:
 [lifeclef-s10]: https://ceur-ws.org/Vol-4283/paper320.pdf
 [lifeclef-s11]: https://www.imageclef.org/AnimalCLEF2026
 [lifeclef-s12]: https://hal.inrae.fr/hal-05408591v1
-[lifeclef-s13]: https://www.imageclef.org/LifeCLEF2024
+[lifeclef-s13]: https://www.imageclef.org/LifeCLEF2027
+[lifeclef-s14]: https://www.imageclef.org/LifeCLEF2024
+[lifeclef-s15]: https://www.imageclef.org/LifeCLEF
 
 ### 2.8 CY-Bench (cy-bench)
 
