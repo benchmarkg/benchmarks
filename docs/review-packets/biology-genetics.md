@@ -2,7 +2,7 @@
 
 # Review packet: Biology and genetics
 
-`biology-genetics` · 28 published entries · Core family · 18 subdomains · data as of 2026-11-30 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`biology-genetics` · 28 published entries · Core family · 18 subdomains · data as of 2026-12-02 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
@@ -22,7 +22,7 @@ How to read an entry: each evidenced field shows its value, the curator's reason
 | # | Subdomain | Definition | Entries (primary + secondary) | Page |
 | ---: | --- | --- | --- | --- |
 | 1 | `protein-structure-prediction`<br>Protein structure prediction | Predicting the three-dimensional structure of a protein from its sequence, scored against an experimentally determined structure. | 2 + 0 | has benchmarks |
-| 2 | `nucleic-acid-structure`<br>Nucleic acid structure | Predicting the folded structure of an RNA or DNA molecule, scored against an experimentally determined structure. | 1 + 3 | has benchmarks |
+| 2 | `nucleic-acid-structure`<br>Nucleic acid structure | Predicting the folded structure of an RNA or DNA molecule, scored against an experimentally determined structure. | 1 + 2 | has benchmarks |
 | 3 | `protein-function-prediction`<br>Protein function prediction | Assigning functional annotations to a protein sequence, scored against curated function terms. | 3 + 0 | has benchmarks |
 | 4 | `protein-fitness-prediction`<br>Protein fitness prediction | Predicting how a mutation changes a protein's measured activity, stability or binding affinity. | 2 + 2 | has benchmarks |
 | 5 | `protein-design`<br>Protein design | Generating novel protein sequences intended to satisfy a structural or functional specification. | 1 + 0 | has benchmarks |
