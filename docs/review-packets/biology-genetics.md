@@ -22,7 +22,7 @@ How to read an entry: each evidenced field shows its value, the curator's reason
 | # | Subdomain | Definition | Entries (primary + secondary) | Page |
 | ---: | --- | --- | --- | --- |
 | 1 | `protein-structure-prediction`<br>Protein structure prediction | Predicting the three-dimensional structure of a protein from its sequence, scored against an experimentally determined structure. | 2 + 0 | has benchmarks |
-| 2 | `nucleic-acid-structure`<br>Nucleic acid structure | Predicting the folded structure of an RNA or DNA molecule, scored against an experimentally determined structure. | 1 + 3 | has benchmarks |
+| 2 | `nucleic-acid-structure`<br>Nucleic acid structure | Predicting the folded structure of an RNA or DNA molecule, scored against an experimentally determined structure. | 1 + 2 | has benchmarks |
 | 3 | `protein-function-prediction`<br>Protein function prediction | Assigning functional annotations to a protein sequence, scored against curated function terms. | 3 + 0 | has benchmarks |
 | 4 | `protein-fitness-prediction`<br>Protein fitness prediction | Predicting how a mutation changes a protein's measured activity, stability or binding affinity. | 2 + 2 | has benchmarks |
 | 5 | `protein-design`<br>Protein design | Generating novel protein sequences intended to satisfy a structural or functional specification. | 1 + 0 | has benchmarks |
