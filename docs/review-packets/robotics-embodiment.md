@@ -1928,7 +1928,7 @@ Considered and rejected:
 
 ### 2.10 CALVIN (calvin)
 
-`data/benchmarks/robotics-embodiment/calvin.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-10 · last verified 2026-10-10
+`data/benchmarks/robotics-embodiment/calvin.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-10 · last verified 2026-12-02
 
 *Chains of five language instructions for a simulated robot arm across four environments, scored by chain length.*
 
