@@ -2,7 +2,7 @@
 
 # Review packet: Language
 
-`language` · 14 published entries · 11 subdomains · data as of 2026-11-18 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`language` · 14 published entries · 11 subdomains · data as of 2026-12-02 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
@@ -684,11 +684,11 @@ Considered and rejected:
 
 ### 2.4 MT-Bench (mt-bench)
 
-`data/benchmarks/language/mt-bench.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-10-14
+`data/benchmarks/language/mt-bench.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-02
 
 *80 two-turn questions in eight categories, each turn graded 1 to 10 by a GPT-4 judge, from LMSYS's FastChat.*
 
-A fixed set of 80 two-turn questions for chat assistants, 10 in each of eight categories: writing, roleplay, extraction, reasoning, math, coding, knowledge I (STEM) and knowledge II (humanities and social science). The second turn is a follow-up to the first, such as a rewrite under a new constraint. Answers are graded by GPT-4 acting as judge. The default, single-answer grading, scores each turn from 1 to 10 and reports the mean over all 160 turns; math, reasoning and coding are graded against reference answers that GPT-4 itself wrote, and the second-turn prompt shows the judge the whole conversation. Two pairwise modes report win rates instead, against gpt-3.5-turbo or between all pairs. The paper that introduced it studies the judge's biases (position, verbosity and self-enhancement, and weak grading of math and reasoning) and measures 85% agreement between GPT-4 and 58 expert labellers on non-tied votes, above the 81% the labellers reach among themselves. The questions, prompts, reference answers and code are in FastChat's llm\_judge package, and 3,355 expert votes are released on Hugging Face. OpenAI shut down gpt-4-0314, the judge snapshot of the paper's case studies, on 2026-03-26, and shuts down gpt-4-0613 and the gpt-4 alias, the harness's default judge, on 2026-10-23.
+A fixed set of 80 two-turn questions for chat assistants, 10 in each of eight categories: writing, roleplay, extraction, reasoning, math, coding, knowledge I (STEM) and knowledge II (humanities and social science). The second turn is a follow-up to the first, such as a rewrite under a new constraint. Answers are graded by GPT-4 acting as judge. The default, single-answer grading, scores each turn from 1 to 10 and reports the mean over all 160 turns; math, reasoning and coding are graded against reference answers that GPT-4 itself wrote, and the second-turn prompt shows the judge the whole conversation. Two pairwise modes report win rates instead, against gpt-3.5-turbo or between all pairs. The paper that introduced it studies the judge's biases (position, verbosity and self-enhancement, and weak grading of math and reasoning) and measures 85% agreement between GPT-4 and 58 expert labellers on non-tied votes, above the 81% the labellers reach among themselves. The questions, prompts, reference answers and code are in FastChat's llm\_judge package, and 3,355 expert votes are released on Hugging Face. OpenAI shut down gpt-4-0314, the judge snapshot of the paper's case studies, on 2026-03-26, and gpt-4-0613 and the gpt-4 alias, the harness's default judge, on 2026-10-23, so OpenAI's API no longer serves the GPT-4 judge the benchmark specifies.
 
 | Classification | |
 | --- | --- |
@@ -720,8 +720,9 @@ A fixed set of 80 two-turn questions for chat assistants, 10 in each of eight ca
 | S7 | `src-hf-api-mt-bench-human-judgments` | dataset-card · Hugging Face | [huggingface.co/api/datasets/lmsys/mt\_bench\_human\_judgments](https://huggingface.co/api/datasets/lmsys/mt_bench_human_judgments) | [capture 2026-10-14](https://web.archive.org/web/20261014141031/https://huggingface.co/api/datasets/lmsys/mt_bench_human_judgments) |
 | S8 | `src-lmsys-about` | documentation · LMSYS | [lmsys.org/about/](https://lmsys.org/about/) | [capture 2026-10-12](https://web.archive.org/web/20261012080425/https://www.lmsys.org/about/) |
 | S9 | `src-github-fastchat-llm-judge-common` | repository · GitHub | [raw.githubusercontent.com/lm-sys/FastChat/main/fastchat/llm\_judge/com...](https://raw.githubusercontent.com/lm-sys/FastChat/main/fastchat/llm_judge/common.py) | [capture 2026-10-14](https://web.archive.org/web/20261014135137/https://raw.githubusercontent.com/lm-sys/FastChat/main/fastchat/llm_judge/common.py) |
-| S10 | `src-openai-api-deprecations` | documentation · OpenAI | [platform.openai.com/docs/deprecations.md](https://platform.openai.com/docs/deprecations.md) | [capture 2026-10-14](https://web.archive.org/web/20261014141800/https://developers.openai.com/api/docs/deprecations.md) |
+| S10 | `src-openai-api-deprecations-2026-12-02` | documentation · OpenAI | [platform.openai.com/docs/deprecations.md](https://platform.openai.com/docs/deprecations.md) | [capture 2026-12-02](https://web.archive.org/web/20261202174043/https://developers.openai.com/api/docs/deprecations.md) |
 | S11 | `src-github-fastchat-llm-judge-gen-judgment` | repository · GitHub | [raw.githubusercontent.com/lm-sys/FastChat/main/fastchat/llm\_judge/gen...](https://raw.githubusercontent.com/lm-sys/FastChat/main/fastchat/llm_judge/gen_judgment.py) | [capture 2026-10-14](https://web.archive.org/web/20261014135152/https://raw.githubusercontent.com/lm-sys/FastChat/main/fastchat/llm_judge/gen_judgment.py) |
+| S12 | `src-openai-api-deprecations` | documentation · OpenAI | [platform.openai.com/docs/deprecations.md](https://platform.openai.com/docs/deprecations.md) | [capture 2026-10-14](https://web.archive.org/web/20261014141800/https://developers.openai.com/api/docs/deprecations.md) |
 
 **Evidence** (42 quoted fields), by checklist area:
 
@@ -783,7 +784,7 @@ Considered and rejected:
 - `execution.harness` = FastChat's fastchat/llm\_judge package (gen\_model\_answer.py or gen\_api\_answer.py, then gen\_judgment.py and show\_result.py) · [S4][mt-bench-s4]
   > In this package, you can use MT-bench questions and prompts to evaluate your models with LLM-as-a-judge.
 - `execution.harness_gotcha` · [S10][mt-bench-s10]
-  > October 23, 2026 \| \`gpt-4-0613\` \\\| \`gpt-4\`, \`gpt-4-0613-completions\`
+  > \*\*Oct 23, 2026\*\* \| \`gpt-4-0613\`, \`gpt-4\`, \`gpt-4-0613-completions\`, \`gpt-4-completions\` \| \`gpt-5.6-sol\` \| Apr 22, 2026
 - `aggregation_policy` = official-aggregate · [S4][mt-bench-s4]
   - why: One headline, the mean of the judge's 1-10 grades over all turns.
   > For each turn, GPT-4 will give a score on a scale of 10. We then compute the average score on all turns.
@@ -858,8 +859,8 @@ Considered and rejected:
    > qwen2-72b-instruct,Qwen2-72B-Instruct,9.12
 6. (field `data.data_provenance`) data\_provenance is left empty. The questions were written by the authors, but no source describes their expertise; expert-authored could be argued for a research team writing benchmark items.
 7. (field `ground_truth_source`) ground\_truth\_source none. Thirty questions have GPT-4-written reference answers that the judge compares against; held-out-labels does not fit model-written references shown to a model grader.
-8. (field `execution.reproducibility_tier`) reproducibility\_tier fully-automatable although the default judge alias shuts down on 2026-10-23 and the paper's snapshot already has. After that date the GPT-4-judged headline cannot be reproduced by anyone; whether a tier or blocker should say so needs the ADR the execution vocabulary mentions. · [S10][mt-bench-s10]
-   > Access to these models was shut down on March 26, 2026.
+8. (field `execution.reproducibility_tier`) reproducibility\_tier stays fully-automatable although OpenAI has shut down every GPT-4 snapshot (gpt-4-0314 and gpt-4-0125-preview on 2026-03-26; gpt-4-0613, the gpt-4 alias, gpt-4-1106-preview and gpt-4-turbo on 2026-10-23), so nobody can reproduce the GPT-4-judged headline through its API. not-independently-reproducible's exclusion test decided it, because a condition nobody, the maintainers included, can repeat takes the tier a fresh run needs, and a fresh run with a served judge is automatic. The alternative is not-independently-reproducible, whose definition ("No party outside the maintainer can reproduce the result at all") the GPT-4-judged headline now meets, although its inclusion test asks for something only the maintainer holds. A hosted-judge blocker still needs the ADR amending 02 S11. Re-check when that ADR is decided, or if OpenAI's page lists continued GPT-4 access (it says some developers may provision dedicated capacity after a shutdown). · [S10][mt-bench-s10]
+   > \*\*Shutdown.\*\* The model no longer accepts requests through the standard API.
 9. (field `governance.independence_flags`) funded-by-evaluated-party rests on the paper's gift donors Google and Microsoft having models (PaLM 2, WizardLM) in the maintainers' MT-bench table, not in the paper's own evaluation. · [S6][mt-bench-s6]
    > palm-2,PaLM-Chat-Bison-001,6.40
 10. (field `data.dataset_licence`) dataset\_licence Apache-2.0 is the repository's licence from GitHub's metadata; no licence is stated for the question set, and the human judgments are CC BY 4.0 (recorded as records\_licence).
@@ -887,6 +888,7 @@ Considered and rejected:
 [mt-bench-s9]: https://raw.githubusercontent.com/lm-sys/FastChat/main/fastchat/llm_judge/common.py
 [mt-bench-s10]: https://platform.openai.com/docs/deprecations.md
 [mt-bench-s11]: https://raw.githubusercontent.com/lm-sys/FastChat/main/fastchat/llm_judge/gen_judgment.py
+[mt-bench-s12]: https://platform.openai.com/docs/deprecations.md
 
 ### 2.5 XL-Sum (xlsum)
 

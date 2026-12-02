@@ -30,8 +30,8 @@ description: >
   and 58 expert labellers on non-tied votes, above the 81% the labellers reach among themselves. The
   questions, prompts, reference answers and code are in FastChat's llm_judge package, and 3,355 expert
   votes are released on Hugging Face. OpenAI shut down gpt-4-0314, the judge snapshot of the paper's
-  case studies, on 2026-03-26, and shuts down gpt-4-0613 and the gpt-4 alias, the harness's default
-  judge, on 2026-10-23.
+  case studies, on 2026-03-26, and gpt-4-0613 and the gpt-4 alias, the harness's default judge, on
+  2026-10-23, so OpenAI's API no longer serves the GPT-4 judge the benchmark specifies.
 self_description:
   source: src-arxiv-2306-05685-v4
   quote: MT-bench is designed to test multi-turn conversation and instruction-following ability,
@@ -375,10 +375,14 @@ execution:
   compute_tier_source: src-github-fastchat-llm-judge-readme
   compute_tier_quote: to generate GPT-3.5/4 and Claude's answers
   reproducibility_tier: fully-automatable
-  reproducibility_tier_note: Automatable end to end with an API key for the judge. The judge is a
-    hosted model whose snapshots retire, so the headline condition (a GPT-4 judge) stops being
-    reproducible when the last GPT-4 snapshot shuts down; the vocabulary deferred a blocker for
-    hosted judges.
+  reproducibility_tier_note: Automatable end to end with an API key for a served judge. The headline
+    condition, a GPT-4 judge, can no longer be reproduced through OpenAI's API, because OpenAI shut
+    down the last GPT-4 snapshots (gpt-4-0613, the gpt-4 alias, gpt-4-1106-preview and gpt-4-turbo)
+    on 2026-10-23 (src-openai-api-deprecations-2026-12-02). The tier follows
+    not-independently-reproducible's exclusion test, under which a condition nobody, the maintainers
+    included, can repeat is tagged with the tier a fresh run needs; a fresh run with a served judge
+    has no human, physical, simulator-build or maintainer-only step. The vocabulary deferred a
+    blocker for hosted judges.
   reproducibility_tier_basis:
     reason: Answer generation, judging at temperature 0 and score computation are scripted, on
       public questions and reference answers.
@@ -392,13 +396,16 @@ execution:
   harness_quote: In this package, you can use MT-bench questions and prompts to evaluate your models
     with LLM-as-a-judge.
   harness_gotcha:
-    source: src-openai-api-deprecations
-    quote: October 23, 2026 | `gpt-4-0613` \| `gpt-4`, `gpt-4-0613-completions`
+    source: src-openai-api-deprecations-2026-12-02
+    quote: '**Oct 23, 2026** | `gpt-4-0613`, `gpt-4`, `gpt-4-0613-completions`, `gpt-4-completions` |
+      `gpt-5.6-sol` | Apr 22, 2026'
   harness_gotcha_note: gen_judgment.py's default judge is the unpinned gpt-4 alias
     (src-github-fastchat-llm-judge-gen-judgment). OpenAI shut down gpt-4-0314, the snapshot of the
-    paper's case studies, on 2026-03-26, and shuts down gpt-4-0613 and the gpt-4 alias on
-    2026-10-23, nine days after this entry was read. After that a run must name another judge, which
-    is a different condition, and CyclicJudge shows judges differ by more than a scale point.
+    paper's case studies, on 2026-03-26, and gpt-4-0613 and the gpt-4 alias on 2026-10-23; its
+    deprecations page, read on 2026-12-02, lists both under past deprecations, and a model in the
+    Shutdown state "no longer accepts requests through the standard API". A run must now name
+    another judge, which is a different condition, and CyclicJudge shows judges differ by more than
+    a scale point.
   code_licence: Apache-2.0
   code_licence_note: GitHub's licence metadata for lm-sys/FastChat, read 2026-10-14; not a quoted
     Source. The repository was last pushed on 2026-05-01, and llm_judge last changed on 2024-07-31.
@@ -506,7 +513,7 @@ tags:
 curation:
   added_by: agent (P1-S10-T03)
   added_on: 2026-10-14
-  last_verified: 2026-10-14
+  last_verified: 2026-12-02
   verification_status: ai-drafted-unverified
   sources:
     - src-arxiv-2306-05685-v4
@@ -520,6 +527,7 @@ curation:
     - src-lmsys-about
     - src-openai-api-deprecations
     - src-arxiv-2603-01865-v3
+    - src-openai-api-deprecations-2026-12-02
   sources_note: >
     The paper's v4 PDF (a DOI, not archived) read as text; its abstract page for the date and venue; the
     NeurIPS proceedings page, scripts and styles stripped, for the venue and the proceedings DOI;
@@ -528,7 +536,9 @@ curation:
     leaderboard space; LMSYS's About page, scripts and styles stripped; the Markdown version of OpenAI's
     API deprecations page; and CyclicJudge's v3 PDF (a DOI, not archived) as evidence of current use.
     GitHub's API was read for the licence, pushed_at and commit history without being made a Source,
-    because its commit records carry e-mail addresses.
+    because its commit records carry e-mail addresses. The deprecations page was re-read on 2026-12-02
+    (src-openai-api-deprecations-2026-12-02), after OpenAI rewrote it into upcoming and past tables;
+    the harness gotcha and the reproducibility check cite that reading.
   confidence: medium
   review_checks:
     - check: language/dialogue is primary because every question is two turns and the judge sees the
@@ -565,13 +575,20 @@ curation:
         the judge compares against; held-out-labels does not fit model-written references shown to a
         model grader.
       field: ground_truth_source
-    - check: reproducibility_tier fully-automatable although the default judge alias shuts down on
-        2026-10-23 and the paper's snapshot already has. After that date the GPT-4-judged headline
-        cannot be reproduced by anyone; whether a tier or blocker should say so needs the ADR the
-        execution vocabulary mentions.
+    - check: reproducibility_tier stays fully-automatable although OpenAI has shut down every GPT-4
+        snapshot (gpt-4-0314 and gpt-4-0125-preview on 2026-03-26; gpt-4-0613, the gpt-4 alias,
+        gpt-4-1106-preview and gpt-4-turbo on 2026-10-23), so nobody can reproduce the GPT-4-judged
+        headline through its API. not-independently-reproducible's exclusion test decided it,
+        because a condition nobody, the maintainers included, can repeat takes the tier a fresh run
+        needs, and a fresh run with a served judge is automatic. The alternative is
+        not-independently-reproducible, whose definition ("No party outside the maintainer can
+        reproduce the result at all") the GPT-4-judged headline now meets, although its inclusion
+        test asks for something only the maintainer holds. A hosted-judge blocker still needs the
+        ADR amending 02 S11. Re-check when that ADR is decided, or if OpenAI's page lists continued
+        GPT-4 access (it says some developers may provision dedicated capacity after a shutdown).
       field: execution.reproducibility_tier
-      source: src-openai-api-deprecations
-      quote: Access to these models was shut down on March 26, 2026.
+      source: src-openai-api-deprecations-2026-12-02
+      quote: '**Shutdown.** The model no longer accepts requests through the standard API.'
     - check: funded-by-evaluated-party rests on the paper's gift donors Google and Microsoft having
         models (PaLM 2, WizardLM) in the maintainers' MT-bench table, not in the paper's own
         evaluation.
