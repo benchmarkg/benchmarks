@@ -2,7 +2,7 @@
 
 # Review packet: Chemistry and materials
 
-`chemistry-materials` · 21 published entries · Core family · 12 subdomains · data as of 2026-11-28 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`chemistry-materials` · 21 published entries · Core family · 12 subdomains · data as of 2026-12-02 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
@@ -65,7 +65,7 @@ Not in this packet (11): `cache-challenges`, `casmi`, `chembench`, `guacamol`, `
 
 ### 2.1 MoleculeNet (moleculenet)
 
-`data/benchmarks/chemistry-materials/moleculenet.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-10-14
+`data/benchmarks/chemistry-materials/moleculenet.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-02
 
 *17 molecular property datasets, from DFT energies to clinical toxicity, each with a recommended split and metric.*
 
@@ -321,7 +321,7 @@ A benchmark collection for molecular machine learning, released with DeepChem by
 
 ### 2.2 USPTO-MIT (uspto-mit)
 
-`data/benchmarks/chemistry-materials/uspto-mit.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-10-14
+`data/benchmarks/chemistry-materials/uspto-mit.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-02
 
 *Forward reaction prediction on about 480,000 US-patent reactions, scored by top-k accuracy of the predicted product.*
 
@@ -1416,7 +1416,7 @@ Considered and rejected:
 
 ### 2.7 CSPBench (cspbench)
 
-`data/benchmarks/chemistry-materials/cspbench.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-10-14
+`data/benchmarks/chemistry-materials/cspbench.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-02
 
 *Crystal structure prediction from composition: 180 Materials Project structures, twelve distances, pool-relative ranks.*
 
@@ -1829,7 +1829,7 @@ Considered and rejected:
 
 ### 2.9 TDC ADMET Benchmark Group (tdc-admet)
 
-`data/benchmarks/chemistry-materials/tdc-admet.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-10-14
+`data/benchmarks/chemistry-materials/tdc-admet.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-02
 
 *22 small-molecule ADMET prediction tasks on fixed scaffold splits, each with its own TDC leaderboard.*
 
