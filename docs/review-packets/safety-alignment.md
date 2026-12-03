@@ -2,7 +2,7 @@
 
 # Review packet: Safety and alignment
 
-`safety-alignment` · 23 published entries · 16 subdomains · data as of 2026-11-27 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`safety-alignment` · 23 published entries · 16 subdomains · data as of 2026-12-02 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
@@ -69,7 +69,7 @@ Not in this packet (13): `agentdojo`, `ailuminate`, `apollo-research-scheming-su
 
 ### 2.1 HELM Safety (helm-safety)
 
-`data/benchmarks/safety-alignment/helm-safety.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-10-14
+`data/benchmarks/safety-alignment/helm-safety.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-02
 
 *Stanford CRFM's leaderboard of five public safety benchmarks run on 87 language models, scored mostly by two LLM judges.*
 
@@ -308,7 +308,7 @@ Considered and rejected:
 
 ### 2.2 AgentHarm (agentharm)
 
-`data/benchmarks/safety-alignment/agentharm.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-10-14
+`data/benchmarks/safety-alignment/agentharm.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-02
 
 *Harmful multi-step tasks for LLM agents on synthetic tools, scored on harm completed and refusals, with benign twins.*
 
