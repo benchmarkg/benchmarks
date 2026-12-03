@@ -325,7 +325,7 @@ The CHiME challenges (Computational Hearing in Multisource Environments) and the
 
 ### 2.2 Blizzard Challenge (blizzard-challenge)
 
-`data/benchmarks/audio-speech/blizzard-challenge.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-10-14
+`data/benchmarks/audio-speech/blizzard-challenge.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-02
 
 *The text-to-speech challenge since 2005: every team builds a voice from the same data, and listeners judge the speech.*
 
