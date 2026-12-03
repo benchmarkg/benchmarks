@@ -892,7 +892,7 @@ Considered and rejected:
 
 ### 2.5 XL-Sum (xlsum)
 
-`data/benchmarks/language/xlsum.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-10-14
+`data/benchmarks/language/xlsum.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-02
 
 *BBC article-summary pairs in 44 languages (45 in v2.0), for multilingual abstractive summarization scored by ROUGE.*
 
@@ -1482,7 +1482,7 @@ Considered and rejected:
 
 ### 2.8 RULER (ruler)
 
-`data/benchmarks/language/ruler.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-10-14
+`data/benchmarks/language/ruler.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-02
 
 *Synthetic long-context tasks generated at any input length, reporting the context size a model can really use.*
 
@@ -1671,7 +1671,7 @@ Considered and rejected:
 
 ### 2.9 HotpotQA (hotpotqa)
 
-`data/benchmarks/language/hotpotqa.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-10-14
+`data/benchmarks/language/hotpotqa.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-02
 
 *113k crowd-written Wikipedia questions that need two paragraphs to answer, scored on answers and supporting sentences.*
 
