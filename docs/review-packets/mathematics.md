@@ -840,7 +840,7 @@ Considered and rejected:
 
 ### 2.4 ProofNet (proofnet)
 
-`data/benchmarks/mathematics/proofnet.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-10-14
+`data/benchmarks/mathematics/proofnet.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-02
 
 *371 undergraduate theorems in natural language and Lean 3, for autoformalisation and formal theorem proving.*
 
@@ -1045,7 +1045,7 @@ Considered and rejected:
 
 ### 2.5 PutnamBench (putnambench)
 
-`data/benchmarks/mathematics/putnambench.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-10-14
+`data/benchmarks/mathematics/putnambench.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-02
 
 *Putnam competition problems (1962-2025) formalised in Lean 4, Isabelle and Coq, scored by how many a prover proves.*
 
@@ -2206,7 +2206,7 @@ Considered and rejected:
 
 ### 2.10 ProcessBench (processbench)
 
-`data/benchmarks/mathematics/processbench.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-10-14
+`data/benchmarks/mathematics/processbench.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-02
 
 *Find the first wrong step in 3,400 model-written competition maths solutions, for process reward models and critic LLMs.*
 
