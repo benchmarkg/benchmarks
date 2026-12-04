@@ -57,7 +57,7 @@ Not in this packet (22): `cityscapes`, `coco`, `davis-vos`, `dl3dv`, `iam-handwr
 | # | Entry | Primary subdomain | Evidenced fields | Open review checks |
 | ---: | --- | --- | ---: | ---: |
 | 2.1 | [BOP (Benchmark for 6D Object Pose Estimation)](#21-bop-benchmark-for-6d-object-pose-estimation-bop) | `detection` | 50 | 10 |
-| 2.2 | [ADE20K](#22-ade20k-ade20k) | `segmentation` | 49 | 12 |
+| 2.2 | [ADE20K](#22-ade20k-ade20k) | `segmentation` | 49 | 11 |
 | 2.3 | [AI City Challenge](#23-ai-city-challenge-ai-city-challenge) | `video-understanding` | 61 | 11 |
 | 2.4 | [ScanNet++](#24-scannet-scannetpp) | `novel-view-synthesis` | 51 | 9 |
 | 2.5 | [ETH3D](#25-eth3d-eth3d) | `multi-view-stereo` | 51 | 10 |
@@ -478,7 +478,7 @@ Considered and rejected:
   - why: Results are still produced against the instrument. An October 2026 paper reports ADE20K mean IoU for semantic segmentation and mask AP for instance segmentation, and a 2025 paper reports on the 847-class derivative.
   > ADE20K (60.3 mIoU for semantic segmentation and 44.9 mask AP for instance segmentation)
 - `activity` = closed · [S10][ade20k-s10]
-  - why: The evaluation server's page, read on 2026-11-10, returns its own PHP source unexecuted, a UserCake 2.0.2 login script last modified in January 2017, so the route for test-set submissions that the benchmark page describes no longer works; MaskFormer reported test-set results in 2021.
+  - why: The evaluation server's page returned its own PHP source unexecuted on 2026-11-10, a UserCake 2.0.2 login script last modified in January 2017, and answered HTTP 500 on 2026-12-03 and 2026-12-04, so the route for test-set submissions that the benchmark page describes no longer works; MaskFormer reported test-set results in 2021.
   > UserCake Version: 2.0.2 http://usercake.com
 - `events` = name Scene Parsing Challenge 2016, held jointly with ILSVRC 2016, with winners presenting at the ImageNet and COCO joint workshop at ECCV 2016 (75 submissions from 22 teams); kind challenge · [S2][ade20k-s2]
   > This scene parsing challenge is held jointly with ILSVRC'16.
@@ -489,9 +489,9 @@ Considered and rejected:
 - `history` = event channel-closed; field execution.submission\_channel; from the MIT Scene Parsing Benchmark evaluation server (sceneparsing.csail.mit.edu/eval) · [S10][ade20k-s10]
   > UserCake Version: 2.0.2 http://usercake.com
 
-**Open review checks** (12):
+**Open review checks** (11):
 
-1. (field `activity`) activity is closed on the observation that the evaluation server returns its own PHP source, unexecuted, rather than a working page; no maintainer statement was found, and unknown is the alternative if the server is only temporarily misconfigured. The leaderboard iframe on the same server was not read. · [S10][ade20k-s10]
+1. (field `activity`) activity is closed on the observation that the evaluation server returned its own PHP source, unexecuted, on 2026-11-10 and HTTP 500 on 2026-12-03 and 2026-12-04, rather than a working page; no maintainer statement was found, and unknown is the alternative if the server is only temporarily misconfigured. The leaderboard iframe on the same server was not read. · [S10][ade20k-s10]
    > This is the evaluation server for the MIT Scene Parsing Benchmark.
 2. (field `data.size`) The test-set size disagrees between sources. Both papers give 3,000 test images, while the development kit's README says 2,000; the 2021 README calls its 2,000 held-back images testing although the site calls them validation. data.size and the subset carry 3,000. · [S7][ade20k-s7]
    > The testing data contains 2000 images which will be released in middle August.
@@ -511,9 +511,8 @@ Considered and rejected:
    > Instance Segmentation Data: \[Images (851MB)\] \[Annotations (86MB)\] \[test (203MB)\]
 10. (field `data.access`) The full dataset's download needs registration and approval, which was not sought, so the 2021 release was read only through its README and site. Whether its 2,000 held-back images are the benchmark's validation images, re-encoded with blurring, was not checked. · [S15][ade20k-s15]
    > Register here to download the ADE20K dataset and annotations. By doing so, you agree to the terms of use.
-11. (field `as_used`) Current use is evidenced by an abstract that names neither the split nor the inference setting; the as\_used rows rest on MaskFormer (2021). A 2025-2026 paper body stating the validation protocol was not read. · [S9][ade20k-s9]
+11. (field `as_used`) Current use is evidenced by an abstract that names neither the split nor the inference setting; the as\_used rows rest on MaskFormer (2021). A 2025-2026 paper body stating the validation protocol was not read. The October 2026 paper's abstract page has served v2 (17 Nov 2026) since; it is retitled and reworded but keeps 60.3 semantic segmentation mIoU and 44.9 instance segmentation AP on ADE20K, and the quotes here are v1's. · [S9][ade20k-s9]
    > Submitted on 27 Oct 2026
-12. (field `homepage`) homepage, dataset\_url and leaderboard\_url are on two hosts, sceneparsing.csail.mit.edu and ade20k.csail.mit.edu, that accepted no connection on port 80 or 443 at any attempt on 2026-11-16 (about 16:40 to 19:10 UTC) or on 2026-11-27 (six rounds, 07:31 to 10:09 UTC), while www.csail.mit.edu answered. Nothing says the sites moved, so the URLs stand, and the facts the five Sources on these hosts back rest on their 2026-11-10 extracts. curation.unreachable cannot record this, as it takes an HTTP status. Re-check the hosts before the entry is verified; if they are gone, the URLs and data.access\_note change.
 
 **Reviewer checklist** for `ade20k`:
 
