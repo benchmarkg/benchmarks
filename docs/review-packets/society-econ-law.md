@@ -59,7 +59,7 @@ Not in this packet (9): `access-to-justice-benchmark`, `biglaw-bench`, `financeb
 | 2.6 | [GLEE](#26-glee-glee) | `economics-simulation` | 42 | 9 |
 | 2.7 | [MathTutorBench](#27-mathtutorbench-mathtutorbench) | `education-tutoring` | 46 | 9 |
 | 2.8 | [ObliQA](#28-obliqa-obliqa) | `policy-analysis` | 41 | 11 |
-| 2.9 | [SimulacraBench](#29-simulacrabench-simulacrabench) | `social-simulation` | 37 | 8 |
+| 2.9 | [SimulacraBench](#29-simulacrabench-simulacrabench) | `social-simulation` | 38 | 9 |
 | 2.10 | [FutureEval](#210-futureeval-futureeval) | `forecasting-prediction-markets` | 44 | 12 |
 
 ### 2.1 Remote Labor Index (remote-labor-index)
@@ -1821,7 +1821,7 @@ A NeurIPS 2026 competition that tests how well submitted systems stand in for ha
 | Evaluation methods | uncertainty-calibration-score |
 | Designed for | task-specific-supervised-model, classical-algorithm |
 | Evaluation target · execution mode · ground truth | learned-system · automated · held-out-labels |
-| Lifecycle · activity | active · accepting-submissions |
+| Lifecycle · activity | active · closed |
 | Data access · refresh · contamination risk | private-test-server · static · low |
 | Reproducibility tier · harness | not-independently-reproducible · official-harness |
 | Maintainer type · submission process | academic-lab · sandboxed-rerun, publication-gated |
@@ -1837,11 +1837,12 @@ A NeurIPS 2026 competition that tests how well submitted systems stand in for ha
 | S1 | `src-simulacrabench-site` | documentation · SimulacraBench (Stanford Digital Economy Lab) | [simulacrabench.org/](https://simulacrabench.org/) | [capture 2026-10-13](https://web.archive.org/web/20261013235523/https://simulacrabench.org/) |
 | S2 | `src-neurips-2026-competitions-blog` | blog-post · NeurIPS Blog | [blog.neurips.cc/2026/07/28/neurips-2026-competitions-announced/](https://blog.neurips.cc/2026/07/28/neurips-2026-competitions-announced/) | [capture 2026-10-03](https://web.archive.org/web/20261003033649/https://blog.neurips.cc/2026/07/28/neurips-2026-competitions-announced/) |
 | S3 | `src-github-situatedevals-public-readme` | repository · GitHub | [raw.githubusercontent.com/SituatedEvals/public/main/README.md](https://raw.githubusercontent.com/SituatedEvals/public/main/README.md) | [capture 2026-10-14](https://web.archive.org/web/20261014125657/https://raw.githubusercontent.com/SituatedEvals/public/main/README.md) |
-| S4 | `src-codabench-simulacrabench` | leaderboard-page · Codabench | [www.codabench.org/api/competitions/17822/](https://www.codabench.org/api/competitions/17822/) | [capture 2026-11-04](https://web.archive.org/web/20261104100429/https://www.codabench.org/api/competitions/17822/) |
-| S5 | `src-simulacrabench-site-2026-11-18` | documentation · SimulacraBench (Stanford Digital Economy Lab) | [simulacrabench.org/](https://simulacrabench.org/) | [capture 2026-11-24](https://web.archive.org/web/20261124170738/https://simulacrabench.org/) |
-| S6 | `src-github-situatedevals-public-config-aa03186` | repository · GitHub | [raw.githubusercontent.com/SituatedEvals/public/aa03186f8f083c7785a1a5...](https://raw.githubusercontent.com/SituatedEvals/public/aa03186f8f083c7785a1a566c802c2077925e265/config.yml) | [capture 2026-11-24](https://web.archive.org/web/20261124164557/https://raw.githubusercontent.com/SituatedEvals/public/aa03186f8f083c7785a1a566c802c2077925e265/config.yml) |
+| S4 | `src-simulacrabench-site-2026-12-04` | documentation · SimulacraBench (Stanford Digital Economy Lab) | [simulacrabench.org/](https://simulacrabench.org/) | none (withheld) |
+| S5 | `src-codabench-simulacrabench` | leaderboard-page · Codabench | [www.codabench.org/api/competitions/17822/](https://www.codabench.org/api/competitions/17822/) | [capture 2026-11-04](https://web.archive.org/web/20261104100429/https://www.codabench.org/api/competitions/17822/) |
+| S6 | `src-simulacrabench-site-2026-11-18` | documentation · SimulacraBench (Stanford Digital Economy Lab) | [simulacrabench.org/](https://simulacrabench.org/) | [capture 2026-11-24](https://web.archive.org/web/20261124170738/https://simulacrabench.org/) |
+| S7 | `src-github-situatedevals-public-config-aa03186` | repository · GitHub | [raw.githubusercontent.com/SituatedEvals/public/aa03186f8f083c7785a1a5...](https://raw.githubusercontent.com/SituatedEvals/public/aa03186f8f083c7785a1a566c802c2077925e265/config.yml) | [capture 2026-11-24](https://web.archive.org/web/20261124164557/https://raw.githubusercontent.com/SituatedEvals/public/aa03186f8f083c7785a1a566c802c2077925e265/config.yml) |
 
-**Evidence** (37 quoted fields), by checklist area:
+**Evidence** (38 quoted fields), by checklist area:
 
 #### simulacrabench · Identity and id
 
@@ -1887,7 +1888,7 @@ A NeurIPS 2026 competition that tests how well submitted systems stand in for ha
   > Microdata are not released.
 - `execution.reproducibility_blockers` = unreleasable-data, private-test-set · [S3][simulacrabench-s3]
   > The answer key is not among them and never enters the container.
-- `execution.harness` = score.py in SituatedEvals/public (Codabench's scoring programs are pinned to its revision a3e0a2a7) · [S4][simulacrabench-s4]
+- `execution.harness` = score.py in SituatedEvals/public (Codabench's scoring programs are pinned to its revision a3e0a2a7) · [S5][simulacrabench-s5]
   > Pinned SituatedEvals/public role-based scoring program for Development (Phase 1), revision a3e0a2a7.
 - `aggregation_policy` = official-aggregate · [S3][simulacrabench-s3]
   - why: The Grand Prize ranks the plain mean of the three instruments' skills, and each instrument's skill has its own column and track prize.
@@ -1901,7 +1902,7 @@ A NeurIPS 2026 competition that tests how well submitted systems stand in for ha
 - `data.refresh` = static · [S3][simulacrabench-s3]
   - why: One edition with fixed respondent roles. The development phase scores DEV respondents and the final phase TEST respondents, both assigned once when each dataset was built; no later edition is announced.
   > assigned once when the dataset is built and never redrawn
-- `data.data_provenance` = unreleasable-confidential · [S4][simulacrabench-s4]
+- `data.data_provenance` = unreleasable-confidential · [S5][simulacrabench-s5]
   > under separate confidentiality agreements
 - `data.contamination_evidence` = stance against · [S1][simulacrabench-s1]
   > Three unpublished datasets from UNHCR, UNICEF, and World Bank programs, not in any pretraining corpus.
@@ -1943,18 +1944,20 @@ A NeurIPS 2026 competition that tests how well submitted systems stand in for ha
 #### simulacrabench · Lifecycle and activity
 
 - `lifecycle` = active · [S4][simulacrabench-s4]
-  - why: The development phase is running and scoring submissions; Codabench's record counted 193 participants and 879 submissions on 2026-10-14.
-  > "participants\_count":193,"submissions\_count":879
-- `activity` = accepting-submissions · [S1][simulacrabench-s1]
-  - why: A round is open now, with a daily submission quota.
-  > Registration is open and the development phase is running through November 13, 2026
-- `history` = date 2026-08-17; event channel-opened; field governance.submission\_process; to sandboxed-rerun · [S4][simulacrabench-s4]
+  - why: Results are still being produced. The competition closed on 2026-11-20 with its winners announced, and the winning teams will present their work at the NeurIPS 2026 session, still to come when read on 2026-12-04, which active's inclusion test covers. mature, whose definition covers a competition its maintainer has ended with a settled record, is the other reading (see review\_checks).
+  > present their work at NeurIPS and have the opportunity to discuss their approaches directly with the teams responsible for the datasets.
+- `activity` = closed · [S4][simulacrabench-s4]
+  - why: Submissions closed on 2026-11-20 and the winners are announced, with no later edition announced (read 2026-12-04). closed's inclusion test decides (a submission route existed and none is open now); results-pending's exclusion test rules that term out once the results are published and no further round is expected.
+  > The competition has concluded and the winners are announced.
+- `history` = date 2026-08-17; event channel-opened; field governance.submission\_process; to sandboxed-rerun · [S5][simulacrabench-s5]
   > "start":"2026-08-17T00:00:00Z","end":"2026-11-14T07:55:00Z","name":"Development"
+- `history` = date 2026-11-20; event channel-closed; field governance.submission\_process; from sandboxed-rerun · [S4][simulacrabench-s4]
+  > Submissions closed November 20, 2026, 7:00 AM EST.
 
-**Open review checks** (8):
+**Open review checks** (9):
 
 1. (field `capability`) calibration-uncertainty is the only capability, assigned on its inclusion test (a scored distribution). Its definition, a system's confidence in its own output, fits a distribution over another person's answer loosely, and the benchmark's central claim, faithful simulation of a population, has no term (taxonomy/\_failures/2026-09-28-simulacrabench-001 proposes population-response-modelling).
-2. (field `governance.submission_process`) publication-gated rests on Codabench's Terms (rule 7). The site says only winning teams supply a method description and everyone else submits code alone; if the site's reading holds, the requirement is for prizes only and the term goes. · [S4][simulacrabench-s4]
+2. (field `governance.submission_process`) publication-gated rests on Codabench's Terms (rule 7). The site says only winning teams supply a method description and everyone else submits code alone; if the site's reading holds, the requirement is for prizes only and the term goes. · [S5][simulacrabench-s5]
    > Each Test submission must be accompanied by a 4-page method description.
 3. (field `governance.independence_flags`) taxonomy/governance.yaml gives simulacrabench as no-known-conflict's qualifying example, but that term's inclusion test needs every other flag not to apply, and single-evaluator-private-test-set does (the organisers hold the data and run every submission, as for habitat-challenge and virtual-cell-challenge). The example or this entry needs to change.
 4. (field `designed_for_subjects`) designed\_for\_subjects leaves out instruction-tuned-model although the site frames the task as LLMs as simulacra and one baseline is an LLM prior. Adding it would resolve the \[uncertainty-calibration-score, instruction-tuned-model\] pair to the forecasting profile, making lead\_time and resolution\_window material for a benchmark that forecasts nothing; the profile rule would need the fix, not a waiver. · [S1][simulacrabench-s1]
@@ -1962,8 +1965,9 @@ A NeurIPS 2026 competition that tests how well submitted systems stand in for ha
 5. (field `learned_entrant_evidence`) learned\_entrant\_evidence is the organisers' LLM-prior baseline, whose score on the real data no source shows. The development board (127 rows on 2026-10-14) names users, not systems, and is not cited because its rows carry participants' names and affiliations.
 6. (field `data.size`) The headline size is the site's "\~40,000 respondents"; the per-instrument totals it tabulates sum to 37,000. · [S1][simulacrabench-s1]
    > N total 10,300 19,800 6,900
-7. (field `lifecycle`) lifecycle active rests on the running development phase (noised scores only); the competition is two months old, has no paper, and ends on 2026-11-18 with no later edition announced. After that, mature or results-pending activity may fit.
-8. (field `data.submission_limit`) The development phase's daily quota is three on today's site and in config.yml from 2026-10-26, where the site read on 2026-10-14 said one. Whether Codabench's phase allowed one a day until late October and three after, or three throughout, is not settled; its API now answers this project's fetcher with a bot check, so its phase record was not re-read. · [S1][simulacrabench-s1]
+7. (field `lifecycle`) lifecycle reads active while the NeurIPS session, where the winning teams present, is still to come. The competition has ended with its winners announced, no paper and no later edition announced, so mature may fit after the session.
+8. (field `activity`) activity reads closed because SimulacraBench ran as one NeurIPS 2026 competition and no later edition is announced; if one is, between-rounds is the reading until its round opens.
+9. (field `data.submission_limit`) The development phase's daily quota is three on today's site and in config.yml from 2026-10-26, where the site read on 2026-10-14 said one. Whether Codabench's phase allowed one a day until late October and three after, or three throughout, is not settled; its API now answers this project's fetcher with a bot check, so its phase record was not re-read. · [S1][simulacrabench-s1]
    > one leaderboard submission
 
 **Reviewer checklist** for `simulacrabench`:
@@ -1980,9 +1984,10 @@ A NeurIPS 2026 competition that tests how well submitted systems stand in for ha
 [simulacrabench-s1]: https://simulacrabench.org/
 [simulacrabench-s2]: https://blog.neurips.cc/2026/07/28/neurips-2026-competitions-announced/
 [simulacrabench-s3]: https://raw.githubusercontent.com/SituatedEvals/public/main/README.md
-[simulacrabench-s4]: https://www.codabench.org/api/competitions/17822/
-[simulacrabench-s5]: https://simulacrabench.org/
-[simulacrabench-s6]: https://raw.githubusercontent.com/SituatedEvals/public/aa03186f8f083c7785a1a566c802c2077925e265/config.yml
+[simulacrabench-s4]: https://simulacrabench.org/
+[simulacrabench-s5]: https://www.codabench.org/api/competitions/17822/
+[simulacrabench-s6]: https://simulacrabench.org/
+[simulacrabench-s7]: https://raw.githubusercontent.com/SituatedEvals/public/aa03186f8f083c7785a1a566c802c2077925e265/config.yml
 
 ### 2.10 FutureEval (futureeval)
 
