@@ -50,7 +50,7 @@ Not in this packet (5): `agieval`, `epoch-capabilities-index`, `lmarena`, `mmlu`
 | # | Entry | Primary subdomain | Evidenced fields | Open review checks |
 | ---: | --- | --- | ---: | ---: |
 | 2.1 | [ARC-AGI-1](#21-arc-agi-1-arc-agi-1) | `abstraction-generalization` | 49 | 12 |
-| 2.2 | [ARC-AGI-2](#22-arc-agi-2-arc-agi-2) | `abstraction-generalization` | 48 | 11 |
+| 2.2 | [ARC-AGI-2](#22-arc-agi-2-arc-agi-2) | `abstraction-generalization` | 48 | 12 |
 | 2.3 | [ARC-AGI-3](#23-arc-agi-3-arc-agi-3) | `novel-task-acquisition` | 29 | 5 |
 | 2.4 | [C-Eval](#24-c-eval-c-eval) | `multi-subject-knowledge-exams` | 55 | 10 |
 | 2.5 | [CMMLU](#25-cmmlu-cmmlu) | `multi-subject-knowledge-exams` | 46 | 12 |
@@ -307,7 +307,7 @@ The second generation of the Abstraction and Reasoning Corpus, from the ARC Priz
 | Evaluation methods | exact-match |
 | Designed for | reasoning-model, hosted-inference-endpoint, task-specific-supervised-model, human-nonexpert |
 | Evaluation target · execution mode · ground truth | learned-system · automated · held-out-labels |
-| Lifecycle · activity | active · results-pending |
+| Lifecycle · activity | active · leaderboard-live-no-round |
 | Data access · refresh · contamination risk | private-test-server · versioned-releases · medium |
 | Reproducibility tier · harness | not-independently-reproducible · official-harness |
 | Maintainer type · submission process | nonprofit · maintainer-run, containerized-algorithm-submission, open-source-gated, self-reported |
@@ -328,10 +328,11 @@ The second generation of the Abstraction and Reasoning Corpus, from the ARC Priz
 | S6 | `src-arc-prize-testing-policy` | documentation · ARC Prize Foundation | [arcprize.org/policy](https://arcprize.org/policy) | [capture 2026-09-04](https://web.archive.org/web/20260904164247/https://arcprize.org/policy) |
 | S7 | `src-arc-agi-3-community-leaderboard` | leaderboard-page · ARC Prize Foundation | [arcprize.org/leaderboard/community](https://arcprize.org/leaderboard/community) | [capture 2026-09-10](https://web.archive.org/web/20260910005944/https://arcprize.org/leaderboard/community) |
 | S8 | `src-arxiv-2601-10904-v1` | preprint · arXiv | [arxiv.org/pdf/2601.10904v1](https://arxiv.org/pdf/2601.10904v1) | none (not-required) |
-| S9 | `src-github-arc-agi-benchmarking-readme` | repository · GitHub | [raw.githubusercontent.com/arcprize/arc-agi-benchmarking/a4e7c997a2015...](https://raw.githubusercontent.com/arcprize/arc-agi-benchmarking/a4e7c997a2015a3209d4bc7c778aab18faef1cdb/README.md) | [capture 2026-11-16](https://web.archive.org/web/20261116165730/https://raw.githubusercontent.com/arcprize/arc-agi-benchmarking/a4e7c997a2015a3209d4bc7c778aab18faef1cdb/README.md) |
-| S10 | `src-arc-prize-leaderboard` | leaderboard-page · ARC Prize Foundation | [arcprize.org/leaderboard](https://arcprize.org/leaderboard) | [capture 2026-09-22](https://web.archive.org/web/20260922043511/https://arcprize.org/leaderboard) |
-| S11 | `src-arc-prize-2026` | documentation · ARC Prize Foundation | [arcprize.org/competitions/2026](https://arcprize.org/competitions/2026) | [capture 2026-09-10](https://web.archive.org/web/20260910005930/https://arcprize.org/competitions/2026) |
-| S12 | `src-arxiv-2505-11831` | preprint · arXiv | [arxiv.org/abs/2505.11831](https://arxiv.org/abs/2505.11831) | none (not-required) |
+| S9 | `src-arc-prize-2026-results-analysis` | blog-post · ARC Prize Foundation | [arcprize.org/blog/arc-prize-2026-results-analysis](https://arcprize.org/blog/arc-prize-2026-results-analysis) | none (withheld) |
+| S10 | `src-github-arc-agi-benchmarking-readme` | repository · GitHub | [raw.githubusercontent.com/arcprize/arc-agi-benchmarking/a4e7c997a2015...](https://raw.githubusercontent.com/arcprize/arc-agi-benchmarking/a4e7c997a2015a3209d4bc7c778aab18faef1cdb/README.md) | [capture 2026-11-16](https://web.archive.org/web/20261116165730/https://raw.githubusercontent.com/arcprize/arc-agi-benchmarking/a4e7c997a2015a3209d4bc7c778aab18faef1cdb/README.md) |
+| S11 | `src-arc-prize-leaderboard` | leaderboard-page · ARC Prize Foundation | [arcprize.org/leaderboard](https://arcprize.org/leaderboard) | [capture 2026-09-22](https://web.archive.org/web/20260922043511/https://arcprize.org/leaderboard) |
+| S12 | `src-arc-prize-2026` | documentation · ARC Prize Foundation | [arcprize.org/competitions/2026](https://arcprize.org/competitions/2026) | [capture 2026-09-10](https://web.archive.org/web/20260910005930/https://arcprize.org/competitions/2026) |
+| S13 | `src-arxiv-2505-11831` | preprint · arXiv | [arxiv.org/abs/2505.11831](https://arxiv.org/abs/2505.11831) | none (not-required) |
 
 **Evidence** (48 quoted fields), by checklist area:
 
@@ -347,7 +348,7 @@ The second generation of the Abstraction and Reasoning Corpus, from the ARC Priz
 - `lineage.supersedes` = arc-agi-1 · [S1][arc-agi-2-s1]
   - why: The report presents ARC-AGI-2 as an upgraded version that keeps its predecessor's format and addresses its limitations (brute-forcible tasks, no first-party human baseline, one private set reused across four competitions).
   > ARC-AGI-2 preserves the input-output pair task format of its predecessor, ensuring continuity for researchers.
-- `lineage.superseded_by` = arc-agi-3 · [S10][arc-agi-2-s10]
+- `lineage.superseded_by` = arc-agi-3 · [S11][arc-agi-2-s11]
   - why: The foundation's leaderboard describes the series moving from its first two generations to ARC-AGI-3, which changes the format from static grids to interactive environments. ARC-AGI-2 keeps running beside it, so the edge records the succession, not a lifecycle.
   > ARC-AGI has evolved from its first versions (ARC-AGI-1 and 2) which measured passive fluid intelligence, to ARC-AGI-3 which challenges AI agents to adapt on the fly to novel interactive environments.
 
@@ -396,9 +397,9 @@ Considered and rejected:
 - `execution.compute_tier` = api-credits-only · [S6][arc-agi-2-s6]
   - why: A Verified score is API spend on a commercial model, capped per run; that board's numbers are the ones model cards and the cost axis quote. The competition inverts this, Kaggle hardware supplied to the entrant (provided-allocation), and the Community board sets no limit (see review\_checks).
   > We cap our evaluations at $10,000 USD per run.
-- `execution.harness` = arcprize/arc-agi-benchmarking (formerly model\_baseline), the foundation's open harness for running models on the public and semi-private sets · [S9][arc-agi-2-s9]
+- `execution.harness` = arcprize/arc-agi-benchmarking (formerly model\_baseline), the foundation's open harness for running models on the public and semi-private sets · [S10][arc-agi-2-s10]
   > This is the normal full benchmark layout: each config runs against \`public\_eval\` and \`semi\_private\_eval\` for both v1 and v2.
-- `execution.harness_gotcha` · [S9][arc-agi-2-s9]
+- `execution.harness_gotcha` · [S10][arc-agi-2-s10]
   > \`--num\_attempts\`: How many attempts per test pair (per task).
 
 #### arc-agi-2 · Data and licence
@@ -465,32 +466,33 @@ Considered and rejected:
 
 #### arc-agi-2 · Lifecycle and activity
 
-- `lifecycle` = active · [S8][arc-agi-2-s8]
-  - why: Results are still produced. The foundation said in January 2026 that it would keep running the ARC-AGI-2 Grand Prize competition in 2026, and ARC Prize 2026 has an ARC-AGI-2 track beside ARC-AGI-3. A successor (arc-agi-3) exists, but this generation has not been replaced for its purpose. Whether it is saturated is derived from claims, never set here.
-  > we will continue operating the ARC-AGI-2 Grand Prize competition in 2026
-- `activity` = results-pending · [S5][arc-agi-2-s5]
-  - why: ARC Prize 2026's submissions closed on 2026-11-02 and its results are announced on 2026-12-04, so on 2026-11-10 a round is closed and unscored. The Verified board runs outside rounds but only the foundation adds to it, and the Community board is the one standing route for outside results (see review\_checks).
-  > ARC Prize 2026 has finished. Thank you to everybody who participated. Results will be announced December 4, 2026.
+- `lifecycle` = active · [S9][arc-agi-2-s9]
+  - why: Results are still produced. ARC Prize 2026's ARC-AGI-2 track drew 3,543 teams, and frontier models are still scored on the foundation's boards. The 2026 round was the last ARC-AGI-2 competition on Kaggle, so mature, whose definition covers a competition its maintainer has ended, is the other reading (review\_checks). A successor (arc-agi-3) exists, but this generation has not been replaced for its purpose. Whether it is saturated is derived from claims, never set here.
+  > In all, 3,543 teams entered the ARC-AGI-2 competition and 4,923 entered the ARC-AGI-3 competition.
+- `activity` = leaderboard-live-no-round · [S9][arc-agi-2-s9]
+  - why: ARC Prize 2026's results are published and the foundation runs no further ARC-AGI-2 competition, so no round is open or expected. The Verified board runs outside rounds but only the foundation adds to it; the Community board takes self-reported entries from outside at any time, which leaderboard-live-no-round's inclusion test puts ahead of closed and between-rounds (review\_checks).
+  > This was our last year running the ARC-AGI-1 and -2 format on Kaggle!
 
-**Open review checks** (11):
+**Open review checks** (12):
 
-1. (field `governance.submission_process`) The Verified board, the Community board and the Kaggle competition are venues with different rules, and no leaderboard or conditions record is written for ARC-AGI-2 here. Verified: the foundation runs models on the semi-private set as direct predictors with no tools, one run capped at $10,000. Community: semi-private results run and verified by the foundation, public-set results self-reported. Kaggle: offline, four L4 GPUs, 12 hours, private set, open-source to be scored, no API systems. Whether each needs its own Leaderboard and EvalConditions record, as arc-agi-3's two boards have, is the reviewer's call. · [S11][arc-agi-2-s11]
+1. (field `governance.submission_process`) The Verified board, the Community board and the Kaggle competition are venues with different rules, and no leaderboard or conditions record is written for ARC-AGI-2 here. Verified: the foundation runs models on the semi-private set as direct predictors with no tools, one run capped at $10,000. Community: semi-private results run and verified by the foundation, public-set results self-reported. Kaggle: offline, four L4 GPUs, 12 hours, private set, open-source to be scored, no API systems. Whether each needs its own Leaderboard and EvalConditions record, as arc-agi-3's two boards have, is the reviewer's call. · [S12][arc-agi-2-s12]
    > Internet access is not available during Kaggle evaluation (no API-based systems like GPT/Claude/etc.)
 2. (field `learned_entrant_evidence`) The leaderboard's current ARC-AGI-2 rows were not read. src-arc-prize-leaderboard (2026-09 Wayback) holds no rows in its extract and was cited as it stands rather than duplicated; the live page is now server-rendered and could be re-extracted to evidence today's top Verified score and any saturation.
 3. (field `task`) The trial count. The README says two trials per test input in one paragraph and three in another, the ARC Prize 2025 report says two attempts, and the harness takes the count as a parameter. Two is recorded, as the page's pass@2 calibration has it. · [S4][arc-agi-2-s4]
    > using 3 trials for each test input
 4. (field `subsets`) The training set's size. The README and the changelog give 1,000 public training tasks; the ARC Prize 2025 report lists the public training tasks as 400 imported from ARC-AGI-1, and omits the public evaluation set from its list. 1,000 is recorded. · [S8][arc-agi-2-s8]
    > Public training tasks (400, imported from ARC-AGI-1)
-5. (field `activity`) activity results-pending reads ARC Prize 2026 (closed 2026-11-02, results 2026-12-04) as the benchmark's round. The Community board takes outside submissions at any time, which could make it leaderboard-live-no-round; after 2026-12-04 the value needs a fresh reading either way. · [S11][arc-agi-2-s11]
-   > December 4, 2026 - Results announced
-6. (field `data.contamination_risk`) contamination\_risk medium rather than high. The foundation itself asserts knowledge overfitting on ARC-AGI-2, but as a property of the task distribution in pretraining data rather than leaked evaluation items, and says it cannot say whether accidental or intentional, or quantify it. · [S8][arc-agi-2-s8]
+5. (field `activity`) activity reads leaderboard-live-no-round because the Community board takes self-reported entries at any time; the Kaggle competition format ended with ARC Prize 2026, whose Grand Prize was claimed. closed is the reading if the Community board is not counted, since no further round is expected. · [S9][arc-agi-2-s9]
+   > When we launched ARC Prize in 2024, we committed to keeping the Grand Prize going until someone crossed 85% and released a solution anyone could run.
+6. (field `lifecycle`) lifecycle reads active while frontier models are still scored on ARC-AGI-2. The foundation has ended its competition, so mature fits once its boards stop adding results.
+7. (field `data.contamination_risk`) contamination\_risk medium rather than high. The foundation itself asserts knowledge overfitting on ARC-AGI-2, but as a property of the task distribution in pretraining data rather than leaked evaluation items, and says it cannot say whether accidental or intentional, or quantify it. · [S8][arc-agi-2-s8]
    > This strongly suggests that ARC data are well-represented in the underlying model
-7. (field `capability`) compositional-generalization, as capability and secondary domain, rests on the report's design claim. The taxonomy's capability entry lists arc-agi as a near miss (novel in representation, not arrangement); a reviewer may hold that the series' near miss covers this generation too.
-8. (field `data.data_provenance`) data\_provenance expert-authored treats the foundation's task designers as the format's specialists; no source states their background, and crowd-authored does not fit either (members of the public only solved tasks).
-9. (field `execution.compute_tier`) compute\_tier api-credits-only follows the Verified board, as arc-agi-3 does; the Stage 3 record chose provided-allocation, after the Kaggle track whose private score is the Grand Prize's measure. · [S1][arc-agi-2-s1]
+8. (field `capability`) compositional-generalization, as capability and secondary domain, rests on the report's design claim. The taxonomy's capability entry lists arc-agi as a near miss (novel in representation, not arrangement); a reviewer may hold that the series' near miss covers this generation too.
+9. (field `data.data_provenance`) data\_provenance expert-authored treats the foundation's task designers as the format's specialists; no source states their background, and crowd-authored does not fit either (members of the public only solved tasks).
+10. (field `execution.compute_tier`) compute\_tier api-credits-only follows the Verified board, as arc-agi-3 does; the Stage 3 record chose provided-allocation, after the Kaggle track whose private score is the Grand Prize's measure. · [S1][arc-agi-2-s1]
    > The final standings are determined by the Private Evaluation set score, which is calculated once the competition has closed.
-10. (field `data.access`) data.access private-test-server differs from arc-agi-3's train-open-test-held-out for the same arrangement of sets; the taxonomy's terms favour private-test-server (the items, not only labels, are held), and the two entries should agree.
-11. (field `released`) The two ARC Prize start dates disagree, 2025-03-24 in the ARC-AGI-2 report and 2025-03-26 in the ARC Prize 2025 report; the release date recorded is the changelog's. · [S8][arc-agi-2-s8]
+11. (field `data.access`) data.access private-test-server differs from arc-agi-3's train-open-test-held-out for the same arrangement of sets; the taxonomy's terms favour private-test-server (the items, not only labels, are held), and the two entries should agree.
+12. (field `released`) The two ARC Prize start dates disagree, 2025-03-24 in the ARC-AGI-2 report and 2025-03-26 in the ARC Prize 2025 report; the release date recorded is the changelog's. · [S8][arc-agi-2-s8]
    > ARC Prize 2025 ran from March 26, 2025, to November 3, 2025.
 
 **Reviewer checklist** for `arc-agi-2`:
@@ -512,10 +514,11 @@ Considered and rejected:
 [arc-agi-2-s6]: https://arcprize.org/policy
 [arc-agi-2-s7]: https://arcprize.org/leaderboard/community
 [arc-agi-2-s8]: https://arxiv.org/pdf/2601.10904v1
-[arc-agi-2-s9]: https://raw.githubusercontent.com/arcprize/arc-agi-benchmarking/a4e7c997a2015a3209d4bc7c778aab18faef1cdb/README.md
-[arc-agi-2-s10]: https://arcprize.org/leaderboard
-[arc-agi-2-s11]: https://arcprize.org/competitions/2026
-[arc-agi-2-s12]: https://arxiv.org/abs/2505.11831
+[arc-agi-2-s9]: https://arcprize.org/blog/arc-prize-2026-results-analysis
+[arc-agi-2-s10]: https://raw.githubusercontent.com/arcprize/arc-agi-benchmarking/a4e7c997a2015a3209d4bc7c778aab18faef1cdb/README.md
+[arc-agi-2-s11]: https://arcprize.org/leaderboard
+[arc-agi-2-s12]: https://arcprize.org/competitions/2026
+[arc-agi-2-s13]: https://arxiv.org/abs/2505.11831
 
 ### 2.3 ARC-AGI-3 (arc-agi-3)
 
@@ -533,7 +536,7 @@ An interactive benchmark from the ARC Prize Foundation. Each environment is an a
 | Evaluation methods | simulation-rollout |
 | Designed for | reasoning-model, agent-scaffold, human-nonexpert |
 | Evaluation target · execution mode · ground truth | learned-system · automated · simulation |
-| Lifecycle · activity | active · results-pending |
+| Lifecycle · activity | active · leaderboard-live-no-round |
 | Data access · refresh · contamination risk | train-open-test-held-out · versioned-releases · medium |
 | Reproducibility tier · harness | not-independently-reproducible · official-harness |
 | Maintainer type · submission process | nonprofit · sandboxed-rerun, self-reported, containerized-algorithm-submission |
@@ -548,12 +551,13 @@ An interactive benchmark from the ARC Prize Foundation. Each environment is an a
 | --- | --- | --- | --- | --- |
 | S1 | `src-arc-agi-3-report-arxiv` | preprint · arXiv | [arxiv.org/html/2603.24621](https://arxiv.org/html/2603.24621) | none (not-required) |
 | S2 | `src-arc-agi-3-arxiv-abs` | preprint · arXiv | [arxiv.org/abs/2603.24621](https://arxiv.org/abs/2603.24621) | none (not-required) |
-| S3 | `src-arc-prize-2026` | documentation · ARC Prize Foundation | [arcprize.org/competitions/2026](https://arcprize.org/competitions/2026) | [capture 2026-09-10](https://web.archive.org/web/20260910005930/https://arcprize.org/competitions/2026) |
-| S4 | `src-arc-prize-arc-agi-2` | documentation · ARC Prize Foundation | [arcprize.org/arc-agi/2](https://arcprize.org/arc-agi/2) | [capture 2026-11-16](https://web.archive.org/web/20261116161812/https://arcprize.org/arc-agi/2) |
-| S5 | `src-arc-prize-testing-policy` | documentation · ARC Prize Foundation | [arcprize.org/policy](https://arcprize.org/policy) | [capture 2026-09-04](https://web.archive.org/web/20260904164247/https://arcprize.org/policy) |
-| S6 | `src-arc-agi-3-community-leaderboard` | leaderboard-page · ARC Prize Foundation | [arcprize.org/leaderboard/community](https://arcprize.org/leaderboard/community) | [capture 2026-09-10](https://web.archive.org/web/20260910005944/https://arcprize.org/leaderboard/community) |
-| S7 | `src-github-arcprize-arc-agi-readme-f2e6fee` | repository · GitHub | [raw.githubusercontent.com/arcprize/ARC-AGI/f2e6fee26aba92243cf768a01c...](https://raw.githubusercontent.com/arcprize/ARC-AGI/f2e6fee26aba92243cf768a01c8e9f08b8579a31/README.md) | [capture 2026-11-24](https://web.archive.org/web/20261124155815/https://raw.githubusercontent.com/arcprize/ARC-AGI/f2e6fee26aba92243cf768a01c8e9f08b8579a31/README.md) |
-| S8 | `src-arc-prize-leaderboard` | leaderboard-page · ARC Prize Foundation | [arcprize.org/leaderboard](https://arcprize.org/leaderboard) | [capture 2026-09-22](https://web.archive.org/web/20260922043511/https://arcprize.org/leaderboard) |
+| S3 | `src-arc-prize-2026-results-analysis` | blog-post · ARC Prize Foundation | [arcprize.org/blog/arc-prize-2026-results-analysis](https://arcprize.org/blog/arc-prize-2026-results-analysis) | none (withheld) |
+| S4 | `src-arc-prize-testing-policy` | documentation · ARC Prize Foundation | [arcprize.org/policy](https://arcprize.org/policy) | [capture 2026-09-04](https://web.archive.org/web/20260904164247/https://arcprize.org/policy) |
+| S5 | `src-arc-agi-3-community-leaderboard` | leaderboard-page · ARC Prize Foundation | [arcprize.org/leaderboard/community](https://arcprize.org/leaderboard/community) | [capture 2026-09-10](https://web.archive.org/web/20260910005944/https://arcprize.org/leaderboard/community) |
+| S6 | `src-github-arcprize-arc-agi-readme-f2e6fee` | repository · GitHub | [raw.githubusercontent.com/arcprize/ARC-AGI/f2e6fee26aba92243cf768a01c...](https://raw.githubusercontent.com/arcprize/ARC-AGI/f2e6fee26aba92243cf768a01c8e9f08b8579a31/README.md) | [capture 2026-11-24](https://web.archive.org/web/20261124155815/https://raw.githubusercontent.com/arcprize/ARC-AGI/f2e6fee26aba92243cf768a01c8e9f08b8579a31/README.md) |
+| S7 | `src-arc-prize-leaderboard` | leaderboard-page · ARC Prize Foundation | [arcprize.org/leaderboard](https://arcprize.org/leaderboard) | [capture 2026-09-22](https://web.archive.org/web/20260922043511/https://arcprize.org/leaderboard) |
+| S8 | `src-arc-prize-2026` | documentation · ARC Prize Foundation | [arcprize.org/competitions/2026](https://arcprize.org/competitions/2026) | [capture 2026-09-10](https://web.archive.org/web/20260910005930/https://arcprize.org/competitions/2026) |
+| S9 | `src-arc-prize-arc-agi-2` | documentation · ARC Prize Foundation | [arcprize.org/arc-agi/2](https://arcprize.org/arc-agi/2) | [capture 2026-11-16](https://web.archive.org/web/20261116161812/https://arcprize.org/arc-agi/2) |
 
 **Evidence** (29 quoted fields), by checklist area:
 
@@ -564,7 +568,7 @@ An interactive benchmark from the ARC Prize Foundation. Each environment is an a
 - `released` = 2026-03-24 · [S2][arc-agi-3-s2]
   - why: The arXiv v1 submission date; the competition opened the next day.
   > \[v1\] Tue, 24 Mar 2026 21:58:16 UTC
-- `repository` = [github.com/arcprize/ARC-AGI](https://github.com/arcprize/ARC-AGI) · [S7][arc-agi-3-s7]
+- `repository` = [github.com/arcprize/ARC-AGI](https://github.com/arcprize/ARC-AGI) · [S6][arc-agi-3-s6]
   > ARC-AGI Toolkit is an open-sourced python interface (API) for ARC-AGI-3 interactive environments.
 - `lineage.supersedes` = arc-agi-1, arc-agi-2 · [S1][arc-agi-3-s1]
   - why: The report names both static-grid generations as its predecessors. They keep running beside it, so the edge records the succession, not a lifecycle. Added by P1-S11-T06 when arc-agi-1 and arc-agi-2 were promoted.
@@ -584,7 +588,7 @@ An interactive benchmark from the ARC Prize Foundation. Each environment is an a
 - `evaluation_method` = simulation-rollout · [S1][arc-agi-3-s1]
   - why: Outcomes come from running a policy in the game environments. The score is not a plain success rate, as the term's definition has it, but an efficiency-weighted completion score; no term names that, and simulation-rollout is the nearest.
   > This will be a score between 0% and 100%.
-- `secondary_axes` = cost · [S8][arc-agi-3-s8]
+- `secondary_axes` = cost · [S7][arc-agi-3-s7]
   - why: The leaderboard plots cost per task against the score.
   > The scatter plot above visualizes the critical relationship between cost-per-task and performance - a key measure of efficiency.
 
@@ -592,23 +596,23 @@ An interactive benchmark from the ARC Prize Foundation. Each environment is an a
 
 - `learned_entrant_evidence` = system Opus 4.6 · [S1][arc-agi-3-s1]
   > Opus 4.6 scores 0.0% with no harness and 97.1% with the Duke harness
-- `reproducible_by_third_party` = false · [S5][arc-agi-3-s5]
+- `reproducible_by_third_party` = false · [S4][arc-agi-3-s4]
   - why: The sets behind official scores are held by the maintainers; only the public demo, which they do not report officially, is open.
   > Private Tasks - Tasks that are not publicly available.
 - `task` = exists true; input frames of an interactive environment, with no instructions; output A sequence of actions, one per turn, until every level is completed or the budget runs out.; scoring RHAE -- per-level human-baseline action count over the agent's, squared, normalised per environment and averaged over environments.; tests_hidden_from_system true · [S1][arc-agi-3-s1]
   > The ARC-AGI-3 scoring method seeks to score the test taker by its per-level action efficiency (as compared to a human baseline), normalized per environment, across all environments.
-- `execution.compute_tier` = api-credits-only · [S5][arc-agi-3-s5]
+- `execution.compute_tier` = api-credits-only · [S4][arc-agi-3-s4]
   - why: A Verified run is API spend on a frontier model, capped per run.
   > We cap our evaluations at $10,000 USD per run.
-- `execution.harness` = arc-agi-3-benchmarking (open-source), with a Standard and a Provider Adapter harness · [S5][arc-agi-3-s5]
+- `execution.harness` = arc-agi-3-benchmarking (open-source), with a Standard and a Provider Adapter harness · [S4][arc-agi-3-s4]
   > ARC-AGI-3 evaluations are run using the open source ARC-AGI-3 Benchmarking repository.
 
 #### arc-agi-3 · Data and licence
 
-- `data.refresh` = versioned-releases · [S5][arc-agi-3-s5]
+- `data.refresh` = versioned-releases · [S4][arc-agi-3-s4]
   - why: The series moves to fresh tasks with each version, roughly annually.
   > the release of successive ARC-AGI benchmark versions on a roughly annual basis
-- `data.contamination_evidence` = stance supports · [S5][arc-agi-3-s5]
+- `data.contamination_evidence` = stance supports · [S4][arc-agi-3-s4]
   > we acknowledge the possibility of limited leakage over time
 - `data.ceiling_anchor_type` = crowd-average · [S1][arc-agi-3-s1]
   - why: 100% is matching a human baseline taken from untrained players -- the upper-median best human action count per level.
@@ -619,41 +623,42 @@ An interactive benchmark from the ARC Prize Foundation. Each environment is an a
   > Public Demo A public demonstration set that shows the format and basic mechanics of ARC-AGI-3 environments. 25
 - `data.size` = count 55; unit environments; subset fully private (the competition's set) · [S1][arc-agi-3-s1]
   > This set is only given to a very limited number of partners. 55
-- `execution.code_licence` = MIT · [S7][arc-agi-3-s7]
+- `execution.code_licence` = MIT · [S6][arc-agi-3-s6]
   > This project is licensed under the MIT License
 - `subsets` = id arc-agi-3#public-demo; label Public demo set; items 25; scored_separately true · [S1][arc-agi-3-s1]
   > we will never report public set scores of any system on the official leaderboard
 
 #### arc-agi-3 · Governance and independence
 
-- `governance.maintainer` = ARC Prize Foundation · [S5][arc-agi-3-s5]
+- `governance.maintainer` = ARC Prize Foundation · [S4][arc-agi-3-s4]
   - why: The policy describes the foundation's form and funding.
   > The ARC Prize Foundation is a nonprofit organization dedicated to open scientific progress through enduring AI benchmarks.
-- `governance.submission_process` = sandboxed-rerun, self-reported, containerized-algorithm-submission · [S6][arc-agi-3-s6]
+- `governance.submission_process` = sandboxed-rerun, self-reported, containerized-algorithm-submission · [S5][arc-agi-3-s5]
   > Scores are self-reported unless noted otherwise.
-- `governance.independence_flags` = flag funded-by-evaluated-party · [S5][arc-agi-3-s5]
+- `governance.independence_flags` = flag funded-by-evaluated-party · [S4][arc-agi-3-s4]
   > ARC Prize Foundation is a nonprofit funded by donations from individuals, foundations, and AI labs.
-- `governance.independence_flags` = flag maintainer-competes-on-own-benchmark · [S6][arc-agi-3-s6]
+- `governance.independence_flags` = flag maintainer-competes-on-own-benchmark · [S5][arc-agi-3-s5]
   > OpenClaw Harness adapted to play ARC-AGI-3 allowed memory and code execution tools.
-- `governance.independence_policy` · [S5][arc-agi-3-s5]
+- `governance.independence_policy` · [S4][arc-agi-3-s4]
   > Sponsors receive no privileged access to our Private or Semi-Private Evaluation datasets, nor any special influence over the development of our benchmarks, roadmap, or methodologies.
 
 #### arc-agi-3 · Lifecycle and activity
 
 - `lifecycle` = active · [S3][arc-agi-3-s3]
-  - why: The benchmark launched in 2026 and its prize competition is running.
-  > November 2, 2026 - Submissions due
-- `activity` = results-pending · [S4][arc-agi-3-s4]
-  - why: ARC Prize 2026, whose main track runs on ARC-AGI-3, closed its submissions on 2026-11-02 and announces its results on 2026-12-04, so on 2026-11-17 a round is closed and unscored, as arc-agi-2 reads the same round. The Community board still takes submissions between rounds (see review\_checks).
-  > ARC Prize 2026 has finished. Thank you to everybody who participated. Results will be announced December 4, 2026.
+  - why: The benchmark launched in 2026, its first prize round drew 4,923 teams and posted its results on 2026-12-04, and the results post reports frontier models' scores on it from 2026.
+  > In all, 3,543 teams entered the ARC-AGI-2 competition and 4,923 entered the ARC-AGI-3 competition.
+- `activity` = leaderboard-live-no-round · [S3][arc-agi-3-s3]
+  - why: ARC Prize 2026, whose main track ran on ARC-AGI-3, published its results on 2026-12-04 and no 2027 round is announced, so no round is open. The Community board takes self-reported entries from outside the foundation at any time, and leaderboard-live-no-round's inclusion test puts such a board ahead of between-rounds.
+  > On ARC-AGI-3, Tufa Labs took first with 72.56%.
 
 **Open review checks** (5):
 
 1. Whether the legality rules are read correctly (the verify's own human judgement): the two boards' conditions records, and the harness rule's move between the report (2026-04, "the official leaderboard will not use a harness to report official scores") and the policy (2026-09, two labelled harnesses).
 2. maintainer-competes-on-own-benchmark rests on reference harnesses the foundation posted to its own Community board; a reviewer may judge that outside the flag's intent.
 3. The Community board spans ARC-AGI-1, -2 and -3; its Leaderboard record lists only arc-agi-3, the one of the three in the corpus.
-4. activity reads results-pending from the 2026-11-17 sweep; leaderboard-live-no-round is the other reading while the Community board takes entries between rounds. Read it again after the results on 2026-12-04.
-5. (field `repository`) repository is the ARC-AGI Toolkit, the interface agents play the environments through, and code\_licence is its licence. The Verified board's runs use arc-agi-3-benchmarking (execution.harness), a separate repository not read here; if repository should name the scoring code, that one is the alternative. · [S7][arc-agi-3-s7]
+4. (field `activity`) activity reads leaderboard-live-no-round, read after ARC Prize 2026's results on 2026-12-04, on the Community board, which takes self-reported entries between rounds; between-rounds is the reading if that board is not counted. Re-check for an ARC Prize 2027 round on ARC-AGI-3, which would be round-scheduled once dated; the results post says the Grand Prize remains unclaimed and that ARC-AGI-4 aims to launch in Q1 2027. · [S3][arc-agi-3-s3]
+   > The $700k ARC-AGI-3 Grand Prize remains unclaimed.
+5. (field `repository`) repository is the ARC-AGI Toolkit, the interface agents play the environments through, and code\_licence is its licence. The Verified board's runs use arc-agi-3-benchmarking (execution.harness), a separate repository not read here; if repository should name the scoring code, that one is the alternative. · [S6][arc-agi-3-s6]
    > It provides a consistent API and tooling layer that lets agents interact with ARC-AGI-3 environments, locally or via API.
 
 **Reviewer checklist** for `arc-agi-3`:
@@ -669,12 +674,13 @@ An interactive benchmark from the ARC Prize Foundation. Each environment is an a
 
 [arc-agi-3-s1]: https://arxiv.org/html/2603.24621
 [arc-agi-3-s2]: https://arxiv.org/abs/2603.24621
-[arc-agi-3-s3]: https://arcprize.org/competitions/2026
-[arc-agi-3-s4]: https://arcprize.org/arc-agi/2
-[arc-agi-3-s5]: https://arcprize.org/policy
-[arc-agi-3-s6]: https://arcprize.org/leaderboard/community
-[arc-agi-3-s7]: https://raw.githubusercontent.com/arcprize/ARC-AGI/f2e6fee26aba92243cf768a01c8e9f08b8579a31/README.md
-[arc-agi-3-s8]: https://arcprize.org/leaderboard
+[arc-agi-3-s3]: https://arcprize.org/blog/arc-prize-2026-results-analysis
+[arc-agi-3-s4]: https://arcprize.org/policy
+[arc-agi-3-s5]: https://arcprize.org/leaderboard/community
+[arc-agi-3-s6]: https://raw.githubusercontent.com/arcprize/ARC-AGI/f2e6fee26aba92243cf768a01c8e9f08b8579a31/README.md
+[arc-agi-3-s7]: https://arcprize.org/leaderboard
+[arc-agi-3-s8]: https://arcprize.org/competitions/2026
+[arc-agi-3-s9]: https://arcprize.org/arc-agi/2
 
 ### 2.4 C-Eval (c-eval)
 
