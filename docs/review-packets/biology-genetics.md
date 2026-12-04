@@ -64,7 +64,7 @@ Not in this packet (18): `bend`, `bixbench`, `brain-score`, `cafa`, `cagi`, `cam
 | 2.4 | [Runs N' Poses](#24-runs-n-poses-runs-n-poses) | `protein-ligand-cofolding` | 53 | 11 |
 | 2.5 | [GUE](#25-gue-gue) | `regulatory-genomics` | 51 | 12 |
 | 2.6 | [CM4AI/AnVIL Cell Map Prediction DREAM Challenge](#26-cm4aianvil-cell-map-prediction-dream-challenge-cell-map-prediction-dream) | `single-cell-analysis` | 50 | 11 |
-| 2.7 | [ASAP Discovery x OpenADMET Antiviral Competition](#27-asap-discovery-x-openadmet-antiviral-competition-asap-antiviral-competition) | `drug-target-interaction` | 57 | 12 |
+| 2.7 | [ASAP Discovery x OpenADMET Antiviral Competition](#27-asap-discovery-x-openadmet-antiviral-competition-asap-antiviral-competition) | `drug-target-interaction` | 58 | 12 |
 | 2.8 | [BEELINE](#28-beeline-beeline) | `systems-biology` | 45 | 12 |
 | 2.9 | [BixBench3](#29-bixbench3-bixbench3) | `bioinformatics-analysis` | 45 | 12 |
 | 2.10 | [Neural Latents Benchmark](#210-neural-latents-benchmark-neural-latents-benchmark) | `neuroscience-decoding` | 49 | 11 |
@@ -1474,14 +1474,15 @@ A two-month blind challenge run in early 2025 by the ASAP Discovery Consortium w
 | S2 | `src-polaris-antiviral-potency-2025` | leaderboard-page · Polaris Hub | [polarishub.io/competitions/asap-discovery/antiviral-potency-2025](https://polarishub.io/competitions/asap-discovery/antiviral-potency-2025) | [capture 2026-11-05](https://web.archive.org/web/20261105112514/https://polarishub.io/competitions/asap-discovery/antiviral-potency-2025) |
 | S3 | `src-polaris-antiviral-ligand-poses-2025` | leaderboard-page · Polaris Hub | [polarishub.io/competitions/asap-discovery/antiviral-ligand-poses-2025](https://polarishub.io/competitions/asap-discovery/antiviral-ligand-poses-2025) | [capture 2026-11-05](https://web.archive.org/web/20261105112404/https://polarishub.io/competitions/asap-discovery/antiviral-ligand-poses-2025) |
 | S4 | `src-crossref-chemrxiv-2025-64fcb` | preprint · Crossref | [api.crossref.org/works/10.26434/chemrxiv-2025-64fcb-v3](https://api.crossref.org/works/10.26434/chemrxiv-2025-64fcb-v3) | none (not-required) |
-| S5 | `src-openadmet-publications` | documentation · OpenADMET | [openadmet.org/publications/](https://openadmet.org/publications/) | [capture 2026-11-05](https://web.archive.org/web/20261105112029/https://openadmet.org/publications/) |
-| S6 | `src-zenodo-15582067` | dataset-card · Zenodo | [zenodo.org/api/records/15582067](https://zenodo.org/api/records/15582067) | none (not-required) |
-| S7 | `src-polaris-antiviral-admet-2025` | leaderboard-page · Polaris Hub | [polarishub.io/competitions/asap-discovery/antiviral-admet-2025](https://polarishub.io/competitions/asap-discovery/antiviral-admet-2025) | [capture 2026-11-05](https://web.archive.org/web/20261105112318/https://polarishub.io/competitions/asap-discovery/antiviral-admet-2025) |
-| S8 | `src-github-asap-polaris-challenge-readme` | repository · GitHub | [raw.githubusercontent.com/asapdiscovery/asap-polaris-blind-challenge-...](https://raw.githubusercontent.com/asapdiscovery/asap-polaris-blind-challenge-examples/56fcb82739721616a1ed6690f826e12befcb42d6/README.md) | [capture 2026-11-05](https://web.archive.org/web/20261105110841/https://raw.githubusercontent.com/asapdiscovery/asap-polaris-blind-challenge-examples/56fcb82739721616a1ed6690f826e12befcb42d6/README.md) |
-| S9 | `src-github-asap-polaris-challenge-license` | repository · GitHub | [raw.githubusercontent.com/asapdiscovery/asap-polaris-blind-challenge-...](https://raw.githubusercontent.com/asapdiscovery/asap-polaris-blind-challenge-examples/56fcb82739721616a1ed6690f826e12befcb42d6/LICENSE) | [capture 2026-11-05](https://web.archive.org/web/20261105110716/https://raw.githubusercontent.com/asapdiscovery/asap-polaris-blind-challenge-examples/56fcb82739721616a1ed6690f826e12befcb42d6/LICENSE) |
-| S10 | `src-openadmet-blind-challenges` | documentation · OpenADMET | [openadmet.org/blindchallenges/](https://openadmet.org/blindchallenges/) | [capture 2026-11-05](https://web.archive.org/web/20261105111948/https://openadmet.org/blindchallenges/) |
+| S5 | `src-jcim-2025-polaris-pose-priors` | paper · Journal of Chemical Information and Modeling | [pmc.ncbi.nlm.nih.gov/articles/PMC13428298/](https://pmc.ncbi.nlm.nih.gov/articles/PMC13428298/) | none (not-required) |
+| S6 | `src-openadmet-publications` | documentation · OpenADMET | [openadmet.org/publications/](https://openadmet.org/publications/) | [capture 2026-11-05](https://web.archive.org/web/20261105112029/https://openadmet.org/publications/) |
+| S7 | `src-zenodo-15582067` | dataset-card · Zenodo | [zenodo.org/api/records/15582067](https://zenodo.org/api/records/15582067) | none (not-required) |
+| S8 | `src-polaris-antiviral-admet-2025` | leaderboard-page · Polaris Hub | [polarishub.io/competitions/asap-discovery/antiviral-admet-2025](https://polarishub.io/competitions/asap-discovery/antiviral-admet-2025) | [capture 2026-11-05](https://web.archive.org/web/20261105112318/https://polarishub.io/competitions/asap-discovery/antiviral-admet-2025) |
+| S9 | `src-github-asap-polaris-challenge-readme` | repository · GitHub | [raw.githubusercontent.com/asapdiscovery/asap-polaris-blind-challenge-...](https://raw.githubusercontent.com/asapdiscovery/asap-polaris-blind-challenge-examples/56fcb82739721616a1ed6690f826e12befcb42d6/README.md) | [capture 2026-11-05](https://web.archive.org/web/20261105110841/https://raw.githubusercontent.com/asapdiscovery/asap-polaris-blind-challenge-examples/56fcb82739721616a1ed6690f826e12befcb42d6/README.md) |
+| S10 | `src-github-asap-polaris-challenge-license` | repository · GitHub | [raw.githubusercontent.com/asapdiscovery/asap-polaris-blind-challenge-...](https://raw.githubusercontent.com/asapdiscovery/asap-polaris-blind-challenge-examples/56fcb82739721616a1ed6690f826e12befcb42d6/LICENSE) | [capture 2026-11-05](https://web.archive.org/web/20261105110716/https://raw.githubusercontent.com/asapdiscovery/asap-polaris-blind-challenge-examples/56fcb82739721616a1ed6690f826e12befcb42d6/LICENSE) |
+| S11 | `src-openadmet-blind-challenges` | documentation · OpenADMET | [openadmet.org/blindchallenges/](https://openadmet.org/blindchallenges/) | [capture 2026-11-05](https://web.archive.org/web/20261105111948/https://openadmet.org/blindchallenges/) |
 
-**Evidence** (57 quoted fields), by checklist area:
+**Evidence** (58 quoted fields), by checklist area:
 
 #### asap-antiviral-competition · Identity and id
 
@@ -1489,7 +1490,7 @@ A two-month blind challenge run in early 2025 by the ASAP Discovery Consortium w
   > We report the outcomes and key insights from an open science community blind challenge focused on computational methods in drug discovery
 - `released` = 2025-01-13 · [S2][asap-antiviral-competition-s2]
   > Sample data released: December 3 (2024) Challenge start: Jan 13 (2025)
-- `lineage` = role root · [S10][asap-antiviral-competition-s10]
+- `lineage` = role root · [S11][asap-antiviral-competition-s11]
   > ASAP-Polaris-OpenADMET Antiviral Challenge An earlier OpenADMET-associated community blind challenge focused on pan-coronavirus drug discovery data
 
 #### asap-antiviral-competition · Domain and capabilities
@@ -1533,7 +1534,7 @@ Considered and rejected:
 - `execution.reproducibility_tier` = fully-automatable · [S1][asap-antiviral-competition-s1]
   - why: The data is public and the evaluation package that produced the rankings, with its per-subchallenge exclusion lists, is in the examples repository under MIT, so a score can be recomputed without a human, a wet lab or the maintainer. The blind condition cannot be recreated.
   > evaluation logic was open-sourced on GitHub
-- `execution.harness` = The examples repository's evaluation package (evaluation/potency.py, admet.py, ligand\_poses.py, with bootstrapping.py and cld.py for the intervals and compact letter display) over the Polaris Python client, with two notebooks showing how a submission is built · [S8][asap-antiviral-competition-s8]
+- `execution.harness` = The examples repository's evaluation package (evaluation/potency.py, admet.py, ligand\_poses.py, with bootstrapping.py and cld.py for the intervals and compact letter display) over the Polaris Python client, with two notebooks showing how a submission is built · [S9][asap-antiviral-competition-s9]
   > Example notebooks for the 2025 \[Polaris\](https://polarishub.io/) x \[ASAP\](https://asapdiscovery.org/) x \[OpenADMET\](https://openadmet.org/) blind challenge in computational approaches to drug discovery.
 - `execution.harness_gotcha` · [S1][asap-antiviral-competition-s1]
   > participants were required to submit a serialized RDKit molecule of the ligand only, pre-aligned to a reference structure
@@ -1545,6 +1546,8 @@ Considered and rejected:
 
 - `as_used` = protocol A participant team's retrospective comparison of classical machine learning with deep learning on the potency and ADMET tracks, reporting its own challenge placings (first on the SARS-CoV-2 pIC50 endpoint by Pearson R, fourth on aggregated ADME) and re-running the comparison with statistical tests after the data was unblinded.; split The challenge test sets, potency and ADMET · [S4][asap-antiviral-competition-s4]
   > classical methods remain highly competitive for predicting potency, modern deep learning algorithms significantly outperformed traditional machine learning in ADME prediction
+- `as_used` = protocol A participant team's docking workflow for the pose track, ensemble docking with Vina-GPU and fragment-derived priors from the training crystal structures, with MM/GBSA as the fallback scorer, reported as the challenge scores poses (the share of test ligands within 2 Å of the crystal pose).; split The challenge's time-split pose test sets, SARS-CoV-2 and MERS-CoV main protease · [S5][asap-antiviral-competition-s5]
+  > Overall, our method performed competitively and achieved over 50% success in predicting ligand poses within 2 Å RMSD for both SARS-CoV-2 and MERS-CoV protease targets.
 - `data.access` = fully-open · [S1][asap-antiviral-competition-s1]
   - why: After the close the organisers published the participant-facing data and the unblinded test data; the Zenodo deposit holds the potency and ADMET tables and the pose structures under CC BY 4.0.
   > we openly posted the participant-facing challenge dataset on both the Polaris platform and Zenodo
@@ -1552,7 +1555,7 @@ Considered and rejected:
   > At test time, we will only provide the CXSMILES.
 - `data.access_by_phase.after_edition` = fully-open. The test data was published at the preclinical-candidate disclosure on 2025-03-25, and the datasets are on Polaris, Zenodo (CC BY 4.0) and Hugging Face. · [S1][asap-antiviral-competition-s1]
   > after this date all test set data was published
-- `data.refresh` = static · [S6][asap-antiviral-competition-s6]
+- `data.refresh` = static · [S7][asap-antiviral-competition-s7]
   - why: One round, one dataset, now fixed and deposited. The organisers' later challenges use other donors' data and other endpoints rather than re-running this one (lineage\_note).
   > Raw datasets for the ASAP-Polaris-OpenADMET blind challenge.
 - `data.data_provenance` = experimental-measurement · [S1][asap-antiviral-competition-s1]
@@ -1572,23 +1575,23 @@ Considered and rejected:
 - `data.ceiling_anchor_type` = experimental-replicate · [S1][asap-antiviral-competition-s1]
   - why: The paper places the top potency entry's error against assay reproducibility rather than against zero error, citing an intra-assay variability of about 0.3 log units and a Kendall tau of about 0.71 between rigorously curated repeat measurements as a rough upper bound.
   > these provide a rough estimate of the upper bound of intra-assay variability
-- `data.dataset_licence` = CC-BY-4.0 · [S6][asap-antiviral-competition-s6]
+- `data.dataset_licence` = CC-BY-4.0 · [S7][asap-antiviral-competition-s7]
   > "id": "cc-by-4.0"
 - `data.size` = count 297; unit test molecules (each predicted for two targets); subset potency subchallenge · [S2][asap-antiviral-competition-s2]
   > Duration: 2 monthsTrain size: 1,031Test size: 297
 - `data.size` = count 195; unit test crystal structures; subset ligand-pose subchallenge · [S3][asap-antiviral-competition-s3]
   > Duration: 2 monthsTrain size: 770Test size: 195
-- `data.size` = count 126; unit test molecules (each predicted for five endpoints); subset ADMET subchallenge · [S7][asap-antiviral-competition-s7]
+- `data.size` = count 126; unit test molecules (each predicted for five endpoints); subset ADMET subchallenge · [S8][asap-antiviral-competition-s8]
   > Duration: 2 monthsTrain size: 434Test size: 126
 - `data.size` = count 1031; unit training molecules; subset potency subchallenge · [S2][asap-antiviral-competition-s2]
   > Duration: 2 monthsTrain size: 1,031Test size: 297
 - `data.size` = count 770; unit training crystal structures (COVID Moonshot, SARS-CoV-2 Mpro only); subset ligand-pose subchallenge · [S1][asap-antiviral-competition-s1]
   > was used as the training set totaling 770 structures for SARS-CoV-2 Mpro only
-- `data.size` = count 434; unit training molecules; subset ADMET subchallenge · [S7][asap-antiviral-competition-s7]
+- `data.size` = count 434; unit training molecules; subset ADMET subchallenge · [S8][asap-antiviral-competition-s8]
   > Duration: 2 monthsTrain size: 434Test size: 126
 - `data.size` = count 93; unit submissions on the final leaderboard (381 submissions from 66 participants over the challenge); subset all three subchallenges · [S1][asap-antiviral-competition-s1]
   > including 381 challenge submissions across 66 unique participants, and with a total of 93 submissions for the final leaderboard
-- `execution.code_licence` = MIT · [S9][asap-antiviral-competition-s9]
+- `execution.code_licence` = MIT · [S10][asap-antiviral-competition-s10]
   > MIT License
 - `subsets` = id asap-antiviral-competition#potency; label Potency, pIC50 against SARS-CoV-2 Mpro and MERS-CoV Mpro; items 297; scored_separately true · [S2][asap-antiviral-competition-s2]
   > Duration: 2 monthsTrain size: 1,031Test size: 297
@@ -1602,9 +1605,9 @@ Considered and rejected:
   > the test set comprised 98 SARS-CoV-2 Mpro structures and 97 MERS-CoV Mpro structures
 - `subsets` = id asap-antiviral-competition#poses-mers-cov; label MERS-CoV Mpro test structures; parent asap-antiviral-competition#ligand-poses; items 97 · [S1][asap-antiviral-competition-s1]
   > the test set comprised 98 SARS-CoV-2 Mpro structures and 97 MERS-CoV Mpro structures
-- `subsets` = id asap-antiviral-competition#admet; label ADMET, five endpoints (MLM, HLM, KSOL, LogD, MDR1-MDCKII permeability); items 126; scored_separately true · [S7][asap-antiviral-competition-s7]
+- `subsets` = id asap-antiviral-competition#admet; label ADMET, five endpoints (MLM, HLM, KSOL, LogD, MDR1-MDCKII permeability); items 126; scored_separately true · [S8][asap-antiviral-competition-s8]
   > Duration: 2 monthsTrain size: 434Test size: 126
-- `subsets` = id asap-antiviral-competition#admet; label ADMET, five endpoints (MLM, HLM, KSOL, LogD, MDR1-MDCKII permeability); items 126; scored_separately true · [S7][asap-antiviral-competition-s7]
+- `subsets` = id asap-antiviral-competition#admet; label ADMET, five endpoints (MLM, HLM, KSOL, LogD, MDR1-MDCKII permeability); items 126; scored_separately true · [S8][asap-antiviral-competition-s8]
   > We will evaluate your submission using MAE on the log transformed endpoints, after clipping to the strictly positive detection limit.
 
 #### asap-antiviral-competition · Governance and independence
@@ -1628,7 +1631,7 @@ Considered and rejected:
 
 #### asap-antiviral-competition · Lifecycle and activity
 
-- `lifecycle` = active · [S5][asap-antiviral-competition-s5]
+- `lifecycle` = active · [S6][asap-antiviral-competition-s6]
   - why: The competition itself is over, but its unblinded data is still used as a benchmark. The organisers' publication list counts 29 papers using OpenADMET datasets, 26 of them from outside the organisers, and names this challenge's potency, pose and ADMET sets among them with the endpoints each paper used; a participant team's preprint reporting against it is dated November 2025, and the overview paper appeared in February 2026.
   > 29 papers that use OpenADMET datasets: 3 challenge overview papers from the organizers and 26 from the wider community
 - `activity` = closed · [S2][asap-antiviral-competition-s2]
@@ -1643,7 +1646,7 @@ Considered and rejected:
 3. (field `data.ceiling_anchor_type`, needs a specialist) ceiling\_anchor\_type is experimental-replicate from the potency discussion's assay-variability figures, which are literature estimates rather than replicates of these test compounds. The pose track has only the metric's bound and the ADMET endpoints have no stated anchor, and one field must stand for all three.
 4. (field `designed_for_subjects`, needs a specialist) scientific-surrogate-model was rejected for designed\_for\_subjects although the paper reads co-folding as a possible surrogate for crystallography and the endpoints are assay readouts. The rejection follows posebusters and runs-n-poses, which treat a stored measurement as a reference rather than a process emulated; a reviewer may disagree, and the choice changes nothing in the comparability profile.
 5. (field `evaluation_method`) entrant-relative-ranking was rejected although the compact-letter display that the leaderboards publish beside each score comes from pairwise Tukey HSD tests over the entrant pool, so a letter moves when the pool changes. The headline figure itself does not.
-6. (field `lineage`) Whether this competition should instead be curated as the first round of an OpenADMET blind-challenge family, with ExpansionRx, PXR and CYP as later editions. It is modelled as its own benchmark because the donors, endpoints, platforms and organisers differ; only OpenADMET's own index was read on this, not the later challenges' pages. · [S10][asap-antiviral-competition-s10]
+6. (field `lineage`) Whether this competition should instead be curated as the first round of an OpenADMET blind-challenge family, with ExpansionRx, PXR and CYP as later editions. It is modelled as its own benchmark because the donors, endpoints, platforms and organisers differ; only OpenADMET's own index was read on this, not the later challenges' pages. · [S11][asap-antiviral-competition-s11]
    > ASAP-Polaris-OpenADMET Antiviral Challenge An earlier OpenADMET-associated community blind challenge focused on pan-coronavirus drug discovery data
 7. (field `lifecycle`) lifecycle active rests on the maintainers' own publication list (29 papers using OpenADMET datasets, 26 from outside) and one participant preprint's abstract. No independent paper's full text was read, because the one participant paper tried on PubMed Central answered with a captcha (unreachable).
 8. (field `data.access`) data.access fully-open describes the catalogued present; the blind condition that produced the published standings cannot be recreated, which access\_by\_phase records but reproducible\_by\_third\_party cannot express.
@@ -1667,12 +1670,13 @@ Considered and rejected:
 [asap-antiviral-competition-s2]: https://polarishub.io/competitions/asap-discovery/antiviral-potency-2025
 [asap-antiviral-competition-s3]: https://polarishub.io/competitions/asap-discovery/antiviral-ligand-poses-2025
 [asap-antiviral-competition-s4]: https://api.crossref.org/works/10.26434/chemrxiv-2025-64fcb-v3
-[asap-antiviral-competition-s5]: https://openadmet.org/publications/
-[asap-antiviral-competition-s6]: https://zenodo.org/api/records/15582067
-[asap-antiviral-competition-s7]: https://polarishub.io/competitions/asap-discovery/antiviral-admet-2025
-[asap-antiviral-competition-s8]: https://raw.githubusercontent.com/asapdiscovery/asap-polaris-blind-challenge-examples/56fcb82739721616a1ed6690f826e12befcb42d6/README.md
-[asap-antiviral-competition-s9]: https://raw.githubusercontent.com/asapdiscovery/asap-polaris-blind-challenge-examples/56fcb82739721616a1ed6690f826e12befcb42d6/LICENSE
-[asap-antiviral-competition-s10]: https://openadmet.org/blindchallenges/
+[asap-antiviral-competition-s5]: https://pmc.ncbi.nlm.nih.gov/articles/PMC13428298/
+[asap-antiviral-competition-s6]: https://openadmet.org/publications/
+[asap-antiviral-competition-s7]: https://zenodo.org/api/records/15582067
+[asap-antiviral-competition-s8]: https://polarishub.io/competitions/asap-discovery/antiviral-admet-2025
+[asap-antiviral-competition-s9]: https://raw.githubusercontent.com/asapdiscovery/asap-polaris-blind-challenge-examples/56fcb82739721616a1ed6690f826e12befcb42d6/README.md
+[asap-antiviral-competition-s10]: https://raw.githubusercontent.com/asapdiscovery/asap-polaris-blind-challenge-examples/56fcb82739721616a1ed6690f826e12befcb42d6/LICENSE
+[asap-antiviral-competition-s11]: https://openadmet.org/blindchallenges/
 
 ### 2.8 BEELINE (beeline)
 
