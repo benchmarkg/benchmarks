@@ -99,6 +99,8 @@ A benchmark and shared-task series for grounded question answering from electron
 | S4 | `src-acl-2026-cl4health-1-23-pdf` | paper · ELRA Language Resources Association | [aclanthology.org/2026.cl4health-1.23.pdf](https://aclanthology.org/2026.cl4health-1.23.pdf) | none (not-required) |
 | S5 | `src-arxiv-2506-04156-v1` | preprint · arXiv | [arxiv.org/pdf/2506.04156v1](https://arxiv.org/pdf/2506.04156v1) | none (not-required) |
 | S6 | `src-github-archehr-qa-2026-licence` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/archehr-qa-2026/main/LICENSE (not linked: a personal account) | none (withheld) |
+| S7 | `src-codabench-archehr-qa-12865` | leaderboard-page · Codabench | [www.codabench.org/api/competitions/12865/](https://www.codabench.org/api/competitions/12865/) | none (withheld) |
+| S8 | `src-codabench-archehr-qa-5302` | leaderboard-page · Codabench | [www.codabench.org/api/competitions/5302/](https://www.codabench.org/api/competitions/5302/) | none (withheld) |
 
 **Evidence** (55 quoted fields), by checklist area:
 
@@ -258,8 +260,8 @@ Considered and rejected:
 1. (field `domain`) Domain primary is medicine-health/clinical-qa, whose definition asks for a determinate answer; here the evidence set is determinate but the answer is free text scored against one clinician reference, and the 2026 question-interpretation subtask answers nothing. Logged as taxonomy/\_failures/2026-11-27-archehr-qa-001 with a proposed leaf for question answering over a patient's own record. language/understanding is secondary by the lexglue reading of the language family's exclusion. · [S4][archehr-qa-s4]
    > a single reference output may not capture the full range of clinically acceptable responses
 2. (field `paper`) The Scientific Data article (DOI 10.1038/s41597-026-06639-z), the dataset's version of record, was not read because www.nature.com's robots.txt disallows ClaudeBot, Claude-Web and anthropic-ai; paper cites arXiv 2506.04156 v1 (2025-06-04), the only arXiv version, which may differ from the journal text. paper.doi records the journal DOI.
-3. (field `activity`) The Codabench competitions were not read. The API record for competition 5302 answered HTTP 302 to a bot-check page, which was not bypassed, so activity rests on PhysioNet calling the 2025 board archived and on the task site's notice that 2026 concluded. If any board still scores new submissions, activity becomes leaderboard-live-no-round. Re-check after 2027-01-31 for a 2027 call, which would make it round-scheduled or accepting-submissions. · [S1][archehr-qa-s1]
-   > Codabench competition page (archived leaderboard with submission results)
+3. (field `activity`) activity reads between-rounds although each of the five Codabench boards keeps its Development phase open (status Current, no end date, at most three submissions per person; read 2026-12-04). That phase scores only the released development cases and exists to test submissions, every Test phase closed on its date, and PhysioNet calls the 2025 page an archived leaderboard. If a reviewer counts the open Development phases as a standing leaderboard, activity becomes leaderboard-live-no-round. Re-check after 2027-01-31 for a 2027 call, which would make it round-scheduled or accepting-submissions. · [S7][archehr-qa-s7]
+   > This is to allow test submissions to Codabench using the development dataset.
 4. (field `versions`) The 2025 participation counts disagree. The 2025 overview reports 29 teams and 75 systems; the dataset preprint reports 76 submissions from 30 teams. The entry follows the overview. · [S5][archehr-qa-s5]
    > A total of 76 successful system submissions from 30 participating teams were recorded
 5. (field `data.contamination_risk`) The 2026 alignment subtask's test split (IDs 21-167) includes the 2025 test cases, and PhysioNet's version 1.3 (2026-01-01) added clinician answers with sentence-level citations for cases 1-134 before that subtask's test release in February 2026. If those citations are its gold links, cases 21-134 of the alignment score were public to credentialed users when it ran, and contamination\_risk should be high for that subset. The files were not opened. · [S1][archehr-qa-s1]
@@ -288,6 +290,8 @@ Considered and rejected:
 [archehr-qa-s2]: https://aclanthology.org/2025.bionlp-1.34.pdf
 [archehr-qa-s4]: https://aclanthology.org/2026.cl4health-1.23.pdf
 [archehr-qa-s5]: https://arxiv.org/pdf/2506.04156v1
+[archehr-qa-s7]: https://www.codabench.org/api/competitions/12865/
+[archehr-qa-s8]: https://www.codabench.org/api/competitions/5302/
 
 ### 2.2 ACI-Bench (aci-bench)
 
