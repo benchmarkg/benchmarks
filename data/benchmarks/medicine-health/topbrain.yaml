@@ -2,7 +2,7 @@
 #
 # P1-S12 sweep follow-up: a new entry from the 2026-11-16 medicine-health sweep's new-candidate finding.
 # Filled from medRxiv's JSON details record of the challenge preprint (doi 10.64898/2026.05.28.26354312; its page on
-# www.medrxiv.org answered HTTP 429, so only the record's abstract was read); the TopBrain 2025 home, Data,
+# www.medrxiv.org answered HTTP 429 on 2026-11-28; its v1 PDF was read on 2026-12-04); the TopBrain 2025 home, Data,
 # Assessment, Participation Rules and Organizers pages on topbrain2025.grand-challenge.org and the TopBrain 2026
 # (version 2) home and Assessment pages on topbrain2026.grand-challenge.org, scripts and styles stripped; Zenodo's
 # record of the data release, v3 (21972006); the evaluation-metrics repository's README at commit 7d02e25
@@ -51,8 +51,9 @@ paper:
   doi: 10.64898/2026.05.28.26354312
   version_read: null
   source: src-medrxiv-api-2026-05-28-26354312
-paper_note: The medRxiv preprint (v1, 2026-05-30; no journal version in the record). Only the API
-  record's abstract was read; the preprint's page answered HTTP 429.
+paper_note: The medRxiv preprint (v1, 2026-05-30; no journal version in the record). Its page
+  answered HTTP 429 on 2026-11-28, so only the API record's abstract was read then; the v1 PDF was
+  read on 2026-12-04 for the ranking rule and the annotation protocol.
 released: 2025-07-30
 released_note: The first batch of training data; the second followed on 2025-08-14.
 released_source: src-gc-topbrain2025-home
@@ -101,19 +102,18 @@ evaluation_method:
   - domain-metric
   - classification-metric
   - composite
+  - entrant-relative-ranking
 evaluation_method_basis:
   reason: Class-averaged Dice, clDice, HD95, the connected-component and invalid-neighbour errors
     and (in 2026) the contamination metrics are segmentation metrics; the side-road vessel F1 is a
     general detection statistic. The metrics are combined with equal weights (six in 2025, twelve in
-    2026), which is a combination of sub-scores from different methods (composite).
+    2026), which is a combination of sub-scores from different methods (composite). The 2025
+    leaderboard ranked entrants by averaging their rank positions across the six metrics, a rank
+    aggregation (entrant-relative-ranking; the challenge preprint, review_checks).
   source: src-gc-topbrain2026-assessment
   quote: Seven categories of evaluation metrics, in total 12 metrics with equal weights, for the
     whole brain anatomical vessel segmentation task
 evaluation_method_considered_and_rejected:
-  - term: entrant-relative-ranking
-    reason: The pages read say the metrics have equal weights but not whether they are combined as
-      scores or as ranks against the other entrants; the summary paper's ranking passage was not
-      read (review_checks).
   - term: human-expert-eval
     reason: No expert judges a submission; the scoring is automatic against the reference masks.
 designed_for_subjects:
@@ -173,8 +173,11 @@ learned_entrant_evidence:
 evaluation_target: learned-system
 execution_mode: automated
 ground_truth_source: held-out-labels
-ground_truth_source_note: Voxel annotations under the challenge's unified vessel scheme; who drew
-  them is in the preprint's full text, which was not read. The test labels stay with the organisers.
+ground_truth_source_note: Voxel annotations under the challenge's unified vessel scheme, made by a
+  doctoral researcher trained for the task by a senior neurosurgeon; a segmentation model
+  pre-annotated the images, the researcher corrected and verified the labels voxel by voxel, and the
+  neurosurgeon adjudicated uncertain cases (the challenge preprint). The test labels stay with the
+  organisers.
 reproducible_by_third_party: false
 reproducible_by_third_party_basis:
   reason: The test patients' images and labels were never released, and containers run on the
@@ -218,8 +221,10 @@ data:
   data_provenance:
     - real-world-instrument
   data_provenance_note: CT and MR angiograms of TopCoW patients with both modalities, re-annotated
-    from TopCoW's Circle of Willis labels to the whole brain. Who annotated them is in the
-    preprint's full text, which was not read, so expert-authored is not recorded.
+    from TopCoW's Circle of Willis labels to the whole brain. The preprint describes the labels as
+    model pre-annotations corrected by a doctoral researcher trained for the task, with a senior
+    neurosurgeon adjudicating uncertain cases, so expert-authored's exclusion test (knowledge
+    acquired for the task; experts only reviewing) leaves it out (review_checks).
   data_provenance_source: src-gc-topbrain2025-data
   data_provenance_quote: Training and test cases are from the TopCoW dataset that had a MRA and CTA
     joint-modality pair for each patient.
@@ -305,10 +310,10 @@ governance:
   independence_flags_note: The organisers hold the test set and every score comes from the platform.
     The rules let members of the organisers' research groups take part and appear on the leaderboard
     without awards, and the 2025 award rule speaks of organiser teams; the leaderboards were not
-    read, so whether an organiser team entered or ranked is not shown and
-    maintainer-competes-on-own-benchmark is not set (review_checks). The TA36 baseline is the
-    organisers' own container, scored beside entrants. The challenge is funded by the Helmut Horten
-    Foundation.
+    read, but the challenge preprint's results table marks three ranked teams as including at least
+    one organising committee member. maintainer-competes-on-own-benchmark is not set
+    (review_checks). The TA36 baseline is the organisers' own container, scored beside entrants. The
+    challenge is funded by the Helmut Horten Foundation.
   independence_assessed: true
   funding:
     source: src-gc-topbrain2025-organizers
@@ -473,6 +478,7 @@ curation:
   verification_status: ai-drafted-unverified
   sources:
     - src-medrxiv-api-2026-05-28-26354312
+    - src-medrxiv-2026-05-28-26354312-v1
     - src-gc-topbrain2025-home
     - src-gc-topbrain2025-data
     - src-gc-topbrain2025-assessment
@@ -523,26 +529,34 @@ curation:
       source: src-gc-topbrain2025-rules
       quote: Top 3 teams (excluding the organizer teams) from each of the two tracks will be
         publicly named
-    - check: entrant-relative-ranking is not tagged. The pages give equal weights to the metrics but
-        not whether they are averaged as values or as ranks; the summary paper's full text, which
-        would say, answered HTTP 429.
+    - check: entrant-relative-ranking rests on the 2025 leaderboard, which averaged each entrant's
+        rank positions across its six metrics. The 2026 pages give twelve metrics with equal weights
+        and do not say whether values or ranks are averaged.
       field: evaluation_method
-    - check: data_provenance lacks expert-authored, and ground_truth_source_note leaves the
-        annotators unnamed, because the preprint's methods were not read; TopCoW's annotation
-        protocol is the likely source.
+      source: src-medrxiv-2026-05-28-26354312-v1
+      quote: The final leaderboard rank was determined by averaging the rank positions across all
+        six metrics.
+    - check: maintainer-competes-on-own-benchmark is not set although the preprint's results table
+        marks three ranked teams as including at least one organising committee member. The
+        2026-11-18 rule sets the flag on an affiliation the maintainers list, never on names; this
+        marker is the organisers' own statement about team membership, so whether it meets the rule
+        is the maintainer's call.
+      field: governance.independence_flags
+      source: src-medrxiv-2026-05-28-26354312-v1
+      quote: indicates teams that include at least one organizing committee member.
+    - check: data_provenance leaves out expert-authored by its exclusion test. The preprint's
+        annotator, a doctoral researcher, was trained for the task by a senior neurosurgeon, who
+        adjudicated uncertain cases, and the labels began as model pre-annotations. A reviewer who
+        counts the adjudication as expert authorship would add it.
       field: data.data_provenance
+      source: src-medrxiv-2026-05-28-26354312-v1
+      quote: Voxel-level annotations were performed by a doctoral researcher
     - check: The 2026 version's training data on Zenodo are the 2025 patients with added labels; the
         test-set counts for 2026 and its submission limits were not stated on the pages read.
       field: data.size
     - check: The as_used row reads arXiv 2602.00391's abstract only; which TopBrain volumes it
         tested on (the public training set, presumably) is in its full text.
       field: as_used
-  unreachable:
-    - url: https://www.medrxiv.org/content/10.64898/2026.05.28.26354312v1
-      http_status: 429
-      consequence: The preprint's full text was not read (Cloudflare error 1015, rate-limited); the
-        abstract and dates come from medRxiv's API record, and the annotation protocol and ranking
-        method stay unread.
   personal_data_excluded:
     - source: src-medrxiv-api-2026-05-28-26354312
       what: The author list and the corresponding author's name and institution fields.
@@ -563,3 +577,6 @@ curation:
       what: The citations' author names and the two contacts' names and e-mail addresses.
     - source: src-arxiv-2602-00391
       what: The author list and the submitter line.
+    - source: src-medrxiv-2026-05-28-26354312-v1
+      what: The author list, the annotators' and the neurosurgeon's initials in the methods, and the
+        participating teams' member lists.
