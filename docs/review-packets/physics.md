@@ -63,7 +63,7 @@ Not in this packet (10): `collider-bench`, `icecube-neutrinos-in-deep-ice`, `jet
 
 ### 2.1 Fast Calorimeter Simulation Challenge 2022 (calochallenge-2022)
 
-`data/benchmarks/physics/calochallenge-2022.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-10-14
+`data/benchmarks/physics/calochallenge-2022.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-02
 
 *Generative surrogates for Geant4 calorimeter showers on four datasets, scored on fidelity, generation time and size.*
 
@@ -247,7 +247,7 @@ Considered and rejected:
 
 ### 2.2 AirfRANS (airfrans)
 
-`data/benchmarks/physics/airfrans.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-10-14
+`data/benchmarks/physics/airfrans.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-02
 
 *1,000 RANS simulations of subsonic airfoil flow, for learned surrogates of the flow fields and the drag and lift.*
 
@@ -646,7 +646,7 @@ Considered and rejected:
 
 ### 2.4 TrackML Particle Tracking Challenge (trackml)
 
-`data/benchmarks/physics/trackml.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-10-14
+`data/benchmarks/physics/trackml.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-02
 
 *Grouping simulated LHC detector hits into particle tracks, in a 2018 Kaggle accuracy phase and a Codalab speed phase.*
 
@@ -1269,7 +1269,7 @@ Considered and rejected:
 
 ### 2.7 QCircuitBench (qcircuitbench)
 
-`data/benchmarks/physics/qcircuitbench.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-10-14
+`data/benchmarks/physics/qcircuitbench.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-02
 
 *Quantum algorithm design as code generation: LLMs write OpenQASM circuits for 25 algorithms, verified by simulation.*
 
@@ -1441,7 +1441,7 @@ Considered and rejected:
 
 ### 2.8 SRBench (srbench)
 
-`data/benchmarks/physics/srbench.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-10-14
+`data/benchmarks/physics/srbench.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-02
 
 *Living benchmark of symbolic regression methods: R^2 and model size on PMLB data, and recovery of known physics laws.*
 
@@ -1575,7 +1575,7 @@ A living benchmark for symbolic regression (SR), the search for a closed-form ex
 #### srbench · Lifecycle and activity
 
 - `lifecycle` = active · [S3][srbench-s3]
-  - why: The entry is the family, whose current edition is SRBench 2025, and results are still produced on its suites; a May 2026 paper reports on the v2.0 suite against 19 baselines. The repository was last pushed on 2026-09-21 (GitHub API).
+  - why: The entry is the family, whose current edition is SRBench 2025, and results are still produced on its suites; a May 2026 paper reports on the v2.0 suite against 19 baselines. The repository was last pushed on 2026-10-15 (GitHub API, read on 2026-12-02).
   > On SRBench across three noise levels, against 19 baselines
 - `activity` = accepting-submissions · S4
   - why: Method authors can contribute now by pull request; once the method passes the tests and is reviewed it becomes part of the benchmark. The benchmark has no rounds of its own; its editions are maintainer re-runs.
