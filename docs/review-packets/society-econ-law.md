@@ -59,7 +59,7 @@ Not in this packet (9): `access-to-justice-benchmark`, `biglaw-bench`, `financeb
 | 2.6 | [GLEE](#26-glee-glee) | `economics-simulation` | 42 | 9 |
 | 2.7 | [MathTutorBench](#27-mathtutorbench-mathtutorbench) | `education-tutoring` | 46 | 9 |
 | 2.8 | [ObliQA](#28-obliqa-obliqa) | `policy-analysis` | 41 | 11 |
-| 2.9 | [SimulacraBench](#29-simulacrabench-simulacrabench) | `social-simulation` | 38 | 9 |
+| 2.9 | [SimulacraBench](#29-simulacrabench-simulacrabench) | `social-simulation` | 38 | 10 |
 | 2.10 | [FutureEval](#210-futureeval-futureeval) | `forecasting-prediction-markets` | 44 | 12 |
 
 ### 2.1 Remote Labor Index (remote-labor-index)
@@ -1954,7 +1954,7 @@ A NeurIPS 2026 competition that tests how well submitted systems stand in for ha
 - `history` = date 2026-11-20; event channel-closed; field governance.submission\_process; from sandboxed-rerun · [S4][simulacrabench-s4]
   > Submissions closed November 20, 2026, 7:00 AM EST.
 
-**Open review checks** (9):
+**Open review checks** (10):
 
 1. (field `capability`) calibration-uncertainty is the only capability, assigned on its inclusion test (a scored distribution). Its definition, a system's confidence in its own output, fits a distribution over another person's answer loosely, and the benchmark's central claim, faithful simulation of a population, has no term (taxonomy/\_failures/2026-09-28-simulacrabench-001 proposes population-response-modelling).
 2. (field `governance.submission_process`) publication-gated rests on Codabench's Terms (rule 7). The site says only winning teams supply a method description and everyone else submits code alone; if the site's reading holds, the requirement is for prizes only and the term goes. · [S5][simulacrabench-s5]
@@ -1967,7 +1967,8 @@ A NeurIPS 2026 competition that tests how well submitted systems stand in for ha
    > N total 10,300 19,800 6,900
 7. (field `lifecycle`) lifecycle reads active while the NeurIPS session, where the winning teams present, is still to come. The competition has ended with its winners announced, no paper and no later edition announced, so mature may fit after the session.
 8. (field `activity`) activity reads closed because SimulacraBench ran as one NeurIPS 2026 competition and no later edition is announced; if one is, between-rounds is the reading until its round opens.
-9. (field `data.submission_limit`) The development phase's daily quota is three on today's site and in config.yml from 2026-10-26, where the site read on 2026-10-14 said one. Whether Codabench's phase allowed one a day until late October and three after, or three throughout, is not settled; its API now answers this project's fetcher with a bot check, so its phase record was not re-read. · [S1][simulacrabench-s1]
+9. (field `execution.harness`) Codabench's record, re-read on 2026-12-04, no longer carries three of the four quotes taken from it. The scoring program has a new revision; the development phase now ends at 12:00 UTC, not 07:55 UTC, on 2026-11-14; and rule 7 now says where the method description is submitted (OpenReview). These facts stand on the 2026-10-14 reading; a new Source for the record would bring them up to date.
+10. (field `data.submission_limit`) The development phase's daily quota is three on today's site and in config.yml from 2026-10-26, where the site read on 2026-10-14 said one. Whether Codabench's phase allowed one a day until late October and three after, or three throughout, is not settled; Codabench's record, read again on 2026-12-04, gives three a day for the development phase, but it shows only the current setting. · [S1][simulacrabench-s1]
    > one leaderboard submission
 
 **Reviewer checklist** for `simulacrabench`:
