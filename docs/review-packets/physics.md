@@ -890,6 +890,8 @@ A two-phase NeurIPS competition and dataset from the FAIR Universe project, led 
 | S13 | `src-arxiv-2604-14451` | preprint · arXiv | [arxiv.org/abs/2604.14451](https://arxiv.org/abs/2604.14451) | none (not-required) |
 | S14 | `src-arxiv-2611-10228` | preprint · arXiv | [arxiv.org/abs/2611.10228](https://arxiv.org/abs/2611.10228) | none (not-required) |
 | S15 | `src-github-cosmology-challenge-readme` | repository · GitHub | [raw.githubusercontent.com/FAIR-Universe/Cosmology\_Challenge/5ed6c02b8...](https://raw.githubusercontent.com/FAIR-Universe/Cosmology_Challenge/5ed6c02b86303704bff06d2b5b30940588548f7e/README.md) | [capture 2026-11-27](https://web.archive.org/web/20261127211342/https://raw.githubusercontent.com/FAIR-Universe/Cosmology_Challenge/5ed6c02b86303704bff06d2b5b30940588548f7e/README.md) |
+| S16 | `src-codabench-fair-universe-wl-8934` | leaderboard-page · Codabench | [www.codabench.org/api/competitions/8934/](https://www.codabench.org/api/competitions/8934/) | none (withheld) |
+| S17 | `src-codabench-fair-universe-wl-10902` | leaderboard-page · Codabench | [www.codabench.org/api/competitions/10902/](https://www.codabench.org/api/competitions/10902/) | none (withheld) |
 
 **Evidence** (51 quoted fields), by checklist area:
 
@@ -1051,7 +1053,7 @@ Considered and rejected:
 6. (field `activity`) activity closed. Codabench's API answered with a bot check, so whether either competition still scores late submissions was not read; between-rounds would fit if a third phase is announced.
 7. (field `lineage`) This entry and fair-universe-higgsml share a maintainer and a programme, and the white paper builds on the Higgs challenge. 04 S4 gives no lineage edge, since this is another task on other data rather than a derivative or successor of its items, so none is recorded. fair-universe-higgsml says the weak-lensing challenges are other benchmarks and should name this id. · [S1][fair-universe-weak-lensing-s1]
    > These include the FAIR Universe HiggsML uncertainties challenge \[17\]
-8. (field `versions`) Dates disagree across the sources. Phase 2 launched on 2026-04-22 (site news) or 2026-04-28 (its Codabench overview, used here), and its final ranking is dated 2026-10-25, 2026-10-26 or 2026-10-30. The Phase 2 winners page calls it Phase 2 of the NeurIPS 2025 challenge, though it ran as a NeurIPS 2026 competition. Codabench's own phase dates were not read. · [S8][fair-universe-weak-lensing-s8]
+8. (field `versions`) Dates disagree across the sources. Phase 2 launched on 2026-04-22 (site news) or 2026-04-28 (its Codabench overview, used here), and its final ranking is dated 2026-10-25, 2026-10-26 or 2026-10-30. The Phase 2 winners page calls it Phase 2 of the NeurIPS 2025 challenge, though it ran as a NeurIPS 2026 competition. Codabench's record, read on 2026-12-04, gives a third start date, running its Phase 2 phase from 2026-04-15 to 23:59 UTC on 2026-10-11. · [S8][fair-universe-weak-lensing-s8]
    > Phase 2 of the NeurIPS 2025 Weak Lensing ML Uncertainty Challenge has come to an end.
 9. (field `versions`) Phase 2's design changed between the 2025 pages, which announced a log-loss on each map's in-distribution probability, and the 2026 run, scored by the mean TPR at low FPR. The 2026-08-12 test-set regeneration is recorded as an erratum of phase-2, since the leaderboard was reset. · [S4][fair-universe-weak-lensing-s4]
    > Participants' models should determine the probability $p\_i$ that the given dataset is consistent with the training data.
@@ -1085,6 +1087,8 @@ Considered and rejected:
 [fair-universe-weak-lensing-s13]: https://arxiv.org/abs/2604.14451
 [fair-universe-weak-lensing-s14]: https://arxiv.org/abs/2611.10228
 [fair-universe-weak-lensing-s15]: https://raw.githubusercontent.com/FAIR-Universe/Cosmology_Challenge/5ed6c02b86303704bff06d2b5b30940588548f7e/README.md
+[fair-universe-weak-lensing-s16]: https://www.codabench.org/api/competitions/8934/
+[fair-universe-weak-lensing-s17]: https://www.codabench.org/api/competitions/10902/
 
 ### 2.6 CMT-Benchmark (cmt-benchmark)
 
