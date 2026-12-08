@@ -54,7 +54,7 @@ Not in this packet (2): `minif2f`, `omni-math`. `python scripts/review_packet.py
 | 2.5 | [PutnamBench](#25-putnambench-putnambench) | `formal-theorem-proving` | 50 | 11 |
 | 2.6 | [ASyMOB](#26-asymob-asymob) | `symbolic-manipulation` | 48 | 11 |
 | 2.7 | [GSM8K](#27-gsm8k-gsm8k) | `applied-modeling` | 50 | 12 |
-| 2.8 | [Mamo](#28-mamo-mamo) | `applied-modeling` | 42 | 10 |
+| 2.8 | [Mamo](#28-mamo-mamo) | `applied-modeling` | 42 | 11 |
 | 2.9 | [FrontierMath](#29-frontiermath-frontiermath) | `research-level-math` | 64 | 11 |
 | 2.10 | [ProcessBench](#210-processbench-processbench) | `proof-verification` | 39 | 7 |
 
@@ -1768,11 +1768,11 @@ Considered and rejected:
 
 ### 2.8 Mamo (mamo)
 
-`data/benchmarks/mathematics/mamo.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-09 · last verified 2026-11-09
+`data/benchmarks/mathematics/mamo.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-09 · last verified 2026-12-08
 
 *1,209 word problems to formulate as ODE or (MI)LP models, solved by a solver and checked against a numeric answer.*
 
-A benchmark of 1,209 real-world word problems that a language model must turn into a mathematical model, without the problem stating the model: 346 ordinary differential equation problems (196 first-order, 110 second-order, 40 systems) and 863 optimisation problems, split into Easy\_LP (652 high-school-level mixed-integer linear programs) and Complex\_LP (211 undergraduate-level LP and MILP problems). Problems were selected from ODE and optimisation textbooks and adapted, or synthesised from mathematical constructs with random parameters whose answers were computed before GPT-4 wrote a real-life scenario around them; a team including PhD holders reviewed, filtered and corrected them. For an ODE problem the model writes Python code that calls a solver (solve\_ivp, odeint) and prints the function's value at a stated time; for an optimisation problem it writes a .lp file, which the COPT solver solves for the optimal value. The solver's result is compared with the reference under a tolerance tied to the reference's decimal places, and the score is accuracy per part and a question-weighted overall. Syntax errors can be repaired by a "code modifier" (the model itself, or GPT-4-0613) that may not change the model's logic. There is no leaderboard; later work mostly scores the two LP parts, often on cleaned versions others have released.
+A benchmark of 1,209 real-world word problems that a language model must turn into a mathematical model, without the problem stating the model: 346 ordinary differential equation problems (196 first-order, 110 second-order, 40 systems) and 863 optimisation problems, split into Easy\_LP (652 high-school-level mixed-integer linear programs) and Complex\_LP (211 undergraduate-level LP and MILP problems). Problems were selected from ODE and optimisation textbooks and adapted, or synthesised from mathematical constructs with random parameters whose answers were computed before GPT-4 wrote a real-life scenario around them; a team including PhD holders reviewed, filtered and corrected them. For an ODE problem the model writes Python code that calls a solver (solve\_ivp, odeint) and prints the function's value at a stated time; for an optimisation problem it writes a .lp file, which the COPT solver solves for the optimal value. The solver's result is compared with the reference under a tolerance tied to the reference's decimal places, and the score is accuracy per part and a question-weighted overall. Syntax errors can be repaired by a "code modifier" (the model itself, or GPT-4-0613) that may not change the model's logic. There is no leaderboard; later work mostly scores the two LP parts, often on cleaned versions others have released. On 2026-11-29 the maintainers released v1.0.1, a Complex\_LP file with 38 reference answers corrected, beside the unchanged original.
 
 | Classification | |
 | --- | --- |
@@ -1783,7 +1783,7 @@ A benchmark of 1,209 real-world word problems that a language model must turn in
 | Designed for | instruction-tuned-model, reasoning-model |
 | Evaluation target · execution mode · ground truth | learned-system · automated · held-out-labels |
 | Lifecycle · activity | active · no-submission-channel |
-| Data access · refresh · contamination risk | fully-open · static · medium |
+| Data access · refresh · contamination risk | fully-open · versioned-releases · medium |
 | Reproducibility tier · harness | fully-automatable · official-harness |
 | Maintainer type · submission process | academic-lab · literature-only |
 | Independence flags | no-known-conflict |
@@ -1801,10 +1801,12 @@ A benchmark of 1,209 real-world word problems that a language model must turn in
 | S4 | `src-arxiv-2509-22979-v2` | preprint · arXiv | [arxiv.org/pdf/2509.22979v2](https://arxiv.org/pdf/2509.22979v2) | none (not-required) |
 | S5 | `src-arxiv-2508-10047-v1` | preprint · arXiv | [arxiv.org/pdf/2508.10047v1](https://arxiv.org/pdf/2508.10047v1) | none (not-required) |
 | S6 | `src-github-mamo-readme` | repository · GitHub | [raw.githubusercontent.com/FreedomIntelligence/Mamo/main/README.md](https://raw.githubusercontent.com/FreedomIntelligence/Mamo/main/README.md) | [capture 2026-11-09](https://web.archive.org/web/20261109114517/https://raw.githubusercontent.com/FreedomIntelligence/Mamo/main/README.md) |
-| S7 | `src-mamo-gh-api` | repository · GitHub | [api.github.com/repos/FreedomIntelligence/Mamo](https://api.github.com/repos/FreedomIntelligence/Mamo) | [capture 2026-11-09](https://web.archive.org/web/20261109120722/https://api.github.com/repos/FreedomIntelligence/Mamo) |
-| S8 | `src-arxiv-2405-13144-v1` | preprint · arXiv | [arxiv.org/pdf/2405.13144v1](https://arxiv.org/pdf/2405.13144v1) | none (not-required) |
-| S9 | `src-hf-api-cardinaloperations-mamo` | dataset-card · Hugging Face | [huggingface.co/api/datasets/CardinalOperations/MAMO](https://huggingface.co/api/datasets/CardinalOperations/MAMO) | [capture 2026-11-09](https://web.archive.org/web/20261109120601/https://huggingface.co/api/datasets/CardinalOperations/MAMO) |
-| S10 | `src-arxiv-2405-13144` | preprint · arXiv | [arxiv.org/abs/2405.13144](https://arxiv.org/abs/2405.13144) | none (not-required) |
+| S7 | `src-github-mamo-errata-0997d82` | repository · GitHub | [raw.githubusercontent.com/FreedomIntelligence/Mamo/0997d82e5ce7179d53...](https://raw.githubusercontent.com/FreedomIntelligence/Mamo/0997d82e5ce7179d53473445211860e3812e10c6/data/optimization/Complex_LP/ERRATA.md) | none (withheld) |
+| S8 | `src-mamo-gh-api` | repository · GitHub | [api.github.com/repos/FreedomIntelligence/Mamo](https://api.github.com/repos/FreedomIntelligence/Mamo) | [capture 2026-11-09](https://web.archive.org/web/20261109120722/https://api.github.com/repos/FreedomIntelligence/Mamo) |
+| S9 | `src-arxiv-2405-13144-v1` | preprint · arXiv | [arxiv.org/pdf/2405.13144v1](https://arxiv.org/pdf/2405.13144v1) | none (not-required) |
+| S10 | `src-hf-api-cardinaloperations-mamo` | dataset-card · Hugging Face | [huggingface.co/api/datasets/CardinalOperations/MAMO](https://huggingface.co/api/datasets/CardinalOperations/MAMO) | [capture 2026-11-09](https://web.archive.org/web/20261109120601/https://huggingface.co/api/datasets/CardinalOperations/MAMO) |
+| S11 | `src-github-mamo-readme-0997d82` | repository · GitHub | [raw.githubusercontent.com/FreedomIntelligence/Mamo/0997d82e5ce7179d53...](https://raw.githubusercontent.com/FreedomIntelligence/Mamo/0997d82e5ce7179d53473445211860e3812e10c6/README.md) | none (withheld) |
+| S12 | `src-arxiv-2405-13144` | preprint · arXiv | [arxiv.org/abs/2405.13144](https://arxiv.org/abs/2405.13144) | none (not-required) |
 
 **Evidence** (42 quoted fields), by checklist area:
 
@@ -1885,9 +1887,9 @@ Considered and rejected:
 - `data.access` = fully-open · [S6][mamo-s6]
   - why: The three JSONL files, with every question and its answer, are in the public GitHub repository; a copy of the two LP files is ungated on Hugging Face.
   > The data consists of two parts: ODE and Optimization, while optimziation part consists of Easy\_LP and Complex\_LP
-- `data.refresh` = static · [S7][mamo-s7]
-  - why: The commit history shows no data change after the first week, and no later release.
-  > "pushed\_at":"2024-06-12T12:39:39Z"
+- `data.refresh` = versioned-releases · [S7][mamo-s7]
+  - why: static until 2026-11-29; the v1.0.1 errata is a labelled, dated revision that keeps the original file, so a claim can name the file it was scored on, which the term's inclusion test counts as a versioned release.
+  > applies 38 independently verified fixes below
 - `data.data_provenance` = model-generated, expert-authored · [S1][mamo-s1]
   > Our benchmark dataset comprises manually selected and GPT-generated questions, curated by a team with advanced mathematical education, including Ph.D. holders
 - `data.dataset_licence` = CC-BY-SA-4.0 · [S1][mamo-s1]
@@ -1900,7 +1902,7 @@ Considered and rejected:
   > Easy\_LP, featuring 652 high school-level Mixed Integer Linear Programming (MILP) problems, and Complex\_LP, comprising 211 undergraduate-level problems that integrate both LP and MILP
 - `data.size` = count 211; unit problems; subset Complex\_LP · [S1][mamo-s1]
   > Easy\_LP, featuring 652 high school-level Mixed Integer Linear Programming (MILP) problems, and Complex\_LP, comprising 211 undergraduate-level problems that integrate both LP and MILP
-- `execution.code_licence` = CC-BY-SA-4.0 · [S7][mamo-s7]
+- `execution.code_licence` = CC-BY-SA-4.0 · [S8][mamo-s8]
   > "spdx\_id":"CC-BY-SA-4.0"
 - `subsets` = id mamo#ode; label ODE; items 346; scored_separately true · [S1][mamo-s1]
   > For ODE problems, the LLM was prompted to generate Python code based on a natural language description.
@@ -1911,7 +1913,7 @@ Considered and rejected:
 
 #### mamo · Governance and independence
 
-- `governance.maintainer` = FreedomIntelligence (GitHub organisation, display name "Freedom AI"); the authors are at The Chinese University of Hong Kong, Shenzhen, with one at the Shenzhen Research Institute of Big Data · [S7][mamo-s7]
+- `governance.maintainer` = FreedomIntelligence (GitHub organisation, display name "Freedom AI"); the authors are at The Chinese University of Hong Kong, Shenzhen, with one at the Shenzhen Research Institute of Big Data · [S8][mamo-s8]
   - why: The data, scripts and licence sit in the FreedomIntelligence organisation account, which GitHub records as an Organization. The organisation's own record states no institution; the paper's author block puts four of the five authors at CUHK-Shenzhen.
   > "type":"Organization"
 - `governance.submission_process` = literature-only · [S6][mamo-s6]
@@ -1924,27 +1926,27 @@ Considered and rejected:
 #### mamo · Lifecycle and activity
 
 - `lifecycle` = active · [S4][mamo-s4]
-  - why: Results are still being produced on it by others. OptiMind's v2 (January 2026) evaluates on Complex\_LP, and the 2025 survey reruns open-source methods on Easy\_LP and Complex\_LP. The maintainers' repository has not been pushed since 2024-06-12, which is maintenance evidence, not lifecycle.
+  - why: Results are still being produced on it by others. OptiMind's v2 (January 2026) evaluates on Complex\_LP, and the 2025 survey reruns open-source methods on Easy\_LP and Complex\_LP. The maintainers' v1.0.1 errata (2026-11-29), their first change since 2024-06-12, is maintenance evidence, not lifecycle.
   > \[withheld: it may name a person; see the entry file\]
 - `activity` = no-submission-channel · [S6][mamo-s6]
   - why: Neither the paper nor the README offers a way to enter a result; the README's Result heading is followed directly by the citation.
   > \## Result ## Citation
 
-**Open review checks** (10):
+**Open review checks** (11):
 
 1. (field `domain`) Choice of benchmark. Weighed: NL4Opt (NeurIPS 2022 competition, org repository; its generation subtask scores a logical form against a canonical formulation and its first subtask is entity tagging, so the original scores no solved value), IndustryOR (100 problems inside the ORLM paper, an Operations Research DOI; the survey finds at least 54% wrong), OptiBench/ReSocratic (605 problems as the survey counts them; venue and repository account not checked) and OptMATH (not read). Mamo won as the only one built and titled as a mathematical-modelling benchmark, scoring a solved value, covering ODEs as well as LP, held in an organisation account, with a DOI and 2026 use. · [S5][mamo-s5]
    > As shown in Table 1, except for EasyLP in MAMO, the error rates of other benchmarks exceed 15%, with IndustryOR even reaching as high as 54%
 2. (field `domain`) Code family. The scored artifact is the value a solver returns on the model's own .lp file or Python code, and the paper calls the code a formalisation of the model; placed in mathematics as code-as-means. If a reviewer reads the ODE part's Python as the scored program, the code family's "scoring what the software computes" would claim that part. · [S1][mamo-s1]
    > We prioritize the correctness of the solution A over the intermediate steps of model formulation.
-3. (field `id`) Identity. The id is a proposal (04 S3); mamo-benchmark or mamo-mathematical-modeling are alternatives if "mamo" proves ambiguous. The aliases carry v1's title, which the README still uses. · [S8][mamo-s8]
+3. (field `id`) Identity. The id is a proposal (04 S3); mamo-benchmark or mamo-mathematical-modeling are alternatives if "mamo" proves ambiguous. The aliases carry v1's title, which the README still uses. · [S9][mamo-s9]
    > Mamo: a Mathematical Modeling Benchmark with Solvers
 4. (field `lineage`) Lineage. The cleaned sets by SIRL, by the 2025 survey and by OptiMind are recorded as forks (other maintainers, changed items); none was opened here, so their sizes, licences and release state are unverified, and OptiMind's is only announced. The CardinalOperations Hugging Face copy is not recorded as a fork, being a direct copy with renamed fields. · [S4][mamo-s4]
    > \[withheld: it may name a person; see the entry file\]
-5. (field `lifecycle`) Item quality. Experts put the original's error rate at no less than 8.13% (Easy\_LP) and 23.7% (Complex\_LP), and OptiMind at 30-60% across the hard sets it cleaned; the maintainers have issued no correction, so lifecycle could be read as under-revision by others, and scores on the original and on cleaned versions must not be pooled. · [S5][mamo-s5]
+5. (field `lifecycle`) Item quality. Experts put the original's error rate at no less than 8.13% (Easy\_LP) and 23.7% (Complex\_LP), and OptiMind at 30-60% across the hard sets it cleaned. The maintainers' first correction, v1.0.1 (2026-11-29), fixes 38 Complex\_LP answers and leaves Easy\_LP and the known Complex\_LP issues as they are, so lifecycle could still be read as under-revision, and scores on the original, on v1.0.1 and on cleaned versions must not be pooled. · [S5][mamo-s5]
    > ≥ 26.4% ≥ 54.0% ≥ 8.13% ≥ 23.7%
-6. (field `data.dataset_licence`) Licence conflict. The paper and repository license the data CC BY-SA 4.0 (Apache 2.0 for the first three weeks), while the CardinalOperations copy that much later work loads is tagged cc-by-nc-4.0, a non-commercial term the share-alike licence does not allow a copier to add. · [S9][mamo-s9]
+6. (field `data.dataset_licence`) Licence conflict. The paper and repository license the data CC BY-SA 4.0 (Apache 2.0 for the first three weeks), while the CardinalOperations copy that much later work loads is tagged cc-by-nc-4.0, a non-commercial term the share-alike licence does not allow a copier to add. · [S10][mamo-s10]
    > "license":"cc-by-nc-4.0"
-7. (field `governance.maintainer_type`) maintainer\_type academic-lab rests on the authors' university; the FreedomIntelligence organisation's record names no institution. individual is out (an organisation account), and community-collective is the other reading. · [S7][mamo-s7]
+7. (field `governance.maintainer_type`) maintainer\_type academic-lab rests on the authors' university; the FreedomIntelligence organisation's record names no institution. individual is out (an organisation account), and community-collective is the other reading. · [S8][mamo-s8]
    > "type":"Organization"
 8. (field `governance.independence_flags`) no-known-conflict is set although GPT-4-0613, an evaluated model, repairs other models' syntax in the GPT-4-modified setting; that setting is not the headline (Table 4 uses self-modification), so grader-from-evaluated-party was not set. · [S1][mamo-s1]
    > we used the original language model and GPT-4-0613 as code modifiers
@@ -1952,6 +1954,8 @@ Considered and rejected:
    > For manual selection, we referenced textbooks and solutions in ODE and optimization
 10. (field `capability`) Capability abstraction is tagged because the model is withheld from the problem statement; a reviewer may prefer to keep it for benchmarks whose novelty is a hidden rule, leaving quantitative-reasoning alone. · [S1][mamo-s1]
    > Questions should be framed as real-world problems without explicitly stating the underlying mathematical model.
+11. (field `comparability.material_extra`) Complex\_LP now has two maintainer files, the original (tagged v1.0) and v1.0.1, which the README recommends for new evaluations, and the errata document advises dropping 14 incomplete items for a strictly solvable subset. subset\_used is the only field that can say which file and whether those items were dropped; comparability.material\_extra does not name the file. · [S11][mamo-s11]
+   > For new evaluations, we recommend using
 
 **Reviewer checklist** for `mamo`:
 
@@ -1970,10 +1974,12 @@ Considered and rejected:
 [mamo-s4]: https://arxiv.org/pdf/2509.22979v2
 [mamo-s5]: https://arxiv.org/pdf/2508.10047v1
 [mamo-s6]: https://raw.githubusercontent.com/FreedomIntelligence/Mamo/main/README.md
-[mamo-s7]: https://api.github.com/repos/FreedomIntelligence/Mamo
-[mamo-s8]: https://arxiv.org/pdf/2405.13144v1
-[mamo-s9]: https://huggingface.co/api/datasets/CardinalOperations/MAMO
-[mamo-s10]: https://arxiv.org/abs/2405.13144
+[mamo-s7]: https://raw.githubusercontent.com/FreedomIntelligence/Mamo/0997d82e5ce7179d53473445211860e3812e10c6/data/optimization/Complex_LP/ERRATA.md
+[mamo-s8]: https://api.github.com/repos/FreedomIntelligence/Mamo
+[mamo-s9]: https://arxiv.org/pdf/2405.13144v1
+[mamo-s10]: https://huggingface.co/api/datasets/CardinalOperations/MAMO
+[mamo-s11]: https://raw.githubusercontent.com/FreedomIntelligence/Mamo/0997d82e5ce7179d53473445211860e3812e10c6/README.md
+[mamo-s12]: https://arxiv.org/abs/2405.13144
 
 ### 2.9 FrontierMath (frontiermath)
 
