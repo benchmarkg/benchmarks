@@ -48,7 +48,7 @@ Your answer:
 
 How these were chosen, the same way every time: only fully classified entries (a primary domain, at least one capability, evaluation method and intended subject, a lifecycle, a data access and a reproducibility tier set), taken in rounds of one per primary subdomain so that they cover as many subdomains as possible, and within a round the entries with the most quoted evidence first (ties by id); then listed in subdomain order. An entry that is not fully classified is used only when fewer than ten are, and says what it lacks.
 
-Not in this packet (11): `cache-challenges`, `casmi`, `chembench`, `guacamol`, `jarvis-leaderboard`, `matbench`, `matbench-discovery`, `mlip-arena`, `omol25`, `opendac`, `uspto-50k`. `python scripts/review_packet.py --family chemistry-materials --all` renders every entry.
+Not in this packet (11): `cache-challenges`, `casmi`, `chembench`, `cspbench`, `guacamol`, `jarvis-leaderboard`, `matbench`, `mlip-arena`, `omol25`, `opendac`, `uspto-50k`. `python scripts/review_packet.py --family chemistry-materials --all` renders every entry.
 
 | # | Entry | Primary subdomain | Evidenced fields | Open review checks |
 | ---: | --- | --- | ---: | ---: |
@@ -58,7 +58,7 @@ Not in this packet (11): `cache-challenges`, `casmi`, `chembench`, `guacamol`, `
 | 2.4 | [MOSES](#24-moses-moses) | `generative-molecular-design` | 43 | 11 |
 | 2.5 | [Open Catalyst 2020 (OC20)](#25-open-catalyst-2020-oc20-oc20) | `catalysis` | 61 | 12 |
 | 2.6 | [MassSpecGym](#26-massspecgym-massspecgym) | `spectroscopy-interpretation` | 58 | 11 |
-| 2.7 | [CSPBench](#27-cspbench-cspbench) | `crystal-structure-prediction` | 30 | 7 |
+| 2.7 | [Matbench Discovery](#27-matbench-discovery-matbench-discovery) | `crystal-stability-discovery` | 32 | 12 |
 | 2.8 | [MD17](#28-md17-md17) | `force-fields-potentials` | 62 | 11 |
 | 2.9 | [TDC ADMET Benchmark Group](#29-tdc-admet-benchmark-group-tdc-admet) | `drug-discovery-admet` | 52 | 9 |
 | 2.10 | [Target 2035 DEL-ML Challenges](#210-target-2035-del-ml-challenges-target-2035-del-ml) | `experimental-hit-finding` | 55 | 14 |
@@ -1414,154 +1414,171 @@ Considered and rejected:
 [massspecgym-s5]: https://arxiv.org/pdf/2502.09571v2
 [massspecgym-s10]: https://arxiv.org/abs/2606.19624
 
-### 2.7 CSPBench (cspbench)
+### 2.7 Matbench Discovery (matbench-discovery)
 
-`data/benchmarks/chemistry-materials/cspbench.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-02
+`data/benchmarks/chemistry-materials/matbench-discovery.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-09-26 · last verified 2026-12-08
 
-*Crystal structure prediction from composition: 180 Materials Project structures, twelve distances, pool-relative ranks.*
+*ML interatomic potentials scored on finding stable crystals, relaxing them and predicting their thermal conductivity.*
 
-A benchmark for crystal structure prediction (CSP) of inorganic materials: given a chemical composition, an algorithm must predict the crystal structure that composition adopts. The test set, CSP180, is 180 structures selected from the Materials Project database, 60 each of binary, ternary and quaternary compounds, spread over many space groups and crystal systems and graded by difficulty; where a composition has several known polymorphs, the prediction is compared with each and the closest counts. One prediction per composition (top-1) is scored against the ground truth by twelve distances from the authors' CSPBenchMetrics package (an energy distance computed with the M3GNet potential after relaxing both structures, and geometric and crystallographic distances such as Wyckoff-position RMSE, Sinkhorn, Chamfer and Hausdorff distances, superpose RMSD, CrystalNN fingerprint, XRD and OFM distances), and by success rates: pymatgen's StructureMatcher at fixed tolerances, space-group match, and both together. Algorithms are compared by ranking scores from 100 to 0 assigned per test structure by rank within the evaluated pool, so a score depends on which algorithms are compared. The release paper ran 13 algorithms on all 180 structures (template-based TCSP and CSPML, the ParetoCSP, GN-OA and AGOX global searches driven by the M3GNet or MEGNet potentials, and the deep-learning AlphaCrystal-II) and the DFT-based CALYPSO on a 23-structure subset. There is no leaderboard; the repository holds the test list, the predicted structures and the maintainers' own results tables. Its authors warn that the hand-picked test set carries selection bias.
+A leaderboard and Python package that evaluate machine-learning energy models, mostly universal interatomic potentials, as pre-filters in a high-throughput search for stable inorganic crystals. The core task scores stability predictions on the WBM test set against a fixed DFT convex hull built from the Materials Project; further tasks score geometry optimisation, phonons and lattice thermal conductivity, and diatomic energy curves. Models are grouped by the training data they were allowed to use. The leaderboard sorts by a weighted composite whose weights the viewer can change. Known weaknesses the sources name: regression metrics such as MAE can look good while false positives near the stability threshold stay high, and the reference is PBE DFT, not experiment.
 
 | Classification | |
 | --- | --- |
-| Primary domain | chemistry-materials/crystal-structure-prediction |
-| Secondary domains | - |
-| Capabilities | scientific-prediction |
-| Evaluation methods | domain-metric, statistical-fit, model-derived-metric, entrant-relative-ranking, composite |
-| Designed for | classical-algorithm, domain-specialist-model |
-| Evaluation target · execution mode · ground truth | mixed · automated · held-out-labels |
-| Lifecycle · activity | active · no-submission-channel |
-| Data access · refresh · contamination risk | fully-open · static · medium |
+| Primary domain | chemistry-materials/crystal-stability-discovery |
+| Secondary domains | chemistry-materials/force-fields-potentials |
+| Capabilities | distribution-shift-generalization, generation-fidelity |
+| Evaluation methods | domain-metric, statistical-fit, composite |
+| Designed for | scientific-surrogate-model |
+| Evaluation target · execution mode · ground truth | learned-system · automated · simulation |
+| Lifecycle · activity | active · accepting-submissions |
+| Data access · refresh · contamination risk | fully-open · rolling-live · medium |
 | Reproducibility tier · harness | fully-automatable · official-harness |
-| Maintainer type · submission process | academic-lab · maintainer-run |
-| Independence flags | maintainer-competes-on-own-benchmark |
+| Maintainer type · submission process | individual · maintainer-verified |
+| Independence flags | none |
 | Licences: code · dataset | MIT · null |
-| Released | 2024-06-30 |
-| Links | homepage [github.com/usccolumbia/cspbenchmark](https://github.com/usccolumbia/cspbenchmark) · repository [github.com/usccolumbia/cspbenchmark](https://github.com/usccolumbia/cspbenchmark) · dataset [github.com/usccolumbia/cspbenchmark/blob/main/data/CSPbenchmark\_test\_...](https://github.com/usccolumbia/cspbenchmark/blob/main/data/CSPbenchmark_test_data.csv) |
+| Released | 2023-08-28 |
+| Links | homepage [matbench-discovery.materialsproject.org/](https://matbench-discovery.materialsproject.org/) · repository github.com/\[personal account\]/matbench-discovery (not linked: a personal account) · leaderboard [matbench-discovery.materialsproject.org/](https://matbench-discovery.materialsproject.org/) · dataset [figshare.com/articles/dataset/22715158](https://figshare.com/articles/dataset/22715158) |
 
 **Sources**
 
 | | Source | Type · publisher | URL | Archived copy |
 | --- | --- | --- | --- | --- |
-| S1 | `src-arxiv-2407-00733-v1` | preprint · arXiv | [arxiv.org/pdf/2407.00733v1](https://arxiv.org/pdf/2407.00733v1) | none (not-required) |
-| S2 | `src-arxiv-2407-00733` | preprint · arXiv | [arxiv.org/abs/2407.00733](https://arxiv.org/abs/2407.00733) | none (not-required) |
-| S3 | `src-arxiv-2503-23183` | preprint · arXiv | [arxiv.org/abs/2503.23183](https://arxiv.org/abs/2503.23183) | none (not-required) |
-| S4 | `src-itu-pncsp-plus-record` | paper · Istanbul Technical University | [research.itu.edu.tr/en/publications/pncsp-a-periodic-number-based-cry...](https://research.itu.edu.tr/en/publications/pncsp-a-periodic-number-based-crystal-structure-prediction-method/) | [capture 2026-10-14](https://web.archive.org/web/20261014051743/https://research.itu.edu.tr/en/publications/pncsp-a-periodic-number-based-crystal-structure-prediction-method/) |
-| S5 | `src-github-cspbenchmark-readme` | repository · GitHub | [raw.githubusercontent.com/usccolumbia/cspbenchmark/main/README.md](https://raw.githubusercontent.com/usccolumbia/cspbenchmark/main/README.md) | [capture 2026-10-14](https://web.archive.org/web/20261014050158/https://raw.githubusercontent.com/usccolumbia/cspbenchmark/main/README.md) |
-| S6 | `src-github-cspbenchmetrics-readme` | repository · GitHub | [raw.githubusercontent.com/usccolumbia/CSPBenchMetrics/main/README.md](https://raw.githubusercontent.com/usccolumbia/CSPBenchMetrics/main/README.md) | [capture 2026-10-14](https://web.archive.org/web/20261014050236/https://raw.githubusercontent.com/usccolumbia/CSPBenchMetrics/main/README.md) |
+| S1 | `src-matbench-discovery-arxiv-abs` | preprint · arXiv | [arxiv.org/abs/2308.14920](https://arxiv.org/abs/2308.14920) | none (not-required) |
+| S2 | `src-matbench-discovery-nature` | paper · Nature Machine Intelligence | [www.nature.com/articles/s42256-025-01055-1](https://www.nature.com/articles/s42256-025-01055-1) | none (not-required) |
+| S3 | `src-matbench-discovery-homepage` | leaderboard-page · Matbench Discovery | [matbench-discovery.materialsproject.org/](https://matbench-discovery.materialsproject.org/) | [capture 2026-06-10](https://web.archive.org/web/20260610211707/https://matbench-discovery.materialsproject.org/) |
+| S4 | `src-matbench-discovery-contribute` | documentation · Matbench Discovery | [matbench-discovery.materialsproject.org/contribute](https://matbench-discovery.materialsproject.org/contribute) | [capture 2025-04-24](https://web.archive.org/web/20250424014427/https://matbench-discovery.materialsproject.org/contribute) |
+| S5 | `src-matbench-discovery-discovery-page` | leaderboard-page · Matbench Discovery | [matbench-discovery.materialsproject.org/tasks/discovery](https://matbench-discovery.materialsproject.org/tasks/discovery) | [capture 2026-04-22](https://web.archive.org/web/20260422083919/https://matbench-discovery.materialsproject.org/tasks/discovery) |
+| S6 | `src-pota-kappa-arxiv-html` | preprint · arXiv | [arxiv.org/html/2408.00755](https://arxiv.org/html/2408.00755) | none (not-required) |
+| S7 | `src-matbench-discovery-repo` | repository · GitHub (Matbench Discovery) | github.com/\[personal account\]/matbench-discovery (not linked: a personal account) | capture 2026-06-28 (not linked: the page is under a personal account) |
+| S8 | `src-github-matbench-discovery-changelog-87ca86b` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/matbench-discovery/87ca86b98cb4c2e52d52f5b6d27c53eb067f1d82/changelog.md (not linked: a personal account) | none (withheld) |
+| S9 | `src-github-matbench-discovery-labels-6d587c1` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/matbench-discovery/6d587c184cdb4a4865dc0b15b04a5e6d77ed464f/site/src/lib/labels.ts (not linked: a personal account) | capture 2026-11-24 (not linked: the page is under a personal account) |
+| S10 | `src-github-matbench-discovery-md-metrics-design-6d587c1` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/matbench-discovery/6d587c184cdb4a4865dc0b15b04a5e6d77ed464f/matbench\_discovery/metrics/md-metrics-design.md (not linked: a personal account) | capture 2026-11-24 (not linked: the page is under a personal account) |
+| S11 | `src-github-matbench-discovery-datasets-6d587c1` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/matbench-discovery/6d587c184cdb4a4865dc0b15b04a5e6d77ed464f/matbench\_discovery/datasets.yml (not linked: a personal account) | none (withheld) |
+| S12 | `src-matbench-discovery-geo-opt-page` | leaderboard-page · Matbench Discovery | [matbench-discovery.materialsproject.org/tasks/geo-opt](https://matbench-discovery.materialsproject.org/tasks/geo-opt) | [capture 2025-05-14](https://web.archive.org/web/20250514024914/https://matbench-discovery.materialsproject.org/tasks/geo-opt) |
+| S13 | `src-matbench-discovery-diatomics-page` | leaderboard-page · Matbench Discovery | [matbench-discovery.materialsproject.org/tasks/diatomics](https://matbench-discovery.materialsproject.org/tasks/diatomics) | [capture 2025-05-14](https://web.archive.org/web/20250514050646/https://matbench-discovery.materialsproject.org/tasks/diatomics) |
+| S14 | `src-github-matbench-discovery-combined-scores-6d587c1` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/matbench-discovery/6d587c184cdb4a4865dc0b15b04a5e6d77ed464f/site/src/lib/combined-scores.svelte.ts (not linked: a personal account) | capture 2026-11-24 (not linked: the page is under a personal account) |
+| S15 | `src-github-matbench-discovery-metrics-table-compliant-6d587c1` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/matbench-discovery/6d587c184cdb4a4865dc0b15b04a5e6d77ed464f/paper/figs/metrics-table-uniq-protos-only-compliant.pdf (not linked: a personal account) | capture 2026-11-24 (not linked: the page is under a personal account) |
+| S16 | `src-github-matbench-discovery-table-controls-6d587c1` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/matbench-discovery/6d587c184cdb4a4865dc0b15b04a5e6d77ed464f/site/src/lib/table/TableControls.svelte (not linked: a personal account) | capture 2026-11-24 (not linked: the page is under a personal account) |
+| S17 | `src-github-matbench-discovery-metrics-6d587c1` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/matbench-discovery/6d587c184cdb4a4865dc0b15b04a5e6d77ed464f/site/src/lib/metrics.ts (not linked: a personal account) | capture 2026-11-24 (not linked: the page is under a personal account) |
 
-**Evidence** (30 quoted fields), by checklist area:
+**Evidence** (32 quoted fields), by checklist area:
 
-#### cspbench · Identity and id
+#### matbench-discovery · Identity and id
 
-- `self_description` · [S1][cspbench-s1]
-  > We aim to fill this gap by introducing a CSP benchmark suite with 180 test structures along with our recently implemented CSP performance metric set.
-- `released` = 2024-06-30 · [S2][cspbench-s2]
-  > Submitted on 30 Jun 2024
+- `self_description` · [S1][matbench-discovery-s1]
+  > We present Matbench Discovery, an evaluation framework for ML energy models, applied as pre-filters for high-throughput searches of stable inorganic crystals.
+- `released` = 2023-08-28 · [S1][matbench-discovery-s1]
+  - why: The arXiv v1 submission date, the earliest public release any source read here dates.
+  > \[v1\] Mon, 28 Aug 2023 22:29:57 UTC
+- `release_venue` = Nature Machine Intelligence 7, 836-847 (2025) · [S2][matbench-discovery-s2]
+  > Nature Machine Intelligence volume 7, pages 836–847 (2025)
 
-#### cspbench · Domain and capabilities
+#### matbench-discovery · Domain and capabilities
 
-- `domain` = primary chemistry-materials/crystal-structure-prediction · [S1][cspbench-s1]
-  - why: Every test item is a composition whose known crystal structure the algorithm must predict, which is the leaf's definition, and the score compares the predicted structure with the known one.
-  > We evaluated the performance of 13 CSP algorithms in predicting the structures of 180 test samples
-- `capability` = scientific-prediction · [S1][cspbench-s1]
-  - why: The benchmark's claim is that algorithms predict a material's crystal structure from its composition, and every score compares the prediction with the structure recorded in the Materials Project.
-  > We adopted a ranking scheme to evaluate candidate CSP algorithms based on the quality of their predicted structure against the ground truth structure.
-- `evaluation_method` = domain-metric, statistical-fit, model-derived-metric, entrant-relative-ranking, composite · [S1][cspbench-s1]
-  - why: Each algorithm is ranked against the others on each test structure by each distance and given a score from 100 to 0 by rank, so adding or removing an algorithm moves every other's score; the per-structure distances underneath come from three kinds of measure, and an overall ranking averages the ranking scores across all twelve distances.
-  > Ranking scores on a 0-100 scale are assigned to the algorithms using a standardized scoring method to ensure fairness in ranking.
-- `designed_for_subjects` = classical-algorithm, domain-specialist-model · [S1][cspbench-s1]
-  - why: The entrants are CSP algorithms of both kinds. CALYPSO, run with DFT, has no learned component. The rest carry models trained on materials data for the task, such as AlphaCrystal-II's network that predicts interatomic distances from the composition, CSPML's metric learning over template structures, TCSP's learned oxidation-state predictor, and the M3GNet and MEGNet potentials that drive the ParetoCSP, GN-OA and AGOX searches.
-  > A deep neural network is trained to predict the distance matrix given only the composition
+- `capability` = distribution-shift-generalization · [S2][matbench-discovery-s2]
+  - why: The test set is built by successive elemental substitutions away from the training distribution, and the paper uses the batches to measure degradation.
+  > This split of the data into batches of increasing substitution count is a unique and compelling feature of the test set as it allows out-of-distribution testing by examining whether model performance degrades for later batches.
+- `evaluation_method` = domain-metric, statistical-fit, composite · [S3][matbench-discovery-s3]
+  - why: domain-metric for DAF and κSRME, materials-science measures (kappa\_SRME is in the term's IN list); statistical-fit for MAE, RMSE and R2 against DFT; composite for CPS, the published weighted combination, whose constituent methods are tagged beside it as the term asks.
+  > The CPS (Combined Performance Score) is a metric that weights discovery performance (F1), geometry optimization quality (RMSD), and thermal conductivity prediction accuracy (κSRME).
 
-Considered and rejected:
+#### matbench-discovery · Task and evaluation
 
-- `domain` not `chemistry-materials/force-fields-potentials` · [S1][cspbench-s1]
-  - why: M3GNet and MEGNet potentials drive several of the searches, but no potential is scored against reference calculations; what is scored is the structure the whole algorithm predicts.
-  > Two graph neural network potentials have been tested here including the MEGNet \[44\] and M3GNet \[35\]
-- `capability` not `search-exploration` · [S1][cspbench-s1]
-  - why: Most entrants are global searches, and their budgets are set per algorithm (3,000 DFT energy calculations per CALYPSO run), but only the top-1 structure is scored; how the space was traversed and what the search cost are not.
-  > Note that in this benchmark study, we only consider the top-1 prediction performance.
-- `evaluation_method` not `exact-match` · [S1][cspbench-s1]
-  - why: Space-group match compares a space-group number with the ground truth's, but the number is assigned by a symmetry analyser under tolerance settings, which the paper says change the rate; it is kept with the crystallographic checks under domain-metric.
-  > space group determination is dependent on the parameter setting adopted
-
-#### cspbench · Task and evaluation
-
-- `learned_entrant_evidence` = system AlphaCrystal-II · [S1][cspbench-s1]
-  > AlphaCrystal-II \[40\] is a deep learning based crystal structure prediction algorithm
-- `ground_truth_source` = held-out-labels · [S1][cspbench-s1]
-  - why: The paper replaces DFT with M3GNet for the energy comparison and relaxes both structures with it.
-  > We substituted DFT calculations with the M3GNet potential, a graph neural network-based surrogate potential model \[35\], to compute the energy distance for relaxing both the ground truth structure and the predicted structure.
-- `reproducible_by_third_party` = true · [S6][cspbench-s6]
-  - why: The test list, the scoring code and the predicted structures of the paper's algorithms are public, and the metrics package computes every distance from a ground-truth and a predicted structure file.
-  > This is a package for benchmarking the performance of crystal structure prediction algorithms by calculating the quality of predicted structures compared to the ground truth structures using several common distance metrics
-- `task` = exists true; input a chemical composition (the formula of one of the 180 test materials); output One predicted crystal structure for the composition (the top-1 prediction), as a structure file.; scoring Twelve distances between the prediction and the ground-truth structure (M3GNet energy distance in eV/atom, Wyckoff RMSE and MAE, pymatgen RMS, Sinkhorn, Chamfer, Hausdorff, superpose RMSD, CrystalNN fingerprint, edit graph, XRD and OFM distances); success rates by pymatgen StructureMatcher (ltol=0.2, stol=0.3, angle\_tol=5), by space-group match and by both together; and ranking scores from 100 to 0 per structure and metric by rank among the evaluated algorithms, averaged over structures and, for the overall ranking, over all twelve distances. An algorithm that returns no valid structure gets the lowest score.; tests_hidden_from_system false · [S1][cspbench-s1]
-  > Note that in this benchmark study, we only consider the top-1 prediction performance.
-- `execution.reproducibility_tier` = fully-automatable · [S1][cspbench-s1]
-  - why: The test list, the ranking and success-rate scripts and the metrics package are public, and scoring needs no human or maintainer-only step.
-  > The performance metrics calculation is done using the code from the CSPBenchMetrics repository
-- `execution.harness` = CSPBenchMetrics (usccolumbia/CSPBenchMetrics, the distance metrics), with eval/ranking\_calculator.py and eval/success\_rates.py in usccolumbia/cspbenchmark · [S1][cspbench-s1]
-  > The code for calculating ranking scores can be also downloaded from the Github repository.
-- `aggregation_policy` = official-aggregate · [S1][cspbench-s1]
-  - why: The maintainers compute and publish the overall ranking across all twelve distances.
-  > we conducted a comprehensive analysis by computing overall ranking scores based on all 12 distance metrics
-
-#### cspbench · Data and licence
-
-- `as_used` = protocol Top-5 predictions per composition on all 180 structures, scored by space-group success rate and structural similarity, not the release paper's top-1 distances and ranking scores. · [S3][cspbench-s3]
-  > achieving 83.89% space-group success rate and 78.33% structural similarity accuracy for top-5 predictions
-- `as_used` = protocol Top-5 predictions per composition on all 180 structures, scored by space-group accuracy and structure matching accuracy without relaxing the predicted structures. · [S4][cspbench-s4]
-  > our approach surpasses alternative methods by achieving 86.1% space group accuracy and 85.0% structure matching accuracy within the Top-5 predictions, all without structure relaxations
-- `data.access` = fully-open · [S5][cspbench-s5]
-  - why: The test list is a CSV in the public repository, downloadable without an account, and every ground truth is a public Materials Project record.
-  > You can download the whold test data in data/CSPbenchmark\_test\_data.csv
-- `data.refresh` = static · [S1][cspbench-s1]
-  - why: One test set of 180 Materials Project structures, released with the paper; no versioned release of it exists.
-  > We selected a total of 180 crystal structures, named CSP180, from the Materials Project database \[57\].
-- `data.data_provenance` = curated-public-database · [S1][cspbench-s1]
-  > The 180 test structures are obtained from the Materials Project database.
-- `data.size` = count 180; unit crystal structures (compositions to predict); subset CSP180, the full test set · [S1][cspbench-s1]
-  > We selected a total of 180 crystal structures, named CSP180, from the Materials Project database \[57\].
-- `data.size` = count 60; unit crystal structures, each of binary, ternary and quaternary compounds; subset composition classes · [S1][cspbench-s1]
-  > we focus on their predictions across 60 binary structures
-- `data.size` = count 23; unit crystal structures (13 binary, 10 ternary); subset the subset run with DFT-based CALYPSO · [S1][cspbench-s1]
-  > Therefore, we selected a subset that includes 13 binary structures and 10 ternary structures for evaluating the DFT-based algorithm
-
-#### cspbench · Governance and independence
-
-- `governance.maintainer` = Machine Learning and Evolution Laboratory, University of South Carolina · [S5][cspbench-s5]
-  - why: The repository sits in the usccolumbia organisation and its README names the laboratory and the university as the benchmark's developers.
+- `learned_entrant_evidence` = system CHGNet · [S2][matbench-discovery-s2]
+  > CHGNet is a UIP for charge-informed atomistic modelling.
+- `ground_truth_source` = simulation · [S2][matbench-discovery-s2]
+  - why: The references are DFT (PBE) calculations, a simulation, not experiment.
+  > Their target values are the PBE formation energies of the corresponding DFT-relaxed structures.
+- `reproducible_by_third_party` = true · [S2][matbench-discovery-s2]
+  - why: Test set and code are public; a submission is scored from its uploaded predictions.
   > \[withheld: it may name a person; see the entry file\]
-- `governance.submission_process` = maintainer-run · [S5][cspbench-s5]
-  > space group and M3GNet ranking comparison of CSP algorithms over all test structures
-- `governance.independence_flags` = flag maintainer-competes-on-own-benchmark · [S1][cspbench-s1]
-  > Similar to the GN-OA approach, our method also considers crystal structure prediction with symmetry constraints.
-- `governance.known_limitation` · [S1][cspbench-s1]
-  > due to the subjectivity of selecting the 180 test samples, our evaluation has inherent bias despite our effort in trying to cover diverse structures, symmetries, and structural prototypes
+- `task` = exists true; input unrelaxed WBM crystal structure (discovery, geometry optimisation), PhononDB structure (phonons and thermal conductivity); output Per task: a formation energy per atom for each WBM structure (discovery); the relaxed structure (geometry optimisation); lattice thermal conductivity (phonons).; scoring Discovery: predicted stability is on or below a fixed DFT convex hull built from the Materials Project v2022.10.28 release, scored by F1, DAF, precision and recall, with MAE, RMSE and R2 on the hull distance. Geometry optimisation: RMSD to the DFT-relaxed structure, scored since v1.4.0 (2026-11-30) as RMSD AUC, the mean over all 256,963 WBM structures of max(1 - RMSD/0.05, 0), where missing or unmatched structures score 0. Phonons: κSRME.; tests_hidden_from_system false · [S5][matbench-discovery-s5]
+  > In Matbench Discovery, the convex hull is always constructed from DFT reference energies, not from the ML model’s predicted energies.
+- `execution.harness` = matbench-discovery Python package (in the maintainer's personal GitHub account) · [S2][matbench-discovery-s2]
+  > We welcome further model submissions via pull requests.
+- `aggregation_policy` = official-aggregate · [S3][matbench-discovery-s3]
+  - why: The leaderboard sorts by CPS, a weighted composite of three task metrics, and lets the reader change the weights. Official, but not fixed: a CPS value means something only with its weights.
+  > CPS Reset F1 50% κSRME 40% RMSD 10%
 
-#### cspbench · Lifecycle and activity
+#### matbench-discovery · Data and licence
 
-- `lifecycle` = active · [S4][cspbench-s4]
-  - why: Results are still being produced against the test set by groups other than its maintainers; an independent group's method published in April 2026 reports on it. The benchmark's repository was last pushed on 2025-06-09 (GitHub API), which is maintenance evidence, not lifecycle.
-  > a curated set of 180 benchmark crystal structures for assessing CSP methods
-- `activity` = no-submission-channel · [S5][cspbench-s5]
-  - why: A download-and-run benchmark with no leaderboard, server or submission route. The repository serves the test list, and the results tables in its README are the maintainers' own runs; others report in their own papers (as\_used).
-  > You can download the whold test data in data/CSPbenchmark\_test\_data.csv
+- `data.access` = fully-open · [S2][matbench-discovery-s2]
+  - why: The test set is a public Figshare dataset.
+  > which is available via Figshare at https://figshare.com/articles/dataset/22715158
+- `data.data_provenance` = simulation-generated, synthetic-procedural · [S2][matbench-discovery-s2]
+  - why: The WBM candidates were generated by rule-based elemental substitution of Materials Project structures (synthetic-procedural), then relaxed with DFT for their labels (simulation-generated).
+  > consists of 257,487 structures generated via chemical similarity-based elemental substitution
+- `data.contamination_evidence` = stance against · [S2][matbench-discovery-s2]
+  > To control for the potential adverse effects of leakage between the MP training set and the WBM test set, we cleaned the WBM test set based on protostructure matching.
+- `data.ceiling_by_category` = category discovery, unique-prototype test set; value 6.5; metric discovery-acceleration-factor · [S2][matbench-discovery-s2]
+  > The maximum possible DAF is the inverse of the prevalence, which on our dataset is (33,000/215,000)−1 ≈ 6.5.
+- `data.ceiling_by_category` = category discovery, unique-prototype test set (leaderboard's figure); value 6.54; metric discovery-acceleration-factor · [S3][matbench-discovery-s3]
+  > meaning the max possible DAF is (32.9k / 215k)^−1 ≈ 6.54
+- `data.size` = count 257487; unit WBM structures, before the paper's cleaning · [S2][matbench-discovery-s2]
+  > consists of 257,487 structures generated via chemical similarity-based elemental substitution
+- `data.size` = count 215488; unit structures; subset unique-prototype test set (the discovery ranking's default) · [S2][matbench-discovery-s2]
+  > leaving 215,488 structures in the unique prototype test set
+- `data.size` = count 32942; unit stable structures within the unique-prototype set; subset positive class · [S2][matbench-discovery-s2]
+  > In total, 32,942 of 215,488 materials in the WBM unique prototype test set satisfy this criterion.
+- `data.size` = count 103; unit crystal structures; subset phonons and thermal conductivity (PhononDB PBE) · [S6][matbench-discovery-s6]
+  > We apply our framework to a database of 103 solids
+- `training_data_eligibility_tiers` = 3 items · [S2][matbench-discovery-s2]
+  - why: The paper defines the compliant tier; the leaderboard shows the two tiers as separate views, with a third view, energy-only models, that is a model-type filter rather than a training-data tier and is not recorded here.
+  > database release as the maximum allowed training set for any compliant model submission.
+- `execution.code_licence` = MIT · S7
+  > MIT license
+- `subsets` = id matbench-discovery#10k-most-stable; label The 10k structures each model predicts most stable; parent matbench-discovery#discovery; scored_separately true · S8
+  > Discovery subsets: \`TestSubset.ten\_k\_most\_stable\` and the YAML \`most\_stable\_10k\` block → removed
+- `subsets` = id matbench-discovery#geo-opt; label Geometry optimisation; scored_separately true; metric_override structure-rmsd · S8
+  > and the CPS RMSD term uses \`rmsd\_auc\` (rankings: Kendall τ 0.995)
+- `subsets` = id matbench-discovery#diatomics; label Diatomic energy curves; scored_separately true; metric_override matbench-cds · S9
+  > export const N\_SCORED\_DIATOMIC\_ELEMENTS = 87
+- `subsets` = id matbench-discovery#md; label Molecular dynamics (DynaMat v1.0); items 17; scored_separately true; metric_override matbench-cmds · S10
+  > (DynaMat v1.0, 17 systems, 293–1500 K)
+- `subsets` = id matbench-discovery#md; label Molecular dynamics (DynaMat v1.0); items 17; scored_separately true; metric_override matbench-cmds · S10
+  > The public reference artifact intentionally omits energies and forces
 
-**Open review checks** (7):
+#### matbench-discovery · Governance and independence
 
-1. (field `evaluation_method`, needs a specialist) The evaluation methods split the twelve distances three ways. Positional errors and point-set distances (Wyckoff RMSE, superpose RMSD, Chamfer, Hausdorff, Sinkhorn) are tagged statistical-fit, as OMol25 tags its RMSDs, and the crystallographic comparisons domain-metric; a reviewer may put all structure distances under domain-metric. composite rests on the overall ranking of Figure 5, which the paper does not call its headline.
-2. (field `ground_truth_source`, needs a specialist) ground\_truth\_source is held-out-labels (stored Materials Project structures, public, as USPTO-50k's patent labels are). If the Materials Project structures are DFT relaxations, which no source read says, simulation may fit better.
-3. (field `data.access`) data.access is fully-open on the public test list; the structures themselves come from the Materials Project, whose access terms were not read. If every copy needs an account or an API key, the value is gated-registration.
-4. (field `data.refresh`) refresh is static on unchanged mp-ids, but the test list's category labels and formula columns were changed after release without announcement (GitHub commit history, not a Source); five polymorph labels changed, and polymorph handling affects scoring. versioned-releases does not fit an unannounced change, and rolling-live needs a live leaderboard.
-5. (field `governance.submission_process_note`) The README's results table differs from the v1 paper's Table 4 (adds USPEX, AGOX-rss for AGOX-pt, other ParetoCSP values) and was rewritten on 2025-06-09; a revised paper may exist that arXiv does not hold, which would make the v1 numbers stale. · [S5][cspbench-s5]
-   > CALYPSO \| \| USPEX \|
-6. (field `designed_for_subjects`, needs a specialist) designed\_for\_subjects puts the ML-potential searches under domain-specialist-model and rejects scientific-surrogate-model, on the reading that the entrant is the whole search and the potential one component of it.
-7. (field `lifecycle`) lifecycle active rests on PNcsp+ (April 2026), read only as the abstract on Istanbul Technical University's research portal, beside the maintainers' own TCSP 2.0 (March 2025); the JCTC full text was not read. · [S4][cspbench-s4]
-   > In evaluations on the CSPBench data set
+- `governance.maintainer` = An individual researcher (the repository's owner) · [S3][matbench-discovery-s3]
+  - why: The site is copyrighted to one person and the code repository is his; it is hosted on a Materials Project domain, but the Materials Project disclaims the ranking (known\_limitation).
+  > © \[name redacted\] (2022)
+- `governance.submission_process` = maintainer-verified · [S4][matbench-discovery-s4]
+  > You should share your model’s predictions through a cloud storage service (we recommend Figshare)
+- `governance.known_limitation` · [S3][matbench-discovery-s3]
+  > A high ranking does not constitute endorsement by the Materials Project.
 
-**Reviewer checklist** for `cspbench`:
+#### matbench-discovery · Lifecycle and activity
+
+- `lifecycle` = active · [S3][matbench-discovery-s3]
+  - why: New models are still being added; the newest capture lists entries added in 2026.
+  > We welcome new models additions to the leaderboard through GitHub PRs.
+- `activity` = accepting-submissions · [S4][matbench-discovery-s4]
+  - why: Submissions are pull requests, open at any time.
+  > Once tests pass and the PR is merged, your model will be added to the leaderboard!
+
+**Open review checks** (12):
+
+1. (field `training_data_eligibility_tiers_note`, needs a specialist) Whether the compliance tiers are transcribed correctly is a materials-science judgement: the paper defines "compliant" as training within the MP v2022.10.28 release, and the leaderboard has since moved to per-dataset filters (training\_data\_eligibility\_tiers\_note).
+2. (needs a specialist) classical-algorithm: the taxonomy's own example says this benchmark has non-learned entrants; no source read here shows one.
+3. (field `data.refresh_note`, needs a specialist) refresh rolling-live vs versioned-releases (data.refresh\_note). v1.4.0 (2026-11-30) is a labelled release whose notes list the score-moving changes (recomputed labels, RMSD AUC), which favours versioned-releases if claims cite releases; the live site still moves between tags. · S8
+   > 3,044 corrections differ and 605 stability labels flipped, moving each model's F1 by ≤ 0.006
+4. (field `governance`, needs a specialist) The independence question about the paper's co-authors and CHGNet (governance).
+5. (field `training_data_eligibility_tiers`, needs a specialist) The tier mapping is a curator's call. compliant-preset is the site's own Compliant models button, recorded as a third tier because its cohort differs from the paper's compliant rule: it requires OSOD and admits the 2026 MDR PBE phonon set, which the MP v2022.10.28 rule would not. Whether a claim read off today's board should carry compliant-preset, or the maintainers regard the two as one tier, needs a materials-science reader. · S11
+   > MDR-MP PBE ω\_q: name: MDR PBE Phonons in MPtrj
+6. (field `metrics`, needs a specialist) The plan's six metrics were mapped, not found named: "phonons" became phonon-spectrum-w1, the phonon task's spectrum distance, beside kappa-srme; "MD stability" became CMDS, which scores fidelity to ab-initio MD and speed, not whether a trajectory stays stable; "diatomic PES" became CDS, whose Physicality pillar is the PES sanity check and whose other pillars score PBE agreement and speed.
+7. (field `metrics_note`) CMDS and CDS are recorded as headroom-computable at their default weights, unlike CPS, which is not. The difference rests on the sources: both have a stated \[0, 1\] range and frozen normalisation scales, while CPS is declared unstable. Their weights are still viewer-adjustable and their speed parts are wall time on each submitter's GPU, so a reviewer may prefer headroom\_computable false; P3-S9-T04 would then see metric-not-headroom-computable, which is not one of 12 S3.4's six reasons. · S9
+   > Warning: This is not a stable metric.
+8. (field `comparability.material_extra`) Hardware is not material here although CMDS and CDS include wall time measured on each submitter's own GPU, and the κ finite-difference displacement (0.03 Å against 0.01 Å), which the site says makes κSRME not strictly comparable, has no EvalConditions field. Both bear on comparability.material\_extra. · S9
+   > measured on each model's own GPU, shown on hover, and not normalized across hardware
+9. (field `baselines`) The dummy floors (F1 0.185, MAE 0.124) are quoted from the v1 paper's table PDF, which gives the numbers but not how the dummy was made. The arXiv v3 Table 1 caption says it ("The dummy classifier uses the scikit-learn stratified strategy ... always predicting the test set mean"), but that text is outside src-arxiv-2308-14920-v3's committed extract; extending that extract would let the two baselines quote it.
+10. (field `baselines`, needs a specialist) Two anchors are soft: the hull-distance MAE's ceiling of 0 is the bound of an absolute error, not a published number, and the phonon spectrum's noise ceiling of 0.02 THz is "approximately" in the source. The phonon, MD and diatomics floors are absent (no-published-comparator), so headroom on those metrics waits on a floor.
+11. (field `subsets`) The MD task's note at the same commit points to arXiv:2607.03433 for the task, DynaMat and CMDS, while the MD design note calls CMDS a Matbench addition that the reference paper does not have. The arXiv paper was not read; it may belong in paper or lineage for the MD subset. · S10
+   > \`adf\_error\` and \`combined\_score\` (CMDS) are Matbench \*additions\* not in the paper.
+12. (field `metrics`) v1.4.0 made RMSD AUC the geometry-optimisation headline and CPS's RMSD term. No Metric record defines it, so the geo-opt subset still points at structure-rmsd, whose anchors and the CPS weights quote (a 2026 capture of the home page) describe the earlier scoring. Adding a Metric for RMSD AUC, with its range and anchors, and moving metric\_override to it is a curator's call; so is dropping the 10k-most-stable subset, which v1.4.0 lists as removed. · S8
+   > the mean over all 256,963 WBM structures of \`max(1 - rmsd/0.05, 0)\`, where missing or unmatched structures score 0
+
+**Reviewer checklist** for `matbench-discovery`:
 
 - [ ] Identity and id: the name, aliases, id, paper and release date are right, and this is one benchmark, not a family or an edition of another
 - [ ] Domain and capabilities: the primary and secondary subdomains, capabilities, evaluation methods and intended subjects fit, and no rejected term should have been kept
@@ -1572,12 +1589,14 @@ Considered and rejected:
 - [ ] Every open review check above is answered or resolved
 - [ ] Nothing here would embarrass the catalogue in front of a specialist
 
-[cspbench-s1]: https://arxiv.org/pdf/2407.00733v1
-[cspbench-s2]: https://arxiv.org/abs/2407.00733
-[cspbench-s3]: https://arxiv.org/abs/2503.23183
-[cspbench-s4]: https://research.itu.edu.tr/en/publications/pncsp-a-periodic-number-based-crystal-structure-prediction-method/
-[cspbench-s5]: https://raw.githubusercontent.com/usccolumbia/cspbenchmark/main/README.md
-[cspbench-s6]: https://raw.githubusercontent.com/usccolumbia/CSPBenchMetrics/main/README.md
+[matbench-discovery-s1]: https://arxiv.org/abs/2308.14920
+[matbench-discovery-s2]: https://www.nature.com/articles/s42256-025-01055-1
+[matbench-discovery-s3]: https://matbench-discovery.materialsproject.org/
+[matbench-discovery-s4]: https://matbench-discovery.materialsproject.org/contribute
+[matbench-discovery-s5]: https://matbench-discovery.materialsproject.org/tasks/discovery
+[matbench-discovery-s6]: https://arxiv.org/html/2408.00755
+[matbench-discovery-s12]: https://matbench-discovery.materialsproject.org/tasks/geo-opt
+[matbench-discovery-s13]: https://matbench-discovery.materialsproject.org/tasks/diatomics
 
 ### 2.8 MD17 (md17)
 

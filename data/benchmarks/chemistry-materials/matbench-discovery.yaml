@@ -28,6 +28,12 @@
 # comparability.material_extra, and every metric's anchors in data/baselines/matbench-discovery.yaml. Six of
 # the seven repository Sources are pending archive; the dataset registry is withheld.
 #
+# 2026-12-08: a sweep of GitHub releases found v1.4.0 (2026-11-30), the first tagged release since v1.3.1. Its
+# changelog, read at the tag (87ca86b) and withheld from archiving because older sections name a contributor's
+# account, says the WBM reference energies were recomputed (605 stability labels flipped), the geometry score became
+# RMSD AUC, also in CPS, and the 10k-most-stable view was dropped. The task, refresh and subset notes say so; a new
+# Metric for RMSD AUC is left to review_checks.
+#
 # Premises in 02 S12.6 that did not survive the sources, each recorded where it bites:
 #   1. "six metrics ... rather than one composite". The leaderboard ranks by a composite, CPS, with
 #      viewer-adjustable weights. The components are separate Metric references and CPS is recorded
@@ -200,7 +206,9 @@ task:
   scoring: >
     Discovery: predicted stability is on or below a fixed DFT convex hull built from the Materials
     Project v2022.10.28 release, scored by F1, DAF, precision and recall, with MAE, RMSE and R2 on the
-    hull distance. Geometry optimisation: RMSD to the DFT-relaxed structure. Phonons: κSRME.
+    hull distance. Geometry optimisation: RMSD to the DFT-relaxed structure, scored since v1.4.0
+    (2026-11-30) as RMSD AUC, the mean over all 256,963 WBM structures of max(1 - RMSD/0.05, 0), where
+    missing or unmatched structures score 0. Phonons: κSRME.
   tests_hidden_from_system: false
   tests_hidden_from_system_note: The WBM test set, with its DFT labels, is public on Figshare.
   source: src-matbench-discovery-discovery-page
@@ -217,11 +225,13 @@ data:
     quote: which is available via Figshare at https://figshare.com/articles/dataset/22715158
   refresh: rolling-live
   refresh_note: >
-    Kept from 02 S12.6, with a caveat. The WBM discovery set is fixed; what moves is the leaderboard
-    around it -- tasks added (the diatomics page was still unranked in 2025, molecular dynamics is on
-    the live site only), the composite's make-up, and the evaluation code. The last tagged package
-    release is v1.3.1 (src-matbench-discovery-repo), so the live leaderboard runs ahead of any
-    labelled version. A claim should name the date it was read. Reviewer check.
+    Kept from 02 S12.6, with a caveat. The WBM structures are fixed; what moves is the leaderboard
+    around them -- tasks added (the diatomics page was still unranked in 2025, molecular dynamics came
+    later), the composite's make-up, and the evaluation code. v1.4.0 (2026-11-30) is the first tagged
+    release since v1.3.1, and it also changed the labels: the WBM reference energies were recomputed
+    with current MP2020 corrections, flipping 605 stability labels and moving each model's F1 by at
+    most 0.006. Between tags the live leaderboard runs ahead of any labelled version, so a claim should
+    name the release or the date it was read. Reviewer check.
   data_provenance:
     - simulation-generated
     - synthetic-procedural
@@ -245,9 +255,10 @@ data:
         the WBM test set, we cleaned the WBM test set based on protostructure matching.
   ceiling_anchor_type: theoretical-maximum
   ceiling_anchor_type_note: >
-    Each component has its own bound (F1 at most 1, κSRME and RMSD at least 0), and DAF's maximum is a
-    property of the test set, 1/prevalence (ceiling_by_category). The reference is PBE DFT, so a
-    perfect score means reproducing DFT, not experiment.
+    Each component has its own bound (F1 at most 1, κSRME and RMSD at least 0, and RMSD AUC, the
+    geometry score since v1.4.0, at most 1), and DAF's maximum is a property of the test set,
+    1/prevalence (ceiling_by_category). The reference is PBE DFT, so a perfect score means
+    reproducing DFT, not experiment.
   ceiling_by_category:
     - category: discovery, unique-prototype test set
       value: 6.5
@@ -440,13 +451,25 @@ subsets:
     label: The 10k structures each model predicts most stable
     parent: matbench-discovery#discovery
     scored_separately: true
+    evidence:
+      - source: src-github-matbench-discovery-changelog-87ca86b
+        quote: 'Discovery subsets: `TestSubset.ten_k_most_stable` and the YAML `most_stable_10k` block
+          → removed'
     notes: A third view in the 2026-06 capture ("Full Test Set Unique Prototypes 10k Most Stable").
+      v1.4.0's migration notes list it as removed from the package and the model files (merged
+      2026-07-30, by GitHub's API), so no current score uses it.
   - id: matbench-discovery#geo-opt
     label: Geometry optimisation
     scored_separately: true
     domain_override:
       primary: chemistry-materials/force-fields-potentials
     metric_override: structure-rmsd
+    evidence:
+      - source: src-github-matbench-discovery-changelog-87ca86b
+        quote: 'and the CPS RMSD term uses `rmsd_auc` (rankings: Kendall τ 0.995)'
+    notes: Scored by mean RMSD until v1.4.0 (2026-11-30), which made RMSD AUC, a score from 0 to 1
+      where higher is better, the geometry headline and CPS's RMSD term. No Metric record defines
+      RMSD AUC yet, so metric_override still names structure-rmsd (review_checks).
   - id: matbench-discovery#phonons
     label: Phonons and lattice thermal conductivity
     items: 103
@@ -513,7 +536,7 @@ tags:
 curation:
   added_by: agent (P0-S8-T02)
   added_on: 2026-09-26
-  last_verified: 2026-11-18
+  last_verified: 2026-12-08
   verification_status: ai-drafted-unverified
   sources:
     - src-matbench-discovery-nature
@@ -532,12 +555,14 @@ curation:
     - src-github-matbench-discovery-table-controls-6d587c1
     - src-github-matbench-discovery-metrics-6d587c1
     - src-github-matbench-discovery-datasets-6d587c1
+    - src-github-matbench-discovery-changelog-87ca86b
   sources_note: >
     The six web sources are Wayback captures (2025-04 to 2026-06), each extract built from the capture
     and its SHA-1 checked against the CDX digest; the leaderboard has changed since several of them.
     The three papers carry DOIs and are not archived. The seven repository files (P3-S6-T01) are read
     at commit 6d587c1 from raw.githubusercontent.com; six are pending archive and the dataset registry
-    is withheld for the personal data it lists.
+    is withheld for the personal data it lists. The changelog was read at the v1.4.0 tag (87ca86b) on
+    2026-12-08, withheld because older sections name a contributor's account.
   confidence: medium
   review_checks:
     - check: 'Whether the compliance tiers are transcribed correctly is a materials-science judgement:
@@ -548,9 +573,15 @@ curation:
     - check: "classical-algorithm: the taxonomy's own example says this benchmark has non-learned entrants;
         no source read here shows one."
       specialist: true
-    - check: refresh rolling-live vs versioned-releases (data.refresh_note).
+    - check: refresh rolling-live vs versioned-releases (data.refresh_note). v1.4.0 (2026-11-30) is
+        a labelled release whose notes list the score-moving changes (recomputed labels, RMSD AUC),
+        which favours versioned-releases if claims cite releases; the live site still moves between
+        tags.
       field: data.refresh_note
       specialist: true
+      source: src-github-matbench-discovery-changelog-87ca86b
+      quote: 3,044 corrections differ and 605 stability labels flipped, moving each model's F1 by ≤
+        0.006
     - check: The independence question about the paper's co-authors and CHGNet (governance).
       field: governance
       specialist: true
@@ -611,7 +642,19 @@ curation:
       field: subsets
       source: src-github-matbench-discovery-md-metrics-design-6d587c1
       quote: '`adf_error` and `combined_score` (CMDS) are Matbench *additions* not in the paper.'
+    - check: v1.4.0 made RMSD AUC the geometry-optimisation headline and CPS's RMSD term. No Metric
+        record defines it, so the geo-opt subset still points at structure-rmsd, whose anchors and
+        the CPS weights quote (a 2026 capture of the home page) describe the earlier scoring. Adding
+        a Metric for RMSD AUC, with its range and anchors, and moving metric_override to it is a
+        curator's call; so is dropping the 10k-most-stable subset, which v1.4.0 lists as removed.
+      field: metrics
+      source: src-github-matbench-discovery-changelog-87ca86b
+      quote: the mean over all 256,963 WBM structures of `max(1 - rmsd/0.05, 0)`, where missing or
+        unmatched structures score 0
   personal_data_excluded:
+    - source: src-github-matbench-discovery-changelog-87ca86b
+      what: Older sections of the changelog name a contributor's personal GitHub account; the
+        windows hold the quotes alone.
     - source: src-github-matbench-discovery-datasets-6d587c1
       what: dataset creators' names, affiliations, ORCIDs, profile links and e-mail addresses, kept
         out of the extract's 30-character windows; the Source is withheld from archiving
