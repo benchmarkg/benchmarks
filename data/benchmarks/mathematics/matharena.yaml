@@ -7,8 +7,9 @@
 # August 2026 set; and the v1 PDF of a training-method paper (arXiv 2610.11128, October 2026) that evaluates on
 # MathArena's competition sets. The 2025 paper's v4 (2026-11-25) and the platform paper's v3 (2026-11-26) were
 # read on 2026-12-08: v4 changes nothing quoted, so its quotes stay on v3 and paper names v4; v3 is a rewrite, and
-# the August 2026 protocol it describes is quoted from it. Every quote below is checked by the quote-substring
-# validator against those Sources' committed extracts.
+# the August 2026 protocol it describes is quoted from it. LeanLean's paper, the PDF the home page links, was read
+# the same day for that subset. Every quote below is checked by the quote-substring validator against those
+# Sources' committed extracts.
 
 id: matharena
 name: MathArena
@@ -35,8 +36,8 @@ description: >
   item-response model. On 2026-12-02 the site marks the final-answer, proof-based, visual and
   code-execution sections deprecated; the current boards are the latest three ArXivMath and BrokenArXiv
   sets, the September 2026 ArXivLean set, SmallMath (six levels of 100 integer-answer questions from
-  2026 competitions, ordered by estimated difficulty) and LeanLean (repository-scale Lean proof
-  compression, one 10/2026 set).
+  2026 competitions, ordered by estimated difficulty) and LeanLean (an agent shrinks each of 64 Lean
+  repositories while their protected results still check; one 10/2026 set).
 self_description:
   source: src-arxiv-2505-23281-v3
   quote: 'we introduce MathArena, a new benchmark based on the following key insight: recurring math competitions
@@ -252,12 +253,13 @@ task:
     - a competition or research problem as LaTeX text (Kangaroo 2025 as one image holding the text,
       figures and five options)
     - for ArXivLean, the formal Lean statement beside its natural-language description
+    - for LeanLean, a whole Lean repository whose protected results must keep checking
     - since August 2026, for the research benchmarks, a local Docker environment without internet
       access (Python with scientific libraries and SageMath), reached through the model's coding
       harness
   output: A final answer in a boxed LaTeX environment, a complete natural-language proof, or, for
     ArXivLean, a Lean file proving the given statement (from the September 2026 set, proving or
-    disproving it).
+    disproving it), or, for LeanLean, the edited repository.
   scoring: Each problem's score is the mean over its runs (proofs in points, normalised), four in
     the 2025 paper and on the site's description, though the platform paper's v3 says the number of
     attempts varies by benchmark and model; a competition's score is the mean over its problems,
@@ -382,6 +384,11 @@ data:
       subset: ArXivLean, 03/2026 to 09/2026
       source: src-arxiv-2605-00674-v3
       quote: 03/26 to 09/26 140
+    - count: 64
+      unit: Lean repositories
+      subset: LeanLean
+      source: src-sri-leanlean-paper
+      quote: LEANLEAN contains 64 real-world repositories curated from the Palomar Registry
   size_note: The other subsets' problem counts, as the competitions page gives them, are on the
     subsets. The research benchmarks' totals are Table 1 of the platform paper's v3, read in the
     order its text runs; the active parts were 157, 163 and 53 questions (ArXivLean's 53 is the
@@ -841,10 +848,24 @@ subsets:
         quote: 'Choose competition LeanLean: 10/2026'
       - source: src-matharena-site-2026-12-02
         quote: Benchmarking Repository-Scale {Lean} Proof Compression
-    notes: Repository-scale Lean proof compression, as the title of its paper (cited on the home
-      page) puts it; one 10/2026 set, current on 2026-12-02. The competitions page does not list it,
-      and its own board, paper and repository were not read, so its task, size and scoring are not
-      recorded (review_checks).
+      - source: src-sri-leanlean-paper
+        quote: Compression is measured as the relative reduction of Lean tokens
+      - source: src-sri-leanlean-paper
+        quote: Submissions that fail this check receive a score of zero
+      - source: src-sri-leanlean-paper
+        quote: Each model runs in an isolated container without internet access and is given a
+          12-hour time limit
+      - source: src-sri-leanlean-paper
+        quote: we run each model in its recommended execution harness, such as Claude Code for Opus
+          5 and Codex for GPT-5.6 Sol
+    notes: Repository-scale Lean proof compression, from the paper the home page links. 64 Lean
+      repositories from the Palomar Registry, each stripped of declarations outside the dependency
+      closure of its protected results; an agent in its recommended harness gets 12 hours in an
+      offline container to cut the repository's Lean token count (comments, imports and whitespace
+      excluded). The score is the relative token reduction, and zero if Lean Comparator finds a
+      protected result no longer holds under the permitted axioms. The paper's best agent, Opus 5,
+      averages 48.3% (GPT-5.6 Sol 36.3%). One 10/2026 set, current on 2026-12-02; the competitions
+      page does not list it, and its board was not read (review_checks).
 
 tags:
   - competition-math
@@ -876,6 +897,7 @@ curation:
     - src-arxiv-2610-11128-v1
     - src-matharena-competitions-2026-12-02
     - src-matharena-site-2026-12-02
+    - src-sri-leanlean-paper
   sources_note: >
     Both papers' PDFs (DOIs, not archived) read as text, with their abstract pages for dates; the README
     at main; the home and competitions pages with scripts and styles stripped, both withheld from
@@ -887,7 +909,9 @@ curation:
     which were fetched again with unchanged hashes. v4 corrects details and changes nothing quoted,
     so the quotes stay on v3 and paper names v4. v3 rewrites the platform paper: the earlier quotes
     stay on v2's extract (six sit in passages v3 rewords), and the August 2026 protocol, the judges
-    and Table 1's totals are quoted from v3.
+    and Table 1's totals are quoted from v3. The LeanLean paper, a PDF on the SRI Lab's file server
+    that the home page links (no arXiv record or DOI), was read the same day and is withheld from
+    archiving because its first page names the authors; its extract holds only the quoted passages.
   confidence: medium
   review_checks:
     - check: Identity. One entry for the platform, each competition and benchmark a subset. The
@@ -903,13 +927,13 @@ curation:
         BrokenArXiv sets (research-level-math) and ArXivLean and LeanLean (formal-theorem-proving).
         The expected-performance figure weights every question of the non-deprecated competitions
         equally, and SmallMath's 600 questions outnumber the 373 in the current ArXivMath,
-        BrokenArXiv and ArXivLean sets (LeanLean's size was not read), which argues for keeping
-        competition-math; counted by benchmark, three of the five current ones are arXiv-based and
-        research-level, which argues for research-level-math. competition-math's definition also
-        asks for determinate answers, which proofs lack. The platform paper's v3 (2026-11-26) also
-        argues for research-level-math, since it presents MathArena as a platform for research
-        mathematics, says rising capability motivated the retirement of the competition benchmarks,
-        and does not mention SmallMath. Re-check when sets are next added or deprecated.
+        BrokenArXiv and ArXivLean sets (LeanLean scores 64 repositories, not questions), which
+        argues for keeping competition-math; counted by benchmark, three of the five current ones
+        are arXiv-based and research-level, which argues for research-level-math. competition-math's
+        definition also asks for determinate answers, which proofs lack. The platform paper's v3
+        (2026-11-26) also argues for research-level-math, since it presents MathArena as a platform
+        for research mathematics, says rising capability motivated the retirement of the competition
+        benchmarks, and does not mention SmallMath. Re-check when sets are next added or deprecated.
       field: domain
       source: src-matharena-competitions-2026-12-02
       quote: 100 integer-answer questions from 2026 competitions, ordered by estimated difficulty
@@ -954,14 +978,17 @@ curation:
     - check: cost_usd is in material_extra as the assignment asked; it is an outcome the boards
         report beside every score rather than a run condition.
       field: comparability.material_extra
-    - check: LeanLean rests on the home page alone (its 10/2026 board and its paper's title); its
-        board, paper and repository were not read, so task, size and scoring are unrecorded and
-        task.input and task.output do not cover it. formal-theorem-proving was chosen as its domain
-        from the title; code/repository-scale-se is defensible if the task is a change to a Lean
-        repository judged by the checker. Read its board or paper at the next re-check.
+    - check: LeanLean, read from its paper on 2026-12-08 (its board was not read). Its domain
+        override is formal-theorem-proving; code/repository-scale-se is the other reading, since the
+        task is a repository-wide edit scored by a size reduction with the Lean check as a gate, and
+        the paper calls for long-context reasoning and Lean coding as well as theorem proving. Its
+        score, the relative reduction in Lean tokens, has no term in evaluation_method;
+        domain-metric's inclusion test asks for a metric standardised within a discipline, and
+        formal-proof-check covers only the gate. The harness is each model's own, as on the research
+        benchmarks since August 2026 (the designed_for_subjects check).
       field: subsets
-      source: src-matharena-site-2026-12-02
-      quote: Benchmarking Repository-Scale {Lean} Proof Compression
+      source: src-sri-leanlean-paper
+      quote: Compression is measured as the relative reduction of Lean tokens
     - check: designed_for_subjects keeps reasoning-model and model-in-benchmark-harness. The
         platform paper's v3 says that since August 2026 every model on the research benchmarks runs
         in its maker's coding harness (GPT-6 Astra through Codex, Claude Fable 5.1 through Claude
@@ -979,3 +1006,5 @@ curation:
       what: a researcher's contact e-mail address, and the people two competitions are named after
     - source: src-matharena-site-2026-12-02
       what: a researcher's contact e-mail address, and the author lists of two citations
+    - source: src-sri-leanlean-paper
+      what: the paper's author list
