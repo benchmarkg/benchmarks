@@ -2,7 +2,7 @@
 
 # Review packet: Physics
 
-`physics` · 20 published entries · Core family · 10 subdomains · data as of 2026-12-02 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`physics` · 20 published entries · Core family · 10 subdomains · data as of 2026-12-08 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
@@ -1092,11 +1092,11 @@ Considered and rejected:
 
 ### 2.6 CMT-Benchmark (cmt-benchmark)
 
-`data/benchmarks/physics/cmt-benchmark.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-11-18
+`data/benchmarks/physics/cmt-benchmark.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-08
 
 *Fifty expert-written condensed-matter theory problems for language models, graded by SymPy and numeric checks.*
 
-Fifty original research-level problems in condensed matter theory, written and cross-checked by an international panel of condensed-matter theorists to test whether a language model could work as a research assistant. The problems span Hartree-Fock, exact diagonalization, the density matrix renormalization group, quantum and variational Monte Carlo, projected entangled pair states, statistical mechanics and model building. Authors wrote them in a shared Google Sheet whose extension ran each draft through Gemini 2.0 Flash, 2.5 Flash, 2.5 Pro and GPT-4o, and a problem was accepted only once every one of those models failed it and another author had checked it. A model answers closed-book with a final boxed LaTeX expression: numbers, lettered options, an algebraic expression or an expression in fermionic operators, which the grader reduces to normal order. Each answer is right or wrong, with no partial credit, and the paper reports Pass@1; GPT-5 solved 30% and the mean over 17 models was 11.4%. The problems and answers are public on Hugging Face under MIT. A September 2026 audit by other physicists found errors in 30 of the 50 problems and repaired 29, and Epoch AI rated v1.0.0 Flawed on it; the authors fixed ten problems in v2.0.0 and dispute most of the others as unstated conventions of the subfield.
+Fifty original research-level problems in condensed matter theory, written and cross-checked by an international panel of condensed-matter theorists to test whether a language model could work as a research assistant. The problems span Hartree-Fock, exact diagonalization, the density matrix renormalization group, quantum and variational Monte Carlo, projected entangled pair states, statistical mechanics and model building. Authors wrote them in a shared Google Sheet whose extension ran each draft through Gemini 2.0 Flash, 2.5 Flash, 2.5 Pro and GPT-4o, and a problem was accepted only once every one of those models failed it and another author had checked it. A model answers closed-book with a final boxed LaTeX expression: numbers, lettered options, an algebraic expression or an expression in fermionic operators, which the grader reduces to normal order. Each answer is right or wrong, with no partial credit, and the paper reports Pass@1; GPT-5 solved 30% and the mean over 17 models was 11.4%. The problems and answers are public on Hugging Face under MIT. A September 2026 audit by other physicists found errors in 30 of the 50 problems and repaired 29, and Epoch AI rated v1.0.0 Flawed on it; the authors fixed ten problems in v2.0.0 and six in v2.1.0, and dispute most of the others as unstated conventions of the subfield.
 
 | Classification | |
 | --- | --- |
@@ -1127,6 +1127,7 @@ Fifty original research-level problems in condensed matter theory, written and c
 | S6 | `src-hf-cmt-benchmark-card-2026-10` | dataset-card · Hugging Face | [huggingface.co/datasets/CMTBenchmark/cmt\_benchmark/raw/c6aa803a6ca553...](https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark/raw/c6aa803a6ca553091095ecf07e747b8720b1fbc2/README.md) | [capture 2026-11-17](https://web.archive.org/web/20261117213634/https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark/raw/c6aa803a6ca553091095ecf07e747b8720b1fbc2/README.md) |
 | S7 | `src-epoch-cmt-benchmark-review` | documentation · Epoch AI | [epoch.ai/benchmarks/cmt-benchmark/review](https://epoch.ai/benchmarks/cmt-benchmark/review) | [capture 2026-11-24](https://web.archive.org/web/20261124155524/https://epoch.ai/benchmarks/cmt-benchmark/review) |
 | S8 | `src-hf-cmt-benchmark-card-2026-10-response` | dataset-card · Hugging Face | [huggingface.co/datasets/CMTBenchmark/cmt\_benchmark/raw/c6aa803a6ca553...](https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark/raw/c6aa803a6ca553091095ecf07e747b8720b1fbc2/README.md) | [capture 2026-11-24](https://web.archive.org/web/20261124170202/https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark/raw/c6aa803a6ca553091095ecf07e747b8720b1fbc2/README.md) |
+| S9 | `src-hf-cmt-benchmark-card-35e1697` | dataset-card · Hugging Face | [huggingface.co/datasets/CMTBenchmark/cmt\_benchmark/raw/35e1697c9ae50f...](https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark/raw/35e1697c9ae50f7eba63762113aeb6d98964f245/README.md) | none (withheld) |
 
 **Evidence** (33 quoted fields), by checklist area:
 
@@ -1248,7 +1249,7 @@ Considered and rejected:
    > This review identifies benchmark errors in 30 of the 50 questions.
 7. (field `governance.independence_flags`) independence\_flags is empty, but one author lists Google Research, Gemini models are evaluated, and three of the four models the problems were filtered against are Gemini models. No flag term covers an evaluated party's employee among the authors. · [S1][cmt-benchmark-s1]
    > On the spreadsheet, authors had access to Gemini 2.0 Flash, Gemini 2.5 Flash, Gemini 2.5 Pro, and GPT-4o.
-8. (field `governance.known_limitation`) Epoch AI's Flawed verdict is of v1.0.0 and rests entirely on the audit's 30 of 50. v2.0.0 (2026-10-22) fixed ten problems, seven with new reference answers, and neither Epoch nor the audit has reviewed it, so how many defects remain in the current version is unknown. · [S7][cmt-benchmark-s7]
+8. (field `governance.known_limitation`) Epoch AI's Flawed verdict is of v1.0.0 and rests entirely on the audit's 30 of 50. v2.0.0 (2026-10-22) fixed ten problems, seven with new reference answers, and v2.1.0 (2026-11-19) six more, three with new answers; neither Epoch nor the audit has reviewed either, so how many defects remain in the current version is unknown. · [S7][cmt-benchmark-s7]
    > \[withheld: it may name a person; see the entry file\]
 9. (field `governance.known_limitation`) The authors dispute the audit. They accept ten errors, fixed in v2.0.0, and read most other flags as conventions an expert is expected to know; the audit graded with an LLM judge, which they reject. Whether the 30 count as defects is a disagreement between physicists that this entry cannot settle; known\_limitation records the audit's count, and the dispute is recorded here. · [S8][cmt-benchmark-s8]
    > In our reading, most of the items they flag are not errors. They are conventions standard in the relevant subfield that we deliberately left unstated.
@@ -1270,6 +1271,7 @@ Considered and rejected:
 [cmt-benchmark-s6]: https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark/raw/c6aa803a6ca553091095ecf07e747b8720b1fbc2/README.md
 [cmt-benchmark-s7]: https://epoch.ai/benchmarks/cmt-benchmark/review
 [cmt-benchmark-s8]: https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark/raw/c6aa803a6ca553091095ecf07e747b8720b1fbc2/README.md
+[cmt-benchmark-s9]: https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark/raw/35e1697c9ae50f7eba63762113aeb6d98964f245/README.md
 
 ### 2.7 QCircuitBench (qcircuitbench)
 
