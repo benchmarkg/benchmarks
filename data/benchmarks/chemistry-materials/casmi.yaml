@@ -15,6 +15,10 @@
 # The series is one entry and each contest (2012, 2013, 2014, 2016, 2017, 2022, 2026) is an edition in
 # versions[]. The 2014 results paper (Current Metabolomics 2017) and the 2016 Category 1 paper (Phytochemistry
 # Letters 2017) were not read; no results paper was found for 2017 or 2022 (review_checks).
+#
+# Re-read on 2026-12-08 for the 2026 edition: Kaggle's record of the competition and its pages (overview, data,
+# evaluation, timeline, prizes, code requirements and rules), read as the JSON of Kaggle's GetCompetition and
+# ListPages endpoints, because the competition page renders by script.
 
 id: casmi
 name: CASMI
@@ -34,7 +38,9 @@ description: >
   contests have run, each with a new organising team and its own categories: LC-HRMS/MS and GC-MS
   data in 2012, natural products in 2016 and 2017, candidate lists and training spectra for fully
   automatic methods from 2016, raw LC-MS/MS files of 500 compounds outside public libraries in
-  2022, and a Kaggle competition run by Enveda Biosciences in 2026. Manual, database-assisted
+  2022, and in 2026 a Kaggle code competition run by Enveda Biosciences, which scores each team's
+  notebook by the mean reciprocal rank of the correct structure over about 400 hidden molecules and
+  pays cash prizes. Manual, database-assisted
   entries and automatic in silico methods, rule-based, combinatorial or machine-learned, compete
   in the same contests, sometimes in separate categories. Past contests' spectra and solutions are
   public, and later papers use them as test sets.
@@ -184,14 +190,15 @@ lifecycle_basis:
   quote: On the external CASMI 2022 set its recall is $1.000$, and with the adduct unknown it is the
     most accurate of the methods compared.
 activity: accepting-submissions
-activity_note: CASMI 2026 was announced on 2026-09-15 and runs as a Kaggle competition. The Kaggle
-  page renders by script and its rules, timeline and deadline were not read, so the round's being
-  open rests on the announcement and its link (review_checks).
+activity_note: CASMI 2026 runs as a Kaggle code competition from 2026-09-14 to its final submission
+  deadline, 2026-12-14 at 23:59 UTC. The entry and team-merger deadline passed on 2026-12-07, so
+  only the 7,141 teams already entered can still submit, up to five times a day; the round is open
+  to them. Re-check after 2026-12-14 (review_checks).
 activity_basis:
-  reason: The series site's newest contest points entrants to the Kaggle competition that is the
-    2026 round.
-  source: src-casmi-2026
-  quote: Please head over to Enveda CASMI 2026 - Molecule ID From Mass Spectra for all details
+  reason: Kaggle's record dates the 2026 round from 2026-09-14 to a final deadline of 2026-12-14 at
+    23:59 UTC, so a round of the series is open now, to the teams that entered before 2026-12-07.
+  source: src-kaggle-casmi-2026-record
+  quote: '"dateEnabled":"2026-09-14T22:57:37.417Z","deadline":"2026-12-14T23:59:00Z"'
 
 # --- Admissibility (04 S5; 00 S6 A5) ---------------------------------------------------------
 
@@ -239,19 +246,27 @@ task:
       set of training spectra with known identities
     - in 2022, raw LC-MS/MS files in both ionisation modes, with the precursor m/z and retention
       time of each target
+    - in 2026, about 1,500 LC-MS/MS spectra of about 400 molecules from one Bruker timsTOF, one to
+      sixteen per molecule at different collision energies or adducts, and about 2.5 million
+      training spectra with their structures, mostly from public libraries, read inside a Kaggle
+      notebook without internet access
   output: For each challenge, a list of candidate formulas or structures (standard InChI or SMILES)
     with non-negative scores, higher meaning more likely; in 2022 also the adduct and the compound
-    class.
+    class; in 2026 up to 25 SMILES per molecule, best guess first.
   scoring: The rank of the correct structure in each list, matched by the first block of the
     InChIKey, with ties averaged and duplicate stereoisomers removed. Per challenge, the entrant
     with the best rank wins gold; the entrant with the most golds wins the category. Top-1, Top-3
     and Top-10 counts, mean and median ranks, relative ranking positions and a Formula 1-style
     points score are reported beside the medals. CASMI 2022 instead reported each team's percentage
-    correct for adducts, formulas, classes and 2D structures, without declaring a winner.
+    correct for adducts, formulas, classes and 2D structures, without declaring a winner. CASMI 2026
+    scores each team by mean reciprocal rank over its first 25 guesses (MRR@25), matching InChIKey
+    first blocks after RDKit tautomer canonicalisation, and ranks the teams on Kaggle's private
+    leaderboard.
   tests_hidden_from_system: true
   tests_hidden_from_system_note: The solutions are withheld until the submission deadline and then
     published; the 2017 contest also showed a pseudonymised interim leaderboard before the final
-    deadline.
+    deadline. In 2026 the test spectra are swapped in only when Kaggle re-runs a submitted notebook;
+    the file entrants see holds training examples.
   source: src-casmi-2016-jcheminf-2017
   quote: containing the representation of the structure as the standard InChI or the SMILES code
     (column 1) and the score (column 2)
@@ -278,8 +293,10 @@ data:
     after_edition: solutions, submissions and results published on the contest website
     after_edition_source: src-casmi-2016-jcheminf-2017
     after_edition_quote: All data is now available on the CASMI website [15].
-    note: The value is the completed editions'. CASMI 2026 runs on Kaggle, and its data terms and
-      whether its test answers will be released were not read.
+    note: The value is the completed editions'. CASMI 2026's data are on Kaggle under CC BY-NC 4.0,
+      for competition use and non-commercial research by entrants who accepted the rules, which
+      would make that edition gated-registration; its test spectra stay inside Kaggle's rerun, and
+      no page read says whether the answers will be released.
   refresh: periodic-recompetition
   refresh_basis:
     reason: Each contest brings new challenge compounds, because the previous ones become known; the
@@ -300,7 +317,9 @@ data:
     spectra go into MassBank, the public library that learned entrants train on, and in 2016 one
     team found a large overlap between the challenges and its own training set. During a contest the
     organisers screen the challenges against the libraries (the 2016 challenges had no MassBank
-    spectrum above 0.85 similarity; the 2022 compounds were not in public libraries).
+    spectrum above 0.85 similarity; the 2022 compounds were not in public libraries). CASMI 2026
+    puts library compounds into its test set on purpose, as the first of three novelty classes,
+    whose mix is hidden.
   contamination_evidence:
     - source: src-casmi-2016-jcheminf-2017
       stance: supports
@@ -322,9 +341,23 @@ data:
   dataset_licence: null
   dataset_licence_note: No licence is stated for the contest data on casmi-contest.org or on the UC
     Davis pages. The 2016 paper applies the CC0 waiver to data made available in the article, which
-    is the article's own supplementary data, not the contest files. The 2026 data's Kaggle terms
-    were not read.
+    is the article's own supplementary data, not the contest files. The 2026 competition data carry
+    CC BY-NC 4.0 on Kaggle, and the rules forbid passing them to non-participants; the field stays
+    null because it describes the series, whose earlier data state no licence.
   size:
+    - count: 400
+      unit: test molecules (about 1,500 spectra), each in one of three novelty classes
+      subset: CASMI 2026
+      note: The data description gives both counts as approximate.
+      source: src-kaggle-casmi-2026
+      quote: ~1,500 spectra of ~400 molecules
+    - count: 2500000
+      unit: training MS/MS spectra with structures (about 275,000 structures), aggregated mostly
+        from public libraries
+      subset: CASMI 2026
+      note: Approximate, as the data description gives it.
+      source: src-kaggle-casmi-2026
+      quote: ~2.5m MS/MS spectra covering ~275k unique structures, with the structure given.
     - count: 500
       unit: compounds with raw LC-MS/MS data, 250 of them prioritised
       subset: CASMI 2022
@@ -375,8 +408,10 @@ governance:
   maintainer_note: The founders, from IPB Halle and Eawag, ran 2012 and joined the 2016 and 2017
     teams; 2013 was run by the Mass Spectrometry Society of Japan; 2014 by organisers at Birmingham,
     UIC and the Noble Foundation; 2016 with French natural-products groups; 2022 by the UC Davis
-    West Coast Metabolomics Center; and 2026 by Enveda Biosciences on Kaggle. casmi-contest.org
-    links every edition and is the series' one stable address.
+    West Coast Metabolomics Center; and 2026 by Enveda Biosciences on Kaggle, whose rules name
+    Enveda Therapeutics, Inc. as sponsor and whose acknowledgements say the company revives the name
+    with the founders' permission. casmi-contest.org links every edition and is the series' one
+    stable address.
   maintainer_type: conference-workshop
   maintainer_type_note: community-collective was considered. No edition is held under one
     conference, but the organising team re-forms for each contest, the results are presented at
@@ -384,11 +419,15 @@ governance:
     volunteers, which is the governance this term records.
   maintainer_type_source: src-casmi-2026
   maintainer_type_quote: This year the contest is organised by the Team of Enveda Biosciences.
-  submission_process: held-out-server
-  submission_process_note: There is no server before 2026. Entrants send files to the organisers,
-    who score them after the deadline against solutions the entrants have not seen; 2017 added an
-    interim pseudonymised leaderboard, and 2026 runs on Kaggle, whose submission rules were not
-    read.
+  submission_process:
+    - held-out-server
+    - sandboxed-rerun
+  submission_process_note: By edition. There is no server before 2026. Entrants send files to the
+    organisers, who score them after the deadline against solutions the entrants have not seen; 2017
+    added an interim pseudonymised leaderboard. CASMI 2026 is a Kaggle code competition. Entrants
+    submit notebooks, which Kaggle re-runs with internet access disabled, within nine hours of CPU
+    or GPU time, on test spectra swapped in only for the rerun, and the leaderboard shows the score
+    the rerun produces (the public board on 31% of the test set).
   submission_process_source: src-casmi-2017-rules
   submission_process_quote: publish a summarised and pseudonymised leaderboard showing the current
     overall performance, where only participants know their own pseudonym
@@ -398,14 +437,14 @@ governance:
       quote: As we had processed the challenges with our own methods to test the evaluation, we also
         submitted these results
     - flag: prize-sponsored-by-industry
-      source: src-casmi-2026
-      quote: there are $50,000 in Kaggle Awards Points & Medals
+      source: src-kaggle-casmi-2026
+      quote: '5. TOTAL PRIZES AVAILABLE: $50,000'
   independence_flags_note: In 2012 the organisers entered their own methods as internal
     participants, who were not counted for the winners, and the 2016 organisers ran their own tool
     outside the contest; organisers' tools (MetFrag, MAGMa, CSI:FingerID among them) are also among
     the methods most often entered. The 2026 contest is organised by a company, Enveda Biosciences,
-    with $50,000 in Kaggle award points; whether those are a prize in this flag's sense is a
-    reviewer's call (review_checks).
+    whose rules offer $50,000 in five cash prizes (the series site had spoken of Kaggle award
+    points); the sponsor's staff may enter but cannot win prizes.
   independence_assessed: true
   funding:
     source: src-casmi-2014
@@ -413,14 +452,17 @@ governance:
       Society
   funding_note: Each edition is supported by its organisers' institutions and societies; the 2012
     organisers say they made no financial gain, and the 2016 paper says there is neither a fee nor
-    prize money. 2026 is the first edition with award points.
+    prize money. 2026 is the first edition with prize money, $50,000 from the sponsor in five cash
+    prizes.
   participation:
     source: src-casmi-2016-jcheminf-2017
     quote: CASMI is purely a research activity—there is no fee for participation but likewise also
       no prize money for the winners.
   participation_note: Open to anyone in every edition. Entrants describe their method in an abstract
     with each submission, and from 2016 may enter up to three submissions per approach and category,
-    of which only the best counts.
+    of which only the best counts. In 2026 entry is through Kaggle, by accepting the rules before
+    2026-12-07, in teams of up to five with five submissions a day; the sponsor's and Kaggle's staff
+    may enter but cannot win prizes.
   independence_policy:
     source: src-casmi-2012-winners-metabolites
     quote: the internal participants were not considered in declaring the winner for the CASMI
@@ -436,6 +478,7 @@ execution:
   compute_tier: null
   compute_tier_note: No source states what an entrant's run costs. The scoring itself is a script
     over submitted lists; the entrants' methods range from manual interpretation to trained models.
+    In 2026 each submission is a Kaggle notebook limited to nine hours of CPU or GPU time, offline.
   reproducibility_tier: null
   reproducibility_tier_note: Two answers, as for CASP. Scoring a new method on a completed contest's
     released spectra and solutions needs nothing the maintainer holds; re-running a contest blind is
@@ -452,10 +495,10 @@ execution:
   harness_quote: to satisfy the R scripts used to perform the automatic evaluation, results and web
     page generation
   submission_channel:
-    source: src-casmi-2026
-    quote: Please head over to Enveda CASMI 2026 - Molecule ID From Mass Spectra for all details
-  submission_channel_note: Earlier editions took submissions by e-mail or upload to the organisers
-    (history[]).
+    source: src-kaggle-casmi-2026
+    quote: Submissions to this competition must be made through Notebooks.
+  submission_channel_note: In 2026, Kaggle notebooks, reached from the series site's link. Earlier
+    editions took submissions by e-mail or upload to the organisers (history[]).
   est_participant_cost_usd: null
   runnable_via:
     - none
@@ -475,7 +518,7 @@ comparability:
 aggregation_policy: official-aggregate
 aggregation_policy_note: The official aggregate is per category and per contest -- a medal tally of
   per-challenge golds -- and there is none across categories or editions. CASMI 2022 declared no
-  winner.
+  winner. CASMI 2026 ranks teams by MRR@25 over the whole test set.
 aggregation_policy_source: src-casmi-2016-jcheminf-2017
 aggregation_policy_quote: The overall winner was determined using an Olympic medal tally scheme,
   i.e. the participants with the most gold medals per category won.
@@ -489,9 +532,10 @@ liveness:
   leaderboard_last_updated: null
   reproduction_script_present: null
   reproduction_script_verified: null
-  last_checked: 2026-11-17
-liveness_note: The series site's newest dated entry is the CASMI 2026 announcement of 2026-09-15;
-  the 2026 Kaggle leaderboard was not read.
+  last_checked: 2026-12-08
+liveness_note: The series site's newest dated entry is the CASMI 2026 announcement of 2026-09-15.
+  Kaggle's record of the 2026 competition, read on 2026-12-08, counts 7,141 teams; the leaderboard
+  itself was not read.
 
 homepage: http://www.casmi-contest.org/
 leaderboard_url: https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra
@@ -593,24 +637,29 @@ versions:
   - version: casmi-2026
     label: CASMI 2026 -- Enveda CASMI 2026, Molecule ID From Mass Spectra (Kaggle)
     version_kind: edition
-    released: 2026-09-15
-    changes: Organised by Enveda Biosciences as a Kaggle competition with $50,000 in Kaggle award
-      points and medals. Its data, metric and timeline were not read.
+    released: 2026-09-14
+    changes: Organised by Enveda Biosciences as a Kaggle code competition, open from 2026-09-14 to
+      2026-12-14, with $50,000 in five cash prizes. About 400 natural-product-like test molecules
+      measured on one Bruker timsTOF, in three hidden novelty classes from compounds in public
+      libraries to structures absent from PubChem, and about 2.5 million training spectra, mostly
+      public; notebooks run offline on Kaggle and are scored by MRR@25 on InChIKey first blocks.
     breaking: true
     supersedes_version: casmi-2022
     frozen: false
     sources:
       - src-casmi-2026
+      - src-kaggle-casmi-2026
+      - src-kaggle-casmi-2026-record
 
 history:
-  - date: 2026-09-15
+  - date: 2026-09-14
     event: channel-moved
     field: execution.submission_channel
     from: files sent to the edition's organisers and scored after the deadline
     to: a Kaggle competition
-    source: src-casmi-2026
-    quote: Please head over to Enveda CASMI 2026 - Molecule ID From Mass Spectra for all details
-    note: The date is the announcement's; when the Kaggle round opened was not read.
+    source: src-kaggle-casmi-2026
+    quote: September 14, 2026** - Start Date.
+    note: Kaggle's start date; the series site announced the contest the next day.
 
 tags:
   - mass-spectrometry
@@ -624,7 +673,7 @@ tags:
 curation:
   added_by: agent (P1-S6-T02)
   added_on: 2026-11-04
-  last_verified: 2026-11-04
+  last_verified: 2026-12-08
   verification_status: ai-drafted-unverified
   sources:
     - src-casmi-2012-metabolites-2013
@@ -642,6 +691,8 @@ curation:
     - src-fiehnlab-casmi-2022
     - src-fiehnlab-casmi-2022-results
     - src-casmi-2026
+    - src-kaggle-casmi-2026
+    - src-kaggle-casmi-2026-record
     - src-casmi-revisiting-metabolites-2020
     - src-arxiv-2611-01352
   sources_note: >
@@ -650,14 +701,18 @@ curation:
     scripts and styles stripped, five of them withheld from archiving because they name organisers
     and the rest awaiting archival; the two CASMI 2022 pages at UC Davis, read from Wayback captures
     of 2026-07-29 because the host returned Cloudflare's error 1016 on 2026-11-04; and the arXiv
-    abstract page of a 2026 paper. The Kaggle page of CASMI 2026 renders by script and was not read.
+    abstract page of a 2026 paper. The Kaggle page of CASMI 2026 renders by script; its record and
+    its pages were read on 2026-12-08 as the JSON of Kaggle's GetCompetition and ListPages endpoints,
+    anonymously and without accepting the rules, the pages withheld from archiving because they name
+    the series' founders.
   confidence: medium
   review_checks:
     - check: One entry for the series, with the seven contests as editions. Each contest has its own
         organisers, data, categories and scoring (2022 declared no winner, 2026 is a Kaggle
         competition), so 2022 and 2026 especially could be argued to be separately maintained
         benchmarks under the CASMI name rather than editions; casmi-contest.org lists both as CASMI
-        contests, which is why they are editions here.
+        contests, which is why they are editions here. Kaggle's acknowledgements for 2026 say the
+        company revives the name with the founders' permission (src-kaggle-casmi-2026).
       field: versions
       source: src-casmi-2022
       quote: Apr 05th, 2022 CASMI 2022 has been announced
@@ -666,13 +721,23 @@ curation:
         10.1016/j.phytol.2017.01.006) were not read, and the 2014 paper's DOI was not confirmed. No
         results paper was found for 2017 or 2022; those editions rest on the site's pages.
       field: versions
-    - check: The 2026 edition rests on the series site's announcement alone. The Kaggle page renders
-        by script; its data licence, metric, submission rules (possibly code-only), deadline and
-        whether test answers are released were not read, and activity accepting-submissions assumes
-        the round is open.
+    - check: "The 2026 edition, read from Kaggle's record and pages on 2026-12-08, a week before its final
+        deadline. Kaggle's record names the metric \"CASMI: Mean Average Precision\" while the evaluation
+        page defines MRR@25; the entry follows the page. MRR@25 does not depend on the other entrants,
+        unlike the medal tallies entrant-relative-ranking rests on, though Kaggle still ranks the teams.
+        No page read says whether the test answers will be released. Re-check after 2026-12-14: activity
+        results-pending while the private leaderboard is settled, then between-rounds (or leaderboard-live-no-round
+        if Kaggle keeps scoring late submissions), and the casmi-2026 version frozen."
       field: activity
-      source: src-casmi-2026
-      quote: Sept 15th, 2026 CASMI 2026 has been announced
+      source: src-kaggle-casmi-2026-record
+      quote: '"evaluationAlgorithm":{"id":7599,"name":"CASMI: Mean Average Precision"'
+    - check: submission_process adds sandboxed-rerun for the 2026 Kaggle notebooks, as
+        smart-buildings-challenge records Kaggle's notebook reruns; image-matching-challenge records
+        the same Kaggle mechanism as containerized-algorithm-submission. One reading for Kaggle code
+        competitions should hold across entries.
+      field: governance.submission_process
+      source: src-kaggle-casmi-2026
+      quote: Submissions to this competition must be made through Notebooks.
     - check: No training_data_eligibility_tiers are recorded. The categories split entrants by what
         may be used to solve a challenge (2016 and 2017 Category 2 forbids library lookup but lets
         libraries train models; Category 3 allows anything), which is an inference-time rule, so it
@@ -686,18 +751,20 @@ curation:
         each contest and results are presented at workshops, but no edition is formally held under
         one conference, and the 2026 organiser is a company.
       field: governance.maintainer_type
-    - check: prize-sponsored-by-industry rests on 2026's "$50,000 in Kaggle Awards Points & Medals"
-        from a company organiser. Whether Kaggle award points are a prize pool, and whether a
-        company that develops identification methods organising the round is a conflict of another
-        kind, are a reviewer's calls; the 2012 founders had warned that sponsorship can compromise
-        independence.
+    - check: prize-sponsored-by-industry rests on the 2026 rules, which offer $50,000 in five cash
+        prizes from the sponsor, Enveda Therapeutics, Inc. (the series site had spoken of Kaggle
+        award points). Whether a company that develops identification methods organising the round
+        is a conflict of another kind is a reviewer's call; its staff may enter but cannot win
+        prizes, and the 2012 founders had warned that sponsorship can compromise independence.
       field: governance.independence_flags
       source: src-casmi-2012-metabolites-2013
       quote: it can compromise the independence (or at least, the appearance of independence) of the
         competition
     - check: contamination_risk high applies to completed contests used afterwards as test sets (the
         2026 paper uses CASMI 2022 as an external set); a live contest screens its challenges
-        against the public libraries and is low risk while it runs.
+        against the public libraries and is low risk while it runs. CASMI 2026 is the exception,
+        keeping library compounds in its test set on purpose, as one of three hidden novelty
+        classes.
       field: data.contamination_risk
       source: src-casmi-2016-jcheminf-2017
       quote: Challenge spectra were those where no MassBank spectrum was above 0.85 similarity
@@ -715,6 +782,10 @@ curation:
         Category 2.
       field: subsets
   personal_data_excluded:
+    - source: src-kaggle-casmi-2026
+      what: The acknowledgements name the series' two founders, the data description names a
+        laboratory after its head, and image links carry a Kaggle user id; the windows hold none of
+        them.
     - source: src-casmi-2012-winners-metabolites
       what: The paper names the winners, the participants and the advisory board, and prints the
         authors' e-mail addresses and telephone numbers; the windows hold none of them.
