@@ -2,7 +2,7 @@
 
 # Review packet: Robotics and embodiment
 
-`robotics-embodiment` · 25 published entries · Core family · 15 subdomains · data as of 2026-12-04 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`robotics-embodiment` · 25 published entries · Core family · 15 subdomains · data as of 2026-12-08 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
@@ -58,7 +58,7 @@ Not in this packet (15): `a2rl-drone-championship`, `aerialvln`, `ai-driving-oly
 | 2.1 | [Meta-World](#21-meta-world-meta-world) | `manipulation` | 52 | 9 |
 | 2.2 | [Bi-DexHands](#22-bi-dexhands-bi-dexhands) | `dexterous-manipulation` | 33 | 9 |
 | 2.3 | [RoboTwin](#23-robotwin-robotwin) | `bimanual-manipulation` | 28 | 8 |
-| 2.4 | [LocoMuJoCo](#24-locomujoco-locomujoco) | `locomotion` | 35 | 9 |
+| 2.4 | [LocoMuJoCo](#24-locomujoco-locomujoco) | `locomotion` | 35 | 11 |
 | 2.5 | [HumanoidBench](#25-humanoidbench-humanoidbench) | `whole-body-humanoid-control` | 33 | 9 |
 | 2.6 | [Room-to-Room (R2R)](#26-room-to-room-r2r-r2r) | `navigation` | 40 | 10 |
 | 2.7 | [BEHAVIOR-1K](#27-behavior-1k-behavior-1k) | `mobile-manipulation` | 35 | 8 |
@@ -666,11 +666,11 @@ A simulation benchmark and data generator for dual-arm (bimanual) manipulation. 
 
 ### 2.4 LocoMuJoCo (locomujoco)
 
-`data/benchmarks/robotics-embodiment/locomujoco.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-04 · last verified 2026-11-04
+`data/benchmarks/robotics-embodiment/locomujoco.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-04 · last verified 2026-12-08
 
 *Imitation learning of locomotion from motion capture, on simulated humanoid, quadruped and human bodies in MuJoCo.*
 
-A benchmark for imitation learning in locomotion, from TU Darmstadt's Intelligent Autonomous Systems Group and Locomotion Laboratory. Its first release (late 2023) had 12 environments built on MuJoCo -- the Talos, Atlas and Unitree H1 humanoids, the Unitree A1 quadruped, and a torque-actuated and a muscle-actuated human skeleton, each human model scalable to four ages -- and 27 tasks, each defined by a dataset of the behaviour to imitate: real, noisy motion capture retargeted to the robot (so the demonstrator's body differs from the agent's), ground-truth expert states and actions, and sub-optimal expert data. Each task has a handcrafted reward, such as matching a target forward velocity, used to evaluate rather than to train, and the experiment scripts report the mean undiscounted return over evaluation episodes; baselines are GAIL, VAIL, GAIfO, IQ-Learn, LS-IQ and SQIL. Version 1 (2025) is a rewrite on JAX with MuJoCo for single and MJX (since 1.1 also MuJoCo Warp) for parallel environments, 12 humanoid and 4 quadruped environments, over 22,000 motion capture datasets retargeted to each humanoid (its own, LAFAN1 and AMASS), JAX baselines (PPO, GAIL, AMP, DeepMimic) and trajectory metrics such as dynamic time warping. There is no leaderboard; results appear in users' papers.
+A benchmark for imitation learning in locomotion, from TU Darmstadt's Intelligent Autonomous Systems Group and Locomotion Laboratory. Its first release (late 2023) had 12 environments built on MuJoCo -- the Talos, Atlas and Unitree H1 humanoids, the Unitree A1 quadruped, and a torque-actuated and a muscle-actuated human skeleton, each human model scalable to four ages -- and 27 tasks, each defined by a dataset of the behaviour to imitate: real, noisy motion capture retargeted to the robot (so the demonstrator's body differs from the agent's), ground-truth expert states and actions, and sub-optimal expert data. Each task has a handcrafted reward, such as matching a target forward velocity, used to evaluate rather than to train, and the experiment scripts report the mean undiscounted return over evaluation episodes; baselines are GAIL, VAIL, GAIfO, IQ-Learn, LS-IQ and SQIL. Version 1 (2025) is a rewrite on JAX with MuJoCo for single and MJX (since 1.1 also MuJoCo Warp) for parallel environments, 12 humanoid and 4 quadruped environments, over 22,000 motion capture datasets retargeted to each humanoid (its own, LAFAN1 and AMASS), JAX baselines (PPO, GAIL, AMP, DeepMimic) and trajectory metrics such as dynamic time warping. 1.2 (November 2026) adds SuperMimic, a world-model tracking algorithm, and real-robot deployment through a companion repository, and a paper on the current version followed (arXiv 2611.26293). There is no leaderboard; results appear in users' papers and the maintainers' own experiments.
 
 | Classification | |
 | --- | --- |
@@ -705,10 +705,12 @@ A benchmark for imitation learning in locomotion, from TU Darmstadt's Intelligen
 | S10 | `src-github-loco-mujoco-pyproject` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/loco-mujoco/3921fedbca93876c0595c90c535b24ec08ff623d/pyproject.toml (not linked: a personal account) | capture 2026-11-04 (not linked: the page is under a personal account) |
 | S11 | `src-github-loco-mujoco-v101-pyproject` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/loco-mujoco/cd2241e6e2c4d3f0b3d0e1e202c999a4ac782cf3/pyproject.toml (not linked: a personal account) | capture 2026-11-04 (not linked: the page is under a personal account) |
 | S12 | `src-github-loco-mujoco-smpl-readme` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/loco-mujoco/3921fedbca93876c0595c90c535b24ec08ff623d/loco\_mujoco/smpl/README.MD (not linked: a personal account) | capture 2026-11-04 (not linked: the page is under a personal account) |
-| S13 | `src-arxiv-2605-11020-v2` | preprint · arXiv | [arxiv.org/pdf/2605.11020v2](https://arxiv.org/pdf/2605.11020v2) | none (not-required) |
-| S14 | `src-hf-loco-mujoco-datasets-lafan1-readme` | dataset-card · Hugging Face | huggingface.co/datasets/\[personal account\]/loco-mujoco-datasets/resolve/75479db3e07a86a4477982ca8a706b8a45828974/Lafan1/README.md (not linked: a personal account) | capture 2026-11-04 (not linked: the page is under a personal account) |
-| S15 | `src-github-loco-mujoco-environments-readme` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/loco-mujoco/3921fedbca93876c0595c90c535b24ec08ff623d/loco\_mujoco/environments/README.md (not linked: a personal account) | capture 2026-11-04 (not linked: the page is under a personal account) |
-| S16 | `src-github-loco-mujoco-v010-requirements` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/loco-mujoco/67b88da3a464abd09b8ba8cbde8941b5c7b0cf61/requirements.txt (not linked: a personal account) | capture 2026-11-04 (not linked: the page is under a personal account) |
+| S13 | `src-arxiv-2611-26293-v2` | preprint · arXiv | [arxiv.org/pdf/2611.26293v2](https://arxiv.org/pdf/2611.26293v2) | none (not-required) |
+| S14 | `src-arxiv-2605-11020-v2` | preprint · arXiv | [arxiv.org/pdf/2605.11020v2](https://arxiv.org/pdf/2605.11020v2) | none (not-required) |
+| S15 | `src-hf-loco-mujoco-datasets-lafan1-readme` | dataset-card · Hugging Face | huggingface.co/datasets/\[personal account\]/loco-mujoco-datasets/resolve/75479db3e07a86a4477982ca8a706b8a45828974/Lafan1/README.md (not linked: a personal account) | capture 2026-11-04 (not linked: the page is under a personal account) |
+| S16 | `src-github-loco-mujoco-changelog-6d7f77c` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/loco-mujoco/6d7f77c875320c5fa0fa00e859e1f28b2d3e1c70/CHANGELOG.md (not linked: a personal account) | none (withheld) |
+| S17 | `src-github-loco-mujoco-environments-readme` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/loco-mujoco/3921fedbca93876c0595c90c535b24ec08ff623d/loco\_mujoco/environments/README.md (not linked: a personal account) | capture 2026-11-04 (not linked: the page is under a personal account) |
+| S18 | `src-github-loco-mujoco-v010-requirements` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/loco-mujoco/67b88da3a464abd09b8ba8cbde8941b5c7b0cf61/requirements.txt (not linked: a personal account) | capture 2026-11-04 (not linked: the page is under a personal account) |
 
 **Evidence** (35 quoted fields), by checklist area:
 
@@ -793,7 +795,7 @@ Considered and rejected:
   - why: The datasets the release paper's tasks use, and the 1.x default and LAFAN1 sets, are public without a gate.
   > "gated":false
 - `data.refresh` = versioned-releases · S9
-  - why: Changes reach users as tagged releases (v0.1.0 in 2023 to v1.1.0 in 2026), among them new robots (Unitree G1 in v0.3.0, the MyoSkeleton in v0.4.1) and the 1.x rewrite.
+  - why: Changes reach users as tagged releases (v0.1.0 in 2023 to v1.2.1 in 2026), among them new robots (Unitree G1 in v0.3.0, the MyoSkeleton in v0.4.1), the 1.x rewrite and, in v1.2.1, a fix that changes the values of nine trajectory-metric quantities.
   > "name":"LocoMuJoCo v1.0.1"
 - `data.data_provenance` = real-world-instrument, simulation-generated · [S1][locomujoco-s1]
   > We collected the data via the Qualisys motion capture system
@@ -817,13 +819,13 @@ Considered and rejected:
 #### locomujoco · Lifecycle and activity
 
 - `lifecycle` = active · [S7][locomujoco-s7]
-  - why: Results are still being produced. RILe reports test results on seven LocoMuJoCo tasks in its 2025 revision, TRIRL (ICML 2026) trains its Unitree G1 walking and running agents on LocoMuJoCo's motion capture, the maintainers released v1.1.0 on 2026-03-10, and the repository was last pushed on 2026-10-22 (GitHub API).
+  - why: Results are still being produced. RILe reports test results on seven LocoMuJoCo tasks in its 2025 revision, TRIRL (ICML 2026) trains its Unitree G1 walking and running agents on LocoMuJoCo's motion capture, the maintainers released v1.1.0 on 2026-03-10 and v1.2.0 and v1.2.1 in November 2026, and their paper on the current version (November 2026) reports 715 runs on 11 embodiments.
   > Table 4: Test results on seven LocoMujoco tasks.
 - `activity` = no-submission-channel · [S1][locomujoco-s1]
   - why: The README, the documentation read and the release notes offer the package, datasets, baselines and tutorials, and no leaderboard or submission route; results appear in users' papers.
   > the performance of the algorithm can be compared to the expert performance or the performance of one of the provided baseline algorithms
 
-**Open review checks** (9):
+**Open review checks** (11):
 
 1. (field `domain`) Scope. The family's mujoco-gymnasium near miss was weighed and judged not to fit -- the paper sets itself against Gym-MuJoCo and the DeepMind Control Suite for toy tasks and claims realistic robot platforms, motion capture and a sim-to-real aim. A reviewer may still read the benchmark's community as imitation-learning algorithm research in the abstract, which would make it the near miss. · [S1][locomujoco-s1]
    > Both of the benchmarks do not explicitly focus on the IL setting and only consider toy tasks with dynamics fine-tuned for RL.
@@ -833,15 +835,19 @@ Considered and rejected:
    > Explore a new collection of 12 humanoid and 4 quadruped environments.
 4. (field `evaluation_method`) simulation-rollout rests on the default reward exp(-(v - v\_target)^2) being at most 1 per step, read in the v0.1.0 code; other tasks' rewards and the 1.x reward classes were not read, and if any is unbounded the method is episodic-return. 1.x also adds trajectory distances, which may be what newer papers report. · S6
    > return np.exp(- np.square(x\_vel - self.\_target\_vel))
-5. (field `lifecycle`) Evidence of current use is thin. RILe's results are in a 2025 revision of a 2024 paper; TRIRL (2026) uses LocoMuJoCo's motion capture for its G1 environments, but the sources do not show whether its environments are LocoMuJoCo's, and one of its authors is a LocoMuJoCo author. No 2025-2026 paper was found reporting on the 1.x environments or metrics. · [S13][locomujoco-s13]
+5. (field `evaluation_method`) The paper on the current version describes 1.x's evaluation as trajectory similarity (Euclidean distance, dynamic time warping and discrete Fréchet distance over joint, body and site quantities), and its experiments report those errors per embodiment. If 1.x is scored that way rather than by task return, evaluation\_method needs a reference-distance reading, which the rejected reference-metric term was weighed against; and since v1.2.1 the body and site values are not comparable with earlier logs. · [S13][locomujoco-s13]
+   > supplies trajectory similarity measures (Euclidean, dynamic time warping, and the discrete
+6. (field `lifecycle`) Evidence of current use is thin. RILe's results are in a 2025 revision of a 2024 paper; TRIRL (2026) uses LocoMuJoCo's motion capture for its G1 environments, but the sources do not show whether its environments are LocoMuJoCo's, and one of its authors is a LocoMuJoCo author. No 2025-2026 paper by others was found reporting on the 1.x environments or metrics; the maintainers' own paper on the current version (November 2026) reports 715 runs on 11 embodiments. · [S14][locomujoco-s14]
    > motion capture dataset and train using a state-based discriminator
-6. (field `governance.maintainer_type`) maintainer\_type individual follows the vocabulary's personal-account rule (repository, datasets and documentation under the first author's accounts); academic-lab (TU Darmstadt IAS) is the alternative if the lab is taken to hold it.
-7. (field `data.dataset_licence`) dataset\_licence CC-BY-NC-ND-4.0 is the Hugging Face card's tag for the 1.x repository. The LAFAN1 folder says its licence differs from Unitree's original, whose file was not read; AMASS and SMPL-H come under their own non-commercial terms, which were not read or accepted; the 0.x datasets' licence was not found. · S14
+7. (field `governance.maintainer_type`) maintainer\_type individual follows the vocabulary's personal-account rule (repository, datasets and documentation under the first author's accounts); academic-lab (TU Darmstadt IAS) is the alternative if the lab is taken to hold it.
+8. (field `data.dataset_licence`) dataset\_licence CC-BY-NC-ND-4.0 is the Hugging Face card's tag for the 1.x repository. The LAFAN1 folder says its licence differs from Unitree's original, whose file was not read; AMASS and SMPL-H come under their own non-commercial terms, which were not read or accepted; the 0.x datasets' licence was not found. · S15
    > This dataset is distributed under a different license than the original Unitree dataset.
-8. (field `task`) The current (1.x) documentation could not be read because /en/latest/ is disallowed by robots.txt; task, reward and evaluation facts come from the paper and the 0.x documentation, and 1.x facts from the repository only. · [S4][locomujoco-s4]
+9. (field `task`) The current (1.x) documentation could not be read because /en/latest/ is disallowed by robots.txt; task, reward and evaluation facts come from the paper and the 0.x documentation, and 1.x facts from the repository only. · [S4][locomujoco-s4]
    > Walking: The robot has to walk forward with a fixed speed of 1.25 m/s.
-9. (field `data.size`) The 1.x size of over 22,000 datasets counts AMASS motions retargeted per humanoid, which users must obtain under AMASS's terms; the Hugging Face repository itself holds 19 default and 40 LAFAN1 datasets per humanoid. Which count is the headline for 1.x is a judgement. · S3
+10. (field `data.size`) The 1.x size of over 22,000 datasets counts AMASS motions retargeted per humanoid, which users must obtain under AMASS's terms; the Hugging Face repository itself holds 19 default and 40 LAFAN1 datasets per humanoid. Which count is the headline for 1.x is a judgement. · S3
    > \*\*Over 22,000 motion capture datasets\*\* (AMASS, LAFAN1, native LocoMuJoCo) retargeted for each humanoid
+11. (field `paper`) paper names the 2023 workshop paper, which fixes released and release\_venue. The paper on the current version (arXiv 2611.26293, November 2026), which the README and CITATION.cff now cite beside it, describes 1.x and could become paper (with the 2023 paper kept for the 0.x edition); its venue, if any, is not stated in the PDF. · S16
+   > cite the paper on the current version in addition to the original 2023 paper
 
 **Reviewer checklist** for `locomujoco`:
 
@@ -859,7 +865,8 @@ Considered and rejected:
 [locomujoco-s4]: https://loco-mujoco.readthedocs.io/en/v0.3.0/source/humanoids/unitreeh1.html
 [locomujoco-s5]: https://loco-mujoco.readthedocs.io/en/v0.3.0/source/tutorials/imitation_learning.html
 [locomujoco-s7]: https://arxiv.org/pdf/2406.08472v4
-[locomujoco-s13]: https://arxiv.org/pdf/2605.11020v2
+[locomujoco-s13]: https://arxiv.org/pdf/2611.26293v2
+[locomujoco-s14]: https://arxiv.org/pdf/2605.11020v2
 
 ### 2.5 HumanoidBench (humanoidbench)
 
