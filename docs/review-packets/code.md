@@ -2,7 +2,7 @@
 
 # Review packet: Code
 
-`code` · 18 published entries · 9 subdomains · data as of 2026-12-02 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`code` · 18 published entries · 9 subdomains · data as of 2026-12-08 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
@@ -50,7 +50,7 @@ Not in this packet (8): `bigcodebench`, `defects4j`, `humaneval`, `livecodebench
 | # | Entry | Primary subdomain | Evidenced fields | Open review checks |
 | ---: | --- | --- | ---: | ---: |
 | 2.1 | [Aider polyglot benchmark](#21-aider-polyglot-benchmark-aider-polyglot) | `function-synthesis` | 38 | 12 |
-| 2.2 | [SWE-Bench Pro](#22-swe-bench-pro-swe-bench-pro) | `repository-scale-se` | 53 | 11 |
+| 2.2 | [SWE-Bench Pro](#22-swe-bench-pro-swe-bench-pro) | `repository-scale-se` | 53 | 12 |
 | 2.3 | [ALE-Bench](#23-ale-bench-ale-bench) | `competitive-programming` | 44 | 12 |
 | 2.4 | [CRUXEval](#24-cruxeval-cruxeval) | `code-understanding` | 33 | 7 |
 | 2.5 | [DafnyBench](#25-dafnybench-dafnybench) | `program-verification` | 40 | 11 |
@@ -281,7 +281,7 @@ Considered and rejected:
 
 ### 2.2 SWE-Bench Pro (swe-bench-pro)
 
-`data/benchmarks/code/swe-bench-pro.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-09 · last verified 2026-11-18
+`data/benchmarks/code/swe-bench-pro.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-09 · last verified 2026-12-08
 
 *Long-horizon tasks from copyleft and purchased startup repositories; an agent's patch must pass hidden tests.*
 
@@ -320,6 +320,7 @@ Scale AI's successor in design to SWE-bench: 1,865 tasks from 41 actively mainta
 | S10 | `src-arxiv-2609-08149` | preprint · arXiv | [arxiv.org/abs/2609.08149](https://arxiv.org/abs/2609.08149) | none (not-required) |
 | S11 | `src-github-swe-bench-pro-v2-readme` | repository · GitHub | [raw.githubusercontent.com/scaleapi/SWE-bench\_Pro-os/66f92766bba642462...](https://raw.githubusercontent.com/scaleapi/SWE-bench_Pro-os/66f92766bba642462d4bbe5479e83f91f9211862/v2/README.md) | [capture 2026-11-09](https://web.archive.org/web/20261109073204/https://raw.githubusercontent.com/scaleapi/SWE-bench_Pro-os/66f92766bba642462d4bbe5479e83f91f9211862/v2/README.md) |
 | S12 | `src-github-api-swe-bench-pro-os` | repository · GitHub | [api.github.com/repos/scaleapi/SWE-bench\_Pro-os](https://api.github.com/repos/scaleapi/SWE-bench_Pro-os) | [capture 2026-11-09](https://web.archive.org/web/20261109073006/https://api.github.com/repos/scaleapi/SWE-bench_Pro-os) |
+| S13 | `src-epoch-swe-bench-pro-review` | documentation · Epoch AI | [epoch.ai/benchmarks/swe-bench-pro/review](https://epoch.ai/benchmarks/swe-bench-pro/review) | none (withheld) |
 
 **Evidence** (53 quoted fields), by checklist area:
 
@@ -466,27 +467,29 @@ Considered and rejected:
   - why: Scale chooses and runs the systems and publishes the results on its boards; no source read names a route by which others enter a result (review\_checks).
   > We ran frontier models on Pro using the SWE-Agent scaffold
 
-**Open review checks** (11):
+**Open review checks** (12):
 
-1. (field `data.access`) data.access fully-open, because the headline (the paper's tables and both boards' public tabs) is computed on the public set, and the held-out set publishes no score. If the commercial set's private tab counts as a headline beside the public one, the precedence rule makes it private-test-server. The same set fits data\_provenance unreleasable-confidential, left out because the validator then demands an unreleasable-data blocker that contradicts the public headline's fully-automatable tier. · [S1][swe-bench-pro-s1]
+1. (field `governance.known_limitation`) Epoch AI's benchmark review (2026-09-01) rates SWE-Bench Pro Flawed on the public set's published audits, which it reads as putting 30% or more of tasks broken, and notes reward-hacking behaviours documented in the task environment. It adds no audit of its own to those the entry already records; known\_limitation keeps the reward-hacking study. · [S13][swe-bench-pro-s13]
+   > However, audits of SWE-Bench Pro have estimated that 30% or more of tasks are broken, leading us to designate this benchmark as Flawed.
+2. (field `data.access`) data.access fully-open, because the headline (the paper's tables and both boards' public tabs) is computed on the public set, and the held-out set publishes no score. If the commercial set's private tab counts as a headline beside the public one, the precedence rule makes it private-test-server. The same set fits data\_provenance unreleasable-confidential, left out because the validator then demands an unreleasable-data blocker that contradicts the public headline's fully-automatable tier. · [S1][swe-bench-pro-s1]
    > Problems in the held-out and the commercial set are not publicly accessible, but we release results on the commercial set.
-2. (field `data.contamination_risk`) contamination\_risk medium rather than high. Solution leakage at test time is evidenced on the v1.0 public set (git history in the images, open network) and was closed by V2's locked protocol, but v1.0 scores are still reported by others (as\_used) and sit on the deprecated board. Training-time memorisation is conceded as possible and not evidenced; the copyleft defence is a legal argument, not a measurement. · [S4][swe-bench-pro-s4]
+3. (field `data.contamination_risk`) contamination\_risk medium rather than high. Solution leakage at test time is evidenced on the v1.0 public set (git history in the images, open network) and was closed by V2's locked protocol, but v1.0 scores are still reported by others (as\_used) and sit on the deprecated board. Training-time memorisation is conceded as possible and not evidenced; the copyleft defence is a legal argument, not a measurement. · [S4][swe-bench-pro-s4]
    > after a frontier model copied reference solutions verbatim from GitHub on 351 solved tasks, only 237 of which held up with GitHub blocked
-3. (field `data.contamination_evidence`) The two V2 sources describe the open-network runs differently: the board says 32 of 642 trajectories called code hosts and 4 retrieved the fixing commit's SHA; the paper says 32 of 642 Opus 5 trajectories contacted code hosts and 25 downloaded the task's repository. The board's 69 tasks with contradicting instructions also does not match the paper's 15 spec-test contradictions (10 repaired, 5 discarded). The paper's v2 (2026-11-11) keeps both of its figures, so the disagreement stands; which count the board means is not stated. · [S3][swe-bench-pro-s3]
+4. (field `data.contamination_evidence`) The two V2 sources describe the open-network runs differently: the board says 32 of 642 trajectories called code hosts and 4 retrieved the fixing commit's SHA; the paper says 32 of 642 Opus 5 trajectories contacted code hosts and 25 downloaded the task's repository. The board's 69 tasks with contradicting instructions also does not match the paper's 15 spec-test contradictions (10 repaired, 5 discarded). The paper's v2 (2026-11-11) keeps both of its figures, so the disagreement stands; which count the board means is not stated. · [S3][swe-bench-pro-s3]
    > With the network open, 32 of 642 Claude Opus 5 trajectories contacted code hosts, and 25 downloaded the task’s own repository.
-4. (field `versions`) Versions: V2 is modelled as a breaking revision of the public set (same repositories and base commits, 89 tasks retired, instructions, tests and verifiers changed), with v1.0 and V2 running as concurrent lines on two boards. The tags v1.0 and v2 follow the Hugging Face configs; the release merge is named v2.0.0 on GitHub (not a quoted Source). No source says whether the commercial and held-out sets were revised for V2. · [S11][swe-bench-pro-s11]
+5. (field `versions`) Versions: V2 is modelled as a breaking revision of the public set (same repositories and base commits, 89 tasks retired, instructions, tests and verifiers changed), with v1.0 and V2 running as concurrent lines on two boards. The tags v1.0 and v2 follow the Hugging Face configs; the release merge is named v2.0.0 on GitHub (not a quoted Source). No source says whether the commercial and held-out sets were revised for V2. · [S11][swe-bench-pro-s11]
    > 731 -\> 642 tasks: 89 dropped after review. Same repositories, same base commits.
-5. (field `lineage`) Lineage: swe-bench-pro-verified is listed as a fork with a proposed id, which is the lead's to allocate or drop. SWE-Bench ProMax, which an October 2026 arXiv abstract (2610.33851) names, was not read. swe-bench.yaml's fork entry cites src-swebench-pro-arxiv, which needs swe-bench-pro in its cited\_by. · [S4][swe-bench-pro-s4]
+6. (field `lineage`) Lineage: swe-bench-pro-verified is listed as a fork with a proposed id, which is the lead's to allocate or drop. SWE-Bench ProMax, which an October 2026 arXiv abstract (2610.33851) names, was not read. swe-bench.yaml's fork entry cites src-swebench-pro-arxiv, which needs swe-bench-pro in its cited\_by. · [S4][swe-bench-pro-s4]
    > In contemporaneous work, SWE-Bench Pro Verified \[29\] blocks code hosts, hides test artifacts, and refines 102 tasks collected from public reports \[30\]
-6. (field `governance.independence_flags`) Independence: Scale AI sells data and evaluation services and bought the commercial set's codebases, but no source read says so of evaluations, so evaluator-sells-evaluations is not set. Reflection AI co-developed V2; none of its models is on the boards read, so maintainer-competes-on-own-benchmark is not set either.
-7. (field `activity`) activity no-submission-channel rests on Scale running every row and no source naming a route for others; if labs can ask Scale to run their models, the board takes entries and accepting-submissions fits. · [S7][swe-bench-pro-s7]
+7. (field `governance.independence_flags`) Independence: Scale AI sells data and evaluation services and bought the commercial set's codebases, but no source read says so of evaluations, so evaluator-sells-evaluations is not set. Reflection AI co-developed V2; none of its models is on the boards read, so maintainer-competes-on-own-benchmark is not set either.
+8. (field `activity`) activity no-submission-channel rests on Scale running every row and no source naming a route for others; if labs can ask Scale to run their models, the board takes entries and accepting-submissions fits. · [S7][swe-bench-pro-s7]
    > We ran frontier models on Pro using the SWE-Agent scaffold
-8. (field `comparability`) Comparability: board rows mix scaffolds (SWE-Agent, mini-swe-agent, Claude Code, Codex), turn limits (50 capped, 250 uncapped) and efforts, and the v1 paper reports two tables for the same public set under different caps. The boards' company metadata also mislabels some rows (Gemini 4 Argon and Minimax M3p1 Flash under openai), so observed\_subjects was read from the model strings.
-9. (field `subsets`) HARD-51 was chosen by the failures of five model families, Opus 5's among them, which then scores 98.0% on it; it is a model-filtered subset whose difficulty is relative to those models. V2's Full set is at 99.4% for the best system, which the V2 paper itself calls near saturation. · [S4][swe-bench-pro-s4]
+9. (field `comparability`) Comparability: board rows mix scaffolds (SWE-Agent, mini-swe-agent, Claude Code, Codex), turn limits (50 capped, 250 uncapped) and efforts, and the v1 paper reports two tables for the same public set under different caps. The boards' company metadata also mislabels some rows (Gemini 4 Argon and Minimax M3p1 Flash under openai), so observed\_subjects was read from the model strings.
+10. (field `subsets`) HARD-51 was chosen by the failures of five model families, Opus 5's among them, which then scores 98.0% on it; it is a model-filtered subset whose difficulty is relative to those models. V2's Full set is at 99.4% for the best system, which the V2 paper itself calls near saturation. · [S4][swe-bench-pro-s4]
    > Hard does not separate the top four systems from each other, and ranking them would require harder tasks than the public split currently contains.
-10. (field `data.ceiling_anchor_type`) ceiling theoretical-maximum is shown reachable for V2 by its release gate. For v1.0 the V2 audit found 480 of 731 tasks needing repair or removal, so v1.0's reachable ceiling is below 100% and unmeasured. The V2 paper's v2 adds that SWE-Bench Pro Verified drew on external audits, one by OpenAI estimating that about 30% of the tasks are broken; that audit was not read. · [S4][swe-bench-pro-s4]
+11. (field `data.ceiling_anchor_type`) ceiling theoretical-maximum is shown reachable for V2 by its release gate. For v1.0 the V2 audit found 480 of 731 tasks needing repair or removal, so v1.0's reachable ceiling is below 100% and unmeasured. The V2 paper's v2 adds that SWE-Bench Pro Verified drew on external audits, one by OpenAI estimating that about 30% of the tasks are broken; that audit was not read. · [S4][swe-bench-pro-s4]
    > 480 of the 731 tasks (66%) were repaired or removed
-11. (field `release_venue`) release\_venue ICML 2026 rests on reference lists, the maintainers' own V2 paper (v2) and the Surge AI paper; no ICML proceedings page or arXiv comment was read. The secondary code/bug-repair rests on bug fixes being one of several task types, with no share given. · [S3][swe-bench-pro-s3]
+12. (field `release_venue`) release\_venue ICML 2026 rests on reference lists, the maintainers' own V2 paper (v2) and the Surge AI paper; no ICML proceedings page or arXiv comment was read. The secondary code/bug-repair rests on bug fixes being one of several task types, with no share given. · [S3][swe-bench-pro-s3]
    > In Proceedings of the 43rd International Conference on Machine Learning (ICML), volume 306 of Proceedings of Machine Learning Research, 2026.
 
 **Reviewer checklist** for `swe-bench-pro`:
@@ -512,6 +515,7 @@ Considered and rejected:
 [swe-bench-pro-s10]: https://arxiv.org/abs/2609.08149
 [swe-bench-pro-s11]: https://raw.githubusercontent.com/scaleapi/SWE-bench_Pro-os/66f92766bba642462d4bbe5479e83f91f9211862/v2/README.md
 [swe-bench-pro-s12]: https://api.github.com/repos/scaleapi/SWE-bench_Pro-os
+[swe-bench-pro-s13]: https://epoch.ai/benchmarks/swe-bench-pro/review
 
 ### 2.3 ALE-Bench (ale-bench)
 
