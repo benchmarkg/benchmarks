@@ -2,7 +2,7 @@
 
 # Review packet: General intelligence
 
-`general-intelligence` · 15 published entries · 9 subdomains · data as of 2026-12-02 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`general-intelligence` · 15 published entries · 9 subdomains · data as of 2026-12-08 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
@@ -51,11 +51,11 @@ Not in this packet (5): `agieval`, `epoch-capabilities-index`, `lmarena`, `mmlu`
 | ---: | --- | --- | ---: | ---: |
 | 2.1 | [ARC-AGI-1](#21-arc-agi-1-arc-agi-1) | `abstraction-generalization` | 49 | 12 |
 | 2.2 | [ARC-AGI-2](#22-arc-agi-2-arc-agi-2) | `abstraction-generalization` | 48 | 12 |
-| 2.3 | [ARC-AGI-3](#23-arc-agi-3-arc-agi-3) | `novel-task-acquisition` | 29 | 5 |
+| 2.3 | [ARC-AGI-3](#23-arc-agi-3-arc-agi-3) | `novel-task-acquisition` | 30 | 6 |
 | 2.4 | [C-Eval](#24-c-eval-c-eval) | `multi-subject-knowledge-exams` | 55 | 10 |
 | 2.5 | [CMMLU](#25-cmmlu-cmmlu) | `multi-subject-knowledge-exams` | 46 | 12 |
-| 2.6 | [GPQA](#26-gpqa-gpqa) | `multi-subject-knowledge-exams` | 46 | 11 |
-| 2.7 | [Humanity's Last Exam](#27-humanitys-last-exam-hle) | `multi-subject-knowledge-exams` | 46 | 11 |
+| 2.6 | [GPQA](#26-gpqa-gpqa) | `multi-subject-knowledge-exams` | 47 | 12 |
+| 2.7 | [Humanity's Last Exam](#27-humanitys-last-exam-hle) | `multi-subject-knowledge-exams` | 46 | 12 |
 | 2.8 | [SuperGPQA](#28-supergpqa-supergpqa) | `multi-subject-knowledge-exams` | 49 | 11 |
 | 2.9 | [HELM Capabilities](#29-helm-capabilities-helm-capabilities) | `agi-composite-suites` | 65 | 9 |
 | 2.10 | [LiveBench](#210-livebench-livebench) | `agi-composite-suites` | 72 | 11 |
@@ -522,7 +522,7 @@ Considered and rejected:
 
 ### 2.3 ARC-AGI-3 (arc-agi-3)
 
-`data/benchmarks/general-intelligence/arc-agi-3.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-09-26 · last verified 2026-11-18
+`data/benchmarks/general-intelligence/arc-agi-3.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-09-26 · last verified 2026-12-08
 
 *Novel turn-based game environments that agents must explore and learn without instructions, scored against humans.*
 
@@ -554,12 +554,13 @@ An interactive benchmark from the ARC Prize Foundation. Each environment is an a
 | S3 | `src-arc-prize-2026-results-analysis` | blog-post · ARC Prize Foundation | [arcprize.org/blog/arc-prize-2026-results-analysis](https://arcprize.org/blog/arc-prize-2026-results-analysis) | none (withheld) |
 | S4 | `src-arc-prize-testing-policy` | documentation · ARC Prize Foundation | [arcprize.org/policy](https://arcprize.org/policy) | [capture 2026-09-04](https://web.archive.org/web/20260904164247/https://arcprize.org/policy) |
 | S5 | `src-arc-agi-3-community-leaderboard` | leaderboard-page · ARC Prize Foundation | [arcprize.org/leaderboard/community](https://arcprize.org/leaderboard/community) | [capture 2026-09-10](https://web.archive.org/web/20260910005944/https://arcprize.org/leaderboard/community) |
-| S6 | `src-github-arcprize-arc-agi-readme-f2e6fee` | repository · GitHub | [raw.githubusercontent.com/arcprize/ARC-AGI/f2e6fee26aba92243cf768a01c...](https://raw.githubusercontent.com/arcprize/ARC-AGI/f2e6fee26aba92243cf768a01c8e9f08b8579a31/README.md) | [capture 2026-11-24](https://web.archive.org/web/20261124155815/https://raw.githubusercontent.com/arcprize/ARC-AGI/f2e6fee26aba92243cf768a01c8e9f08b8579a31/README.md) |
-| S7 | `src-arc-prize-leaderboard` | leaderboard-page · ARC Prize Foundation | [arcprize.org/leaderboard](https://arcprize.org/leaderboard) | [capture 2026-09-22](https://web.archive.org/web/20260922043511/https://arcprize.org/leaderboard) |
-| S8 | `src-arc-prize-2026` | documentation · ARC Prize Foundation | [arcprize.org/competitions/2026](https://arcprize.org/competitions/2026) | [capture 2026-09-10](https://web.archive.org/web/20260910005930/https://arcprize.org/competitions/2026) |
-| S9 | `src-arc-prize-arc-agi-2` | documentation · ARC Prize Foundation | [arcprize.org/arc-agi/2](https://arcprize.org/arc-agi/2) | [capture 2026-11-16](https://web.archive.org/web/20261116161812/https://arcprize.org/arc-agi/2) |
+| S6 | `src-epoch-arc-agi-3-review` | documentation · Epoch AI | [epoch.ai/benchmarks/arc-agi-3/review](https://epoch.ai/benchmarks/arc-agi-3/review) | none (pending) |
+| S7 | `src-github-arcprize-arc-agi-readme-f2e6fee` | repository · GitHub | [raw.githubusercontent.com/arcprize/ARC-AGI/f2e6fee26aba92243cf768a01c...](https://raw.githubusercontent.com/arcprize/ARC-AGI/f2e6fee26aba92243cf768a01c8e9f08b8579a31/README.md) | [capture 2026-11-24](https://web.archive.org/web/20261124155815/https://raw.githubusercontent.com/arcprize/ARC-AGI/f2e6fee26aba92243cf768a01c8e9f08b8579a31/README.md) |
+| S8 | `src-arc-prize-leaderboard` | leaderboard-page · ARC Prize Foundation | [arcprize.org/leaderboard](https://arcprize.org/leaderboard) | [capture 2026-09-22](https://web.archive.org/web/20260922043511/https://arcprize.org/leaderboard) |
+| S9 | `src-arc-prize-2026` | documentation · ARC Prize Foundation | [arcprize.org/competitions/2026](https://arcprize.org/competitions/2026) | [capture 2026-09-10](https://web.archive.org/web/20260910005930/https://arcprize.org/competitions/2026) |
+| S10 | `src-arc-prize-arc-agi-2` | documentation · ARC Prize Foundation | [arcprize.org/arc-agi/2](https://arcprize.org/arc-agi/2) | [capture 2026-11-16](https://web.archive.org/web/20261116161812/https://arcprize.org/arc-agi/2) |
 
-**Evidence** (29 quoted fields), by checklist area:
+**Evidence** (30 quoted fields), by checklist area:
 
 #### arc-agi-3 · Identity and id
 
@@ -568,7 +569,7 @@ An interactive benchmark from the ARC Prize Foundation. Each environment is an a
 - `released` = 2026-03-24 · [S2][arc-agi-3-s2]
   - why: The arXiv v1 submission date; the competition opened the next day.
   > \[v1\] Tue, 24 Mar 2026 21:58:16 UTC
-- `repository` = [github.com/arcprize/ARC-AGI](https://github.com/arcprize/ARC-AGI) · [S6][arc-agi-3-s6]
+- `repository` = [github.com/arcprize/ARC-AGI](https://github.com/arcprize/ARC-AGI) · [S7][arc-agi-3-s7]
   > ARC-AGI Toolkit is an open-sourced python interface (API) for ARC-AGI-3 interactive environments.
 - `lineage.supersedes` = arc-agi-1, arc-agi-2 · [S1][arc-agi-3-s1]
   - why: The report names both static-grid generations as its predecessors. They keep running beside it, so the edge records the succession, not a lifecycle. Added by P1-S11-T06 when arc-agi-1 and arc-agi-2 were promoted.
@@ -588,7 +589,7 @@ An interactive benchmark from the ARC Prize Foundation. Each environment is an a
 - `evaluation_method` = simulation-rollout · [S1][arc-agi-3-s1]
   - why: Outcomes come from running a policy in the game environments. The score is not a plain success rate, as the term's definition has it, but an efficiency-weighted completion score; no term names that, and simulation-rollout is the nearest.
   > This will be a score between 0% and 100%.
-- `secondary_axes` = cost · [S7][arc-agi-3-s7]
+- `secondary_axes` = cost · [S8][arc-agi-3-s8]
   - why: The leaderboard plots cost per task against the score.
   > The scatter plot above visualizes the critical relationship between cost-per-task and performance - a key measure of efficiency.
 
@@ -623,7 +624,7 @@ An interactive benchmark from the ARC Prize Foundation. Each environment is an a
   > Public Demo A public demonstration set that shows the format and basic mechanics of ARC-AGI-3 environments. 25
 - `data.size` = count 55; unit environments; subset fully private (the competition's set) · [S1][arc-agi-3-s1]
   > This set is only given to a very limited number of partners. 55
-- `execution.code_licence` = MIT · [S6][arc-agi-3-s6]
+- `execution.code_licence` = MIT · [S7][arc-agi-3-s7]
   > This project is licensed under the MIT License
 - `subsets` = id arc-agi-3#public-demo; label Public demo set; items 25; scored_separately true · [S1][arc-agi-3-s1]
   > we will never report public set scores of any system on the official leaderboard
@@ -641,6 +642,8 @@ An interactive benchmark from the ARC Prize Foundation. Each environment is an a
   > OpenClaw Harness adapted to play ARC-AGI-3 allowed memory and code execution tools.
 - `governance.independence_policy` · [S4][arc-agi-3-s4]
   > Sponsors receive no privileged access to our Private or Semi-Private Evaluation datasets, nor any special influence over the development of our benchmarks, roadmap, or methodologies.
+- `governance.known_limitation` · [S6][arc-agi-3-s6]
+  > Each of these, along with the scoring issues, meets a threshold in our rubric, so we designate ARC-AGI-3 as Flawed.
 
 #### arc-agi-3 · Lifecycle and activity
 
@@ -651,14 +654,16 @@ An interactive benchmark from the ARC Prize Foundation. Each environment is an a
   - why: ARC Prize 2026, whose main track ran on ARC-AGI-3, published its results on 2026-12-04 and no 2027 round is announced, so no round is open. The Community board takes self-reported entries from outside the foundation at any time, and leaderboard-live-no-round's inclusion test puts such a board ahead of between-rounds.
   > On ARC-AGI-3, Tufa Labs took first with 72.56%.
 
-**Open review checks** (5):
+**Open review checks** (6):
 
-1. Whether the legality rules are read correctly (the verify's own human judgement): the two boards' conditions records, and the harness rule's move between the report (2026-04, "the official leaderboard will not use a harness to report official scores") and the policy (2026-09, two labelled harnesses).
-2. maintainer-competes-on-own-benchmark rests on reference harnesses the foundation posted to its own Community board; a reviewer may judge that outside the flag's intent.
-3. The Community board spans ARC-AGI-1, -2 and -3; its Leaderboard record lists only arc-agi-3, the one of the three in the corpus.
-4. (field `activity`) activity reads leaderboard-live-no-round, read after ARC Prize 2026's results on 2026-12-04, on the Community board, which takes self-reported entries between rounds; between-rounds is the reading if that board is not counted. Re-check for an ARC Prize 2027 round on ARC-AGI-3, which would be round-scheduled once dated; the results post says the Grand Prize remains unclaimed and that ARC-AGI-4 aims to launch in Q1 2027. · [S3][arc-agi-3-s3]
+1. (field `governance.known_limitation`) known\_limitation is Epoch AI's Flawed verdict (2026-10-30), which rests on scoring and setup issues rather than wrong items. Several bear on facets recorded here, such as the human baseline (the average tester would score 48% on the public set) and RHAE's percentage form; whether any changes evaluation\_method or the ceiling anchor is left to a reviewer. · [S6][arc-agi-3-s6]
+   > the average human tester would only score 48% on the public set
+2. Whether the legality rules are read correctly (the verify's own human judgement): the two boards' conditions records, and the harness rule's move between the report (2026-04, "the official leaderboard will not use a harness to report official scores") and the policy (2026-09, two labelled harnesses).
+3. maintainer-competes-on-own-benchmark rests on reference harnesses the foundation posted to its own Community board; a reviewer may judge that outside the flag's intent.
+4. The Community board spans ARC-AGI-1, -2 and -3; its Leaderboard record lists only arc-agi-3, the one of the three in the corpus.
+5. (field `activity`) activity reads leaderboard-live-no-round, read after ARC Prize 2026's results on 2026-12-04, on the Community board, which takes self-reported entries between rounds; between-rounds is the reading if that board is not counted. Re-check for an ARC Prize 2027 round on ARC-AGI-3, which would be round-scheduled once dated; the results post says the Grand Prize remains unclaimed and that ARC-AGI-4 aims to launch in Q1 2027. · [S3][arc-agi-3-s3]
    > The $700k ARC-AGI-3 Grand Prize remains unclaimed.
-5. (field `repository`) repository is the ARC-AGI Toolkit, the interface agents play the environments through, and code\_licence is its licence. The Verified board's runs use arc-agi-3-benchmarking (execution.harness), a separate repository not read here; if repository should name the scoring code, that one is the alternative. · [S6][arc-agi-3-s6]
+6. (field `repository`) repository is the ARC-AGI Toolkit, the interface agents play the environments through, and code\_licence is its licence. The Verified board's runs use arc-agi-3-benchmarking (execution.harness), a separate repository not read here; if repository should name the scoring code, that one is the alternative. · [S7][arc-agi-3-s7]
    > It provides a consistent API and tooling layer that lets agents interact with ARC-AGI-3 environments, locally or via API.
 
 **Reviewer checklist** for `arc-agi-3`:
@@ -677,10 +682,11 @@ An interactive benchmark from the ARC Prize Foundation. Each environment is an a
 [arc-agi-3-s3]: https://arcprize.org/blog/arc-prize-2026-results-analysis
 [arc-agi-3-s4]: https://arcprize.org/policy
 [arc-agi-3-s5]: https://arcprize.org/leaderboard/community
-[arc-agi-3-s6]: https://raw.githubusercontent.com/arcprize/ARC-AGI/f2e6fee26aba92243cf768a01c8e9f08b8579a31/README.md
-[arc-agi-3-s7]: https://arcprize.org/leaderboard
-[arc-agi-3-s8]: https://arcprize.org/competitions/2026
-[arc-agi-3-s9]: https://arcprize.org/arc-agi/2
+[arc-agi-3-s6]: https://epoch.ai/benchmarks/arc-agi-3/review
+[arc-agi-3-s7]: https://raw.githubusercontent.com/arcprize/ARC-AGI/f2e6fee26aba92243cf768a01c8e9f08b8579a31/README.md
+[arc-agi-3-s8]: https://arcprize.org/leaderboard
+[arc-agi-3-s9]: https://arcprize.org/competitions/2026
+[arc-agi-3-s10]: https://arcprize.org/arc-agi/2
 
 ### 2.4 C-Eval (c-eval)
 
@@ -1136,7 +1142,7 @@ Considered and rejected:
 
 ### 2.6 GPQA (gpqa)
 
-`data/benchmarks/general-intelligence/gpqa.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-10 · last verified 2026-11-10
+`data/benchmarks/general-intelligence/gpqa.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-10 · last verified 2026-12-08
 
 *PhD-written four-option biology, physics and chemistry questions that PhD non-experts fail even with the web.*
 
@@ -1173,10 +1179,11 @@ A dataset of hard multiple-choice science questions built for scalable oversight
 | S8 | `src-github-api-gpqa-dataset-zip-commits` | repository · GitHub | api.github.com/repos/\[personal account\]/gpqa/commits?path=dataset.zip&per\_page=10 (not linked: a personal account) | none (withheld) |
 | S9 | `src-hf-gpqa-dataset-card` | dataset-card · Hugging Face | huggingface.co/datasets/\[personal account\]/gpqa/resolve/83022cefff930aea54f654c0b282e74b9eeda5c6/README.md (not linked: a personal account) | none (withheld) |
 | S10 | `src-github-api-gpqa-repo` | repository · GitHub | api.github.com/repos/\[personal account\]/gpqa (not linked: a personal account) | none (withheld) |
-| S11 | `src-epoch-benchmark-data` | dataset-export · Epoch AI | [epoch.ai/data/benchmark\_data.zip](https://epoch.ai/data/benchmark_data.zip) | [capture 2026-09-17](https://web.archive.org/web/20260917172847/https://epoch.ai/data/benchmark_data.zip) |
-| S12 | `src-hf-api-gpqa` | dataset-card · Hugging Face | huggingface.co/api/datasets/\[personal account\]/gpqa (not linked: a personal account) | none (withheld) |
+| S11 | `src-epoch-gpqa-diamond-review` | documentation · Epoch AI | [epoch.ai/benchmarks/gpqa-diamond/review](https://epoch.ai/benchmarks/gpqa-diamond/review) | none (withheld) |
+| S12 | `src-epoch-benchmark-data` | dataset-export · Epoch AI | [epoch.ai/data/benchmark\_data.zip](https://epoch.ai/data/benchmark_data.zip) | [capture 2026-09-17](https://web.archive.org/web/20260917172847/https://epoch.ai/data/benchmark_data.zip) |
+| S13 | `src-hf-api-gpqa` | dataset-card · Hugging Face | huggingface.co/api/datasets/\[personal account\]/gpqa (not linked: a personal account) | none (withheld) |
 
-**Evidence** (46 quoted fields), by checklist area:
+**Evidence** (47 quoted fields), by checklist area:
 
 #### gpqa · Identity and id
 
@@ -1286,7 +1293,7 @@ Considered and rejected:
   > GPQA (composed of 448 questions) as the main set, which we recommend as the primary set for experiments
 - `subsets` = id gpqa#diamond; label GPQA Diamond; parent gpqa#main; items 198; scored_separately true · [S1][gpqa-s1]
   > is our highest quality subset which includes only questions where both experts answer correctly and the majority of non-experts answer incorrectly
-- `subsets` = id gpqa#diamond; label GPQA Diamond; parent gpqa#main; items 198; scored_separately true · [S11][gpqa-s11]
+- `subsets` = id gpqa#diamond; label GPQA Diamond; parent gpqa#main; items 198; scored_separately true · [S12][gpqa-s12]
   > GPQA diamond,True,gpqa\_diamond.csv,Best score (across scorers),1.0,0.25,1.0,2023-11-20,
 
 #### gpqa · Governance and independence
@@ -1298,6 +1305,8 @@ Considered and rejected:
   > Baselines and analysis for the GPQA dataset (paper: https://arxiv.org/abs/2311.12022)
 - `governance.independence_flags` = flag no-known-conflict · [S1][gpqa-s1]
   > This material is based upon work supported by the National Science Foundation under Grant Nos. 1922658 and 2046556.
+- `governance.known_limitation` · [S11][gpqa-s11]
+  > Our question audit finds 8.1% of questions flawed.
 
 #### gpqa · Lifecycle and activity
 
@@ -1308,28 +1317,30 @@ Considered and rejected:
   - why: The repository holds the data, the paper's baselines and a corrections form; there is no leaderboard, results page or submission route. Hugging Face tags the dataset as a benchmark and hosts an eval.yaml for its own board on the dataset page, which is Hugging Face's, not the maintainers' (reviewer ruling, P1-S1-T03).
   > Baselines and analysis for the GPQA dataset (paper: https://arxiv.org/abs/2311.12022)
 
-**Open review checks** (11):
+**Open review checks** (12):
 
-1. (field `id`) Identity of the taxonomy's examples. domains.yaml's general-intelligence example, and the examples in capabilities, subjects, data-properties, evaluation-methods, execution, governance and ceiling-anchors, name gpqa-diamond, the Stage-3 corpus id; the allocation makes GPQA Diamond the subset gpqa#diamond of this entry, so those refs point at no benchmark id. The taxonomy was not edited; decide whether the refs become gpqa (the example's 'three sciences' describes every set) or stay as corpus ids. epoch-capabilities-index.yaml's header also names gpqa-diamond as a constituent. · [S11][gpqa-s11]
+1. (field `data.ceiling_anchor_type`) Epoch AI's review of GPQA Diamond (verdict Verified) estimates a practical ceiling of 97.5% and calls the benchmark effectively saturated, and it gives the 69.7% from experts OpenAI recruited, who took no part in selecting the questions, as the unselected expert figure. The ceiling anchor and its Baseline record could use both; the review covers Diamond only. · [S11][gpqa-s11]
+   > We estimate the practical ceiling at 97.5%, which the highest current score nearly matches, suggesting the benchmark is effectively saturated.
+2. (field `id`) Identity of the taxonomy's examples. domains.yaml's general-intelligence example, and the examples in capabilities, subjects, data-properties, evaluation-methods, execution, governance and ceiling-anchors, name gpqa-diamond, the Stage-3 corpus id; the allocation makes GPQA Diamond the subset gpqa#diamond of this entry, so those refs point at no benchmark id. The taxonomy was not edited; decide whether the refs become gpqa (the example's 'three sciences' describes every set) or stay as corpus ids. epoch-capabilities-index.yaml's header also names gpqa-diamond as a constituent. · [S12][gpqa-s12]
    > GPQA diamond,True,gpqa\_diamond.csv,Best score (across scorers),1.0,0.25,1.0,2023-11-20,
-2. (field `domain.primary`) domain.primary is multi-subject-knowledge-exams, as the taxonomy's example has it. The benchmark's own claim is difficulty for scalable oversight, with general capability benchmarking a secondary use, and its breadth is three sciences, physics the largest at 42%; a reviewer may still weigh human-comparison-batteries or a single-science home. · S9
+3. (field `domain.primary`) domain.primary is multi-subject-knowledge-exams, as the taxonomy's example has it. The benchmark's own claim is difficulty for scalable oversight, with general capability benchmarking a secondary use, and its breadth is three sciences, physics the largest at 42%; a reviewer may still weigh human-comparison-batteries or a single-science home. · S9
    > The dataset is primarily intended to be used for scalable oversight experiments, although it can also be used for more general LLM capabilities benchmarking.
-3. (field `data.ceiling_anchor_type`) Which human figure anchors a Diamond score. The paper's expert accuracy on Diamond (81.3%) is inflated by the selection rule and its extended-set figure (64.8%) belongs to another set; Epoch cites a 69.7% from experts OpenAI recruited, and inspect\_evals' README attributes that 69.7% to the paper, which does not report it. The Baseline record should carry the paper's per-set figures and their skew. · [S5][gpqa-s5]
+4. (field `data.ceiling_anchor_type`) Which human figure anchors a Diamond score. The paper's expert accuracy on Diamond (81.3%) is inflated by the selection rule and its extended-set figure (64.8%) belongs to another set; Epoch cites a 69.7% from experts OpenAI recruited, and inspect\_evals' README attributes that 69.7% to the paper, which does not report it. The Baseline record should carry the paper's per-set figures and their skew. · [S5][gpqa-s5]
    > Human expert baseline from the paper is 69.7% accuracy
-4. (field `data.refresh`) refresh static rests on the zip's commit history (unchanged since 2023-11-21). The README invites corrections without saying whether any are applied, and the Hugging Face copy was modified on 2026-09-21 (perhaps only for the eval.yaml Hugging Face's board uses); its history is gated. Failure 2026-09-28-gpqa-diamond-005 is still open for this field. · S3
+5. (field `data.refresh`) refresh static rests on the zip's commit history (unchanged since 2023-11-21). The README invites corrections without saying whether any are applied, and the Hugging Face copy was modified on 2026-09-21 (perhaps only for the eval.yaml Hugging Face's board uses); its history is gated. Failure 2026-09-28-gpqa-diamond-005 is still open for this field. · S3
    > Submit corrections to examples in GPQA via this form: https://forms.gle/iTY4zMETNsPhJq8R9
-5. (field `lifecycle`) lifecycle active rests on third parties' 2025-2026 results (Epoch's hub, inspect\_evals, the Gemma 4 report); the maintainers have published nothing since 2024 and keep no board. Failure 2026-09-28-gpqa-diamond-009 asked for a primary-source result date and is still open; whether these secondary sources settle it, and whether mature fits better, is for a reviewer.
-6. (field `governance.independence_flags`) independence\_flags no-known-conflict rests on the funding statement. The paper lists author affiliations at Cohere and Anthropic, PBC, both model developers, and inspect\_evals' report table scores an Anthropic model; no source read shows either company maintaining or funding the benchmark. Decide whether an affiliation is a conflict the vocabulary should flag. · [S1][gpqa-s1]
+6. (field `lifecycle`) lifecycle active rests on third parties' 2025-2026 results (Epoch's hub, inspect\_evals, the Gemma 4 report); the maintainers have published nothing since 2024 and keep no board. Failure 2026-09-28-gpqa-diamond-009 asked for a primary-source result date and is still open; whether these secondary sources settle it, and whether mature fits better, is for a reviewer.
+7. (field `governance.independence_flags`) independence\_flags no-known-conflict rests on the funding statement. The paper lists author affiliations at Cohere and Anthropic, PBC, both model developers, and inspect\_evals' report table scores an Anthropic model; no source read shows either company maintaining or funding the benchmark. Decide whether an affiliation is a conflict the vocabulary should flag. · [S1][gpqa-s1]
    > York University 2Cohere 3Anthropic, PBC
-7. (field `data.dataset_licence`) Licences disagree by copy. The card, the API record and the zip's commit say CC BY 4.0 for the data; GitHub's metadata says MIT for the repository that holds the zip. dataset\_licence follows the data's own statement and code\_licence the repository's. · S8
+8. (field `data.dataset_licence`) Licences disagree by copy. The card, the API record and the zip's commit say CC BY 4.0 for the data; GitHub's metadata says MIT for the repository that holds the zip. dataset\_licence follows the data's own statement and code\_licence the repository's. · S8
    > "date":"2023-11-21T04:25:10Z"},"message":"added cc-by-4.0 to dataset ZIP"
-8. (field `comparability.material_extra`) Comparability of reported numbers. Results differ by set (Extended, main or Diamond), by option shuffle (inspect\_evals moved from unseeded to seed 42 on 2026-09-09) and by answer parsing (Epoch's strict ANSWER line, changed on 2026-02-20); developers' reports state none of these. Shuffle seed and parsing have no EvalConditions field of their own and ride on harness. · [S5][gpqa-s5]
+9. (field `comparability.material_extra`) Comparability of reported numbers. Results differ by set (Extended, main or Diamond), by option shuffle (inspect\_evals moved from unseeded to seed 42 on 2026-09-09) and by answer parsing (Epoch's strict ANSWER line, changed on 2026-02-20); developers' reports state none of these. Shuffle seed and parsing have no EvalConditions field of their own and ride on harness. · [S5][gpqa-s5]
    > Comparability bump: presented option order changes for all users.
-9. (field `subsets`) Subset nesting. Diamond inside main is inferred from Table 2's criteria (two of two experts agreeing and at most one non-expert correct implies the main set's), not stated; HELM's main-set scenario sets two questions aside, so its 446 is not the 448. The Hugging Face copy has a fourth config, gpqa\_experts, behind the gate and not read; whether it is a scored set or the validators' records (and whether it holds personal data) is open, so it is not a subset here. · S12
+10. (field `subsets`) Subset nesting. Diamond inside main is inferred from Table 2's criteria (two of two experts agreeing and at most one non-expert correct implies the main set's), not stated; HELM's main-set scenario sets two questions aside, so its 446 is not the 448. The Hugging Face copy has a fourth config, gpqa\_experts, behind the gate and not read; whether it is a scored set or the validators' records (and whether it holds personal data) is open, so it is not a subset here. · S13
    > {"config\_name":"gpqa\_extended","data\_files":"gpqa\_extended.csv"},{"config\_name":"gpqa\_main","data\_files":"gpqa\_main.csv"},{"config\_name":"gpqa\_diamond","data\_files":"gpqa\_diamond.csv"},{"config\_name":"gpqa\_experts","data\_files":"gpqa\_experts.csv"}
-10. (field `data.access`) data.access fully-open follows the taxonomy's rule that the least restrictive official copy decides and that a printed password is not a gate. The Hugging Face copy is a click-through gate with a no-reveal agreement, which this entry did not accept; a reviewer reading the no-reveal request as a condition of use could prefer gated-registration. · S12
+11. (field `data.access`) data.access fully-open follows the taxonomy's rule that the least restrictive official copy decides and that a printed password is not a gate. The Hugging Face copy is a click-through gate with a no-reveal agreement, which this entry did not accept; a reviewer reading the no-reveal request as a condition of use could prefer gated-registration. · S13
    > "extra\_gated\_fields":{"I accept these terms":"checkbox"}
-11. (field `designed_for_subjects`) designed\_for\_subjects includes tool-augmented-model for the paper's open-book GPT-4 baseline, which abstained on 37% of the main set and backed off to the closed-book answer; no current report uses the open-book setting. · [S1][gpqa-s1]
+12. (field `designed_for_subjects`) designed\_for\_subjects includes tool-augmented-model for the paper's open-book GPT-4 baseline, which abstained on 37% of the main set and backed off to the closed-book answer; no current report uses the open-book setting. · [S1][gpqa-s1]
    > GPT-4 with search abstains from answering 37.2% of questions on the main set
 
 **Reviewer checklist** for `gpqa`:
@@ -1349,11 +1360,12 @@ Considered and rejected:
 [gpqa-s5]: https://raw.githubusercontent.com/UKGovernmentBEIS/inspect_evals/c85fde6231f43f9268e48754c3ac60b65bd4305a/src/inspect_evals/gpqa/README.md
 [gpqa-s6]: https://raw.githubusercontent.com/stanford-crfm/helm/main/src/helm/benchmark/scenarios/gpqa_scenario.py
 [gpqa-s7]: https://arxiv.org/pdf/2607.02770v2
-[gpqa-s11]: https://epoch.ai/data/benchmark_data.zip
+[gpqa-s11]: https://epoch.ai/benchmarks/gpqa-diamond/review
+[gpqa-s12]: https://epoch.ai/data/benchmark_data.zip
 
 ### 2.7 Humanity's Last Exam (hle)
 
-`data/benchmarks/general-intelligence/hle.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-10 · last verified 2026-11-10
+`data/benchmarks/general-intelligence/hle.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-10 · last verified 2026-12-08
 
 *2,500 expert-written closed-ended questions in over a hundred subjects, judged by a model, with calibration error.*
 
@@ -1392,9 +1404,10 @@ A benchmark from the Center for AI Safety and Scale AI of 2,500 public questions
 | S10 | `src-github-hle-run-judge-results-22ed307` | repository · GitHub | [raw.githubusercontent.com/centerforaisafety/hle/22ed3074b1e7b134bcbc0...](https://raw.githubusercontent.com/centerforaisafety/hle/22ed3074b1e7b134bcbc09028d0ba320839b0655/hle_eval/run_judge_results.py) | [capture 2026-11-16](https://web.archive.org/web/20261116172049/https://raw.githubusercontent.com/centerforaisafety/hle/22ed3074b1e7b134bcbc09028d0ba320839b0655/hle_eval/run_judge_results.py) |
 | S11 | `src-hf-api-cais-hle-rolling` | dataset-card · Hugging Face | [huggingface.co/api/datasets/cais/hle-rolling](https://huggingface.co/api/datasets/cais/hle-rolling) | [capture 2026-11-16](https://web.archive.org/web/20261116174522/https://huggingface.co/api/datasets/cais/hle-rolling) |
 | S12 | `src-arxiv-2602-13964` | preprint · arXiv | [arxiv.org/abs/2602.13964](https://arxiv.org/abs/2602.13964) | none (not-required) |
-| S13 | `src-github-hle-rolling-changes-22ed307` | repository · GitHub | [raw.githubusercontent.com/centerforaisafety/hle/22ed3074b1e7b134bcbc0...](https://raw.githubusercontent.com/centerforaisafety/hle/22ed3074b1e7b134bcbc09028d0ba320839b0655/hle-rolling-changes.txt) | [capture 2026-11-16](https://web.archive.org/web/20261116171856/https://raw.githubusercontent.com/centerforaisafety/hle/22ed3074b1e7b134bcbc09028d0ba320839b0655/hle-rolling-changes.txt) |
-| S14 | `src-hf-api-cais-hle-diamond` | dataset-card · Hugging Face | [huggingface.co/api/datasets/cais/hle-diamond](https://huggingface.co/api/datasets/cais/hle-diamond) | [capture 2026-11-16](https://web.archive.org/web/20261116174304/https://huggingface.co/api/datasets/cais/hle-diamond) |
-| S15 | `src-epoch-benchmark-data` | dataset-export · Epoch AI | [epoch.ai/data/benchmark\_data.zip](https://epoch.ai/data/benchmark_data.zip) | [capture 2026-09-17](https://web.archive.org/web/20260917172847/https://epoch.ai/data/benchmark_data.zip) |
+| S13 | `src-epoch-hle-review` | documentation · Epoch AI | [epoch.ai/benchmarks/hle/review](https://epoch.ai/benchmarks/hle/review) | none (pending) |
+| S14 | `src-github-hle-rolling-changes-22ed307` | repository · GitHub | [raw.githubusercontent.com/centerforaisafety/hle/22ed3074b1e7b134bcbc0...](https://raw.githubusercontent.com/centerforaisafety/hle/22ed3074b1e7b134bcbc09028d0ba320839b0655/hle-rolling-changes.txt) | [capture 2026-11-16](https://web.archive.org/web/20261116171856/https://raw.githubusercontent.com/centerforaisafety/hle/22ed3074b1e7b134bcbc09028d0ba320839b0655/hle-rolling-changes.txt) |
+| S15 | `src-hf-api-cais-hle-diamond` | dataset-card · Hugging Face | [huggingface.co/api/datasets/cais/hle-diamond](https://huggingface.co/api/datasets/cais/hle-diamond) | [capture 2026-11-16](https://web.archive.org/web/20261116174304/https://huggingface.co/api/datasets/cais/hle-diamond) |
+| S16 | `src-epoch-benchmark-data` | dataset-export · Epoch AI | [epoch.ai/data/benchmark\_data.zip](https://epoch.ai/data/benchmark_data.zip) | [capture 2026-09-17](https://web.archive.org/web/20260917172847/https://epoch.ai/data/benchmark_data.zip) |
 
 **Evidence** (46 quoted fields), by checklist area:
 
@@ -1530,27 +1543,29 @@ Considered and rejected:
   - why: Scale selects and evaluates every model on the board itself; no source read offers a route for submitting a model or a result. The front page's links invite question contributions, not results.
   > Each model on the leaderboard is evaluated on all public questions of Humanity
 
-**Open review checks** (11):
+**Open review checks** (12):
 
-1. (field `domain`) The taxonomy's multi-subject-knowledge-exams example cites this benchmark as humanity-s-last-exam, and other vocabularies as humanitys-last-exam, while the Epoch allocation gives it the id hle, which this entry must use. The taxonomy was not edited; the example refs (and the corpus classification's id) should be pointed at hle or given an alias.
-2. (field `domain`) Primary multi-subject-knowledge-exams needs no single subject to hold most items. Mathematics is the largest category and the paper emphasises it, but its share is only in Figure 3, not read as text; if mathematics held more than half, the exclusion would send the primary to mathematics. · [S4][hle-s4]
+1. (field `governance.known_limitation`) Epoch AI's benchmark review (2026-08-11) rates the original HLE Flawed. In a random sample of 48 questions, six from each of eight categories, it confirmed by hand 22 (46%) with substantial accuracy-altering errors (impossible questions, false negatives, false positives). It reviewed the original set, not HLE-Rolling or HLE-Verified. known\_limitation keeps the paper's own expert-disagreement figure; the review is an independent and larger estimate that could take its place. · [S13][hle-s13]
+   > After auditing a random sample of 48 questions, we found that 22 (46%) questions had substantial accuracy-altering errors, leading us to designate the benchmark as Flawed.
+2. (field `domain`) The taxonomy's multi-subject-knowledge-exams example cites this benchmark as humanity-s-last-exam, and other vocabularies as humanitys-last-exam, while the Epoch allocation gives it the id hle, which this entry must use. The taxonomy was not edited; the example refs (and the corpus classification's id) should be pointed at hle or given an alias.
+3. (field `domain`) Primary multi-subject-knowledge-exams needs no single subject to hold most items. Mathematics is the largest category and the paper emphasises it, but its share is only in Figure 3, not read as text; if mathematics held more than half, the exclusion would send the primary to mathematics. · [S4][hle-s4]
    > HLE emphasizes world-class mathematics problems aimed at testing deep reasoning skills broadly applicable across multiple academic areas
-3. (field `domain.secondary`) multimodal/visual-qa as secondary. About 14% of items need the image, so ADR-0015's exclusion does not apply, and visual-qa's own not\_to\_be\_confused\_with note allows this secondary; Scale describes the image items as needing a diagram or figure. · [S7][hle-s7]
+4. (field `domain.secondary`) multimodal/visual-qa as secondary. About 14% of items need the image, so ADR-0015's exclusion does not apply, and visual-qa's own not\_to\_be\_confused\_with note allows this secondary; Scale describes the image items as needing a diagram or figure. · [S7][hle-s7]
    > The benchmark is multimodal, with 14% of questions requiring comprehending a diagram or figure to answer the question.
-4. (field `data.ceiling_anchor_type`) ceiling\_anchor\_type noise-ceiling, where the Stage-3 record had none-known. The anchor is the maintainers' estimate of expert disagreement on the reference answers (15.4%), and they speak of a noise ceiling; it is an estimate from audits of 200-question samples, not a measured ceiling on the score, and none-known is defensible. · [S4][hle-s4]
+5. (field `data.ceiling_anchor_type`) ceiling\_anchor\_type noise-ceiling, where the Stage-3 record had none-known. The anchor is the maintainers' estimate of expert disagreement on the reference answers (15.4%), and they speak of a noise ceiling; it is an estimate from audits of 200-question samples, not a measured ceiling on the score, and none-known is defensible. · [S4][hle-s4]
    > This iterative process yielded a final estimated expert disagreement rate of 15.4% for the public set.
-5. (field `versions`) Versions. The preview and the finalised set are revisions of the same collection, with breaking true because items were removed and replaced and Scale keeps the preview's board apart, although it calls performance similar. The dataset was modified again on 2026-01-20 (Hugging Face lastModified) with no announced change; whether its 2,500 items changed then was not checked. · [S2][hle-s2]
+6. (field `versions`) Versions. The preview and the finalised set are revisions of the same collection, with breaking true because items were removed and replaced and Scale keeps the preview's board apart, although it calls performance similar. The dataset was modified again on 2026-01-20 (Hugging Face lastModified) with no announced change; whether its 2,500 items changed then was not checked. · [S2][hle-s2]
    > "lastModified":"2026-01-20T22:42:17.000Z"
-6. (field `lineage`) HLE-Rolling as a variant, not a version. It has its own dataset and change log (dated adds, removes and updates in 2026) and replaces questions from the held-out set; its API record gives 1,000 rows, which does not fit a fork of 2,500 with the logged changes and may reflect a September 2026 cut. Scale's update notes say its board now covers the 2026-09-17 HLE-Rolling version; whether the top rows are on HLE-Rolling or on the finalised set was not settled (their intervals, about 1.9 points, fit 2,500 questions). · [S7][hle-s7]
+7. (field `lineage`) HLE-Rolling as a variant, not a version. It has its own dataset and change log (dated adds, removes and updates in 2026) and replaces questions from the held-out set; its API record gives 1,000 rows, which does not fit a fork of 2,500 with the logged changes and may reflect a September 2026 cut. Scale's update notes say its board now covers the 2026-09-17 HLE-Rolling version; whether the top rows are on HLE-Rolling or on the finalised set was not settled (their intervals, about 1.9 points, fit 2,500 questions). · [S7][hle-s7]
    > Update September 17, 2026 CAIS released the September 17 version of HLE-Rolling
-7. (field `lineage`) HLE-Diamond (1,000 questions, reasoning and knowledge partitions, with-tools results) is recorded as a same-maintainer variant, and HLE-Verified as a fork; neither has an id or entry yet, and the relation labels are this entry's wording. · [S11][hle-s11]
+8. (field `lineage`) HLE-Diamond (1,000 questions, reasoning and knowledge partitions, with-tools results) is recorded as a same-maintainer variant, and HLE-Verified as a fork; neither has an id or entry yet, and the relation labels are this entry's wording. · [S11][hle-s11]
    > We also replaced some easy questions with harder questions from our held out set.
-8. (field `governance.independence_flags`) Independence. grader-from-evaluated-party rests on o3-mini being both the judge and an evaluated model in the paper. Not flagged for want of a source read here, and worth a check, that Scale AI, which runs the board, sells evaluations to model developers (evaluator-sells-evaluations, as the Stage-3 record has it), and who funded the prize pool and the benchmark; no funding statement was read.
-9. (field `comparability`) The judge changed over time. The repository's judge default was GPT-4o before o3-mini, the submission-time filter used a GPT-4o judge, and Scale notes that other judges and prompts can differ on edge cases. A claim's judge\_model and version are needed to compare scores; no conditions record names the o3-mini judge yet. · [S7][hle-s7]
+9. (field `governance.independence_flags`) Independence. grader-from-evaluated-party rests on o3-mini being both the judge and an evaluated model in the paper. Not flagged for want of a source read here, and worth a check, that Scale AI, which runs the board, sells evaluations to model developers (evaluator-sells-evaluations, as the Stage-3 record has it), and who funded the prize pool and the benchmark; no funding statement was read.
+10. (field `comparability`) The judge changed over time. The repository's judge default was GPT-4o before o3-mini, the submission-time filter used a GPT-4o judge, and Scale notes that other judges and prompts can differ on edge cases. A claim's judge\_model and version are needed to compare scores; no conditions record names the o3-mini judge yet. · [S7][hle-s7]
    > We note small differences could arise from different judge models and prompts used on edge cases (eg. acceptable precision)
-10. (field `governance.submission_process`) The front page's results table (ten models, judge o3-mini, dataset dated 2025-04-03) links model developers' announcement pages; whether those rows were run by the maintainers or copied from the developers was not established, so submission\_process is maintainer-run only. · [S3][hle-s3]
+11. (field `governance.submission_process`) The front page's results table (ten models, judge o3-mini, dataset dated 2025-04-03) links model developers' announcement pages; whether those rows were run by the maintainers or copied from the developers was not established, so submission\_process is maintainer-run only. · [S3][hle-s3]
    > Judge Model: o3-mini \| Dataset Updated: April 3rd, 2025
-11. (field `curation.sources`) The dataset carries an author\_name field per question, and the paper, the front page and Scale's page name contributors; the two web pages are withheld from archiving, and no name is quoted. Whether the dataset's own field makes the Hugging Face set a personal-data source is for the reviewer. · [S2][hle-s2]
+12. (field `curation.sources`) The dataset carries an author\_name field per question, and the paper, the front page and Scale's page name contributors; the two web pages are withheld from archiving, and no name is quoted. Whether the dataset's own field makes the Hugging Face set a personal-data source is for the reviewer. · [S2][hle-s2]
    > {"name":"author\_name","dtype":"string"}
 
 **Reviewer checklist** for `hle`:
@@ -1576,9 +1591,10 @@ Considered and rejected:
 [hle-s10]: https://raw.githubusercontent.com/centerforaisafety/hle/22ed3074b1e7b134bcbc09028d0ba320839b0655/hle_eval/run_judge_results.py
 [hle-s11]: https://huggingface.co/api/datasets/cais/hle-rolling
 [hle-s12]: https://arxiv.org/abs/2602.13964
-[hle-s13]: https://raw.githubusercontent.com/centerforaisafety/hle/22ed3074b1e7b134bcbc09028d0ba320839b0655/hle-rolling-changes.txt
-[hle-s14]: https://huggingface.co/api/datasets/cais/hle-diamond
-[hle-s15]: https://epoch.ai/data/benchmark_data.zip
+[hle-s13]: https://epoch.ai/benchmarks/hle/review
+[hle-s14]: https://raw.githubusercontent.com/centerforaisafety/hle/22ed3074b1e7b134bcbc09028d0ba320839b0655/hle-rolling-changes.txt
+[hle-s15]: https://huggingface.co/api/datasets/cais/hle-diamond
+[hle-s16]: https://epoch.ai/data/benchmark_data.zip
 
 ### 2.8 SuperGPQA (supergpqa)
 
