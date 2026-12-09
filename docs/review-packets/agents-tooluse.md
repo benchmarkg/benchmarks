@@ -2,7 +2,7 @@
 
 # Review packet: Agents and tool use
 
-`agents-tooluse` · 20 published entries · 11 subdomains · data as of 2026-12-02 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`agents-tooluse` · 20 published entries · 11 subdomains · data as of 2026-12-08 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
@@ -54,12 +54,12 @@ Not in this packet (10): `appworld`, `bfcl`, `browsecomp`, `geobenchx`, `holisti
 | 2.1 | [GAIA](#21-gaia-gaia) | `web-navigation` | 54 | 7 |
 | 2.2 | [WorkArena](#22-workarena-workarena) | `web-navigation` | 51 | 11 |
 | 2.3 | [AndroidWorld](#23-androidworld-androidworld) | `computer-use-gui` | 38 | 9 |
-| 2.4 | [OSWorld](#24-osworld-osworld) | `computer-use-gui` | 49 | 11 |
+| 2.4 | [OSWorld](#24-osworld-osworld) | `computer-use-gui` | 50 | 11 |
 | 2.5 | [APEX-Agents](#25-apex-agents-apex-agents) | `tool-api-calling` | 51 | 12 |
 | 2.6 | [ToolBench](#26-toolbench-toolbench) | `tool-api-calling` | 52 | 11 |
 | 2.7 | [TheAgentCompany](#27-theagentcompany-theagentcompany) | `long-horizon-autonomy` | 53 | 12 |
-| 2.8 | [Vending-Bench 2](#28-vending-bench-2-vending-bench-2) | `long-horizon-autonomy` | 37 | 11 |
-| 2.9 | [Terminal-Bench](#29-terminal-bench-terminal-bench) | `operating-system-tasks` | 53 | 11 |
+| 2.8 | [Vending-Bench 2](#28-vending-bench-2-vending-bench-2) | `long-horizon-autonomy` | 38 | 12 |
+| 2.9 | [Terminal-Bench](#29-terminal-bench-terminal-bench) | `operating-system-tasks` | 54 | 12 |
 | 2.10 | [AgentBench](#210-agentbench-agentbench) | `agent-evaluation-suites` | 51 | 7 |
 
 ### 2.1 GAIA (gaia)
@@ -724,7 +724,7 @@ Considered and rejected:
 
 ### 2.4 OSWorld (osworld)
 
-`data/benchmarks/agents-tooluse/osworld.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-04 · last verified 2026-11-18
+`data/benchmarks/agents-tooluse/osworld.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-04 · last verified 2026-12-08
 
 *Agents operate real desktop apps in a VM by mouse and keyboard; 369 tasks in 1.0, 108 long workflows in 2.0.*
 
@@ -762,9 +762,10 @@ A benchmark and environment from XLANG Lab at the University of Hong Kong for mu
 | S9 | `src-xlang-blog-osworld-verified` | blog-post · XLANG Lab | [xlang.ai/blog/osworld-verified](https://xlang.ai/blog/osworld-verified) | none (withheld) |
 | S10 | `src-arxiv-2601-15876` | preprint · arXiv | [arxiv.org/abs/2601.15876](https://arxiv.org/abs/2601.15876) | none (not-required) |
 | S11 | `src-osworld-v1-site` | documentation · XLANG Lab | [osworld-v1.xlang.ai/](https://osworld-v1.xlang.ai/) | none (withheld) |
-| S12 | `src-github-osworld-release-desktop-env-1-0-3` | repository · GitHub | [api.github.com/repos/xlang-ai/OSWorld/releases/tags/desktop-env-v1.0.3](https://api.github.com/repos/xlang-ai/OSWorld/releases/tags/desktop-env-v1.0.3) | none (withheld) |
+| S12 | `src-epoch-osworld-2-1-review` | documentation · Epoch AI | [epoch.ai/benchmarks/osworld-2-1/review](https://epoch.ai/benchmarks/osworld-2-1/review) | none (pending) |
+| S13 | `src-github-osworld-release-desktop-env-1-0-3` | repository · GitHub | [api.github.com/repos/xlang-ai/OSWorld/releases/tags/desktop-env-v1.0.3](https://api.github.com/repos/xlang-ai/OSWorld/releases/tags/desktop-env-v1.0.3) | none (withheld) |
 
-**Evidence** (49 quoted fields), by checklist area:
+**Evidence** (50 quoted fields), by checklist area:
 
 #### osworld · Identity and id
 
@@ -897,6 +898,8 @@ Considered and rejected:
   > OpenCUA: Open foundations for computer-use agents. arXiv preprint. https://opencua.xlang.ai/
 - `governance.funding` · [S3][osworld-s3]
   > gratefully acknowledge support from the Google Research gift fund.
+- `governance.known_limitation` · [S12][osworld-s12]
+  > The impact of these errors crosses our 20% threshold, leading us to designate the benchmark as Flawed.
 
 #### osworld · Lifecycle and activity
 
@@ -927,7 +930,7 @@ Considered and rejected:
 9. (field `execution.reproducibility_blockers`) Live websites (1.0's Chrome and Google Drive tasks, 2.0's residential proxy) make runs drift, the live-world-state blocker, which tier 3 forbids beside fully-automatable; and 2.0's hosted judge and simulated user have no blocker term (failure 007). Blockers are left empty. · [S9][osworld-s9]
    > Anti-crawling mechanisms and CAPTCHAs
 10. (field `subsets`) The 2.0 offline set's size (82) comes from the leaderboard script, not a read Source, so the subset has no count; 1.0's verified and self-reported tables and GitHub's licence metadata were not read.
-11. (field `governance.known_limitation`) desktop-env 1.0.3 moves the Python test-suite check (the Snake and Tetris tasks) to a result read from the virtual machine the agent operates, and says it does not authenticate such guest-reported scores. Whether that is a governance.known\_limitation of those tasks' scoring, and whether verified-board runs made on earlier desktop-env releases are affected, was not read (the advisory itself was not fetched). · [S12][osworld-s12]
+11. (field `governance.known_limitation`) desktop-env 1.0.3 moves the Python test-suite check (the Snake and Tetris tasks) to a result read from the virtual machine the agent operates, and says it does not authenticate such guest-reported scores. Whether that is a governance.known\_limitation of those tasks' scoring, and whether verified-board runs made on earlier desktop-env releases are affected, was not read (the advisory itself was not fetched). · [S13][osworld-s13]
    > The guest remains an untrusted score source.
 
 **Reviewer checklist** for `osworld`:
@@ -952,7 +955,8 @@ Considered and rejected:
 [osworld-s9]: https://xlang.ai/blog/osworld-verified
 [osworld-s10]: https://arxiv.org/abs/2601.15876
 [osworld-s11]: https://osworld-v1.xlang.ai/
-[osworld-s12]: https://api.github.com/repos/xlang-ai/OSWorld/releases/tags/desktop-env-v1.0.3
+[osworld-s12]: https://epoch.ai/benchmarks/osworld-2-1/review
+[osworld-s13]: https://api.github.com/repos/xlang-ai/OSWorld/releases/tags/desktop-env-v1.0.3
 
 ### 2.5 APEX-Agents (apex-agents)
 
@@ -1672,7 +1676,7 @@ Considered and rejected:
 
 ### 2.8 Vending-Bench 2 (vending-bench-2)
 
-`data/benchmarks/agents-tooluse/vending-bench-2.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-04 · last verified 2026-11-04
+`data/benchmarks/agents-tooluse/vending-bench-2.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-04 · last verified 2026-12-08
 
 *A model runs a simulated vending-machine business for a year through tools, scored on its final money balance.*
 
@@ -1704,9 +1708,10 @@ A long-horizon agent benchmark from Andon Labs. A model is told to run a vending
 | S3 | `src-arxiv-2502-15840-v1` | preprint · arXiv | [arxiv.org/pdf/2502.15840v1](https://arxiv.org/pdf/2502.15840v1) | none (not-required) |
 | S4 | `src-andonlabs-vending-bench-arena` | leaderboard-page · Andon Labs | [andonlabs.com/evals/vending-bench-arena](https://andonlabs.com/evals/vending-bench-arena) | [capture 2026-11-04](https://web.archive.org/web/20261104150717/https://andonlabs.com/evals/vending-bench-arena) |
 | S5 | `src-arxiv-2602-09514-v3` | preprint · arXiv | [arxiv.org/pdf/2602.09514v3](https://arxiv.org/pdf/2602.09514v3) | none (not-required) |
-| S6 | `src-arxiv-2502-15840` | preprint · arXiv | [arxiv.org/abs/2502.15840](https://arxiv.org/abs/2502.15840) | none (not-required) |
+| S6 | `src-epoch-vending-bench-2-review` | documentation · Epoch AI | [epoch.ai/benchmarks/vending-bench-2/review](https://epoch.ai/benchmarks/vending-bench-2/review) | none (pending) |
+| S7 | `src-arxiv-2502-15840` | preprint · arXiv | [arxiv.org/abs/2502.15840](https://arxiv.org/abs/2502.15840) | none (not-required) |
 
-**Evidence** (37 quoted fields), by checklist area:
+**Evidence** (38 quoted fields), by checklist area:
 
 #### vending-bench-2 · Identity and id
 
@@ -1816,6 +1821,8 @@ Considered and rejected:
   > API to run Vending-Bench 2.
 - `governance.independence_flags` = flag single-evaluator-private-test-set · [S5][vending-bench-2-s5]
   > Vending Bench adheres to a strictly proprietary assessment protocol
+- `governance.known_limitation` · [S6][vending-bench-2-s6]
+  > Because of these problems, we designate the benchmark as Flawed.
 
 #### vending-bench-2 · Lifecycle and activity
 
@@ -1826,25 +1833,27 @@ Considered and rejected:
   - why: Every run is the maintainer's, and no source names a submission route for Vending-Bench 2.
   > API to run Vending-Bench 2.
 
-**Open review checks** (11):
+**Open review checks** (12):
 
-1. (field `lineage`) Identity (04 S4). Vending-Bench 2 is modelled as its own benchmark, with the original as a separate, deprecated predecessor, because Andon Labs calls it a new benchmark, cites it separately and changed the scoring and the environment. The same maintainer and the same task (one vending machine, the same sales simulation) would also support one family entry with an edition per release; if a reviewer prefers that, the family takes the stub's id vending-bench-2 only by accident, and the id would need a human decision rather than a change here. · [S2][vending-bench-2-s2]
+1. (field `comparability.material_extra`) known\_limitation is Epoch AI's Flawed verdict. Its second finding, unequal usable context across providers under the harness's fixed window, bears on comparability, since scores from different providers' agents are not measured under the same conditions, which no material\_extra field records here. · [S6][vending-bench-2-s6]
+   > Agents from different providers are not evaluated under the same conditions.
+2. (field `lineage`) Identity (04 S4). Vending-Bench 2 is modelled as its own benchmark, with the original as a separate, deprecated predecessor, because Andon Labs calls it a new benchmark, cites it separately and changed the scoring and the environment. The same maintainer and the same task (one vending machine, the same sales simulation) would also support one family entry with an edition per release; if a reviewer prefers that, the family takes the stub's id vending-bench-2 only by accident, and the id would need a human decision rather than a change here. · [S2][vending-bench-2-s2]
    > Vending-Bench is now deprecated in favor of our new benchmark for agentic long-term coherence, creatively named Vending-Bench 2.
-2. (field `lineage`) The original Vending-Bench (arXiv 2502.15840, submitted 20 Feb 2025; net worth after 2,000 messages, one human baseline) needs its own record, as a deprecated root, before lineage.supersedes can point at it; it has no Epoch stub. · [S6][vending-bench-2-s6]
+3. (field `lineage`) The original Vending-Bench (arXiv 2502.15840, submitted 20 Feb 2025; net worth after 2,000 messages, one human baseline) needs its own record, as a deprecated root, before lineage.supersedes can point at it; it has no Epoch stub. · [S7][vending-bench-2-s7]
    > Submitted on 20 Feb 2025
-3. (field `lineage.variants`) Vending-Bench Arena is declared as a variant (vending-bench-arena), which reserves that id without a record; it could instead be a Subset (a parallel track by the same maintainer, released the same day), but it has its own page, rounds of three models and four runs, and a multi-agent setting. The relation slug is the drafter's. · [S4][vending-bench-2-s4]
+4. (field `lineage.variants`) Vending-Bench Arena is declared as a variant (vending-bench-arena), which reserves that id without a record; it could instead be a Subset (a parallel track by the same maintainer, released the same day), but it has its own page, rounds of three models and four runs, and a multi-agent setting. The relation slug is the drafter's. · [S4][vending-bench-2-s4]
    > Vending-Bench Arena is our first multi-agent eval
-4. (field `domain`) Placement. games-planning's inclusion test (episodes against a responding environment) also fits, and the original paper calls the run a game; agents-tooluse was chosen because the environment is a business operated through tools, not a game. society-econ-law is secondary only, by its own exclusion for autonomous operation. · [S3][vending-bench-2-s3]
+5. (field `domain`) Placement. games-planning's inclusion test (episodes against a responding environment) also fits, and the original paper calls the run a game; agents-tooluse was chosen because the environment is a business operated through tools, not a game. society-econ-law is secondary only, by its own exclusion for autonomous operation. · [S3][vending-bench-2-s3]
    > The primary score of the agent is its net worth at the end of the game
-5. (field `capability`) long-horizon-execution's test asks that an intermediate failure make full success unattainable; with an unbounded score there is no full success, so the tag rests on early termination after bankruptcy and on the episode's length.
-6. (field `evaluation_method`) episodic-return was chosen over environment-state-check, whose definition assumes a success or checkpoint verdict; the balance is read from environment state, so a reviewer may want both.
-7. (field `data.access`) The closed-source and proprietary statements are EcoGym's, about "Vending-Bench" without a version; no Andon Labs page says in so many words that Vending-Bench 2's environment is withheld. access, reproducibility\_tier, the harness and the independence flag rest on that and on the absence of any repository. · [S5][vending-bench-2-s5]
+6. (field `capability`) long-horizon-execution's test asks that an intermediate failure make full success unattainable; with an unbounded score there is no full success, so the tag rests on early termination after bankruptcy and on the episode's length.
+7. (field `evaluation_method`) episodic-return was chosen over environment-state-check, whose definition assumes a success or checkpoint verdict; the balance is read from environment state, so a reviewer may want both.
+8. (field `data.access`) The closed-source and proprietary statements are EcoGym's, about "Vending-Bench" without a version; no Andon Labs page says in so many words that Vending-Bench 2's environment is withheld. access, reproducibility\_tier, the harness and the independence flag rest on that and on the absence of any repository. · [S5][vending-bench-2-s5]
    > Vending (adapted from the closed-source Vending-Bench, with full open-source release)
-8. (field `activity`) activity is no-submission-channel. The deprecated page asked researchers to make contact to test a model on the original; whether Andon Labs evaluates on request for Vending-Bench 2 (an on-request evaluation that publishes would be a channel) was not read. · [S2][vending-bench-2-s2]
+9. (field `activity`) activity is no-submission-channel. The deprecated page asked researchers to make contact to test a model on the original; whether Andon Labs evaluates on request for Vending-Bench 2 (an on-request evaluation that publishes would be a channel) was not read. · [S2][vending-bench-2-s2]
    > Are you a researcher and want to test a model on Vending-Bench?
-9. (field `learned_entrant_evidence`) The Vending-Bench 2 page was read only through its 2026-09-17 capture (the existing Source); rows and model names may have changed since, and its cited\_by needs vending-bench-2.
-10. (field `reference_conditions`) No condition record names the reference run (harness version, context limit, supplier models); the supplier models are not named in any source read, so user\_simulator cannot be filled.
-11. (field `governance.independence_flags`) Funding could not be assessed because the backers appear only as logos; funded-by-evaluated-party stays unset rather than ruled out.
+10. (field `learned_entrant_evidence`) The Vending-Bench 2 page was read only through its 2026-09-17 capture (the existing Source); rows and model names may have changed since, and its cited\_by needs vending-bench-2.
+11. (field `reference_conditions`) No condition record names the reference run (harness version, context limit, supplier models); the supplier models are not named in any source read, so user\_simulator cannot be filled.
+12. (field `governance.independence_flags`) Funding could not be assessed because the backers appear only as logos; funded-by-evaluated-party stays unset rather than ruled out.
 
 **Reviewer checklist** for `vending-bench-2`:
 
@@ -1862,11 +1871,12 @@ Considered and rejected:
 [vending-bench-2-s3]: https://arxiv.org/pdf/2502.15840v1
 [vending-bench-2-s4]: https://andonlabs.com/evals/vending-bench-arena
 [vending-bench-2-s5]: https://arxiv.org/pdf/2602.09514v3
-[vending-bench-2-s6]: https://arxiv.org/abs/2502.15840
+[vending-bench-2-s6]: https://epoch.ai/benchmarks/vending-bench-2/review
+[vending-bench-2-s7]: https://arxiv.org/abs/2502.15840
 
 ### 2.9 Terminal-Bench (terminal-bench)
 
-`data/benchmarks/agents-tooluse/terminal-bench.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-04 · last verified 2026-11-18
+`data/benchmarks/agents-tooluse/terminal-bench.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-04 · last verified 2026-12-08
 
 *Agents work in a terminal to bring a Docker container to a target state, which tests then check; 1.0 through 4.1.*
 
@@ -1907,17 +1917,18 @@ A benchmark of hard, realistic tasks that an agent completes in a computer termi
 | S12 | `src-arxiv-2601-11868` | preprint · arXiv | [arxiv.org/abs/2601.11868](https://arxiv.org/abs/2601.11868) | none (not-required) |
 | S13 | `src-tbench-ai-news-terminal-bench-4-0` | blog-post · Terminal-Bench (tbench.ai) | [www.tbench.ai/news/terminal-bench-4-0](https://www.tbench.ai/news/terminal-bench-4-0) | [capture 2026-10-25](https://web.archive.org/web/20261025025507/https://www.tbench.ai/news/terminal-bench-4-0) |
 | S14 | `src-github-terminal-bench-readme` | repository · GitHub | [raw.githubusercontent.com/harbor-framework/terminal-bench/main/README.md](https://raw.githubusercontent.com/harbor-framework/terminal-bench/main/README.md) | [capture 2026-10-13](https://web.archive.org/web/20261013110305/https://raw.githubusercontent.com/harbor-framework/terminal-bench/main/README.md) |
-| S15 | `src-tbench-ai-home-2026-11-18` | leaderboard-page · Terminal-Bench (Stanford, Harbor and Laude Institute) | [www.tbench.ai/](https://www.tbench.ai/) | [capture 2026-11-24](https://web.archive.org/web/20261124170828/https://www.tbench.ai/) |
-| S16 | `src-github-terminal-bench-science-readme` | repository · GitHub | [raw.githubusercontent.com/harbor-framework/terminal-bench-science/mai...](https://raw.githubusercontent.com/harbor-framework/terminal-bench-science/main/README.md) | [capture 2026-11-04](https://web.archive.org/web/20261104151328/https://raw.githubusercontent.com/harbor-framework/terminal-bench-science/main/README.md) |
-| S17 | `src-tbench-ai-news` | documentation · Terminal-Bench (tbench.ai) | [www.tbench.ai/news](https://www.tbench.ai/news) | [capture 2026-11-04](https://web.archive.org/web/20261104164244/https://www.tbench.ai/news) |
-| S18 | `src-hf-api-zai-terminal-bench-2-verified` | dataset-card · Hugging Face | [huggingface.co/api/datasets/zai-org/terminal-bench-2-verified](https://huggingface.co/api/datasets/zai-org/terminal-bench-2-verified) | [capture 2026-11-04](https://web.archive.org/web/20261104161810/https://huggingface.co/api/datasets/zai-org/terminal-bench-2-verified) |
-| S19 | `src-arxiv-2608-22103-v1` | preprint · arXiv | [arxiv.org/pdf/2608.22103v1](https://arxiv.org/pdf/2608.22103v1) | none (not-required) |
-| S20 | `src-tbench-ai-news-continuous-benchmarks` | blog-post · Terminal-Bench (tbench.ai) | [www.tbench.ai/news/continuous-benchmarks](https://www.tbench.ai/news/continuous-benchmarks) | [capture 2026-11-04](https://web.archive.org/web/20261104164324/https://www.tbench.ai/news/continuous-benchmarks) |
-| S21 | `src-github-terminal-bench-1-registry` | repository · GitHub | [raw.githubusercontent.com/harbor-framework/terminal-bench-1/main/regi...](https://raw.githubusercontent.com/harbor-framework/terminal-bench-1/main/registry.json) | [capture 2026-11-04](https://web.archive.org/web/20261104151111/https://raw.githubusercontent.com/harbor-framework/terminal-bench-1/main/registry.json) |
-| S22 | `src-tbench-ai-news-announcement-2-0` | blog-post · Terminal-Bench (tbench.ai) | [www.tbench.ai/news/announcement-2-0](https://www.tbench.ai/news/announcement-2-0) | [capture 2026-10-10](https://web.archive.org/web/20261010022356/https://www.tbench.ai/news/announcement-2-0) |
-| S23 | `src-tbench-ai-leaderboard-terminal-bench-2-0` | leaderboard-page | [www.tbench.ai/leaderboard/terminal-bench/2.0](https://www.tbench.ai/leaderboard/terminal-bench/2.0) | [capture 2026-08-26](https://web.archive.org/web/20260826113700/https://www.tbench.ai/leaderboard/terminal-bench/2.0) |
+| S15 | `src-epoch-terminal-bench-4-review` | documentation · Epoch AI | [epoch.ai/benchmarks/terminal-bench-4/review](https://epoch.ai/benchmarks/terminal-bench-4/review) | none (withheld) |
+| S16 | `src-tbench-ai-home-2026-11-18` | leaderboard-page · Terminal-Bench (Stanford, Harbor and Laude Institute) | [www.tbench.ai/](https://www.tbench.ai/) | [capture 2026-11-24](https://web.archive.org/web/20261124170828/https://www.tbench.ai/) |
+| S17 | `src-github-terminal-bench-science-readme` | repository · GitHub | [raw.githubusercontent.com/harbor-framework/terminal-bench-science/mai...](https://raw.githubusercontent.com/harbor-framework/terminal-bench-science/main/README.md) | [capture 2026-11-04](https://web.archive.org/web/20261104151328/https://raw.githubusercontent.com/harbor-framework/terminal-bench-science/main/README.md) |
+| S18 | `src-tbench-ai-news` | documentation · Terminal-Bench (tbench.ai) | [www.tbench.ai/news](https://www.tbench.ai/news) | [capture 2026-11-04](https://web.archive.org/web/20261104164244/https://www.tbench.ai/news) |
+| S19 | `src-hf-api-zai-terminal-bench-2-verified` | dataset-card · Hugging Face | [huggingface.co/api/datasets/zai-org/terminal-bench-2-verified](https://huggingface.co/api/datasets/zai-org/terminal-bench-2-verified) | [capture 2026-11-04](https://web.archive.org/web/20261104161810/https://huggingface.co/api/datasets/zai-org/terminal-bench-2-verified) |
+| S20 | `src-arxiv-2608-22103-v1` | preprint · arXiv | [arxiv.org/pdf/2608.22103v1](https://arxiv.org/pdf/2608.22103v1) | none (not-required) |
+| S21 | `src-tbench-ai-news-continuous-benchmarks` | blog-post · Terminal-Bench (tbench.ai) | [www.tbench.ai/news/continuous-benchmarks](https://www.tbench.ai/news/continuous-benchmarks) | [capture 2026-11-04](https://web.archive.org/web/20261104164324/https://www.tbench.ai/news/continuous-benchmarks) |
+| S22 | `src-github-terminal-bench-1-registry` | repository · GitHub | [raw.githubusercontent.com/harbor-framework/terminal-bench-1/main/regi...](https://raw.githubusercontent.com/harbor-framework/terminal-bench-1/main/registry.json) | [capture 2026-11-04](https://web.archive.org/web/20261104151111/https://raw.githubusercontent.com/harbor-framework/terminal-bench-1/main/registry.json) |
+| S23 | `src-tbench-ai-news-announcement-2-0` | blog-post · Terminal-Bench (tbench.ai) | [www.tbench.ai/news/announcement-2-0](https://www.tbench.ai/news/announcement-2-0) | [capture 2026-10-10](https://web.archive.org/web/20261010022356/https://www.tbench.ai/news/announcement-2-0) |
+| S24 | `src-tbench-ai-leaderboard-terminal-bench-2-0` | leaderboard-page | [www.tbench.ai/leaderboard/terminal-bench/2.0](https://www.tbench.ai/leaderboard/terminal-bench/2.0) | [capture 2026-08-26](https://web.archive.org/web/20260826113700/https://www.tbench.ai/leaderboard/terminal-bench/2.0) |
 
-**Evidence** (53 quoted fields), by checklist area:
+**Evidence** (54 quoted fields), by checklist area:
 
 #### terminal-bench · Identity and id
 
@@ -1927,15 +1938,15 @@ A benchmark of hard, realistic tasks that an agent completes in a computer termi
   > Terminal-Bench 1.0 Mon May 19 2025
 - `release_venue` = ICLR 2026 · [S3][terminal-bench-s3]
   > The Fourteenth International Conference on Learning Representations}, year={2026}
-- `leaderboard_url` = [hub.harborframework.com/datasets/terminal-bench/terminal-bench/latest...](https://hub.harborframework.com/datasets/terminal-bench/terminal-bench/latest?tab=leaderboard&leaderboard=4-1-0) · [S15][terminal-bench-s15]
+- `leaderboard_url` = [hub.harborframework.com/datasets/terminal-bench/terminal-bench/latest...](https://hub.harborframework.com/datasets/terminal-bench/terminal-bench/latest?tab=leaderboard&leaderboard=4-1-0) · [S16][terminal-bench-s16]
   > The official leaderboard for Terminal-Bench 4.1.
-- `lineage.variants` = id terminal-bench-science; relation sibling benchmark of scientific research workflows, versioned separately by the same team; n_items 82 · [S16][terminal-bench-s16]
+- `lineage.variants` = id terminal-bench-science; relation sibling benchmark of scientific research workflows, versioned separately by the same team; n_items 82 · [S17][terminal-bench-s17]
   > Terminal-Bench-Science currently contains \*\*82\*\* expert-curated tasks across five broad scientific domains
-- `lineage.variants` = id terminal-bench-challenges; relation sibling set of long-horizon, single-task benchmarks by the same team · [S17][terminal-bench-s17]
+- `lineage.variants` = id terminal-bench-challenges; relation sibling set of long-horizon, single-task benchmarks by the same team · [S18][terminal-bench-s18]
   > Long-horizon, token-intensive, single-task benchmarks
-- `lineage.forks` = id terminal-bench-2-verified; maintainer Z.ai (zai-org) · [S18][terminal-bench-s18]
+- `lineage.forks` = id terminal-bench-2-verified; maintainer Z.ai (zai-org) · [S19][terminal-bench-s19]
   > Terminal-Bench 2.0 Verified: Instruction & Environment Fix Version
-- `lineage.forks` = id hvtb; maintainer The HVTB authors, at Tel Aviv University and the University of California, Santa Barbara · [S19][terminal-bench-s19]
+- `lineage.forks` = id hvtb; maintainer The HVTB authors, at Tel Aviv University and the University of California, Santa Barbara · [S20][terminal-bench-s20]
   > We use terminal-bench/terminal-bench-2-1, a suite of 89 tasks, as the base environments.
 
 #### terminal-bench · Domain and capabilities
@@ -2056,6 +2067,8 @@ Considered and rejected:
   > Compute sponsors: \[Modal\](https://modal.com/), \[Anthropic\](https://www.anthropic.com/), \[OpenAI\](https://openai.com/), \[Google\](https://ai.google/)
 - `governance.funding` · [S13][terminal-bench-s13]
   > The leaderboard experiments are supported with grants from OpenAI, Anthropic, Z.ai, SpaceX AI, and Laude Institute.
+- `governance.known_limitation` · [S15][terminal-bench-s15]
+  > However, 30 out of 66 tasks (45.5%) contain publicly noted scoring defects, leading us to designate the benchmark as Flawed.
 
 #### terminal-bench · Lifecycle and activity
 
@@ -2068,28 +2081,30 @@ Considered and rejected:
 - `history` = event repository-moved; field repository; from [github.com/laude-institute/terminal-bench](https://github.com/laude-institute/terminal-bench); to [github.com/harbor-framework/terminal-bench](https://github.com/harbor-framework/terminal-bench) · [S14][terminal-bench-s14]
   > \[tagged releases\](https://github.com/harbor-framework/terminal-bench/releases)
 
-**Open review checks** (11):
+**Open review checks** (12):
 
-1. (field `versions`) Identity of 3.0. Recorded as an edition of this benchmark because the maintainer, name, site, task format and harness carry over, but it is a new task set in a new repository (its pull requests sit in harbor-framework/frontier-bench), and the Continuous Benchmarks post calls Frontier-Bench the successor to Terminal-Bench. If Frontier-Bench is a distinct benchmark rather than 3.0's working name, 3.0 to 4.1 may need an entry of their own. · [S20][terminal-bench-s20]
+1. (field `governance.known_limitation`) known\_limitation is Epoch AI's Flawed verdict on 4.0.0. The entry's 4.1 changed verifiers and some of the defective tasks had fixes pending when Epoch reviewed, so how many of the 30 defects remain in 4.1 is unknown; the verdict is recorded for 4.0, not 4.1. · [S15][terminal-bench-s15]
+   > hence our Flawed designation for version 4.0.0
+2. (field `versions`) Identity of 3.0. Recorded as an edition of this benchmark because the maintainer, name, site, task format and harness carry over, but it is a new task set in a new repository (its pull requests sit in harbor-framework/frontier-bench), and the Continuous Benchmarks post calls Frontier-Bench the successor to Terminal-Bench. If Frontier-Bench is a distinct benchmark rather than 3.0's working name, 3.0 to 4.1 may need an entry of their own. · [S21][terminal-bench-s21]
    > We developed these features while building Frontier-Bench, the successor to Terminal-Bench
-2. (field `versions`) Concurrent boards. The versions form one superseded\_by chain, but 2.0 and 2.1 ran separate leaderboards at the same time, and the 3.0 post still reports 2.1 numbers. Which version Epoch's "Terminal Bench" rows score is for the mapping stanza; the stub's date (2025-05-19) is 1.0's, while its Source link is the 2.0 board. · [S10][terminal-bench-s10]
+3. (field `versions`) Concurrent boards. The versions form one superseded\_by chain, but 2.0 and 2.1 ran separate leaderboards at the same time, and the 3.0 post still reports 2.1 numbers. Which version Epoch's "Terminal Bench" rows score is for the mapping stanza; the stub's date (2025-05-19) is 1.0's, while its Source link is the 2.0 board. · [S10][terminal-bench-s10]
    > Terminal-Bench 2.1 is a more verified iteration of Terminal-Bench 2.0.
-3. (field `data.size`) Counts disagree. 2.1 fixes 28 tasks by its post and 26 by its README; 1.0 launched with 80 tasks by the post, while the registry lists 71 ids for core 0.1.0 and 80 for 0.1.1, and the 1.0 README says about 100. 4.x's size (66) is inferred from 3.0's 74 less 8 removed and the 4.1 release's 66 modified tasks; no source states it. · [S10][terminal-bench-s10]
+4. (field `data.size`) Counts disagree. 2.1 fixes 28 tasks by its post and 26 by its README; 1.0 launched with 80 tasks by the post, while the registry lists 71 ids for core 0.1.0 and 80 for 0.1.1, and the 1.0 README says about 100. 4.x's size (66) is inferred from 3.0's 74 less 8 removed and the 4.1 release's 66 modified tasks; no source states it. · [S10][terminal-bench-s10]
    > 26 tasks were modified to fix bugs, modify timeouts or resources, or improve robustness to reward hacking.
-4. (field `versions`) Breaking flags are judgement calls. core-0.1.1 is marked breaking because it adds difficulty variants to the scored set; 4.1 because its verifier fixes change verdicts, though the maintainers' scheme treats a minor bump as re-gradable from saved trials. Release dates use the site's (3.0 and 4.0 GitHub releases are two to seven days earlier); 4.1's is the GitHub release's. · [S20][terminal-bench-s20]
+5. (field `versions`) Breaking flags are judgement calls. core-0.1.1 is marked breaking because it adds difficulty variants to the scored set; 4.1 because its verifier fixes change verdicts, though the maintainers' scheme treats a minor bump as re-gradable from saved trials. Release dates use the site's (3.0 and 4.0 GitHub releases are two to seven days earlier); 4.1's is the GitHub release's. · [S21][terminal-bench-s21]
    > Changes that significantly change the agent environment are considered
-5. (field `lineage`) Lineage. Terminal-Bench-Science and Challenges are recorded as same-maintainer variants because the site lists them in the family and they are versioned apart; the plan's "third generation on a different domain" is probably Terminal-Bench-Science, but no source read calls it a generation. Z.ai's Verified is a fork (another maintainer), whose fixes 2.1 took up. · [S2][terminal-bench-s2]
+6. (field `lineage`) Lineage. Terminal-Bench-Science and Challenges are recorded as same-maintainer variants because the site lists them in the family and they are versioned apart; the plan's "third generation on a different domain" is probably Terminal-Bench-Science, but no source read calls it a generation. Z.ai's Verified is a fork (another maintainer), whose fixes 2.1 took up. · [S2][terminal-bench-s2]
    > The Terminal-Bench family of benchmarks
-6. (field `domain`) Domain primary operating-system-tasks, following the taxonomy's examples, though software engineering is 2.0's largest category and 3.0 adds non-coding work (CAD, music scores, business decisions) still done in a terminal. · [S5][terminal-bench-s5]
+7. (field `domain`) Domain primary operating-system-tasks, following the taxonomy's examples, though software engineering is 2.0's largest category and 3.0 adds non-coding work (CAD, music scores, business decisions) still done in a terminal. · [S5][terminal-bench-s5]
    > Terminal-Bench 3.0 expands on Terminal-Bench 2.1 with more challenging tasks across a wider distribution of valuable work.
-7. (field `execution.reproducibility_tier`) reproducibility\_tier fully-automatable with live-world-state left out, as in browsecomp; the agents' internet access makes conditions drift (nine 2.0 tasks broke this way), which is the ADR-0020 blocker/tier question failure 2026-09-28-terminal-bench-2-0-008 records. · [S11][terminal-bench-s11]
+8. (field `execution.reproducibility_tier`) reproducibility\_tier fully-automatable with live-world-state left out, as in browsecomp; the agents' internet access makes conditions drift (nine 2.0 tasks broke this way), which is the ADR-0020 blocker/tier question failure 2026-09-28-terminal-bench-2-0-008 records. · [S11][terminal-bench-s11]
    > We identified nine tasks where external dependencies changed after the benchmark was built.
-8. (field `execution.compute_tier`) compute\_tier api-credits-only rests on 2.0's cost; from 3.0 some tasks need GPUs (4.1's CPU-only set implies the other tasks do), which could make the current version single-gpu or more. · [S5][terminal-bench-s5]
+9. (field `execution.compute_tier`) compute\_tier api-credits-only rests on 2.0's cost; from 3.0 some tasks need GPUs (4.1's CPU-only set implies the other tasks do), which could make the current version single-gpu or more. · [S5][terminal-bench-s5]
    > has expanded to richer environments, multi-container networks, and GPUs
-9. (field `activity`) activity unknown. 2.1 is closed to community submissions for now, and no source read says how the 4.0 board takes entries; the Harbor Hub leaderboard page was not read.
-10. (field `capability`) Capabilities. self-correction follows the capability's terminal-bench example and the launch post's failure case; the protocol scores only the end state, not the recovery. autonomy rests on the board's rule against task-specific help to the agent, a prohibition on submitters rather than a measured absence of human intervention. · [S6][terminal-bench-s6]
+10. (field `activity`) activity unknown. 2.1 is closed to community submissions for now, and no source read says how the 4.0 board takes entries; the Harbor Hub leaderboard page was not read.
+11. (field `capability`) Capabilities. self-correction follows the capability's terminal-bench example and the launch post's failure case; the protocol scores only the end state, not the recovery. autonomy rests on the board's rule against task-specific help to the agent, a prohibition on submitters rather than a measured absence of human intervention. · [S6][terminal-bench-s6]
    > ATIF trajectories are required for all passing trials
-11. (field `governance.independence_flags`) funded-by-evaluated-party rests on compute sponsorship (Anthropic, OpenAI, Google) and leaderboard grants (OpenAI, Anthropic, Z.ai); maintainer-verified rests on 2.1's pull-request review and the agent judge. The paper's authors include Anthropic researchers; whether that is a maintaining role is not stated. · [S13][terminal-bench-s13]
+12. (field `governance.independence_flags`) funded-by-evaluated-party rests on compute sponsorship (Anthropic, OpenAI, Google) and leaderboard grants (OpenAI, Anthropic, Z.ai); maintainer-verified rests on 2.1's pull-request review and the agent judge. The paper's authors include Anthropic researchers; whether that is a maintaining role is not stated. · [S13][terminal-bench-s13]
    > The leaderboard experiments are supported with grants from OpenAI, Anthropic, Z.ai, SpaceX AI, and Laude Institute.
 
 **Reviewer checklist** for `terminal-bench`:
@@ -2117,15 +2132,16 @@ Considered and rejected:
 [terminal-bench-s12]: https://arxiv.org/abs/2601.11868
 [terminal-bench-s13]: https://www.tbench.ai/news/terminal-bench-4-0
 [terminal-bench-s14]: https://raw.githubusercontent.com/harbor-framework/terminal-bench/main/README.md
-[terminal-bench-s15]: https://www.tbench.ai/
-[terminal-bench-s16]: https://raw.githubusercontent.com/harbor-framework/terminal-bench-science/main/README.md
-[terminal-bench-s17]: https://www.tbench.ai/news
-[terminal-bench-s18]: https://huggingface.co/api/datasets/zai-org/terminal-bench-2-verified
-[terminal-bench-s19]: https://arxiv.org/pdf/2608.22103v1
-[terminal-bench-s20]: https://www.tbench.ai/news/continuous-benchmarks
-[terminal-bench-s21]: https://raw.githubusercontent.com/harbor-framework/terminal-bench-1/main/registry.json
-[terminal-bench-s22]: https://www.tbench.ai/news/announcement-2-0
-[terminal-bench-s23]: https://www.tbench.ai/leaderboard/terminal-bench/2.0
+[terminal-bench-s15]: https://epoch.ai/benchmarks/terminal-bench-4/review
+[terminal-bench-s16]: https://www.tbench.ai/
+[terminal-bench-s17]: https://raw.githubusercontent.com/harbor-framework/terminal-bench-science/main/README.md
+[terminal-bench-s18]: https://www.tbench.ai/news
+[terminal-bench-s19]: https://huggingface.co/api/datasets/zai-org/terminal-bench-2-verified
+[terminal-bench-s20]: https://arxiv.org/pdf/2608.22103v1
+[terminal-bench-s21]: https://www.tbench.ai/news/continuous-benchmarks
+[terminal-bench-s22]: https://raw.githubusercontent.com/harbor-framework/terminal-bench-1/main/registry.json
+[terminal-bench-s23]: https://www.tbench.ai/news/announcement-2-0
+[terminal-bench-s24]: https://www.tbench.ai/leaderboard/terminal-bench/2.0
 
 ### 2.10 AgentBench (agentbench)
 
