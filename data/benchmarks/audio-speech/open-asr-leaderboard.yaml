@@ -9,6 +9,11 @@
 # (2026-11-19) gave the board its two Metrics, data/metrics/open-asr-wer.yaml and open-asr-rtfx.yaml, each naming
 # the other in must_report_with, from the paper's Metrics section. Every quote below is checked by the
 # quote-substring validator against those Sources' committed extracts.
+#
+# Re-read on 2026-12-10, after a sweep of Hugging Face Spaces pinned in Sources found this one moved: init.py and
+# constants.py raw at the Space's head 4e02f99 (2026-12-09, version 1.18.2; both withheld from archiving, as they
+# name people). None of 1.16.0 to 1.18.2 changes the default English average; they add VoiceCodeBench beside it
+# and Chinese, Urdu and Vietnamese to the multilingual track.
 
 id: open-asr-leaderboard
 name: Open ASR Leaderboard
@@ -21,15 +26,16 @@ description: >
   hf-audio/open_asr_leaderboard, with its evaluation code in huggingface/open_asr_leaderboard. Open and
   proprietary systems are run on the test splits of existing corpora in three public tracks: short-form
   English (clips under 30 s, from LibriSpeech, AMI, Earnings-22, GigaSpeech, SPGISpeech and VoxPopuli,
-  with URGENT24 and Voice Arena added in 2026), multilingual (FLEURS, Common Voice and MLS, in up to eight
-  languages, with Hindi from Voice Arena) and long-form English (Earnings-21, Earnings-22, CORAAL). A
-  fourth tab scores models on private sets from Appen, DataoceanAI and Voice Arena, published only as
-  aggregates. Transcripts are normalised in the manner of Whisper's English normaliser and scored by word
-  error rate; models are ranked by WER macro-averaged over a track's datasets, with the inverse real-time
-  factor (RTFx) measured in the same run on fixed hardware. Since 24 July 2026 the default English average
-  includes the private sets. Every change of datasets or scoring since 24 June 2026 is a dated version
-  pinned to result commits. New models arrive by pull request with their evaluation scripts, which the
-  maintainers re-run.
+  with URGENT24 and Voice Arena added in 2026, and VoiceCodeBench shown beside the average since
+  November 2026), multilingual (FLEURS, Common Voice and MLS, in up to eleven languages, with Hindi
+  from Voice Arena) and long-form English (Earnings-21, Earnings-22, CORAAL). A fourth tab scores
+  models on private sets from Appen, DataoceanAI and Voice Arena, published only as aggregates.
+  Transcripts are normalised in the manner of Whisper's English normaliser and scored by word error
+  rate; models are ranked by WER macro-averaged over a track's datasets, with the inverse real-time
+  factor (RTFx) measured in the same run on fixed hardware. Since 24 July 2026 the default English
+  average includes the private sets. Every change of datasets or scoring since 24 June 2026 is a
+  dated version pinned to result commits. New models arrive by pull request with their evaluation
+  scripts, which the maintainers re-run.
 self_description:
   source: src-arxiv-2510-06961
   quote: We present the Open ASR Leaderboard, a reproducible benchmarking platform with community
@@ -268,8 +274,13 @@ data:
     - Dutch
     - Hindi
     - Armenian
+    - Chinese
+    - Urdu
+    - Vietnamese
   languages_note: The multilingual languages are the Space's language table; Dutch was added in
-    September 2026 and Armenian in October 2026.
+    September 2026, Armenian in October, Chinese in November (1.16.0) and Urdu and Vietnamese in
+    December 2026 (1.18.0). The About tab's table gives FLEURS for Urdu and Vietnamese and Common
+    Voice for Vietnamese, and names no dataset for Chinese (review_checks).
 
 # --- Governance ------------------------------------------------------------------------------
 
@@ -378,10 +389,10 @@ secondary_axes_basis:
   quote: using a batch size of 64 whenever memory allowed
 
 liveness:
-  repo_last_commit: 2026-11-13
-  leaderboard_last_updated: 2026-11-13
+  repo_last_commit: 2026-12-09
+  leaderboard_last_updated: 2026-12-09
   reproduction_script_present: true
-  last_checked: 2026-11-17
+  last_checked: 2026-12-10
 
 homepage: https://huggingface.co/spaces/hf-audio/open_asr_leaderboard
 repository: https://github.com/huggingface/open_asr_leaderboard
@@ -496,12 +507,12 @@ versions:
     sources:
       - src-hf-open-asr-leaderboard-init-2026-11
 versions_note: Only the versions that changed the English default average or the scoring are listed;
-  the others (13 June, 29 June, 10 and 16 July, 31 July, 5 and 25 August, 4, 11, 19 and 25
-  September, 2 October 2026) add, update or remove models, or change the multilingual track. Before
-  May 2026 the board was not versioned, and the paper's tables (27 March 2026, TED-LIUM included)
-  are a dated state of it. Since 9 November 2026 the board also stamps every dated version with a
-  semantic version, which the labels carry. MINOR marks a dataset, normaliser, scoring or feature
-  change and PATCH models alone or a bug fix; there is no MAJOR so far
+  the other 29 dated versions (13 June to 9 December 2026) add, update or remove models, change the
+  multilingual track, or add a column outside the default average, as VoiceCodeBench in 1.17.0 (26
+  November). Before May 2026 the board was not versioned, and the paper's tables (27 March 2026,
+  TED-LIUM included) are a dated state of it. Since 9 November 2026 the board also stamps every
+  dated version with a semantic version, which the labels carry. MINOR marks a dataset, normaliser,
+  scoring or feature change and PATCH models alone or a bug fix; there is no MAJOR so far
   (src-hf-open-asr-leaderboard-init-4324634). The version strings here stay the dates.
 
 subsets:
@@ -541,6 +552,18 @@ subsets:
   - id: open-asr-leaderboard#voxpopuli-aa-cleaned
     label: VoxPopuli-AA-Cleaned
     parent: open-asr-leaderboard#short-form-english
+  - id: open-asr-leaderboard#voicecodebench
+    label: VoiceCodeBench (English workplace recordings with code, identifiers and numbers)
+    parent: open-asr-leaderboard#short-form-english
+    items: 300
+    evidence:
+      - source: src-hf-open-asr-leaderboard-constants-4e02f99
+        quote: VoiceCodeBench is not part of the default average yet; tick it in the column
+          selection to include its WER.
+    notes: Added in 1.17.0 (2026-11-26) for the models evaluated so far; 300 recordings of 35 to 123
+      s, cut into parts of at most 30 s for short-window models, with 1,482 annotated entities.
+      Scored by WER and by Entity Match, the share of entities a transcript recovers (higher is
+      better, never averaged with WER); outside the default average.
   - id: open-asr-leaderboard#private-data
     label: Private data tab (Appen, DataoceanAI and Voice Arena sets)
     evidence:
@@ -561,10 +584,10 @@ subsets:
         quote: The "Multilingual" tab uses the test split of the following datasets.
     notes: WER per language over its datasets, and a macro-average over the selected languages.
   - id: open-asr-leaderboard#fleurs
-    label: FLEURS (de, fr, it, es, pt, nl, hy)
+    label: FLEURS (de, fr, it, es, pt, nl, hy, ur, vi)
     parent: open-asr-leaderboard#multilingual
   - id: open-asr-leaderboard#common-voice
-    label: Mozilla Common Voice (de, fr, it, es, nl, hy)
+    label: Mozilla Common Voice (de, fr, it, es, nl, hy, vi)
     parent: open-asr-leaderboard#multilingual
   - id: open-asr-leaderboard#mls
     label: Multilingual LibriSpeech (fr, it, es, pt, nl)
@@ -626,7 +649,7 @@ tags:
 curation:
   added_by: agent (P1-S7-T03)
   added_on: 2026-10-14
-  last_verified: 2026-11-19
+  last_verified: 2026-12-10
   verification_status: ai-drafted-unverified
   sources:
     - src-arxiv-2510-06961-v4
@@ -639,6 +662,8 @@ curation:
     - src-hf-phonon-2-card
     - src-hf-open-asr-leaderboard-init-2026-11
     - src-hf-open-asr-leaderboard-init-4324634
+    - src-hf-open-asr-leaderboard-init-4e02f99
+    - src-hf-open-asr-leaderboard-constants-4e02f99
   sources_note: >
     The paper's v4 PDF (a DOI, not archived) read as text, with windows that keep the authors' contact
     line out; its abstract page for the first version's date. The Space renders by script, so its app
@@ -647,7 +672,8 @@ curation:
     post with scripts and styles stripped, withheld from archiving because its comment thread shows a
     commenter's e-mail address; and the Phonon-2 model card at its commit, for current use. init.py was
     read again at 3b5317f (2026-11-17), for the November versions and each version's semantic stamp, and
-    at 4324634 (2026-11-18), for the stamps' rule.
+    at 4324634 (2026-11-18), for the stamps' rule. On 2026-12-10 init.py and constants.py were read at
+    the Space's head 4e02f99 (version 1.18.2), withheld from archiving because they name people.
   confidence: medium
   review_checks:
     - check: One entry for the whole board, with the short-form, multilingual, long-form and private
@@ -713,3 +739,21 @@ curation:
       source: src-arxiv-2510-06961-v4
       quote: 'We report results on two metrics: word error rate (WER) for comparing transcription quality,
         and inverse real-time factor (RTFx) for comparing inference speed.'
+    - check: VoiceCodeBench (1.17.0) adds a third column, Entity Match, the share of annotated
+        entities a transcript recovers, higher is better and never averaged with WER. It has no
+        Metric record. It is outside the default average, so open-asr-wer is unchanged, but a claim
+        quoting a VoiceCodeBench WER or Entity Match needs subset_used naming the set.
+      field: metrics
+      source: src-hf-open-asr-leaderboard-constants-4e02f99
+      quote: '**Higher is better**, and it is never averaged with WER.'
+    - check: Chinese is in the Space's language metadata since 1.16.0 (2026-11-13), but the About
+        tab's multilingual table names no dataset for it, so which corpus scores Chinese was not
+        read; the subsets carry no Chinese dataset.
+      field: data.languages
+      source: src-hf-open-asr-leaderboard-init-4e02f99
+      quote: Add Chinese 🇨🇳 to multilingual.
+  personal_data_excluded:
+    - source: src-hf-open-asr-leaderboard-init-4e02f99
+      what: the version labels naming models under personal Hugging Face accounts
+    - source: src-hf-open-asr-leaderboard-constants-4e02f99
+      what: the citation block's author names and a scorer link under a personal GitHub account
