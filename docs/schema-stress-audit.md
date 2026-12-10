@@ -59,7 +59,8 @@ by" cover strings written after the audit; they were brought under the rule on 2
 | matbench-discovery | curation.notes | 2,274, removed | four specialist checks; eight schema findings | structural | review_checks (4); ledger (8) |
 | matbench-discovery | subsets[1].notes | 98 | the default view; items from data.size | prose | kept |
 | matbench-discovery | subsets[2].notes | 80 | a separate leaderboard view, not comparable | prose | kept |
-| matbench-discovery | subsets[3].notes | 88 | a third view in the 2026-06 capture | prose | kept |
+| matbench-discovery | subsets[3].notes | 88 → 236 → 117 | a third view in the 2026-06 capture, removed in v1.4.0 (detail in a comment) | prose | kept |
+| matbench-discovery | subsets[4].notes | 256 → 160 | geometry scored by RMSD AUC since v1.4.0 (detail in a comment) | prose | kept; review_checks (1) |
 | matbench-discovery | subsets[6].notes | 160 → 154 | unranked in the archived copy, ranked by CDS at a pinned commit (P3-S6-T01) | prose | kept; evidence (1) |
 | matbench-discovery | subsets[7].notes | 194 | the MD task's 17 systems, its energy and force labels withheld (added by P3-S6-T01) | prose | kept; evidence (2) |
 | arc-agi-3 | curation.notes | 1,689, removed | three reviewer checks; five schema findings | structural | review_checks (3); ledger (5) |
