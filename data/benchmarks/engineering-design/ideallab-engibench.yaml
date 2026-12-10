@@ -20,7 +20,13 @@
 # Re-read on 2026-12-10, after a sweep of GitHub releases found v0.3.0 (2026-11-26): GitHub's API records of the
 # release and of the comparison between commit 01f46d1 and the tag, which differ only in the version number (both
 # withheld from archiving: they name contributors and commit authors). PyPI's project page answered with a
-# JavaScript challenge, so whether 0.3.0 reached PyPI was not read; EngiOpt was not re-read (review_checks).
+# JavaScript challenge, so whether 0.3.0 reached PyPI was not read (review_checks).
+#
+# EngiOpt re-read the same day at commit 9cc4bfa (2026-11-24), the last of 20 since 7a98ba5: LEADERBOARD.md,
+# the Beams2D v2 evaluation spec and the built-in metric definitions, with GitHub's API comparison of the
+# EngiBench commit the specs record (0a028c0) and the v0.3.0 tag (the definitions and the comparison are
+# withheld: they name a paper's authors and commit authors). The README there differs from 7a98ba5 in one
+# paragraph, on the integrity metrics (GitHub's API). The leaderboard dataset still answered 401.
 
 id: ideallab-engibench
 name: EngiBench
@@ -57,9 +63,10 @@ description: >
   with NSGA-II, ten seeds each, with 50 test conditions sampled per run; the authors present them as
   a proof of concept, not a comprehensive benchmark. No aggregate is defined. EngiOpt has since
   added a leaderboard that re-scores each checkpoint before ranking it within one problem and
-  evaluation spec, but only the lab can submit, and the board could not be read. Problems are
-  versioned on their own: Photonics2D v1 (2026) fixes a v0 bug by which re-simulated designs did not
-  reproduce their stored objectives.
+  evaluation spec, but only the lab can submit, and the board could not be read. Its v2 specs (September
+  2026) score eighteen metrics, and their DPP is on a scale not comparable with v1's. Problems are versioned
+  on their own: Photonics2D v1 (2026) fixes a v0 bug by which re-simulated designs did not reproduce their
+  stored objectives.
 self_description:
   source: src-arxiv-2508-00831
   quote: we introduce EngiBench, the first open-source library and datasets spanning diverse domains
@@ -160,8 +167,9 @@ capability_considered_and_rejected:
   - term: creativity-novelty
     reason: >
       DPP rewards spread-out designs but measures variety with no usefulness criterion, which the term's
-      exclusion rules out. EngiOpt's board measures novelty and a copy rate, keeps them unranked and leaves
-      memorising rows out of the ranking, which is close to penalising reproduction (review_checks).
+      exclusion rules out. EngiOpt's board reports how far designs sit from the training split
+      (train_distance), unranked, and no longer flags a memorising row, so nothing penalises reproduction
+      (review_checks).
     source: src-arxiv-2508-00831-v2
     quote: Determinantal point processes (DPP, [37]) quantify diversity by favoring well-spread-out
       samples.
@@ -253,12 +261,12 @@ lifecycle_basis:
     downstream optimization protocol.
 activity: no-submission-channel
 activity_note: EngiOpt's leaderboard (the Hugging Face dataset IDEALLab/engiopt-leaderboard) accepts
-  rows only from accounts with write access to it, and its record answered HTTP 401 on 2026-11-18; a
-  route for outside submissions is an open issue. Others report results in their own papers
-  (review_checks).
+  rows only from accounts with write access to it, and its record answered HTTP 401 on 2026-11-18
+  and 2026-12-10; a route for outside submissions is an open issue. Others report results in their
+  own papers (review_checks).
 activity_basis:
   reason: The one route that collects results is closed to anyone outside the lab.
-  source: src-github-engiopt-leaderboard-md-7a98ba5
+  source: src-github-engiopt-leaderboard-md-9cc4bfa
   quote: None of that is built here, because nothing outside `IDEALLab` can submit yet
 
 # --- Admissibility (04 S5; 00 S6 A5) ---------------------------------------------------------
@@ -335,10 +343,11 @@ data:
   contamination_risk: medium
   contamination_risk_note: >
     The scored conditions come from public test splits that ship their optimised designs, so a model tuned
-    on them, or a lookup table, reaches the reference. The maintainers measure this on their board (novelty
-    and a copy rate that keeps a memorising row out of the ranking) rather than prevent it, and propose
-    scoring on conditions with no published design. The protocol trains on the training split only, and
-    no source shows a test design inside a prescribed training set, so the route is open rather than evidenced
+    on them, or a lookup table, reaches the reference. The maintainers report this on their board (a
+    design's distance to the training split) rather than prevent it, and since September 2026 no row
+    is flagged or left unranked for it; they propose scoring on conditions with no published design,
+    which the v2 specs do not do. The protocol trains on the training split only, and no source
+    shows a test design inside a prescribed training set, so the route is open rather than evidenced
     in use, as tdc-admet reads its open test labels (review_checks).
   contamination_risk_source: src-github-engiopt-readme-7a98ba5
   contamination_risk_quote: a lookup table keyed on the condition vector returns the dataset-optimal
@@ -347,6 +356,9 @@ data:
     - source: src-github-engiopt-leaderboard-md-7a98ba5
       stance: supports
       quote: so anyone can recompute exactly which 50 test rows are scored
+    - source: src-github-engiopt-leaderboard-md-9cc4bfa
+      stance: supports
+      quote: No row is flagged for memorization; the columns are read, not enforced.
   ceiling_anchor_type: none-known
   ceiling_anchor_type_note: There is no headline metric. COG is measured against the best known
     objective, which a design may beat; MMD reaches zero by copying the dataset; DPP has no upper
@@ -492,11 +504,26 @@ execution:
     quote: every model is scored by one shared evaluator through the `Generator` contract in
       `adapter.py`
   harness: EngiBench's problem classes (check_constraints, simulate, optimize) with EngiOpt's shared
-    evaluator (python -m engiopt.evaluate) and its frozen evaluation specs
+    evaluator (python -m engiopt.evaluate) and its frozen evaluation specs (v1, and v2 since
+    September 2026), which pin an EngiBench commit, a dataset revision and the scored conditions
   harness_source: src-github-engiopt-readme-7a98ba5
   harness_quote: The committed evaluation specs are frozen against the current EngiBench, whose
     `photonics2d` and `thermoelastic2d` read the `v1` datasets; the newest PyPI release (0.2.0)
     still points those two at `v0`.
+  harness_gotcha:
+    source: src-github-engiopt-spec-beams2d-v2-9cc4bfa
+    quote: "`dpp` is now the n-th-root (geometric-mean) form and is not comparable with v1's raw determinant"
+  harness_gotcha_note: >
+    EngiOpt's specs are versioned apart from EngiBench. v2, added on 2026-09-25 beside v1 for
+    beams2d, heatconduction2d, photonics2d and thermoelastic2d, scores eighteen metrics on v1's
+    conditions, seeds and datasets, but its DPP is the n-th root of the kernel determinant where v1
+    published the raw determinant, novelty is renamed train_distance, and beams2d's kernel bandwidth
+    (sigma), 10.0 in v1, is null in v2 (what null selects was not read); the board ranks within one
+    spec version. The eight specs read record EngiBench 0.2.0+0a028c03d02b, a commit of 2026-07-22
+    that v0.3.0 follows by 98 commits, which change the shared core and the heatconduction2d,
+    photonics2d and thermoelastic2d problems; and heatconduction2d's specs pin its v0 dataset, while
+    the problem reads a v1 dataset since v0.3.0. A score computed with v0.2.0 or v0.3.0 installed
+    may therefore differ from the board's; that was not run.
   submission_channel_note: No channel is open to outsiders; EngiOpt's board takes rows only from
     accounts with write access to its Hugging Face repository (see activity).
   code_licence: GPL-3.0
@@ -513,7 +540,8 @@ comparability:
   # Beyond the resolved profile: the problem's simulator and its build, the number of conditions and generated
   # designs scored, what the model was trained on (the test split's designs are public), the seeds reported (the
   # board requires seeds 1-3 to stop cherry-picking) and the hardware (CPU and CUDA sample differently). The
-  # problem version and the evaluation spec are carried by the benchmark version and subset_used.
+  # problem version is carried by subset_used. EngiOpt's evaluation spec version (v1 or v2) is material too, since
+  # DPP changes scale between them, but it is not the benchmark version and has no field (review_checks).
   material_extra:
     - simulator
     - simulator_version
@@ -597,7 +625,8 @@ versions:
       Thermoelastic2D, HeatConduction2D and 3D and PowerElectronics read v1 datasets; a verbose
       variant of simulate() is a breaking change to the problem API. The release tags the main
       branch the entry was first read from (commit 01f46d1, 2026-11-13) with only the version number
-      changed. EngiOpt's evaluation specs were frozen against that branch, not against v0.2.0.
+      changed. EngiOpt's evaluation specs record an earlier commit of that branch (0a028c0,
+      2026-07-22), 98 commits before the tag, not v0.2.0 or v0.3.0 (harness_gotcha_note).
     breaking: true
     supersedes_version: 0.2.0
     frozen: true
@@ -608,6 +637,8 @@ versions:
       - src-engibench-docs-photonics2d
       - src-hf-api-ideallab-photonics-2d-120-120-v1
       - src-github-engiopt-readme-7a98ba5
+      - src-github-engiopt-spec-beams2d-v2-9cc4bfa
+      - src-github-api-engibench-compare-0a028c0-v0-3-0
 
 subsets:
   - id: ideallab-engibench#airfoil
@@ -743,6 +774,10 @@ curation:
     - src-arxiv-2605-19743
     - src-github-api-engibench-release-v0-3-0
     - src-github-api-engibench-compare-01f46d1-v0-3-0
+    - src-github-engiopt-leaderboard-md-9cc4bfa
+    - src-github-engiopt-spec-beams2d-v2-9cc4bfa
+    - src-github-engiopt-metrics-builtin-9cc4bfa
+    - src-github-api-engibench-compare-0a028c0-v0-3-0
   sources_note: >
     The paper's v2 PDF and abstract page and the two 2026 abstract pages have DOIs. The EngiBench README
     and release feed, five documentation pages, the EngiOpt README and LEADERBOARD.md, and three Hugging
@@ -754,7 +789,12 @@ curation:
     release and of the comparison between 01f46d1 and the tag were read unauthenticated (both withheld:
     they name contributors and commit authors); the commit histories of EngiBench and EngiOpt were read
     from GitHub's API for dates; PyPI's project page answered with a JavaScript challenge and was not
-    read further.
+    read further. The same day EngiOpt was re-read at commit 9cc4bfa: LEADERBOARD.md and the Beams2D
+    v2 spec (both pending), the built-in metric definitions (withheld: a docstring names a paper's
+    authors), and GitHub's API comparison of EngiBench commit 0a028c0 with the v0.3.0 tag (withheld:
+    it names commit authors). The beams2d v1 spec and the other three v2 specs were read and not
+    cited (their hashes are in the Beams2D v2 Source's notes), and the leaderboard dataset again
+    answered 401.
   confidence: medium
   review_checks:
     - check: >
@@ -771,8 +811,10 @@ curation:
     - check: >
         Versions. The library's releases are versions (0.0.1 and 0.1.0 revisions, 0.2.0 and 0.3.0
         track-sets that add Thermoelastic3D, then Beams3D and MTO2D). The main branch first read
-        (01f46d1) was recorded as an unfrozen version because EngiOpt's specs are frozen against it;
-        v0.3.0 has since released it unchanged but for the version number. Problems are also
+        (01f46d1) was recorded as an unfrozen version because EngiOpt's README says its specs are frozen
+        against the current EngiBench; v0.3.0 has since released it unchanged but for the version number,
+        and the specs, read on 2026-12-10, in fact record an earlier commit, 0a028c0 of 2026-07-22
+        (harness_gotcha_note). Problems are also
         versioned on their own (Beams2D v1, Photonics2D v1, several v1 and v2 datasets), recorded in
         the subsets' notes and the errata. A reviewer may prefer per-problem versions, since a score
         is defined by problem version, dataset version and spec version, not by library release.
@@ -787,28 +829,44 @@ curation:
       source: src-engibench-docs-photonics2d
       quote: so an optimized design did not reproduce its reported objective when re-simulated
     - check: >
-        EngiOpt, counted as this entry's harness and board, has had 20 commits since the commit read
-        (7a98ba5, 2026-09-09), the last on 2026-11-24, touching its evaluation specs, evaluator and
-        board code (GitHub's API, for dates and file names). They were not re-read, so harness, the
-        specs and the board's rules stand as of September; whether the specs match v0.3.0 was not
-        checked. PyPI's project page answered with a JavaScript challenge on 2026-12-10, so whether
-        v0.3.0 is on PyPI was not read.
+        EngiOpt, counted as this entry's harness and board, was re-read at commit 9cc4bfa (2026-11-24).
+        Its specs record EngiBench commit 0a028c0, which v0.3.0 follows by 98 commits that change the
+        heatconduction2d, photonics2d and thermoelastic2d code and the stored reference output of
+        thermoelastic2d's simulate test (harness_gotcha_note). Not read or run: whether the evaluator
+        loads a spec's pinned dataset or the problem's default one, and whether board scores reproduce
+        under v0.3.0. EngiOpt's evaluator and adapter code, and CONTRIBUTING_A_MODEL.md, which also
+        changed, were not re-read. PyPI's project page answered with a JavaScript challenge on
+        2026-12-10, so whether v0.3.0 is on PyPI was not read.
       field: execution.harness
+      source: src-github-api-engibench-compare-0a028c0-v0-3-0
+      quote: '"status":"ahead","ahead_by":98,"behind_by":0,"total_commits":98'
+    - check: >
+        EngiOpt's spec version is material: rows scored under v1 and v2 differ in DPP's form (the
+        raw determinant against its n-th root) and, for beams2d, in the kernel bandwidth, though
+        both specs score the same conditions, seeds and datasets, and the board ranks within one
+        spec version. No field of a result holds the spec version, and the benchmark version is
+        EngiBench's release, so a reviewer may want it in subset_used (problem and spec) or a
+        comparability note on each result.
+      field: comparability
+      source: src-github-engiopt-metrics-builtin-9cc4bfa
+      quote: Rows from spec v1 carry the raw form and are not comparable with this column.
     - check: >
         EngiOpt is counted as the harness and baselines of this entry, and its leaderboard as this benchmark's
         board: same organisation, and its specs and rows are per EngiBench problem. Its board has its
-        own spec versions, metrics (iog, fog, viol beside mmd and dpp) and ranking flags, so under 04
+        own spec versions, metrics (eighteen in v2, among them iog, cog, fog and viol beside mmd and
+        dpp) and ranking flags, so under 04
         S4 it could be a separate benchmark linked by lineage. EngiAI (arXiv 2605.19743) is filed as a
         use; it is a framework with its own tiers and scores built on two problems and could be its own
         entry.
       field: lineage
     - check: >
-        The EngiOpt leaderboard (Hugging Face IDEALLab/engiopt-leaderboard) answered HTTP 401, so no row,
-        date or entrant was read, and only accounts with write access can submit. activity no-submission-channel
-        and submission_process maintainer-run rest on that; leaderboard-live-no-round, or literature-only
-        if the board is not yet live, are the other readings.
+        The EngiOpt leaderboard (Hugging Face IDEALLab/engiopt-leaderboard) answered HTTP 401 on
+        2026-11-18 and 2026-12-10, so no row, date or entrant was read, and only accounts with write
+        access can submit. activity no-submission-channel and submission_process maintainer-run rest
+        on that; leaderboard-live-no-round, or literature-only if the board is not yet live, are the
+        other readings.
       field: activity
-      source: src-github-engiopt-leaderboard-md-7a98ba5
+      source: src-github-engiopt-leaderboard-md-9cc4bfa
       quote: The last step needs write access to the board repository.
     - check: >
         maintainer-competes-on-own-benchmark is set because only the maintainer's organisation can put
@@ -832,12 +890,14 @@ curation:
       quote: '"tags":["license:mit"'
     - check: >
         contamination_risk medium: the scored test conditions come with their optimised designs in public
-        splits, and the maintainers write that a lookup table posts a perfect MMD; the board's copy rate
-        keeps such a row out of the ranking, and a spec scoring conditions with no published design is
-        proposed, not built. high is the other reading if releasing the reference designs beside the scored
-        conditions counts as a protocol that evaluates on the data it releases.
+        splits, and the maintainers write that a lookup table posts a perfect MMD. Since September
+        2026 the board no longer keeps such a row out of the ranking: its copy-rate flag is gone,
+        and train_distance is reported, not enforced. A spec scoring conditions with no published
+        design is still proposed, not built; the v2 specs keep v1's condition digests. high is the
+        other reading if releasing the reference designs beside the scored conditions counts as a
+        protocol that evaluates on the data it releases, and dropping the flag makes it more likely.
       field: data.contamination_risk
-      source: src-github-engiopt-leaderboard-md-7a98ba5
+      source: src-github-engiopt-leaderboard-md-9cc4bfa
       quote: A v2 spec would draw conditions from the condition space rather than from dataset rows
     - check: >
         release_venue rests on the README's citation (NeurIPS 2025 proceedings, an OpenReview forum).
@@ -854,9 +914,12 @@ curation:
       field: designed_for_subjects
     - check: >
         Metrics drift. The paper defines COG, MMD, DPP, RVC and RF; EngiOpt's board and the 2026 flow-matching
-        paper use a final optimality gap (fog) and an initial one (iog) and call constraint violation
-        viol, which were not read in their definitions. A score labelled COG and one labelled fog are
-        not the same measure. The paper also warns its own baseline results should not be overinterpreted.
+        paper also use iog and fog. EngiOpt's definitions (read at 9cc4bfa) make iog the optimality
+        gap of a design as generated, fog the gap once re-optimisation from it ends, and cog the
+        area under the gap curve between; viol is the fraction of designs breaking a constraint,
+        with the spec's volume budget where one is set; whether the paper's RVC counts that budget
+        was not checked. A score labelled COG and one labelled fog are not the same measure. The
+        paper also warns its own baseline results should not be overinterpreted.
       field: evaluation_method
       source: src-arxiv-2508-00831-v2
       quote: These results are surprising and should not be overinterpreted
@@ -900,3 +963,7 @@ curation:
         change
     - source: src-github-api-engibench-compare-01f46d1-v0-3-0
       what: the commit's author and committer names and e-mail addresses
+    - source: src-github-engiopt-metrics-builtin-9cc4bfa
+      what: the names of a metric paper's authors, cited in a docstring
+    - source: src-github-api-engibench-compare-0a028c0-v0-3-0
+      what: the commits' author and committer names and e-mail addresses
