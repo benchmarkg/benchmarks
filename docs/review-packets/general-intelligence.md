@@ -2,7 +2,7 @@
 
 # Review packet: General intelligence
 
-`general-intelligence` · 15 published entries · 9 subdomains · data as of 2026-12-08 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`general-intelligence` · 15 published entries · 9 subdomains · data as of 2026-12-10 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
@@ -58,7 +58,7 @@ Not in this packet (5): `agieval`, `epoch-capabilities-index`, `lmarena`, `mmlu`
 | 2.7 | [Humanity's Last Exam](#27-humanitys-last-exam-hle) | `multi-subject-knowledge-exams` | 46 | 12 |
 | 2.8 | [SuperGPQA](#28-supergpqa-supergpqa) | `multi-subject-knowledge-exams` | 49 | 11 |
 | 2.9 | [HELM Capabilities](#29-helm-capabilities-helm-capabilities) | `agi-composite-suites` | 65 | 9 |
-| 2.10 | [LiveBench](#210-livebench-livebench) | `agi-composite-suites` | 72 | 11 |
+| 2.10 | [LiveBench](#210-livebench-livebench) | `agi-composite-suites` | 72 | 12 |
 
 ### 2.1 ARC-AGI-1 (arc-agi-1)
 
@@ -2092,11 +2092,11 @@ Considered and rejected:
 
 ### 2.10 LiveBench (livebench)
 
-`data/benchmarks/general-intelligence/livebench.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-10 · last verified 2026-11-10
+`data/benchmarks/general-intelligence/livebench.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-10 · last verified 2026-12-10
 
 *Regularly refreshed LLM questions in seven categories, scored against ground truth with no LLM judge.*
 
-A benchmark for language models built against test-set contamination and the biases of LLM judges. Every question has an objective answer that is scored automatically: exact answers, computer-algebra equivalence for generated mathematics, test execution for code, a checker for verifiable instructions, and partial credit for a few ordering and grouping tasks. Questions are drawn from recent sources (math competitions, arXiv abstracts, Guardian articles, Kaggle and Socrata datasets, film synopses) or are harder, regenerated versions of earlier tasks (Big-Bench Hard's Web of Lies, AMPS, IFEval). Each task score is the mean of its questions, each category the mean of its tasks, and the LiveBench score the mean of the categories. The first release (June 2024) had 960 questions in 17 tasks across six categories; from July 2024 the set was held at 1,000 questions, and each later release replaced about a sixth of them, retired or added tasks, and in May 2025 added an Agentic Coding category run in a SWE-agent loop. The last release, 2026-06-25, has 23 tasks in seven categories. The newest questions are kept private for a while after each release; older ones are on Hugging Face. The maintainers, sponsored by Abacus.AI, run the models themselves and publish per-task scores for each release. From October 2026 livebench.ai leads with LiveBench 2.0, a separate agentic benchmark, and keeps these releases as LiveBench v1.
+A benchmark for language models built against test-set contamination and the biases of LLM judges. Every question has an objective answer that is scored automatically: exact answers, computer-algebra equivalence for generated mathematics, test execution for code, a checker for verifiable instructions, and partial credit for a few ordering and grouping tasks. Questions are drawn from recent sources (math competitions, arXiv abstracts, Guardian articles, Kaggle and Socrata datasets, film synopses) or are harder, regenerated versions of earlier tasks (Big-Bench Hard's Web of Lies, AMPS, IFEval). Each task score is the mean of its questions, each category the mean of its tasks, and the LiveBench score the mean of the categories. The first release (June 2024) had 960 questions in 17 tasks across six categories; from July 2024 the set was held at 1,000 questions, and each later release replaced about a sixth of them, retired or added tasks, and in May 2025 added an Agentic Coding category run in a SWE-agent loop. The last release, 2026-06-25, has 23 tasks in seven categories. The newest questions are kept private for a while after each release; older ones are on Hugging Face. The maintainers, sponsored by Abacus.AI, run the models themselves and publish per-task scores for each release. From October 2026 livebench.ai leads with LiveBench 2.0, a separate agentic benchmark, and keeps these releases as LiveBench v1; on 1 December 2026 the code repository froze v1 in v1/ and at the tag v1-final, and its main branch became 2.0's harness.
 
 | Classification | |
 | --- | --- |
@@ -2106,7 +2106,7 @@ A benchmark for language models built against test-set contamination and the bia
 | Evaluation methods | exact-match, symbolic-equivalence, execution-tests, constraint-check, composite |
 | Designed for | instruction-tuned-model |
 | Evaluation target · execution mode · ground truth | learned-system · automated · held-out-labels |
-| Lifecycle · activity | active · accepting-submissions |
+| Lifecycle · activity | superseded · closed |
 | Data access · refresh · contamination risk | private-test-server · versioned-releases · medium |
 | Reproducibility tier · harness | not-independently-reproducible · official-harness |
 | Maintainer type · submission process | community-collective · maintainer-run |
@@ -2126,15 +2126,16 @@ A benchmark for language models built against test-set contamination and the bia
 | S5 | `src-livebench-ai-main-js` | documentation · LiveBench | [livebench.ai/static/js/main.099aad9b.js](https://livebench.ai/static/js/main.099aad9b.js) | [capture 2026-11-30](https://web.archive.org/web/20261130053228/https://livebench.ai/static/js/main.099aad9b.js) |
 | S6 | `src-livebench-ai-v1-table-2026-06-25` | leaderboard-page · LiveBench | [livebench.ai/v1/table\_2026\_06\_25.csv](https://livebench.ai/v1/table_2026_06_25.csv) | [capture 2026-11-14](https://web.archive.org/web/20261114115017/https://livebench.ai/v1/table_2026_06_25.csv) |
 | S7 | `src-arxiv-2505-09388-v1` | preprint · arXiv | [arxiv.org/pdf/2505.09388v1](https://arxiv.org/pdf/2505.09388v1) | none (not-required) |
-| S8 | `src-github-livebench-readme` | repository · GitHub | [raw.githubusercontent.com/LiveBench/LiveBench/1d1006a0d10ece52c2e706f...](https://raw.githubusercontent.com/LiveBench/LiveBench/1d1006a0d10ece52c2e706f8a208a659b5bbb96f/README.md) | [capture 2026-11-16](https://web.archive.org/web/20261116172441/https://raw.githubusercontent.com/LiveBench/LiveBench/1d1006a0d10ece52c2e706f8a208a659b5bbb96f/README.md) |
-| S9 | `src-github-livebench-site-app` | repository · GitHub | [raw.githubusercontent.com/LiveBench/livebench.github.io/19e766a5de4de...](https://raw.githubusercontent.com/LiveBench/livebench.github.io/19e766a5de4de07d672ed5bf9f0a69ceed1d39bf/src/App.js) | none (withheld) |
-| S10 | `src-livebench-ai-v1-categories-2026-06-25` | leaderboard-page · LiveBench | [livebench.ai/v1/categories\_2026\_06\_25.json](https://livebench.ai/v1/categories_2026_06_25.json) | [capture 2026-11-16](https://web.archive.org/web/20261116175423/https://livebench.ai/v1/categories_2026_06_25.json) |
-| S11 | `src-hf-api-livebench-math` | dataset-card · Hugging Face | [huggingface.co/api/datasets/livebench/math](https://huggingface.co/api/datasets/livebench/math) | [capture 2026-11-16](https://web.archive.org/web/20261116174618/https://huggingface.co/api/datasets/livebench/math) |
-| S12 | `src-github-livebench-site-averaging` | repository · GitHub | [raw.githubusercontent.com/LiveBench/livebench.github.io/19e766a5de4de...](https://raw.githubusercontent.com/LiveBench/livebench.github.io/19e766a5de4de07d672ed5bf9f0a69ceed1d39bf/src/Table/Averaging.js) | [capture 2026-11-16](https://web.archive.org/web/20261116172510/https://raw.githubusercontent.com/LiveBench/livebench.github.io/19e766a5de4de07d672ed5bf9f0a69ceed1d39bf/src/Table/Averaging.js) |
-| S13 | `src-livebench-ai-v1-categories-2024-06-24` | leaderboard-page · LiveBench | [livebench.ai/v1/categories\_2024\_06\_24.json](https://livebench.ai/v1/categories_2024_06_24.json) | [capture 2026-11-16](https://web.archive.org/web/20261116175311/https://livebench.ai/v1/categories_2024_06_24.json) |
-| S14 | `src-epoch-benchmark-data` | dataset-export · Epoch AI | [epoch.ai/data/benchmark\_data.zip](https://epoch.ai/data/benchmark_data.zip) | [capture 2026-09-17](https://web.archive.org/web/20260917172847/https://epoch.ai/data/benchmark_data.zip) |
-| S15 | `src-github-livebench-license` | repository · GitHub | [raw.githubusercontent.com/LiveBench/LiveBench/1d1006a0d10ece52c2e706f...](https://raw.githubusercontent.com/LiveBench/LiveBench/1d1006a0d10ece52c2e706f8a208a659b5bbb96f/LICENSE) | [capture 2026-11-16](https://web.archive.org/web/20261116172236/https://raw.githubusercontent.com/LiveBench/LiveBench/1d1006a0d10ece52c2e706f8a208a659b5bbb96f/LICENSE) |
-| S16 | `src-livebench-ai` | documentation | [livebench.ai/#/](https://livebench.ai/#/) | [capture 2026-09-23](https://web.archive.org/web/20260923093234/https://livebench.ai/) |
+| S8 | `src-github-livebench-readme-8f14b5f` | repository · GitHub | [raw.githubusercontent.com/LiveBench/LiveBench/8f14b5f504170703b78a468...](https://raw.githubusercontent.com/LiveBench/LiveBench/8f14b5f504170703b78a468f95c0e27feaa39c1c/README.md) | none (withheld) |
+| S9 | `src-github-livebench-readme` | repository · GitHub | [raw.githubusercontent.com/LiveBench/LiveBench/1d1006a0d10ece52c2e706f...](https://raw.githubusercontent.com/LiveBench/LiveBench/1d1006a0d10ece52c2e706f8a208a659b5bbb96f/README.md) | [capture 2026-11-16](https://web.archive.org/web/20261116172441/https://raw.githubusercontent.com/LiveBench/LiveBench/1d1006a0d10ece52c2e706f8a208a659b5bbb96f/README.md) |
+| S10 | `src-github-livebench-site-app` | repository · GitHub | [raw.githubusercontent.com/LiveBench/livebench.github.io/19e766a5de4de...](https://raw.githubusercontent.com/LiveBench/livebench.github.io/19e766a5de4de07d672ed5bf9f0a69ceed1d39bf/src/App.js) | none (withheld) |
+| S11 | `src-livebench-ai-v1-categories-2026-06-25` | leaderboard-page · LiveBench | [livebench.ai/v1/categories\_2026\_06\_25.json](https://livebench.ai/v1/categories_2026_06_25.json) | [capture 2026-11-16](https://web.archive.org/web/20261116175423/https://livebench.ai/v1/categories_2026_06_25.json) |
+| S12 | `src-hf-api-livebench-math` | dataset-card · Hugging Face | [huggingface.co/api/datasets/livebench/math](https://huggingface.co/api/datasets/livebench/math) | [capture 2026-11-16](https://web.archive.org/web/20261116174618/https://huggingface.co/api/datasets/livebench/math) |
+| S13 | `src-github-livebench-site-averaging` | repository · GitHub | [raw.githubusercontent.com/LiveBench/livebench.github.io/19e766a5de4de...](https://raw.githubusercontent.com/LiveBench/livebench.github.io/19e766a5de4de07d672ed5bf9f0a69ceed1d39bf/src/Table/Averaging.js) | [capture 2026-11-16](https://web.archive.org/web/20261116172510/https://raw.githubusercontent.com/LiveBench/livebench.github.io/19e766a5de4de07d672ed5bf9f0a69ceed1d39bf/src/Table/Averaging.js) |
+| S14 | `src-livebench-ai-v1-categories-2024-06-24` | leaderboard-page · LiveBench | [livebench.ai/v1/categories\_2024\_06\_24.json](https://livebench.ai/v1/categories_2024_06_24.json) | [capture 2026-11-16](https://web.archive.org/web/20261116175311/https://livebench.ai/v1/categories_2024_06_24.json) |
+| S15 | `src-epoch-benchmark-data` | dataset-export · Epoch AI | [epoch.ai/data/benchmark\_data.zip](https://epoch.ai/data/benchmark_data.zip) | [capture 2026-09-17](https://web.archive.org/web/20260917172847/https://epoch.ai/data/benchmark_data.zip) |
+| S16 | `src-github-livebench-license` | repository · GitHub | [raw.githubusercontent.com/LiveBench/LiveBench/1d1006a0d10ece52c2e706f...](https://raw.githubusercontent.com/LiveBench/LiveBench/1d1006a0d10ece52c2e706f8a208a659b5bbb96f/LICENSE) | [capture 2026-11-16](https://web.archive.org/web/20261116172236/https://raw.githubusercontent.com/LiveBench/LiveBench/1d1006a0d10ece52c2e706f8a208a659b5bbb96f/LICENSE) |
+| S17 | `src-livebench-ai` | documentation | [livebench.ai/#/](https://livebench.ai/#/) | [capture 2026-09-23](https://web.archive.org/web/20260923093234/https://livebench.ai/) |
 
 **Evidence** (72 quoted fields), by checklist area:
 
@@ -2202,26 +2203,26 @@ Considered and rejected:
 
 - `learned_entrant_evidence` = system Claude Fable 5.1 (max effort) · [S6][livebench-s6]
   > claude-fable-5-1-max-effort,99.0,82.609,90.141,99.333,90.555,99.0
-- `reproducible_by_third_party` = false · [S8][livebench-s8]
+- `reproducible_by_third_party` = false · [S9][livebench-s9]
   - why: The code and the older questions are public, but the questions of the newest releases are not; the README tells outside users to run the 2024-11-25 release to cover every category, so the current release's scores cannot be recomputed from public material.
   > The current LiveBench release is 2025-04-25; however, not all questions for this release are public on Huggingface.
 - `task` = exists true; input one question: a zero-shot chain-of-thought prompt carrying the problem (a competition or generated math item, a coding problem or partial solution, a logic or spatial puzzle, a word puzzle or text to repair, a news article with instructions, or one or two data tables) and the format for the final answer, for Agentic Coding, a repository issue to resolve inside an agent loop; output Free text ending in the answer in the requested format (bold text or solution tags), code, or for Agentic Coding a patch to the repository.; scoring Each question scores 0-1. A task is the mean of its questions, a category the mean of its tasks, and the LiveBench score the unweighted mean of the categories.; metric_range 0, 100 · [S1][livebench-s1]
   > we compute the score on each of the six categories as the average of all their tasks, and we compute the final LiveBench score as the average of all six categories.
 - `scale.at_publication` = tasks 18; categories 6 · [S1][livebench-s1]
   > LiveBench currently consists of 18 tasks across 6 categories: math, coding, reasoning, language, instruction following, and data analysis.
-- `scale` = (see the quote) · [S9][livebench-s9]
+- `scale` = (see the quote) · [S10][livebench-s10]
   > LiveBench currently contains a set of 23 diverse tasks across 7 categories
-- `execution.compute_tier` = api-credits-only · [S8][livebench-s8]
+- `execution.compute_tier` = api-credits-only · [S9][livebench-s9]
   - why: The maintained route is inference through an OpenAI-compatible API, with scoring on ordinary CPU; local inference is unmaintained. Agentic Coding also needs Docker images that may take 150 GB of storage.
   > Local model inference is unmaintained.
-- `execution.reproducibility_tier` = not-independently-reproducible · [S8][livebench-s8]
+- `execution.reproducibility_tier` = not-independently-reproducible · [S9][livebench-s9]
   - why: A release's headline includes the questions the maintainers still hold back, so only they can produce it, the tier's own test. The pipeline itself is one script with no human step, and an outside party can run it end to end on any release whose questions are public, such as 2024-11-25.
   > python run\_livebench.py --model gpt-4o --bench-name live\_bench/coding --livebench-release-option 2024-11-25
-- `execution.reproducibility_blockers` = private-test-set · [S8][livebench-s8]
+- `execution.reproducibility_blockers` = private-test-set · [S9][livebench-s9]
   > The current LiveBench release is 2025-04-25; however, not all questions for this release are public on Huggingface.
-- `execution.harness` = LiveBench/LiveBench (run\_livebench.py; gen\_api\_answer.py, gen\_ground\_truth\_judgment.py, show\_livebench\_result.py), with --livebench-release-option naming the release · [S8][livebench-s8]
+- `execution.harness` = LiveBench/LiveBench at the tag v1-final, in v1/ on main since 2026-12-01 (run\_livebench.py; gen\_api\_answer.py, gen\_ground\_truth\_judgment.py, show\_livebench\_result.py), with --livebench-release-option naming the release · [S9][livebench-s9]
   > python run\_livebench.py --model gpt-4o --bench-name live\_bench/coding --livebench-release-option 2024-11-25
-- `aggregation_policy` = official-aggregate · [S12][livebench-s12]
+- `aggregation_policy` = official-aggregate · [S13][livebench-s13]
   - why: The paper defines the LiveBench score as the mean of the category scores, and the site computes it the same way.
   > var avg = averages.length ? averages.reduce((a, b) =\> a + b) / averages.length : 0;
 
@@ -2229,10 +2230,10 @@ Considered and rejected:
 
 - `as_used` = protocol Model developers report a score on a named public release, LiveBench 2024-11-25, in their own release reports, without stating the categories, effort or parsing used. · [S7][livebench-s7]
   > LiveBench 2024-11-25 75.7 71.6 - 82.4 77.1
-- `data.access` = private-test-server · [S9][livebench-s9]
+- `data.access` = private-test-server · [S10][livebench-s10]
   - why: The headline of a release is computed over all its questions, and the newest are held back on purpose; private-test-server's test takes a headline that cannot be computed without a held set.
   > To further reduce contamination, we delay publicly releasing the questions from the most-recent updates.
-- `data.records_access` = fully-open · [S8][livebench-s8]
+- `data.records_access` = fully-open · [S9][livebench-s9]
   - why: Per-task scores for every model and release are published as the tables the site loads, and the maintainers release model answers and scoring records on Hugging Face.
   > Also available are the \[model answers\](https://huggingface.co/datasets/livebench/model\_answer) and the \[model judgments\](https://huggingface.co/datasets/livebench/model\_judgment).
 - `data.refresh` = versioned-releases · [S1][livebench-s1]
@@ -2248,11 +2249,11 @@ Considered and rejected:
   > In each update, we replace 1/6 of the questions on average, so that the benchmark is fully refreshed roughly every 6 months.
 - `data.contamination_evidence` = stance against · [S1][livebench-s1]
   > Each month, we do not release the new questions until one month later, so that the public leaderboard always has 1/6 questions that are private.
-- `data.contamination_evidence` = stance against · [S9][livebench-s9]
+- `data.contamination_evidence` = stance against · [S10][livebench-s10]
   > To further reduce contamination, we delay publicly releasing the questions from the most-recent updates.
 - `data.contamination_evidence` = stance against · [S1][livebench-s1]
   > we do not publicly release any of the code used to generate LiveBench questions
-- `data.contamination_evidence` = stance against · [S8][livebench-s8]
+- `data.contamination_evidence` = stance against · [S9][livebench-s9]
   > Each question has verifiable, objective ground-truth answers, allowing hard questions to be scored accurately and automatically, without the use of an LLM judge.
 - `data.contamination_evidence` = stance supports · [S4][livebench-s4]
   > The previous questions were likely heavily contaminated for newer models.
@@ -2265,43 +2266,43 @@ Considered and rejected:
   > This brought the total number of questions to 1000, and all future updates add and remove the same number, to stay at 1000 total questions.
 - `data.size` = count 960; unit questions in 17 tasks across six categories; subset first release (2024-06-12) · [S4][livebench-s4]
   > Today, we release the initial batch of 960 questions and plan to release sets of questions every month.
-- `data.size` = count 23; unit tasks across seven categories; subset release 2026-06-25 · [S10][livebench-s10]
+- `data.size` = count 23; unit tasks across seven categories; subset release 2026-06-25 · [S11][livebench-s11]
   > "Agentic Coding": \[ "javascript", "typescript", "python" \]
-- `data.size` = count 368; unit public math questions across releases, with release and removal dates; subset livebench/math on Hugging Face (2025-04-07) · [S11][livebench-s11]
+- `data.size` = count 368; unit public math questions across releases, with release and removal dates; subset livebench/math on Hugging Face (2025-04-07) · [S12][livebench-s12]
   > "num\_examples":368
 - `execution.code_licence` = Apache-2.0 · [S1][livebench-s1]
   > The license of our repository is the Apache License 2.0.
-- `subsets` = id livebench#reasoning; label Reasoning; scored_separately true; capability_override deductive-reasoning, spatial-reasoning · [S10][livebench-s10]
+- `subsets` = id livebench#reasoning; label Reasoning; scored_separately true; capability_override deductive-reasoning, spatial-reasoning · [S11][livebench-s11]
   > "Reasoning": \[ "theory\_of\_mind", "zebra\_puzzle", "spatial", "logic\_with\_navigation" \]
-- `subsets` = id livebench#reasoning; label Reasoning; scored_separately true; capability_override deductive-reasoning, spatial-reasoning · [S13][livebench-s13]
+- `subsets` = id livebench#reasoning; label Reasoning; scored_separately true; capability_override deductive-reasoning, spatial-reasoning · [S14][livebench-s14]
   > "Reasoning": \[ "web\_of\_lies\_v2", "zebra\_puzzle" \]
-- `subsets` = id livebench#coding; label Coding; scored_separately true · [S10][livebench-s10]
+- `subsets` = id livebench#coding; label Coding; scored_separately true · [S11][livebench-s11]
   > "Coding": \[ "code\_generation", "code\_completion" \]
 - `subsets` = id livebench#coding; label Coding; scored_separately true · [S1][livebench-s1]
   > We report pass@1, a metric which describes the proportion of questions that a given model solved completely
-- `subsets` = id livebench#agentic-coding; label Agentic Coding; scored_separately true; capability_override tool-use · [S10][livebench-s10]
+- `subsets` = id livebench#agentic-coding; label Agentic Coding; scored_separately true; capability_override tool-use · [S11][livebench-s11]
   > "Agentic Coding": \[ "javascript", "typescript", "python" \]
 - `subsets` = id livebench#agentic-coding; label Agentic Coding; scored_separately true; capability_override tool-use · [S4][livebench-s4]
   > This update introduces a new agentic coding category, where models must operate in a multi-turn, realistic development environment to resolve issues from real Github repositories.
 - `subsets` = id livebench#agentic-coding; label Agentic Coding; scored_separately true; capability_override tool-use · [S4][livebench-s4]
   > evaluation uses the \[Multi-SWE-Bench\](https://multi-swe-bench.github.io/#/) harness
-- `subsets` = id livebench#mathematics; label Mathematics; scored_separately true; capability_override quantitative-reasoning, deductive-reasoning · [S10][livebench-s10]
+- `subsets` = id livebench#mathematics; label Mathematics; scored_separately true; capability_override quantitative-reasoning, deductive-reasoning · [S11][livebench-s11]
   > "Mathematics": \[ "AMPS\_Hard", "integrals\_with\_game", "math\_comp", "olympiad" \]
 - `subsets` = id livebench#mathematics; label Mathematics; scored_separately true; capability_override quantitative-reasoning, deductive-reasoning · [S1][livebench-s1]
   > In Competitions, we include questions from AMC12 2023, SMC 2023, and AIME 2024 modifying the prose and the answer order
 - `subsets` = id livebench#mathematics; label Mathematics; scored_separately true; capability_override quantitative-reasoning, deductive-reasoning · [S1][livebench-s1]
   > where we check for semantic as well as numerical equivalence of mathematical expressions
-- `subsets` = id livebench#data-analysis; label Data Analysis; scored_separately true; capability_override context-integration · [S10][livebench-s10]
+- `subsets` = id livebench#data-analysis; label Data Analysis; scored_separately true; capability_override context-integration · [S11][livebench-s11]
   > "Data Analysis": \[ "consecutive\_events", "tablejoin", "tablereformat" \]
 - `subsets` = id livebench#data-analysis; label Data Analysis; scored_separately true; capability_override context-integration · [S1][livebench-s1]
   > Each question makes use of a recent dataset from Kaggle or Socrata.
-- `subsets` = id livebench#language; label Language; scored_separately true; capability_override context-integration · [S10][livebench-s10]
+- `subsets` = id livebench#language; label Language; scored_separately true; capability_override context-integration · [S11][livebench-s11]
   > "Language": \[ "connections", "plot\_unscrambling", "typos" \]
 - `subsets` = id livebench#language; label Language; scored_separately true; capability_override context-integration · [S1][livebench-s1]
   > The score for this task is the fraction of groups that the model outputs correctly.
 - `subsets` = id livebench#language; label Language; scored_separately true; capability_override context-integration · [S1][livebench-s1]
   > We create the questions for this task from recent ArXiv abstracts, which we ensure originally have no typos, by programmatically injecting common human typos into the text.
-- `subsets` = id livebench#instruction-following; label Instruction Following (IF); scored_separately true; capability_override instruction-following · [S10][livebench-s10]
+- `subsets` = id livebench#instruction-following; label Instruction Following (IF); scored_separately true; capability_override instruction-following · [S11][livebench-s11]
   > "IF": \[ "paraphrase", "simplify", "story\_generation", "summarize" \]
 - `subsets` = id livebench#instruction-following; label Instruction Following (IF); scored_separately true; capability_override instruction-following · [S1][livebench-s1]
   > We score tasks purely by their adherence to the instructions.
@@ -2322,35 +2323,37 @@ Considered and rejected:
 
 #### livebench · Lifecycle and activity
 
-- `lifecycle` = active · [S6][livebench-s6]
-  - why: The maintainers are still producing results on the last v1 release. The 2026-06-25 table livebench.ai loads has 71 rows against 28 in the site repository's copy of 2026-07-06, the added rows including models absent in July, and outside model reports use earlier releases (as\_used). Since October 2026 the site leads with LiveBench 2.0, so superseded is the near reading (review\_checks).
-  > claude-fable-5-1-max-effort,99.0,82.609,90.141,99.333,90.555,99.0
-- `activity` = accepting-submissions · [S8][livebench-s8]
-  - why: The README, at the October 2026 head of the code repository, still invites developers to ask for an evaluation by opening an issue, and the maintainers run the model; the leaderboard has no rounds. The current site's v1 pages repeat no such invitation (review\_checks).
-  > \*\*We will evaluate your model!\*\* Open an \[issue\](https://github.com/LiveBench/LiveBench/issues)
+- `lifecycle` = superseded · [S8][livebench-s8]
+  - why: LiveBench 2.0 has replaced v1 on livebench.ai for the same purpose, and on 2026-12-01 the maintainers froze v1 in the code repository. The 2026-06-25 table had gained rows after July 2026 (71 against 28 in the site repository's copy of 2026-07-06), which kept the entry active until the freeze; outside model reports still use earlier releases (as\_used) (review\_checks).
+  > LiveBench v1, the one-shot question benchmark (ICLR 2025), is frozen in \`v1/\` and at the tag \`v1-final\`.
+- `activity` = closed · [S8][livebench-s8]
+  - why: v1 is frozen, and the README's request route (a model request issue or an e-mail) now serves 2.0's board, run on 2.0's private task set. The README at the October 2026 head, now the tag v1-final, invited v1 requests until the freeze (review\_checks).
+  > We run every model on the board ourselves, on the private task set.
 
-**Open review checks** (11):
+**Open review checks** (12):
 
-1. (field `lineage`) LiveBench 2.0 is treated as a separate benchmark with no id. It shares the name, site, sponsor and dated-release scheme, so it could instead be a breaking edition of this entry; 04 S4's edition test (same task definition, new items) is what it fails. If it gets its own entry, add lineage superseded\_by here and supersedes there, and reconsider lifecycle. · [S5][livebench-s5]
+1. (field `lineage`) LiveBench 2.0 is treated as a separate benchmark with no id. It shares the name, site, sponsor and dated-release scheme, so it could instead be a breaking edition of this entry; 04 S4's edition test (same task definition, new items) is what it fails. If it gets its own entry, add lineage superseded\_by here and supersedes there. Since 2026-12-01 the code repository is 2.0's, with v1 frozen in v1/ and at the tag v1-final (the commit read). · [S5][livebench-s5]
    > We give models real work (decks, research reports, bug fixes, apps that run for hours) and grade what they hand back.
-2. (field `lifecycle`) lifecycle is active because the 2026-06-25 table gained rows after July 2026. The site now leads with LiveBench 2.0 and labels these releases v1, which is the superseded reading; which one holds depends on the 2.0 call above. · [S5][livebench-s5]
+2. (field `lifecycle`) lifecycle is superseded, moved from active on 2026-12-10, when the README was found to freeze v1. The term covers a later benchmark or a later edition of the same family, so it holds whichever way the 2.0 call above goes. active rested on the 2026-06-25 table gaining rows after July 2026; it would return only if v1 rows are still being added. · [S5][livebench-s5]
    > The latest release is LiveBench 2.0 (
 3. (field `data.access`) The delayed release looks longer than stated. The paper says new questions are released one month later, but every Hugging Face category set was last modified on 2025-04-07 and the README still names 2024-11-25 as the newest fully public release, so the questions of the seven releases since April 2025 may all be private. data.access private-test-server rests on that; a reviewer may want the Hugging Face rows checked for later livebench\_release\_date values. · [S1][livebench-s1]
    > Each month, we do not release the new questions until one month later, so that the public leaderboard always has 1/6 questions that are private.
-4. (field `aggregation_policy`) The site's averaging code hard-codes the overall score of two rows (grok-3-thinking 72, grok-3 58) instead of averaging their categories; any ingest of overall scores should recompute from the per-task table and treat those two rows with care. · [S12][livebench-s12]
+4. (field `aggregation_policy`) The site's averaging code hard-codes the overall score of two rows (grok-3-thinking 72, grok-3 58) instead of averaging their categories; any ingest of overall scores should recompute from the per-task table and treat those two rows with care. · [S13][livebench-s13]
    > if (row\['model'\] === 'grok-3-thinking') { return 72; } else if (row\['model'\] == 'grok-3') { return 58; }
 5. (field `governance.independence_flags`) funded-by-evaluated-party rests on the site's model metadata attributing the Smaug rows to Abacus.AI and the datasheet naming Abacus.AI as funder. maintainer-competes-on-own-benchmark was left unset because the holder is the LiveBench organisation, not Abacus.AI; maintainer\_type community-collective against industry-lab turns on the same reading. · [S2][livebench-s2]
    > This benchmark was funded by Abacus.AI.
-6. (field `activity`) activity accepting-submissions rests on the README's invitation to request an evaluation. The current site's v1 pages do not repeat it, and a request is not a submitted number, so no-submission-channel is the near reading if the request route is not counted. · [S9][livebench-s9]
+6. (field `activity`) activity is closed, moved from accepting-submissions on 2026-12-10. It rested on the README's invitation to request an evaluation, which now serves 2.0's board, while v1 is frozen. If v1 rows are still being added on request, accepting-submissions returns, and no-submission-channel was the near reading before, as a request is not a submitted number. · [S10][livebench-s10]
    > We will evaluate your model on LiveBench! Open a github issue
-7. (field `data.refresh`) refresh is versioned-releases, but scores change inside a release. The October 2025 agentic re-run rewrote the 2025-05-30 leaderboard (recorded as an erratum), the paper says scoring functions are updated and all models re-scored, and a site commit of 2026-06-19 corrected integrals\_with\_game scores in place (GitHub API, read, not cited). rolling-live may fit better. · [S1][livebench-s1]
+7. (field `data.dataset_licence`) The README licenses the published leaderboard results, the scores on livebench.ai and the release files behind them, v1's included, under CC BY 4.0, apart from the code's Apache-2.0 and the scored 2.0 task sets, which are private. No field records a results licence, so it is here only; it bears on re-publishing the scores. · [S8][livebench-s8]
+   > are licensed under \[CC BY 4.0\](https://creativecommons.org/licenses/by/4.0/)
+8. (field `data.refresh`) refresh is versioned-releases, but scores change inside a release. The October 2025 agentic re-run rewrote the 2025-05-30 leaderboard (recorded as an erratum), the paper says scoring functions are updated and all models re-scored, and a site commit of 2026-06-19 corrected integrals\_with\_game scores in place (GitHub API, read, not cited). rolling-live may fit better. · [S1][livebench-s1]
    > After potentially updating scoring functions for some tasks, we re-score all models with the new scoring functions.
-8. (field `versions`) Releases are editions (new items, same task definition), but some changed the task set (tasks added and retired, a seventh category in May 2025); whether those are editions or track-set versions is a judgement. items is 1,000 only where the changelog says so; no source gives the counts from 2025-04-02 on. · [S4][livebench-s4]
+9. (field `versions`) Releases are editions (new items, same task definition), but some changed the task set (tasks added and retired, a seventh category in May 2025); whether those are editions or track-set versions is a judgement. items is 1,000 only where the changelog says so; no source gives the counts from 2025-04-02 on. · [S4][livebench-s4]
    > This brought the total number of questions to 1000, and all future updates add and remove the same number, to stay at 1000 total questions.
-9. (field `subsets`) Subset domains for Data Analysis (code/data-science-workflows) and Language (language/generation) are loose fits; table reformatting and joining are data wrangling, and Connections is a word puzzle. Tasks are named in the subset notes rather than modelled as 23 child subsets; the Coding subset carries no capability because no term names program synthesis.
-10. (field `external_ids.epoch`) Epoch's export lists LiveBench outside its capabilities index with no data file, but src-livebench-ai's notes say 64 rows of live\_bench\_external.csv cite livebench.ai; the two views of Epoch's export disagree. Epoch's date is the paper's v1 (2024-06-27); released here is the datasheet's 2024-06-12. · [S14][livebench-s14]
+10. (field `subsets`) Subset domains for Data Analysis (code/data-science-workflows) and Language (language/generation) are loose fits; table reformatting and joining are data wrangling, and Connections is a word puzzle. Tasks are named in the subset notes rather than modelled as 23 child subsets; the Coding subset carries no capability because no term names program synthesis.
+11. (field `external_ids.epoch`) Epoch's export lists LiveBench outside its capabilities index with no data file, but src-livebench-ai's notes say 64 rows of live\_bench\_external.csv cite livebench.ai; the two views of Epoch's export disagree. Epoch's date is the paper's v1 (2024-06-27); released here is the datasheet's 2024-06-12. · [S15][livebench-s15]
    > LiveBench,False,,,1.0,0.0,1.0,2024-06-27,
-11. (field `lifecycle`) Saturation was not assessed. On 2026-06-25 the leading rows average about 97 in Mathematics and up to 100 on several tasks (recomputed from the table), while Agentic Coding stays near 55-72; headroom differs sharply by category. · [S6][livebench-s6]
+12. (field `lifecycle`) Saturation was not assessed. On 2026-06-25 the leading rows average about 97 in Mathematics and up to 100 on several tasks (recomputed from the table), while Agentic Coding stays near 55-72; headroom differs sharply by category. · [S6][livebench-s6]
    > smaug-agentic,98.0,80.435,84.507,100.0
 
 **Reviewer checklist** for `livebench`:
@@ -2371,15 +2374,16 @@ Considered and rejected:
 [livebench-s5]: https://livebench.ai/static/js/main.099aad9b.js
 [livebench-s6]: https://livebench.ai/v1/table_2026_06_25.csv
 [livebench-s7]: https://arxiv.org/pdf/2505.09388v1
-[livebench-s8]: https://raw.githubusercontent.com/LiveBench/LiveBench/1d1006a0d10ece52c2e706f8a208a659b5bbb96f/README.md
-[livebench-s9]: https://raw.githubusercontent.com/LiveBench/livebench.github.io/19e766a5de4de07d672ed5bf9f0a69ceed1d39bf/src/App.js
-[livebench-s10]: https://livebench.ai/v1/categories_2026_06_25.json
-[livebench-s11]: https://huggingface.co/api/datasets/livebench/math
-[livebench-s12]: https://raw.githubusercontent.com/LiveBench/livebench.github.io/19e766a5de4de07d672ed5bf9f0a69ceed1d39bf/src/Table/Averaging.js
-[livebench-s13]: https://livebench.ai/v1/categories_2024_06_24.json
-[livebench-s14]: https://epoch.ai/data/benchmark_data.zip
-[livebench-s15]: https://raw.githubusercontent.com/LiveBench/LiveBench/1d1006a0d10ece52c2e706f8a208a659b5bbb96f/LICENSE
-[livebench-s16]: https://livebench.ai/#/
+[livebench-s8]: https://raw.githubusercontent.com/LiveBench/LiveBench/8f14b5f504170703b78a468f95c0e27feaa39c1c/README.md
+[livebench-s9]: https://raw.githubusercontent.com/LiveBench/LiveBench/1d1006a0d10ece52c2e706f8a208a659b5bbb96f/README.md
+[livebench-s10]: https://raw.githubusercontent.com/LiveBench/livebench.github.io/19e766a5de4de07d672ed5bf9f0a69ceed1d39bf/src/App.js
+[livebench-s11]: https://livebench.ai/v1/categories_2026_06_25.json
+[livebench-s12]: https://huggingface.co/api/datasets/livebench/math
+[livebench-s13]: https://raw.githubusercontent.com/LiveBench/livebench.github.io/19e766a5de4de07d672ed5bf9f0a69ceed1d39bf/src/Table/Averaging.js
+[livebench-s14]: https://livebench.ai/v1/categories_2024_06_24.json
+[livebench-s15]: https://epoch.ai/data/benchmark_data.zip
+[livebench-s16]: https://raw.githubusercontent.com/LiveBench/LiveBench/1d1006a0d10ece52c2e706f8a208a659b5bbb96f/LICENSE
+[livebench-s17]: https://livebench.ai/#/
 
 ## 3. The coverage row and the gap question: are these cells empty, or do we not know about the work?
 
