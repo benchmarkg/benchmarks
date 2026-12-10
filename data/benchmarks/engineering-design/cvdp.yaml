@@ -2,7 +2,7 @@
 #
 # P1-S8-T04, engineering-design entry 7. Filled from the CVDP paper, arXiv 2506.14074 read as its v1 PDF (2025-06-17,
 # the only version), and its abstract page; three files of NVlabs/cvdp_benchmark at commit 8e894cf (2026-06-08, the
-# head of main; the repository has no tags): README.md, README_FULL.md and LICENSE; on Hugging Face,
+# head of main; the repository then had no tags): README.md, README_FULL.md and LICENSE; on Hugging Face,
 # nvidia/cvdp-benchmark-dataset's API record, its file listing with each file's last commit, the dataset viewer's
 # size record, and the CHANGELOG, LICENSE, NOTICE and heavy-bundle README at commit 5b807d9 (2026-07-21); Si2's
 # LBC-bench leaderboard repository at commit 0ac27bb (2026-11-07): its README, contributor guide and
@@ -19,6 +19,12 @@
 # what is scored is a circuit or a testbench simulated against hidden harnesses (domain_basis, review_checks).
 # The board's newest row is dated 2026-07-26 (liveness.leaderboard_last_updated); its repository's last commit,
 # 2026-11-07, changed documentation only.
+#
+# Re-read on 2026-12-10, after a sweep of GitHub releases found the repository's first tags, the runner releases
+# v1.2.0 and v1.2.1 (2026-12-02) and v1.2.2 (2026-12-03), which leave the Hugging Face v1.1.0 data unchanged: the
+# CHANGELOG and README_FULL.md at the v1.2.2 commit b78edfa (both withheld from archiving: the CHANGELOG thanks
+# contributors by GitHub account, and README_FULL names the first author of the paper whose pass@k estimator it
+# uses). LBC-bench's repository has had no commit since 0ac27bb.
 
 id: cvdp
 name: CVDP
@@ -45,6 +51,8 @@ description: >
   no open hardware design agent then existed. The public Hugging Face release left out 20 problems and
   withholds the code generation reference solutions; v1.0.1 added nine, and v1.1.0 (2026) moved to newer
   open-source tools and added 100 heavy-context agentic problems built on 40 open-source repositories.
+  The runner's own releases, from v1.2.0 (December 2026), leave the data unchanged but switched pass@k
+  to the unbiased estimator and changed some prompts and agent workspaces.
   Si2's LLM Benchmarking Coalition keeps the LBC-bench leaderboard on CVDP, which takes results by pull
   request.
 self_description:
@@ -520,23 +528,30 @@ execution:
     in the commercial files) run only with a Cadence Xcelium licence, which can be bought; whether
     that is a licence-restriction blocker is left to a specialist (review_checks).
   harness_availability: official-harness
-  harness: cvdp_benchmark at 8e894cf, run_benchmark.py for one run and run_samples.py for n samples
-    and pass@k, with the open-source simulation image (nvidia/cvdp-sim), a Cadence verification
-    image for categories 12 to 14, entrant agent images for the agentic files, --force-copilot and
-    --force-agentic to convert formats, and an LLM subjective scorer for comprehension
-  harness_source: src-github-cvdp-readme-8e894cf
-  harness_quote: Run 5 samples for statistical reliability with Pass@1
+  harness: cvdp_benchmark v1.2.2 (commit b78edfa; first read at 8e894cf), run_benchmark.py for one
+    run and run_samples.py for n samples and pass@k, with the open-source simulation image
+    (nvidia/cvdp-sim), a Cadence verification image for categories 12 to 14, entrant agent images
+    for the agentic files (Claude Code and, since v1.2.0, Codex CLI adapters), an experimental
+    opt-in Harbor backend for a subset of tasks, --force-copilot and --force-agentic to convert
+    formats, and an LLM subjective scorer for comprehension
+  harness_source: src-github-cvdp-readme-full-b78edfa
+  harness_quote: Multi-sample evaluation for pass@k metrics
   harness_gotcha:
-    source: src-github-cvdp-readme-full-8e894cf
-    quote: Pass@k = 1 - (1 - c/n)^k
-  harness_gotcha_note: For k above 1 the harness reports 1 - (1 - c/n)^k, sampling with replacement,
-    not the unbiased estimator; the two agree at k = 1 but not for the pass@5 that papers such as
-    RTL-Interact report. The comprehension scorer calls an LLM through an OpenAI key, and its judge
-    model is a setting; the paper used o4-mini, and nine LBC-bench comprehension rows of April and
-    May 2026 name Gemini 3.1 Pro Preview. The README calls that scoring BLEU/ROUGE plus subjective
-    scoring, the paper BLEU and an LLM judge. The format converters can also expose the reference
-    solution or the harness to an agent (--force-agentic-include-golden,
-    --force-agentic-include-harness).
+    source: src-github-cvdp-readme-full-b78edfa
+    quote: Pass@1 is unchanged by this estimator correction; values for larger `k` can change.
+  harness_gotcha_note: Until v1.2.0 (2026-12-02) the harness computed pass@k for k above 1 by
+    sampling with replacement, 1 - (1 - c/n)^k (README_FULL at 8e894cf); from v1.2.0 it uses the
+    unbiased estimator and recomputes saved metrics from their samples. The two agree at k = 1, but
+    a pass@5 from an earlier runner is not comparable with a later one unless recomputed. v1.2.0
+    also changed the copilot assertion prompts (cid14), the output filenames given when copilot
+    tasks are converted to agentic mode, and the heavy-context workspaces, each of which the
+    maintainers say can change scores; its reports record the runner version and commit, which the
+    maintainers ask to be kept apart from the dataset version. The comprehension scorer calls an LLM
+    through an OpenAI key, and its judge model is a setting; the paper used o4-mini, and nine
+    LBC-bench comprehension rows of April and May 2026 name Gemini 3.1 Pro Preview. The README calls
+    that scoring BLEU/ROUGE plus subjective scoring, the paper BLEU and an LLM judge. The format
+    converters can also expose the reference solution or the harness to an agent
+    (--force-agentic-include-golden, --force-agentic-include-harness).
   code_licence: Apache-2.0
   code_licence_source: src-github-cvdp-license-8e894cf
   code_licence_quote: Apache License Version 2.0, January 2004
@@ -550,7 +565,9 @@ comparability:
   # judge model, version and prompt, which matter for cid09-10 (o4-mini in the paper, Gemini 3.1 Pro Preview on
   # LBC-bench rows). Beyond those: the simulator (the open-source image alone, which LBC-bench reports as
   # resolved_oss, or with Xcelium, resolved_full) and its version (Icarus Verilog v13_0 and cocotb 2.0.1 from
-  # v1.1.0); k, since the harness's pass@k is not the unbiased estimator; sampling (the paper ran Llama at
+  # v1.1.0); k, and for k above 1 whether the runner predates v1.2.0, which replaced a with-replacement pass@k by
+  # the unbiased estimator; the runner release, part of the harness, since v1.2.0 changed prompts and heavy-context
+  # workspaces in ways the maintainers say can change scores (harness_gotcha_note); sampling (the paper ran Llama at
   # T = 0.2 and top-p 0.7 and the other models at API defaults; RTL-Interact at 0.7 and 0.95); and max_steps,
   # the tool-call or turn budget where a model or agent calls tools. Whether the agentic files were run
   # single-turn (--force-copilot) or by an agent is subset_used plus scaffold; the release (1.0.2 or 1.1.0) is
@@ -583,10 +600,10 @@ secondary_axes_basis:
   quote: Average cost per test in USD
 
 liveness:
-  repo_last_commit: 2026-06-08
+  repo_last_commit: 2026-12-03
   leaderboard_last_updated: 2026-07-26
   reproduction_script_present: true
-  last_checked: 2026-11-18
+  last_checked: 2026-12-10
 
 homepage: https://github.com/NVlabs/cvdp_benchmark
 repository: https://github.com/NVlabs/cvdp_benchmark
@@ -946,7 +963,7 @@ tags:
 curation:
   added_by: agent (P1-S8-T04)
   added_on: 2026-11-18
-  last_verified: 2026-11-18
+  last_verified: 2026-12-10
   verification_status: ai-drafted-unverified
   sources:
     - src-arxiv-2506-14074-v1
@@ -967,6 +984,8 @@ curation:
     - src-si2-cvdp-1-1-0
     - src-arxiv-2610-41225-v1
     - src-arxiv-2608-12635
+    - src-github-cvdp-changelog-b78edfa
+    - src-github-cvdp-readme-full-b78edfa
   sources_note: >
     The paper's v1 PDF (a DOI, not archived) read as text, its windows kept clear of the authors' names
     and e-mail addresses and of the reference list, and its abstract page for the date; the README, README_FULL
@@ -978,7 +997,12 @@ curation:
     its byline names a person); RTL-Interact's v1 PDF and GateTruth's abstract page (DOIs). The v1.0,
     v1.0.2 and v1.1.0 JSONL files were downloaded to count rows, categories and reference fields, and
     GitHub's and Hugging Face's commit histories were read for dates; none of that is quoted. Si2's kickoff
-    post, coalition page and LBC-bench launch post were read and not recorded.
+    post, coalition page and LBC-bench launch post were read and not recorded. On 2026-12-10, after a
+    sweep of GitHub releases, the CHANGELOG and README_FULL at commit b78edfa428e055dfd9795bb81e8e53792f603588
+    (tag v1.2.2) were read raw (both withheld: the CHANGELOG thanks contributors by GitHub account, and
+    README_FULL names the first author of the paper whose estimator it uses); the repository's tags and
+    both repositories' commit histories were read from GitHub's API for dates, and the Hugging Face
+    dataset had not changed since 2026-11-18.
   confidence: medium
   review_checks:
     - check: Family. The submissions are Verilog and SystemVerilog, and CVDP borrows SWE-bench's
@@ -1010,6 +1034,23 @@ curation:
       source: src-github-cvdp-readme-8e894cf
       quote: Twenty datapoints were omitted from the initial public release release due to test
         harness issues and licensing restrictions.
+    - check: The runner releases v1.2.0 to v1.2.2 (December 2026), the repository's first tags, are
+        not recorded as versions. They leave the Hugging Face v1.1.0 data, task specifications and
+        graders unchanged, and the maintainers number the runner apart from the dataset; but
+        v1.2.0's prompt, workspace and pass@k changes can move scores, so a result needs the runner
+        release beside the dataset release (harness, harness_gotcha_note). A reviewer may prefer
+        runner releases recorded as versions of their own.
+      field: versions
+      source: src-github-cvdp-changelog-b78edfa
+      quote: The Hugging Face v1.1.0 datasets, task specifications, and reference solutions are
+        unchanged.
+    - check: Runs before v1.2.0 computed pass@k for k above 1 with the with-replacement formula
+        below. LBC-bench's rows name the dataset release (1.0.2 or 1.1.0) but have no field for the
+        runner release, so which runner produced a row is not recorded; no row has been added since
+        v1.2.0 (the newest is dated 2026-07-26, and its repository's last commit is 2026-11-07).
+      field: comparability
+      source: src-github-cvdp-readme-full-8e894cf
+      quote: Pass@k = 1 - (1 - c/n)^k
     - check: v1.1.0's date. Hugging Face added the v1.1.0 files on 2026-05-01 (and LBC-bench's news
         gives May 1), but Si2's post dates the release to 2026-06-08, when the heavy-context bundles
         were added; released takes the first.

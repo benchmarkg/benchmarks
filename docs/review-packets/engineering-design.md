@@ -2,7 +2,7 @@
 
 # Review packet: Engineering and design
 
-`engineering-design` · 13 published entries · 6 subdomains · data as of 2026-11-28 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`engineering-design` · 13 published entries · 6 subdomains · data as of 2026-12-10 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
@@ -50,7 +50,7 @@ Not in this packet (3): `cadprompt`, `controlbench`, `verilogeval`. `python scri
 | 2.2 | [Parametric CAD Bench](#22-parametric-cad-bench-parametric-cad-bench) | `cad-geometry-generation` | 44 | 10 |
 | 2.3 | [AnalogGym](#23-analoggym-analoggym) | `circuit-eda` | 41 | 12 |
 | 2.4 | [CircuitNet](#24-circuitnet-circuitnet) | `circuit-eda` | 19 | 5 |
-| 2.5 | [CVDP](#25-cvdp-cvdp) | `circuit-eda` | 85 | 12 |
+| 2.5 | [CVDP](#25-cvdp-cvdp) | `circuit-eda` | 85 | 14 |
 | 2.6 | [EngDesign](#26-engdesign-engdesign) | `circuit-eda` | 62 | 12 |
 | 2.7 | [CAD Contest at ICCAD](#27-cad-contest-at-iccad-iccad-contest) | `circuit-eda` | 92 | 11 |
 | 2.8 | [ISPD Contest](#28-ispd-contest-ispd-contest) | `circuit-eda` | 48 | 10 |
@@ -818,7 +818,7 @@ A dataset for machine learning in VLSI physical design. Open RISC-V designs were
 
 ### 2.5 CVDP (cvdp)
 
-`data/benchmarks/engineering-design/cvdp.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-18 · last verified 2026-11-18
+`data/benchmarks/engineering-design/cvdp.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-18 · last verified 2026-12-10
 
 **Not fully classified:** no `capability`.
 
@@ -859,12 +859,14 @@ A dataset for machine learning in VLSI physical design. Open RISC-V designs were
 | S10 | `src-hf-datasets-server-cvdp-size` | dataset-card · Hugging Face | datasets-server.huggingface.co/size (not linked: a personal account) | capture 2026-11-24 (not linked: the page is under a personal account) |
 | S11 | `src-hf-cvdp-heavy-readme-5b807d9` | dataset-card · Hugging Face | huggingface.co/datasets/\[personal account\]/cvdp-benchmark-dataset/resolve/5b807d945f6a99aa645f7e43a64a2115e281b4bf/cvdp\_v1.1.0\_agentic\_heavy\_code\_generation\_public/README.md (not linked: a personal account) | capture 2026-11-24 (not linked: the page is under a personal account) |
 | S12 | `src-github-cvdp-license-8e894cf` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/cvdp\_benchmark/8e894cf74414ab1eaea1e2b4e80a02f123df07b6/LICENSE (not linked: a personal account) | capture 2026-11-24 (not linked: the page is under a personal account) |
-| S13 | `src-github-cvdp-readme-full-8e894cf` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/cvdp\_benchmark/8e894cf74414ab1eaea1e2b4e80a02f123df07b6/README\_FULL.md (not linked: a personal account) | capture 2026-11-24 (not linked: the page is under a personal account) |
+| S13 | `src-github-cvdp-readme-full-b78edfa` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/cvdp\_benchmark/b78edfa428e055dfd9795bb81e8e53792f603588/README\_FULL.md (not linked: a personal account) | none (withheld) |
 | S14 | `src-si2-cvdp-1-1-0` | blog-post · Silicon Integration Initiative (Si2) | [si2.org/summary-and-key-improvements-in-cvdp1-1-0/](https://si2.org/summary-and-key-improvements-in-cvdp1-1-0/) | none (withheld) |
 | S15 | `src-hf-cvdp-changelog-5b807d9` | dataset-card · Hugging Face | huggingface.co/datasets/\[personal account\]/cvdp-benchmark-dataset/resolve/5b807d945f6a99aa645f7e43a64a2115e281b4bf/CHANGELOG (not linked: a personal account) | capture 2026-11-24 (not linked: the page is under a personal account) |
-| S16 | `src-arxiv-2608-12635` | preprint · arXiv | [arxiv.org/abs/2608.12635](https://arxiv.org/abs/2608.12635) | none (not-required) |
-| S17 | `src-github-lbc-bench-readme-0ac27bb` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/lbc-bench.github.io/0ac27bbebd2d8cf222cc97f998664f6977cdf20c/README.md (not linked: a personal account) | capture 2026-11-24 (not linked: the page is under a personal account) |
-| S18 | `src-hf-api-cvdp-tree` | dataset-card · Hugging Face | huggingface.co/api/datasets/\[personal account\]/cvdp-benchmark-dataset/tree/main?expand=true (not linked: a personal account) | capture 2026-11-24 (not linked: the page is under a personal account) |
+| S16 | `src-github-cvdp-changelog-b78edfa` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/cvdp\_benchmark/b78edfa428e055dfd9795bb81e8e53792f603588/CHANGELOG.md (not linked: a personal account) | none (withheld) |
+| S17 | `src-github-cvdp-readme-full-8e894cf` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/cvdp\_benchmark/8e894cf74414ab1eaea1e2b4e80a02f123df07b6/README\_FULL.md (not linked: a personal account) | capture 2026-11-24 (not linked: the page is under a personal account) |
+| S18 | `src-arxiv-2608-12635` | preprint · arXiv | [arxiv.org/abs/2608.12635](https://arxiv.org/abs/2608.12635) | none (not-required) |
+| S19 | `src-github-lbc-bench-readme-0ac27bb` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/lbc-bench.github.io/0ac27bbebd2d8cf222cc97f998664f6977cdf20c/README.md (not linked: a personal account) | capture 2026-11-24 (not linked: the page is under a personal account) |
+| S20 | `src-hf-api-cvdp-tree` | dataset-card · Hugging Face | huggingface.co/api/datasets/\[personal account\]/cvdp-benchmark-dataset/tree/main?expand=true (not linked: a personal account) | capture 2026-11-24 (not linked: the page is under a personal account) |
 
 **Evidence** (85 quoted fields), by checklist area:
 
@@ -935,10 +937,10 @@ Considered and rejected:
 - `execution.reproducibility_tier` = automatable-with-simulator · S6
   - why: A run is automatic end to end, but every code generation verdict comes from simulating the submission in a pinned tool image, whose versions changed in v1.1.0.
   > The build includes cocotb 2.0.1, pytest 8.3.2, Icarus Verilog v13\_0, Yosys yosys-0.40, and Verilator v5.038.
-- `execution.harness` = \[withheld: it may name a person; see the entry file\] · S6
-  > Run 5 samples for statistical reliability with Pass@1
+- `execution.harness` = \[withheld: it may name a person; see the entry file\] · S13
+  > Multi-sample evaluation for pass@k metrics
 - `execution.harness_gotcha` · S13
-  > Pass@k = 1 - (1 - c/n)^k
+  > Pass@1 is unchanged by this estimator correction; values for larger \`k\` can change.
 - `aggregation_policy` = official-aggregate · [S2][cvdp-s2]
   - why: The paper reports an overall pass@1 for non-agentic code generation (Table 2), another for agentic code generation (Table 3) and an average rating for comprehension (Table 4), each beside its per-category columns; nothing combines the three. LBC-bench reports each of its three boards as problems passed over problems attempted across the files it includes, with and without the commercial-tool files.
   > Model Overall cid02 cid03 cid04 cid07 cid12 cid13 cid14 cid16 Claude 3.7 Sonnet 33.56%
@@ -1082,7 +1084,7 @@ Considered and rejected:
   - why: The LBC-bench board, run by Si2 and pointed to by the CVDP README, takes results at any time by a pull request against its data file; it has never run in rounds.
   > This guide explains how to add or update benchmark results on the LBC leaderboard by editing \`data/leaderboards.json\` and opening a pull request.
 
-**Open review checks** (12):
+**Open review checks** (14):
 
 1. (field `domain`) Family. The submissions are Verilog and SystemVerilog, and CVDP borrows SWE-bench's repository-and-harness design, but what the harness judges is a circuit or a testbench in simulation, and circuit-eda's definition names verifying. This is the HDL boundary VerilogEval's entry logged, which names CVDP; it is not logged again. · [S2][cvdp-s2]
    > By contrast, semiconductor hardware design has not benefited as significantly from LLMs.
@@ -1091,20 +1093,24 @@ Considered and rejected:
    > Split all datasets into commercial and non-commercial variants
 4. (field `versions`) Versions. Six releases are recorded as revisions from the CHANGELOG. v1.0.1 never had files of its own on Hugging Face, and breaking is false for v1.0.2 (a file split) and v1.0.4 (version pinning) by judgement. No public version holds the paper's 783 problems (763 in v1.0.0, 772 from v1.0.2), so the paper's tables cannot be reproduced exactly on public data. · S6
    > Twenty datapoints were omitted from the initial public release release due to test harness issues and licensing restrictions.
-5. (field `versions`) v1.1.0's date. Hugging Face added the v1.1.0 files on 2026-05-01 (and LBC-bench's news gives May 1), but Si2's post dates the release to 2026-06-08, when the heavy-context bundles were added; released takes the first. · [S14][cvdp-s14]
+5. (field `versions`) The runner releases v1.2.0 to v1.2.2 (December 2026), the repository's first tags, are not recorded as versions. They leave the Hugging Face v1.1.0 data, task specifications and graders unchanged, and the maintainers number the runner apart from the dataset; but v1.2.0's prompt, workspace and pass@k changes can move scores, so a result needs the runner release beside the dataset release (harness, harness\_gotcha\_note). A reviewer may prefer runner releases recorded as versions of their own. · S16
+   > The Hugging Face v1.1.0 datasets, task specifications, and reference solutions are unchanged.
+6. (field `comparability`) Runs before v1.2.0 computed pass@k for k above 1 with the with-replacement formula below. LBC-bench's rows name the dataset release (1.0.2 or 1.1.0) but have no field for the runner release, so which runner produced a row is not recorded; no row has been added since v1.2.0 (the newest is dated 2026-07-26, and its repository's last commit is 2026-11-07). · S17
+   > Pass@k = 1 - (1 - c/n)^k
+7. (field `versions`) v1.1.0's date. Hugging Face added the v1.1.0 files on 2026-05-01 (and LBC-bench's news gives May 1), but Si2's post dates the release to 2026-06-08, when the heavy-context bundles were added; released takes the first. · [S14][cvdp-s14]
    > The latest version called CVDP 1.1.0, released on June 8, 2026, has made the following improvements targeting AI agents
-6. (field `governance.independence_flags`) \[withheld: it may name a person; see the entry file\] · S3
+8. (field `governance.independence_flags`) \[withheld: it may name a person; see the entry file\] · S3
    > \[withheld: it may name a person; see the entry file\]
-7. (field `governance.submission_process`) \[withheld: it may name a person; see the entry file\] · S5
+9. (field `governance.submission_process`) \[withheld: it may name a person; see the entry file\] · S5
    > Si2 verification flag
-8. (field `data.contamination_risk`) contamination\_risk medium. The harnesses and the comprehension answers are public, some datapoints derive from open-source code, and the heavy-context problems are built on public repositories at recorded commits, so the code they ask for may sit in training corpora; nothing measures it. A reviewer may judge high, at least for the heavy-context subset. · S11
+10. (field `data.contamination_risk`) contamination\_risk medium. The harnesses and the comprehension answers are public, some datapoints derive from open-source code, and the heavy-context problems are built on public repositories at recorded commits, so the code they ask for may sit in training corpora; nothing measures it. A reviewer may judge high, at least for the heavy-context subset. · S11
    > See \`manifest.txt\` for original-to-sanitized commit mappings.
-9. (field `data.ceiling_anchor_type`) ceiling measured-ceiling rests on the maintainers' own sanity check; with the reference solutions withheld no one else can rerun it, or audit how strict the harnesses are. · [S16][cvdp-s16]
+11. (field `data.ceiling_anchor_type`) ceiling measured-ceiling rests on the maintainers' own sanity check; with the reference solutions withheld no one else can rerun it, or audit how strict the harnesses are. · [S18][cvdp-s18]
    > \[withheld: it may name a person; see the entry file\]
-10. (field `execution.reproducibility_blockers`, needs a specialist) The testbench, checker and assertion categories need a Cadence Xcelium licence; whether that is a licence-restriction blocker beside automatable-with-simulator needs a specialist, as for EngDesign's MATLAB and Cadence tasks. · [S2][cvdp-s2]
+12. (field `execution.reproducibility_blockers`, needs a specialist) The testbench, checker and assertion categories need a Cadence Xcelium licence; whether that is a licence-restriction blocker beside automatable-with-simulator needs a specialist, as for EngDesign's MATLAB and Cadence tasks. · [S2][cvdp-s2]
    > Some tasks (cid12–14) require commercial tools, currently Cadence Xcelium
-11. (field `capability`) capability is empty, by HumanEval's logged gap; verification work (stimulus, checkers, assertions), a third of the problems, may need a term of its own.
-12. (field `lineage`) LBC-bench calls itself a benchmark and plans problems beyond CVDP; once an extended set is released it may need its own entry as a fork maintained by Si2. Today its boards run CVDP releases. · S17
+13. (field `capability`) capability is empty, by HumanEval's logged gap; verification work (stimulus, checkers, assertions), a third of the problems, may need a term of its own.
+14. (field `lineage`) LBC-bench calls itself a benchmark and plans problems beyond CVDP; once an extended set is released it may need its own entry as a fork maintained by Si2. Today its boards run CVDP releases. · S19
    > LBC-bench provides performance data for generation and comprehension of HDLs on design problems by AI models and agents.
 
 **Reviewer checklist** for `cvdp`:
@@ -1122,7 +1128,7 @@ Considered and rejected:
 [cvdp-s2]: https://arxiv.org/pdf/2506.14074v1
 [cvdp-s4]: https://arxiv.org/pdf/2610.41225v1
 [cvdp-s14]: https://si2.org/summary-and-key-improvements-in-cvdp1-1-0/
-[cvdp-s16]: https://arxiv.org/abs/2608.12635
+[cvdp-s18]: https://arxiv.org/abs/2608.12635
 
 ### 2.6 EngDesign (engdesign)
 
