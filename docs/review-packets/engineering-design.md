@@ -1700,7 +1700,7 @@ Considered and rejected:
 
 ### 2.8 ISPD Contest (ispd-contest)
 
-`data/benchmarks/engineering-design/ispd-contest.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-18 · last verified 2026-11-18
+`data/benchmarks/engineering-design/ispd-contest.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-18 · last verified 2026-12-10
 
 *The physical-design symposium's yearly contest: a new chip-layout problem each year, scored on hidden testcases.*
 
@@ -1741,8 +1741,9 @@ The annual contest of the International Symposium on Physical Design (ISPD), hel
 | S12 | `src-github-ispd26-contest-description` | documentation · GitHub | raw.githubusercontent.com/\[personal account\]/ISPD26-Contest/f7b29d242fc7d441f3b4eadc556f40099ccca067/ISPD26\_contest\_description.pdf (not linked: a personal account) | none (withheld) |
 | S13 | `src-github-ispd26-contest-readme` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/ISPD26-Contest/f7b29d242fc7d441f3b4eadc556f40099ccca067/README.md (not linked: a personal account) | none (withheld) |
 | S14 | `src-github-ispd27-contest-license` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/ISPD27-Contest/39a13eb68d7fc3f6c68f0e93e3a82e0f02fc8e10/LICENSE (not linked: a personal account) | capture 2026-11-24 (not linked: the page is under a personal account) |
-| S15 | `src-ispd-contest-2025` | leaderboard-page · International Symposium on Physical Design | [www.ispd.cc/contests/25/index.html](https://www.ispd.cc/contests/25/index.html) | none (withheld) |
-| S16 | `src-ispd-contest-2024` | leaderboard-page · International Symposium on Physical Design | [www.ispd.cc/contests/24/index.html](https://www.ispd.cc/contests/24/index.html) | none (withheld) |
+| S15 | `src-github-ispd27-contest-readme-d8c5a39` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/ISPD27-Contest/d8c5a39b0ca15f7b7cd516db3e1ab536946695d0/README.md (not linked: a personal account) | none (withheld) |
+| S16 | `src-ispd-contest-2025` | leaderboard-page · International Symposium on Physical Design | [www.ispd.cc/contests/25/index.html](https://www.ispd.cc/contests/25/index.html) | none (withheld) |
+| S17 | `src-ispd-contest-2024` | leaderboard-page · International Symposium on Physical Design | [www.ispd.cc/contests/24/index.html](https://www.ispd.cc/contests/24/index.html) | none (withheld) |
 
 **Evidence** (48 quoted fields), by checklist area:
 
@@ -1887,8 +1888,8 @@ Considered and rejected:
    > contestants may (but are not required to) leverage GPU-accelerated solutions or modern ML infrastructure such as PyTorch \[3\]
 3. (field `versions`) Seventeen editions (2006 to 2023) are modelled from the Previous Contests page's titles alone; their pages, testcase counts, scoring and winners were not read, nor were the contest papers in the ISPD proceedings or the 2025 description. The ISPD 2021 title, "Wafer-Scale Physics Modeling Contest", may not be a circuit-design problem at all; if not, that edition sits outside circuit-eda. · [S3][ispd-contest-s3]
    > ISPD 2021: Wafer-Scale Physics Modeling Contest
-4. (field `activity`) activity accepting-submissions: the 2027 round has opened (registration and public testcases out), but registration closes on 2026-12-05 and the first submission is the alpha on 2027-01-11. round-scheduled is the other reading if the round counts as open only once submissions are taken. · S8
-   > Results Announcement: March 31, 2027
+4. (field `activity`) activity accepting-submissions: the 2027 round is open, but registration closed on 2026-12-06, so only the 174 registered teams can submit, and the first submission is the alpha on 2027-01-11. round-scheduled is the other reading if the round counts as open only once submissions are taken; no term marks a round open to registered entrants only. · S15
+   > The team list below was updated on December 6. Registration is now closed, and no new registrations will be accepted.
 5. (field `task.scoring`) The current scoring is not final: the 2027 weights are placeholders until the alpha round, the description says the metric may change, and the flow-runtime limit is still to be set. The task's scoring line and the 2027 version (frozen false) should be re-read after 2027-01-11. · S4
    > Current scores use dummy weights. Final weights will be announced after the Alpha submission.
 6. (field `governance.independence_flags`) \[withheld: it may name a person; see the entry file\] · S13
@@ -1918,8 +1919,8 @@ Considered and rejected:
 [ispd-contest-s7]: https://arxiv.org/abs/2607.19768
 [ispd-contest-s9]: https://arxiv.org/abs/2511.17665
 [ispd-contest-s10]: https://www.ispd.cc/contests/26/index.html
-[ispd-contest-s15]: https://www.ispd.cc/contests/25/index.html
-[ispd-contest-s16]: https://www.ispd.cc/contests/24/index.html
+[ispd-contest-s16]: https://www.ispd.cc/contests/25/index.html
+[ispd-contest-s17]: https://www.ispd.cc/contests/24/index.html
 
 ### 2.9 EngiBench (ideallab-engibench)
 
