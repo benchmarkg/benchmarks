@@ -2,7 +2,7 @@
 
 # Review packet: Language
 
-`language` · 14 published entries · 11 subdomains · data as of 2026-12-02 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`language` · 14 published entries · 11 subdomains · data as of 2026-12-10 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
@@ -58,7 +58,7 @@ Not in this packet (4): `boolq`, `fiction-livebench`, `flores`, `squad`. `python
 | 2.5 | [XL-Sum](#25-xl-sum-xlsum) | `summarization` | 33 | 7 |
 | 2.6 | [WMT General Machine Translation](#26-wmt-general-machine-translation-wmt-general-mt) | `translation` | 46 | 10 |
 | 2.7 | [Belebele](#27-belebele-belebele) | `multilingual` | 41 | 10 |
-| 2.8 | [RULER](#28-ruler-ruler) | `long-context` | 40 | 8 |
+| 2.8 | [RULER](#28-ruler-ruler) | `long-context` | 40 | 9 |
 | 2.9 | [HotpotQA](#29-hotpotqa-hotpotqa) | `retrieval-qa` | 37 | 8 |
 | 2.10 | [MasakhaNER](#210-masakhaner-masakhaner) | `information-extraction` | 33 | 11 |
 
@@ -1482,7 +1482,7 @@ Considered and rejected:
 
 ### 2.8 RULER (ruler)
 
-`data/benchmarks/language/ruler.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-02
+`data/benchmarks/language/ruler.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-10
 
 *Synthetic long-context tasks generated at any input length, reporting the context size a model can really use.*
 
@@ -1516,6 +1516,7 @@ Considered and rejected:
 | S5 | `src-github-ruler-readme` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/RULER/main/README.md (not linked: a personal account) | capture 2026-10-02 (not linked: the page is under a personal account) |
 | S6 | `src-lm-eval-harness-ruler-readme` | repository · EleutherAI | [raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/d6de816439...](https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/d6de81643928d653435c431bae19945d41d32520/lm_eval/tasks/ruler/README.md) | [capture 2026-10-14](https://web.archive.org/web/20261014141648/https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/d6de81643928d653435c431bae19945d41d32520/lm_eval/tasks/ruler/README.md) |
 | S7 | `src-lm-eval-harness-ruler-utils` | repository · EleutherAI | [raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/d6de816439...](https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/d6de81643928d653435c431bae19945d41d32520/lm_eval/tasks/ruler/common_utils.py) | [capture 2026-10-14](https://web.archive.org/web/20261014141658/https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/d6de81643928d653435c431bae19945d41d32520/lm_eval/tasks/ruler/common_utils.py) |
+| S8 | `src-lm-eval-harness-ruler-readme-524ce2f` | repository · EleutherAI | [raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/524ce2fba0...](https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/524ce2fba02c3184c42a93363813a79e0ed6a96d/lm_eval/tasks/ruler/README.md) | none (withheld) |
 
 **Evidence** (40 quoted fields), by checklist area:
 
@@ -1636,20 +1637,22 @@ Considered and rejected:
 - `history` = event repository-moved; field repository; from github.com/\[personal account\]/RULER (not linked: a personal account); to github.com/\[personal account\]/RULER (not linked: a personal account) · [S1][ruler-s1]
   > \[withheld: it may name a person; see the entry file\]
 
-**Open review checks** (8):
+**Open review checks** (9):
 
 1. (field `evaluation_method`) evaluation\_method is reference-metric, a fixed-formula recall of reference strings found anywhere in the output with partial credit. exact-match was rejected because the output need not equal the reference, though Mellum 2 calls the scorer exact-match and many readers would file it there. · S3
    > score = sum(\[max(\[1.0 if r.lower() in pred.lower() else 0.0 for r in ref\]) for pred, ref in zip(preds, refs)\]) / len(preds) \* 100
 2. (field `comparability.material_extra`) The input length is carried in context\_window\_used, read as the length a run was scored at. If that field means the model's configured window instead, the length belongs in subset\_used (for example "13 tasks at 131072 tokens"), and a new length field may be needed. Lengths are counted in each model's own tokenizer, so "128K" is not the same text across models.
-3. (field `execution.runnable_via`) lm-evaluation-harness's QA scorer gives the share of reference answers found, where RULER's own counts a sample right if any one answer appears, so lm-eval scores QA samples with several distinct answers lower. Confirm before treating lm-eval RULER numbers as comparable. · [S7][ruler-s7]
+3. (field `execution.runnable_via`) lm-evaluation-harness's QA scorer at the adapter's pin, as in its latest release (v0.4.13), gives the share of reference answers found, where RULER's own counts a sample right if any one answer appears, so lm-eval scores QA samples with several distinct answers lower. Confirm the task version before treating lm-eval RULER numbers as comparable (next check). · [S7][ruler-s7]
    > score = max( sum(1.0 if r.lower() in pred.lower() else 0.0 for r in ref) / len(ref)
-4. (field `versions`) \[withheld: it may name a person; see the entry file\] · S5
+4. (field `comparability.material_extra`) lm-eval's ruler\_qa\_squad v2.0 (commit 524ce2f, 2026-12-07, on main and in no release yet) gives full credit when any reference appears, as RULER's scorer does, so its SQuAD QA scores are higher than before. ruler\_qa\_hotpot takes the same version number with unchanged scores, since each HotpotQA question has one reference. An lm-eval RULER aggregate is comparable with RULER's own on QA only if its ruler\_qa\_squad version is 2.0, and no field here carries the task version. · [S8][ruler-s8]
+   > \`string\_match\_part\` now gives full credit when any reference answer appears in the prediction, matching the original RULER implementation.
+5. (field `versions`) \[withheld: it may name a person; see the entry file\] · S5
    > branch to use our latest pipeline for RULERv2 evaluation
-5. (field `data.access`) data.access generated-on-demand and refresh continuously-generated rest on samples being generated per run. The generator is seeded, so a tokenizer, length and seed fix the samples; fully-open with static could be argued instead.
-6. (field `capability`) memory-retention was rejected as the input is all in the window and needle depth is not reported; the needle does precede the query by the whole haystack, which the term's inclusion test describes.
-7. (field `data.data_provenance`) data\_provenance is synthetic-procedural only. The haystack essays (from the web) and the SQuAD and HotpotQA questions are re-used text whose provenance the sources read do not state; web-scraped or crowd-authored could be added from those datasets' own papers. · S5
+6. (field `data.access`) data.access generated-on-demand and refresh continuously-generated rest on samples being generated per run. The generator is seeded, so a tokenizer, length and seed fix the samples; fully-open with static could be argued instead.
+7. (field `capability`) memory-retention was rejected as the input is all in the window and needle depth is not reported; the needle does precede the query by the whole haystack, which the term's inclusion test describes.
+8. (field `data.data_provenance`) data\_provenance is synthetic-procedural only. The haystack essays (from the web) and the SQuAD and HotpotQA questions are re-used text whose provenance the sources read do not state; web-scraped or crowd-authored could be added from those datasets' own papers. · S5
    > QA datasets are downloaded from
-8. (field `governance.independence_flags`) self-reported and results-published-only-in-vendor-document rest on the asterisked rows copied from developers' reports. Whether those rows count as a submission channel (and so whether activity is unknown or no-submission-channel) is unsettled; the README names no route. · S5
+9. (field `governance.independence_flags`) self-reported and results-published-only-in-vendor-document rest on the asterisked rows copied from developers' reports. Whether those rows count as a submission channel (and so whether activity is unknown or no-submission-channel) is unsettled; the README names no route. · S5
    > Qwen3 results are reported by authors from this
 
 **Reviewer checklist** for `ruler`:
@@ -1668,6 +1671,7 @@ Considered and rejected:
 [ruler-s4]: https://arxiv.org/pdf/2605.31268v1
 [ruler-s6]: https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/d6de81643928d653435c431bae19945d41d32520/lm_eval/tasks/ruler/README.md
 [ruler-s7]: https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/d6de81643928d653435c431bae19945d41d32520/lm_eval/tasks/ruler/common_utils.py
+[ruler-s8]: https://raw.githubusercontent.com/EleutherAI/lm-evaluation-harness/524ce2fba02c3184c42a93363813a79e0ed6a96d/lm_eval/tasks/ruler/README.md
 
 ### 2.9 HotpotQA (hotpotqa)
 
