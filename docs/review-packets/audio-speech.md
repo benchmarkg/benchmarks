@@ -2,7 +2,7 @@
 
 # Review packet: Audio and speech
 
-`audio-speech` · 20 published entries · Core family · 10 subdomains · data as of 2026-12-02 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`audio-speech` · 20 published entries · Core family · 10 subdomains · data as of 2026-12-10 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
@@ -46,13 +46,13 @@ Your answer:
 
 How these were chosen, the same way every time: only fully classified entries (a primary domain, at least one capability, evaluation method and intended subject, a lifecycle, a data access and a reproducibility tier set), taken in rounds of one per primary subdomain so that they cover as many subdomains as possible, and within a round the entries with the most quoted evidence first (ties by id); then listed in subdomain order. An entry that is not fully classified is used only when fewer than ten are, and says what it lacks.
 
-Not in this packet (10): `audioset`, `birdset`, `dihard`, `hear`, `musiccaps`, `open-asr-leaderboard`, `open-tts-leaderboard`, `superb`, `voxsrc`, `zerospeech`. `python scripts/review_packet.py --family audio-speech --all` renders every entry.
+Not in this packet (10): `asvspoof`, `audioset`, `birdset`, `dihard`, `hear`, `musiccaps`, `open-asr-leaderboard`, `superb`, `voxsrc`, `zerospeech`. `python scripts/review_packet.py --family audio-speech --all` renders every entry.
 
 | # | Entry | Primary subdomain | Evidenced fields | Open review checks |
 | ---: | --- | --- | ---: | ---: |
 | 2.1 | [CHiME Challenge](#21-chime-challenge-chime) | `speech-recognition` | 45 | 11 |
 | 2.2 | [Blizzard Challenge](#22-blizzard-challenge-blizzard-challenge) | `speech-synthesis` | 45 | 14 |
-| 2.3 | [ASVspoof](#23-asvspoof-asvspoof) | `speaker-tasks` | 42 | 9 |
+| 2.3 | [Open TTS Leaderboard](#23-open-tts-leaderboard-open-tts-leaderboard) | `speech-synthesis` | 44 | 12 |
 | 2.4 | [Deep Noise Suppression Challenge](#24-deep-noise-suppression-challenge-dns-challenge) | `speaker-tasks` | 50 | 12 |
 | 2.5 | [IWSLT Evaluation Campaign](#25-iwslt-evaluation-campaign-iwslt) | `speech-translation` | 53 | 10 |
 | 2.6 | [MIREX](#26-mirex-mirex) | `music-understanding` | 52 | 9 |
@@ -540,189 +540,197 @@ Considered and rejected:
 [blizzard-challenge-s9]: https://www.isca-archive.org/blizzard_2023/index.html
 [blizzard-challenge-s10]: https://www.cstr.ed.ac.uk/projects/blizzard/
 
-### 2.3 ASVspoof (asvspoof)
+### 2.3 Open TTS Leaderboard (open-tts-leaderboard)
 
-`data/benchmarks/audio-speech/asvspoof.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-05 · last verified 2026-11-05
+`data/benchmarks/audio-speech/open-tts-leaderboard.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-28 · last verified 2026-12-10
 
-*Community challenge on detecting spoofed and deepfake speech and on spoofing-robust speaker verification, 2015-2024.*
+*Hugging Face's text-to-speech leaderboard: open models ranked by an ASR model's WER on their speech, with RTFx.*
 
-The Automatic Speaker Verification Spoofing and Countermeasures Challenge, a community-led series begun after an Interspeech special session in 2013 and run in 2015, 2017, 2019, 2021 and 2024 (ASVspoof 5) by an organising committee from EURECOM, the National Institute of Informatics, the University of Eastern Finland and others. Participants build countermeasures that give each speech utterance a score for bona fide against spoofed speech, or spoofing-robust speaker verification systems that must accept only the claimed speaker's genuine speech. 2015 scored detection of speech synthesis and voice conversion; 2017 replay attacks; 2019 logical access (synthesis and conversion, with neural attacks) and simulated physical access (replay); 2021 logical access over telephony channels, physical access in real rooms and a new speech deepfake task over compressed audio. ASVspoof 5 moved to crowdsourced data from about 2,000 speakers with 32 attack algorithms, adversarial attacks and codecs, and to two tracks (stand-alone detection; spoofing-robust ASV), each with closed and open training conditions. Evaluation audio is released without keys and scored by the organisers, who rank by a detection cost (t-DCF from 2019; minDCF and a-DCF in ASVspoof 5); the keys are released afterwards. ASVspoof 5 drew 53 teams.
+Hugging Face's leaderboard for open-source text-to-speech models, opened on 8 September 2026 as the Space hf-audio/open\_tts\_leaderboard, with its evaluation code in huggingface/open-tts-leaderboard. Every model synthesises the same texts from six public multilingual test sets that other groups maintain (Seed-TTS eval, CV3-Eval, MiniMax's TTS-Multilingual-Test-Set, Neyshekar, the clean panel of ZTTS2-Eval Mini and Gradium's hard sentences, a text-only set of structured prompts in five languages), in up to 36 languages, once in its own default voice and, where it can clone a voice and the set has reference audio, once conditioned on each item's reference clip. Intelligibility is the word error rate of a reference ASR model's transcript of the generated audio against the input text (Qwen3-ASR-1.7B, or Whisper-large-v3 for twelve languages; character error rate for Chinese, Cantonese, Japanese, Korean, Thai and Persian), after a normaliser like the Open ASR Leaderboard's. Beside it the board reports RTFx at batch size 32 on one H200, predicted naturalness (UTMOS22 for English, KOMOS for Korean) and, in cloning mode, WavLM speaker similarity to the reference clip; a Streaming tab ranks time to first audio at batch size 1 on CV3-Eval's English split. Per-language scores are averaged over the selected datasets and the headline over the selected languages, and only models with results for every selected language and dataset are ranked; the default view is English, every dataset, no cloning. Every change of datasets, normaliser, scoring or metrics is a dated semantic version pinned to a revision of the private results dataset, nine MINOR versions after the initial release to 9 December 2026. New models arrive by pull request with an evaluation backend, or by request, and the maintainers publish the results.
 
 | Classification | |
 | --- | --- |
-| Primary domain | audio-speech/speaker-tasks |
-| Secondary domains | - |
-| Capabilities | perception, adversarial-robustness, distribution-shift-generalization |
-| Evaluation methods | domain-metric, classification-metric |
-| Designed for | task-specific-supervised-model |
-| Evaluation target · execution mode · ground truth | learned-system · automated · held-out-labels |
-| Lifecycle · activity | active · between-rounds |
-| Data access · refresh · contamination risk | fully-open · periodic-recompetition · medium |
+| Primary domain | audio-speech/speech-synthesis |
+| Secondary domains | language/multilingual |
+| Capabilities | generation-fidelity |
+| Evaluation methods | model-derived-metric |
+| Designed for | generative-media-model |
+| Evaluation target · execution mode · ground truth | learned-system · automated · released-classifier |
+| Lifecycle · activity | active · accepting-submissions |
+| Data access · refresh · contamination risk | fully-open · versioned-releases · medium |
 | Reproducibility tier · harness | fully-automatable · official-harness |
-| Maintainer type · submission process | community-collective · held-out-server |
+| Maintainer type · submission process | industry-lab · sandboxed-rerun, maintainer-run |
 | Independence flags | none |
-| Licences: code · dataset | null · ODC-By-1.0 |
-| Released | 2014-12-16 |
-| Links | homepage [www.asvspoof.org/](https://www.asvspoof.org/) · repository [github.com/asvspoof-challenge/asvspoof5](https://github.com/asvspoof-challenge/asvspoof5) · dataset [zenodo.org/records/14498691](https://zenodo.org/records/14498691) |
+| Licences: code · dataset | Apache-2.0 · null |
+| Released | 2026-09-08 |
+| Links | homepage [huggingface.co/spaces/hf-audio/open\_tts\_leaderboard](https://huggingface.co/spaces/hf-audio/open_tts_leaderboard) · repository [github.com/huggingface/open-tts-leaderboard](https://github.com/huggingface/open-tts-leaderboard) · leaderboard [huggingface.co/spaces/hf-audio/open\_tts\_leaderboard](https://huggingface.co/spaces/hf-audio/open_tts_leaderboard) |
 
 **Sources**
 
 | | Source | Type · publisher | URL | Archived copy |
 | --- | --- | --- | --- | --- |
-| S1 | `src-asvspoof5-evalplan-phase2` | documentation · ASVspoof consortium | [www.asvspoof.org/file/ASVspoof5\_\_\_Evaluation\_Plan\_Phase2.pdf](https://www.asvspoof.org/file/ASVspoof5___Evaluation_Plan_Phase2.pdf) | none (withheld) |
-| S2 | `src-asvspoof-index2015` | documentation · ASVspoof consortium | [www.asvspoof.org/index2015.html](https://www.asvspoof.org/index2015.html) | none (withheld) |
-| S3 | `src-arxiv-2601-03944-v3` | preprint · arXiv | [arxiv.org/pdf/2601.03944v3](https://arxiv.org/pdf/2601.03944v3) | none (not-required) |
-| S4 | `src-arxiv-2609-11763-v1` | preprint · arXiv | [arxiv.org/pdf/2609.11763v1](https://arxiv.org/pdf/2609.11763v1) | none (not-required) |
-| S5 | `src-asvspoof-home` | documentation · ASVspoof consortium | [www.asvspoof.org/](https://www.asvspoof.org/) | none (withheld) |
-| S6 | `src-zenodo-14498691-readme` | documentation · Zenodo | [zenodo.org/records/14498691/files/README.txt](https://zenodo.org/records/14498691/files/README.txt) | none (not-required) |
-| S7 | `src-asvspoof-index2019` | documentation · ASVspoof consortium | [www.asvspoof.org/index2019.html](https://www.asvspoof.org/index2019.html) | none (withheld) |
-| S8 | `src-asvspoof-index2021` | documentation · ASVspoof consortium | [www.asvspoof.org/index2021.html](https://www.asvspoof.org/index2021.html) | none (withheld) |
-| S9 | `src-arxiv-2502-08857` | preprint · arXiv | [arxiv.org/abs/2502.08857](https://arxiv.org/abs/2502.08857) | none (not-required) |
-| S10 | `src-arxiv-1911-01601` | preprint · arXiv | [arxiv.org/abs/1911.01601](https://arxiv.org/abs/1911.01601) | none (not-required) |
-| S11 | `src-asvspoof-index2017` | documentation · ASVspoof consortium | [www.asvspoof.org/index2017.html](https://www.asvspoof.org/index2017.html) | none (withheld) |
-| S12 | `src-arxiv-2210-02437` | preprint · arXiv | [arxiv.org/abs/2210.02437](https://arxiv.org/abs/2210.02437) | none (not-required) |
-| S13 | `src-arxiv-2601-03944` | preprint · arXiv | [arxiv.org/abs/2601.03944](https://arxiv.org/abs/2601.03944) | none (not-required) |
-| S14 | `src-arxiv-2408-08739` | preprint · arXiv | [arxiv.org/abs/2408.08739](https://arxiv.org/abs/2408.08739) | none (not-required) |
-| S15 | `src-zenodo-14498691` | dataset-card · Zenodo | [zenodo.org/api/records/14498691](https://zenodo.org/api/records/14498691) | none (not-required) |
+| S1 | `src-hf-open-tts-leaderboard-constants` | leaderboard-page · Hugging Face (hf-audio/open\_tts\_leaderboard) | [huggingface.co/spaces/hf-audio/open\_tts\_leaderboard/raw/81cf09a33ead1...](https://huggingface.co/spaces/hf-audio/open_tts_leaderboard/raw/81cf09a33ead1c53f70f1351b9c0434b570b4a9a/constants.py) | none (withheld) |
+| S2 | `src-hf-open-tts-leaderboard-data` | leaderboard-page · Hugging Face (hf-audio/open\_tts\_leaderboard) | [huggingface.co/spaces/hf-audio/open\_tts\_leaderboard/raw/81cf09a33ead1...](https://huggingface.co/spaces/hf-audio/open_tts_leaderboard/raw/81cf09a33ead1c53f70f1351b9c0434b570b4a9a/leaderboard_data.py) | none (withheld) |
+| S3 | `src-github-open-tts-leaderboard-readme` | repository · GitHub | [raw.githubusercontent.com/huggingface/open-tts-leaderboard/6965876157...](https://raw.githubusercontent.com/huggingface/open-tts-leaderboard/69658761575e6748c7f8974b857aee14b88ae1db/README.md) | none (withheld) |
+| S4 | `src-hf-reverb-tts-card` | documentation · Software Mansion (Hugging Face model repository) | [huggingface.co/software-mansion/Reverb-TTS/raw/d0dd065f2a7147ba650900...](https://huggingface.co/software-mansion/Reverb-TTS/raw/d0dd065f2a7147ba6509007409200c802fe720b3/README.md) | none (withheld) |
+| S5 | `src-hf-open-tts-leaderboard-constants-0741ed3` | leaderboard-page · Hugging Face (hf-audio/open\_tts\_leaderboard) | [huggingface.co/spaces/hf-audio/open\_tts\_leaderboard/raw/0741ed38dd3b1...](https://huggingface.co/spaces/hf-audio/open_tts_leaderboard/raw/0741ed38dd3b1f462d48a9f3384c146ed861de2e/constants.py) | none (withheld) |
+| S6 | `src-hf-open-tts-leaderboard-app` | leaderboard-page · Hugging Face (hf-audio/open\_tts\_leaderboard) | [huggingface.co/spaces/hf-audio/open\_tts\_leaderboard/raw/81cf09a33ead1...](https://huggingface.co/spaces/hf-audio/open_tts_leaderboard/raw/81cf09a33ead1c53f70f1351b9c0434b570b4a9a/app.py) | none (withheld) |
+| S7 | `src-hf-open-tts-leaderboard-data-0741ed3` | leaderboard-page · Hugging Face (hf-audio/open\_tts\_leaderboard) | [huggingface.co/spaces/hf-audio/open\_tts\_leaderboard/raw/0741ed38dd3b1...](https://huggingface.co/spaces/hf-audio/open_tts_leaderboard/raw/0741ed38dd3b1f462d48a9f3384c146ed861de2e/leaderboard_data.py) | none (withheld) |
+| S8 | `src-hf-api-open-tts-leaderboard` | documentation · Hugging Face | [huggingface.co/api/spaces/hf-audio/open\_tts\_leaderboard](https://huggingface.co/api/spaces/hf-audio/open_tts_leaderboard) | none (withheld) |
 
-**Evidence** (42 quoted fields), by checklist area:
+**Evidence** (44 quoted fields), by checklist area:
 
-#### asvspoof · Identity and id
+#### open-tts-leaderboard · Identity and id
 
-- `self_description` · [S1][asvspoof-s1]
-  > challenge series is a community-led initiative which aims to promote the consideration of spoofing and speech deepfakes
-- `released` = 2014-12-16 · [S2][asvspoof-s2]
-  > 16th December 2014 Release development materials
-- `release_venue` = Interspeech 2015 · [S2][asvspoof-s2]
-  > The first evaluation, ASVspoof 2015, is being held within the scope of a special session at INTERSPEECH 2015 and with a focus on spoofing detection.
+- `self_description` · [S1][open-tts-leaderboard-s1]
+  > text-to-speech models on \*\*intelligibility\*\* (WER), \*\*speed\*\* (RTFx, TTFA), \*\*naturalness\*\* (UTMOS for English, KOMOS for Korean), and \*\*speaker similarity\*\* (SIM).
+- `released` = 2026-09-08 · [S2][open-tts-leaderboard-s2]
+  > "08-09-2026": \_version( label="Initial release! Two eval sets (Seed-TTS, CV3-Eval) across 9 languages
 
-#### asvspoof · Domain and capabilities
+#### open-tts-leaderboard · Domain and capabilities
 
-- `domain` = primary audio-speech/speaker-tasks · [S1][asvspoof-s1]
-  - why: The series exists to protect automatic speaker verification. Every edition scores countermeasures against spoofed speech presented to a speaker verifier, the tandem metric from 2019 scores them with a fixed ASV system, and ASVspoof 5's Track 2 scores spoofing-robust speaker verification itself, which the leaf's 'verifying' names. Stand-alone detection (Track 1, the 2021 DF task) decides nothing about who is speaking and has no leaf; that gap is logged.
-  > ASVspoof is centred around the challenges to design: (1) spoofing-robust automatic speaker verification (SASV) solutions; (2) stand-alone speech deepfake detectors.
-- `capability` = perception · [S3][asvspoof-s3]
-  - why: The input is a raw speech waveform and the score measures what was recovered from it, whether the speech is bona fide and, in Track 2, whether it is the target speaker's.
-  > Track 1 involves a stand-alone spoof/deepfake speech detection task (bonafide versus spoof)
-- `capability` = adversarial-robustness · [S3][asvspoof-s3]
-  - why: The attacks are made by an adversary to defeat the system. In ASVspoof 5 the data contributors tuned their attacks against surrogate countermeasure and ASV systems, and seven of the sixteen evaluation attacks are adversarial attacks aimed at the CM, the ASV system or both; the score is the detector's resistance.
-  > Among the 16 attacks in the evaluation set, seven are adversarial attacks designed to manipulate the CM, ASV system, or both.
-- `capability` = distribution-shift-generalization · [S3][asvspoof-s3]
-  - why: Beyond the attacks (which are adversarial), the evaluation sets move the channel deliberately and report it as conditions of their own. ASVspoof 5 encodes part of the evaluation set only with MP3, Opus, AMR, Speex, M4A, Encodec and simulated telephony; the 2021 LA task added transmission channels, the DF task compression, and the PA task real rooms after simulated training data. The bona fide-or-spoof task is unchanged.
-  > a portion of bona fide and spoofed utterances in only the evaluation set are encoded or compressed
-- `evaluation_method` = domain-metric, classification-metric · [S3][asvspoof-s3]
-  - why: ASVspoof 5 moved Track 1 from EER to a detection cost function, and Track 2 ranks by the minimum a-DCF; EER is kept for continuity with earlier editions.
-  > the detection cost function (DCF) \[49\] metric was adopted for performance evaluation
-- `designed_for_subjects` = task-specific-supervised-model · [S3][asvspoof-s3]
-  - why: Entrants are countermeasures and spoofing-robust speaker verification systems trained for the task, on the edition's training partition alone in the closed condition; the open condition admits pretrained speech foundation models, fine-tuned and scored as trained systems.
-  > For the open condition, wav2vec2 and WavLM models are utilised by all the top submissions.
+- `domain` = primary audio-speech/speech-synthesis; secondary language/multilingual · [S1][open-tts-leaderboard-s1]
+  - why: Every score is computed on speech the entrant generated from text, an ASR model's transcript of it against the input text (intelligibility), a MOS predictor's rating of it (naturalness) and its speaker embedding against a reference clip (similarity), which is the speech-synthesis leaf's definition and the family's test of a score on what was produced as audio. The same synthesis task is run in up to 36 languages, reported per language and averaged over the languages selected, the secondary leaf's case.
+  > The generated audio is transcribed with a reference ASR model, normalized, and compared to the input text to compute \*\*WER\*\*.
+- `capability` = generation-fidelity · [S1][open-tts-leaderboard-s1]
+  - why: Each ranked number measures closeness to a target. The WER compares a transcript of the generated speech with the text it had to say, the source whose content the output must preserve, and in cloning mode SIM compares the generated voice with the reference speaker's clip.
+  > Speaker similarity: cosine similarity between WavLM speaker embeddings of the generated audio and the reference clip
+- `evaluation_method` = model-derived-metric · [S1][open-tts-leaderboard-s1]
+  - why: Every column is computed by a released model. Qwen3-ASR-1.7B (Whisper-large-v3 for twelve ZTTS2-Mini-clean languages) transcribes the audio before the WER is computed, UTMOS22 and KOMOS predict a MOS, and a WavLM speaker-verification model gives SIM, so the scorer's version is part of the result.
+  > Word Error Rate of an ASR transcription (using \[Qwen/Qwen3-ASR-1.7B-hf\](https://huggingface.co/Qwen/Qwen3-ASR-1.7B-hf), or \[openai/whisper-large-v3\](https://huggingface.co/openai/whisper-large-v3) for some ZTTS2-Mini-clean languages
+- `designed_for_subjects` = generative-media-model · [S1][open-tts-leaderboard-s1]
+  - why: Entrants are open-weight text-to-speech models run under the board's per-family backends, and every score is a property of the speech they generate.
+  > text-to-speech models on \*\*intelligibility\*\* (WER), \*\*speed\*\* (RTFx, TTFA)
+- `secondary_axes` = throughput, latency · [S1][open-tts-leaderboard-s1]
+  - why: RTFx, seconds of audio generated per second of compute at batch size 32 where the model batches, is reported beside every WER, a throughput; the Streaming tab ranks time to first audio at batch size 1, a latency.
+  > Measured on the \*\*same GPU for every model\*\*, at \*\*batch size 32\*\* where the model supports batched inference, otherwise batch size 1.
 
-#### asvspoof · Task and evaluation
+Considered and rejected:
 
-- `learned_entrant_evidence` = system The top ASVspoof 5 open-condition submissions (wav2vec2 and WavLM front-ends with neural back-ends) · [S3][asvspoof-s3]
-  > For the open condition, wav2vec2 and WavLM models are utilised by all the top submissions.
-- `learned_entrant_evidence` = system A curriculum-trained speech deepfake detector, scored on ASVspoof 2021 and ASVspoof 5 · [S4][asvspoof-s4]
-  > reducing overall EER from 3.04% to 1.48% on ASVspoof 2021, from 25.43% to 21.04% on ASVspoof 5
-- `reproducible_by_third_party` = true · [S1][asvspoof-s1]
-  - why: Every edition's evaluation keys are public now, and the organisers publish reference implementations of the metrics, so any result can be rescored locally.
-  > Reference implementations of the metrics are included in the evaluation package
-- `task` = exists true; input one speech utterance (countermeasure tasks; ASVspoof 5 Track 1), a test utterance with enrolment utterances of a claimed target speaker (2019-2021 LA and PA with the organisers' ASV system; ASVspoof 5 Track 2); output A single real-valued score per utterance or trial, higher for bona fide (or for the target speaker), each item scored independently of the others.; scoring The organisers set the decisions and compute the edition's metrics from the score files. 2015 and 2017 by EER; 2019 and 2021 by min t-DCF with EER (EER alone for 2021 DF); ASVspoof 5 Track 1 by minDCF with actDCF, Cllr and EER, Track 2 by min a-DCF with min t-DCF and t-EER. Each task, track and condition is ranked separately. · [S1][asvspoof-s1]
-  > Each test sample must be scored independently of each other
-- `execution.reproducibility_tier` = fully-automatable · [S6][asvspoof-s6]
-  - why: With the evaluation keys public and the metric code released, anyone can score a new countermeasure on any completed edition end to end. During an edition the keys are held back.
-  > ASV\_KEY: target, nontarget, or spoof ASV label
-- `execution.harness` = The organisers' evaluation package in asvspoof-challenge/asvspoof5 (minDCF, actDCF, Cllr, EER, a-DCF, t-DCF, t-EER) and the 2021 repository's EER and min t-DCF scripts with the baselines. · [S1][asvspoof-s1]
-  > Reference implementations of the metrics are included in the evaluation package
-- `execution.submission_channel` · [S1][asvspoof-s1]
-  > The ASVspoof 5 evaluation platform is implemented using CodaLab
-- `aggregation_policy` = none-by-design · [S1][asvspoof-s1]
-  - why: Each track and each condition is its own competition and ranking, and nothing combines them.
-  > The two challenge tracks and the open/closed conditions are each organized under separate CodaLab competitions
+- `capability` not `communication` · [S3][open-tts-leaderboard-s3]
+  - why: Intelligibility is a model's transcript scored against the input text, which the term's exclusion sends away; no listener's understanding is measured, and the maintainers chose objective metrics over arenas.
+  > While human preference is the ultimate decider, \*\*arenas cannot scale to keep up with the pace of TTS releases\*\*.
 
-#### asvspoof · Data and licence
+#### open-tts-leaderboard · Task and evaluation
 
-- `as_used` = protocol Outside the challenge protocol, countermeasures are trained on the ASVspoof 2019 LA training set and scored by EER on the ASVspoof 2019, 2021 and 5 evaluation sets as cross-dataset tests, not by each edition's ranking metric or rules.; split ASVspoof 2019 LA, 2021 and ASVspoof 5 evaluation sets · [S4][asvspoof-s4]
-  > Experiments on ASVspoof 2019, 2021, ASVspoof 5, and Fake-orReal show improved overall robustness
-- `data.access` = fully-open · [S6][asvspoof-s6]
-  - why: The completed editions' evaluation data are public with their keys. ASVspoof 5's evaluation protocol files on Zenodo carry the key for every utterance and trial; the 2021 keys and metadata were released after that challenge, and the 2015 and 2017 keys months after theirs.
-  > ASVspoof5.eval.track\_1.tsv list of evaluation set utterances, keys, and other information.
-- `data.access_by_phase.during_edition` = train-open-test-held-out. Registered participants receive training and development data with keys and the evaluation audio without them, and submit score files for the organisers to score. · [S7][asvspoof-s7]
-  > 15th February, 2019 Evaluation data 22nd February, 2019 Scores submission
-- `data.access_by_phase.after_edition` = fully-open. The keys and metadata are released after each challenge. · [S8][asvspoof-s8]
-  > We are pleased to announce the release of the keys and detailed metadata for the ASVspoof 2021 logical access (LA), physical access (PA) and deepfake (DF) databases
-- `data.refresh` = periodic-recompetition · [S8][asvspoof-s8]
-  - why: Each edition is ranked on evaluation data new to it. 2021 kept the 2019 training and development data but released new evaluation data for each task; ASVspoof 5 built a new database whose evaluation attacks are disjoint from the training and development attacks.
-  > While no new training and no new development data will be released, new evaluation data will be released for each of the three conditions.
-- `data.data_provenance` = inherited-from-constituents, model-generated, simulation-generated, real-world-instrument · [S3][asvspoof-s3]
-  > the ASVspoof 5 database is constructed from the English partition of the Multilingual Librispeech (MLS) database
-- `data.contamination_risk` = medium · [S3][asvspoof-s3]
-  > Those pre-trained using LibriLight \[42\], however, are non-compliant since this database contains data collected from speakers included in the ASVspoof 5 evaluation partition.
-- `data.size` = count 680774; unit evaluation utterances (138,688 bona fide and 542,086 spoofed, from 16 attacks); subset ASVspoof 5, Track 1 · [S6][asvspoof-s6]
-  > flac\_E\_\*.tar: 681872 utterances = 680774 in ASVspoof5.eval.track\_1.tsv
-- `data.size` = count 834536; unit lines of the evaluation trial list (target, non-target and spoof trials); subset ASVspoof 5, Track 2 · [S6][asvspoof-s6]
-  > ASVspoof5.eval.track\_2.trial.tsv 834536
-- `data.size` = count 182357; unit training utterances; subset ASVspoof 5, training partition · [S6][asvspoof-s6]
-  > flac\_T\_\*.tar: 182357 utterances
-- `data.size` = count 32; unit attack algorithms across the database's partitions; subset ASVspoof 5 database · [S9][asvspoof-s9]
-  > The database contains attacks generated with 32 different algorithms
-- `subsets` = id asvspoof#logical-access; label Logical access (2019-2021; 2015 as its precursor); scored_separately true · [S10][asvspoof-s10]
-  > The ASVspoof 2019 edition is the first to consider all three spoofing attack types within a single challenge.
-- `subsets` = id asvspoof#logical-access; label Logical access (2019-2021; 2015 as its precursor); scored_separately true · [S1][asvspoof-s1]
-  > The latter shares the same goal as the LA sub-task of previous ASVspoof editions
-- `subsets` = id asvspoof#physical-access; label Physical access, replay (2017-2021); scored_separately true · [S11][asvspoof-s11]
-  > Theme in the 2017 edition: Audio replay attack detection
-- `subsets` = id asvspoof#physical-access; label Physical access, replay (2017-2021); scored_separately true · [S8][asvspoof-s8]
-  > a physical access sub-challenge similar to the 2019 setup, but with recordings made in real physical environments
-- `subsets` = id asvspoof#deepfake; label Speech deepfake detection (2021); scored_separately true · [S12][asvspoof-s12]
-  > The Deepfake (DF) task, new to the 2021 edition, targets solutions to the detection of manipulated, compressed speech data posted online.
-- `subsets` = id asvspoof#track-1; label Stand-alone spoofing and deepfake detection (ASVspoof 5 Track 1); scored_separately true · [S1][asvspoof-s1]
-  > similar in spirit to the DF task in ASVspoof 2021
-- `subsets` = id asvspoof#track-2; label Spoofing-robust automatic speaker verification (ASVspoof 5 Track 2); scored_separately true · [S3][asvspoof-s3]
-  > The primary metric for Track 2 is the minimum a-DCF
+- `learned_entrant_evidence` = system Reverb-TTS (Software Mansion) · [S4][open-tts-leaderboard-s4]
+  > Averaged across all seven languages, without voice cloning, Reverb-TTS ranks #1 of the 11 models with full coverage
+- `learned_entrant_evidence` = system AuK and AuK-Flash (Tencent) · [S2][open-tts-leaderboard-s2]
+  > label="Add tencent/AuK and tencent/AuK-Flash"
+- `reproducible_by_third_party` = true · [S3][open-tts-leaderboard-s3]
+  - why: The evaluation backends, the normaliser and the scorers are public, MiniMax's set, Neyshekar and ZTTS2-Eval Mini are on the Hub, and Seed-TTS eval and CV3-Eval can be downloaded from their own repositories into private copies, so anyone can generate and score a model as the board does, at their own HF Jobs cost. Only the board's results dataset is private.
+  > do not allow us to redistribute the datasets. However, the following scripts can be used to make personal (private) copies so that they are compatible with our evaluation scripts.
+- `task` = exists true; input a text to speak, from one of the six test sets, in a language the model supports, in voice-cloning mode, a reference audio clip of the speaker to reproduce; output Synthesised speech for every text, written as audio files with a manifest; the generation is timed for RTFx.; scoring Per split, the WER (CER for Chinese, Cantonese, Japanese, Korean, Thai and Persian) of the reference ASR model's transcript against the normalised input text, pooled over the split with each utterance capped at 100% since 20 November 2026; RTFx from the timed generation on an H200; mean UTMOS (English) or KOMOS (Korean); and in cloning mode mean WavLM speaker similarity to the reference clip. Per-language values are averaged over the selected datasets and the headline over the selected languages, and only models covering every selected language and dataset are ranked, by WER. · [S1][open-tts-leaderboard-s1]
+  > Per-language scores are averaged across the datasets you select; the headline average is the macro-average over the languages you select.
+- `execution.compute_tier` = single-gpu · [S3][open-tts-leaderboard-s3]
+  > RTFx is measured in stage 1, so every model is generated on the \*\*same\*\* flavor (\`h200\`)
+- `execution.reproducibility_tier` = fully-automatable · [S3][open-tts-leaderboard-s3]
+  - why: Generation and scoring are scripted HF Jobs with pinned model revisions and released scorers, and the test data can be had from public copies; no human, maintainer-only set or simulator enters the headline WER.
+  > Every job downloads the models at the commit pinned in
+- `execution.harness` = huggingface/open-tts-leaderboard (a backend folder per model family with run\_eval.py and submit\_jobs.sh over scripts/tts\_jobs\_common.sh, the transcription and scoring scripts and the normaliser, run as HF Jobs) · [S3][open-tts-leaderboard-s3]
+  > Each model family contains its own model folder with the necessary scripts for launching the evaluation.
+- `execution.harness_gotcha` · [S3][open-tts-leaderboard-s3]
+  > After a normalization change, existing JSONL manifests can be rescored without rerunning generation or ASR
+- `execution.est_cost_usd` = min 1.4; max 5.05; basis The README's example costs of full runs over 11 combinations (Seed-TTS eval in English and Chinese, CV3-Eval in nine languages) in October 2026, job running time only, for a fast batched default-voice model and a voice-cloning model. MiniMax, Neyshekar, ZTTS2-Mini-clean and Gradium's hard sentences are not included, and a slower or unbatched model can cost far more at generation. · [S3][open-tts-leaderboard-s3]
+  > \| \*\*Total\*\* \| \*\*≈ $1.40\*\* \| \*\*≈ $5.05\*\* \|
+- `aggregation_policy` = official-aggregate · [S2][open-tts-leaderboard-s2]
+  - why: The ranking is the headline average, per-language values averaged over the selected datasets and then macro-averaged over the selected languages, among models covering every selected language and dataset; the default selection is English, every dataset, voice cloning off.
+  > sorts complete models first (best WER first, as before), then incomplete ones by coverage
+- `metrics` = open-tts-wer · [S1][open-tts-leaderboard-s1]
+  - why: The About tab defines the WER as an ASR transcription of the generated speech scored against the input text, and the ranking sorts by it.
+  > of the generated speech vs. the input text. Lower is better.
 
-#### asvspoof · Governance and independence
+#### open-tts-leaderboard · Data and licence
 
-- `governance.maintainer` = The ASVspoof organising committee (the 'ASVspoof consortium'), from EURECOM, the National Institute of Informatics, the University of Eastern Finland and others · [S1][asvspoof-s1]
-  - why: The evaluation plan is issued by the 'ASVspoof consortium' and calls the series community-led. A core of organisers from EURECOM, NII and UEF recurs on every edition's list, joined by others from academia and industry (Microsoft, Pindrop and KLASS on ASVspoof 5's).
-  > challenge series is a community-led initiative which aims to promote the consideration of spoofing and speech deepfakes
-- `governance.submission_process` = held-out-server · [S1][asvspoof-s1]
-  > The two challenge tracks and the open/closed conditions are each organized under separate CodaLab competitions
+- `as_used` = protocol The board's own default-voice ranking over the seven languages the model supports, the equal average of the four eval sets that cover them, at version 1.7.1 (21 November 2026); the card also reports a WER on the MiniMax test set alone.; split test · [S4][open-tts-leaderboard-s4]
+  > (snapshot \*\*21 November 2026\*\*, v1.7.1) — the equal average across all four of its eval sets (Seed-TTS, CV3-Eval, MiniMax and ZTTS2-Mini-clean)
+- `data.access` = fully-open · [S3][open-tts-leaderboard-s3]
+  - why: The items behind the headline (the texts, and the reference clips where a set has them, of the five sets with English) can be downloaded from their official copies, and the target is the input text itself, so nothing a score is computed against is withheld.
+  > test set is CC BY-SA 4.0, so it is redistributed publicly as
+- `data.refresh` = versioned-releases · [S2][open-tts-leaderboard-s2]
+  - why: Every change of datasets, normaliser, scoring or metrics carries a dated changelog entry with a semantic version, and each version pins the results to a revision of the results dataset and can be selected on the board; model-only additions are PATCH versions.
+  > so a past snapshot of the leaderboard can be reproduced by pinning revisions.
+- `data.data_provenance` = inherited-from-constituents, real-world-instrument · [S5][open-tts-leaderboard-s5]
+  > Models are scored across six multilingual eval sets
+- `data.contamination_risk` = medium · [S1][open-tts-leaderboard-s1]
+  > but the benchmark data carries no separate license; its audio is drawn from Common Voice, FLEURS, EmoBox and web-crawled sources.
+- `data.upstream_licences` = Per test set, as the About tab lists them, Seed-TTS eval and CV3-Eval not specified for the data (Seed-TTS eval's repository marked other, CV3-Eval's code Apache-2.0; the README says their licences do not allow Hugging Face to redistribute them), MiniMax's TTS-Multilingual-Test-Set CC-BY-SA-4.0, Neyshekar CC0-1.0, ZTTS2-Mini-clean CC-BY-4.0 and Gradium's hard sentences CC-BY-4.0, while ZTTS2-Eval Mini's In-The-Wild panel, not on the board, is CC-BY-NC-SA-4.0. · [S1][open-tts-leaderboard-s1]
+  > but the benchmark data carries no separate license; its audio is drawn from Common Voice (English) and DiDiSpeech (Chinese).
+- `data.size` = count 6; unit public test sets (eval sets); subset the board at version 1.9.0 (9 December 2026) · [S5][open-tts-leaderboard-s5]
+  > Models are scored across six multilingual eval sets
+- `data.size` = count 1088; unit English prompts, beside 2,020 Chinese ones; subset Seed-TTS eval · [S1][open-tts-leaderboard-s1]
+  > \| English, Chinese \| 1,088 (en), 2,020 (zh) \| Read speech (Common Voice en, DiDiSpeech zh) \|
+- `data.size` = count 500; unit prompts per language, in nine languages; subset CV3-Eval, zero-shot split · [S3][open-tts-leaderboard-s3]
+  > (\`zero\_shot\` config, 500 samples per language)
+- `data.size` = count 100; unit samples per language, 24 languages shipped (Ukrainian not scored); subset MiniMax TTS-Multilingual-Test-Set · [S3][open-tts-leaderboard-s3]
+  > 100 samples x 24 languages. (Thai is scored with CER; Ukrainian is not supported by ASR)
+- `data.size` = count 2098; unit Persian samples, the predefined test split; subset Neyshekar · [S3][open-tts-leaderboard-s3]
+  > from its predefined test split (2,098 samples), scored with CER
+- `data.size` = count 3500; unit items in 35 languages; subset ZTTS2-Eval Mini, clean panel · [S3][open-tts-leaderboard-s3]
+  > \`clean\` (\`ztts2\_mini\_clean\`: FLEURS-R, 35 languages, 3,500 items)
+- `data.size` = count 500; unit text-only prompts per language, in English, French, Spanish, Portuguese and German; subset Gradium hard sentences · [S5][open-tts-leaderboard-s5]
+  > \| English, French, Spanish, Portuguese, German \| 500 \| Hard, structured text (slash dates, numbers, units, abbreviations) \| CC-BY-4.0 \|
+- `data.size` = count 497; unit timed samples per streaming probe, after 3 warm-up samples; subset Streaming tab (CV3-Eval English) · [S1][open-tts-leaderboard-s1]
+  > with a warmup of 3 samples then timed on the remaining 497 samples from CV3-Eval's English split.
+- `subsets` = id open-tts-leaderboard#default-voice; label Leaderboard tab, without voice cloning (the model's own voice) · [S1][open-tts-leaderboard-s1]
+  > Models are evaluated in two modes:
+- `subsets` = id open-tts-leaderboard#voice-cloning; label Leaderboard tab, with voice cloning from each item's reference clip · [S1][open-tts-leaderboard-s1]
+  > The two modes are separate evaluations: a model's WER in cloning mode is generally \*not\* the same as its WER without cloning.
+- `subsets` = id open-tts-leaderboard#streaming; label Streaming tab, batch size 1 · [S1][open-tts-leaderboard-s1]
+  > Time-to-first-audio, 95th percentile — the slow-tail case, which the ranking is sorted by where available.
+- `subsets` = id open-tts-leaderboard#seed-tts-eval; label Seed-TTS eval (English, Chinese) · [S6][open-tts-leaderboard-s6]
+  > datasets = gr.CheckboxGroup( choices=DATASET\_CHOICES, value=DATASET\_LABELS, label="Datasets",
+- `subsets` = id open-tts-leaderboard#minimax-multilingual; label MiniMax TTS-Multilingual-Test-Set (23 languages scored) · [S4][open-tts-leaderboard-s4]
+  > on the Open TTS Leaderboard's MiniMax test set (0.96%)
+- `subsets` = id open-tts-leaderboard#ztts2-mini-clean; label ZTTS2-Eval Mini, clean panel (FLEURS-R, 35 languages); items 3500 · [S3][open-tts-leaderboard-s3]
+  > In-The-Wild is wired in but opt-in, as it is not on the leaderboard yet.
+- `subsets` = id open-tts-leaderboard#gradium-hard-sentences; label Gradium hard sentences (English, French, Spanish, Portuguese, German; default voice only); items 2500 · [S5][open-tts-leaderboard-s5]
+  > There is no reference audio, so it is evaluated \*\*fixed-voice only\*\* (no voice-cloning mode).
 
-#### asvspoof · Lifecycle and activity
+#### open-tts-leaderboard · Governance and independence
 
-- `lifecycle` = active · [S4][asvspoof-s4]
-  - why: Results are still produced against the instrument. A September 2026 paper reports EER on the ASVspoof 2021 and ASVspoof 5 evaluation sets, and the ASVspoof 5 results paper was revised in April 2026 for TASLP with a review of post-challenge results.
-  > reducing overall EER from 3.04% to 1.48% on ASVspoof 2021, from 25.43% to 21.04% on ASVspoof 5
-- `activity` = between-rounds · [S3][asvspoof-s3]
-  - why: The series runs in editions, the last one's results are out, no round is open, no standing board is shown to take results, and the next edition is promised but not dated.
-  > Future editions of ASVspoof must hence continue the search for better-generalisable detection solutions.
-- `events` = name ASVspoof Workshop 2024 (ASVspoof 5), Interspeech 2024 satellite, 31 August 2024; kind workshop · [S5][asvspoof-s5]
-  > ASVspoof Workshop 2024, Interspeech 2024 August 31, 2024
-- `history` = event channel-moved; field execution.submission\_channel; from score files e-mailed to the organisers (2015, 2017); to CodaLab competitions with anonymous leaderboards (2021, ASVspoof 5) · [S8][asvspoof-s8]
-  > 1st June CodaLab leaderboards online
-- `history` = date 2024-12-18; event access-changed; field data.access; from train-open-test-held-out; to fully-open · [S6][asvspoof-s6]
-  > ASVspoof5.eval.track\_1.tsv list of evaluation set utterances, keys, and other information.
+- `governance.maintainer` = Hugging Face (the hf-audio Space and the huggingface/open-tts-leaderboard repository) · [S1][open-tts-leaderboard-s1]
+  - why: The Space belongs to the hf-audio organisation (its API record) and the evaluation repository to the huggingface organisation (GitHub API), and the board's own citation names the Hugging Face Audio Team as its author.
+  > author={Hugging Face Audio Team}
+- `governance.submission_process` = sandboxed-rerun, maintainer-run · [S3][open-tts-leaderboard-s3]
+  > Include the scores printed at the end of the run. A maintainer will then publish the results to the leaderboard with
 
-**Open review checks** (9):
+#### open-tts-leaderboard · Lifecycle and activity
 
-1. (field `domain.primary`) domain.primary is speaker-tasks, which fits Track 2 and the tandem LA and PA tasks but not stand-alone detection (2015, 2017, 2021 DF, Track 1), which decides nothing about who is speaking. No leaf anywhere covers spoofing or deepfake detection, and there is no security family; a missing-term gap is logged proposing a detection leaf. Should the primary instead wait for that leaf? · [S3][asvspoof-s3]
-   > There are two tasks, namely the design of stand-alone CMs (spoof/deepfake speech detectors) and of spoofing-robust ASV systems.
-2. (field `activity`) activity between-rounds rests on the absence of any announced edition and on no standing board being shown. The editions' CodaLab competitions (2021, ASVspoof 5) were not read; if any keeps a post-evaluation phase open, activity is leaderboard-live-no-round. With editions 'previously-biennial' and none in 2026, a reviewer may judge the series closed instead. · [S1][asvspoof-s1]
-   > ASVspoof 5 is the fifth edition in a series of previously-biennial, competitive challenges
-3. (field `governance.maintainer_type`) maintainer\_type community-collective or conference-workshop. Each edition is held with Interspeech or as its satellite and the committee grew from four to thirteen, but a core from EURECOM, NII and UEF runs every edition.
-4. (field `versions`) The entry is the five-edition series, with LA, PA and DF and ASVspoof 5's tracks as subsets. ASVspoof 2019 LA is so widely used as a standing training and test set that it could be argued as its own entry; it is the same maintainer's frozen edition, which the counting rule keeps as a version. The SASV 2022 challenge (spoofing-aware speaker verification, built on ASVspoof 2019 LA, with overlapping organisers) is not covered and would be its own entry or a lineage variant.
-5. (field `capability`) adversarial-robustness is tagged because spoofing attacks are made by an adversary and ASVspoof 5's attacks were tuned against surrogate detectors, with seven adversarial attacks; distribution-shift-generalization rests on the codec and channel conditions only, since the vocabulary sends adversarially made shifts to adversarial-robustness. · [S1][asvspoof-s1]
-   > Spoofing/deepfake attacks are expected to be more adversarial than in previous editions of ASVspoof and to fool both ASV and CM surrogate subsystems.
-6. (field `evaluation_method`) calibration-uncertainty and uncertainty-calibration-score were rejected because Cllr and actDCF are reported but not ranked. The organisers say calibration-sensitive metrics may become primary in future editions. · [S3][asvspoof-s3]
-   > Note, however, that any order-preserving score calibration does not affect the primary minDCF metric.
-7. (field `data.access`) data.access fully-open assumes the 2015, 2017 and 2019 DataShare records serve the data and keys without registration; they were not read, and the 2015 page describes a username and password scheme from the challenge period. dataset\_licence ODC-By-1.0 is read from the ASVspoof 5 record and the 2021 page only. · [S7][asvspoof-s7]
-   > 5th June: Database Release via Edinburgh DataShare.
-8. (field `governance.independence_flags`) independence was not assessed. The funders appear only as logos, team identities are withheld, and industry organisers (Pindrop, Microsoft) could have entered. · [S3][asvspoof-s3]
-   > As per ASVspoof Challenge policy, neither the team name nor the names of team members can be revealed.
-9. (field `versions`) The edition released dates are each edition's first data release as its own page dates it (2016-12-23 for 2017 and 2018-12-19 for 2019 from the schedules), and ASVspoof 5's is Phase 2's opening (Phase 1 opened on 1 July 2023 for data contributors). The 2021 date is the Zenodo release of 28 May 2021. · [S5][asvspoof-s5]
-   > Phase 1 - registration opens July 1, 2023
+- `lifecycle` = active · [S2][open-tts-leaderboard-s2]
+  - why: The board takes a new dated version every few days; the newest, 1.8.0 of 27 November 2026, rescored every WER with an updated normaliser, and the Space was last modified that day (its API record). A model developer reports its ranks there (as\_used).
+  > "27-11-2026": \_version( label="Rescore WER with the updated normalizer:
+- `activity` = accepting-submissions · [S1][open-tts-leaderboard-s1]
+  - why: A continuously open leaderboard with no rounds; models, datasets and metrics are requested by pull request or issue on the evaluation repository.
+  > TO REQUEST A MODEL/DATASET/METRIC: open a pull request or issue on the
 
-**Reviewer checklist** for `asvspoof`:
+**Open review checks** (12):
+
+1. (field `domain`) Domain primary is audio-speech/speech-synthesis, whose definition names intelligibility and naturalness scoring. The headline WER checks that speech generated from text says that text, which musiccaps reads as multimodal/any-to-any-generation (secondary there for caption adherence) and which vbench's headline rule would read as prompt adherence; either would add it as a secondary domain. · [S1][open-tts-leaderboard-s1]
+   > The generated audio is transcribed with a reference ASR model, normalized, and compared to the input text to compute \*\*WER\*\*.
+2. (field `subsets`) The two modes and the Streaming tab are subsets, and so are the six test sets, flat beside them, because each set has its own results files, can be selected alone and is quoted alone by a model card (Gradium's text-only set exists in the default-voice mode only). The prompt's reading, the test sets in provenance only, would drop the six dataset subsets. · [S4][open-tts-leaderboard-s4]
+   > on the Open TTS Leaderboard's MiniMax test set (0.96%)
+3. (field `versions`) Only the MINOR versions are listed, each as a revision. Adding a test set adds items, which could be read as an edition, though the old items stay. breaking is this entry's judgement, not the board's (it has declared no MAJOR). 1.0.3 (29 September, PATCH) corrected rows copied wrongly at the initial release, which changed numbers but is not listed. · [S2][open-tts-leaderboard-s2]
+   > \# MAJOR — a foundational/breaking change (none yet).
+4. (field `governance.submission_process`) sandboxed-rerun rests on the Listen tab's statement that the published numbers come from clips in Hugging Face's own bucket, beside the README's account of a maintainer publishing results after a contributor's run; no source says outright that the maintainers re-run each submitted backend. maintainer-scored-predictions would follow if the contributor's own audio is scored, and maintainer-run rests on models being requested by issue. · [S1][open-tts-leaderboard-s1]
+   > so what you hear is exactly what the WER, RTFx and SIM numbers were computed from.
+5. (field `governance.independence_flags`) grader-from-evaluated-party was weighed and not set. The ASR scorer is held by the Qwen account, the repository's qwen3tts backend configures Qwen3-TTS checkpoints from the same account (its submit\_jobs.sh at 6965876, read on GitHub, not a quoted Source), and the changelog added Qwen3TTS to the Streaming tab; whether a Qwen model is ranked could not be read from the private rows, and an ASR transcriber may not count as a judge. · [S2][open-tts-leaderboard-s2]
+   > label="Add Photon engine for streaming (Qwen3TTS and Kokoro)."
+6. (field `governance.independence_flags`) ZTTS2-Eval, one of the six test sets, is held by the Zyphra account, whose ZONOS3-Mini is ranked, and CV3-Eval by the QwenAudio account. No flag names a test-set author that competes; logged as taxonomy/\_failures/2026-11-27-open-tts-leaderboard-001. · [S2][open-tts-leaderboard-s2]
+   > Update Zyphra/ZONOS3-Mini: speaker-embedding voice cloning via the runtime server, expanded to 22 languages
+7. (field `governance.independence_flags`) Since 1.9.0 a second test-set holder competes. Gradium's hard sentences come from the gradium account, whose Phonon models are on the board (1.9.1 added ten more languages of them), and its phonon-voices supply the fixed voice in which models needing a reference clip speak that set. The same unnamed condition as ZTTS2-Eval's (taxonomy/\_failures/2026-11-27-open-tts-leaderboard-001); whether Gradium's models do unusually well on its own set could not be read from the private rows. · [S7][open-tts-leaderboard-s7]
+   > Reference-required models (tencent/AuK, IndexTeam/IndexTTS-2.5, FunAudioLLM/Fun-CosyVoice3-0.5B-2512) are conditioned on a per-language fixed reference voice from gradium/phonon-voices.
+8. (field `execution.harness_availability`) Three texts are out of date. The About tab says the evaluation scripts plan to be open-sourced, though the repository is public with every backend; the Space's README card still says two eval sets; and the Reverb-TTS card's four eval sets leave out Neyshekar, which has no language that model speaks. Re-read the About tab when it changes. · [S1][open-tts-leaderboard-s1]
+   > Like the Open ASR Leaderboard, the evaluation scripts plan to be open-sourced so you can run the results yourself
+9. (field `data.access`) data.access fully-open assumes that Seed-TTS eval's archive (a Google Drive download in the README's script) and CV3-Eval's repository open without an account; neither was fetched. The GitHub account holding Seed-TTS eval is a user-type account, not an organisation. The two sets' terms forbid Hugging Face redistributing them, so licence-restriction was weighed as a blocker and not set, since each evaluator can download them. · [S3][open-tts-leaderboard-s3]
+   > do not allow us to redistribute the datasets. However, the following scripts can be used to make personal (private) copies so that they are compatible with our evaluation scripts.
+10. (field `data.upstream_licences`) The licences disagree across sources. The About tab gives Seed-TTS eval's and CV3-Eval's data as not specified, the README says their licences forbid redistribution, and Hugging Face's record of Zyphra/ztts2\_eval\_mini carries the licence tag other where the About tab gives the clean panel CC-BY-4.0. · [S3][open-tts-leaderboard-s3]
+   > Its In-The-Wild part is CC-BY-NC-SA-4.0 (non-commercial).
+11. (field `metrics`) Only the WER has a Metric record (open-tts-wer), so must\_report\_with binds nothing; RTFx, UTMOS, KOMOS, SIM and TTFA could be given records, as the ASR board's RTFx was. The WER is model-derived-metric here and reference-metric on the ASR board, since the transcript is a model's. · [S1][open-tts-leaderboard-s1]
+   > of the generated speech vs. the input text. Lower is better.
+12. (field `designed_for_subjects`) Live state on 2026-11-28. API endpoints are not ranked, but an environment Space for API-backed evaluation exists with the integration in a draft pull request; when it lands, hosted-inference-endpoint and api-credits-only become live questions. Re-check at the next audio-speech sweep (May 2027) or when a version adds API models.
+
+**Reviewer checklist** for `open-tts-leaderboard`:
 
 - [ ] Identity and id: the name, aliases, id, paper and release date are right, and this is one benchmark, not a family or an edition of another
 - [ ] Domain and capabilities: the primary and secondary subdomains, capabilities, evaluation methods and intended subjects fit, and no rejected term should have been kept
@@ -733,21 +741,14 @@ The Automatic Speaker Verification Spoofing and Countermeasures Challenge, a com
 - [ ] Every open review check above is answered or resolved
 - [ ] Nothing here would embarrass the catalogue in front of a specialist
 
-[asvspoof-s1]: https://www.asvspoof.org/file/ASVspoof5___Evaluation_Plan_Phase2.pdf
-[asvspoof-s2]: https://www.asvspoof.org/index2015.html
-[asvspoof-s3]: https://arxiv.org/pdf/2601.03944v3
-[asvspoof-s4]: https://arxiv.org/pdf/2609.11763v1
-[asvspoof-s5]: https://www.asvspoof.org/
-[asvspoof-s6]: https://zenodo.org/records/14498691/files/README.txt
-[asvspoof-s7]: https://www.asvspoof.org/index2019.html
-[asvspoof-s8]: https://www.asvspoof.org/index2021.html
-[asvspoof-s9]: https://arxiv.org/abs/2502.08857
-[asvspoof-s10]: https://arxiv.org/abs/1911.01601
-[asvspoof-s11]: https://www.asvspoof.org/index2017.html
-[asvspoof-s12]: https://arxiv.org/abs/2210.02437
-[asvspoof-s13]: https://arxiv.org/abs/2601.03944
-[asvspoof-s14]: https://arxiv.org/abs/2408.08739
-[asvspoof-s15]: https://zenodo.org/api/records/14498691
+[open-tts-leaderboard-s1]: https://huggingface.co/spaces/hf-audio/open_tts_leaderboard/raw/81cf09a33ead1c53f70f1351b9c0434b570b4a9a/constants.py
+[open-tts-leaderboard-s2]: https://huggingface.co/spaces/hf-audio/open_tts_leaderboard/raw/81cf09a33ead1c53f70f1351b9c0434b570b4a9a/leaderboard_data.py
+[open-tts-leaderboard-s3]: https://raw.githubusercontent.com/huggingface/open-tts-leaderboard/69658761575e6748c7f8974b857aee14b88ae1db/README.md
+[open-tts-leaderboard-s4]: https://huggingface.co/software-mansion/Reverb-TTS/raw/d0dd065f2a7147ba6509007409200c802fe720b3/README.md
+[open-tts-leaderboard-s5]: https://huggingface.co/spaces/hf-audio/open_tts_leaderboard/raw/0741ed38dd3b1f462d48a9f3384c146ed861de2e/constants.py
+[open-tts-leaderboard-s6]: https://huggingface.co/spaces/hf-audio/open_tts_leaderboard/raw/81cf09a33ead1c53f70f1351b9c0434b570b4a9a/app.py
+[open-tts-leaderboard-s7]: https://huggingface.co/spaces/hf-audio/open_tts_leaderboard/raw/0741ed38dd3b1f462d48a9f3384c146ed861de2e/leaderboard_data.py
+[open-tts-leaderboard-s8]: https://huggingface.co/api/spaces/hf-audio/open_tts_leaderboard
 
 ### 2.4 Deep Noise Suppression Challenge (dns-challenge)
 
