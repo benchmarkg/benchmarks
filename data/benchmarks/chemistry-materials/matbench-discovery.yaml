@@ -34,6 +34,10 @@
 # RMSD AUC, also in CPS, and the 10k-most-stable view was dropped. The task, refresh and subset notes say so; a new
 # Metric for RMSD AUC is left to review_checks.
 #
+# 2026-12-10: a sweep of pinned GitHub files found the scoring code changed after v1.4.0. GitHub's API records of
+# issue 427 and its fix, commit 9eefe68 (2026-12-02), both withheld because they carry contributors' accounts, show
+# the discovery task's regression metrics paired by position until then (refresh_note, review_checks).
+#
 # Premises in 02 S12.6 that did not survive the sources, each recorded where it bites:
 #   1. "six metrics ... rather than one composite". The leaderboard ranks by a composite, CPS, with
 #      viewer-adjustable weights. The components are separate Metric references and CPS is recorded
@@ -231,7 +235,10 @@ data:
     release since v1.3.1, and it also changed the labels: the WBM reference energies were recomputed
     with current MP2020 corrections, flipping 605 stability labels and moving each model's F1 by at
     most 0.006. Between tags the live leaderboard runs ahead of any labelled version, so a claim should
-    name the release or the date it was read. Reviewer check.
+    name the release or the date it was read. Two days after v1.4.0 a fix (2026-12-02) made the
+    discovery task's regression metrics (MAE, RMSE, R2) pair predictions with references by material
+    ID, not by position, and refreshed two models' discovery metrics; F1 was not affected
+    (review_checks). Reviewer check.
   data_provenance:
     - simulation-generated
     - synthetic-procedural
@@ -420,10 +427,10 @@ headline_metric: matbench-cps
 no_legitimate_aggregate: false
 
 liveness:
-  repo_last_commit: 2026-11-15
+  repo_last_commit: 2026-12-04
   leaderboard_last_updated: 2026-10-31
   reproduction_script_present: true
-  last_checked: 2026-11-17
+  last_checked: 2026-12-10
 
 homepage: https://matbench-discovery.materialsproject.org/
 repository: https://github.com/janosh/matbench-discovery
@@ -536,7 +543,7 @@ tags:
 curation:
   added_by: agent (P0-S8-T02)
   added_on: 2026-09-26
-  last_verified: 2026-12-08
+  last_verified: 2026-12-10
   verification_status: ai-drafted-unverified
   sources:
     - src-matbench-discovery-nature
@@ -556,15 +563,30 @@ curation:
     - src-github-matbench-discovery-metrics-6d587c1
     - src-github-matbench-discovery-datasets-6d587c1
     - src-github-matbench-discovery-changelog-87ca86b
+    - src-github-api-matbench-discovery-issue-427
+    - src-github-api-matbench-discovery-commit-9eefe68
   sources_note: >
     The six web sources are Wayback captures (2025-04 to 2026-06), each extract built from the capture
     and its SHA-1 checked against the CDX digest; the leaderboard has changed since several of them.
     The three papers carry DOIs and are not archived. The seven repository files (P3-S6-T01) are read
     at commit 6d587c1 from raw.githubusercontent.com; six are pending archive and the dataset registry
     is withheld for the personal data it lists. The changelog was read at the v1.4.0 tag (87ca86b) on
-    2026-12-08, withheld because older sections name a contributor's account.
+    2026-12-08, withheld because older sections name a contributor's account. On 2026-12-10 GitHub's
+    API records of issue 427 and of commit 9eefe68, which fixes it, were read (both withheld: they carry
+    contributors' accounts).
   confidence: medium
   review_checks:
+    - check: The discovery task's regression metrics were mispaired before 2026-12-02.
+        stable_metrics paired predictions with references by position, so a model whose predictions
+        were ordered differently from the reference got wrong MAE, RMSE and R2 while F1 stayed
+        right. The fix (commit 9eefe68, two days after v1.4.0) refreshed ALIGNN's and
+        DPA-3.1-3M-FT's discovery metrics. e-above-hull-mae, one of the six 02 S12.6 metrics, is
+        among them; CPS uses F1, not MAE. Which other models' published regression numbers moved was
+        not read, so a MAE from before the fix should name its date.
+      field: data.refresh_note
+      source: src-github-api-matbench-discovery-issue-427
+      quote: '`stable_metrics` gives different regression scores for identical predictions when two Series
+        contain the same material IDs in a different order.'
     - check: 'Whether the compliance tiers are transcribed correctly is a materials-science judgement:
         the paper defines "compliant" as training within the MP v2022.10.28 release, and the leaderboard
         has since moved to per-dataset filters (training_data_eligibility_tiers_note).'
