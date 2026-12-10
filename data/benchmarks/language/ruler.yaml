@@ -6,6 +6,11 @@
 # pin docs/pins.md records; and the v1 PDF of the Mellum 2 technical report (arXiv 2605.31268, May 2026), as
 # evidence of current use. Every quote below is checked by the quote-substring validator against those Sources'
 # committed extracts.
+#
+# Re-read on 2026-12-10, after a sweep of pinned harness files found lm-evaluation-harness's RULER task changed:
+# its README at commit 524ce2f (2026-12-07), whose changelog makes ruler_qa_squad v2.0 (withheld from archiving:
+# its citation names the paper's authors). GitHub's API placed the commit after the latest release, v0.4.13, and
+# the RULER repository's last commit still on 2026-11-03.
 
 id: ruler
 name: RULER
@@ -314,7 +319,8 @@ execution:
     quote: The default maximum sequence length is 4096.
   harness_gotcha_note: lm-evaluation-harness's ruler group scores 4K only unless the other lengths
     are passed in its metadata, so a bare lm-eval "ruler" number is not the paper's 4K-128K series.
-    Its QA scorer also differs from RULER's (see review_checks).
+    Its SQuAD QA scorer gave partial credit until ruler_qa_squad v2.0 (main, 2026-12-07), which
+    matches RULER's; no lm-eval release has v2.0 yet (see review_checks).
   code_licence: Apache-2.0
   code_licence_source: src-github-ruler-eval-metrics
   code_licence_quote: Licensed under the Apache License, Version 2.0
@@ -334,7 +340,8 @@ comparability:
   # context_window_used, with subset_used naming the task set and the length series of an aggregate; the prompt
   # template and answer prefix (the paper flags prompt sensitivity, and a 2026 report lost its QA scores to
   # formatting); and the harness (RULER's scripts, NeMo-Skills or lm-evaluation-harness, which differ in default
-  # lengths and QA scoring). shots, already in the profile, also matters: VT and CWE carry one demonstration.
+  # lengths, and in QA scoring before lm-eval's ruler_qa_squad v2.0), with lm-eval's task version as part of it.
+  # shots, already in the profile, also matters: VT and CWE carry one demonstration.
   material_extra:
     - context_window_used
     - prompt_template_hash
@@ -351,7 +358,7 @@ aggregation_policy_basis:
 liveness:
   repo_last_commit: 2026-11-03
   reproduction_script_present: true
-  last_checked: 2026-12-02
+  last_checked: 2026-12-10
 
 homepage: https://github.com/NVIDIA/RULER
 repository: https://github.com/NVIDIA/RULER
@@ -417,7 +424,7 @@ tags:
 curation:
   added_by: agent (P1-S10-T03)
   added_on: 2026-10-14
-  last_verified: 2026-12-02
+  last_verified: 2026-12-10
   verification_status: ai-drafted-unverified
   sources:
     - src-arxiv-2404-06654-v3
@@ -427,11 +434,15 @@ curation:
     - src-lm-eval-harness-ruler-readme
     - src-lm-eval-harness-ruler-utils
     - src-arxiv-2605-31268-v1
+    - src-lm-eval-harness-ruler-readme-524ce2f
   sources_note: >
     The RULER paper's v3 PDF (a DOI, not archived) read as text; its abstract page for the date and
     venue; the README and the scorer file at main; lm-evaluation-harness's RULER README and
     common_utils.py at the adapter's pin; and the Mellum 2 report's v1 PDF (a DOI, not archived) as
     evidence of current use. GitHub's API was read for the licence and the last push (not Sources).
+    On 2026-12-10 lm-evaluation-harness's RULER README was read again at 524ce2f, the commit that makes
+    ruler_qa_squad v2.0 (withheld: its citation names the paper's authors); common_utils.py at that
+    commit, and at the v0.4.13 tag through GitHub's API, was read and not cited.
   confidence: medium
   review_checks:
     - check: evaluation_method is reference-metric, a fixed-formula recall of reference strings
@@ -448,13 +459,24 @@ curation:
         Lengths are counted in each model's own tokenizer, so "128K" is not the same text across
         models.
       field: comparability.material_extra
-    - check: lm-evaluation-harness's QA scorer gives the share of reference answers found, where
-        RULER's own counts a sample right if any one answer appears, so lm-eval scores QA samples
-        with several distinct answers lower. Confirm before treating lm-eval RULER numbers as
-        comparable.
+    - check: lm-evaluation-harness's QA scorer at the adapter's pin, as in its latest release
+        (v0.4.13), gives the share of reference answers found, where RULER's own counts a sample
+        right if any one answer appears, so lm-eval scores QA samples with several distinct answers
+        lower. Confirm the task version before treating lm-eval RULER numbers as comparable (next
+        check).
       field: execution.runnable_via
       source: src-lm-eval-harness-ruler-utils
       quote: score = max( sum(1.0 if r.lower() in pred.lower() else 0.0 for r in ref) / len(ref)
+    - check: lm-eval's ruler_qa_squad v2.0 (commit 524ce2f, 2026-12-07, on main and in no release
+        yet) gives full credit when any reference appears, as RULER's scorer does, so its SQuAD QA
+        scores are higher than before. ruler_qa_hotpot takes the same version number with unchanged
+        scores, since each HotpotQA question has one reference. An lm-eval RULER aggregate is
+        comparable with RULER's own on QA only if its ruler_qa_squad version is 2.0, and no field
+        here carries the task version.
+      field: comparability.material_extra
+      source: src-lm-eval-harness-ruler-readme-524ce2f
+      quote: '`string_match_part` now gives full credit when any reference answer appears in the prediction,
+        matching the original RULER implementation.'
     - check: RULERv2 (NeurIPS 2025, the same NVIDIA authors) has its own pipeline on the rulerv2-ns
         branch. It was not read; it could be an edition of this entry or an entry of its own.
       field: versions
@@ -481,3 +503,6 @@ curation:
       field: governance.independence_flags
       source: src-github-ruler-readme
       quote: Qwen3 results are reported by authors from this
+  personal_data_excluded:
+    - source: src-lm-eval-harness-ruler-readme-524ce2f
+      what: the citation's author list
