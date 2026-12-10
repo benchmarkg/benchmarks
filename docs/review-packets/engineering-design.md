@@ -54,7 +54,7 @@ Not in this packet (3): `cadprompt`, `controlbench`, `verilogeval`. `python scri
 | 2.6 | [EngDesign](#26-engdesign-engdesign) | `circuit-eda` | 62 | 12 |
 | 2.7 | [CAD Contest at ICCAD](#27-cad-contest-at-iccad-iccad-contest) | `circuit-eda` | 92 | 11 |
 | 2.8 | [ISPD Contest](#28-ispd-contest-ispd-contest) | `circuit-eda` | 48 | 10 |
-| 2.9 | [EngiBench](#29-engibench-ideallab-engibench) | `structural-mechanical-design` | 58 | 13 |
+| 2.9 | [EngiBench](#29-engibench-ideallab-engibench) | `structural-mechanical-design` | 60 | 14 |
 | 2.10 | [Learn2Design](#210-learn2design-learn2design-2026) | `experimental-apparatus-design` | 44 | 11 |
 
 ### 2.1 CadEval (cadeval)
@@ -1927,7 +1927,7 @@ Considered and rejected:
 
 *Simulator-backed engineering design problems, from beam topology to airfoils and photonics, for generative models.*
 
-An open-source Python library and set of datasets for data-driven engineering design from the IDEAL Lab at ETH Zurich, whose problem implementations were developed at the University of Maryland. Each problem pairs a simulator with a Hugging Face dataset of optimised designs and the conditions they were optimised for, behind one API: the design space, objectives and conditions, a constraint check, simulate, and for most problems an adjoint optimiser that polishes a design. The paper's release (v0.0.1, May 2025) has seven problems: Airfoil (shape optimisation with RANS in MachAero, matching a lift coefficient at least drag), HeatConduction2D and 3D (placing conductive material for least thermal compliance), ThermoElastic2D (structural and thermal compliance), Beams2D (an MBB beam's compliance, after the 88-line topology optimisation code), Photonics2D (a wavelength demultiplexer in the ceviche FDFD solver) and PowerElectronics (sizing a DC-DC converter simulated in NgSpice). Thermoelastic3D followed in v0.2.0 (March 2026), and Beams3D and MTO2D (thermofluid topology optimisation in OpenFOAM) in v0.3.0 (November 2026), ten problems in all. The paper scores generated designs per problem on five measures: MMD to the dataset's designs, DPP diversity, the cumulative optimality gap (COG) of a generated design refined by the problem's optimiser against the best known objective, the ratio of designs violating a constraint (RVC) and the ratio of failed simulations (RF). Its baselines, from the companion library EngiOpt, are GANs and diffusion models for inverse design and MLP surrogates with NSGA-II, ten seeds each, with 50 test conditions sampled per run; the authors present them as a proof of concept, not a comprehensive benchmark. No aggregate is defined. EngiOpt has since added a leaderboard that re-scores each checkpoint before ranking it within one problem and evaluation spec, but only the lab can submit, and the board could not be read. Problems are versioned on their own: Photonics2D v1 (2026) fixes a v0 bug by which re-simulated designs did not reproduce their stored objectives.
+An open-source Python library and set of datasets for data-driven engineering design from the IDEAL Lab at ETH Zurich, whose problem implementations were developed at the University of Maryland. Each problem pairs a simulator with a Hugging Face dataset of optimised designs and the conditions they were optimised for, behind one API: the design space, objectives and conditions, a constraint check, simulate, and for most problems an adjoint optimiser that polishes a design. The paper's release (v0.0.1, May 2025) has seven problems: Airfoil (shape optimisation with RANS in MachAero, matching a lift coefficient at least drag), HeatConduction2D and 3D (placing conductive material for least thermal compliance), ThermoElastic2D (structural and thermal compliance), Beams2D (an MBB beam's compliance, after the 88-line topology optimisation code), Photonics2D (a wavelength demultiplexer in the ceviche FDFD solver) and PowerElectronics (sizing a DC-DC converter simulated in NgSpice). Thermoelastic3D followed in v0.2.0 (March 2026), and Beams3D and MTO2D (thermofluid topology optimisation in OpenFOAM) in v0.3.0 (November 2026), ten problems in all. The paper scores generated designs per problem on five measures: MMD to the dataset's designs, DPP diversity, the cumulative optimality gap (COG) of a generated design refined by the problem's optimiser against the best known objective, the ratio of designs violating a constraint (RVC) and the ratio of failed simulations (RF). Its baselines, from the companion library EngiOpt, are GANs and diffusion models for inverse design and MLP surrogates with NSGA-II, ten seeds each, with 50 test conditions sampled per run; the authors present them as a proof of concept, not a comprehensive benchmark. No aggregate is defined. EngiOpt has since added a leaderboard that re-scores each checkpoint before ranking it within one problem and evaluation spec, but only the lab can submit, and the board could not be read. Its v2 specs (September 2026) score eighteen metrics, and their DPP is on a scale not comparable with v1's. Problems are versioned on their own: Photonics2D v1 (2026) fixes a v0 bug by which re-simulated designs did not reproduce their stored objectives.
 
 | Classification | |
 | --- | --- |
@@ -1956,20 +1956,24 @@ An open-source Python library and set of datasets for data-driven engineering de
 | S4 | `src-arxiv-2508-00831-v2` | preprint · arXiv | [arxiv.org/pdf/2508.00831v2](https://arxiv.org/pdf/2508.00831v2) | none (not-required) |
 | S5 | `src-arxiv-2605-19743` | preprint · arXiv | [arxiv.org/abs/2605.19743](https://arxiv.org/abs/2605.19743) | none (not-required) |
 | S6 | `src-arxiv-2609-00863` | preprint · arXiv | [arxiv.org/abs/2609.00863](https://arxiv.org/abs/2609.00863) | none (not-required) |
-| S7 | `src-github-engiopt-leaderboard-md-7a98ba5` | repository · GitHub | [raw.githubusercontent.com/IDEALLab/EngiOpt/7a98ba52107ccd42d91809f276...](https://raw.githubusercontent.com/IDEALLab/EngiOpt/7a98ba52107ccd42d91809f276a1bf7339c85898/LEADERBOARD.md) | [capture 2026-11-24](https://web.archive.org/web/20261124161705/https://raw.githubusercontent.com/IDEALLab/EngiOpt/7a98ba52107ccd42d91809f276a1bf7339c85898/LEADERBOARD.md) |
+| S7 | `src-github-engiopt-leaderboard-md-9cc4bfa` | repository · GitHub | [raw.githubusercontent.com/IDEALLab/EngiOpt/9cc4bfa23f926327b96b3269a5...](https://raw.githubusercontent.com/IDEALLab/EngiOpt/9cc4bfa23f926327b96b3269a59dd4399788cff8/LEADERBOARD.md) | none (pending) |
 | S8 | `src-hf-api-ideallab-beams-2d-50-100-v0` | dataset-card · Hugging Face | [huggingface.co/api/datasets/IDEALLab/beams\_2d\_50\_100\_v0](https://huggingface.co/api/datasets/IDEALLab/beams_2d_50_100_v0) | [capture 2026-11-24](https://web.archive.org/web/20261124165846/https://huggingface.co/api/datasets/IDEALLab/beams_2d_50_100_v0) |
 | S9 | `src-github-engiopt-readme-7a98ba5` | repository · GitHub | [raw.githubusercontent.com/IDEALLab/EngiOpt/7a98ba52107ccd42d91809f276...](https://raw.githubusercontent.com/IDEALLab/EngiOpt/7a98ba52107ccd42d91809f276a1bf7339c85898/README.md) | [capture 2026-11-24](https://web.archive.org/web/20261124161711/https://raw.githubusercontent.com/IDEALLab/EngiOpt/7a98ba52107ccd42d91809f276a1bf7339c85898/README.md) |
-| S10 | `src-engibench-docs-home` | documentation · IDEAL Lab, ETH Zurich | [engibench.ethz.ch/](https://engibench.ethz.ch/) | [capture 2026-10-31](https://web.archive.org/web/20261031111344/https://engibench.ethz.ch/) |
-| S11 | `src-engibench-docs-v0-0-1-home` | documentation · IDEAL Lab, ETH Zurich | [engibench.ethz.ch/v0.0.1/](https://engibench.ethz.ch/v0.0.1/) | [capture 2026-11-24](https://web.archive.org/web/20261124155304/https://engibench.ethz.ch/v0.0.1/) |
-| S12 | `src-hf-api-ideallab-photonics-2d-120-120-v1` | dataset-card · Hugging Face | [huggingface.co/api/datasets/IDEALLab/photonics\_2d\_120\_120\_v1](https://huggingface.co/api/datasets/IDEALLab/photonics_2d_120_120_v1) | [capture 2026-11-24](https://web.archive.org/web/20261124165953/https://huggingface.co/api/datasets/IDEALLab/photonics_2d_120_120_v1) |
-| S13 | `src-hf-api-ideallab-mto-2d-v0` | dataset-card · Hugging Face | [huggingface.co/api/datasets/IDEALLab/mto\_2d\_v0](https://huggingface.co/api/datasets/IDEALLab/mto_2d_v0) | [capture 2026-11-24](https://web.archive.org/web/20261124165857/https://huggingface.co/api/datasets/IDEALLab/mto_2d_v0) |
-| S14 | `src-engibench-docs-beams2d` | documentation · IDEAL Lab, ETH Zurich | [engibench.ethz.ch/problems/beams2d/](https://engibench.ethz.ch/problems/beams2d/) | none (withheld) |
-| S15 | `src-engibench-docs-photonics2d` | documentation · IDEAL Lab, ETH Zurich | [engibench.ethz.ch/problems/photonics2d/](https://engibench.ethz.ch/problems/photonics2d/) | none (withheld) |
-| S16 | `src-engibench-docs-v0-2-0-home` | documentation · IDEAL Lab, ETH Zurich | [engibench.ethz.ch/v0.2.0/](https://engibench.ethz.ch/v0.2.0/) | [capture 2026-11-24](https://web.archive.org/web/20261124155321/https://engibench.ethz.ch/v0.2.0/) |
-| S17 | `src-github-api-engibench-compare-01f46d1-v0-3-0` | repository · GitHub | [api.github.com/repos/IDEALLab/EngiBench/compare/01f46d1...a0c235f](https://api.github.com/repos/IDEALLab/EngiBench/compare/01f46d1...a0c235f) | none (withheld) |
-| S18 | `src-github-api-engibench-release-v0-3-0` | repository · GitHub | [api.github.com/repos/IDEALLab/EngiBench/releases/tags/v0.3.0](https://api.github.com/repos/IDEALLab/EngiBench/releases/tags/v0.3.0) | none (withheld) |
+| S10 | `src-github-engiopt-leaderboard-md-7a98ba5` | repository · GitHub | [raw.githubusercontent.com/IDEALLab/EngiOpt/7a98ba52107ccd42d91809f276...](https://raw.githubusercontent.com/IDEALLab/EngiOpt/7a98ba52107ccd42d91809f276a1bf7339c85898/LEADERBOARD.md) | [capture 2026-11-24](https://web.archive.org/web/20261124161705/https://raw.githubusercontent.com/IDEALLab/EngiOpt/7a98ba52107ccd42d91809f276a1bf7339c85898/LEADERBOARD.md) |
+| S11 | `src-engibench-docs-home` | documentation · IDEAL Lab, ETH Zurich | [engibench.ethz.ch/](https://engibench.ethz.ch/) | [capture 2026-10-31](https://web.archive.org/web/20261031111344/https://engibench.ethz.ch/) |
+| S12 | `src-engibench-docs-v0-0-1-home` | documentation · IDEAL Lab, ETH Zurich | [engibench.ethz.ch/v0.0.1/](https://engibench.ethz.ch/v0.0.1/) | [capture 2026-11-24](https://web.archive.org/web/20261124155304/https://engibench.ethz.ch/v0.0.1/) |
+| S13 | `src-hf-api-ideallab-photonics-2d-120-120-v1` | dataset-card · Hugging Face | [huggingface.co/api/datasets/IDEALLab/photonics\_2d\_120\_120\_v1](https://huggingface.co/api/datasets/IDEALLab/photonics_2d_120_120_v1) | [capture 2026-11-24](https://web.archive.org/web/20261124165953/https://huggingface.co/api/datasets/IDEALLab/photonics_2d_120_120_v1) |
+| S14 | `src-hf-api-ideallab-mto-2d-v0` | dataset-card · Hugging Face | [huggingface.co/api/datasets/IDEALLab/mto\_2d\_v0](https://huggingface.co/api/datasets/IDEALLab/mto_2d_v0) | [capture 2026-11-24](https://web.archive.org/web/20261124165857/https://huggingface.co/api/datasets/IDEALLab/mto_2d_v0) |
+| S15 | `src-github-engiopt-spec-beams2d-v2-9cc4bfa` | repository · GitHub | [raw.githubusercontent.com/IDEALLab/EngiOpt/9cc4bfa23f926327b96b3269a5...](https://raw.githubusercontent.com/IDEALLab/EngiOpt/9cc4bfa23f926327b96b3269a59dd4399788cff8/engiopt/specs/beams2d/v2.json) | none (pending) |
+| S16 | `src-engibench-docs-beams2d` | documentation · IDEAL Lab, ETH Zurich | [engibench.ethz.ch/problems/beams2d/](https://engibench.ethz.ch/problems/beams2d/) | none (withheld) |
+| S17 | `src-engibench-docs-photonics2d` | documentation · IDEAL Lab, ETH Zurich | [engibench.ethz.ch/problems/photonics2d/](https://engibench.ethz.ch/problems/photonics2d/) | none (withheld) |
+| S18 | `src-engibench-docs-v0-2-0-home` | documentation · IDEAL Lab, ETH Zurich | [engibench.ethz.ch/v0.2.0/](https://engibench.ethz.ch/v0.2.0/) | [capture 2026-11-24](https://web.archive.org/web/20261124155321/https://engibench.ethz.ch/v0.2.0/) |
+| S19 | `src-github-api-engibench-compare-01f46d1-v0-3-0` | repository · GitHub | [api.github.com/repos/IDEALLab/EngiBench/compare/01f46d1...a0c235f](https://api.github.com/repos/IDEALLab/EngiBench/compare/01f46d1...a0c235f) | none (withheld) |
+| S20 | `src-github-api-engibench-compare-0a028c0-v0-3-0` | repository · GitHub | [api.github.com/repos/IDEALLab/EngiBench/compare/0a028c03d02b...a0c235f](https://api.github.com/repos/IDEALLab/EngiBench/compare/0a028c03d02b...a0c235f) | none (withheld) |
+| S21 | `src-github-engiopt-metrics-builtin-9cc4bfa` | repository · GitHub | [raw.githubusercontent.com/IDEALLab/EngiOpt/9cc4bfa23f926327b96b3269a5...](https://raw.githubusercontent.com/IDEALLab/EngiOpt/9cc4bfa23f926327b96b3269a59dd4399788cff8/engiopt/evaluation/metrics/builtin.py) | none (withheld) |
+| S22 | `src-github-api-engibench-release-v0-3-0` | repository · GitHub | [api.github.com/repos/IDEALLab/EngiBench/releases/tags/v0.3.0](https://api.github.com/repos/IDEALLab/EngiBench/releases/tags/v0.3.0) | none (withheld) |
 
-**Evidence** (58 quoted fields), by checklist area:
+**Evidence** (60 quoted fields), by checklist area:
 
 #### ideallab-engibench · Identity and id
 
@@ -2009,7 +2013,7 @@ Considered and rejected:
   - why: Surrogate-based optimisation is one supported paradigm, and the paper's PowerElectronics experiment compares its surrogates' Pareto fronts with NgSpice's. But that is one experiment of four, the cross-domain study and the EngiOpt board score generated designs, and the problems' simulators score the designs rather than standing as the reference a learned emulator is fitted to (review\_checks).
   > confirmed that the surrogate and NgSpicegenerated fronts stem from different distributions
 - `capability` not `creativity-novelty` · [S4][ideallab-engibench-s4]
-  - why: DPP rewards spread-out designs but measures variety with no usefulness criterion, which the term's exclusion rules out. EngiOpt's board measures novelty and a copy rate, keeps them unranked and leaves memorising rows out of the ranking, which is close to penalising reproduction (review\_checks).
+  - why: DPP rewards spread-out designs but measures variety with no usefulness criterion, which the term's exclusion rules out. EngiOpt's board reports how far designs sit from the training split (train\_distance), unranked, and no longer flags a memorising row, so nothing penalises reproduction (review\_checks).
   > Determinantal point processes (DPP, \[37\]) quantify diversity by favoring well-spread-out samples.
 - `capability` not `distribution-shift-generalization` · [S4][ideallab-engibench-s4]
   - why: The heat-conduction test split holds out two volume and two adiabatic-region values from training, a deliberate shift, but in one problem pair only and with no separately reported out-of-distribution score.
@@ -2035,8 +2039,10 @@ Considered and rejected:
 - `execution.harness_availability` = official-harness · [S9][ideallab-engibench-s9]
   - why: The maintainers publish the evaluator that produces their board's scores, and anyone can run its audit command on a row.
   > every model is scored by one shared evaluator through the \`Generator\` contract in \`adapter.py\`
-- `execution.harness` = EngiBench's problem classes (check\_constraints, simulate, optimize) with EngiOpt's shared evaluator (python -m engiopt.evaluate) and its frozen evaluation specs · [S9][ideallab-engibench-s9]
+- `execution.harness` = EngiBench's problem classes (check\_constraints, simulate, optimize) with EngiOpt's shared evaluator (python -m engiopt.evaluate) and its frozen evaluation specs (v1, and v2 since September 2026), which pin an EngiBench commit, a dataset revision and the scored conditions · [S9][ideallab-engibench-s9]
   > The committed evaluation specs are frozen against the current EngiBench, whose \`photonics2d\` and \`thermoelastic2d\` read the \`v1\` datasets; the newest PyPI release (0.2.0) still points those two at \`v0\`.
+- `execution.harness_gotcha` · [S15][ideallab-engibench-s15]
+  > \`dpp\` is now the n-th-root (geometric-mean) form and is not comparable with v1's raw determinant
 - `aggregation_policy` = none-by-design · [S9][ideallab-engibench-s9]
   - why: The board ranks within one problem and spec version only.
   > Ranks restart at 1 within each \`(problem\_id, spec\_version)\`
@@ -2055,13 +2061,15 @@ Considered and rejected:
   > Each ENGIBENCH problem comprises a simulation engine and an associated dataset
 - `data.contamination_risk` = medium · [S9][ideallab-engibench-s9]
   > a lookup table keyed on the condition vector returns the dataset-optimal designs and posts a perfect \`mmd\` and a zero \`viol\`
-- `data.contamination_evidence` = stance supports · [S7][ideallab-engibench-s7]
+- `data.contamination_evidence` = stance supports · [S10][ideallab-engibench-s10]
   > so anyone can recompute exactly which 50 test rows are scored
+- `data.contamination_evidence` = stance supports · [S7][ideallab-engibench-s7]
+  > No row is flagged for memorization; the columns are read, not enforced.
 - `data.dataset_licence` = CC-BY-NC-SA-4.0 · [S3][ideallab-engibench-s3]
   > All the associated datasets are licensed under the CC-BY-NC-SA 4.0 license.
-- `data.size` = count 10; unit simulator-backed design problems; subset v0.3.0, read as main at commit 01f46d1 (eight in v0.2.0) · [S10][ideallab-engibench-s10]
+- `data.size` = count 10; unit simulator-backed design problems; subset v0.3.0, read as main at commit 01f46d1 (eight in v0.2.0) · [S11][ideallab-engibench-s11]
   > Problems Airfoil Beams2D Beams3D MTO2D Thermoelastic Thermoelastic2D Thermoelastic3D Photonics2D PowerElectronics HeatConduction HeatConduction2D HeatConduction3D External Problems
-- `data.size` = count 7; unit simulator-backed design problems; subset v0.0.1, the paper's release · [S11][ideallab-engibench-s11]
+- `data.size` = count 7; unit simulator-backed design problems; subset v0.0.1, the paper's release · [S12][ideallab-engibench-s12]
   > Problems Airfoil Beams2D Thermoelastic2D Photonics2D PowerElectronics Heat Conduction Heat Conduction 2D Heat Conduction 3D Utils
 - `data.size` = count 50; unit test conditions sampled per problem and seed to score a generative model; subset the paper's cross-domain study · [S4][ideallab-engibench-s4]
   > 50 conditions were sampled uniformly at random with replacement from the configurations in the test datasets.
@@ -2075,45 +2083,45 @@ Considered and rejected:
   > This results in: 26 × 23 × 9 = 4608 samples.
 - `data.size` = count 1400; unit Latin hypercube samples of flow and constraint conditions; subset Airfoil dataset · [S4][ideallab-engibench-s4]
   > 1400 parameter combinations were chosen using Latin hypercube sampling (LHS)
-- `data.size` = count 200; unit test designs (1,594 train, 199 validation); subset Photonics2D v1 dataset (photonics\_2d\_120\_120\_v1) · [S12][ideallab-engibench-s12]
+- `data.size` = count 200; unit test designs (1,594 train, 199 validation); subset Photonics2D v1 dataset (photonics\_2d\_120\_120\_v1) · [S13][ideallab-engibench-s13]
   > {"name":"test","num\_bytes":11784800,"num\_examples":200}
-- `data.size` = count 5666; unit converged half-domain designs; subset MTO2D v0 dataset (mto\_2d\_v0) · [S13][ideallab-engibench-s13]
+- `data.size` = count 5666; unit converged half-domain designs; subset MTO2D v0 dataset (mto\_2d\_v0) · [S14][ideallab-engibench-s14]
   > It contains 5,666 converged (400, 200)
 - `execution.code_licence` = GPL-3.0 · [S3][ideallab-engibench-s3]
   > The code of EngiBench and \[EngiOpt\](https://github.com/IDEALLab/EngiOpt) is licensed under the GPLv3 license.
 - `subsets` = id ideallab-engibench#airfoil; label Airfoil (RANS aerodynamic shape optimisation); scored_separately true · [S4][ideallab-engibench-s4]
   > The GAN yielded an RF of 0.304 ± 0.167, the Diffusion model 0.034 ± 0.038, and the BézierGAN 0.014 ± 0.027.
-- `subsets` = id ideallab-engibench#beams2d; label Beams2D (MBB beam compliance topology optimisation); scored_separately true · [S14][ideallab-engibench-s14]
+- `subsets` = id ideallab-engibench#beams2d; label Beams2D (MBB beam compliance topology optimisation); scored_separately true · [S16][ideallab-engibench-s16]
   > This version augments v0 by fixing a minor detail in the v0 warm-start optimization process.
-- `subsets` = id ideallab-engibench#beams3d; label Beams3D (3D structural compliance topology optimisation); scored_separately true · [S10][ideallab-engibench-s10]
+- `subsets` = id ideallab-engibench#beams3d; label Beams3D (3D structural compliance topology optimisation); scored_separately true · [S11][ideallab-engibench-s11]
   > Problems Airfoil Beams2D Beams3D MTO2D Thermoelastic Thermoelastic2D Thermoelastic3D Photonics2D PowerElectronics HeatConduction HeatConduction2D HeatConduction3D External Problems
 - `subsets` = id ideallab-engibench#heatconduction2d; label HeatConduction2D (thermal compliance topology optimisation); scored_separately true · [S4][ideallab-engibench-s4]
   > By combining all pairs, we generated 441 optimized topologies.
 - `subsets` = id ideallab-engibench#heatconduction3d; label HeatConduction3D (3D thermal compliance topology optimisation); scored_separately true · [S4][ideallab-engibench-s4]
   > By combining all pairs, we generated 441 optimized topologies.
-- `subsets` = id ideallab-engibench#mto2d; label MTO2D (thermofluid heat-sink topology optimisation in OpenFOAM); scored_separately true · [S13][ideallab-engibench-s13]
+- `subsets` = id ideallab-engibench#mto2d; label MTO2D (thermofluid heat-sink topology optimisation in OpenFOAM); scored_separately true · [S14][ideallab-engibench-s14]
   > It contains 5,666 converged (400, 200)
-- `subsets` = id ideallab-engibench#photonics2d; label Photonics2D (wavelength demultiplexer inverse design); scored_separately true · [S15][ideallab-engibench-s15]
+- `subsets` = id ideallab-engibench#photonics2d; label Photonics2D (wavelength demultiplexer inverse design); scored_separately true · [S17][ideallab-engibench-s17]
   > This problem simulates a wavelength demultiplexer
-- `subsets` = id ideallab-engibench#photonics2d; label Photonics2D (wavelength demultiplexer inverse design); scored_separately true · [S15][ideallab-engibench-s15]
+- `subsets` = id ideallab-engibench#photonics2d; label Photonics2D (wavelength demultiplexer inverse design); scored_separately true · [S17][ideallab-engibench-s17]
   > The default Photonics2D problem is v1.
 - `subsets` = id ideallab-engibench#power-electronics; label PowerElectronics (DC-DC converter parameter optimisation in NgSpice); scored_separately true · [S4][ideallab-engibench-s4]
   > This results in: 26 × 23 × 9 = 4608 samples.
 - `subsets` = id ideallab-engibench#thermoelastic2d; label ThermoElastic2D (structural and thermal compliance topology optimisation); scored_separately true · [S4][ideallab-engibench-s4]
   > contains a set of 1000 optimized thermoelastic designs in a 64x64 domain
-- `subsets` = id ideallab-engibench#thermoelastic3d; label Thermoelastic3D (3D thermoelastic topology optimisation); scored_separately true · [S16][ideallab-engibench-s16]
+- `subsets` = id ideallab-engibench#thermoelastic3d; label Thermoelastic3D (3D thermoelastic topology optimisation); scored_separately true · [S18][ideallab-engibench-s18]
   > Problems Airfoil Beams2D Thermoelastic2D Thermoelastic3D Photonics2D PowerElectronics Heat Conduction Heat Conduction 2D Heat Conduction 3D External Problems
 
 #### ideallab-engibench · Governance and independence
 
-- `governance.maintainer` = IDEAL Lab, ETH Zurich · [S10][ideallab-engibench-s10]
+- `governance.maintainer` = IDEAL Lab, ETH Zurich · [S11][ideallab-engibench-s11]
   - why: The documentation site is signed by the lab, the repositories and datasets sit in its IDEALLab organisation, and the paper commits the lab and ETH Zurich's Scientific IT Services to long-term maintenance. The problems and baselines were developed at the University of Maryland before the paper.
   > By ETH Zurich's IDEAL Lab
 - `governance.maintainer_type` = academic-lab · [S4][ideallab-engibench-s4]
   > are committed to the long-term maintenance of the project
-- `governance.submission_process` = maintainer-run · [S7][ideallab-engibench-s7]
+- `governance.submission_process` = maintainer-run · [S10][ideallab-engibench-s10]
   > Nothing is ranked until a runner has fetched the weights itself and reproduced the score.
-- `governance.independence_flags` = flag maintainer-competes-on-own-benchmark · [S7][ideallab-engibench-s7]
+- `governance.independence_flags` = flag maintainer-competes-on-own-benchmark · [S10][ideallab-engibench-s10]
   > None of that is built here, because nothing outside \`IDEALLab\` can submit yet
 - `governance.funding` · [S4][ideallab-engibench-s4]
   > DARPA-16-63-YFA-FP-059, NSF CAREER 1943699
@@ -2127,28 +2135,31 @@ Considered and rejected:
   - why: The one route that collects results is closed to anyone outside the lab.
   > None of that is built here, because nothing outside \`IDEALLab\` can submit yet
 
-**Open review checks** (13):
+**Open review checks** (14):
 
 1. (field `id`) Identity. Two unrelated benchmarks are called EngiBench, so under the allocation rules' shared-name rule ("the id carries a disambiguator (the maintainer or the game)") this one is ideallab-engibench, after the maintainer's GitHub organisation, as futuresearch-deep-research-bench carries its maintainer first. engibench-ideallab, or the bare engibench with the other taking a disambiguator, are the other readings. The other EngiBench (arXiv 2509.17677) was not drafted. Id allocation is a human act (04 S3). · [S1][ideallab-engibench-s1]
    > we introduce EngiBench, the first open-source library and datasets spanning diverse domains for data-driven engineering design
-2. (field `versions`) Versions. The library's releases are versions (0.0.1 and 0.1.0 revisions, 0.2.0 and 0.3.0 track-sets that add Thermoelastic3D, then Beams3D and MTO2D). The main branch first read (01f46d1) was recorded as an unfrozen version because EngiOpt's specs are frozen against it; v0.3.0 has since released it unchanged but for the version number. Problems are also versioned on their own (Beams2D v1, Photonics2D v1, several v1 and v2 datasets), recorded in the subsets' notes and the errata. A reviewer may prefer per-problem versions, since a score is defined by problem version, dataset version and spec version, not by library release. · [S17][ideallab-engibench-s17]
+2. (field `versions`) Versions. The library's releases are versions (0.0.1 and 0.1.0 revisions, 0.2.0 and 0.3.0 track-sets that add Thermoelastic3D, then Beams3D and MTO2D). The main branch first read (01f46d1) was recorded as an unfrozen version because EngiOpt's README says its specs are frozen against the current EngiBench; v0.3.0 has since released it unchanged but for the version number, and the specs, read on 2026-12-10, in fact record an earlier commit, 0a028c0 of 2026-07-22 (harness\_gotcha\_note). Problems are also versioned on their own (Beams2D v1, Photonics2D v1, several v1 and v2 datasets), recorded in the subsets' notes and the errata. A reviewer may prefer per-problem versions, since a score is defined by problem version, dataset version and spec version, not by library release. · [S19][ideallab-engibench-s19]
    > \# Bump this version when you make a new release
-3. (field `versions`) Photonics2D v0, used in the paper's cross-domain study, did not reproduce stored objectives on re-simulation (up to about 37 times off). The paper's Photonics2D numbers and any later v0 result are not comparable with v1, and the paper's other problems may need the same check. · [S15][ideallab-engibench-s15]
+3. (field `versions`) Photonics2D v0, used in the paper's cross-domain study, did not reproduce stored objectives on re-simulation (up to about 37 times off). The paper's Photonics2D numbers and any later v0 result are not comparable with v1, and the paper's other problems may need the same check. · [S17][ideallab-engibench-s17]
    > so an optimized design did not reproduce its reported objective when re-simulated
-4. (field `execution.harness`) EngiOpt, counted as this entry's harness and board, has had 20 commits since the commit read (7a98ba5, 2026-09-09), the last on 2026-11-24, touching its evaluation specs, evaluator and board code (GitHub's API, for dates and file names). They were not re-read, so harness, the specs and the board's rules stand as of September; whether the specs match v0.3.0 was not checked. PyPI's project page answered with a JavaScript challenge on 2026-12-10, so whether v0.3.0 is on PyPI was not read.
-5. (field `lineage`) EngiOpt is counted as the harness and baselines of this entry, and its leaderboard as this benchmark's board: same organisation, and its specs and rows are per EngiBench problem. Its board has its own spec versions, metrics (iog, fog, viol beside mmd and dpp) and ranking flags, so under 04 S4 it could be a separate benchmark linked by lineage. EngiAI (arXiv 2605.19743) is filed as a use; it is a framework with its own tiers and scores built on two problems and could be its own entry.
-6. (field `activity`) The EngiOpt leaderboard (Hugging Face IDEALLab/engiopt-leaderboard) answered HTTP 401, so no row, date or entrant was read, and only accounts with write access can submit. activity no-submission-channel and submission\_process maintainer-run rest on that; leaderboard-live-no-round, or literature-only if the board is not yet live, are the other readings. · [S7][ideallab-engibench-s7]
+4. (field `execution.harness`) EngiOpt, counted as this entry's harness and board, was re-read at commit 9cc4bfa (2026-11-24). Its specs record EngiBench commit 0a028c0, which v0.3.0 follows by 98 commits that change the heatconduction2d, photonics2d and thermoelastic2d code and the stored reference output of thermoelastic2d's simulate test (harness\_gotcha\_note). Not read or run: whether the evaluator loads a spec's pinned dataset or the problem's default one, and whether board scores reproduce under v0.3.0. EngiOpt's evaluator and adapter code, and CONTRIBUTING\_A\_MODEL.md, which also changed, were not re-read. PyPI's project page answered with a JavaScript challenge on 2026-12-10, so whether v0.3.0 is on PyPI was not read. · [S20][ideallab-engibench-s20]
+   > "status":"ahead","ahead\_by":98,"behind\_by":0,"total\_commits":98
+5. (field `comparability`) EngiOpt's spec version is material: rows scored under v1 and v2 differ in DPP's form (the raw determinant against its n-th root) and, for beams2d, in the kernel bandwidth, though both specs score the same conditions, seeds and datasets, and the board ranks within one spec version. No field of a result holds the spec version, and the benchmark version is EngiBench's release, so a reviewer may want it in subset\_used (problem and spec) or a comparability note on each result. · [S21][ideallab-engibench-s21]
+   > Rows from spec v1 carry the raw form and are not comparable with this column.
+6. (field `lineage`) EngiOpt is counted as the harness and baselines of this entry, and its leaderboard as this benchmark's board: same organisation, and its specs and rows are per EngiBench problem. Its board has its own spec versions, metrics (eighteen in v2, among them iog, cog, fog and viol beside mmd and dpp) and ranking flags, so under 04 S4 it could be a separate benchmark linked by lineage. EngiAI (arXiv 2605.19743) is filed as a use; it is a framework with its own tiers and scores built on two problems and could be its own entry.
+7. (field `activity`) The EngiOpt leaderboard (Hugging Face IDEALLab/engiopt-leaderboard) answered HTTP 401 on 2026-11-18 and 2026-12-10, so no row, date or entrant was read, and only accounts with write access can submit. activity no-submission-channel and submission\_process maintainer-run rest on that; leaderboard-live-no-round, or literature-only if the board is not yet live, are the other readings. · [S7][ideallab-engibench-s7]
    > The last step needs write access to the board repository.
-7. (field `governance.independence_flags`) maintainer-competes-on-own-benchmark is set because only the maintainer's organisation can put rows on the board, and the board ranks EngiOpt's models. The paper's baselines are the maintainers' too. Both 2026 papers read here extend EngiOpt; their affiliations were not read, so whether any use is independent of the maintainers is open, and is a reviewer's call.
-8. (field `domain`) Domain. structural-mechanical-design is primary as the largest group a leaf names (two of the paper's seven problems, four of ten now), not a majority: the heat-conduction problems, Airfoil and MTO2D have no leaf (taxonomy/\_failures/2026-11-18-ideallab-engibench-001). physics/simulation-surrogates is rejected, though surrogate modelling is a supported paradigm and the paper's PowerElectronics experiment scores surrogate Pareto fronts against NgSpice.
-9. (field `data.dataset_licence`) Dataset licence. The README and the paper say CC-BY-NC-SA for all datasets, but the Hugging Face records tag mto\_2d\_v0 as MIT and give photonics\_2d\_120\_120\_v1 no licence tag, and the newer v1 and v2 records were not all read. · [S13][ideallab-engibench-s13]
+8. (field `governance.independence_flags`) maintainer-competes-on-own-benchmark is set because only the maintainer's organisation can put rows on the board, and the board ranks EngiOpt's models. The paper's baselines are the maintainers' too. Both 2026 papers read here extend EngiOpt; their affiliations were not read, so whether any use is independent of the maintainers is open, and is a reviewer's call.
+9. (field `domain`) Domain. structural-mechanical-design is primary as the largest group a leaf names (two of the paper's seven problems, four of ten now), not a majority: the heat-conduction problems, Airfoil and MTO2D have no leaf (taxonomy/\_failures/2026-11-18-ideallab-engibench-001). physics/simulation-surrogates is rejected, though surrogate modelling is a supported paradigm and the paper's PowerElectronics experiment scores surrogate Pareto fronts against NgSpice.
+10. (field `data.dataset_licence`) Dataset licence. The README and the paper say CC-BY-NC-SA for all datasets, but the Hugging Face records tag mto\_2d\_v0 as MIT and give photonics\_2d\_120\_120\_v1 no licence tag, and the newer v1 and v2 records were not all read. · [S14][ideallab-engibench-s14]
    > "tags":\["license:mit"
-10. (field `data.contamination_risk`) contamination\_risk medium: the scored test conditions come with their optimised designs in public splits, and the maintainers write that a lookup table posts a perfect MMD; the board's copy rate keeps such a row out of the ranking, and a spec scoring conditions with no published design is proposed, not built. high is the other reading if releasing the reference designs beside the scored conditions counts as a protocol that evaluates on the data it releases. · [S7][ideallab-engibench-s7]
+11. (field `data.contamination_risk`) contamination\_risk medium: the scored test conditions come with their optimised designs in public splits, and the maintainers write that a lookup table posts a perfect MMD. Since September 2026 the board no longer keeps such a row out of the ranking: its copy-rate flag is gone, and train\_distance is reported, not enforced. A spec scoring conditions with no published design is still proposed, not built; the v2 specs keep v1's condition digests. high is the other reading if releasing the reference designs beside the scored conditions counts as a protocol that evaluates on the data it releases, and dropping the flag makes it more likely. · [S7][ideallab-engibench-s7]
    > A v2 spec would draw conditions from the condition space rather than from dataset rows
-11. (field `release_venue`) release\_venue rests on the README's citation (NeurIPS 2025 proceedings, an OpenReview forum). The track (main or Datasets and Benchmarks) and the decision were not read: OpenReview's API returned a challenge page (403), and the arXiv v2 is preprint-styled. · [S4][ideallab-engibench-s4]
+12. (field `release_venue`) release\_venue rests on the README's citation (NeurIPS 2025 proceedings, an OpenReview forum). The track (main or Datasets and Benchmarks) and the decision were not read: OpenReview's API returned a challenge page (403), and the arXiv v2 is preprint-styled. · [S4][ideallab-engibench-s4]
    > Learning and optimization library code: https://github.com/IDEALLab/EngiOpt. Preprint.
-12. (field `designed_for_subjects`) classical-algorithm is tagged from the stated aim (comparing optimisation and machine-learning algorithms), but no non-learned entrant is scored in the sources read; the problems' own optimisers produce the datasets and the best known objective. Drop it if only learned entrants are intended; evaluation\_target would then be learned-system.
-13. (field `evaluation_method`) Metrics drift. The paper defines COG, MMD, DPP, RVC and RF; EngiOpt's board and the 2026 flow-matching paper use a final optimality gap (fog) and an initial one (iog) and call constraint violation viol, which were not read in their definitions. A score labelled COG and one labelled fog are not the same measure. The paper also warns its own baseline results should not be overinterpreted. · [S4][ideallab-engibench-s4]
+13. (field `designed_for_subjects`) classical-algorithm is tagged from the stated aim (comparing optimisation and machine-learning algorithms), but no non-learned entrant is scored in the sources read; the problems' own optimisers produce the datasets and the best known objective. Drop it if only learned entrants are intended; evaluation\_target would then be learned-system.
+14. (field `evaluation_method`) Metrics drift. The paper defines COG, MMD, DPP, RVC and RF; EngiOpt's board and the 2026 flow-matching paper also use iog and fog. EngiOpt's definitions (read at 9cc4bfa) make iog the optimality gap of a design as generated, fog the gap once re-optimisation from it ends, and cog the area under the gap curve between; viol is the fraction of designs breaking a constraint, with the spec's volume budget where one is set; whether the paper's RVC counts that budget was not checked. A score labelled COG and one labelled fog are not the same measure. The paper also warns its own baseline results should not be overinterpreted. · [S4][ideallab-engibench-s4]
    > These results are surprising and should not be overinterpreted
 
 **Reviewer checklist** for `ideallab-engibench`:
@@ -2168,18 +2179,22 @@ Considered and rejected:
 [ideallab-engibench-s4]: https://arxiv.org/pdf/2508.00831v2
 [ideallab-engibench-s5]: https://arxiv.org/abs/2605.19743
 [ideallab-engibench-s6]: https://arxiv.org/abs/2609.00863
-[ideallab-engibench-s7]: https://raw.githubusercontent.com/IDEALLab/EngiOpt/7a98ba52107ccd42d91809f276a1bf7339c85898/LEADERBOARD.md
+[ideallab-engibench-s7]: https://raw.githubusercontent.com/IDEALLab/EngiOpt/9cc4bfa23f926327b96b3269a59dd4399788cff8/LEADERBOARD.md
 [ideallab-engibench-s8]: https://huggingface.co/api/datasets/IDEALLab/beams_2d_50_100_v0
 [ideallab-engibench-s9]: https://raw.githubusercontent.com/IDEALLab/EngiOpt/7a98ba52107ccd42d91809f276a1bf7339c85898/README.md
-[ideallab-engibench-s10]: https://engibench.ethz.ch/
-[ideallab-engibench-s11]: https://engibench.ethz.ch/v0.0.1/
-[ideallab-engibench-s12]: https://huggingface.co/api/datasets/IDEALLab/photonics_2d_120_120_v1
-[ideallab-engibench-s13]: https://huggingface.co/api/datasets/IDEALLab/mto_2d_v0
-[ideallab-engibench-s14]: https://engibench.ethz.ch/problems/beams2d/
-[ideallab-engibench-s15]: https://engibench.ethz.ch/problems/photonics2d/
-[ideallab-engibench-s16]: https://engibench.ethz.ch/v0.2.0/
-[ideallab-engibench-s17]: https://api.github.com/repos/IDEALLab/EngiBench/compare/01f46d1...a0c235f
-[ideallab-engibench-s18]: https://api.github.com/repos/IDEALLab/EngiBench/releases/tags/v0.3.0
+[ideallab-engibench-s10]: https://raw.githubusercontent.com/IDEALLab/EngiOpt/7a98ba52107ccd42d91809f276a1bf7339c85898/LEADERBOARD.md
+[ideallab-engibench-s11]: https://engibench.ethz.ch/
+[ideallab-engibench-s12]: https://engibench.ethz.ch/v0.0.1/
+[ideallab-engibench-s13]: https://huggingface.co/api/datasets/IDEALLab/photonics_2d_120_120_v1
+[ideallab-engibench-s14]: https://huggingface.co/api/datasets/IDEALLab/mto_2d_v0
+[ideallab-engibench-s15]: https://raw.githubusercontent.com/IDEALLab/EngiOpt/9cc4bfa23f926327b96b3269a59dd4399788cff8/engiopt/specs/beams2d/v2.json
+[ideallab-engibench-s16]: https://engibench.ethz.ch/problems/beams2d/
+[ideallab-engibench-s17]: https://engibench.ethz.ch/problems/photonics2d/
+[ideallab-engibench-s18]: https://engibench.ethz.ch/v0.2.0/
+[ideallab-engibench-s19]: https://api.github.com/repos/IDEALLab/EngiBench/compare/01f46d1...a0c235f
+[ideallab-engibench-s20]: https://api.github.com/repos/IDEALLab/EngiBench/compare/0a028c03d02b...a0c235f
+[ideallab-engibench-s21]: https://raw.githubusercontent.com/IDEALLab/EngiOpt/9cc4bfa23f926327b96b3269a59dd4399788cff8/engiopt/evaluation/metrics/builtin.py
+[ideallab-engibench-s22]: https://api.github.com/repos/IDEALLab/EngiBench/releases/tags/v0.3.0
 
 ### 2.10 Learn2Design (learn2design-2026)
 
