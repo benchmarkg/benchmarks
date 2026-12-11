@@ -2,7 +2,7 @@
 
 # Review packet: Vision
 
-`vision` · 32 published entries · 16 subdomains · data as of 2026-12-02 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`vision` · 32 published entries · 16 subdomains · data as of 2026-12-11 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
@@ -69,7 +69,7 @@ Not in this packet (22): `cityscapes`, `coco`, `davis-vos`, `dl3dv`, `iam-handwr
 
 ### 2.1 BOP (Benchmark for 6D Object Pose Estimation) (bop)
 
-`data/benchmarks/vision/bop.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-28 · last verified 2026-11-28
+`data/benchmarks/vision/bop.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-28 · last verified 2026-12-11
 
 *6D pose of rigid objects in RGB-D images, with yearly challenges since 2017 and open boards ranked by average recall.*
 
@@ -106,14 +106,16 @@ A benchmark for estimating the 6D pose (3D rotation and translation) of rigid ob
 | S8 | `src-arxiv-2009-07378` | preprint · arXiv | [arxiv.org/abs/2009.07378](https://arxiv.org/abs/2009.07378) | none (not-required) |
 | S9 | `src-arxiv-2611-34862` | preprint · arXiv | [arxiv.org/abs/2611.34862](https://arxiv.org/abs/2611.34862) | none (not-required) |
 | S10 | `src-arxiv-2601-06883` | preprint · arXiv | [arxiv.org/abs/2601.06883](https://arxiv.org/abs/2601.06883) | none (not-required) |
-| S11 | `src-bop-leaderboards` | leaderboard-page · The BOP team (Czech Technical University in Prague) | [bop.felk.cvut.cz/leaderboards/](https://bop.felk.cvut.cz/leaderboards/) | none (withheld) |
+| S11 | `src-bop-leaderboards-2026-12-11` | leaderboard-page · The BOP team (Czech Technical University in Prague) | [bop.felk.cvut.cz/leaderboards/](https://bop.felk.cvut.cz/leaderboards/) | none (withheld) |
 | S12 | `src-bop-challenge-2019` | documentation · The BOP team (Czech Technical University in Prague) | [bop.felk.cvut.cz/challenges/bop-challenge-2019/](https://bop.felk.cvut.cz/challenges/bop-challenge-2019/) | none (withheld) |
 | S13 | `src-bop-challenge-sixd-2017` | documentation · The BOP team (Czech Technical University in Prague) | [bop.felk.cvut.cz/challenges/sixd-challenge-2017/](https://bop.felk.cvut.cz/challenges/sixd-challenge-2017/) | [capture 2026-11-28](https://web.archive.org/web/20261128062354/https://bop.felk.cvut.cz/challenges/sixd-challenge-2017/) |
 | S14 | `src-arxiv-2504-02812-v4` | preprint · arXiv | [arxiv.org/pdf/2504.02812v4](https://arxiv.org/pdf/2504.02812v4) | none (not-required) |
 | S15 | `src-bop-datasets` | documentation · The BOP team (Czech Technical University in Prague) | [bop.felk.cvut.cz/datasets/](https://bop.felk.cvut.cz/datasets/) | none (withheld) |
 | S16 | `src-github-bop-toolkit-readme` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/bop\_toolkit/cea62d651c7e395b2e1962b9749e4e89693c6ac4/README.md (not linked: a personal account) | none (withheld) |
-| S17 | `src-arxiv-2302-13075` | preprint · arXiv | [arxiv.org/abs/2302.13075](https://arxiv.org/abs/2302.13075) | none (not-required) |
-| S18 | `src-arxiv-2504-02812` | preprint · arXiv | [arxiv.org/abs/2504.02812](https://arxiv.org/abs/2504.02812) | none (not-required) |
+| S17 | `src-bop-leaderboards` | leaderboard-page · The BOP team (Czech Technical University in Prague) | [bop.felk.cvut.cz/leaderboards/](https://bop.felk.cvut.cz/leaderboards/) | none (withheld) |
+| S18 | `src-arxiv-2302-13075` | preprint · arXiv | [arxiv.org/abs/2302.13075](https://arxiv.org/abs/2302.13075) | none (not-required) |
+| S19 | `src-arxiv-2504-02812` | preprint · arXiv | [arxiv.org/abs/2504.02812](https://arxiv.org/abs/2504.02812) | none (not-required) |
+| S20 | `src-bop-refer-home` | documentation · The BOP team (Czech Technical University in Prague) | [bop.felk.cvut.cz/refer/](https://bop.felk.cvut.cz/refer/) | none (withheld) |
 
 **Evidence** (50 quoted fields), by checklist area:
 
@@ -138,7 +140,7 @@ A benchmark for estimating the 6D pose (3D rotation and translation) of rigid ob
 - `designed_for_subjects` = task-specific-supervised-model, classical-algorithm · [S8][bop-s8]
   - why: The entrants are pose-estimation pipelines trained on the provided real or synthetic images (or, for unseen objects, on other objects and onboarded at test time) and scored as trained. Point-pair-feature methods, which need no training, led the first release and were still competitive in 2020.
   > Methods based on deep neural networks have finally caught up with methods based on point pair features
-- `secondary_axes` = latency · [S11][bop-s11]
+- `secondary_axes` = latency · [S17][bop-s17]
   - why: The boards report the average time per image, and the challenges give a Best Fast Method award for methods under one second per image.
   > The reported time is the average time to generate predictions for all objects in a single image (averaged over the datasets).
 
@@ -236,10 +238,10 @@ Considered and rejected:
 #### bop · Lifecycle and activity
 
 - `lifecycle` = active · [S11][bop-s11]
-  - why: Results are still produced. The default leaderboard (model-based 6D localization of unseen objects on BOP-Classic-Core) lists 88 methods, the newest submitted on 2026-11-26, and a January 2026 paper reports on the seven core datasets.
-  > 2026-11-24 SHARP-test RGB-D 0.757
+  - why: Results are still produced. The default leaderboard (model-based 6D localization of unseen objects on BOP-Classic-Core) lists 92 methods, the newest submitted on 2026-12-10, and a January 2026 paper reports on the seven core datasets.
+  > 2026-12-10 CIPE-6D++ (Multi 2D Detections) RGB-D 0.852
 - `activity` = leaderboard-live-no-round · [S12][bop-s12]
-  - why: BOP runs yearly challenges, none of which is open on its pose tasks, and the standing leaderboards keep taking outside submissions, the newest dated 2026-11-26; the 2019 page says the submission form stays open to compare upcoming methods.
+  - why: BOP runs yearly challenges, none of which is open on its pose tasks, and the standing leaderboards keep taking outside submissions, the newest dated 2026-12-10; the 2019 page says the submission form stays open to compare upcoming methods.
   > the leaderboard is shared by all three editions and the submission form for this leaderboard stays open to allow comparison with upcoming methods
 - `events` = name SIXD Challenge 2017, with the 3rd R6D workshop (ICCV 2017); its results are in the ECCV 2018 paper; kind workshop-challenge-on-the-benchmark · [S13][bop-s13]
   > The challenge results are included in the ECCV 2018 paper.
@@ -258,9 +260,9 @@ Considered and rejected:
 
 **Open review checks** (10):
 
-1. (field `lineage`) Identity. BOP-Refer, posted on 2026-11-25 by the same team and the benchmark of the 2026 challenge, is left out of the versions because it is a new, language-conditioned task (3D and 2D grounding of referring expressions), which 04 S4 does not count as an edition. A reviewer should decide whether it becomes its own entry (multimodal/visual-grounding, linked by a same-maintainer variant edge from bop) and allocate its id; its data sit at bop-benchmark/refer on Hugging Face. · [S9][bop-s9]
+1. (field `lineage`) Identity. BOP-Refer, posted on 2026-11-25 by the same team and the benchmark of the 2026 challenge, is left out of the versions because it is a new, language-conditioned task (3D and 2D grounding of referring expressions), which 04 S4 does not count as an edition. A reviewer should decide whether it becomes its own entry (multimodal/visual-grounding, linked by a same-maintainer variant edge from bop) and allocate its id; its data sit at bop-benchmark/refer on Hugging Face. Since 2026-11-25 it has its own site under bop.felk.cvut.cz/refer/ with an online evaluation server and public leaderboards, the test split's ground truth held private (src-bop-refer-home, read 2026-12-11), which a separate entry would cite. · [S9][bop-s9]
    > We introduce BOP-Refer, the first benchmark for monocular 3D and 2D grounding of everyday and industrial objects sourced from 9 diverse BOP datasets.
-2. (field `activity`) The 2026 challenge's state is unclear. The workshop page (read 2026-11-28) gives the opening as TBA and the final deadline as 27 November 2026, yesterday, and says BOP-Refer is to be released soon, while the paper appeared on 25 November. Re-check the BOP challenges page in December 2026 for a 2026 page and a deadline; if the 2026 round is folded into BOP after all, activity may become accepting-submissions or results-pending. · [S5][bop-s5]
+2. (field `activity`) The 2026 challenge's state. The workshop page gives the opening as TBA and the final deadline as 27 November 2026, and says BOP-Refer is to be released soon. Re-read on 2026-12-11, it is unchanged, and so is the BOP challenges page, which has no 2026 page; BOP-Refer's site launched its online evaluation server on 2026-11-25 as a standing board that names no round or deadline. activity stays leaderboard-live-no-round. Re-check the challenges page in January 2027 for a 2027 challenge (then round-scheduled, and a new version). · [S5][bop-s5]
    > BOP Challenge 2026 opening: TBA BOP Challenge 2026 final submission deadline: November 27, 2026
 3. (field `domain`) domain.primary is vision/detection for want of an object pose leaf (tag-gap logged, proposing vision/object-pose-estimation; COCO's open record proposes vision/pose-estimation for human keypoints, and one leaf could take both). vision/3d-reconstruction was the other candidate, if the 6D pose is read as recovered geometry. · [S1][bop-s1]
    > The goal is to estimate the 6D pose of one of the instances of object o visible in image I.
@@ -275,7 +277,7 @@ Considered and rejected:
    > In 2023, as the accuracy in this classical task had been saturating
 9. (field `capability`) capability is perception only. distribution-shift-generalization was weighed for the unseen-object and model-free tasks, scored apart from the seen-object ones; a reviewer may read the held-out objects as shifted inputs rather than a changed task. · [S6][bop-s6]
    > methods were required to learn new objects during a short onboarding stage (max 5 minutes, 1 GPU) from provided 3D object models
-10. (field `lifecycle`) The leaderboard row count (88 methods on the default board) and the newest date (2026-11-26) are from the page as read on 2026-11-28; the sweep counted 87 on 2026-11-16. The page's latest submissions list names the submitting accounts and was kept out of the extract. · [S11][bop-s11]
+10. (field `lifecycle`) The leaderboard row count (92 methods on the default board) and the newest date (2026-12-10) are from the page as read on 2026-12-11; it counted 88 on 2026-11-28 and the sweep 87 on 2026-11-16. The page's latest submissions list names the submitting accounts and was kept out of both extracts. · [S11][bop-s11]
    > For each method, the date of the latest considered submission is reported.
 
 **Reviewer checklist** for `bop`:
@@ -304,8 +306,10 @@ Considered and rejected:
 [bop-s13]: https://bop.felk.cvut.cz/challenges/sixd-challenge-2017/
 [bop-s14]: https://arxiv.org/pdf/2504.02812v4
 [bop-s15]: https://bop.felk.cvut.cz/datasets/
-[bop-s17]: https://arxiv.org/abs/2302.13075
-[bop-s18]: https://arxiv.org/abs/2504.02812
+[bop-s17]: https://bop.felk.cvut.cz/leaderboards/
+[bop-s18]: https://arxiv.org/abs/2302.13075
+[bop-s19]: https://arxiv.org/abs/2504.02812
+[bop-s20]: https://bop.felk.cvut.cz/refer/
 
 ### 2.2 ADE20K (ade20k)
 
