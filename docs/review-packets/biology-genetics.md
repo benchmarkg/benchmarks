@@ -2,7 +2,7 @@
 
 # Review packet: Biology and genetics
 
-`biology-genetics` · 28 published entries · Core family · 18 subdomains · data as of 2026-12-02 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`biology-genetics` · 28 published entries · Core family · 18 subdomains · data as of 2026-12-11 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
@@ -63,7 +63,7 @@ Not in this packet (18): `bend`, `bixbench`, `brain-score`, `cafa`, `cagi`, `cam
 | 2.3 | [Protein Engineering Tournament](#23-protein-engineering-tournament-protein-engineering-tournament) | `protein-design` | 43 | 14 |
 | 2.4 | [Runs N' Poses](#24-runs-n-poses-runs-n-poses) | `protein-ligand-cofolding` | 53 | 11 |
 | 2.5 | [GUE](#25-gue-gue) | `regulatory-genomics` | 51 | 13 |
-| 2.6 | [CM4AI/AnVIL Cell Map Prediction DREAM Challenge](#26-cm4aianvil-cell-map-prediction-dream-challenge-cell-map-prediction-dream) | `single-cell-analysis` | 50 | 11 |
+| 2.6 | [CM4AI/AnVIL Cell Map Prediction DREAM Challenge](#26-cm4aianvil-cell-map-prediction-dream-challenge-cell-map-prediction-dream) | `single-cell-analysis` | 51 | 11 |
 | 2.7 | [ASAP Discovery x OpenADMET Antiviral Competition](#27-asap-discovery-x-openadmet-antiviral-competition-asap-antiviral-competition) | `drug-target-interaction` | 58 | 12 |
 | 2.8 | [BEELINE](#28-beeline-beeline) | `systems-biology` | 45 | 12 |
 | 2.9 | [BixBench3](#29-bixbench3-bixbench3) | `bioinformatics-analysis` | 45 | 12 |
@@ -1198,11 +1198,11 @@ Considered and rejected:
 
 ### 2.6 CM4AI/AnVIL Cell Map Prediction DREAM Challenge (cell-map-prediction-dream)
 
-`data/benchmarks/biology-genetics/cell-map-prediction-dream.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-28 · last verified 2026-11-28
+`data/benchmarks/biology-genetics/cell-map-prediction-dream.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-28 · last verified 2026-12-11
 
 *Generate a protein's immunofluorescence channel in iPSCs from its sequence and three reference stains (2026-27).*
 
-A DREAM Challenge from the NIH Bridge2AI Cell Maps for AI (CM4AI) project and NHGRI's AnVIL cloud platform, on Synapse. For each cell, a submitted model receives three reference stains (nucleus, microtubules and endoplasmic reticulum) as 512 x 512 8-bit images and the amino-acid sequence of a target protein, and must generate the protein's immunofluorescence channel, showing where in that cell the protein localises. Entrants submit the model itself (a WDL task, a public container image and a weights file), which the organisers run offline on one L4 GPU against a hidden test set of unpublished CM4AI images of KOLF2.1J induced pluripotent stem cells; no test image leaves them. The home page gives the test set as 50,000 cells for 500 disclosed proteins and 50,000 cells for 400 undisclosed ones (the Data page says about 500 proteins and 50,000 cells). Training data are open: 1,245,396 single-cell crops from the Human Protein Atlas (v25, 39 cell lines) and 104,352 KOLF2.1J cells for 495 antibodies, both CC BY 4.0. The benchmark module the organisers use scores pixel agreement (MAE, RMSE, maximum error and cosine similarity, each mapped to 0-1 and averaged); the announced final evaluation instead asks four questions, location, arrangement, realism and cell-to-cell variability over several seeded runs, each scaled between simple guesses (0) and another real cell of the same protein (1), with the metrics still undecided. The challenge launched on 2026-10-19; a Phase 1 round taking up to three submissions per entrant closed on 2026-12-01, the challenge ends on 2027-02-01, and the top three win cash prizes and Google Cloud credits, credited to NIH support. Organiser-affiliated labs may enter as labelled judge's entries.
+A DREAM Challenge from the NIH Bridge2AI Cell Maps for AI (CM4AI) project and NHGRI's AnVIL cloud platform, on Synapse. For each cell, a submitted model receives three reference stains (nucleus, microtubules and endoplasmic reticulum) as 512 x 512 8-bit images and the amino-acid sequence of a target protein, and must generate the protein's immunofluorescence channel, showing where in that cell the protein localises. Entrants submit the model itself (a WDL task, a public container image and a weights file), which the organisers run offline on one L4 GPU against a hidden test set of unpublished CM4AI images of KOLF2.1J induced pluripotent stem cells; no test image leaves them. The home page gives the test set as 50,000 cells for 500 disclosed proteins and 50,000 cells for 400 undisclosed ones (the Data page says about 500 proteins and 50,000 cells). Training data are open: 1,245,396 single-cell crops from the Human Protein Atlas (v25, 39 cell lines) and 104,352 KOLF2.1J cells for 495 antibodies, both CC BY 4.0. The benchmark module the organisers use scores pixel agreement (MAE, RMSE, maximum error and cosine similarity, each mapped to 0-1 and averaged); the announced final evaluation instead asks four questions, location, arrangement, realism and cell-to-cell variability over several seeded runs, each scaled between simple guesses (0) and another real cell of the same protein (1), with the metrics still undecided. The challenge launched on 2026-10-19; a Phase 1 round taking up to three submissions per entrant ran to 2026-12-10 (the timeline's deadline was 1 December), a second round of three runs to 2027-01-06, the challenge ends on 2027-02-01, and the top three win cash prizes and Google Cloud credits, credited to NIH support. Organiser-affiliated labs may enter as labelled judge's entries.
 
 | Classification | |
 | --- | --- |
@@ -1212,7 +1212,7 @@ A DREAM Challenge from the NIH Bridge2AI Cell Maps for AI (CM4AI) project and NH
 | Evaluation methods | statistical-fit, composite |
 | Designed for | scientific-surrogate-model |
 | Evaluation target · execution mode · ground truth | learned-system · automated · experimental |
-| Lifecycle · activity | active · results-pending |
+| Lifecycle · activity | active · accepting-submissions |
 | Data access · refresh · contamination risk | private-test-server · null · low |
 | Reproducibility tier · harness | not-independently-reproducible · official-harness |
 | Maintainer type · submission process | community-collective · containerized-algorithm-submission |
@@ -1235,18 +1235,20 @@ A DREAM Challenge from the NIH Bridge2AI Cell Maps for AI (CM4AI) project and NH
 | S8 | `src-synapse-cm4ai-dream-evaluation-resources` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643950](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643950) | [capture 2026-11-28](https://web.archive.org/web/20261128031004/https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643950) |
 | S9 | `src-github-cm4ai-evaluate-readme` | repository · GitHub | [raw.githubusercontent.com/cm4ai-anvil-dream-challenge/cm4ai-evaluate/...](https://raw.githubusercontent.com/cm4ai-anvil-dream-challenge/cm4ai-evaluate/8eaca7279e706ab7d071413b0c1bd537f23c03be/README.md) | [capture 2026-11-28](https://web.archive.org/web/20261128030113/https://raw.githubusercontent.com/cm4ai-anvil-dream-challenge/cm4ai-evaluate/8eaca7279e706ab7d071413b0c1bd537f23c03be/README.md) |
 | S10 | `src-synapse-api-cm4ai-dream-participant-count` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/teamMembers/count/3613145](https://repo-prod.prod.sagebase.org/repo/v1/teamMembers/count/3613145) | [capture 2026-11-28](https://web.archive.org/web/20261128030556/https://repo-prod.prod.sagebase.org/repo/v1/teamMembers/count/3613145) |
-| S11 | `src-synapse-api-cm4ai-dream-round-596` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/evaluation/9620108/round/596](https://repo-prod.prod.sagebase.org/repo/v1/evaluation/9620108/round/596) | [capture 2026-11-28](https://web.archive.org/web/20261128030716/https://repo-prod.prod.sagebase.org/repo/v1/evaluation/9620108/round/596) |
+| S11 | `src-synapse-api-cm4ai-dream-round-618` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/evaluation/9620108/round/618](https://repo-prod.prod.sagebase.org/repo/v1/evaluation/9620108/round/618) | none (pending) |
 | S12 | `src-synapse-cm4ai-dream-submission-format` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643946](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643946) | [capture 2026-11-28](https://web.archive.org/web/20261128031219/https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643946) |
 | S13 | `src-synapse-cm4ai-dream-rules` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643936](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643936) | none (withheld) |
 | S14 | `src-synapse-cm4ai-dream-how-to-participate` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643937](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643937) | [capture 2026-11-28](https://web.archive.org/web/20261128031049/https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643937) |
 | S15 | `src-biorxiv-2024-05-21-589311` | preprint · bioRxiv | [www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.110...](https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1101%2F2024.05.21.589311%22&format=json&resultType=core) | none (not-required) |
 | S16 | `src-synapse-cm4ai-dream-cli` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643948](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643948) | [capture 2026-11-28](https://web.archive.org/web/20261128030856/https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643948) |
 | S17 | `src-github-anvil-dream-participant-license` | repository · GitHub | [raw.githubusercontent.com/cm4ai-anvil-dream-challenge/anvil-dream-par...](https://raw.githubusercontent.com/cm4ai-anvil-dream-challenge/anvil-dream-participant/90c8baf6cabd7bcacade0adb20e5c51a9b77901e/LICENSE) | [capture 2026-11-28](https://web.archive.org/web/20261128030006/https://raw.githubusercontent.com/cm4ai-anvil-dream-challenge/anvil-dream-participant/90c8baf6cabd7bcacade0adb20e5c51a9b77901e/LICENSE) |
-| S18 | `src-github-anvil-dream-participant-readme` | repository · GitHub | [raw.githubusercontent.com/cm4ai-anvil-dream-challenge/anvil-dream-par...](https://raw.githubusercontent.com/cm4ai-anvil-dream-challenge/anvil-dream-participant/90c8baf6cabd7bcacade0adb20e5c51a9b77901e/README.md) | [capture 2026-11-28](https://web.archive.org/web/20261128030032/https://raw.githubusercontent.com/cm4ai-anvil-dream-challenge/anvil-dream-participant/90c8baf6cabd7bcacade0adb20e5c51a9b77901e/README.md) |
-| S19 | `src-synapse-cm4ai-dream-proticelli-example` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643951](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643951) | [capture 2026-11-28](https://web.archive.org/web/20261128031121/https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643951) |
-| S20 | `src-synapse-cm4ai-dream-quickstart` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643952](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643952) | [capture 2026-11-28](https://web.archive.org/web/20261128031132/https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643952) |
+| S18 | `src-synapse-api-cm4ai-dream-round-596` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/evaluation/9620108/round/596](https://repo-prod.prod.sagebase.org/repo/v1/evaluation/9620108/round/596) | [capture 2026-11-28](https://web.archive.org/web/20261128030716/https://repo-prod.prod.sagebase.org/repo/v1/evaluation/9620108/round/596) |
+| S19 | `src-github-anvil-dream-participant-readme` | repository · GitHub | [raw.githubusercontent.com/cm4ai-anvil-dream-challenge/anvil-dream-par...](https://raw.githubusercontent.com/cm4ai-anvil-dream-challenge/anvil-dream-participant/90c8baf6cabd7bcacade0adb20e5c51a9b77901e/README.md) | [capture 2026-11-28](https://web.archive.org/web/20261128030032/https://raw.githubusercontent.com/cm4ai-anvil-dream-challenge/anvil-dream-participant/90c8baf6cabd7bcacade0adb20e5c51a9b77901e/README.md) |
+| S20 | `src-synapse-cm4ai-dream-proticelli-example` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643951](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643951) | [capture 2026-11-28](https://web.archive.org/web/20261128031121/https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643951) |
+| S21 | `src-synapse-cm4ai-dream-quickstart` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643952](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643952) | [capture 2026-11-28](https://web.archive.org/web/20261128031132/https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643952) |
+| S22 | `src-synapse-api-cm4ai-dream-round-596-2026-12-11` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/evaluation/9620108/round/596](https://repo-prod.prod.sagebase.org/repo/v1/evaluation/9620108/round/596) | none (pending) |
 
-**Evidence** (50 quoted fields), by checklist area:
+**Evidence** (51 quoted fields), by checklist area:
 
 #### cell-map-prediction-dream · Identity and id
 
@@ -1375,23 +1377,25 @@ Considered and rejected:
 #### cell-map-prediction-dream · Lifecycle and activity
 
 - `lifecycle` = active · [S10][cell-map-prediction-dream-s10]
-  - why: The challenge is running. Its Phase 1 round closed at the timeline's 1 December deadline with interim results to come and a final submission deadline of 2027-02-01, and the participant team, which registering joins, had 97 members on 2026-11-28; the Results page is built to list scored submissions, though its table could not be read anonymously.
+  - why: The challenge is running. Its Phase 1 round closed on 2026-12-10, a second round is open to 2027-01-06, the final submission deadline is 2027-02-01, and the participant team, which registering joins, had 97 members on 2026-11-28 (116 on 2026-12-11, read, not cited); the Results page is built to list scored submissions, though its table could not be read anonymously.
   > {"count":97}
-- `activity` = results-pending · [S11][cell-map-prediction-dream-s11]
-  - why: The Phase 1 round closed at 00:59 UTC on 2026-12-02 and its interim results are not yet published, so the numbered round is closed to entry with results to come (ADR-0020's results-pending); no later round is listed.
-  > "roundStart":"2026-10-20T16:00:00.000Z","roundEnd":"2026-12-02T00:59:00.000Z"
+- `activity` = accepting-submissions · [S11][cell-map-prediction-dream-s11]
+  - why: Round 618 of the challenge's submission queue is open now (2026-12-10 20:01 UTC to 2027-01-06 07:59 UTC) and takes three submissions per entrant.
+  > "roundStart":"2026-12-10T20:01:00.000Z","roundEnd":"2027-01-06T07:59:00.000Z"
 - `events` = name Bridge2AI Open House, 20 October 2026; kind launch-event · [S2][cell-map-prediction-dream-s2]
   > October 20th, 2026: Bridge2AI Open House
-- `events` = name Phase 1 deadline, 1 December 2026 (interim results); kind interim-deadline · [S2][cell-map-prediction-dream-s2]
+- `events` = name Phase 1 deadline, 1 December 2026 on the timeline (interim results); the round's end was later moved to 10 December 2026, 20:00 UTC; kind interim-deadline · [S2][cell-map-prediction-dream-s2]
   > December 1st, 2026: Phase 1 deadline
+- `events` = name Round 618 of the submission queue, 10 December 2026 to 6 January 2027; kind submission-round · [S11][cell-map-prediction-dream-s11]
+  > "roundStart":"2026-12-10T20:01:00.000Z","roundEnd":"2027-01-06T07:59:00.000Z"
 - `events` = name Challenge end, 1 February 2027; kind final-deadline · [S2][cell-map-prediction-dream-s2]
   > February 1st, 2027: Challenge End
-- `history` = date 2026-10-20; event channel-opened; field governance.submission\_process; to containerized-algorithm-submission · [S11][cell-map-prediction-dream-s11]
+- `history` = date 2026-10-20; event channel-opened; field governance.submission\_process; to containerized-algorithm-submission · [S18][cell-map-prediction-dream-s18]
   > "roundStart":"2026-10-20T16:00:00.000Z","roundEnd":"2026-12-02T00:59:00.000Z"
 
 **Open review checks** (11):
 
-1. (field `activity`) Re-checked on 2026-12-02, after round 596 closed at 00:59 UTC: no later round on queue 9620108, the Results table still refuses an anonymous read, the wiki pages are unchanged since 2026-11-18, the participant repository has had no commit since 2026-11-13, and the participant team had 104 members (read, not cited). Re-check when a final round opens (then accepting-submissions) or interim results are posted: whether the Results table becomes readable without an account and what it shows, whether the final metrics are published (then add model-derived-metric for SubCell features and move ceiling\_anchor\_type to experimental-replicate), and whether the undisclosed half is reported separately. Also re-check after 2027-02-01. · [S2][cell-map-prediction-dream-s2]
+1. (field `activity`) Re-checked on 2026-12-02, after round 596 closed at 00:59 UTC: no later round on queue 9620108, the Results table still refuses an anonymous read, the wiki pages are unchanged since 2026-11-18, the participant repository has had no commit since 2026-11-13, and the participant team had 104 members (read, not cited). Re-checked on 2026-12-11: round 596's end had moved to 2026-12-10 20:00 UTC and round 618 is open from 2026-12-10 20:01 UTC to 2027-01-06 07:59 UTC, so activity is accepting-submissions again; the wiki pages and the participant repository are unchanged, and the team has 116 members (read, not cited). Whether round 618 is Phase 2 or the final round is not stated. Re-check after 2027-01-06 (results-pending, or a later round) and when interim results are posted: whether the Results table becomes readable without an account and what it shows, whether the final metrics are published (then add model-derived-metric for SubCell features and move ceiling\_anchor\_type to experimental-replicate), and whether the undisclosed half is reported separately. Also re-check after 2027-02-01. · [S2][cell-map-prediction-dream-s2]
    > December 1st, 2026: Phase 1 deadline
 2. (field `domain`, needs a specialist) Placement. No biology-genetics leaf covers subcellular protein localisation or image-based spatial proteomics; bench tag-gap logged the miss (2026-11-27-cell-map-prediction-dream-001, proposed biology-genetics/subcellular-localization). single-cell-analysis is taken through its modality-prediction arm, although the leaf is written for omics measurements; protein-function-prediction is the other near call. vision/image-generation as secondary rests on the announced realism and variability questions, since the implemented score is pixel error against a reference.
 3. (field `evaluation_method`) Two scoring designs. The Evaluation page describes four calibrated questions combined with fixed weights, while the Evaluation Resources page and the participant package give the benchmark the organisers run as an equal mean of four pixel-agreement components, and cm4ai-evaluate says no metric is final. evaluation\_method, ceiling\_anchor\_type and the task's scoring follow the implemented score; which one produced the Results page's score column was not read. · [S7][cell-map-prediction-dream-s7]
@@ -1405,7 +1409,7 @@ Considered and rejected:
 7. (field `governance.maintainer_type`) maintainer\_type community-collective, from several organising labs and a shared GitHub organisation. academic-lab (one laboratory's organisation account holds the training copy on Hugging Face) or government-agency (NHGRI funds the challenge through the CM4AI award and AnVIL runs it) would follow from naming a single holder; DREAM5 was recorded as conference-workshop for the DREAM series.
 8. (field `designed_for_subjects`) designed\_for\_subjects is scientific-surrogate-model alone. generative-media-model also fits the entrants, but with composite it resolves the model-graded profile and its prompting fields; if the final score adds model-derived metrics, revisit both the subject and the profile.
 9. (field `data.contamination_risk_note`, needs a specialist) The 400 undisclosed proteins may have Human Protein Atlas images in other cell lines, since HPA-train covers 15,674 antibodies, which would make the undisclosed half unseen in KOLF2.1J only. The organisers say held-out benchmarks must exclude HPA and OpenCell, but not whether this test set does.
-10. (field `liveness`) The Results page is a query of a Synapse submission view (syn77802699), which answered an anonymous read with 403, so no scored submission, submission count or update date was read and liveness.leaderboard\_last\_updated is unset. The participant README also links the challenge site at another Synapse project (syn74338981), which answered 403 too and may be a staging copy. · [S18][cell-map-prediction-dream-s18]
+10. (field `liveness`) The Results page is a query of a Synapse submission view (syn77802699), which answered an anonymous read with 403, so no scored submission, submission count or update date was read and liveness.leaderboard\_last\_updated is unset. The participant README also links the challenge site at another Synapse project (syn74338981), which answered 403 too and may be a staging copy. · [S19][cell-map-prediction-dream-s19]
    > \[challenge site on Synapse\](https://www.synapse.org/Synapse:syn74338981/wiki/639954)
 11. (field `released`) The DREAM Challenges post still files the challenge under Pre-Register (2026-09-30), not updated since the launch; the dates here rest on the Synapse pages and the round record. · [S3][cell-map-prediction-dream-s3]
    > Pre-Register The spatial organization of proteins within cells underpins nearly all cellular functions.
@@ -1431,16 +1435,18 @@ Considered and rejected:
 [cell-map-prediction-dream-s8]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643950
 [cell-map-prediction-dream-s9]: https://raw.githubusercontent.com/cm4ai-anvil-dream-challenge/cm4ai-evaluate/8eaca7279e706ab7d071413b0c1bd537f23c03be/README.md
 [cell-map-prediction-dream-s10]: https://repo-prod.prod.sagebase.org/repo/v1/teamMembers/count/3613145
-[cell-map-prediction-dream-s11]: https://repo-prod.prod.sagebase.org/repo/v1/evaluation/9620108/round/596
+[cell-map-prediction-dream-s11]: https://repo-prod.prod.sagebase.org/repo/v1/evaluation/9620108/round/618
 [cell-map-prediction-dream-s12]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643946
 [cell-map-prediction-dream-s13]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643936
 [cell-map-prediction-dream-s14]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643937
 [cell-map-prediction-dream-s15]: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1101%2F2024.05.21.589311%22&format=json&resultType=core
 [cell-map-prediction-dream-s16]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643948
 [cell-map-prediction-dream-s17]: https://raw.githubusercontent.com/cm4ai-anvil-dream-challenge/anvil-dream-participant/90c8baf6cabd7bcacade0adb20e5c51a9b77901e/LICENSE
-[cell-map-prediction-dream-s18]: https://raw.githubusercontent.com/cm4ai-anvil-dream-challenge/anvil-dream-participant/90c8baf6cabd7bcacade0adb20e5c51a9b77901e/README.md
-[cell-map-prediction-dream-s19]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643951
-[cell-map-prediction-dream-s20]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643952
+[cell-map-prediction-dream-s18]: https://repo-prod.prod.sagebase.org/repo/v1/evaluation/9620108/round/596
+[cell-map-prediction-dream-s19]: https://raw.githubusercontent.com/cm4ai-anvil-dream-challenge/anvil-dream-participant/90c8baf6cabd7bcacade0adb20e5c51a9b77901e/README.md
+[cell-map-prediction-dream-s20]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643951
+[cell-map-prediction-dream-s21]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn77349038/wiki/643952
+[cell-map-prediction-dream-s22]: https://repo-prod.prod.sagebase.org/repo/v1/evaluation/9620108/round/596
 
 ### 2.7 ASAP Discovery x OpenADMET Antiviral Competition (asap-antiviral-competition)
 
