@@ -762,7 +762,7 @@ A benchmark and environment from XLANG Lab at the University of Hong Kong for mu
 | S9 | `src-xlang-blog-osworld-verified` | blog-post · XLANG Lab | [xlang.ai/blog/osworld-verified](https://xlang.ai/blog/osworld-verified) | none (withheld) |
 | S10 | `src-arxiv-2601-15876` | preprint · arXiv | [arxiv.org/abs/2601.15876](https://arxiv.org/abs/2601.15876) | none (not-required) |
 | S11 | `src-osworld-v1-site` | documentation · XLANG Lab | [osworld-v1.xlang.ai/](https://osworld-v1.xlang.ai/) | none (withheld) |
-| S12 | `src-epoch-osworld-2-1-review` | documentation · Epoch AI | [epoch.ai/benchmarks/osworld-2-1/review](https://epoch.ai/benchmarks/osworld-2-1/review) | none (pending) |
+| S12 | `src-epoch-osworld-2-1-review` | documentation · Epoch AI | [epoch.ai/benchmarks/osworld-2-1/review](https://epoch.ai/benchmarks/osworld-2-1/review) | [capture 2026-12-11](https://web.archive.org/web/20261211051535/https://epoch.ai/benchmarks/osworld-2-1/review) |
 | S13 | `src-github-osworld-release-desktop-env-1-0-3` | repository · GitHub | [api.github.com/repos/xlang-ai/OSWorld/releases/tags/desktop-env-v1.0.3](https://api.github.com/repos/xlang-ai/OSWorld/releases/tags/desktop-env-v1.0.3) | none (withheld) |
 
 **Evidence** (50 quoted fields), by checklist area:
@@ -1708,7 +1708,7 @@ A long-horizon agent benchmark from Andon Labs. A model is told to run a vending
 | S3 | `src-arxiv-2502-15840-v1` | preprint · arXiv | [arxiv.org/pdf/2502.15840v1](https://arxiv.org/pdf/2502.15840v1) | none (not-required) |
 | S4 | `src-andonlabs-vending-bench-arena` | leaderboard-page · Andon Labs | [andonlabs.com/evals/vending-bench-arena](https://andonlabs.com/evals/vending-bench-arena) | [capture 2026-11-04](https://web.archive.org/web/20261104150717/https://andonlabs.com/evals/vending-bench-arena) |
 | S5 | `src-arxiv-2602-09514-v3` | preprint · arXiv | [arxiv.org/pdf/2602.09514v3](https://arxiv.org/pdf/2602.09514v3) | none (not-required) |
-| S6 | `src-epoch-vending-bench-2-review` | documentation · Epoch AI | [epoch.ai/benchmarks/vending-bench-2/review](https://epoch.ai/benchmarks/vending-bench-2/review) | none (pending) |
+| S6 | `src-epoch-vending-bench-2-review` | documentation · Epoch AI | [epoch.ai/benchmarks/vending-bench-2/review](https://epoch.ai/benchmarks/vending-bench-2/review) | [capture 2026-12-11](https://web.archive.org/web/20261211134855/https://epoch.ai/benchmarks/vending-bench-2/review) |
 | S7 | `src-arxiv-2502-15840` | preprint · arXiv | [arxiv.org/abs/2502.15840](https://arxiv.org/abs/2502.15840) | none (not-required) |
 
 **Evidence** (38 quoted fields), by checklist area:
