@@ -351,7 +351,8 @@ def test_the_entries_carry_the_reconciled_fields():
     swe, casp, robo = by['swe-bench.yaml'], by['casp.yaml'], by['roboarena.yaml']
     assert swe.external_ids.arxiv == '2310.06770' and swe.data.size[0].count == 2294
     assert swe.execution.code_licence == 'MIT' and swe.lineage.role == 'root' and len(swe.lineage.variants) == 4
-    assert casp.activity == 'unknown' and 'assessment-in-progress' in casp.tags
+    # unknown, with the assessment-in-progress tag standing in, until CASP17's results and conference (2026-12-11)
+    assert casp.activity == 'between-rounds' and 'assessment-in-progress' not in casp.tags
     assert 'Critical Assessment of Techniques for Protein Structure Prediction' in casp.aliases
     assert [c.class_ for c in casp.entrant_classes] == ['server', 'expert']
     assert robo.task.exists is False
