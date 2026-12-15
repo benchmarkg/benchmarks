@@ -6,8 +6,10 @@
 # page; the repository's README and pyproject.toml at commit c0dafaf, pyproject.toml at the 3.0.0 tag, README and
 # setup.py at the v2.0.0 tag, and setup.py at a 2019 commit; the GitHub API's release list; three documentation
 # pages (benchmark descriptions, evaluation, reward functions); the Farama Foundation's About page; and the abstract
-# pages of METTA (arXiv 2610.31656) and Evo-World (arXiv 2610.12936), 2026 papers that report on it. Every quote
-# below is checked by the quote-substring validator against those Sources' committed extracts.
+# pages of METTA (arXiv 2610.31656) and Evo-World (arXiv 2610.12936), 2026 papers that report on it. Followed up on
+# 2026-12-15 for release v3.1.2 (2026-11-30): its release record and pyproject.toml at its tag commit b9839f6, with
+# every earlier Source re-read. Every quote below is checked by the quote-substring validator against those
+# Sources' committed extracts.
 
 id: meta-world
 name: Meta-World
@@ -187,8 +189,8 @@ as_used:
 lifecycle: active
 lifecycle_basis:
   reason: Results are still being produced, among them METTA's on ML10 and ML45 in October 2026, and
-    the maintainers published release v3.1.1 on 2026-06-28; the repository was last pushed on
-    2026-10-09 (GitHub API).
+    the maintainers published release v3.1.2 on 2026-11-30, five months after v3.1.1; the default
+    branch's newest commit is of 2026-12-08 (GitHub API, read 2026-12-15).
   source: src-arxiv-2610-31656
   quote: On unseen held-out Meta-World ML10/45 test environments, METTA achieves a success rate over
     $50\%$ while maintaining a low training budget and short wall-clock time.
@@ -251,8 +253,8 @@ data:
   refresh: versioned-releases
   refresh_basis:
     reason: The environments carry version suffixes (-v1, -v2, -v3) and the package has tagged
-      releases (v2.0.0, 3.0.0, v3.1.1). The change from -v1 to -v2 was not announced as a release,
-      which Meta-World+ was written to remedy.
+      releases (v2.0.0, 3.0.0, v3.1.1, v3.1.2). The change from -v1 to -v2 was not announced as a
+      release, which Meta-World+ was written to remedy.
     source: src-arxiv-2505-11289-v2
     quote: This work highlights the need for explicit versioning of software benchmarks that
       researchers should report in their works.
@@ -345,23 +347,28 @@ governance:
 execution:
   compute_tier: simulator-required
   compute_tier_note: Every run needs MuJoCo -- through mujoco-py up to v2.0.0, through MuJoCo's own
-    Python bindings since 3.0.0, pinned at mujoco 3.3.0 since v3.1.1 -- with Python 3.11 to 3.13 on
-    Linux or macOS. Meta-World+'s runs took about 6 hours for MT10, 12 for MT25 and 25 for MT50 on
-    an AMD Epyc 7402 with one NVIDIA A100.
+    Python bindings since 3.0.0, pinned at mujoco 3.3.0 since v3.1.1 and, since v3.1.2, only below
+    Python 3.14 -- with Python 3.11 or later (v3.1.2 lists 3.11 to 3.15) on Linux or macOS.
+    Meta-World+'s runs took about 6 hours for MT10, 12 for MT25 and 25 for MT50 on an AMD Epyc 7402
+    with one NVIDIA A100.
   compute_tier_source: src-arxiv-2505-11289-v2
   compute_tier_quote: on an AMD Epyc 7402 24-Core Processor with an NVIDIA A100 PCI GPU
   reproducibility_tier: automatable-with-simulator
   reproducibility_tier_basis:
-    reason: A run is fully automatic, but only inside MuJoCo at the version the release pins.
-    source: src-github-metaworld-pyproject
-    quote: '"mujoco==3.3.0",'
+    reason: A run is fully automatic, but only inside MuJoCo at the version the release pins; v3.1.2
+      pins it below Python 3.14 only.
+    source: src-github-metaworld-pyproject-v3-1-2
+    quote: "\"mujoco==3.3.0; python_version < '3.14'\","
   reproducibility_blockers:
     - specific-simulator-build
   reproducibility_blockers_note: >
-    Scores depend on Meta-World's environment version and the simulator build together. The releases pinned:
-    mujoco-py >=2.0,<2.1 with gym 0.12.1 (the 2019 code); mujoco-py >=2.0,<2.2 with gym >=0.15.4 (v2.0.0);
-    mujoco >=3.0.0 with Gymnasium (3.0.0); mujoco ==3.3.0 (v3.1.1), because MuJoCo releases after 3.3.0
-    represent contacts differently. The reward function (V1 or V2) is a separate choice since 3.0.0.
+    Scores depend on Meta-World's environment version and the simulator build together. The releases
+    pinned: mujoco-py >=2.0,<2.1 with gym 0.12.1 (the 2019 code); mujoco-py >=2.0,<2.2 with gym
+    >=0.15.4 (v2.0.0); mujoco >=3.0.0 with Gymnasium (3.0.0); mujoco ==3.3.0 (v3.1.1), because
+    MuJoCo releases after 3.3.0 represent contacts differently; mujoco ==3.3.0 below Python 3.14 and
+    >=3.3.0,<4 from Python 3.14 (v3.1.2), so under v3.1.2 the Python version decides which MuJoCo,
+    and which contact handling, a run gets. The reward function (V1 or V2) is a separate choice
+    since 3.0.0.
   reproducibility_blockers_source: src-github-api-metaworld-releases
   reproducibility_blockers_quote: The major change from v3.0.0 to v3.1.1 is the pinning of
     `mujoco==3.3.0` due to some changes with how mujoco represents contacts between objects in
@@ -392,8 +399,9 @@ execution:
 comparability:
   # Beyond the simulation profile: the score depends on Meta-World's release and the MuJoCo build together.
   # simulator is MuJoCo (through mujoco-py before 3.0.0, its own bindings since) and simulator_version the MuJoCo
-  # release the package pinned (mujoco==3.3.0 in v3.1.1). harness carries the metaworld release, the environment
-  # suffix (-v1, -v2, -v3) and reward_func_version (V1 or V2), which no condition field names; subset_used the task
+  # release the package pinned (mujoco==3.3.0 in v3.1.1; in v3.1.2 only below Python 3.14, so a v3.1.2 result
+  # states its MuJoCo build). harness carries the metaworld release, the environment suffix (-v1, -v2, -v3) and
+  # reward_func_version (V1 or V2), which no condition field names; subset_used the task
   # set (MT10, MT50, ML10, ML45, MT25, ML25, ML1/MT1 with its task, or a custom set); n_samples the evaluation
   # episodes and seeds; training_data_policy whether the policy learned by online RL or from demonstrations.
   material_extra:
@@ -405,9 +413,9 @@ comparability:
     - training_data_policy
 
 liveness:
-  repo_last_commit: 2026-10-09
+  repo_last_commit: 2026-12-08
   reproduction_script_present: true
-  last_checked: 2026-11-10
+  last_checked: 2026-12-15
 
 homepage: https://metaworld.farama.org/
 repository: https://github.com/Farama-Foundation/Metaworld
@@ -473,10 +481,25 @@ versions:
       differently; fixes the button-press dense rewards and adds render options and a camera. v3.1.0
       was skipped.
     supersedes_version: 3.0.0
-    frozen: false
+    superseded_by: 3.1.2
+    frozen: true
     sources:
       - src-github-api-metaworld-releases
       - src-github-metaworld-pyproject
+  - version: 3.1.2
+    label: metaworld 3.1.2 (Python 3.11 and later; MuJoCo pinned below Python 3.14 only)
+    version_kind: revision
+    released: 2026-11-30
+    items: 50
+    changes: Drops Python 3.10 and adds Python 3.14 and 3.15. mujoco stays pinned at 3.3.0 below
+      Python 3.14, but from Python 3.14 any mujoco from 3.3.0 below 4 is allowed, the releases whose
+      contact handling v3.1.1 pinned against. The release notes list documentation, CI and packaging
+      changes besides the Python range, and no change to tasks, rewards or evaluation.
+    supersedes_version: 3.1.1
+    frozen: false
+    sources:
+      - src-github-api-metaworld-release-v3-1-2
+      - src-github-metaworld-pyproject-v3-1-2
 
 subsets:
   - id: meta-world#mt1
@@ -607,7 +630,7 @@ tags:
 curation:
   added_by: agent (P1-S5-T02)
   added_on: 2026-11-04
-  last_verified: 2026-11-04
+  last_verified: 2026-12-15
   verification_status: ai-drafted-unverified
   sources:
     - src-arxiv-1910-10897-v2
@@ -622,6 +645,8 @@ curation:
     - src-github-metaworld-setup-v2-0-0
     - src-github-metaworld-setup-2019
     - src-github-api-metaworld-releases
+    - src-github-api-metaworld-release-v3-1-2
+    - src-github-metaworld-pyproject-v3-1-2
     - src-metaworld-docs-benchmark-descriptions
     - src-metaworld-docs-evaluation
     - src-metaworld-docs-reward-functions
@@ -629,12 +654,16 @@ curation:
     - src-arxiv-2610-31656
     - src-arxiv-2610-12936
   sources_note: >
-    The Meta-World paper's v2 and v1 PDFs and the Meta-World+ paper's v2 PDF (DOIs, not archived) read
-    as text; both abstract pages for dates and venues; the README and pyproject.toml at commit c0dafaf
-    on main, pyproject.toml at the 3.0.0 tag, README and setup.py at the v2.0.0 tag and setup.py at commit
-    ed59610 (2019), for the simulator each release pins; the GitHub API's release list; three documentation
-    pages and the Farama Foundation's About page with scripts and styles stripped; and the abstract pages
-    of METTA and Evo-World as evidence of current use.
+    The Meta-World paper's v2 and v1 PDFs and the Meta-World+ paper's v2 PDF (DOIs, not archived)
+    read as text; both abstract pages for dates and venues; the README and pyproject.toml at commit
+    c0dafaf on main, pyproject.toml at the 3.0.0 tag, README and setup.py at the v2.0.0 tag and
+    setup.py at commit ed59610 (2019), for the simulator each release pins; the GitHub API's release
+    list; three documentation pages and the Farama Foundation's About page with scripts and styles
+    stripped; and the abstract pages of METTA and Evo-World as evidence of current use. On
+    2026-12-15 the v3.1.2 release record (withheld: it names contributors' GitHub accounts) and
+    pyproject.toml at the tag commit b9839f6 were added, and every earlier Source was re-read: all
+    quotes the entry cites still hold, no paper has a new arXiv version, and the release list
+    changed only by v3.1.2.
   confidence: medium
   review_checks:
     - check: Embodiment. Meta-World's claim is about multi-task and meta-RL algorithms, as
@@ -678,6 +707,14 @@ curation:
       field: versions
       source: src-github-api-metaworld-releases
       quote: dense rewards for button press fixed
+    - check: v3.1.2 lifts the MuJoCo pin from Python 3.14 on (mujoco >=3.3.0,<4), the pin v3.1.1 set
+        because later MuJoCo releases represent contacts differently, so two v3.1.2 runs can differ
+        by Python version alone. breaking is left false, since below Python 3.14 nothing changes,
+        and simulator_version, already material, carries the MuJoCo build a result used; marking
+        3.1.2 breaking is the alternative. The release notes do not mention the change.
+      field: versions
+      source: src-github-metaworld-pyproject-v3-1-2
+      quote: "\"mujoco>=3.3.0,<4; python_version >= '3.14'\","
     - check: Task-set counts disagree across sources. ML1's held-out goals are 50 in the paper and
         10 in the documentation, and ML10 has 3 test tasks in the README at v2.0.0 but 5 in both
         papers and the current documentation.
