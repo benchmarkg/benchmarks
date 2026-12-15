@@ -34,9 +34,13 @@ const year = (c: CiteFacts) => c.retrieved_at.slice(0, 4);
 const note = (c: CiteFacts) => `Entry ${c.entity_id} at commit ${sha(c.commit_sha)}`
   + `${c.release_tag != null ? `, release ${c.release_tag}` : ''}, retrieved ${c.retrieved_at}`;
 
-/** BibTeX's specials, escaped, so a title with & or % or _ cannot break the entry. */
-const tex = (s: string) => s.replace(/\\/g, '\\textbackslash{}').replace(/([&%$#_{}])/g, '\\$1')
-  .replace(/~/g, '\\textasciitilde{}').replace(/\^/g, '\\textasciicircum{}');
+/** BibTeX's specials, escaped, so a title with & or % or _ cannot break the entry. One pass, so the braces of the
+ *  \textbackslash{} a backslash becomes are not escaped again; tools/build/citation.py reverses exactly these, and
+ *  test/fixtures/bibtex-specials.json holds both to one line. */
+const TEX_WORDS: Record<string, string> = {
+  '\\': '\\textbackslash{}', '~': '\\textasciitilde{}', '^': '\\textasciicircum{}',
+};
+const tex = (s: string) => s.replace(/[\\&%$#_{}~^]/g, (ch) => TEX_WORDS[ch] ?? `\\${ch}`);
 
 export function bibtex(c: CiteFacts): string {
   return [

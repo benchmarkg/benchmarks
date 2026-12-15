@@ -38,6 +38,10 @@ INLINE_JSONLD = re.compile(r'<script type="application/ld\+json" data-croissant>
 PERMALINK = re.compile(r'^https://github\.com/benchmarkg/benchmarks/blob/([0-9a-f]{40})/(data/benchmarks/[^/]+/[^/]+\.yaml)$')
 ARTIFACT = re.compile(r'/data/(?:latest/)?[\w./-]*\.json|/data/latest/')
 FOOTER_SENTENCE = 'An artifact URL is a cache key, not a citation'
+# The escapes site/src/lib/cite.ts writes into a BibTeX field: a word for \ ~ ^, a backslash before & % $ # _ { }.
+# site/test/fixtures/bibtex-specials.json holds the site and this reader to one line.
+TEX_WORDS = {'textbackslash': '\\', 'textasciitilde': '~', 'textasciicircum': '^'}
+TEX_ESCAPE = re.compile(r'\\(?:(textbackslash|textasciitilde|textasciicircum)\{\}|([&%$#_{}]))')
 
 
 def concept_doi(root: str) -> str | None:
@@ -59,9 +63,13 @@ def parse_bibtex(text: str) -> dict:
     url = re.fullmatch(r'\\url\{(.+)\}', fields['howpublished'])
     if not url:
         raise ValueError('howpublished is not a \\url{}')
-    unescape = lambda s: re.sub(r'\\([&%$#_{}])', r'\1', s)
-    return {'key': m.group(1), 'title': unescape(fields['title']), 'url': url.group(1), 'doi': fields.get('doi'),
-            'note': unescape(fields['note']), 'year': fields['year']}
+    return {'key': m.group(1), 'title': unescape_tex(fields['title']), 'url': url.group(1), 'doi': fields.get('doi'),
+            'note': unescape_tex(fields['note']), 'year': fields['year']}
+
+
+def unescape_tex(s: str) -> str:
+    """A BibTeX field's text as cite.ts escaped it, back to the title it was given, in one pass (TEX_WORDS)."""
+    return TEX_ESCAPE.sub(lambda m: TEX_WORDS[m.group(1)] if m.group(1) else m.group(2), s)
 
 
 def parse_csl(text: str) -> dict:

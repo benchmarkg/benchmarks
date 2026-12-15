@@ -24,6 +24,7 @@ sys.path.insert(0, ROOT)
 from tools.build import citation  # noqa: E402
 
 SITE = os.path.join(ROOT, 'site')
+SPECIALS = os.path.join(SITE, 'test', 'fixtures', 'bibtex-specials.json')
 NPM = shutil.which('npm')
 FIXTURE = 'swe-bench'
 
@@ -96,6 +97,16 @@ def test_the_footer_carries_release_commit_timestamp_and_the_cache_key_sentence(
         assert re.search(r'data-release', foot) and re.search(r'data-commit="[0-9a-f]{40}"', foot), page
         assert re.search(r'datetime="\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ"', foot), page
         assert 'An artifact URL is a cache key, not a citation' in foot, page
+
+
+def test_every_escape_the_site_writes_reads_back_as_the_title():
+    """site/test/cite.test.mjs holds cite.ts to the fixture's line; this holds the reader to the same line, so a title
+    with ^ or ~ or a backslash (hyper-tau-bench's is 'τ^τ-bench') cites the same title in every format."""
+    with open(SPECIALS, encoding='utf-8') as fh:
+        specials = json.load(fh)
+    entry = ('@misc{k,\n  title = {%s},\n  author = {{A}},\n  year = {2026},\n  howpublished = {\\url{https://x.invalid/}},\n'
+             '  note = {n}\n}\n' % specials['bibtex'])
+    assert citation.parse_bibtex(entry)['title'] == specials['title']
 
 
 # ---- each check catches the failure it exists for ---------------------------------------------------------------------
