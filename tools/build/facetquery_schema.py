@@ -138,15 +138,20 @@ class Refused(ValueError):
 
 # ---- the slots ----------------------------------------------------------------------------------
 
-def slot_values(enums: dict, slot: str) -> list[str]:
-    """The facet-qualified values of one vocabulary slot, in enums.json order, retired terms left out."""
+def slot_terms(enums: dict, slot: str) -> list[dict]:
+    """The enums.json terms of one vocabulary slot, in enums.json order, retired terms left out."""
     vocabulary, which = FIELDS[slot]
     terms = [t for t in enums['vocabularies'][vocabulary]['terms'] if t.get('status') != 'retired']
     if vocabulary == 'domain':
         terms = [t for t in terms if (t.get('parent') is None) == (which == 'family')]
     elif which is not None:
         terms = [t for t in terms if t.get('field') == which]
-    return ['%s:%s' % (vocabulary, t['id']) for t in terms]
+    return terms
+
+
+def slot_values(enums: dict, slot: str) -> list[str]:
+    """The facet-qualified values of one vocabulary slot, in enums.json order, retired terms left out."""
+    return ['%s:%s' % (FIELDS[slot][0], t['id']) for t in slot_terms(enums, slot)]
 
 
 def _refusals(enums: dict) -> list[str]:

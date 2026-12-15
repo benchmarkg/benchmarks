@@ -24,7 +24,10 @@ directories the stale-file sweep reads.
 And facetquery.schema.json, F1's structured-output schema, from the enums.json the S8 emitter builds
 (tools/build/facetquery_schema.py, P6-S3-T01; 11 S4), so a taxonomy edit to one of its ten fields is drift too; it has
 no type file and no `$schema`/`$comment` banner, because it is the wire schema the worker sends and carries only the
-keywords structured outputs support. The entity JSON Schema
+keywords structured outputs support. And site/worker/prompts/facet-query.system.ts, F1's cached system prefix
+(tools/build/facetquery_prompt.py, P6-S3-T02; 11 S5 "Caching"), from the same enums.json, taxonomy/homographs.yaml
+and config/ai-models.yaml's F1 row, so a vocabulary edit that changes the prompt is drift as well; like the
+Croissant context it is one fixed path, outside the two directories the stale-file sweep reads. The entity JSON Schema
 is the VALIDATION schema -- what a hand-written or ingested record may contain -- so derived,
 computed fields (`execution.inspect_evals_available`, `Metric.higher_is_better`) are not in it.
 
@@ -144,6 +147,14 @@ def facetquery(root: str = ROOT) -> tuple[str, str]:
     return facetquery_schema.SCHEMA, json.dumps(body, indent=2, ensure_ascii=False) + '\n'
 
 
+def facetquery_prompt(root: str = ROOT) -> tuple[str, str]:
+    """(repo-relative path, content) of F1's cached system prefix (P6-S3-T02; 11 S5), from the same enums.json."""
+    if root not in sys.path:
+        sys.path.insert(0, root)
+    from tools.build import emit, facetquery_prompt as prompt
+    return prompt.render(emit.nfc(emit.enums_artifact()))
+
+
 def render(root: str = ROOT, json2ts: str | None = None) -> dict[str, str]:
     """Every generated file, repo-relative path -> content."""
     schemas = json_schemas(root)
@@ -152,6 +163,8 @@ def render(root: str = ROOT, json2ts: str | None = None) -> dict[str, str]:
     files[os.path.join(JSON_DIR, 'croissant-benchmark.schema.json').replace(os.sep, '/')] = \
         json.dumps(croissant_schema(root), indent=2, ensure_ascii=False) + '\n'
     path, content = facetquery(root)
+    files[path] = content
+    path, content = facetquery_prompt(root)
     files[path] = content
     path, context = croissant_context(root)
     files[path] = json.dumps(context, indent=2, ensure_ascii=False) + '\n'
