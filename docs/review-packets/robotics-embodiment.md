@@ -2,7 +2,7 @@
 
 # Review packet: Robotics and embodiment
 
-`robotics-embodiment` · 25 published entries · Core family · 15 subdomains · data as of 2026-12-08 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`robotics-embodiment` · 25 published entries · Core family · 15 subdomains · data as of 2026-12-15 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
@@ -55,7 +55,7 @@ Not in this packet (15): `a2rl-drone-championship`, `aerialvln`, `ai-driving-oly
 
 | # | Entry | Primary subdomain | Evidenced fields | Open review checks |
 | ---: | --- | --- | ---: | ---: |
-| 2.1 | [Meta-World](#21-meta-world-meta-world) | `manipulation` | 52 | 9 |
+| 2.1 | [Meta-World](#21-meta-world-meta-world) | `manipulation` | 52 | 10 |
 | 2.2 | [Bi-DexHands](#22-bi-dexhands-bi-dexhands) | `dexterous-manipulation` | 33 | 9 |
 | 2.3 | [RoboTwin](#23-robotwin-robotwin) | `bimanual-manipulation` | 28 | 8 |
 | 2.4 | [LocoMuJoCo](#24-locomujoco-locomujoco) | `locomotion` | 35 | 11 |
@@ -68,7 +68,7 @@ Not in this packet (15): `a2rl-drone-championship`, `aerialvln`, `ai-driving-oly
 
 ### 2.1 Meta-World (meta-world)
 
-`data/benchmarks/robotics-embodiment/meta-world.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-04 · last verified 2026-11-04
+`data/benchmarks/robotics-embodiment/meta-world.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-04 · last verified 2026-12-15
 
 *50 simulated Sawyer-arm manipulation tasks in multi-task and meta-RL task sets, scored by success rate.*
 
@@ -106,13 +106,15 @@ An open-source simulated benchmark of 50 robotic manipulation tasks performed by
 | S9 | `src-arxiv-2610-31656` | preprint · arXiv | [arxiv.org/abs/2610.31656](https://arxiv.org/abs/2610.31656) | none (not-required) |
 | S10 | `src-github-metaworld-readme-v2-0-0` | repository · GitHub | [raw.githubusercontent.com/Farama-Foundation/Metaworld/v2.0.0/README.md](https://raw.githubusercontent.com/Farama-Foundation/Metaworld/v2.0.0/README.md) | [capture 2026-11-04](https://web.archive.org/web/20261104182733/https://raw.githubusercontent.com/Farama-Foundation/Metaworld/v2.0.0/README.md) |
 | S11 | `src-farama-about` | documentation · Farama Foundation | [farama.org/about](https://farama.org/about) | [capture 2026-11-04](https://web.archive.org/web/20261104175339/https://farama.org/about) |
-| S12 | `src-github-metaworld-pyproject` | repository · GitHub | [raw.githubusercontent.com/Farama-Foundation/Metaworld/c0dafaf1557f31c...](https://raw.githubusercontent.com/Farama-Foundation/Metaworld/c0dafaf1557f31cad3b96ba2b62462f45638f5a5/pyproject.toml) | [capture 2026-11-04](https://web.archive.org/web/20261104182417/https://raw.githubusercontent.com/Farama-Foundation/Metaworld/c0dafaf1557f31cad3b96ba2b62462f45638f5a5/pyproject.toml) |
+| S12 | `src-github-metaworld-pyproject-v3-1-2` | repository · GitHub | [raw.githubusercontent.com/Farama-Foundation/Metaworld/b9839f6210b68c3...](https://raw.githubusercontent.com/Farama-Foundation/Metaworld/b9839f6210b68c38feb2ad92df33f8fd7c38d689/pyproject.toml) | [capture 2026-12-15](https://web.archive.org/web/20261215184459/https://raw.githubusercontent.com/Farama-Foundation/Metaworld/b9839f6210b68c38feb2ad92df33f8fd7c38d689/pyproject.toml) |
 | S13 | `src-github-api-metaworld-releases` | repository · GitHub | [api.github.com/repos/Farama-Foundation/Metaworld/releases?per\_page=20](https://api.github.com/repos/Farama-Foundation/Metaworld/releases?per_page=20) | [capture 2026-11-04](https://web.archive.org/web/20261104175408/https://api.github.com/repos/Farama-Foundation/Metaworld/releases?per_page=20) |
 | S14 | `src-metaworld-docs-reward-functions` | documentation · Farama Foundation | [metaworld.farama.org/benchmark/reward\_functions/](https://metaworld.farama.org/benchmark/reward_functions/) | [capture 2026-11-04](https://web.archive.org/web/20261104184917/https://metaworld.farama.org/benchmark/reward_functions/) |
-| S15 | `src-arxiv-2505-11289` | preprint · arXiv | [arxiv.org/abs/2505.11289](https://arxiv.org/abs/2505.11289) | none (not-required) |
-| S16 | `src-github-metaworld-pyproject-3-0-0` | repository · GitHub | [raw.githubusercontent.com/Farama-Foundation/Metaworld/3.0.0/pyproject...](https://raw.githubusercontent.com/Farama-Foundation/Metaworld/3.0.0/pyproject.toml) | [capture 2026-11-04](https://web.archive.org/web/20261104182532/https://raw.githubusercontent.com/Farama-Foundation/Metaworld/3.0.0/pyproject.toml) |
-| S17 | `src-github-metaworld-setup-v2-0-0` | repository · GitHub | [raw.githubusercontent.com/Farama-Foundation/Metaworld/v2.0.0/setup.py](https://raw.githubusercontent.com/Farama-Foundation/Metaworld/v2.0.0/setup.py) | [capture 2026-11-04](https://web.archive.org/web/20261104182911/https://raw.githubusercontent.com/Farama-Foundation/Metaworld/v2.0.0/setup.py) |
-| S18 | `src-github-metaworld-setup-2019` | repository · GitHub | [raw.githubusercontent.com/Farama-Foundation/Metaworld/ed59610bca418bd...](https://raw.githubusercontent.com/Farama-Foundation/Metaworld/ed59610bca418bd309570550449f17c5469346c7/setup.py) | [capture 2026-11-04](https://web.archive.org/web/20261104182839/https://raw.githubusercontent.com/Farama-Foundation/Metaworld/ed59610bca418bd309570550449f17c5469346c7/setup.py) |
+| S15 | `src-github-metaworld-pyproject` | repository · GitHub | [raw.githubusercontent.com/Farama-Foundation/Metaworld/c0dafaf1557f31c...](https://raw.githubusercontent.com/Farama-Foundation/Metaworld/c0dafaf1557f31cad3b96ba2b62462f45638f5a5/pyproject.toml) | [capture 2026-11-04](https://web.archive.org/web/20261104182417/https://raw.githubusercontent.com/Farama-Foundation/Metaworld/c0dafaf1557f31cad3b96ba2b62462f45638f5a5/pyproject.toml) |
+| S16 | `src-arxiv-2505-11289` | preprint · arXiv | [arxiv.org/abs/2505.11289](https://arxiv.org/abs/2505.11289) | none (not-required) |
+| S17 | `src-github-metaworld-pyproject-3-0-0` | repository · GitHub | [raw.githubusercontent.com/Farama-Foundation/Metaworld/3.0.0/pyproject...](https://raw.githubusercontent.com/Farama-Foundation/Metaworld/3.0.0/pyproject.toml) | [capture 2026-11-04](https://web.archive.org/web/20261104182532/https://raw.githubusercontent.com/Farama-Foundation/Metaworld/3.0.0/pyproject.toml) |
+| S18 | `src-github-metaworld-setup-v2-0-0` | repository · GitHub | [raw.githubusercontent.com/Farama-Foundation/Metaworld/v2.0.0/setup.py](https://raw.githubusercontent.com/Farama-Foundation/Metaworld/v2.0.0/setup.py) | [capture 2026-11-04](https://web.archive.org/web/20261104182911/https://raw.githubusercontent.com/Farama-Foundation/Metaworld/v2.0.0/setup.py) |
+| S19 | `src-github-metaworld-setup-2019` | repository · GitHub | [raw.githubusercontent.com/Farama-Foundation/Metaworld/ed59610bca418bd...](https://raw.githubusercontent.com/Farama-Foundation/Metaworld/ed59610bca418bd309570550449f17c5469346c7/setup.py) | [capture 2026-11-04](https://web.archive.org/web/20261104182839/https://raw.githubusercontent.com/Farama-Foundation/Metaworld/ed59610bca418bd309570550449f17c5469346c7/setup.py) |
+| S20 | `src-github-api-metaworld-release-v3-1-2` | repository · GitHub | [api.github.com/repos/Farama-Foundation/Metaworld/releases/tags/v3.1.2](https://api.github.com/repos/Farama-Foundation/Metaworld/releases/tags/v3.1.2) | none (withheld) |
 
 **Evidence** (52 quoted fields), by checklist area:
 
@@ -187,8 +189,8 @@ Considered and rejected:
 - `execution.compute_tier` = simulator-required · [S5][meta-world-s5]
   > \[withheld: it may name a person; see the entry file\]
 - `execution.reproducibility_tier` = automatable-with-simulator · [S12][meta-world-s12]
-  - why: A run is fully automatic, but only inside MuJoCo at the version the release pins.
-  > "mujoco==3.3.0",
+  - why: A run is fully automatic, but only inside MuJoCo at the version the release pins; v3.1.2 pins it below Python 3.14 only.
+  > "mujoco==3.3.0; python\_version \< '3.14'",
 - `execution.reproducibility_blockers` = specific-simulator-build · [S13][meta-world-s13]
   > The major change from v3.0.0 to v3.1.1 is the pinning of \`mujoco==3.3.0\` due to some changes with how mujoco represents contacts between objects in mujoco \> 3.3.0.
 - `execution.harness` = metaworld (Gymnasium environments registered as Meta-World/MT1 to Meta-World/ML45-test, with the metaworld.evaluation package's evaluation and metalearning\_evaluation functions, since 3.0.0) · [S6][meta-world-s6]
@@ -204,7 +206,7 @@ Considered and rejected:
   - why: The package, its environments and its evaluation utilities install from PyPI without an account.
   > To install Meta-World, use \`pip install metaworld\`
 - `data.refresh` = versioned-releases · [S5][meta-world-s5]
-  - why: The environments carry version suffixes (-v1, -v2, -v3) and the package has tagged releases (v2.0.0, 3.0.0, v3.1.1). The change from -v1 to -v2 was not announced as a release, which Meta-World+ was written to remedy.
+  - why: The environments carry version suffixes (-v1, -v2, -v3) and the package has tagged releases (v2.0.0, 3.0.0, v3.1.1, v3.1.2). The change from -v1 to -v2 was not announced as a release, which Meta-World+ was written to remedy.
   > This work highlights the need for explicit versioning of software benchmarks that researchers should report in their works.
 - `data.data_provenance` = simulation-generated · [S4][meta-world-s4]
   > All of the tasks are implemented in the MuJoCo physics engine \[53\], which enables fast simulation of physical contact.
@@ -221,7 +223,7 @@ Considered and rejected:
   > For ML10 and ML45, there are 5 held out testing tasks which are different from the training tasks, and each of them also has 40 goal positions never seen during training.
 - `data.size` = count 25; unit training tasks; subset MT25 and ML25 (added in 3.0.0) · [S5][meta-world-s5]
   > To create the training task set of 25 tasks, we select 12 tasks that are solved in MT50 and 13 tasks that are not solved.
-- `execution.code_licence` = MIT · [S12][meta-world-s12]
+- `execution.code_licence` = MIT · [S15][meta-world-s15]
   > "License :: OSI Approved :: MIT License",
 - `subsets` = id meta-world#mt1; label MT1; items 1; scored_separately true; capability_override sensorimotor-control · [S1][meta-world-s1]
   > In the MT10 and MT50 benchmarks, the observations returned by the benchmark will come with one-hot task IDs appended to the state.
@@ -254,7 +256,7 @@ Considered and rejected:
 #### meta-world · Lifecycle and activity
 
 - `lifecycle` = active · [S9][meta-world-s9]
-  - why: Results are still being produced, among them METTA's on ML10 and ML45 in October 2026, and the maintainers published release v3.1.1 on 2026-06-28; the repository was last pushed on 2026-10-09 (GitHub API).
+  - why: Results are still being produced, among them METTA's on ML10 and ML45 in October 2026, and the maintainers published release v3.1.2 on 2026-11-30, five months after v3.1.1; the default branch's newest commit is of 2026-12-08 (GitHub API, read 2026-12-15).
   > On unseen held-out Meta-World ML10/45 test environments, METTA achieves a success rate over $50\\%$ while maintaining a low training budget and short wall-clock time.
 - `activity` = no-submission-channel · [S5][meta-world-s5]
   - why: The README and documentation offer installation, the API, the task sets, evaluation utilities and a citation, and no leaderboard or submission route; Meta-World+ asks users to run baselines themselves rather than compare with published numbers.
@@ -264,7 +266,7 @@ Considered and rejected:
 - `history` = event repository-moved; field repository; from [github.com/rlworkgroup/metaworld](https://github.com/rlworkgroup/metaworld); to [github.com/Farama-Foundation/Metaworld](https://github.com/Farama-Foundation/Metaworld) · [S3][meta-world-s3]
   > Our open-sourced codes are available at: https://github.com/rlworkgroup/metaworld
 
-**Open review checks** (9):
+**Open review checks** (10):
 
 1. (field `domain`) Embodiment. Meta-World's claim is about multi-task and meta-RL algorithms, as mujoco-gymnasium's is about control algorithms, and the family's near miss excludes benchmarks whose embodiment is not the point. The entry keeps it in robotics-embodiment/manipulation because the tasks are object manipulation by one robot arm, scored on object state, and the paper motivates it by robots acquiring skills. general-intelligence/meta-learning as primary, or a machine-learning home the taxonomy lacks, is the alternative. · [S2][meta-world-s2]
    > Meta-reinforcement learning algorithms can enable robots to acquire new skills much more quickly
@@ -276,12 +278,14 @@ Considered and rejected:
    > However, at some point these V1 rewards were overwritten by a new set of dense rewards, which we will refer to as V2.
 5. (field `versions`) 3.1.1 fixed the button-press dense rewards, so V2 training rewards for those tasks differ from 3.0.0; whether that makes 3.1.1 breaking for training-curve or success comparisons is not stated. · [S13][meta-world-s13]
    > dense rewards for button press fixed
-6. (field `subsets`) Task-set counts disagree across sources. ML1's held-out goals are 50 in the paper and 10 in the documentation, and ML10 has 3 test tasks in the README at v2.0.0 but 5 in both papers and the current documentation. · [S10][meta-world-s10]
+6. (field `versions`) v3.1.2 lifts the MuJoCo pin from Python 3.14 on (mujoco \>=3.3.0,\<4), the pin v3.1.1 set because later MuJoCo releases represent contacts differently, so two v3.1.2 runs can differ by Python version alone. breaking is left false, since below Python 3.14 nothing changes, and simulator\_version, already material, carries the MuJoCo build a result used; marking 3.1.2 breaking is the alternative. The release notes do not mention the change. · [S12][meta-world-s12]
+   > "mujoco\>=3.3.0,\<4; python\_version \>= '3.14'",
+7. (field `subsets`) Task-set counts disagree across sources. ML1's held-out goals are 50 in the paper and 10 in the documentation, and ML10 has 3 test tasks in the README at v2.0.0 but 5 in both papers and the current documentation. · [S10][meta-world-s10]
    > It comprises 10 meta-train tasks, and 3 test tasks.
-7. (field `capability`) capability. transfer-learning rests on ML10 and ML45 alone, and the MT subsets override it away; multi-task learning, what MT10 and MT50 measure, has no term (taxonomy failure 2026-11-04-meta-world-001). sample-efficiency was rejected although few-shot adaptation is the meta-RL claim, because no training budget is fixed.
-8. (field `comparability.material_extra`) comparability. The reward function version (V1 or V2) changes multi-task results and has no condition field; the entry records it inside harness. A reward\_function\_version field, or a reading of V1 and V2 under 3.x as subsets, is the alternative. · [S5][meta-world-s5]
+8. (field `capability`) capability. transfer-learning rests on ML10 and ML45 alone, and the MT subsets override it away; multi-task learning, what MT10 and MT50 measure, has no term (taxonomy failure 2026-11-04-meta-world-001). sample-efficiency was rejected although few-shot adaptation is the meta-RL claim, because no training budget is fixed.
+9. (field `comparability.material_extra`) comparability. The reward function version (V1 or V2) changes multi-task results and has no condition field; the entry records it inside harness. A reward\_function\_version field, or a reading of V1 and V2 under 3.x as subsets, is the alternative. · [S5][meta-world-s5]
    > These results are not comparable, as the two sets of reward functions have different design philosophies and per-task reward scales
-9. (field `as_used`) as\_used. Vision-language-action papers report a tier-averaged MT50 success whose tiers no Meta-World source defines; how such policies are trained and which release they use was not read. · [S8][meta-world-s8]
+10. (field `as_used`) as\_used. Vision-language-action papers report a tier-averaged MT50 success whose tiers no Meta-World source defines; how such policies are trained and which release they use was not read. · [S8][meta-world-s8]
    > achieving a tier-averaged success rate of 91.1% on Meta-World MT50
 
 **Reviewer checklist** for `meta-world`:
@@ -306,13 +310,15 @@ Considered and rejected:
 [meta-world-s9]: https://arxiv.org/abs/2610.31656
 [meta-world-s10]: https://raw.githubusercontent.com/Farama-Foundation/Metaworld/v2.0.0/README.md
 [meta-world-s11]: https://farama.org/about
-[meta-world-s12]: https://raw.githubusercontent.com/Farama-Foundation/Metaworld/c0dafaf1557f31cad3b96ba2b62462f45638f5a5/pyproject.toml
+[meta-world-s12]: https://raw.githubusercontent.com/Farama-Foundation/Metaworld/b9839f6210b68c38feb2ad92df33f8fd7c38d689/pyproject.toml
 [meta-world-s13]: https://api.github.com/repos/Farama-Foundation/Metaworld/releases?per_page=20
 [meta-world-s14]: https://metaworld.farama.org/benchmark/reward_functions/
-[meta-world-s15]: https://arxiv.org/abs/2505.11289
-[meta-world-s16]: https://raw.githubusercontent.com/Farama-Foundation/Metaworld/3.0.0/pyproject.toml
-[meta-world-s17]: https://raw.githubusercontent.com/Farama-Foundation/Metaworld/v2.0.0/setup.py
-[meta-world-s18]: https://raw.githubusercontent.com/Farama-Foundation/Metaworld/ed59610bca418bd309570550449f17c5469346c7/setup.py
+[meta-world-s15]: https://raw.githubusercontent.com/Farama-Foundation/Metaworld/c0dafaf1557f31cad3b96ba2b62462f45638f5a5/pyproject.toml
+[meta-world-s16]: https://arxiv.org/abs/2505.11289
+[meta-world-s17]: https://raw.githubusercontent.com/Farama-Foundation/Metaworld/3.0.0/pyproject.toml
+[meta-world-s18]: https://raw.githubusercontent.com/Farama-Foundation/Metaworld/v2.0.0/setup.py
+[meta-world-s19]: https://raw.githubusercontent.com/Farama-Foundation/Metaworld/ed59610bca418bd309570550449f17c5469346c7/setup.py
+[meta-world-s20]: https://api.github.com/repos/Farama-Foundation/Metaworld/releases/tags/v3.1.2
 
 ### 2.2 Bi-DexHands (bi-dexhands)
 
