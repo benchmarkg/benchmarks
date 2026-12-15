@@ -10,6 +10,13 @@
 # The weekly schedule is there because staleness accrues with no pull request to notice it. Monday
 # 06:17 UTC, an odd offset (07 S3.2: never on the hour).
 #
+# The cached-prefix job (P6-S3-T02) is 11 S5's "The build prints the cached-prefix token count from count_tokens and
+# CI fails if it drops below 4,500": scripts/check_cached_prefix_tokens.py counts F1's system prefix against the F1
+# model in this same config and fails below the floor, because below the model's minimum the API stops caching
+# without an error. count_tokens needs an API credential, read from the ANTHROPIC_API_KEY repository secret; until
+# the maintainer adds it, and on pull requests from forks, which get no secrets, --no-key-ok turns the missing
+# credential into a warning annotation rather than a failure. The triage extra is the pinned SDK.
+#
 # Actions are pinned by commit SHA (08 S6); the SHAs are the ones archive-sources.yml resolved on
 # 2026-09-24.
 
@@ -39,3 +46,18 @@ jobs:
 
       - name: config/ai-models.yaml is sourced, dated and consistent (11 S5)
         run: uv run --locked --python 3.12 python scripts/check_model_config_freshness.py
+
+  cached-prefix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+
+      - name: F1's cached prefix clears the minimum cacheable length (11 S5, P6-S3-T02)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: uv run --locked --python 3.12 --extra triage python scripts/check_cached_prefix_tokens.py --no-key-ok
