@@ -53,8 +53,15 @@ def failed(mod, check, *args):
 
 # ---- the repository passes, as a blocking job ---------------------------------------------------
 
-def test_verify_the_repository_passes_both():
-    a, b = run(STATS, '--check'), run(DISPLAY)
+def test_verify_the_repository_passes_both(tmp_path):
+    """As pr-validate's two jobs run them: 9h scans a fresh `bench build`, not whatever the working tree's build/
+    holds (other tests leave their site builds and repository copies there)."""
+    sys.path.insert(0, ROOT)
+    from typer.testing import CliRunner
+    from tools import cli
+    built = CliRunner().invoke(cli.app, ['build', '--out', str(tmp_path / 'build')])
+    assert built.exit_code == 0, built.output
+    a, b = run(STATS, '--check'), run(DISPLAY, '--artifacts', str(tmp_path / 'build'))
     assert a.returncode == 0, a.stdout
     assert b.returncode == 0, b.stdout
 
