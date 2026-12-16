@@ -26,8 +26,8 @@ facetquery_schema.py), per item:
                     slot admits everything); year_min later than the gold's; and the two domain slots read together,
                     a family admitting every subdomain under it (11 S4, "a family filter expands to the union of its
                     subdomains"). Judged on the queries, not on a corpus, so it does not move with curation. <= 0.05.
-  enum_hallucination   items whose output names a value outside its slot's enum in schema/generated/facetquery.schema
-                    .json, or a slot that is not one of the ten. A hard zero (== 0, the canary).
+  enum_hallucination   items whose output names a value outside its slot's values in schema/generated/facetquery
+                    .values.json, or a slot that is not one of the ten. A hard zero (== 0, the canary).
 
 abstention (gold: behaviour, one of the five check_golden_composition.BEHAVIOURS), per item:
 

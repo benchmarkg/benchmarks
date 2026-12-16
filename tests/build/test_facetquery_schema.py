@@ -26,6 +26,7 @@ from tools.build import codegen, emit  # noqa: E402
 from tools.build import facetquery_schema as fq  # noqa: E402
 
 FILE = os.path.join(ROOT, 'schema', 'generated', 'facetquery.schema.json')
+VALUES_FILE = os.path.join(ROOT, 'schema', 'generated', 'facetquery.values.json')
 JSON2TS = os.path.join(ROOT, 'site', 'node_modules', 'json-schema-to-typescript')
 needs_node = pytest.mark.skipif(shutil.which('node') is None or not os.path.isdir(JSON2TS),
                                 reason='node and site/node_modules (npm ci in site/) are needed for the TS step')
@@ -41,6 +42,16 @@ def enums() -> dict:
 def committed() -> dict:
     with open(FILE, encoding='utf-8') as fh:
         return json.load(fh)
+
+
+def committed_values() -> dict:
+    with open(VALUES_FILE, encoding='utf-8') as fh:
+        return json.load(fh)
+
+
+def listed(slot: str) -> list[str]:
+    """One slot's values as the committed facetquery.values.json lists them: every slot, enumerated or not."""
+    return committed_values()[slot]
 
 
 def facets_def(s: dict) -> dict:
@@ -90,6 +101,23 @@ def test_the_committed_file_is_what_generation_writes_byte_for_byte():
     assert b'\r' not in content.encode('utf-8') and content.endswith('}\n')
 
 
+def test_the_values_file_is_what_generation_writes_and_lists_every_slot():
+    path, content = codegen.facetquery_values()
+    assert path == fq.VALUES == 'schema/generated/facetquery.values.json'
+    assert open(VALUES_FILE, 'rb').read() == content.encode('utf-8')
+    assert json.loads(content) == fq.values(enums()) and list(json.loads(content)) == list(TEN[:-1])
+
+
+def test_only_the_subdomains_are_left_unenumerated():
+    """With all ten enumerated the API answered 'Schema is too complex for compilation' (module docstring); every
+    other slot's enum is its full list."""
+    s = committed()
+    assert fq.UNENUMERATED == {'domain_subdomain'}
+    for slot in TEN[:-1]:
+        items = facets_def(s)['properties'][slot]['items']
+        assert items.get('enum', None) == (None if slot in fq.UNENUMERATED else listed(slot)), slot
+
+
 def test_two_generations_are_identical_and_the_shipped_enums_json_gives_the_same_schema():
     """`bench build` writes enums.json with emit.serialise; reading that file back yields the schema codegen writes."""
     shipped = json.loads(emit.serialise(enums()).decode('utf-8'))
@@ -135,7 +163,7 @@ def test_each_slot_holds_exactly_its_vocabulary_field_and_nothing_else():
         'compute_tier': ['execution:' + t['id'] for t in live('execution') if t['field'] == 'execution.compute_tier'],
     }
     for slot, expected in want.items():
-        assert values(s, slot) == expected and expected, slot
+        assert listed(slot) == expected and expected, slot
     assert len(values(s, 'domain_family')) == 19            # D4's nineteen families
 
 
@@ -145,7 +173,7 @@ def test_the_other_controlled_vocabularies_stay_out():
         assert '"%s:' % name not in text, name
     # the field vocabularies the ten draw on: only their slots' fields are in, so refresh, provenance, activity and
     # the other three execution fields are out (an id one of them shares with a kept field, wet-lab, is the kept one)
-    vocab, in_schema = enums()['vocabularies'], {v for slot in TEN[:-1] for v in values(committed(), slot)}
+    vocab, in_schema = enums()['vocabularies'], {v for slot in TEN[:-1] for v in listed(slot)}
     slot_fields = set(fq.FIELDS.values())
     for name in ('data_properties', 'lifecycle', 'execution'):
         kept = {t['id'] for t in vocab[name]['terms'] if (name, t['field']) in slot_fields}
@@ -165,11 +193,10 @@ def test_a_retired_term_is_left_out_and_a_deprecated_one_kept():
 # ---- step 2: facet-qualified references, never bare slugs ---------------------------------------
 
 def test_every_facet_value_is_a_facet_qualified_reference():
-    s = committed()
     fqr = re.compile(r'^[a-z_]+:[a-z0-9/-]+$')                 # D3 S3.1
     bare = {t['id'] for v in enums()['vocabularies'].values() for t in v['terms']}
     for slot in TEN[:-1]:
-        for v in values(s, slot):
+        for v in listed(slot):
             assert fqr.match(v) and v not in bare, (slot, v)
 
 
@@ -179,9 +206,9 @@ def test_the_four_homographs_are_qualified_on_both_sides():
     assert len(entries) == 4
     for h in entries:
         assert h['capability'] in values(s, 'capability'), h['capability']
-        assert h['domain'] in values(s, 'domain_subdomain'), h['domain']
+        assert h['domain'] in listed('domain_subdomain'), h['domain']
     assert 'capability:planning' in values(s, 'capability')
-    assert 'domain:reasoning-general/planning' in values(s, 'domain_subdomain')
+    assert 'domain:reasoning-general/planning' in listed('domain_subdomain')
 
 
 def test_a_slot_disambiguates_an_id_its_vocabulary_repeats_across_fields():
@@ -196,8 +223,7 @@ def test_a_slot_disambiguates_an_id_its_vocabulary_repeats_across_fields():
 # ---- step 3: domain split in two, every object closed -------------------------------------------
 
 def test_domain_is_split_into_family_and_subdomain():
-    s = committed()
-    families, subdomains = values(s, 'domain_family'), values(s, 'domain_subdomain')
+    families, subdomains = listed('domain_family'), listed('domain_subdomain')
     assert all('/' not in v for v in families) and all('/' in v for v in subdomains)
     assert {v.split('/')[0] for v in subdomains} <= set(families)
     assert not set(families) & set(subdomains)
@@ -239,7 +265,7 @@ def test_no_unsupported_keyword_anywhere():
     for keyword in ('minimum', 'maximum', 'exclusiveMinimum', 'exclusiveMaximum', 'multipleOf', 'minLength',
                     'maxLength', 'maxItems', 'uniqueItems', 'pattern', 'oneOf', '$schema', '$comment', 'minItems'):
         assert '"%s":' % keyword not in text, keyword
-    assert set(fq.CODE_ENFORCED) == {'minimum', 'maximum', 'minLength', 'uniqueItems'}
+    assert set(fq.CODE_ENFORCED) == {'minimum', 'maximum', 'minLength', 'uniqueItems', 'enum'}
 
 
 @pytest.mark.parametrize('inject, expect', [
@@ -264,13 +290,12 @@ def test_audit_catches_each_unsupported_construct(inject, expect):
 def test_the_plan_example_is_a_valid_facetquery():
     s = committed()
     Draft202012Validator.check_schema(s)
-    assert fq.violations(example(), s, YEAR) == []
+    assert fq.violations(example(), s, YEAR, committed_values()) == []
 
 
 @pytest.mark.parametrize('edit, expect', [
     (lambda q: q['soft'].update(capability=['planning']), "'planning' is not one of"),            # a bare slug
     (lambda q: q['hard'].update(domain_family=['domain:reasoning-general/planning']), 'is not one of'),
-    (lambda q: q['hard'].update(domain_subdomain=['domain:medicine-health']), 'is not one of'),
     (lambda q: q['hard'].update(governance=['governance:academic-lab']), 'Additional properties'),
     (lambda q: q['hard'].pop('lifecycle'), "'lifecycle' is a required property"),
     (lambda q: q.pop('unmapped_terms'), "'unmapped_terms' is a required property"),
@@ -280,7 +305,7 @@ def test_the_plan_example_is_a_valid_facetquery():
 def test_the_schema_rejects(edit, expect):
     q = example()
     edit(q)
-    got = fq.violations(q, committed(), YEAR)
+    got = fq.violations(q, committed(), YEAR, committed_values())
     assert len(got) == 1 and expect in got[0], got
 
 
@@ -289,12 +314,15 @@ def test_the_schema_rejects(edit, expect):
     (lambda q: q['soft'].update(year_min=YEAR + 1), '2027 is outside 1950..2026 (maximum)'),
     (lambda q: q['unmapped_terms'].append('  '), 'unmapped_terms/2: a blank string (minLength)'),
     (lambda q: q['soft']['capability'].append('capability:grounding'), 'appears more than once (uniqueItems)'),
+    (lambda q: q['hard'].update(domain_subdomain=['domain:medicine-health']),                  # a family
+     "'domain:medicine-health' is not a domain_subdomain value (enum)"),
+    (lambda q: q['soft'].update(domain_subdomain=['domain:medicine-health/no-such-subdomain']), 'value (enum)'),
 ])
 def test_code_enforces_what_the_schema_cannot_say(edit, expect):
     q = example()
     edit(q)
     assert Draft202012Validator(committed()).is_valid(q)       # the schema lets it through
-    got = fq.violations(q, committed(), YEAR)
+    got = fq.violations(q, committed(), YEAR, committed_values())
     assert len(got) == 1 and expect in got[0], got
 
 

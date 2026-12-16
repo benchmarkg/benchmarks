@@ -96,7 +96,7 @@ def test_the_cli_passes_the_drafts_and_fails_them_with_require_labels():
 
 
 def test_the_cli_fails_on_a_tree_missing_a_split(tmp_path):
-    for rel in ('taxonomy/homographs.yaml', C.SCHEMA, 'evals/golden/nl_search.yaml'):
+    for rel in ('taxonomy/homographs.yaml', C.VALUES, 'evals/golden/nl_search.yaml'):
         os.makedirs(tmp_path / os.path.dirname(rel), exist_ok=True)
         shutil.copy(os.path.join(ROOT, rel), tmp_path / rel)
     r = subprocess.run([sys.executable, SCRIPT, '--root', str(tmp_path)], capture_output=True, text=True,

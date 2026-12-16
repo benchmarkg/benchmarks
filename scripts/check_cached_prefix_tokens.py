@@ -3,6 +3,8 @@
     uv run --extra triage python scripts/check_cached_prefix_tokens.py              # exit 1 below the floor
     uv run --extra triage python scripts/check_cached_prefix_tokens.py --no-key-ok  # exit 0, with a warning, when no
                                                                                     # API credential is set
+    uv run --extra triage python scripts/check_cached_prefix_tokens.py --compile    # and have the API compile F1's
+                                                                                    # output format: one billed call
 
 11 S5: "The build prints the cached-prefix token count from `count_tokens` and CI fails if it drops below 4,500, which
 is the 4,096 minimum plus a deliberate margin." Trim the glosses below the model's minimum cacheable prefix and the API
@@ -21,7 +23,10 @@ one-character user turn:
 The gate is on `prefix`: the tokens of the blocks up to and including the cache breakpoint, which are what the cache
 stores whatever else the request carries. The structured-outputs documentation says the format arrives with "an
 additional system prompt explaining the expected output format" but not where it sits relative to the breakpoint, so
-`format` is printed and not counted toward the floor. The floor is facetquery_prompt.MIN_PREFIX_TOKENS (11 S5's
+`format` is printed and not counted toward the floor. Measured on 2026-12-16, a first F1 call wrote 15,667 tokens
+to the cache, the system blocks' 12,814 and the format prompt's 2,851 together, so today the format prompt sits inside
+the cached prefix; the gate still credits only the system blocks, which lean on nothing the documentation leaves
+unstated. The floor is facetquery_prompt.MIN_PREFIX_TOKENS (11 S5's
 4,500); a floor below the model's own min_cacheable_tokens is refused as a configuration error, so moving F1 to a
 model with a larger minimum fails here until the floor moves with it.
 
@@ -29,8 +34,15 @@ count_tokens is free and samples nothing, but it needs an API credential, which 
 ANTHROPIC_API_KEY, ANTHROPIC_AUTH_TOKEN or a stored profile. With none, the check cannot run: it exits 2, or 0 with a
 warning under --no-key-ok, which is how model-config.yml runs it until the maintainer adds the repository secret.
 
-Exit status: 0 the prefix is at or above the floor (or no credential under --no-key-ok); 1 below the floor, or the
-configuration is inconsistent; 2 the count could not be made.
+--compile. count_tokens counts the format without compiling it: it counted a FacetQuery schema that the API then
+refused on every request, "Schema is too complex for compilation" (2026-12-16; tools/build/facetquery_schema.py
+UNENUMERATED). With --compile the check also sends one real request: the format and the one-character user turn, no
+system blocks, max_tokens 1. It is billed for some 3,000 input tokens and one output token, under a cent on F1's model,
+and it exits 1 when the API refuses the format.
+
+Exit status: 0 the prefix is at or above the floor, and under --compile the format compiles (or no credential under
+--no-key-ok); 1 below the floor, the format refused, or the configuration is inconsistent; 2 the count could not be
+made.
 """
 from __future__ import annotations
 
@@ -54,6 +66,10 @@ class CountFailed(Exception):
     """The API did not answer a count."""
 
 
+class FormatRefused(Exception):
+    """The API refused F1's output format: it would refuse every F1 request."""
+
+
 def counter(client):
     """count(**request) -> input_tokens, through the SDK's messages.count_tokens."""
     import anthropic
@@ -74,6 +90,28 @@ def counter(client):
     return count
 
 
+def compiler(client):
+    """compile(**request) -> None, or FormatRefused: one max_tokens-1 request carrying only the output format."""
+    import anthropic
+
+    def compile_format(model: str, output_config: dict, **_) -> None:
+        try:
+            client.messages.create(model=model, max_tokens=1, messages=PROBE, output_config=output_config)
+        except TypeError as e:
+            if NO_CREDENTIAL in str(e):
+                raise NoCredential(str(e)) from None
+            raise
+        except anthropic.BadRequestError as e:
+            raise FormatRefused(e.message) from None
+        except anthropic.AuthenticationError as e:
+            raise CountFailed('the API refused the credential: %s' % e.message) from None
+        except anthropic.APIStatusError as e:
+            raise CountFailed('the compile request answered %d: %s' % (e.status_code, e.message)) from None
+        except anthropic.APIConnectionError as e:
+            raise CountFailed('the compile request could not be reached: %s' % e) from None
+    return compile_format
+
+
 def measure(count, request: dict) -> dict:
     """The three counts and the two differences, for one prefix request (facetquery_prompt.prefix_request)."""
     model, system, config = request['model'], request['system'], request['output_config']
@@ -84,10 +122,13 @@ def measure(count, request: dict) -> dict:
             'prefix': with_system - probe, 'format_prompt': with_format - with_system}
 
 
-def main(argv: list[str] | None = None, count=None, enums: dict | None = None, row: dict | None = None) -> int:
+def main(argv: list[str] | None = None, count=None, enums: dict | None = None, row: dict | None = None,
+         compile_format=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--no-key-ok', action='store_true',
                     help='exit 0 with a warning when no API credential is set, instead of 2')
+    ap.add_argument('--compile', action='store_true',
+                    help="also send one billed max_tokens-1 request, so the API compiles F1's output format")
     args = ap.parse_args(argv)
 
     from tools.build import emit, facetquery_prompt as fp, facetquery_schema as fq
@@ -110,9 +151,18 @@ def main(argv: list[str] | None = None, count=None, enums: dict | None = None, r
         except ImportError:
             print('check_cached_prefix_tokens: the SDK is not installed: uv sync --extra triage')
             return 2
-        count = counter(anthropic.Anthropic())
+        client = anthropic.Anthropic()
+        count = counter(client)
+        if compile_format is None:
+            compile_format = compiler(client)
     try:
         m = measure(count, request)
+        refused = None
+        if args.compile:
+            try:
+                compile_format(**request)
+            except FormatRefused as e:
+                refused = str(e)
     except NoCredential:
         message = ('no API credential is set (ANTHROPIC_API_KEY, ANTHROPIC_AUTH_TOKEN or a stored profile), so the '
                    'prefix was not counted')
@@ -133,12 +183,20 @@ def main(argv: list[str] | None = None, count=None, enums: dict | None = None, r
           % (m['prefix'], m['system'], m['probe']))
     print('format prompt (not counted)        %6d tokens' % m['format_prompt'])
     print('whole stable prefix                %6d tokens' % (m['prefix'] + m['format_prompt']))
+    failed = False
     if m['prefix'] < floor:
         print('check_cached_prefix_tokens: FAIL  %d < %d: below the floor the cache stops being written, with no '
               'error' % (m['prefix'], floor))
-        return 1
-    print('check_cached_prefix_tokens: OK    %d >= %d' % (m['prefix'], floor))
-    return 0
+        failed = True
+    else:
+        print('check_cached_prefix_tokens: OK    %d >= %d' % (m['prefix'], floor))
+    if refused is not None:
+        print('check_cached_prefix_tokens: FAIL  the API refuses the output format, so it would refuse every F1 '
+              'request: %s' % refused)
+        failed = True
+    elif args.compile:
+        print('check_cached_prefix_tokens: OK    the API compiles the output format')
+    return 1 if failed else 0
 
 
 if __name__ == '__main__':

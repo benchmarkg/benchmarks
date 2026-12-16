@@ -57,6 +57,18 @@ The task's four steps, each a rule here:
      (P6-S3-T04), which re-checks enum membership anyway (G1) and, per config/ai-models.yaml, first maps a value that
      differs from an enum member only in capitalisation to the member.
 
+One slot is not enumerated in the wire schema: domain_subdomain (UNENUMERATED). 11 S4 step 1 has every facet
+field's `items.enum` carry its literal list, and so did this file until the API compiled it: with the ten slots
+enumerated on both sides, claude-haiku-4-5 and claude-haiku-5-5 both refuse the request with a 400, "Schema is too
+complex for compilation" (measured 2026-12-16), although the schema is within every documented limit (no optional
+parameter, two union-typed ones); the structured-outputs documentation says the compiler has grammar-size limits
+beyond the ones it lists. With the subdomain enum alone dropped the schema compiles, and it still compiles with every
+other slot's list doubled, so the vocabulary that grows fastest is the one outside the grammar. The subdomains reach
+the model through the system prompt's glossary instead (tools/build/facetquery_prompt.py), and membership is
+CODE_ENFORCED: violations() checks every slot's values against facetquery.values.json (VALUES), which `bench schema
+gen` writes beside this schema from the same enums.json with every slot's facet-qualified values. It is the list the
+worker's post-validator, scripts/check_golden_composition.py and the eval harness check membership against.
+
 Terms with `status: retired` are left out, as schema/benchmark.py leaves them out of the record enums: no record can
 carry one, so a filter on it matches nothing. Deprecated and proposed terms stay. Values keep enums.json's order, which
 is taxonomy file order.
@@ -70,6 +82,7 @@ import re
 from typing import Any
 
 SCHEMA = 'schema/generated/facetquery.schema.json'
+VALUES = 'schema/generated/facetquery.values.json'     # every slot's values: what code checks membership against
 
 # The ten fields, in 11 S4's order: slot -> (enums.json vocabulary, the term `field` it is drawn from or None for a
 # single-field vocabulary, and for `domain` the level: 'family' or 'subdomain'). year_min has no vocabulary.
@@ -88,6 +101,9 @@ FIELDS = {
 INTENTS = ('suite_build', 'lookup', 'compare', 'ecosystem_question', 'out_of_scope')     # 11 S4
 CONFIDENCE = ('high', 'low')
 FQR = re.compile(r'^[a-z_]+:[a-z0-9/-]+$')          # D3 S3.1's grammar for a facet-qualified reference
+# The slot whose values the wire schema leaves out (module docstring): enumerated on both sides with the other nine,
+# the API will not compile the schema ("Schema is too complex for compilation"); as a plain string array, it does.
+UNENUMERATED = frozenset({'domain_subdomain'})
 
 # The documented-supported keywords (config/ai-models.yaml structured-outputs-supported) this generator may emit.
 # Anything else -- minimum, maximum, multipleOf, minLength, maxLength, maxItems, uniqueItems, pattern, oneOf, not,
@@ -102,11 +118,13 @@ CODE_ENFORCED = {
     'maximum': 'hard.year_min and soft.year_min, when not null, are at most the current year',
     'minLength': 'every free_text_terms, unmapped_terms and assumptions item is a non-blank string',
     'uniqueItems': 'no array repeats a value',
+    'enum': 'every hard and soft value is one of its slot\'s values in facetquery.values.json, which the schema '
+            'cannot list for domain_subdomain (UNENUMERATED)',
 }
 
 DESCRIPTIONS = {
     'domain_family': 'Domain families, domain:<family>. A family matches every subdomain under it.',
-    'domain_subdomain': 'Domain subdomains, domain:<family>/<subdomain>.',
+    'domain_subdomain': 'Domain subdomains, domain:<family>/<subdomain>, exactly as the glossary lists them.',
     'capability': 'Capabilities the benchmark measures.',
     'evaluation_method': 'How the benchmark scores a response.',
     'subject': 'The kind of system under test the benchmark is designed for.',
@@ -154,6 +172,15 @@ def slot_values(enums: dict, slot: str) -> list[str]:
     return ['%s:%s' % (FIELDS[slot][0], t['id']) for t in slot_terms(enums, slot)]
 
 
+def values(enums: dict) -> dict[str, list[str]]:
+    """Every facet slot's facet-qualified values, the document VALUES holds: what violations() checks membership
+    against, the enumerated slots and the UNENUMERATED one alike."""
+    errors = _refusals(enums)
+    if errors:
+        raise Refused(errors)
+    return {slot: slot_values(enums, slot) for slot, (vocabulary, _) in FIELDS.items() if vocabulary is not None}
+
+
 def _refusals(enums: dict) -> list[str]:
     vocabularies = enums.get('vocabularies') or {}      # get-default: a document with no vocabularies refuses below
     errors = []
@@ -190,7 +217,8 @@ def schema(enums: dict) -> dict:
     errors = _refusals(enums)
     if errors:
         raise Refused(errors)
-    facets = {slot: _strings(DESCRIPTIONS[slot], slot_values(enums, slot)) for slot in FIELDS if slot != 'year_min'}
+    facets = {slot: _strings(DESCRIPTIONS[slot], None if slot in UNENUMERATED else slot_values(enums, slot))
+              for slot in FIELDS if slot != 'year_min'}
     facets['year_min'] = {'description': DESCRIPTIONS['year_min'], 'type': ['integer', 'null']}
     out = _object({
         'hard': {'$ref': '#/$defs/Facets'},
@@ -238,9 +266,9 @@ def audit(node: Any, where: str = '#') -> list[str]:
 
 # ---- the code-enforced half ---------------------------------------------------------------------
 
-def violations(query: Any, facetquery: dict, this_year: int) -> list[str]:
+def violations(query: Any, facetquery: dict, this_year: int, values: dict[str, list[str]]) -> list[str]:
     """Everything wrong with one FacetQuery: what the schema checks (jsonschema, Draft 2020-12), then CODE_ENFORCED.
-    `this_year` is the caller's clock, so the result is reproducible."""
+    `this_year` is the caller's clock, so the result is reproducible; `values` is facetquery.values.json's document."""
     from jsonschema import Draft202012Validator
     out = ['%s: %s' % ('/'.join(str(p) for p in e.absolute_path) or '<root>', e.message)
            for e in sorted(Draft202012Validator(facetquery).iter_errors(query),
@@ -254,6 +282,9 @@ def violations(query: Any, facetquery: dict, this_year: int) -> list[str]:
                                                                    'minimum' if year < YEAR_FLOOR else 'maximum'))
         for slot in FIELDS:
             if slot != 'year_min':
+                known = set(values[slot])
+                out += ['%s/%s: %r is not a %s value (enum)' % (side, slot, v, slot)
+                        for v in query[side][slot] if v not in known]
                 out += _repeats('%s/%s' % (side, slot), query[side][slot])
     for key in ('free_text_terms', 'unmapped_terms', 'assumptions'):
         out += ['%s/%d: a blank string (minLength)' % (key, i) for i, s in enumerate(query[key]) if not s.strip()]
