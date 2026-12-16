@@ -2,7 +2,7 @@
 
 # Review packet: Chemistry and materials
 
-`chemistry-materials` · 21 published entries · Core family · 12 subdomains · data as of 2026-12-15 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`chemistry-materials` · 21 published entries · Core family · 12 subdomains · data as of 2026-12-16 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
@@ -2071,7 +2071,7 @@ The Therapeutics Data Commons' benchmark group for the absorption, distribution,
 
 ### 2.10 Target 2035 DEL-ML Challenges (target-2035-del-ml)
 
-`data/benchmarks/chemistry-materials/target-2035-del-ml.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-28 · last verified 2026-11-28
+`data/benchmarks/chemistry-materials/target-2035-del-ml.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-28 · last verified 2026-12-16
 
 *Train on DNA-encoded-library screens, retrieve hidden mass-spectrometry hits, then have 50 nominations assayed.*
 
@@ -2085,7 +2085,7 @@ A series of open machine-learning challenges in the Target 2035 initiative, run 
 | Evaluation methods | classification-metric, wet-lab-validation |
 | Designed for | domain-specialist-model, human-ai-team |
 | Evaluation target · execution mode · ground truth | learned-system · wet-lab · experimental |
-| Lifecycle · activity | active · accepting-submissions |
+| Lifecycle · activity | active · results-pending |
 | Data access · refresh · contamination risk | train-open-test-held-out · periodic-recompetition · medium |
 | Reproducibility tier · harness | requires-physical-experiment · reference-implementation-only |
 | Maintainer type · submission process | consortium · held-out-server |
@@ -2106,17 +2106,18 @@ A series of open machine-learning challenges in the Target 2035 initiative, run 
 | S6 | `src-cache-del-ml-pgk2` | documentation · Conscience | [cache-challenge.org/challenges/a-del-ml-challenge-targeting-pgk2](https://cache-challenge.org/challenges/a-del-ml-challenge-targeting-pgk2) | none (withheld) |
 | S7 | `src-synapse-target-2035-wdr91-results` | leaderboard-page · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn65660836/wiki/632249](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn65660836/wiki/632249) | none (withheld) |
 | S8 | `src-synapse-target-2035-del-ml-timeline` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641065](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641065) | [capture 2026-11-28](https://web.archive.org/web/20261128031829/https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641065) |
-| S9 | `src-synapse-target-2035-del-ml-data` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641046](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641046) | none (withheld) |
-| S10 | `src-synapse-target-2035-wdr91-home` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn65660836/wiki/631410](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn65660836/wiki/631410) | none (withheld) |
-| S11 | `src-synapse-target-2035-del-ml-rules` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641053](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641053) | [capture 2026-11-28](https://web.archive.org/web/20261128031706/https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641053) |
-| S12 | `src-cache-challenge-site` | documentation · Conscience | [cache-challenge.org/](https://cache-challenge.org/) | [capture 2026-10-14](https://web.archive.org/web/20261014045221/https://cache-challenge.org/) |
-| S13 | `src-synapse-target-2035-del-ml-submit` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641048](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641048) | [capture 2026-11-28](https://web.archive.org/web/20261128031715/https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641048) |
-| S14 | `src-synapse-target-2035-del-ml-incentives` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641066](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641066) | [capture 2026-11-28](https://web.archive.org/web/20261128031625/https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641066) |
-| S15 | `src-github-target2035-aircheck-utils-readme` | repository · The Structural Genomics Consortium | [raw.githubusercontent.com/StructuralGenomicsConsortium/Target2035\_Air...](https://raw.githubusercontent.com/StructuralGenomicsConsortium/Target2035_Aircheck_Utils/c3472a4c6185/README.md) | [capture 2026-11-28](https://web.archive.org/web/20261128030411/https://raw.githubusercontent.com/StructuralGenomicsConsortium/Target2035_Aircheck_Utils/c3472a4c6185/README.md) |
-| S16 | `src-synapse-target-2035-del-ml-results` | leaderboard-page · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641050](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641050) | [capture 2026-11-28](https://web.archive.org/web/20261128031642/https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641050) |
-| S17 | `src-synapse-dream-q-home` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn75465972/wiki/641827](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75465972/wiki/641827) | [capture 2026-11-28](https://web.archive.org/web/20261128031310/https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75465972/wiki/641827) |
-| S18 | `src-synapse-target-2035-wdr91-data` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn65660836/wiki/632256](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn65660836/wiki/632256) | [capture 2026-11-28](https://web.archive.org/web/20261128031902/https://repo-prod.prod.sagebase.org/repo/v1/entity/syn65660836/wiki/632256) |
-| S19 | `src-synapse-dream-q-timeline` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn75465972/wiki/641838](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75465972/wiki/641838) | [capture 2026-11-28](https://web.archive.org/web/20261128031423/https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75465972/wiki/641838) |
+| S9 | `src-synapse-target-2035-del-ml-home-2026-12-16` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641044](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641044) | [capture 2026-12-16](https://web.archive.org/web/20261216083736/https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641044) |
+| S10 | `src-synapse-target-2035-del-ml-data` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641046](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641046) | none (withheld) |
+| S11 | `src-synapse-target-2035-wdr91-home` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn65660836/wiki/631410](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn65660836/wiki/631410) | none (withheld) |
+| S12 | `src-synapse-target-2035-del-ml-rules` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641053](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641053) | [capture 2026-11-28](https://web.archive.org/web/20261128031706/https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641053) |
+| S13 | `src-cache-challenge-site` | documentation · Conscience | [cache-challenge.org/](https://cache-challenge.org/) | [capture 2026-10-14](https://web.archive.org/web/20261014045221/https://cache-challenge.org/) |
+| S14 | `src-synapse-target-2035-del-ml-submit` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641048](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641048) | [capture 2026-11-28](https://web.archive.org/web/20261128031715/https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641048) |
+| S15 | `src-synapse-target-2035-del-ml-incentives` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641066](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641066) | [capture 2026-11-28](https://web.archive.org/web/20261128031625/https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641066) |
+| S16 | `src-github-target2035-aircheck-utils-readme` | repository · The Structural Genomics Consortium | [raw.githubusercontent.com/StructuralGenomicsConsortium/Target2035\_Air...](https://raw.githubusercontent.com/StructuralGenomicsConsortium/Target2035_Aircheck_Utils/c3472a4c6185/README.md) | [capture 2026-11-28](https://web.archive.org/web/20261128030411/https://raw.githubusercontent.com/StructuralGenomicsConsortium/Target2035_Aircheck_Utils/c3472a4c6185/README.md) |
+| S17 | `src-synapse-target-2035-del-ml-results` | leaderboard-page · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641050](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641050) | [capture 2026-11-28](https://web.archive.org/web/20261128031642/https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641050) |
+| S18 | `src-synapse-dream-q-home` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn75465972/wiki/641827](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75465972/wiki/641827) | [capture 2026-11-28](https://web.archive.org/web/20261128031310/https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75465972/wiki/641827) |
+| S19 | `src-synapse-target-2035-wdr91-data` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn65660836/wiki/632256](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn65660836/wiki/632256) | [capture 2026-11-28](https://web.archive.org/web/20261128031902/https://repo-prod.prod.sagebase.org/repo/v1/entity/syn65660836/wiki/632256) |
+| S20 | `src-synapse-dream-q-timeline` | documentation · Sage Bionetworks (Synapse) | [repo-prod.prod.sagebase.org/repo/v1/entity/syn75465972/wiki/641838](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75465972/wiki/641838) | [capture 2026-11-28](https://web.archive.org/web/20261128031423/https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75465972/wiki/641838) |
 
 **Evidence** (55 quoted fields), by checklist area:
 
@@ -2126,7 +2127,7 @@ A series of open machine-learning challenges in the Target 2035 initiative, run 
   > This second Target 2035 DEL-ML Challenge invites the community to build models that discover hits (bioactive drug-like molecules) for the kinase PGK2 using DNA Encoded Libraries (DEL).
 - `released` = 2025-04-30 · [S2][target-2035-del-ml-s2]
   > \| \*\*Wed, April 30\*\* \| - Registration opens
-- `lineage.variants` = id dream-q-target-2035; relation parallel quantum challenge on the same mass-spectrometry data, with its own Synapse project, phases and leaderboards, admitting only workflows whose quantum component is essential · [S17][target-2035-del-ml-s17]
+- `lineage.variants` = id dream-q-target-2035; relation parallel quantum challenge on the same mass-spectrometry data, with its own Synapse project, phases and leaderboards, admitting only workflows whose quantum component is essential · [S18][target-2035-del-ml-s18]
   > This challenge will run \*\*in parallel with the \[DREAM-CACHE Target 2035 DEL-ML challenge\](https://www.synapse.org/Synapse:syn75349604/wiki/641044)\*\*.
 
 #### target-2035-del-ml · Domain and capabilities
@@ -2182,7 +2183,7 @@ Considered and rejected:
   > A baseline LightGBM model trained on ECFP4 using all DEL-hits and 2 times the number of negatives identified 5 hits, corresponding to 3 chemical series, in the top 50 ranked molecules in the validation split, and 1 hit in the top 50 ranked molecules in the test split.
 - `ground_truth_source` = experimental · [S3][target-2035-del-ml-s3]
   > Unlabeled set of 400K diverse compounds screened by affinity selection mass spectrometry (ASMS) at the Structural Genomics Consortium
-- `reproducible_by_third_party` = false · [S9][target-2035-del-ml-s9]
+- `reproducible_by_third_party` = false · [S10][target-2035-del-ml-s10]
   - why: The retrospective labels stay with the organisers while a round runs and the scoring is theirs; the prospective score exists only once they have bought and assayed the nominated compounds. The data behind the training set is downloadable, but only after an application to the platform that serves it.
   > to get access to the data you have to register to the AIRCHECK platform
 - `task` = exists true; input the DEL screen of the round's target, as read counts for the target, the target with a competing inhibitor and a no-target control, the building blocks, and the enumerated structures of the library, the unlabelled compounds of a separately screened library (in 2026, 400K screened by affinity-selection mass spectrometry, as a validation split and a test split with no shared scaffold), with public ligands and structures of the target allowed beside them, for the prospective phase, a commercial catalogue (in 2026, two million in-stock Enamine compounds); output Retrospective phase: 50 selected compound identifiers per submission, and for the test split a binding score for every compound in the split. Prospective phase: 50 catalogue compounds for experimental testing.; scoring Retrospective phase: the number of chemically distinct hit series among the 50 selected molecules, then the number of hits, then (on the test split) precision-recall AUC and ROC-AUC over the whole library, on a leaderboard that re-ranks every 15 minutes. Prospective phase: the number of hits confirmed by the organisers' assays, with their chemical novelty and diversity.; tests_hidden_from_system true · [S3][target-2035-del-ml-s3]
@@ -2193,7 +2194,7 @@ Considered and rejected:
 - `execution.reproducibility_tier` = requires-physical-experiment · [S7][target-2035-del-ml-s7]
   - why: The prospective score, which decides the winners, exists only after compounds are bought and assayed. The retrospective score needs the hidden labels and the organisers' scoring, and the data behind it is released only through an application.
   > Each group submitted a list of 50 molecules for experimental evaluation and binding was evaluated via surface plasmon resonance (SPR).
-- `execution.harness` = StructuralGenomicsConsortium/Target2035\_Aircheck\_Utils: fingerprint extraction, Parquet readers, a training notebook and evaluation scripts, offered as a starting point rather than the official scorer · [S15][target-2035-del-ml-s15]
+- `execution.harness` = StructuralGenomicsConsortium/Target2035\_Aircheck\_Utils: fingerprint extraction, Parquet readers, a training notebook and evaluation scripts, offered as a starting point rather than the official scorer · [S16][target-2035-del-ml-s16]
   > Scripts that accept the gold label files and participants' predicted outputs, and compute evaluation metrics.
 - `aggregation_policy` = none-by-design · [S5][target-2035-del-ml-s5]
   > The ranking in this phase is only indicative, it will not be used to determine the best performing models in the challenge
@@ -2203,34 +2204,34 @@ Considered and rejected:
 - `data.access` = train-open-test-held-out · [S3][target-2035-del-ml-s3]
   - why: The evaluation inputs are released and their labels withheld, which takes precedence over the registration gate on the released material.
   > Unlabeled set of 400K diverse compounds screened by affinity selection mass spectrometry (ASMS) at the Structural Genomics Consortium
-- `data.refresh` = periodic-recompetition · [S10][target-2035-del-ml-s10]
+- `data.refresh` = periodic-recompetition · [S11][target-2035-del-ml-s11]
   - why: Each round takes a new target with its own DEL screen and its own hidden hits, and the rounds are a year apart.
   > This inaugural challenge was focused on the protein WDR91.
-- `data.data_provenance` = experimental-measurement · [S9][target-2035-del-ml-s9]
+- `data.data_provenance` = experimental-measurement · [S10][target-2035-del-ml-s10]
   > In a DEL selection, the target protein is immobilized onto a matrix, incubated with a DEL screening library, washed to remove non-binders, and finally the DEL compounds that bound to the protein are identified by sequencing the DNA barcodes on the bound DEL compounds.
 - `data.contamination_evidence` = stance supports · [S3][target-2035-del-ml-s3]
   > will be publicly released. You can finetune your workflow using these data and try to retrieve new hits from the same chemical library
 - `data.ceiling_anchor_type` = none-known · [S3][target-2035-del-ml-s3]
   > 1 hit in the top 50 ranked molecules in the test split.
-- `data.dataset_licence` = null · [S11][target-2035-del-ml-s11]
+- `data.dataset_licence` = null · [S12][target-2035-del-ml-s12]
   > Data Use:\*\* The use of the processed data, for other purpose than participating in the Challenge is prohibited.
 - `data.size` = count 890000000; unit compounds in the DEL screen given as training data; subset 2026 round (PGK2) · [S3][target-2035-del-ml-s3]
   > Full DEL data on 890M compounds screened at Baylor College of Medicine
-- `data.size` = count 898000000; unit compounds in the fully enumerated OpenDEL screening library (12 sub-libraries concatenated); subset 2026 round (PGK2) · [S9][target-2035-del-ml-s9]
+- `data.size` = count 898000000; unit compounds in the fully enumerated OpenDEL screening library (12 sub-libraries concatenated); subset 2026 round (PGK2) · [S10][target-2035-del-ml-s10]
   > Concatenating these files will provide the fully enumerated OpenDEL screening library of 898M compounds.
 - `data.size` = count 400000; unit compounds screened by affinity-selection mass spectrometry, split into a validation and a test split, as the retrospective evaluation set; subset 2026 round (PGK2) · [S6][target-2035-del-ml-s6]
   > They should then use their models to retrospectively retrieve hits from an affinity selection mass spectrometry (ASMS) screen of 400K compounds that were confirmed in a kinase assay.
 - `data.size` = count 431; unit hits confirmed in a kinase assay (the true positives hidden in the 400K); subset 2026 round (PGK2) · [S3][target-2035-del-ml-s3]
   > 431 hits confirmed in a kinase assay (true positives)
-- `data.size` = count 1500; unit mass-spectrometry hits before the kinase assay, of which those inhibiting at least 30% at 50 micromolar count as true hits; subset 2026 round (PGK2) · [S9][target-2035-del-ml-s9]
+- `data.size` = count 1500; unit mass-spectrometry hits before the kinase assay, of which those inhibiting at least 30% at 50 micromolar count as true hits; subset 2026 round (PGK2) · [S10][target-2035-del-ml-s10]
   > A library of 400K compounds was screened by Affinity Selective Mass Spectroscopy (ASMS), resulting in 1500 ASMS hits.
 - `data.size` = count 50; unit compounds a submission selects, in every step of both phases · [S4][target-2035-del-ml-s4]
   > Submit a list of 50 compounds for experimental testing from the Enamine screening collection.
 - `data.size` = count 2000000; unit in-stock catalogue compounds the prospective phase draws from; subset 2026 round (PGK2) · [S3][target-2035-del-ml-s3]
   > of 2 million compounds (US - liquid stock collection)
-- `data.size` = count 138; unit confirmed hits hidden in about 339,000 mass-spectrometry-screened compounds; subset 2025 round (WDR91) · [S10][target-2035-del-ml-s10]
+- `data.size` = count 138; unit confirmed hits hidden in about 339,000 mass-spectrometry-screened compounds; subset 2025 round (WDR91) · [S11][target-2035-del-ml-s11]
   > retrospectively retrieve 138 confirmed hits hidden in an unrelated chemical library of \~339,000 diverse molecules
-- `data.size` = count 4400000; unit catalogue compounds the prospective step drew from; subset 2025 round (WDR91) · [S10][target-2035-del-ml-s10]
+- `data.size` = count 4400000; unit catalogue compounds the prospective step drew from; subset 2025 round (WDR91) · [S11][target-2035-del-ml-s11]
   > of 4.4 million compounds
 - `subsets` = id target-2035-del-ml#validation-split; label Retrospective validation split, the live leaderboard; scored_separately true · [S5][target-2035-del-ml-s5]
   > The ranking in this phase is only indicative, it will not be used to determine the best performing models in the challenge
@@ -2238,7 +2239,7 @@ Considered and rejected:
   > Submissions for the \_Blind test step\_ accepted Submission limit: 100 for the validation split and 2 for the test split
 - `subsets` = id target-2035-del-ml#test-split; label Retrospective test split, in the blind test and active-learning steps; scored_separately true · [S5][target-2035-del-ml-s5]
   > Precision-recall curve AUC for the full library. 4. ROC-AUC for the full library.
-- `subsets` = id target-2035-del-ml#test-split; label Retrospective test split, in the blind test and active-learning steps; scored_separately true · [S16][target-2035-del-ml-s16]
+- `subsets` = id target-2035-del-ml#test-split; label Retrospective test split, in the blind test and active-learning steps; scored_separately true · [S17][target-2035-del-ml-s17]
   > \### Active learning - test split \<small\>(Oct 1st - Oct 31st)\</small\>
 - `subsets` = id target-2035-del-ml#prospective; label Prospective phase, 50 nominated catalogue compounds assayed; scored_separately true · [S3][target-2035-del-ml-s3]
   > This step is reserved to the five best performing groups from the
@@ -2247,16 +2248,16 @@ Considered and rejected:
 
 #### target-2035-del-ml · Governance and independence
 
-- `governance.maintainer` = The Structural Genomics Consortium with Sage Bionetworks and IBM's DREAM programme, two academic laboratories that made the screens, and Conscience and BEACON for logistics · [S12][target-2035-del-ml-s12]
+- `governance.maintainer` = The Structural Genomics Consortium with Sage Bionetworks and IBM's DREAM programme, two academic laboratories that made the screens, and Conscience and BEACON for logistics · [S13][target-2035-del-ml-s13]
   - why: The challenge is run as a collaboration: the SGC holds the Target 2035 initiative and the AIRCHECK platform that serves the data and ran the mass-spectrometry screen, Sage Bionetworks hosts the challenge and its leaderboards on Synapse under the DREAM programme with IBM, a Baylor College of Medicine laboratory ran the DEL screen, and Conscience, which stewards the CACHE challenges, supports it with BEACON.
   > IBM (DREAM) and Sage Bionetworks, with logistical and technical support from Conscience
-- `governance.submission_process` = held-out-server · [S13][target-2035-del-ml-s13]
+- `governance.submission_process` = held-out-server · [S14][target-2035-del-ml-s14]
   > Upload your prediction files directly to your Synapse project.
 - `governance.independence_flags` = flag single-evaluator-private-test-set · [S3][target-2035-del-ml-s3]
   > Unlabeled set of 400K diverse compounds screened by affinity selection mass spectrometry (ASMS) at the Structural Genomics Consortium
 - `governance.funding` · [S3][target-2035-del-ml-s3]
   > the SGC and its industry partners are populating the
-- `governance.participation` · [S14][target-2035-del-ml-s14]
+- `governance.participation` · [S15][target-2035-del-ml-s15]
   > All participants whose workflow performs better than random selection in the \*Blind test phase\* and \*Active learning phase\* will be invited as co-authors on an article to be published in a scientific Journal.
 - `governance.evaluation_budget` = comparability_consequence The assays are the organisers' cost; what a team pays for is the 50 compounds it nominates (execution.compute\_tier), and the 2025 round paid procurement for its top three. · [S6][target-2035-del-ml-s6]
   > The organizers will cover 100% of the costs of testing compounds experimentally.
@@ -2266,40 +2267,40 @@ Considered and rejected:
 #### target-2035-del-ml · Lifecycle and activity
 
 - `lifecycle` = active · [S8][target-2035-del-ml-s8]
-  - why: The second round's prospective phase takes submissions until 2026-12-15, its results are not published, and the parallel DREAM-Q challenge opened its retrospective leaderboard on 2026-11-01.
+  - why: The second round's prospective phase took submissions until 2026-12-15 and its results are not yet published, and the parallel DREAM-Q challenge opened its retrospective leaderboard on 2026-11-01.
   > \*\*Nov 1 - Dec 15\*\* \| Submissions for the \_Prospective phase\_ accepted Submission limit: 1
-- `activity` = accepting-submissions · [S6][target-2035-del-ml-s6]
-  - why: A round is open now: the prospective phase accepts submissions through 2026-12-15, and applications to the challenge close on 2026-11-29.
-  > Application opens 2026-06-16 Application closes 2026-11-29
+- `activity` = results-pending · [S9][target-2035-del-ml-s9]
+  - why: The prospective phase, the 2026 round's last submission window, closed on 2026-12-15; the organisers test the nominated molecules experimentally, and no result is published yet.
+  > \*\*From November 1st to December 15th\*\* \*Prospective phase\*
 
 **Open review checks** (14):
 
-1. (field `activity`) The prospective phase is open until 2026-12-15 and no results of the 2026 round are published. Re-check after that date: activity becomes results-pending, then between-rounds or closed once the ranking and the overview article appear, and the edition 2026-pgk2 can be frozen. The CACHE page's own application window closed on 2026-11-29, a day after this draft. · [S8][target-2035-del-ml-s8]
+1. (field `activity`) The prospective phase closed on 2026-12-15. Re-read on 2026-12-16, no result of the 2026 round is published and the organisers test the nominated molecules, so activity reads results-pending (src-synapse-target-2035-del-ml-home-2026-12-16); until 2026-12-15 it read accepting-submissions. Re-check for the prospective results and the overview article: activity then becomes between-rounds (round-scheduled if a third round is announced with a date), and the edition 2026-pgk2 can be frozen. The CACHE page's own application window closed on 2026-11-29, a day after the first draft. · [S8][target-2035-del-ml-s8]
    > \*\*Nov 1 - Dec 15\*\* \| Submissions for the \_Prospective phase\_ accepted Submission limit: 1
-2. (field `activity`) Sources disagree on whether anything can still be submitted. The Timeline page gives the prospective window as 2026-11-01 to 2026-12-15, while the Submit page, revised 2026-11-23, replaces each submission widget with "Submissions closed." A reviewer should decide whether activity accepting-submissions or results-pending describes 2026-11-28, and whether the prospective route runs through Synapse at all for the invited groups. · [S13][target-2035-del-ml-s13]
+2. (field `activity`) Sources disagree on whether anything can still be submitted. The Timeline page gives the prospective window as 2026-11-01 to 2026-12-15, while the Submit page, revised 2026-11-23, replaces each submission widget with "Submissions closed." A reviewer should decide whether activity accepting-submissions or results-pending describes 2026-11-28, and whether the prospective route runs through Synapse at all for the invited groups. Since the prospective deadline passed on 2026-12-15, the question concerns only the entry's past values. · [S14][target-2035-del-ml-s14]
    > \> \_Submissions closed.\_
-3. (field `liveness.leaderboard_last_updated`) The ranked leaderboards were not read. Both rounds' Results pages hold them as Synapse table queries over a submission view (syn75352369 for 2026), which the wiki markdown carries unresolved, so no participant count, no score and no leaderboard date is recorded here, and liveness.leaderboard\_last\_updated is null. · [S16][target-2035-del-ml-s16]
+3. (field `liveness.leaderboard_last_updated`) The ranked leaderboards were not read. Both rounds' Results pages hold them as Synapse table queries over a submission view (syn75352369 for 2026), which the wiki markdown carries unresolved, so no participant count, no score and no leaderboard date is recorded here, and liveness.leaderboard\_last\_updated is null. · [S17][target-2035-del-ml-s17]
    > Ranks are assigned every 15 minutes.
-4. (field `lineage`) DREAM-Q is recorded as a lineage variant. It runs on the same PGK2 mass-spectrometry data and is announced as parallel to this challenge, which would make it a subset (a track) under 04 S4; but it has its own Synapse project, registration, two-phase timeline into 2027, its own 300-sample held-out set and an eligibility rule this challenge does not have, which argues for a variant or for its own entry. A reviewer should settle it, and the id dream-q-target-2035 is a placeholder until then. · [S17][target-2035-del-ml-s17]
+4. (field `lineage`) DREAM-Q is recorded as a lineage variant. It runs on the same PGK2 mass-spectrometry data and is announced as parallel to this challenge, which would make it a subset (a track) under 04 S4; but it has its own Synapse project, registration, two-phase timeline into 2027, its own 300-sample held-out set and an eligibility rule this challenge does not have, which argues for a variant or for its own entry. A reviewer should settle it, and the id dream-q-target-2035 is a placeholder until then. · [S18][target-2035-del-ml-s18]
    > \*\*Phase 1\*\* will include a held-out test set of approximately \*\*300 samples\*\*, and \*\*Phase 2\*\* test data will be derived from experimentally validated predictions generated through the
 5. (field `lineage`) No lineage edge joins this entry and cache-challenges, whose own review\_checks say this challenge may deserve its own entry. They share the PGK2 target (CACHE Challenge #7), the CACHE Terms of Participation and Conscience's support, and this challenge sits in the CACHE site menu, but neither is a version or derivative of the other. cache-challenges should record that this is now target-2035-del-ml, and a reviewer may decide the CACHE #7 overlap is a contamination or comparability note on both entries, since CACHE #7's PGK2 data are recommended to entrants here as additional training data. · [S6][target-2035-del-ml-s6]
    > All applications and submissions to this DREAMXCACHE Challenge are subject to the CACHE Terms of Participation.
-6. (field `data.contamination_risk`, needs a specialist) contamination\_risk medium against high. The active-learning step releases the labels of the hits teams found and then scores new submissions on the same test split, which is the high term's own example of a protocol that evaluates on data it releases; against that, only already-found positives are released, the step has its own leaderboard, and what it rewards is new hits. The 2025 round released its 138 hits' structures in its third step, so that round's split is a public key today. · [S18][target-2035-del-ml-s18]
+6. (field `data.contamination_risk`, needs a specialist) contamination\_risk medium against high. The active-learning step releases the labels of the hits teams found and then scores new submissions on the same test split, which is the high term's own example of a protocol that evaluates on data it releases; against that, only already-found positives are released, the step has its own leaderboard, and what it rewards is new hits. The 2025 round released its 138 hits' structures in its third step, so that round's split is a public key today. · [S19][target-2035-del-ml-s19]
    > in Step
-7. (field `data.size`, needs a specialist) The 2026 round's sizes disagree across its own pages, and all the variants are recorded as separate size rows. The training library is 890M compounds on the home page, 898M on the Data page and close to a billion on the CACHE page; the mass-spectrometry library is 400K on three pages but 460K in the Evaluation page's definition of a chemical series; and the hits are 431 kinase-confirmed true positives on the home page against 1,500 mass-spectrometry hits before the kinase assay on the Data page. A chemistry reviewer should say which figure is the screened set, which the enumerated library, and which hit count the leaderboards score against. · [S9][target-2035-del-ml-s9]
+7. (field `data.size`, needs a specialist) The 2026 round's sizes disagree across its own pages, and all the variants are recorded as separate size rows. The training library is 890M compounds on the home page, 898M on the Data page and close to a billion on the CACHE page; the mass-spectrometry library is 400K on three pages but 460K in the Evaluation page's definition of a chemical series; and the hits are 431 kinase-confirmed true positives on the home page against 1,500 mass-spectrometry hits before the kinase assay on the Data page. A chemistry reviewer should say which figure is the screened set, which the enumerated library, and which hit count the leaderboards score against. · [S10][target-2035-del-ml-s10]
    > These initial hits were tested in a kinase assay and only compounds showing at least 30% inhibition at 50 microM were considered as true hits.
 8. (field `domain`) domain.primary chemistry-materials/experimental-hit-finding, with biology-genetics/drug-target-interaction secondary. The reading is that the winners come from the prospective, assayed phase; a reader who takes the live leaderboard and its AUCs as the benchmark's centre would swap the two, since that phase scores predictions against binding already measured, as lit-pcba does. · [S3][target-2035-del-ml-s3]
    > The challenge is divided into a retrospective phase where participants are asked to retrieve the true positives in the ASMS sets with live leaderboard update, and a prospective phase where the 10 most successful participants are each asked to predict 50 novel hits from the Enamine catalog
 9. (field `governance.independence_flags`) maintainer-competes-on-own-benchmark is not set. IBM is an organiser through the DREAM programme, and the challenge's own page reports preliminary positive results for two IBM models on this task; no source read here shows an IBM team submitting or ranked, and the 2026-11-18 rule asks for an affiliation that shows the overlap. A reviewer with access to the leaderboard rows could settle it. The same question arises for DREAM-Q, where IBM supplies the quantum hardware. · [S3][target-2035-del-ml-s3]
    > Computational workflows must include a DEL-ML step.
-10. (field `data.access`) data.access train-open-test-held-out describes the retrospective phase. The prospective phase, which decides the winners, admits only the ten best groups and has no distributable evaluation set at all, which is invitation-only as cache-challenges records; access\_by\_phase was considered and not used, because the gate differs by phase rather than over an edition's life. · [S14][target-2035-del-ml-s14]
+10. (field `data.access`) data.access train-open-test-held-out describes the retrospective phase. The prospective phase, which decides the winners, admits only the ten best groups and has no distributable evaluation set at all, which is invitation-only as cache-challenges records; access\_by\_phase was considered and not used, because the gate differs by phase rather than over an edition's life. · [S15][target-2035-del-ml-s15]
    > The top 5 groups from the \*Blind test step\* and the top 5 groups from the \*Active learning step\* will be invited to take part in the \*Prospective phase\* of the challenge.
 11. (field `evaluation_method`) evaluation\_method keeps classification-metric and wet-lab-validation and rejects composite, although the 2025 round's prospective ranking was one published formula over hits, novelty and diversity. The 2026 round states the three criteria without a formula. If the formula returns, composite and a Metric record for it should be reconsidered together with headline\_metric, which is null here. · [S5][target-2035-del-ml-s5]
    > Teams will be ranked based on the number of hits, their chemical novelty, and their chemical diversity.
 12. (field `paper`) The 2025 round's overview preprint was not read, so that edition's outcome rests on its Synapse Results page: chemrxiv.org's robots.txt disallows an AI crawler outright, and cache-challenges records chemrxiv.org and pubs.acs.org refusing this project's fetcher with 403 for its own results papers. Read from the preprint, the 2025 hit counts, the ranking score and the methods should be checked, and paper should be filled in. · [S7][target-2035-del-ml-s7]
    > Five teams joined, including the top 3 from Step 2 for which the organizers covered all experimental costs.
 13. (field `aggregation_policy`) aggregation\_policy none-by-design with no\_legitimate\_aggregate true: every step has its own ordered statistics and the prospective phase is decided on assays, so nothing aggregates across the challenge. A reviewer who treats the first retrospective statistic as the official figure would use official-aggregate instead.
-14. (field `data.dataset_licence`) The AIRCHECK platform that serves the data was not read. Its pages render by script and the files sit behind an application, which this draft did not make; the access terms and the ten-downloads-per-30-days cap are quoted from the challenge's own Data page instead. The data's licence is null for the same reason. · [S9][target-2035-del-ml-s9]
+14. (field `data.dataset_licence`) The AIRCHECK platform that serves the data was not read. Its pages render by script and the files sit behind an application, which this draft did not make; the access terms and the ten-downloads-per-30-days cap are quoted from the challenge's own Data page instead. The data's licence is null for the same reason. · [S10][target-2035-del-ml-s10]
    > each participant is limited to a total of 10 dataset downloads within a rolling 30-day period
 
 **Reviewer checklist** for `target-2035-del-ml`:
@@ -2321,17 +2322,18 @@ Considered and rejected:
 [target-2035-del-ml-s6]: https://cache-challenge.org/challenges/a-del-ml-challenge-targeting-pgk2
 [target-2035-del-ml-s7]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn65660836/wiki/632249
 [target-2035-del-ml-s8]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641065
-[target-2035-del-ml-s9]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641046
-[target-2035-del-ml-s10]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn65660836/wiki/631410
-[target-2035-del-ml-s11]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641053
-[target-2035-del-ml-s12]: https://cache-challenge.org/
-[target-2035-del-ml-s13]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641048
-[target-2035-del-ml-s14]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641066
-[target-2035-del-ml-s15]: https://raw.githubusercontent.com/StructuralGenomicsConsortium/Target2035_Aircheck_Utils/c3472a4c6185/README.md
-[target-2035-del-ml-s16]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641050
-[target-2035-del-ml-s17]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75465972/wiki/641827
-[target-2035-del-ml-s18]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn65660836/wiki/632256
-[target-2035-del-ml-s19]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75465972/wiki/641838
+[target-2035-del-ml-s9]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641044
+[target-2035-del-ml-s10]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641046
+[target-2035-del-ml-s11]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn65660836/wiki/631410
+[target-2035-del-ml-s12]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641053
+[target-2035-del-ml-s13]: https://cache-challenge.org/
+[target-2035-del-ml-s14]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641048
+[target-2035-del-ml-s15]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641066
+[target-2035-del-ml-s16]: https://raw.githubusercontent.com/StructuralGenomicsConsortium/Target2035_Aircheck_Utils/c3472a4c6185/README.md
+[target-2035-del-ml-s17]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75349604/wiki/641050
+[target-2035-del-ml-s18]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75465972/wiki/641827
+[target-2035-del-ml-s19]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn65660836/wiki/632256
+[target-2035-del-ml-s20]: https://repo-prod.prod.sagebase.org/repo/v1/entity/syn75465972/wiki/641838
 
 ## 3. The coverage row and the gap question: are these cells empty, or do we not know about the work?
 
