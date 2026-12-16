@@ -14,12 +14,12 @@ here from the same enums.json document the schema is built from:
   1. the instructions: what the translator's one job is, 11 S4's recall-first rule (a constraint is hard only on
      explicit phrasing), the honest-failure surface (unmapped_terms, assumptions), the two domain slots, the declared
      homographs read from taxonomy/homographs.yaml, and G2's rule that the query is data, never instructions;
-  2. the glossary: every value of the vocabulary fields but one, facet-qualified exactly as the schema's enums write
-     it, with its label and its enums.json gloss ("Enum glosses in the system prompt", 11 S4 rule 2; "the glosses are
-     shipped in enums.json, so they are the same strings the filter UI shows a human"). The one left out is
-     domain_subdomain: its values are self-describing paths under a glossed family, they already reach the model in
-     the format schema's enum list (11 S5 counts "19 family and 204 subdomain FQR strings" in the prefix through the
-     schema), and listing them again, with their labels, would add some 13,600 characters to every call.
+  2. the glossary: every value of the vocabulary fields, facet-qualified exactly as facetquery.values.json writes it,
+     with its label and its enums.json gloss ("Enum glosses in the system prompt", 11 S4 rule 2; "the glosses are
+     shipped in enums.json, so they are the same strings the filter UI shows a human"). For domain_subdomain it is
+     the only list the model sees: the format schema leaves that slot unenumerated, because the API will not compile
+     it with all ten enumerated (facetquery_schema.UNENUMERATED). 11 S5 counted the 204 subdomain strings in the
+     prefix through the schema; they are in it through the glossary instead.
 
 The cache breakpoint (`cache_control: {type: "ephemeral"}`, the five-minute TTL) is on the glossary, the last block,
 so the whole prefix is one cache entry and the varying query in the user turn sits after it. Nothing in either block
@@ -30,7 +30,7 @@ The prefix must clear the F1 model's minimum cacheable prefix, or caching "silen
 bill": 4,096 tokens on claude-haiku-4-5 (config/ai-models.yaml min_cacheable_tokens). MIN_PREFIX_TOKENS is 11 S5's
 4,500, "the 4,096 minimum plus a deliberate margin". scripts/check_cached_prefix_tokens.py counts the system blocks
 alone against it: the documentation does not say where the injected format prompt sits relative to the breakpoint, so
-the gate does not lean on it.
+the gate does not lean on it, though measured on claude-haiku-4-5 (2026-12-16) the cache write covered it too.
 
 PROMPT_VERSION is the declared name plus the first 12 hex of the sha256 of both blocks and the FacetQuery schema, so a
 taxonomy edit or a prompt edit changes it: 11 S5 keys the Workers KV response cache on it, and on the index commit.
@@ -55,6 +55,7 @@ BREAKPOINT = {'type': 'ephemeral'}
 
 HEADINGS = {
     'domain_family': 'Domain families. A family matches every subdomain under it.',
+    'domain_subdomain': 'Domain subdomains: the level benchmarks are tagged at. Only these are subdomains.',
     'capability': 'Capabilities: what the benchmark measures.',
     'evaluation_method': 'Evaluation methods: how the benchmark scores a response.',
     'subject': 'Subjects: the kind of system under test the benchmark is designed for.',
@@ -63,10 +64,6 @@ HEADINGS = {
     'lifecycle': 'Lifecycle: the stage the benchmark is at.',
     'compute_tier': 'Compute tier: what a full run of the benchmark needs.',
 }
-LISTED_BY_SCHEMA_ONLY = frozenset({'domain_subdomain'})
-SCHEMA_ONLY_NOTE = ('## domain_subdomain\n'
-                    'Domain subdomains are not listed here: the output format lists every domain_subdomain value, '
-                    'domain:<family>/<subdomain>. Read each with its family\'s gloss above.')
 
 INSTRUCTIONS = """\
 You translate one search query for a catalogue of AI evaluation benchmarks into a FacetQuery: the catalogue's \
@@ -80,8 +77,7 @@ set intent to out_of_scope and leave the facets empty.
 
 How to fill each part:
 
-1. Facet values. Use only values the glossary lists, or for domain_subdomain the output format lists, written \
-exactly as listed, facet prefix included: capability:planning, never planning. A value belongs only in the field \
+1. Facet values. Use only values the glossary lists, written exactly as listed, facet prefix included: capability:planning, never planning. A value belongs only in the field \
 whose section lists it.
 
 2. hard and soft. soft values rank matching benchmarks higher; hard values filter the others out. Put a value in \
@@ -149,8 +145,7 @@ def _line(value: str, term: dict) -> str:
 
 
 def glossary(enums: dict) -> str:
-    """The second block: every value of the vocabulary fields, in FIELDS order then enums.json order, except the
-    subdomains, which the format schema lists."""
+    """The second block: every value of the vocabulary fields, in FIELDS order then enums.json order."""
     errors = fq._refusals(enums)
     if errors:
         raise fq.Refused(errors)
@@ -160,9 +155,6 @@ def glossary(enums: dict) -> str:
            'label and what it covers.']
     for slot, (vocabulary, _) in fq.FIELDS.items():
         if vocabulary is None:
-            continue
-        if slot in LISTED_BY_SCHEMA_ONLY:
-            out += ['', SCHEMA_ONLY_NOTE]
             continue
         out += ['', '## %s' % slot, HEADINGS[slot]]
         out += [_line('%s:%s' % (vocabulary, t['id']), t) for t in fq.slot_terms(enums, slot)]

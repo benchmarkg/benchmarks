@@ -15,7 +15,9 @@
 # model in this same config and fails below the floor, because below the model's minimum the API stops caching
 # without an error. count_tokens needs an API credential, read from the ANTHROPIC_API_KEY repository secret; until
 # the maintainer adds it, and on pull requests from forks, which get no secrets, --no-key-ok turns the missing
-# credential into a warning annotation rather than a failure. The triage extra is the pinned SDK.
+# credential into a warning annotation rather than a failure. --compile also has the API compile F1's output format,
+# one max_tokens-1 request billed for some 3,000 input tokens, because count_tokens counts a format the API refuses
+# ("Schema is too complex for compilation"). The triage extra is the pinned SDK.
 #
 # Actions are pinned by commit SHA (08 S6); the SHAs are the ones archive-sources.yml resolved on
 # 2026-09-24.
@@ -60,4 +62,6 @@ jobs:
       - name: F1's cached prefix clears the minimum cacheable length (11 S5, P6-S3-T02)
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: uv run --locked --python 3.12 --extra triage python scripts/check_cached_prefix_tokens.py --no-key-ok
+        run: >-
+          uv run --locked --python 3.12 --extra triage python scripts/check_cached_prefix_tokens.py
+          --no-key-ok --compile

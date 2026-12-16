@@ -4,10 +4,12 @@ scripts/check_cached_prefix_tokens.py, site/worker/prompts/; 11 S5 "Caching").
 The verify: `python scripts/check_cached_prefix_tokens.py`. Done when: "Trimming the glosses below the cacheable
 minimum fails the build instead of silently doubling the bill."
 
-The real count needs an API credential, so the gate runs here against a counter that charges one token per four
-characters of the request, which is enough to show the arithmetic and the exits: the full prefix passes, the same
-prefix with its glosses trimmed fails, and a run with no credential, a refused credential or a floor below the model's
-minimum each ends the way the script's docstring says. Then the prefix itself, one block per step of the task: the
+The real count needs an API credential, so the gate runs here against a counter that charges one token per five
+characters of the request. On claude-haiku-4-5 count_tokens put the system blocks at 12,814 tokens, at 6,085 with every
+gloss emptied and at 4,490 with every gloss and label emptied (2026-12-16); the counter puts each of the three on the
+same side of the 4,500 floor. That is enough to show the arithmetic and the exits: the full prefix passes, the glosses
+alone no longer hold it up, the same prefix with its glosses and labels trimmed fails, and a run with no credential, a
+refused credential or a floor below the model's minimum each ends the way the script's docstring says. Then the prefix itself, one block per step of the task: the
 stable prefix and its one breakpoint, the glossary drawn from enums.json, the model and the floor from
 config/ai-models.yaml, and the worker modules, read through Node as the worker will read them.
 """
@@ -60,38 +62,46 @@ def row() -> dict:
     return fp.model_row()
 
 
-def quarter(**request) -> int:
-    """A stand-in for count_tokens: one token per four characters of what the request sends."""
+def fifth(**request) -> int:
+    """A stand-in for count_tokens: one token per five characters of what the request sends (module docstring)."""
     body = json.dumps({k: request.get(k) for k in ('system', 'output_config', 'messages')}, ensure_ascii=False)
-    return len(body) // 4
+    return len(body) // 5
 
 
-def trimmed(enums: dict) -> dict:
-    """enums.json with every gloss cut to its first word: the edit the gate exists to catch."""
+def trimmed(enums: dict, labels: bool = True) -> dict:
+    """enums.json with every gloss emptied, and with `labels` every label too: the edit the gate exists to catch.
+    Measured on claude-haiku-4-5, the first leaves the prefix at 6,085 tokens, the second at 4,490 (module docstring)."""
     out = copy.deepcopy(enums)
     for vocabulary in out['vocabularies'].values():
         for term in vocabulary['terms']:
-            if term.get('gloss'):
-                term['gloss'] = term['gloss'].split()[0]
+            for key in ('gloss', 'label') if labels else ('gloss',):
+                if term.get(key):
+                    term[key] = ''
     return out
 
 
 # ---- the gate ---------------------------------------------------------------------------------------------------
 
 def test_the_full_prefix_clears_the_floor(enums, row, capsys):
-    assert script.main([], count=quarter, enums=enums, row=row) == 0
+    assert script.main([], count=fifth, enums=enums, row=row) == 0
     out = capsys.readouterr().out
     assert 'OK' in out and 'claude-haiku-4-5' in out and 'floor 4500' in out
 
 
 def test_trimming_the_glosses_below_the_minimum_fails_the_build(enums, row, capsys):
-    assert script.main([], count=quarter, enums=trimmed(enums), row=row) == 1
+    assert script.main([], count=fifth, enums=trimmed(enums), row=row) == 1
     assert 'FAIL' in capsys.readouterr().out
+
+
+def test_the_glosses_alone_no_longer_hold_the_prefix_up(enums, row):
+    """With the subdomains glossed (facetquery_schema.UNENUMERATED), emptying every gloss leaves the prefix above
+    the floor; it takes the labels too."""
+    assert script.main([], count=fifth, enums=trimmed(enums, labels=False), row=row) == 0
 
 
 def test_the_gate_counts_the_system_blocks_and_not_the_format_prompt(enums, row):
     request = fp.prefix_request(enums, row)
-    m = script.measure(quarter, request)
+    m = script.measure(fifth, request)
     assert m['prefix'] == m['system'] - m['probe'] > 0
     assert m['format_prompt'] == m['format'] - m['system'] > 0
     # A prefix that clears the floor only with the format prompt counted still fails.
@@ -108,14 +118,14 @@ def test_every_request_counts_against_the_f1_model(enums, row):
 
     def spy(**r):
         seen.append(r['model'])
-        return quarter(**r)
+        return fifth(**r)
     script.measure(spy, fp.prefix_request(enums, row))
     assert seen == [row['id']] * 3
 
 
 def test_a_floor_below_the_models_minimum_is_a_configuration_error(enums, row, capsys):
     bigger = dict(row, min_cacheable_tokens=fp.MIN_PREFIX_TOKENS + 1)
-    assert script.main([], count=quarter, enums=enums, row=bigger) == 1
+    assert script.main([], count=fifth, enums=enums, row=bigger) == 1
     assert 'below' in capsys.readouterr().out
 
 
@@ -135,6 +145,46 @@ def test_a_failed_count_exits_2_even_under_no_key_ok(enums, row):
     def refused(**r):
         raise script.CountFailed('the API refused the credential')
     assert script.main(['--no-key-ok'], count=refused, enums=enums, row=row) == 2
+
+
+def test_compile_fails_the_check_on_a_refused_format_and_runs_only_when_asked(enums, row, capsys):
+    calls = []
+
+    def refuses(**request):
+        calls.append(request['model'])
+        raise script.FormatRefused('Schema is too complex for compilation.')
+    assert script.main([], count=fifth, enums=enums, row=row, compile_format=refuses) == 0 and calls == []
+    assert script.main(['--compile'], count=fifth, enums=enums, row=row, compile_format=refuses) == 1
+    out = capsys.readouterr().out
+    assert calls == ['claude-haiku-4-5'] and 'refuses the output format' in out and 'too complex' in out
+    assert script.main(['--compile'], count=fifth, enums=enums, row=row, compile_format=lambda **r: None) == 0
+    assert 'the API compiles the output format' in capsys.readouterr().out
+
+
+def test_the_sdk_compiler_sends_only_the_format_and_maps_a_400_to_a_refusal():
+    anthropic = pytest.importorskip('anthropic')
+    httpx2 = pytest.importorskip('httpx2')                   # the SDK's HTTP client (anthropic 1.11.0)
+    sent = []
+
+    class Messages:
+        def __init__(self, error):
+            self.error = error
+
+        def create(self, **request):
+            sent.append(request)
+            if self.error:
+                raise self.error
+
+    class Client:
+        def __init__(self, error=None):
+            self.messages = Messages(error)
+
+    script.compiler(Client())(model='m', output_config={'format': {}}, system=['ignored'])
+    assert sent == [{'model': 'm', 'max_tokens': 1, 'messages': script.PROBE, 'output_config': {'format': {}}}]
+    response = httpx2.Response(400, request=httpx2.Request('POST', 'https://api.invalid/v1/messages'))
+    error = anthropic.BadRequestError('Schema is too complex for compilation.', response=response, body=None)
+    with pytest.raises(script.FormatRefused):
+        script.compiler(Client(error))(model='m', output_config={})
 
 
 def test_the_sdk_counter_tells_a_missing_credential_from_other_errors():
@@ -178,7 +228,7 @@ def test_nothing_volatile_sits_in_the_prefix(enums):
     assert '{' not in text and '}' not in text                          # no unfilled placeholder
 
 
-def test_the_glossary_holds_every_value_but_the_subdomains_once(enums):
+def test_the_glossary_holds_every_value_once(enums):
     glossary = fp.glossary(enums)
     lines = glossary.split('\n')
     for slot, (vocabulary, _) in fq.FIELDS.items():
@@ -186,24 +236,28 @@ def test_the_glossary_holds_every_value_but_the_subdomains_once(enums):
             continue
         for value in fq.slot_values(enums, slot):
             starts = [line for line in lines if line == value or line.startswith(value + ' -- ')]
-            assert len(starts) == (0 if slot in fp.LISTED_BY_SCHEMA_ONLY else 1), (slot, value)
+            assert len(starts) == 1, (slot, value)
 
 
 def test_every_gloss_is_the_enums_json_string(enums):
     glossary = fp.glossary(enums)
     for slot, (vocabulary, _) in fq.FIELDS.items():
-        if vocabulary is None or slot in fp.LISTED_BY_SCHEMA_ONLY:
+        if vocabulary is None:
             continue
         for term in fq.slot_terms(enums, slot):
             if term.get('gloss'):
                 assert term['gloss'].strip() in glossary, (slot, term['id'])
 
 
-def test_the_subdomains_reach_the_model_through_the_format_schema(enums):
+def test_the_subdomains_reach_the_model_through_the_glossary_alone(enums):
+    """The format schema cannot enumerate them (facetquery_schema.UNENUMERATED), so the glossary is the list."""
     schema = fp.output_config(enums)['format']
     assert schema['type'] == 'json_schema'
-    listed = schema['schema']['$defs']['Facets']['properties']['domain_subdomain']['items']['enum']
-    assert listed == fq.slot_values(enums, 'domain_subdomain') and len(listed) > 100
+    assert schema['schema']['$defs']['Facets']['properties']['domain_subdomain']['items'] == {'type': 'string'}
+    lines = set(fp.glossary(enums).split('\n'))
+    subdomains = fq.slot_values(enums, 'domain_subdomain')
+    assert len(subdomains) > 100
+    assert all(any(line == v or line.startswith(v + ' -- ') for line in lines) for v in subdomains)
 
 
 def test_every_value_the_instructions_name_exists(enums):

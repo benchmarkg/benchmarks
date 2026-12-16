@@ -102,9 +102,8 @@ def test_nl_search_metrics_on_the_fixture():
 
 
 def allowed_slots():
-    with open(os.path.join(ROOT, batch.SCHEMA), encoding='utf-8') as fh:
-        facets = json.load(fh)['$defs']['Facets']['properties']
-    return {s: set(p['items']['enum']) for s, p in facets.items() if s != 'year_min'}
+    with open(os.path.join(ROOT, 'schema', 'generated', 'facetquery.values.json'), encoding='utf-8') as fh:
+        return {s: set(v) for s, v in json.load(fh).items()}
 
 
 def test_facet_translation_metrics_on_the_fixture():
@@ -352,7 +351,8 @@ def test_the_transport_and_the_results_parser_with_a_fake(monkeypatch):
 def labelled_tree(tmp_path):
     """A temporary tree: the real golden set with the fixture's synthetic labels written in, the FacetQuery schema,
     the homograph declarations, the model config, and one empty file per synthetic entry."""
-    for rel in ('schema/generated/facetquery.schema.json', 'taxonomy/homographs.yaml', 'config/ai-models.yaml'):
+    for rel in ('schema/generated/facetquery.schema.json', 'schema/generated/facetquery.values.json',
+                'taxonomy/homographs.yaml', 'config/ai-models.yaml'):
         os.makedirs(tmp_path / os.path.dirname(rel), exist_ok=True)
         shutil.copy(os.path.join(ROOT, rel), tmp_path / rel)
     os.makedirs(tmp_path / 'data' / 'benchmarks' / 'fixture')
@@ -435,7 +435,8 @@ def test_with_no_label_nothing_is_graded_and_nothing_written(tmp_path):
         os.makedirs(tmp_path / rel, exist_ok=True)
     for split in golden.SPLITS:
         shutil.copy(os.path.join(ROOT, 'evals', 'golden', '%s.yaml' % split), tmp_path / 'evals' / 'golden')
-    for rel in ('schema/generated/facetquery.schema.json', 'taxonomy/homographs.yaml', 'config/ai-models.yaml'):
+    for rel in ('schema/generated/facetquery.schema.json', 'schema/generated/facetquery.values.json',
+                'taxonomy/homographs.yaml', 'config/ai-models.yaml'):
         shutil.copy(os.path.join(ROOT, rel), tmp_path / rel)
     doc = evaluate(str(tmp_path), judge=True)
     assert doc['graded'] is False and doc['results'] == {}

@@ -37,7 +37,7 @@ the check asserts, each a failure when it does not hold:
   - a gold label is a person's. Any gold label set while `labelled_by` names no one fails, and so does a
     `labelled_by` or `confirmed_by` that names an agent (an agent-written label makes the evaluation circular,
     P6-S3-T08). A gold label that is set must have its split's shape (LABEL SHAPES below), with every entry id a
-    file under data/benchmarks/ and every facet value one schema/generated/facetquery.schema.json allows.
+    file under data/benchmarks/ and every facet value one schema/generated/facetquery.values.json lists.
 
 Without --require-labels, a gold label may be null: the drafts pass, and labelling can proceed item by item.
 With it, every gold label must be set, `labelled_by` must name a person, `labelled_on` must be a date and
@@ -71,7 +71,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from tools.build.facetquery_schema import FIELDS, INTENTS, SCHEMA  # noqa: E402
+from tools.build.facetquery_schema import FIELDS, INTENTS, VALUES  # noqa: E402
 
 GOLDEN = 'evals/golden'
 SPLITS = ('nl_search', 'facet_translation', 'suite_build', 'abstention')
@@ -137,9 +137,8 @@ def _tokens(text: str) -> frozenset:
 
 
 def load_context(root: str) -> Context:
-    with open(os.path.join(root, SCHEMA), encoding='utf-8') as f:
-        facets = json.load(f)['$defs']['Facets']['properties']
-    slots = {s: set(facets[s]['items']['enum']) for s in FIELDS if s != 'year_min'}
+    with open(os.path.join(root, VALUES), encoding='utf-8') as f:
+        slots = {s: set(v) for s, v in json.load(f).items()}
     with open(os.path.join(root, 'taxonomy', 'homographs.yaml'), encoding='utf-8') as f:
         entries = yaml.safe_load(f)['entries']
     found = glob.glob(os.path.join(root, 'data', 'benchmarks', '**', '*.yaml'), recursive=True)
