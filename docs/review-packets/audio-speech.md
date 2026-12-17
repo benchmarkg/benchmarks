@@ -2,7 +2,7 @@
 
 # Review packet: Audio and speech
 
-`audio-speech` · 20 published entries · Core family · 10 subdomains · data as of 2026-12-15 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`audio-speech` · 20 published entries · Core family · 10 subdomains · data as of 2026-12-17 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
@@ -542,11 +542,11 @@ Considered and rejected:
 
 ### 2.3 Open TTS Leaderboard (open-tts-leaderboard)
 
-`data/benchmarks/audio-speech/open-tts-leaderboard.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-28 · last verified 2026-12-10
+`data/benchmarks/audio-speech/open-tts-leaderboard.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-28 · last verified 2026-12-17
 
 *Hugging Face's text-to-speech leaderboard: open models ranked by an ASR model's WER on their speech, with RTFx.*
 
-Hugging Face's leaderboard for open-source text-to-speech models, opened on 8 September 2026 as the Space hf-audio/open\_tts\_leaderboard, with its evaluation code in huggingface/open-tts-leaderboard. Every model synthesises the same texts from six public multilingual test sets that other groups maintain (Seed-TTS eval, CV3-Eval, MiniMax's TTS-Multilingual-Test-Set, Neyshekar, the clean panel of ZTTS2-Eval Mini and Gradium's hard sentences, a text-only set of structured prompts in five languages), in up to 36 languages, once in its own default voice and, where it can clone a voice and the set has reference audio, once conditioned on each item's reference clip. Intelligibility is the word error rate of a reference ASR model's transcript of the generated audio against the input text (Qwen3-ASR-1.7B, or Whisper-large-v3 for twelve languages; character error rate for Chinese, Cantonese, Japanese, Korean, Thai and Persian), after a normaliser like the Open ASR Leaderboard's. Beside it the board reports RTFx at batch size 32 on one H200, predicted naturalness (UTMOS22 for English, KOMOS for Korean) and, in cloning mode, WavLM speaker similarity to the reference clip; a Streaming tab ranks time to first audio at batch size 1 on CV3-Eval's English split. Per-language scores are averaged over the selected datasets and the headline over the selected languages, and only models with results for every selected language and dataset are ranked; the default view is English, every dataset, no cloning. Every change of datasets, normaliser, scoring or metrics is a dated semantic version pinned to a revision of the private results dataset, nine MINOR versions after the initial release to 9 December 2026. New models arrive by pull request with an evaluation backend, or by request, and the maintainers publish the results.
+Hugging Face's leaderboard for open-source text-to-speech models, opened on 8 September 2026 as the Space hf-audio/open\_tts\_leaderboard, with its evaluation code in huggingface/open-tts-leaderboard. Every model synthesises the same texts from six public multilingual test sets that other groups maintain (Seed-TTS eval, CV3-Eval, MiniMax's TTS-Multilingual-Test-Set, Neyshekar, the clean panel of ZTTS2-Eval Mini and Gradium's hard sentences, a text-only set of structured prompts in five languages), in up to 36 languages, once in its own default voice and, where it can clone a voice and the set has reference audio, once conditioned on each item's reference clip. Intelligibility is the word error rate of a reference ASR model's transcript of the generated audio against the input text (Qwen3-ASR-1.7B, or Whisper-large-v3 for Polish and twelve other languages; character error rate for Chinese, Cantonese, Japanese, Korean, Thai and Persian), after a normaliser like the Open ASR Leaderboard's. Beside it the board reports RTFx at batch size 32 on one H200, predicted naturalness (UTMOS22 for English, KOMOS for Korean) and, in cloning mode, WavLM speaker similarity to the reference clip; a Streaming tab ranks time to first audio at batch size 1 on CV3-Eval's English split. Per-language scores are averaged over the selected datasets and the headline over the selected languages, and only models with results for every selected language and dataset are ranked; the default view is English, every dataset, no cloning. Every change of datasets, normaliser, scoring or metrics is a dated semantic version pinned to a revision of the private results dataset, ten MINOR versions after the initial release to 17 December 2026. New models arrive by pull request with an evaluation backend, or by request, and the maintainers publish the results.
 
 | Classification | |
 | --- | --- |
@@ -577,6 +577,7 @@ Hugging Face's leaderboard for open-source text-to-speech models, opened on 8 Se
 | S6 | `src-hf-open-tts-leaderboard-app` | leaderboard-page · Hugging Face (hf-audio/open\_tts\_leaderboard) | [huggingface.co/spaces/hf-audio/open\_tts\_leaderboard/raw/81cf09a33ead1...](https://huggingface.co/spaces/hf-audio/open_tts_leaderboard/raw/81cf09a33ead1c53f70f1351b9c0434b570b4a9a/app.py) | none (withheld) |
 | S7 | `src-hf-open-tts-leaderboard-data-0741ed3` | leaderboard-page · Hugging Face (hf-audio/open\_tts\_leaderboard) | [huggingface.co/spaces/hf-audio/open\_tts\_leaderboard/raw/0741ed38dd3b1...](https://huggingface.co/spaces/hf-audio/open_tts_leaderboard/raw/0741ed38dd3b1f462d48a9f3384c146ed861de2e/leaderboard_data.py) | none (withheld) |
 | S8 | `src-hf-api-open-tts-leaderboard` | documentation · Hugging Face | [huggingface.co/api/spaces/hf-audio/open\_tts\_leaderboard](https://huggingface.co/api/spaces/hf-audio/open_tts_leaderboard) | none (withheld) |
+| S9 | `src-hf-open-tts-leaderboard-data-703dc23` | leaderboard-page · Hugging Face (hf-audio/open\_tts\_leaderboard) | [huggingface.co/spaces/hf-audio/open\_tts\_leaderboard/raw/703dc23663e8b...](https://huggingface.co/spaces/hf-audio/open_tts_leaderboard/raw/703dc23663e8babf56097b7fedddb665735398d0/leaderboard_data.py) | none (withheld) |
 
 **Evidence** (44 quoted fields), by checklist area:
 
@@ -596,7 +597,7 @@ Hugging Face's leaderboard for open-source text-to-speech models, opened on 8 Se
   - why: Each ranked number measures closeness to a target. The WER compares a transcript of the generated speech with the text it had to say, the source whose content the output must preserve, and in cloning mode SIM compares the generated voice with the reference speaker's clip.
   > Speaker similarity: cosine similarity between WavLM speaker embeddings of the generated audio and the reference clip
 - `evaluation_method` = model-derived-metric · [S1][open-tts-leaderboard-s1]
-  - why: Every column is computed by a released model. Qwen3-ASR-1.7B (Whisper-large-v3 for twelve ZTTS2-Mini-clean languages) transcribes the audio before the WER is computed, UTMOS22 and KOMOS predict a MOS, and a WavLM speaker-verification model gives SIM, so the scorer's version is part of the result.
+  - why: Every column is computed by a released model. Qwen3-ASR-1.7B (Whisper-large-v3 for Polish since version 1.10.0 and for twelve other ZTTS2-Mini-clean languages) transcribes the audio before the WER is computed, UTMOS22 and KOMOS predict a MOS, and a WavLM speaker-verification model gives SIM, so the scorer's version is part of the result.
   > Word Error Rate of an ASR transcription (using \[Qwen/Qwen3-ASR-1.7B-hf\](https://huggingface.co/Qwen/Qwen3-ASR-1.7B-hf), or \[openai/whisper-large-v3\](https://huggingface.co/openai/whisper-large-v3) for some ZTTS2-Mini-clean languages
 - `designed_for_subjects` = generative-media-model · [S1][open-tts-leaderboard-s1]
   - why: Entrants are open-weight text-to-speech models run under the board's per-family backends, and every score is a property of the speech they generate.
@@ -749,6 +750,7 @@ Considered and rejected:
 [open-tts-leaderboard-s6]: https://huggingface.co/spaces/hf-audio/open_tts_leaderboard/raw/81cf09a33ead1c53f70f1351b9c0434b570b4a9a/app.py
 [open-tts-leaderboard-s7]: https://huggingface.co/spaces/hf-audio/open_tts_leaderboard/raw/0741ed38dd3b1f462d48a9f3384c146ed861de2e/leaderboard_data.py
 [open-tts-leaderboard-s8]: https://huggingface.co/api/spaces/hf-audio/open_tts_leaderboard
+[open-tts-leaderboard-s9]: https://huggingface.co/spaces/hf-audio/open_tts_leaderboard/raw/703dc23663e8babf56097b7fedddb665735398d0/leaderboard_data.py
 
 ### 2.4 Deep Noise Suppression Challenge (dns-challenge)
 
