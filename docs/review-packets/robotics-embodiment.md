@@ -2,7 +2,7 @@
 
 # Review packet: Robotics and embodiment
 
-`robotics-embodiment` · 25 published entries · Core family · 15 subdomains · data as of 2026-12-15 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`robotics-embodiment` · 25 published entries · Core family · 15 subdomains · data as of 2026-12-18 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
@@ -1269,7 +1269,7 @@ Considered and rejected:
 
 ### 2.7 BEHAVIOR-1K (behavior-1k)
 
-`data/benchmarks/robotics-embodiment/behavior-1k.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-02
+`data/benchmarks/robotics-embodiment/behavior-1k.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-18
 
 *1,000 household activities simulated in OmniGibson, with a yearly challenge on full-length mobile-manipulation tasks.*
 
@@ -1308,9 +1308,10 @@ Considered and rejected:
 | S10 | `src-behavior-1k-install` | documentation · Stanford Vision and Learning Lab | [behavior.stanford.edu/getting\_started/installation.html](https://behavior.stanford.edu/getting_started/installation.html) | [capture 2026-10-14](https://web.archive.org/web/20261014021955/https://behavior.stanford.edu/getting_started/installation.html#troubleshooting) |
 | S11 | `src-hf-behavior-1k-leaderboard-readme-2026-12-02` | repository · Hugging Face (behavior-1k/2026-challenge-leaderboard) | [huggingface.co/spaces/behavior-1k/2026-challenge-leaderboard/raw/3daf...](https://huggingface.co/spaces/behavior-1k/2026-challenge-leaderboard/raw/3daf4a386930f80f9f156ce579f0fddf418bcf6d/README.md) | [capture 2026-12-02](https://web.archive.org/web/20261202174544/https://huggingface.co/spaces/behavior-1k/2026-challenge-leaderboard/raw/3daf4a386930f80f9f156ce579f0fddf418bcf6d/README.md) |
 | S12 | `src-behavior-challenge-2025-leaderboard` | leaderboard-page · Stanford Vision and Learning Lab | [behavior.stanford.edu/challenge/archive/2025/leaderboard.html](https://behavior.stanford.edu/challenge/archive/2025/leaderboard.html) | [capture 2026-09-30](https://web.archive.org/web/20260930172036/https://behavior.stanford.edu/challenge/archive/2025/leaderboard.html) |
-| S13 | `src-behavior-challenge-site-2026-12-02` | documentation · Stanford Vision and Learning Lab | [behavior.stanford.edu/challenge/](https://behavior.stanford.edu/challenge/) | none (withheld) |
+| S13 | `src-behavior-challenge-site-2026-12-18` | documentation · Stanford Vision and Learning Lab | [behavior.stanford.edu/challenge/](https://behavior.stanford.edu/challenge/) | none (withheld) |
 | S14 | `src-hf-behavior-1k-leaderboard-readme` | repository · Hugging Face (behavior-1k/2026-challenge-leaderboard) | [huggingface.co/spaces/behavior-1k/2026-challenge-leaderboard/raw/d5cd...](https://huggingface.co/spaces/behavior-1k/2026-challenge-leaderboard/raw/d5cd72b36cef0e3799423ddd83acf88ca96a66f0/README.md) | [capture 2026-10-14](https://web.archive.org/web/20261014023122/https://huggingface.co/spaces/behavior-1k/2026-challenge-leaderboard/raw/d5cd72b36cef0e3799423ddd83acf88ca96a66f0/README.md) |
-| S15 | `src-hf-behavior-1k-2026-leaderboard-results-2026-12-02` | dataset-export · Hugging Face (behavior-1k/2026-challenge-leaderboard) | [huggingface.co/spaces/behavior-1k/2026-challenge-leaderboard/raw/3daf...](https://huggingface.co/spaces/behavior-1k/2026-challenge-leaderboard/raw/3daf4a386930f80f9f156ce579f0fddf418bcf6d/data/results.jsonl) | [capture 2026-12-02](https://web.archive.org/web/20261202174522/https://huggingface.co/spaces/behavior-1k/2026-challenge-leaderboard/raw/3daf4a386930f80f9f156ce579f0fddf418bcf6d/data/results.jsonl) |
+| S15 | `src-behavior-challenge-site-2026-12-02` | documentation · Stanford Vision and Learning Lab | [behavior.stanford.edu/challenge/](https://behavior.stanford.edu/challenge/) | none (withheld) |
+| S16 | `src-hf-behavior-1k-2026-leaderboard-results-2026-12-02` | dataset-export · Hugging Face (behavior-1k/2026-challenge-leaderboard) | [huggingface.co/spaces/behavior-1k/2026-challenge-leaderboard/raw/3daf...](https://huggingface.co/spaces/behavior-1k/2026-challenge-leaderboard/raw/3daf4a386930f80f9f156ce579f0fddf418bcf6d/data/results.jsonl) | [capture 2026-12-02](https://web.archive.org/web/20261202174522/https://huggingface.co/spaces/behavior-1k/2026-challenge-leaderboard/raw/3daf4a386930f80f9f156ce579f0fddf418bcf6d/data/results.jsonl) |
 
 **Evidence** (35 quoted fields), by checklist area:
 
@@ -1408,7 +1409,7 @@ Considered and rejected:
   - why: The 2025 challenge drew 18 teams and published a leaderboard whose held-out rows the organisers verified, the 2026 challenge took entries until 16 October 2026, and the repository was last pushed on 2026-12-01 (GitHub API, read on 2026-12-02).
   > we have received submissions from 18 teams across academia, industry, and individuals
 - `activity` = results-pending · [S7][behavior-1k-s7]
-  - why: The 2026 round closed at its deadline (16 October 2026 on the challenge page; the portal's own cutoff is 2026-10-17 23:59 UTC), and the submission portal says submissions are closed. The winners, due on 4 November 2026, had not been posted by 2026-11-17.
+  - why: The 2026 round closed at its deadline (16 October 2026 on the challenge page; the portal's own cutoff is 2026-10-17 23:59 UTC), and the submission portal says submissions are closed. The winners, due on 4 November 2026, had not been posted by 2026-12-18.
   > Submissions are closed. No new submissions are being accepted.
 - `history` = date 2025-09-02; event channel-opened; field governance.submission\_process; to maintainer-verified · [S6][behavior-1k-s6]
   > Challenge Launch: September 2, 2025
@@ -1433,7 +1434,7 @@ Considered and rejected:
    > We gratefully acknowledge the support of our sponsors who make this challenge possible
 7. (field `released`) released is the first day of CoRL 2022 (14 December 2022), combined from the arXiv comment and PMLR's conference dates; PMLR dates the volume 2023. · [S3][behavior-1k-s3]
    > month = {14--18 Dec}
-8. (field `activity`) Re-read once the 2026 winners are posted (due 2026-11-04, still not posted on 2026-12-02, when the home page still gave that date): activity then becomes between-rounds, and versions\['2026'\] frozen. between-rounds is arguable already: the Space's results file held six rows marked verified on 2026-12-02, but nothing says they are the hidden-instance scores that decide the final ranking, and no winner is named, so results-pending stands. · [S13][behavior-1k-s13]
+8. (field `activity`) Re-read once the 2026 winners are posted (due 2026-11-04, still not posted on 2026-12-18, when the home page still gave that date): activity then becomes between-rounds, and versions\['2026'\] frozen. between-rounds is arguable already: the Space's results file held six rows marked verified on 2026-12-02, unchanged on 2026-12-18, but nothing says they are the hidden-instance scores that decide the final ranking, and no winner is named, so results-pending stands. The Space's 2026-12-17 commits add method tags and approved release links to the display only. · [S13][behavior-1k-s13]
    > Winners Announcement: 11/04/2026
 
 **Reviewer checklist** for `behavior-1k`:
@@ -1461,7 +1462,8 @@ Considered and rejected:
 [behavior-1k-s12]: https://behavior.stanford.edu/challenge/archive/2025/leaderboard.html
 [behavior-1k-s13]: https://behavior.stanford.edu/challenge/
 [behavior-1k-s14]: https://huggingface.co/spaces/behavior-1k/2026-challenge-leaderboard/raw/d5cd72b36cef0e3799423ddd83acf88ca96a66f0/README.md
-[behavior-1k-s15]: https://huggingface.co/spaces/behavior-1k/2026-challenge-leaderboard/raw/3daf4a386930f80f9f156ce579f0fddf418bcf6d/data/results.jsonl
+[behavior-1k-s15]: https://behavior.stanford.edu/challenge/
+[behavior-1k-s16]: https://huggingface.co/spaces/behavior-1k/2026-challenge-leaderboard/raw/3daf4a386930f80f9f156ce579f0fddf418bcf6d/data/results.jsonl
 
 ### 2.8 nuPlan (nuplan)
 
