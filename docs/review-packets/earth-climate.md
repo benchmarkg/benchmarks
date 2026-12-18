@@ -2,7 +2,7 @@
 
 # Review packet: Earth and climate
 
-`earth-climate` · 19 published entries · Core family · 8 subdomains · data as of 2026-12-10 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`earth-climate` · 19 published entries · Core family · 8 subdomains · data as of 2026-12-18 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
@@ -55,7 +55,7 @@ Not in this packet (9): `buildingsbench`, `chaosbench`, `climatebench`, `digital
 | 2.5 | [MapEval](#25-mapeval-mapeval) | `geospatial-reasoning` | 48 | 11 |
 | 2.6 | [WildfireSpreadTS](#26-wildfirespreadts-wildfirespreadts) | `hazard-prediction` | 37 | 10 |
 | 2.7 | [LifeCLEF](#27-lifeclef-lifeclef) | `ecology-biodiversity` | 49 | 11 |
-| 2.8 | [CY-Bench](#28-cy-bench-cy-bench) | `agriculture` | 37 | 7 |
+| 2.8 | [CY-Bench](#28-cy-bench-cy-bench) | `agriculture` | 39 | 9 |
 | 2.9 | [Learning to Run a Power Network (L2RPN)](#29-learning-to-run-a-power-network-l2rpn-l2rpn) | `energy-systems` | 50 | 9 |
 | 2.10 | [Smart Buildings Challenge](#210-smart-buildings-challenge-smart-buildings-challenge) | `energy-systems` | 50 | 13 |
 
@@ -1593,11 +1593,11 @@ Considered and rejected:
 
 ### 2.8 CY-Bench (cy-bench)
 
-`data/benchmarks/earth-climate/cy-bench.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-02
+`data/benchmarks/earth-climate/cy-bench.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-18
 
 *Pre-harvest maize and wheat yield forecasts for subnational regions of over 25 countries, scored leave-one-year-out.*
 
-A dataset and benchmark for forecasting end-of-season maize and wheat yields per subnational region before harvest, built by AgML, the machine-learning team of AgMIP, and held by Wageningen University & Research. The targets are official yield statistics at the finest administrative level each country publishes, from US counties and Brazilian municipalities to provinces: 38 countries for maize and 29 for wheat in the 2026 paper. Each kind of predictor comes from one global source, harmonised and aggregated over each region's cropland: AgERA5 weather, GLDAS soil moisture, JRC fPAR, MODIS NDVI and WISE soil properties, with ESA WorldCereal crop masks and crop calendars. A forecast is made at a lead time before harvest, the middle of the season by default, with every time series cut there. Models are trained and scored per crop and country by leave-one-year-out cross-validation, with NRMSE, MAPE and R2 computed by the cybench Python library. The maintainers' baseline tables (data v1.8, March 2025) list an average-yield model and a linear trend beside random-forest and ridge regressions; for maize the average-yield model has the lowest NRMSE over all countries. Results by others appear in their own papers.
+A dataset and benchmark for forecasting end-of-season maize and wheat yields per subnational region before harvest, built by AgML, the machine-learning team of AgMIP, and held by Wageningen University & Research. The targets are official yield statistics at the finest administrative level each country publishes, from US counties and Brazilian municipalities to provinces: 38 countries for maize and 29 for wheat in the 2026 paper. Each kind of predictor comes from one global source, harmonised and aggregated over each region's cropland: AgERA5 weather, GLDAS soil moisture, JRC fPAR, MODIS NDVI and WISE soil properties, with ESA WorldCereal crop masks and crop calendars. A forecast is made at a lead time before harvest, the middle of the season by default, with every time series cut there. Models are trained and scored per crop and country by leave-one-year-out cross-validation, with NRMSE, MAPE and R2 computed by the cybench Python library. The maintainers' first baseline tables (data v1.8, March 2025) listed an average-yield model and a linear trend beside random-forest and ridge regressions, with the average-yield model lowest in NRMSE over all maize countries; they were removed from the repository on 2026-12-14, which now points to the maintainers' comparison of five modelling paradigms, from statistical baselines to tabular foundation models, scored walk-forward instead of leave-one-year-out. Results by others appear in their own papers.
 
 | Classification | |
 | --- | --- |
@@ -1614,7 +1614,7 @@ A dataset and benchmark for forecasting end-of-season maize and wheat yields per
 | Independence flags | none |
 | Licences: code · dataset | EUPL-1.2 · EUPL-1.2 |
 | Released | 2024-06-06 |
-| Links | homepage [cybench.agml.org/](https://cybench.agml.org/) · repository [github.com/WUR-AI/AgML-CY-Bench](https://github.com/WUR-AI/AgML-CY-Bench) · leaderboard [github.com/WUR-AI/AgML-CY-Bench/tree/main/results\_baselines/tables](https://github.com/WUR-AI/AgML-CY-Bench/tree/main/results_baselines/tables) · dataset [doi.org/10.5281/zenodo.11502142](https://doi.org/10.5281/zenodo.11502142) |
+| Links | homepage [cybench.agml.org/](https://cybench.agml.org/) · repository [github.com/WUR-AI/AgML-CY-Bench](https://github.com/WUR-AI/AgML-CY-Bench) · leaderboard [wur-ai.github.io/AgML-CY-Bench-dashboard/](https://wur-ai.github.io/AgML-CY-Bench-dashboard/) · dataset [doi.org/10.5281/zenodo.11502142](https://doi.org/10.5281/zenodo.11502142) |
 
 **Sources**
 
@@ -1625,11 +1625,15 @@ A dataset and benchmark for forecasting end-of-season maize and wheat yields per
 | S3 | `src-cy-bench-site` | documentation · AgML (Wageningen University and Research) | [cybench.agml.org/](https://cybench.agml.org/) | [capture 2026-10-14](https://web.archive.org/web/20261014062228/https://cybench.agml.org/) |
 | S4 | `src-github-cy-bench-baselines` | leaderboard-page · GitHub | [raw.githubusercontent.com/WUR-AI/AgML-CY-Bench/main/results\_baselines...](https://raw.githubusercontent.com/WUR-AI/AgML-CY-Bench/main/results_baselines/tables/tables_march2025_v1_8.md) | [capture 2026-10-14](https://web.archive.org/web/20261014063040/https://raw.githubusercontent.com/WUR-AI/AgML-CY-Bench/main/results_baselines/tables/tables_march2025_v1_8.md) |
 | S5 | `src-arxiv-2607-09751-v1` | preprint · arXiv | [arxiv.org/pdf/2607.09751v1](https://arxiv.org/pdf/2607.09751v1) | none (not-required) |
-| S6 | `src-github-cy-bench-contributing` | repository · GitHub | [raw.githubusercontent.com/WUR-AI/AgML-CY-Bench/main/CONTRIBUTING.md](https://raw.githubusercontent.com/WUR-AI/AgML-CY-Bench/main/CONTRIBUTING.md) | [capture 2026-10-14](https://web.archive.org/web/20261014063150/https://raw.githubusercontent.com/WUR-AI/AgML-CY-Bench/main/CONTRIBUTING.md) |
-| S7 | `src-zenodo-cy-bench` | dataset-card · Zenodo | [zenodo.org/records/17279151](https://zenodo.org/records/17279151) | none (not-required) |
-| S8 | `src-github-cy-bench-readme` | repository · GitHub | [raw.githubusercontent.com/WUR-AI/AgML-CY-Bench/main/README.md](https://raw.githubusercontent.com/WUR-AI/AgML-CY-Bench/main/README.md) | [capture 2026-10-14](https://web.archive.org/web/20261014063252/https://raw.githubusercontent.com/WUR-AI/AgML-CY-Bench/main/README.md) |
+| S6 | `src-arxiv-2611-19330-v1` | preprint · arXiv | [arxiv.org/pdf/2611.19330v1](https://arxiv.org/pdf/2611.19330v1) | none (not-required) |
+| S7 | `src-github-cy-bench-contributing-ce8e795` | repository · GitHub | [raw.githubusercontent.com/WUR-AI/AgML-CY-Bench/ce8e79520116c2970119a7...](https://raw.githubusercontent.com/WUR-AI/AgML-CY-Bench/ce8e79520116c2970119a7c72eb728f9ec96d014/CONTRIBUTING.md) | [capture 2026-12-18](https://web.archive.org/web/20261218172557/https://raw.githubusercontent.com/WUR-AI/AgML-CY-Bench/ce8e79520116c2970119a7c72eb728f9ec96d014/CONTRIBUTING.md) |
+| S8 | `src-zenodo-cy-bench` | dataset-card · Zenodo | [zenodo.org/records/17279151](https://zenodo.org/records/17279151) | none (not-required) |
+| S9 | `src-github-cy-bench-readme` | repository · GitHub | [raw.githubusercontent.com/WUR-AI/AgML-CY-Bench/main/README.md](https://raw.githubusercontent.com/WUR-AI/AgML-CY-Bench/main/README.md) | [capture 2026-10-14](https://web.archive.org/web/20261014063252/https://raw.githubusercontent.com/WUR-AI/AgML-CY-Bench/main/README.md) |
+| S10 | `src-github-cy-bench-contributing` | repository · GitHub | [raw.githubusercontent.com/WUR-AI/AgML-CY-Bench/main/CONTRIBUTING.md](https://raw.githubusercontent.com/WUR-AI/AgML-CY-Bench/main/CONTRIBUTING.md) | [capture 2026-10-14](https://web.archive.org/web/20261014063150/https://raw.githubusercontent.com/WUR-AI/AgML-CY-Bench/main/CONTRIBUTING.md) |
+| S11 | `src-github-cy-bench-readme-ce8e795` | repository · GitHub | [raw.githubusercontent.com/WUR-AI/AgML-CY-Bench/ce8e79520116c2970119a7...](https://raw.githubusercontent.com/WUR-AI/AgML-CY-Bench/ce8e79520116c2970119a7c72eb728f9ec96d014/README.md) | none (withheld) |
+| S12 | `src-cy-bench-dashboard-2026-12-18` | leaderboard-page · Wageningen University & Research (WUR-AI, GitHub Pages) | [wur-ai.github.io/AgML-CY-Bench-dashboard/](https://wur-ai.github.io/AgML-CY-Bench-dashboard/) | none (withheld) |
 
-**Evidence** (37 quoted fields), by checklist area:
+**Evidence** (39 quoted fields), by checklist area:
 
 #### cy-bench · Identity and id
 
@@ -1677,7 +1681,9 @@ Considered and rejected:
   > \| \*wheat\* \| \*ALL\* \| \*14.83\* \| \*15.90\* \| \*\*\*14.63\*\*\* \| \*22.01\* \| \*17.05\* \| \*56.93\* \|
 - `learned_entrant_evidence` = system Random-forest, multilayer-perceptron and support-vector regressors · [S5][cy-bench-s5]
   > \[withheld: it may name a person; see the entry file\]
-- `reproducible_by_third_party` = true · [S7][cy-bench-s7]
+- `learned_entrant_evidence` = system TabICL, TabPFN and TabDPT (pretrained tabular foundation models) · [S6][cy-bench-s6]
+  > We evaluate three tabular foundation models: TabICL \[44\], TabPFN \[17\], and TabDPT \[26\]
+- `reproducible_by_third_party` = true · [S8][cy-bench-s8]
   - why: The data are on Zenodo, and the cybench library with its baselines is in the repository.
   > The full dataset can be downloaded directly from Zenodo
 - `task.input` = daily weather (AgERA5) and soil moisture (GLDAS), dekadal fPAR and 8-day NDVI, averaged over the region's cropland from 90 days before the start of season up to the forecast date, static soil properties (WISE), the region's location and its crop calendar · [S3][cy-bench-s3]
@@ -1688,30 +1694,32 @@ Considered and rejected:
   > When statistics for multiple administrative levels are available, we select the highest resolution.
 - `task` = exists true; input daily weather (AgERA5) and soil moisture (GLDAS), dekadal fPAR and 8-day NDVI, averaged over the region's cropland from 90 days before the start of season up to the forecast date, static soil properties (WISE), the region's location and its crop calendar; output The region's end-of-season yield, in tonnes per hectare, for that season.; scoring Per crop and country dataset, leave-one-year-out cross-validation scored by NRMSE (RMSE over the test set's mean yield), MAPE and R2 over the held-out years and the country's regions. The maintainers' tables report the median over folds and add an ALL row per crop and metric.; tests_hidden_from_system false; item_definition One region-season pair. The region is an administrative unit at the finest level its country publishes statistics for, which differs by country (NUTS 2 or 3 in the EU, admin level 1 or 2 in the FEWS NET countries, counties in the US, municipalities in Brazil and Mali, districts in India, provinces in China). The spatial resolution is therefore a property of each country dataset, fixed by the statistics rather than chosen by the entrant. · [S1][cy-bench-s1]
   > we adopt Leave-One-Year-Out validation (LOYO), which is more appropriate for this type of agricultural problem
-- `execution.reproducibility_tier` = fully-automatable · [S8][cy-bench-s8]
+- `execution.reproducibility_tier` = fully-automatable · [S9][cy-bench-s9]
   - why: Open data and the cybench library train and score a model end to end, with no human, physical or maintainer-only step.
   > is an open source python library to load CY-Bench dataset and run the CY-Bench tasks
-- `execution.harness` = cybench (the repository's Python package; cybench/runs/run\_benchmark.py fits a model and computes the metrics) · [S8][cy-bench-s8]
+- `execution.harness` = cybench (the repository's Python package; cybench/runs/run\_benchmark.py fits a model and computes the metrics) · [S9][cy-bench-s9]
   > is an open source python library to load CY-Bench dataset and run the CY-Bench tasks
 - `aggregation_policy` = official-aggregate · [S4][cy-bench-s4]
-  - why: The maintainers' tables add an ALL row per crop and metric across the country datasets; how it is computed across countries is not stated.
+  - why: The maintainers' baseline tables (removed on 2026-12-14) added an ALL row per crop and metric across the country datasets; how it was computed across countries is not stated.
   > \| \*maize\* \| \*ALL\* \| \*\*\*19.83\*\*\* \| \*23.81\* \| \*21.95\* \|
 
 #### cy-bench · Data and licence
 
 - `as_used` = protocol Six country datasets of data v1.4 (maize in Argentina, Germany and Zambia; wheat in India, France and Italy), with each time series summarised over the whole growing season and scored by RMSE on repeated random 70/30 splits, not the benchmark's lead-time cut and leave-one-year-out folds.; split random 70/30, ten seeds · [S5][cy-bench-s5]
   > partitioned using a standardized random-splitting strategy
-- `data.access` = fully-open · [S7][cy-bench-s7]
+- `as_used` = protocol The maintainers' comparison of five modelling paradigms on 63 crop-country datasets. Hyperparameters are chosen on a fixed split (the last five years as test, the two before them as validation), then a walk-forward evaluation retrains on every earlier year before forecasting the next, with five seeds for each trainable model. Not the paper's leave-one-year-out folds.; split walk-forward over each dataset's last five years · [S6][cy-bench-s6]
+  > The final evaluation employs a walk-forward evaluation protocol
+- `data.access` = fully-open · [S8][cy-bench-s8]
   - why: Every country dataset, labels included, is an open download on Zenodo without an account.
   > The full dataset can be downloaded directly from Zenodo
-- `data.refresh` = versioned-releases · [S7][cy-bench-s7]
+- `data.refresh` = versioned-releases · [S8][cy-bench-s8]
   - why: The data change in numbered Zenodo versions, each with a note, from 1.0 (June 2024) to 1.10 (October 2025). 1.8 filtered the yields, 1.9 changed the ET0 source and 1.10 corrected Australia's yields.
   > 1.8 filter out invalid yield values
 - `data.data_provenance` = curated-public-database, real-world-instrument, simulation-generated · [S1][cy-bench-s1]
   > Crop yield statistics for sub-national administrative levels are obtained from national statistics
-- `data.dataset_licence` = EUPL-1.2 · [S7][cy-bench-s7]
+- `data.dataset_licence` = EUPL-1.2 · [S8][cy-bench-s8]
   > Rights License European Union Public License 1.2
-- `data.upstream_licences` = Per source dataset, as each data card under data\_preparation/ states (yield statistics per country, AgERA5, GLDAS, JRC fPAR, MOD09CMG, WISE, ESA WorldCereal). The data cards were not read, so the mix is not recorded here. · [S7][cy-bench-s7]
+- `data.upstream_licences` = Per source dataset, as each data card under data\_preparation/ states (yield statistics per country, AgERA5, GLDAS, JRC fPAR, MOD09CMG, WISE, ESA WorldCereal). The data cards were not read, so the mix is not recorded here. · [S8][cy-bench-s8]
   > We kindly ask all users of CY-Bench to properly respect licensing and citation conditions of the datasets included.
 - `data.size` = count 38; unit countries with maize yield statistics; subset maize (the 2026 paper; Zenodo v1.10 gives the same counts) · [S1][cy-bench-s1]
   > covering thirty-eight countries for maize and twenty-nine countries for wheat across six continents
@@ -1727,8 +1735,8 @@ Considered and rejected:
 - `governance.maintainer` = Wageningen University & Research (its AI group), for the AgML community · [S3][cy-bench-s3]
   - why: The repository sits in the WUR-AI organisation and the site is copyright Wageningen University and Research. AgML, the machine-learning team of AgMIP, conceived and curated the benchmark.
   > © Copyright 2025, Wageningen University and Research.
-- `governance.submission_process` = maintainer-run · [S8][cy-bench-s8]
-  > Leaderboard See \[tables inside results\_baselines\]
+- `governance.submission_process` = maintainer-run · [S7][cy-bench-s7]
+  > Contribute models. Published results now live with the modeling-paradigm analysis
 - `governance.funding` · [S1][cy-bench-s1]
   > This work was partially supported by the WUR Research Investment Theme on Data-Driven Discoveries in a Changing Climate
 - `governance.known_limitation` · [S1][cy-bench-s1]
@@ -1737,24 +1745,28 @@ Considered and rejected:
 #### cy-bench · Lifecycle and activity
 
 - `lifecycle` = active · [S5][cy-bench-s5]
-  - why: Results are still produced on it. A July 2026 paper trains models on CY-Bench data, and the maintainers published their paper in ESSD in June 2026; the repository was last pushed on 2026-07-20 (GitHub API).
+  - why: Results are still produced on it. A July 2026 paper trains models on CY-Bench data, the maintainers published their paper in ESSD in June 2026 and posted a comparison of five modelling paradigms on it in November 2026, and the repository was last pushed on 2026-12-14 (GitHub API).
   > Crop yield prediction experiments were carried out using version 1.4 of CY-Bench dataset
-- `activity` = accepting-submissions · [S6][cy-bench-s6]
-  - why: The contribution guide invites outside models, run on the benchmark by their authors and sent to the AgML team for inclusion. The benchmark has never run in rounds.
-  > Contribute models. We are still working on putting the leaderboard in GitHub. In the meantime, you can run the benchmark on your own and add models that outperform the baselines.
+- `activity` = accepting-submissions · [S7][cy-bench-s7]
+  - why: The contribution guide still invites outside models, run on the benchmark by their authors and proposed to the AgML team, after it moved the published results to the maintainers' modelling-paradigm analysis on 2026-12-14. The benchmark has never run in rounds.
+  > You can still run the benchmark in this repository and propose models that improve on its baselines.
 
-**Open review checks** (7):
+**Open review checks** (9):
 
 1. (field `comparability`) No EvalConditions record was written, because this task may not write data/conditions/. The proposed reference conditions are lead\_time middle-of-season ((eos - sos)/2; it is also FORECAST\_LEAD\_TIME's value in cybench/config.py at main, read 2026-10-14 and not a quoted Source), and subset\_used naming crop, country dataset and data version. The tables do not say which lead time they were run at. · [S3][cy-bench-s3]
    > The first forecast is made at middle-of-season (EOS - SOS)/2. Other options are quarter-of-season (EOS - SOS)/4 and n-day(s) before harvest.
 2. (field `task.scoring`) The paper says the metrics are averaged over folds and regions; the tables report the median over folds and an ALL row whose method across countries is not stated. Which defines the official score? · [S1][cy-bench-s1]
    > These metrics are computed by averaging over all cross-validation test folds
 3. (field `designed_for_subjects`) classical-algorithm rests on the average-yield and linear-trend baselines in the tables, which are fitted to each region's past yields but contain no learned model. Drop it if baselines that simple should not count as designed-for entrants.
-4. (field `activity`) activity accepting-submissions rests on the contribution guide's invitation to send models; the tables hold only the maintainers' baselines, and the guide says the leaderboard is not yet on GitHub. no-submission-channel is the alternative. · [S6][cy-bench-s6]
-   > Contribute models. We are still working on putting the leaderboard in GitHub.
-5. (field `capability`, needs a specialist) distribution-shift-generalization was rejected because leave-one-year-out pools every held-out year into one score. A specialist may read held-out extreme years as a deliberate shift.
-6. (field `data.data_provenance`) data\_provenance tags the predictors (satellite products, AgERA5 and GLDAS) beside the labels (official statistics); whether the predictors' provenance belongs in the field is a judgement.
-7. (field `data.size`) Maize coverage fell from 42 countries (v1.0) to 38 (v1.10 and the paper); which countries left, and whether results on v1.0 are comparable, is not stated.
+4. (field `activity`) activity accepting-submissions rests on the contribution guide's invitation to propose models; the maintainers' results (the baseline tables until 2026-12-14, then their modelling-paradigm analysis) hold only their own runs. no-submission-channel is the alternative. · [S7][cy-bench-s7]
+   > You can still run the benchmark in this repository and propose models that improve on its baselines.
+5. (field `task.scoring`) The repository now points to results scored walk-forward over each dataset's last five years (the maintainers' November 2026 analysis), while task.scoring follows the paper's leave-one-year-out. Whether task.scoring should name both, and whether the protocol needs a comparability condition of its own, is a reviewer's call; scores under the two are not comparable. · [S6][cy-bench-s6]
+   > The final evaluation employs a walk-forward evaluation protocol
+6. (field `designed_for_subjects`) The maintainers' analysis also scores pretrained tabular foundation models (TabICL, TabPFN, TabDPT) used in context. Whether a subject term for pretrained models belongs beside domain-specialist-model is a reviewer's call; the entry keeps the design's subjects. · [S6][cy-bench-s6]
+   > We evaluate three tabular foundation models: TabICL \[44\], TabPFN \[17\], and TabDPT \[26\]
+7. (field `capability`, needs a specialist) distribution-shift-generalization was rejected because leave-one-year-out pools every held-out year into one score. A specialist may read held-out extreme years as a deliberate shift.
+8. (field `data.data_provenance`) data\_provenance tags the predictors (satellite products, AgERA5 and GLDAS) beside the labels (official statistics); whether the predictors' provenance belongs in the field is a judgement.
+9. (field `data.size`) Maize coverage fell from 42 countries (v1.0) to 38 (v1.10 and the paper); which countries left, and whether results on v1.0 are comparable, is not stated.
 
 **Reviewer checklist** for `cy-bench`:
 
@@ -1772,9 +1784,13 @@ Considered and rejected:
 [cy-bench-s3]: https://cybench.agml.org/
 [cy-bench-s4]: https://raw.githubusercontent.com/WUR-AI/AgML-CY-Bench/main/results_baselines/tables/tables_march2025_v1_8.md
 [cy-bench-s5]: https://arxiv.org/pdf/2607.09751v1
-[cy-bench-s6]: https://raw.githubusercontent.com/WUR-AI/AgML-CY-Bench/main/CONTRIBUTING.md
-[cy-bench-s7]: https://zenodo.org/records/17279151
-[cy-bench-s8]: https://raw.githubusercontent.com/WUR-AI/AgML-CY-Bench/main/README.md
+[cy-bench-s6]: https://arxiv.org/pdf/2611.19330v1
+[cy-bench-s7]: https://raw.githubusercontent.com/WUR-AI/AgML-CY-Bench/ce8e79520116c2970119a7c72eb728f9ec96d014/CONTRIBUTING.md
+[cy-bench-s8]: https://zenodo.org/records/17279151
+[cy-bench-s9]: https://raw.githubusercontent.com/WUR-AI/AgML-CY-Bench/main/README.md
+[cy-bench-s10]: https://raw.githubusercontent.com/WUR-AI/AgML-CY-Bench/main/CONTRIBUTING.md
+[cy-bench-s11]: https://raw.githubusercontent.com/WUR-AI/AgML-CY-Bench/ce8e79520116c2970119a7c72eb728f9ec96d014/README.md
+[cy-bench-s12]: https://wur-ai.github.io/AgML-CY-Bench-dashboard/
 
 ### 2.9 Learning to Run a Power Network (L2RPN) (l2rpn)
 
