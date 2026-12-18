@@ -11,6 +11,13 @@
 # Lead time and spatial resolution decide what a CY-Bench number means. Both are recorded with quotes in `task`
 # (input and item_definition) and named in comparability.material_extra. No EvalConditions record is written
 # here (see the review checks).
+#
+# Re-read on 2026-12-18, after the link check found leaderboard_url answering HTTP 404. On 2026-12-14 the maintainers
+# removed the baseline tables from the repository and pointed its README and contribution guide at their comparison
+# of five modelling paradigms (arXiv 2611.19330, v1 of 2026-11-14) and its results dashboard, which score models
+# walk-forward, not leave-one-year-out. New Sources hold the README and the guide at that commit (ce8e795), the
+# preprint's PDF and the dashboard; the paper, the hub site and both Zenodo records were read again and still hold
+# every quote below.
 
 id: cy-bench
 name: CY-Bench
@@ -26,15 +33,18 @@ description: >
   region before harvest, built by AgML, the machine-learning team of AgMIP, and held by Wageningen
   University & Research. The targets are official yield statistics at the finest administrative
   level each country publishes, from US counties and Brazilian municipalities to provinces: 38
-  countries for maize and 29 for wheat in the 2026 paper. Each kind of predictor comes from one global
-  source, harmonised and aggregated over each region's cropland: AgERA5 weather, GLDAS soil
+  countries for maize and 29 for wheat in the 2026 paper. Each kind of predictor comes from one
+  global source, harmonised and aggregated over each region's cropland: AgERA5 weather, GLDAS soil
   moisture, JRC fPAR, MODIS NDVI and WISE soil properties, with ESA WorldCereal crop masks and crop
   calendars. A forecast is made at a lead time before harvest, the middle of the season by default,
   with every time series cut there. Models are trained and scored per crop and country by
-  leave-one-year-out cross-validation, with NRMSE, MAPE and R2 computed by the cybench Python library.
-  The maintainers' baseline tables (data v1.8, March 2025) list an average-yield model and a linear
-  trend beside random-forest and ridge regressions; for maize the average-yield model has the lowest
-  NRMSE over all countries. Results by others appear in their own papers.
+  leave-one-year-out cross-validation, with NRMSE, MAPE and R2 computed by the cybench Python
+  library. The maintainers' first baseline tables (data v1.8, March 2025) listed an average-yield
+  model and a linear trend beside random-forest and ridge regressions, with the average-yield model
+  lowest in NRMSE over all maize countries; they were removed from the repository on 2026-12-14,
+  which now points to the maintainers' comparison of five modelling paradigms, from statistical
+  baselines to tabular foundation models, scored walk-forward instead of leave-one-year-out. Results
+  by others appear in their own papers.
 self_description:
   source: src-essd-18-3997-2026
   quote: we introduce CY-Bench (Crop Yield Benchmark), a comprehensive dataset and benchmark to
@@ -146,21 +156,35 @@ as_used:
     quote: partitioned using a standardized random-splitting strategy
     note: A July 2026 paper on synthetic training data for agricultural prediction. Its features run
       from the start to the end of the growing season, so no lead time applies.
+  - protocol: The maintainers' comparison of five modelling paradigms on 63 crop-country datasets.
+      Hyperparameters are chosen on a fixed split (the last five years as test, the two before them
+      as validation), then a walk-forward evaluation retrains on every earlier year before
+      forecasting the next, with five seeds for each trainable model. Not the paper's
+      leave-one-year-out folds.
+    split: walk-forward over each dataset's last five years
+    source: src-arxiv-2611-19330-v1
+    quote: The final evaluation employs a walk-forward evaluation protocol
+    note: arXiv 2611.19330 v1 (2026-11-14), accepted at KDD '27 per its abstract page. Its results
+      are on the dashboard the repository points to since 2026-12-14 (leaderboard_url), by country
+      at mid-season and end of season. The modelling repository's commits of 2026-12-14 update its
+      headline results for an affine-calibrated process-based baseline (GitHub API), so its figures
+      may differ from the v1 PDF's.
 
 lifecycle: active
 lifecycle_basis:
-  reason: Results are still produced on it. A July 2026 paper trains models on CY-Bench data, and
-    the maintainers published their paper in ESSD in June 2026; the repository was last pushed on
-    2026-07-20 (GitHub API).
+  reason: Results are still produced on it. A July 2026 paper trains models on CY-Bench data, the
+    maintainers published their paper in ESSD in June 2026 and posted a comparison of five modelling
+    paradigms on it in November 2026, and the repository was last pushed on 2026-12-14 (GitHub API).
   source: src-arxiv-2607-09751-v1
   quote: Crop yield prediction experiments were carried out using version 1.4 of CY-Bench dataset
 activity: accepting-submissions
 activity_basis:
-  reason: The contribution guide invites outside models, run on the benchmark by their authors and
-    sent to the AgML team for inclusion. The benchmark has never run in rounds.
-  source: src-github-cy-bench-contributing
-  quote: Contribute models. We are still working on putting the leaderboard in GitHub. In the
-    meantime, you can run the benchmark on your own and add models that outperform the baselines.
+  reason: The contribution guide still invites outside models, run on the benchmark by their authors
+    and proposed to the AgML team, after it moved the published results to the maintainers'
+    modelling-paradigm analysis on 2026-12-14. The benchmark has never run in rounds.
+  source: src-github-cy-bench-contributing-ce8e795
+  quote: You can still run the benchmark in this repository and propose models that improve on its
+    baselines.
 
 # --- Admissibility (04 S5; 00 S6 A5) ---------------------------------------------------------
 
@@ -178,6 +202,12 @@ learned_entrant_evidence:
       and Support Vector Machine (SVM)
     note: Trained on six CY-Bench country datasets in a July 2026 paper, under its own splits
       (as_used).
+  - system: TabICL, TabPFN and TabDPT (pretrained tabular foundation models)
+    source: src-arxiv-2611-19330-v1
+    observed_on: 2026-12-18
+    quote: 'We evaluate three tabular foundation models: TabICL [44], TabPFN [17], and TabDPT [26]'
+    note: Scored beside feature-engineered and deep sequence models in the maintainers' November
+      2026 comparison, under its walk-forward protocol (as_used).
 evaluation_target: learned-system
 execution_mode: automated
 ground_truth_source: held-out-labels
@@ -306,15 +336,16 @@ governance:
     as academic-lab's example and community-collective's near miss.
   submission_process:
     - maintainer-run
-  submission_process_note: The repository's results tables, which the README calls its leaderboard,
-    hold only the maintainers' runs of their own baselines. The contribution guide asks outside
-    modellers to run the benchmark themselves and send models that beat the baselines to the AgML
-    team for inclusion; no outside model is in the tables, and no source says how a contributed
-    model's numbers would be produced or checked.
-  submission_process_source: src-github-cy-bench-readme
-  submission_process_quote: Leaderboard See [tables inside results_baselines]
+  submission_process_note: The maintainers' published results hold only their own runs, first the
+    baseline tables the README called its leaderboard and, since 2026-12-14, their
+    modelling-paradigm analysis and its dashboard. The contribution guide asks outside modellers to
+    run the benchmark themselves and propose models that improve on the baselines; no outside model
+    is in either, and no source says how a contributed model's numbers would be produced or checked.
+  submission_process_source: src-github-cy-bench-contributing-ce8e795
+  submission_process_quote: Contribute models. Published results now live with the modeling-paradigm
+    analysis
   independence_flags: []
-  independence_flags_note: None recorded. The ranked rows are the maintainers' baselines by design,
+  independence_flags_note: None recorded. The ranked rows are the maintainers' own runs by design,
     as in climatebench. The funders are Wageningen's own research programme and the EU's Digital
     Europe Programme, neither an evaluated party, and the authors declare no competing interests.
   independence_assessed: true
@@ -354,7 +385,8 @@ execution:
     max: 60
     basis: The README's estimate for the whole benchmark with the baseline models, run in sequence
       on one capable GPU; the maintainers' machine had a 32-core Xeon, 256 GB of memory and an RTX
-      A6000. One model's share is not stated.
+      A6000. One model's share is not stated. The README dropped this run-time section on
+      2026-12-14, with the baseline tables.
     source: src-github-cy-bench-readme
   runnable_via:
     - custom
@@ -376,20 +408,25 @@ comparability:
     - training_data_policy
 aggregation_policy: official-aggregate
 aggregation_policy_basis:
-  reason: The maintainers' tables add an ALL row per crop and metric across the country datasets;
-    how it is computed across countries is not stated.
+  reason: The maintainers' baseline tables (removed on 2026-12-14) added an ALL row per crop and
+    metric across the country datasets; how it was computed across countries is not stated.
   source: src-github-cy-bench-baselines
   quote: '| *maize* | *ALL* | ***19.83*** | *23.81* | *21.95* |'
 
 liveness:
-  repo_last_commit: 2026-05-22
+  repo_last_commit: 2026-12-14
   reproduction_script_present: true
-  last_checked: 2026-12-02
+  last_checked: 2026-12-18
 
 homepage: https://cybench.agml.org/
 repository: https://github.com/WUR-AI/AgML-CY-Bench
 dataset_url: https://doi.org/10.5281/zenodo.11502142
-leaderboard_url: https://github.com/WUR-AI/AgML-CY-Bench/tree/main/results_baselines/tables
+leaderboard_url: https://wur-ai.github.io/AgML-CY-Bench-dashboard/
+leaderboard_url_note: The maintainers' results dashboard for their modelling-paradigm analysis,
+  which the README points to since 2026-12-14 (src-github-cy-bench-readme-ce8e795,
+  src-cy-bench-dashboard-2026-12-18). It reports walk-forward scores, not the paper's
+  leave-one-year-out (as_used). The earlier target, results_baselines/tables at main, was removed
+  that day and answers HTTP 404.
 
 versions:
   - version: '1.0'
@@ -434,7 +471,7 @@ tags:
 curation:
   added_by: agent (P1-S7-T01)
   added_on: 2026-10-14
-  last_verified: 2026-12-02
+  last_verified: 2026-12-18
   verification_status: ai-drafted-unverified
   sources:
     - src-essd-18-3997-2026
@@ -445,12 +482,23 @@ curation:
     - src-zenodo-cy-bench
     - src-zenodo-cy-bench-v1-0
     - src-arxiv-2607-09751-v1
+    - src-github-cy-bench-readme-ce8e795
+    - src-github-cy-bench-contributing-ce8e795
+    - src-arxiv-2611-19330-v1
+    - src-cy-bench-dashboard-2026-12-18
   sources_note: >
-    The ESSD paper's PDF (a DOI, not archived) read as text; its landing page carries the same dates and
-    licence and is not cited. The hub site with scripts and styles stripped; the README, CONTRIBUTING
-    guide and March 2025 results tables at main; Zenodo's record pages for v1.10 and v1.0 (DOIs, not
-    archived), read as pages because zenodo.org's robots.txt disallows /api; and the v1 PDF of an arXiv
-    paper as evidence of current use. No arXiv version of the CY-Bench paper exists.
+    The ESSD paper's PDF (a DOI, not archived) read as text; its landing page carries the same dates
+    and licence and is not cited. The hub site with scripts and styles stripped; the README,
+    CONTRIBUTING guide and March 2025 results tables at main; Zenodo's record pages for v1.10 and
+    v1.0 (DOIs, not archived), read as pages because zenodo.org's robots.txt disallows /api; and the
+    v1 PDF of an arXiv paper as evidence of current use. No arXiv version of the CY-Bench paper
+    exists. Re-read on 2026-12-18: the README and contribution guide at commit ce8e795, after the
+    2026-12-14 commits that removed the baseline tables (the README is withheld, as it names both
+    papers' authors); the maintainers' modelling-paradigm preprint (arXiv 2611.19330 v1, a DOI, not
+    archived); and its dashboard's landing page (withheld for its citation line's author name). The
+    ESSD paper, the hub site and both Zenodo pages were read again and still hold every quote this
+    entry takes from them; v1.10 is still Zenodo's current version. The earlier README, guide and
+    tables Sources stand for what they held on 2026-10-14.
   confidence: medium
   review_checks:
     - check: No EvalConditions record was written, because this task may not write data/conditions/.
@@ -472,12 +520,28 @@ curation:
         tables, which are fitted to each region's past yields but contain no learned model. Drop it
         if baselines that simple should not count as designed-for entrants.
       field: designed_for_subjects
-    - check: activity accepting-submissions rests on the contribution guide's invitation to send
-        models; the tables hold only the maintainers' baselines, and the guide says the leaderboard
-        is not yet on GitHub. no-submission-channel is the alternative.
+    - check: activity accepting-submissions rests on the contribution guide's invitation to propose
+        models; the maintainers' results (the baseline tables until 2026-12-14, then their
+        modelling-paradigm analysis) hold only their own runs. no-submission-channel is the
+        alternative.
       field: activity
-      source: src-github-cy-bench-contributing
-      quote: Contribute models. We are still working on putting the leaderboard in GitHub.
+      source: src-github-cy-bench-contributing-ce8e795
+      quote: You can still run the benchmark in this repository and propose models that improve on
+        its baselines.
+    - check: The repository now points to results scored walk-forward over each dataset's last five
+        years (the maintainers' November 2026 analysis), while task.scoring follows the paper's
+        leave-one-year-out. Whether task.scoring should name both, and whether the protocol needs a
+        comparability condition of its own, is a reviewer's call; scores under the two are not
+        comparable.
+      field: task.scoring
+      source: src-arxiv-2611-19330-v1
+      quote: The final evaluation employs a walk-forward evaluation protocol
+    - check: The maintainers' analysis also scores pretrained tabular foundation models (TabICL,
+        TabPFN, TabDPT) used in context. Whether a subject term for pretrained models belongs beside
+        domain-specialist-model is a reviewer's call; the entry keeps the design's subjects.
+      field: designed_for_subjects
+      source: src-arxiv-2611-19330-v1
+      quote: 'We evaluate three tabular foundation models: TabICL [44], TabPFN [17], and TabDPT [26]'
     - check: distribution-shift-generalization was rejected because leave-one-year-out pools every
         held-out year into one score. A specialist may read held-out extreme years as a deliberate
         shift.
