@@ -11,6 +11,11 @@
 # 2503.23101). Every quote below is checked by the quote-substring validator against those Sources' committed
 # extracts.
 #
+# Follow-up of 2026-12-21: a sweep of GitHub releases found Grid2Op 1.13.0 (2026-12-16, commit f086acf), the first
+# release since the README was read at 07012c4. Read from its CHANGELOG at f086acf: it fixes the 100-point anchor of
+# the L2RPN score functions, so scores near the top of the range change, and stops protections acting at reset
+# (harness_note, review_checks). Every earlier Source was re-read the same day.
+#
 # The entry is the competition series as one family (02 S11 rule 5): its editions are versions, the NeurIPS 2020
 # tracks are subsets, and L2RPN Delft 2023, a re-run of the 2022 edition, is an event. Grid2Op, the simulator every
 # edition from 2020 runs on, is the series' harness, not a separate benchmark. Domain: the taxonomy's energy-systems
@@ -194,9 +199,8 @@ lifecycle: active
 lifecycle_basis:
   reason: Results are still produced on its environments and score. A 2025 ECML paper reports the
     L2RPN 2022 score on the 2022 test environment, a 2025 survey compares methods across the
-    editions, and RL2Grid (2025) builds its tasks on the same Grid2Op environments. The Grid2Op
-    repository was last pushed on 2026-11-01 (GitHub API), which is maintenance evidence, not
-    lifecycle.
+    editions, and RL2Grid (2025) builds its tasks on the same Grid2Op environments. Grid2Op released
+    1.13.0 on 2026-12-16 (GitHub API), which is maintenance evidence, not lifecycle.
   source: src-arxiv-2503-15190-v2
   quote: In this work, we utilize the L2RPN WCCI 2022 environment
 activity: between-rounds
@@ -435,6 +439,13 @@ execution:
   harness_availability: official-harness
   harness: Grid2Op (its environments per edition, the Runner, and the L2RPN baselines), with each
     edition's starting kit on CodaLab
+  harness_note: Grid2Op 1.13.0 (2026-12-16) fixes the 100-point anchor of the L2RPN score functions
+    (ScoreL2RPN2020, and the ICAPS 2021, 2022 and 2023 scores that reuse it), whose losses were
+    always 0, so scores near the top of the range change; it also recomputes cached reference
+    statistics when the score function, seeds or parameters differ. Its default ("legacy")
+    protections reproduce the old overflow behaviour, but two breaking changes alter episodes. No
+    protection acts at reset any more (an overloaded line is cut at the first step), and dynamic
+    line rating is removed from the backend (review_checks).
   harness_source: src-github-grid2op-readme
   harness_quote: how to use the `Runner` class to assess how well an agent is performing rapidly
   submission_channel:
@@ -455,7 +466,9 @@ comparability:
   # which caps search-heavy agents (20 minutes in 2019, 30 in 2020, beyond which the score is -100), and what the
   # agent was trained on, since training with the opponent changed robustness results (the retrospective's WCCI/
   # NeurIPS comparison). The edition, track and environment name (l2rpn_neurips_2020_track1, l2rpn_wcci_2022, ...)
-  # go under subset_used, and the Grid2Op version and backend under simulator and simulator_version.
+  # go under subset_used, and the Grid2Op version and backend under simulator and simulator_version. The version is
+  # material for any self-run score: Grid2Op 1.13.0 changed the L2RPN scores near the top of the range and what a
+  # reset does (harness_note).
   material_extra:
     - wall_clock_hours
     - training_data_policy
@@ -475,9 +488,9 @@ secondary_axes_basis:
   quote: 1a Final leaderboard of the L2RPN competition with cumulated scores and computation time
 
 liveness:
-  repo_last_commit: 2026-11-01
+  repo_last_commit: 2026-12-16
   reproduction_script_present: true
-  last_checked: 2026-11-17
+  last_checked: 2026-12-21
 
 homepage: https://l2rpn.chalearn.org/
 repository: https://github.com/Grid2op/grid2op
@@ -649,7 +662,7 @@ tags:
 curation:
   added_by: agent (P1-S7-T02)
   added_on: 2026-11-04
-  last_verified: 2026-11-04
+  last_verified: 2026-12-21
   verification_status: ai-drafted-unverified
   sources:
     - src-arxiv-2103-03104-v2
@@ -666,15 +679,21 @@ curation:
     - src-arxiv-2504-08210-v2
     - src-arxiv-2503-15190-v2
     - src-arxiv-2503-23101-v2
+    - src-github-grid2op-changelog-f086acf
   sources_note: >
     The six arXiv PDFs (DOIs, not archived) were read as text, their extracts kept clear of the authors'
     e-mail addresses and of participants' handles in the leaderboards; their abstract pages were read
     for dates, venues and licences and are not quoted Sources. The L2RPN site's pages, the CodaLab, TU
     Delft, Artelys and Codabench pages and the Grid2Op documentation were read with scripts and styles
-    stripped; the README at a pinned commit. All non-DOI Sources are pending archiving. The extracts were
+    stripped; the README at a pinned commit. The non-DOI Sources have since been archived. The extracts
+    were
     built with the extract builder's windowing done on offsets mapped back from the casefolded text, because
     the PDFs' ligatures shift raw offsets (see the report). Evidence of current use is the 2025 ECML paper,
-    with the 2025 survey and RL2Grid beside it; no 2026 paper was found in a short search.
+    with the 2025 survey and RL2Grid beside it; no 2026 paper was found in a short search. The follow-up
+    of 2026-12-21 added Grid2Op's CHANGELOG pinned at the 1.13.0 release commit
+    f086acf07672329624c0e1e89f67c3263d7302e8 and re-read the fourteen earlier Sources: every quote is
+    still found, ten are unchanged, the TU Delft, Artelys and Codabench pages changed outside their
+    windows, and the CodaLab page's one missed window is its server clock.
   confidence: medium
   review_checks:
     - check: Domain. earth-climate/energy-systems rests on the subdomain's "grid operation" and the
@@ -714,6 +733,17 @@ curation:
       field: data.ceiling_anchor_type
       source: src-arxiv-2103-03104-v2
       quote: But none won those points
+    - check: Grid2Op's L2RPN scores before 1.13.0. Until 2026-12-16 the 100-point anchor of
+        ScoreL2RPN2020 and the 2021 to 2023 scores built on it read the load for the production, so
+        its losses were always 0, and cached reference statistics could come from another score
+        function or seeds. Self-run scores, such as the ECML paper's mean of 44.43 on the 2022 test
+        environment (as_used), name no Grid2Op version in what was read, so whether they moved is
+        not known; and whether the editions' own leaderboards used the same code was not read.
+      field: execution.harness
+      source: src-github-grid2op-changelog-f086acf
+      quote: the 100 points anchor of `ScoreL2RPN2020` (and of `ScoreICAPS2021`, `ScoreL2RPN2022`
+        and `ScoreL2RPN2023`, which reuse it) read the load where it should read the production, so
+        the losses it is built on were always 0. Scores near the top of the range change.
     - check: maintainer_type industry-lab for RTE, a state-owned company; ChaLearn (a nonprofit)
         co-organises and hosts the site, and Grid2Op has moved to its own GitHub organisation,
         possibly under another holder.
