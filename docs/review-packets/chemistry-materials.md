@@ -2,7 +2,7 @@
 
 # Review packet: Chemistry and materials
 
-`chemistry-materials` · 21 published entries · Core family · 12 subdomains · data as of 2026-12-17 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`chemistry-materials` · 21 published entries · Core family · 12 subdomains · data as of 2026-12-21 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
@@ -58,7 +58,7 @@ Not in this packet (11): `cache-challenges`, `casmi`, `chembench`, `cspbench`, `
 | 2.4 | [MOSES](#24-moses-moses) | `generative-molecular-design` | 43 | 11 |
 | 2.5 | [Open Catalyst 2020 (OC20)](#25-open-catalyst-2020-oc20-oc20) | `catalysis` | 61 | 12 |
 | 2.6 | [MassSpecGym](#26-massspecgym-massspecgym) | `spectroscopy-interpretation` | 58 | 11 |
-| 2.7 | [Matbench Discovery](#27-matbench-discovery-matbench-discovery) | `crystal-stability-discovery` | 32 | 13 |
+| 2.7 | [Matbench Discovery](#27-matbench-discovery-matbench-discovery) | `crystal-stability-discovery` | 33 | 14 |
 | 2.8 | [MD17](#28-md17-md17) | `force-fields-potentials` | 62 | 11 |
 | 2.9 | [TDC ADMET Benchmark Group](#29-tdc-admet-benchmark-group-tdc-admet) | `drug-discovery-admet` | 52 | 9 |
 | 2.10 | [Target 2035 DEL-ML Challenges](#210-target-2035-del-ml-challenges-target-2035-del-ml) | `experimental-hit-finding` | 55 | 14 |
@@ -1416,7 +1416,7 @@ Considered and rejected:
 
 ### 2.7 Matbench Discovery (matbench-discovery)
 
-`data/benchmarks/chemistry-materials/matbench-discovery.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-09-26 · last verified 2026-12-10
+`data/benchmarks/chemistry-materials/matbench-discovery.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-09-26 · last verified 2026-12-21
 
 *ML interatomic potentials scored on finding stable crystals, relaxing them and predicting their thermal conductivity.*
 
@@ -1452,18 +1452,22 @@ A leaderboard and Python package that evaluate machine-learning energy models, m
 | S7 | `src-matbench-discovery-repo` | repository · GitHub (Matbench Discovery) | github.com/\[personal account\]/matbench-discovery (not linked: a personal account) | capture 2026-06-28 (not linked: the page is under a personal account) |
 | S8 | `src-github-matbench-discovery-changelog-87ca86b` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/matbench-discovery/87ca86b98cb4c2e52d52f5b6d27c53eb067f1d82/changelog.md (not linked: a personal account) | none (withheld) |
 | S9 | `src-github-matbench-discovery-labels-6d587c1` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/matbench-discovery/6d587c184cdb4a4865dc0b15b04a5e6d77ed464f/site/src/lib/labels.ts (not linked: a personal account) | capture 2026-11-24 (not linked: the page is under a personal account) |
-| S10 | `src-github-matbench-discovery-md-metrics-design-6d587c1` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/matbench-discovery/6d587c184cdb4a4865dc0b15b04a5e6d77ed464f/matbench\_discovery/metrics/md-metrics-design.md (not linked: a personal account) | capture 2026-11-24 (not linked: the page is under a personal account) |
-| S11 | `src-github-api-matbench-discovery-issue-427` | repository · GitHub | api.github.com/repos/\[personal account\]/matbench-discovery/issues/427 (not linked: a personal account) | none (withheld) |
-| S12 | `src-github-matbench-discovery-datasets-6d587c1` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/matbench-discovery/6d587c184cdb4a4865dc0b15b04a5e6d77ed464f/matbench\_discovery/datasets.yml (not linked: a personal account) | none (withheld) |
-| S13 | `src-matbench-discovery-geo-opt-page` | leaderboard-page · Matbench Discovery | [matbench-discovery.materialsproject.org/tasks/geo-opt](https://matbench-discovery.materialsproject.org/tasks/geo-opt) | [capture 2025-05-14](https://web.archive.org/web/20250514024914/https://matbench-discovery.materialsproject.org/tasks/geo-opt) |
-| S14 | `src-matbench-discovery-diatomics-page` | leaderboard-page · Matbench Discovery | [matbench-discovery.materialsproject.org/tasks/diatomics](https://matbench-discovery.materialsproject.org/tasks/diatomics) | [capture 2025-05-14](https://web.archive.org/web/20250514050646/https://matbench-discovery.materialsproject.org/tasks/diatomics) |
-| S15 | `src-github-matbench-discovery-combined-scores-6d587c1` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/matbench-discovery/6d587c184cdb4a4865dc0b15b04a5e6d77ed464f/site/src/lib/combined-scores.svelte.ts (not linked: a personal account) | capture 2026-11-24 (not linked: the page is under a personal account) |
-| S16 | `src-github-matbench-discovery-metrics-table-compliant-6d587c1` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/matbench-discovery/6d587c184cdb4a4865dc0b15b04a5e6d77ed464f/paper/figs/metrics-table-uniq-protos-only-compliant.pdf (not linked: a personal account) | capture 2026-11-24 (not linked: the page is under a personal account) |
-| S17 | `src-github-matbench-discovery-table-controls-6d587c1` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/matbench-discovery/6d587c184cdb4a4865dc0b15b04a5e6d77ed464f/site/src/lib/table/TableControls.svelte (not linked: a personal account) | capture 2026-11-24 (not linked: the page is under a personal account) |
-| S18 | `src-github-matbench-discovery-metrics-6d587c1` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/matbench-discovery/6d587c184cdb4a4865dc0b15b04a5e6d77ed464f/site/src/lib/metrics.ts (not linked: a personal account) | capture 2026-11-24 (not linked: the page is under a personal account) |
-| S19 | `src-github-api-matbench-discovery-commit-9eefe68` | repository · GitHub | api.github.com/repos/\[personal account\]/matbench-discovery/commits/9eefe68 (not linked: a personal account) | none (withheld) |
+| S10 | `src-github-matbench-discovery-md-metrics-design-1f25494` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/matbench-discovery/1f25494788859291a5e6b071c9a2e1aa8b3607cf/site/src/routes/benchmarks/md/md-metrics-design.md (not linked: a personal account) | capture 2026-12-21 (not linked: the page is under a personal account) |
+| S11 | `src-github-matbench-discovery-md-metrics-design-6d587c1` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/matbench-discovery/6d587c184cdb4a4865dc0b15b04a5e6d77ed464f/matbench\_discovery/metrics/md-metrics-design.md (not linked: a personal account) | capture 2026-11-24 (not linked: the page is under a personal account) |
+| S12 | `src-github-matbench-discovery-changelog-1f25494` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/matbench-discovery/1f25494788859291a5e6b071c9a2e1aa8b3607cf/changelog.md (not linked: a personal account) | none (withheld) |
+| S13 | `src-github-api-matbench-discovery-issue-427` | repository · GitHub | api.github.com/repos/\[personal account\]/matbench-discovery/issues/427 (not linked: a personal account) | none (withheld) |
+| S14 | `src-github-matbench-discovery-datasets-6d587c1` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/matbench-discovery/6d587c184cdb4a4865dc0b15b04a5e6d77ed464f/matbench\_discovery/datasets.yml (not linked: a personal account) | none (withheld) |
+| S15 | `src-matbench-discovery-geo-opt-page` | leaderboard-page · Matbench Discovery | [matbench-discovery.materialsproject.org/tasks/geo-opt](https://matbench-discovery.materialsproject.org/tasks/geo-opt) | [capture 2025-05-14](https://web.archive.org/web/20250514024914/https://matbench-discovery.materialsproject.org/tasks/geo-opt) |
+| S16 | `src-matbench-discovery-diatomics-page` | leaderboard-page · Matbench Discovery | [matbench-discovery.materialsproject.org/tasks/diatomics](https://matbench-discovery.materialsproject.org/tasks/diatomics) | [capture 2025-05-14](https://web.archive.org/web/20250514050646/https://matbench-discovery.materialsproject.org/tasks/diatomics) |
+| S17 | `src-github-matbench-discovery-combined-scores-6d587c1` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/matbench-discovery/6d587c184cdb4a4865dc0b15b04a5e6d77ed464f/site/src/lib/combined-scores.svelte.ts (not linked: a personal account) | capture 2026-11-24 (not linked: the page is under a personal account) |
+| S18 | `src-github-matbench-discovery-metrics-table-compliant-6d587c1` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/matbench-discovery/6d587c184cdb4a4865dc0b15b04a5e6d77ed464f/paper/figs/metrics-table-uniq-protos-only-compliant.pdf (not linked: a personal account) | capture 2026-11-24 (not linked: the page is under a personal account) |
+| S19 | `src-github-matbench-discovery-table-controls-6d587c1` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/matbench-discovery/6d587c184cdb4a4865dc0b15b04a5e6d77ed464f/site/src/lib/table/TableControls.svelte (not linked: a personal account) | capture 2026-11-24 (not linked: the page is under a personal account) |
+| S20 | `src-github-matbench-discovery-metrics-6d587c1` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/matbench-discovery/6d587c184cdb4a4865dc0b15b04a5e6d77ed464f/site/src/lib/metrics.ts (not linked: a personal account) | capture 2026-11-24 (not linked: the page is under a personal account) |
+| S21 | `src-github-api-matbench-discovery-commit-9eefe68` | repository · GitHub | api.github.com/repos/\[personal account\]/matbench-discovery/commits/9eefe68 (not linked: a personal account) | none (withheld) |
+| S22 | `src-github-matbench-discovery-labels-1f25494` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/matbench-discovery/1f25494788859291a5e6b071c9a2e1aa8b3607cf/site/src/lib/labels.ts (not linked: a personal account) | capture 2026-12-21 (not linked: the page is under a personal account) |
+| S23 | `src-github-matbench-discovery-combined-scores-1f25494` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/matbench-discovery/1f25494788859291a5e6b071c9a2e1aa8b3607cf/site/src/lib/combined-scores.svelte.ts (not linked: a personal account) | capture 2026-12-21 (not linked: the page is under a personal account) |
 
-**Evidence** (32 quoted fields), by checklist area:
+**Evidence** (33 quoted fields), by checklist area:
 
 #### matbench-discovery · Identity and id
 
@@ -1535,9 +1539,11 @@ A leaderboard and Python package that evaluate machine-learning energy models, m
   > and the CPS RMSD term uses \`rmsd\_auc\` (rankings: Kendall τ 0.995)
 - `subsets` = id matbench-discovery#diatomics; label Diatomic energy curves; scored_separately true; metric_override matbench-cds · S9
   > export const N\_SCORED\_DIATOMIC\_ELEMENTS = 87
-- `subsets` = id matbench-discovery#md; label Molecular dynamics (DynaMat v1.0); items 17; scored_separately true; metric_override matbench-cmds · S10
+- `subsets` = id matbench-discovery#md; label Molecular dynamics (DynaMat v1.0); items 8; scored_separately true; metric_override matbench-cmds · S10
+  > The December 2026 benchmark scores the same 8 of 17 DynaMat v1.0 systems for every model.
+- `subsets` = id matbench-discovery#md; label Molecular dynamics (DynaMat v1.0); items 8; scored_separately true; metric_override matbench-cmds · S11
   > (DynaMat v1.0, 17 systems, 293–1500 K)
-- `subsets` = id matbench-discovery#md; label Molecular dynamics (DynaMat v1.0); items 17; scored_separately true; metric_override matbench-cmds · S10
+- `subsets` = id matbench-discovery#md; label Molecular dynamics (DynaMat v1.0); items 8; scored_separately true; metric_override matbench-cmds · S10
   > The public reference artifact intentionally omits energies and forces
 
 #### matbench-discovery · Governance and independence
@@ -1559,27 +1565,29 @@ A leaderboard and Python package that evaluate machine-learning energy models, m
   - why: Submissions are pull requests, open at any time.
   > Once tests pass and the PR is merged, your model will be added to the leaderboard!
 
-**Open review checks** (13):
+**Open review checks** (14):
 
-1. (field `data.refresh_note`) The discovery task's regression metrics were mispaired before 2026-12-02. stable\_metrics paired predictions with references by position, so a model whose predictions were ordered differently from the reference got wrong MAE, RMSE and R2 while F1 stayed right. The fix (commit 9eefe68, two days after v1.4.0) refreshed ALIGNN's and DPA-3.1-3M-FT's discovery metrics. e-above-hull-mae, one of the six 02 S12.6 metrics, is among them; CPS uses F1, not MAE. Which other models' published regression numbers moved was not read, so a MAE from before the fix should name its date. · S11
+1. (field `data.refresh_note`) Every task's published numbers moved on 2026-12-12: discovery labels are no longer rounded and ties at the threshold are computed exactly (unique-prototype F1 moved by at most 0.003, full-set DAF rose by 0.10 on average), the diatomics window and CDS baselines changed, the phonon imaginary-mode rate changed its denominator, and MD was rerun on 8 systems with a new pressure term (the pressure change alone moved 50 of 54 CMDS ranks). The ten F1 claims in data/claims/matbench-discovery quote the 6d587c1 table and predate the fixes; they stand as dated readings, but a claim read off today's board differs from them. · S12
+   > Discovery scores were recomputed for 82 models, diatomic scores for 59 and phonon scores for 71.
+2. (field `data.refresh_note`) The discovery task's regression metrics were mispaired before 2026-12-02. stable\_metrics paired predictions with references by position, so a model whose predictions were ordered differently from the reference got wrong MAE, RMSE and R2 while F1 stayed right. The fix (commit 9eefe68, two days after v1.4.0) refreshed ALIGNN's and DPA-3.1-3M-FT's discovery metrics. e-above-hull-mae, one of the six 02 S12.6 metrics, is among them; CPS uses F1, not MAE. Which other models' published regression numbers moved was not read, so a MAE from before the fix should name its date. · S13
    > \`stable\_metrics\` gives different regression scores for identical predictions when two Series contain the same material IDs in a different order.
-2. (field `training_data_eligibility_tiers_note`, needs a specialist) Whether the compliance tiers are transcribed correctly is a materials-science judgement: the paper defines "compliant" as training within the MP v2022.10.28 release, and the leaderboard has since moved to per-dataset filters (training\_data\_eligibility\_tiers\_note).
-3. (needs a specialist) classical-algorithm: the taxonomy's own example says this benchmark has non-learned entrants; no source read here shows one.
-4. (field `data.refresh_note`, needs a specialist) refresh rolling-live vs versioned-releases (data.refresh\_note). v1.4.0 (2026-11-30) is a labelled release whose notes list the score-moving changes (recomputed labels, RMSD AUC), which favours versioned-releases if claims cite releases; the live site still moves between tags. · S8
+3. (field `training_data_eligibility_tiers_note`, needs a specialist) Whether the compliance tiers are transcribed correctly is a materials-science judgement: the paper defines "compliant" as training within the MP v2022.10.28 release, and the leaderboard has since moved to per-dataset filters (training\_data\_eligibility\_tiers\_note).
+4. (needs a specialist) classical-algorithm: the taxonomy's own example says this benchmark has non-learned entrants; no source read here shows one.
+5. (field `data.refresh_note`, needs a specialist) refresh rolling-live vs versioned-releases (data.refresh\_note). v1.4.0 (2026-11-30) is a labelled release whose notes list the score-moving changes (recomputed labels, RMSD AUC), which favours versioned-releases if claims cite releases; the live site still moves between tags. · S8
    > 3,044 corrections differ and 605 stability labels flipped, moving each model's F1 by ≤ 0.006
-5. (field `governance`, needs a specialist) The independence question about the paper's co-authors and CHGNet (governance).
-6. (field `training_data_eligibility_tiers`, needs a specialist) The tier mapping is a curator's call. compliant-preset is the site's own Compliant models button, recorded as a third tier because its cohort differs from the paper's compliant rule: it requires OSOD and admits the 2026 MDR PBE phonon set, which the MP v2022.10.28 rule would not. Whether a claim read off today's board should carry compliant-preset, or the maintainers regard the two as one tier, needs a materials-science reader. · S12
+6. (field `governance`, needs a specialist) The independence question about the paper's co-authors and CHGNet (governance).
+7. (field `training_data_eligibility_tiers`, needs a specialist) The tier mapping is a curator's call. compliant-preset is the site's own Compliant models button, recorded as a third tier because its cohort differs from the paper's compliant rule: it requires OSOD and admits the 2026 MDR PBE phonon set, which the MP v2022.10.28 rule would not. Whether a claim read off today's board should carry compliant-preset, or the maintainers regard the two as one tier, needs a materials-science reader. · S14
    > MDR-MP PBE ω\_q: name: MDR PBE Phonons in MPtrj
-7. (field `metrics`, needs a specialist) The plan's six metrics were mapped, not found named: "phonons" became phonon-spectrum-w1, the phonon task's spectrum distance, beside kappa-srme; "MD stability" became CMDS, which scores fidelity to ab-initio MD and speed, not whether a trajectory stays stable; "diatomic PES" became CDS, whose Physicality pillar is the PES sanity check and whose other pillars score PBE agreement and speed.
-8. (field `metrics_note`) CMDS and CDS are recorded as headroom-computable at their default weights, unlike CPS, which is not. The difference rests on the sources: both have a stated \[0, 1\] range and frozen normalisation scales, while CPS is declared unstable. Their weights are still viewer-adjustable and their speed parts are wall time on each submitter's GPU, so a reviewer may prefer headroom\_computable false; P3-S9-T04 would then see metric-not-headroom-computable, which is not one of 12 S3.4's six reasons. · S9
+8. (field `metrics`, needs a specialist) The plan's six metrics were mapped, not found named: "phonons" became phonon-spectrum-w1, the phonon task's spectrum distance, beside kappa-srme; "MD stability" became CMDS, which scores fidelity to ab-initio MD and speed, not whether a trajectory stays stable; "diatomic PES" became CDS, whose Physicality pillar is the PES sanity check and whose other pillars score PBE agreement and speed.
+9. (field `metrics_note`) CMDS and CDS are recorded as headroom-computable at their default weights, unlike CPS, which is not. The difference rests on the sources: both have a stated \[0, 1\] range and frozen normalisation scales, while CPS is declared unstable. Their weights are still viewer-adjustable and their speed parts are wall time not normalised across hardware, and the December 2026 fixes changed both formulas' scales (CMDS pressure and speed, the CDS baselines), so a reviewer may prefer headroom\_computable false; P3-S9-T04 would then see metric-not-headroom-computable, which is not one of 12 S3.4's six reasons. · S9
    > Warning: This is not a stable metric.
-9. (field `comparability.material_extra`) Hardware is not material here although CMDS and CDS include wall time measured on each submitter's own GPU, and the κ finite-difference displacement (0.03 Å against 0.01 Å), which the site says makes κSRME not strictly comparable, has no EvalConditions field. Both bear on comparability.material\_extra. · S9
-   > measured on each model's own GPU, shown on hover, and not normalized across hardware
-10. (field `baselines`) The dummy floors (F1 0.185, MAE 0.124) are quoted from the v1 paper's table PDF, which gives the numbers but not how the dummy was made. The arXiv v3 Table 1 caption says it ("The dummy classifier uses the scikit-learn stratified strategy ... always predicting the test set mean"), but that text is outside src-arxiv-2308-14920-v3's committed extract; extending that extract would let the two baselines quote it.
-11. (field `baselines`, needs a specialist) Two anchors are soft: the hull-distance MAE's ceiling of 0 is the bound of an absolute error, not a published number, and the phonon spectrum's noise ceiling of 0.02 THz is "approximately" in the source. The phonon, MD and diatomics floors are absent (no-published-comparator), so headroom on those metrics waits on a floor.
-12. (field `subsets`) The MD task's note at the same commit points to arXiv:2607.03433 for the task, DynaMat and CMDS, while the MD design note calls CMDS a Matbench addition that the reference paper does not have. The arXiv paper was not read; it may belong in paper or lineage for the MD subset. · S10
+10. (field `comparability.material_extra`) Hardware is not material here although CMDS and CDS include wall time. CDS's is measured on each submitter's own GPU. CMDS's, since the December 2026 rerun, comes from the maintainers' own runs on four GPU types (A100 in three forms and AMD MI300A), 11 of 57 of them estimates, and at the default weights the speed subscore explains 65% of CMDS's variance across the 54 active models, pressure 9%. The κ finite-difference displacement (0.03 Å against 0.01 Å), which the site says makes κSRME not strictly comparable, has no EvalConditions field. Both bear on comparability.material\_extra. · S10
+   > With default weights, the speed subscore explains 65% of the variance in CMDS and the pressure subscore explains 9% in separate linear fits.
+11. (field `baselines`) The dummy floors (F1 0.185, MAE 0.124) are quoted from the v1 paper's table PDF, which gives the numbers but not how the dummy was made. The arXiv v3 Table 1 caption says it ("The dummy classifier uses the scikit-learn stratified strategy ... always predicting the test set mean"), but that text is outside src-arxiv-2308-14920-v3's committed extract; extending that extract would let the two baselines quote it.
+12. (field `baselines`, needs a specialist) Two anchors are soft: the hull-distance MAE's ceiling of 0 is the bound of an absolute error, not a published number, and the phonon spectrum's noise ceiling of 0.02 THz is "approximately" in the source. The phonon, MD and diatomics floors are absent (no-published-comparator), so headroom on those metrics waits on a floor.
+13. (field `subsets`) The MD task's note at the same commit points to arXiv:2607.03433 for the task, DynaMat and CMDS, while the MD design note calls CMDS a Matbench addition that the reference paper does not have. The arXiv paper was not read; it may belong in paper or lineage for the MD subset. · S11
    > \`adf\_error\` and \`combined\_score\` (CMDS) are Matbench \*additions\* not in the paper.
-13. (field `metrics`) v1.4.0 made RMSD AUC the geometry-optimisation headline and CPS's RMSD term. No Metric record defines it, so the geo-opt subset still points at structure-rmsd, whose anchors and the CPS weights quote (a 2026 capture of the home page) describe the earlier scoring. Adding a Metric for RMSD AUC, with its range and anchors, and moving metric\_override to it is a curator's call; so is dropping the 10k-most-stable subset, which v1.4.0 lists as removed. · S8
+14. (field `metrics`) v1.4.0 made RMSD AUC the geometry-optimisation headline and CPS's RMSD term, and the site's column definitions at 1f25494 give it a range of 0 to 1, higher better (src-github-matbench-discovery-labels-1f25494). No Metric record defines it, so the geo-opt subset still points at structure-rmsd, whose anchors and the CPS weights quote (a 2026 capture of the home page) describe the earlier scoring. Adding a Metric for RMSD AUC, with its range and anchors, and moving metric\_override to it is a curator's call; so is dropping the 10k-most-stable subset, which v1.4.0 lists as removed. · S8
    > the mean over all 256,963 WBM structures of \`max(1 - rmsd/0.05, 0)\`, where missing or unmatched structures score 0
 
 **Reviewer checklist** for `matbench-discovery`:
@@ -1599,8 +1607,8 @@ A leaderboard and Python package that evaluate machine-learning energy models, m
 [matbench-discovery-s4]: https://matbench-discovery.materialsproject.org/contribute
 [matbench-discovery-s5]: https://matbench-discovery.materialsproject.org/tasks/discovery
 [matbench-discovery-s6]: https://arxiv.org/html/2408.00755
-[matbench-discovery-s13]: https://matbench-discovery.materialsproject.org/tasks/geo-opt
-[matbench-discovery-s14]: https://matbench-discovery.materialsproject.org/tasks/diatomics
+[matbench-discovery-s15]: https://matbench-discovery.materialsproject.org/tasks/geo-opt
+[matbench-discovery-s16]: https://matbench-discovery.materialsproject.org/tasks/diatomics
 
 ### 2.8 MD17 (md17)
 

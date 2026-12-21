@@ -3,34 +3,47 @@ id: matbench-cmds
 name: CMDS
 full_name: Combined MD Score (Matbench Discovery)
 definition: >
-  How closely a model's NVT molecular-dynamics trajectories reproduce ab-initio MD on the 17 DynaMat v1.0
-  systems, as a score in [0, 1]: the weighted mean of three observable subscores, each 1 − error/100 for
-  the vibrational density of states (ΔvDOS), bond-angle distribution (ΔADF) and pressure distribution
-  (ΔP) errors, and a speed subscore from the summed rollout wall time. Defined here at the leaderboard's
-  default weights.
+  How closely a model's NVT molecular-dynamics trajectories reproduce ab-initio MD on 8 of the 17
+  DynaMat v1.0 systems (all 17 until the December 2026 rerun), as a score in [0, 1]: the weighted
+  mean of two observable subscores, each 1 − error/100 for the vibrational density of states (ΔvDOS)
+  and bond-angle distribution (ΔADF) errors, a pressure subscore s / (s + W1) from the mean
+  Wasserstein-1 distance between the model's and the reference's pressure distributions in GPa, and
+  a speed subscore from the summed rollout wall time. Defined here at the leaderboard's default
+  weights.
 value_type: ratio
 range:
   min: 0
   max: 1
 optimum: max
 normalization_anchor: >
-  Fixed, roster-independent scales: each error is a percentage whose 100% is a featureless or disjoint
-  reference (a structureless angular background for ΔADF, the reference's own spectral width for ΔvDOS,
-  disjoint histograms for ΔP), and wall time is log-scaled from 9,000 s (subscore 1) to 300,000 s (subscore
-  0), bounds frozen at the mid-2026 field.
+  Fixed, roster-independent scales: ΔvDOS and ΔADF are percentages whose 100% is a featureless
+  reference (a structureless angular background for ΔADF, the reference's own spectral width for
+  ΔvDOS); the pressure scale s = 0.292112 GPa is the mean standard deviation of the eight
+  references' pressure, so a mean W1 of s scores 0.5; and wall time is log-scaled from 800 s
+  (subscore 1) to 55,000 s (subscore 0), bounds frozen at the December 2026 field (9,000 s and
+  300,000 s before).
 aggregation: >
-  Weighted mean at the default weights ΔvDOS 30%, ΔP 30%, ΔADF 20%, speed 20%; the MD task page lets a
-  viewer change them. The site computes it from the stored components and never stores it.
+  Weighted mean at the default weights ΔvDOS 30%, pressure 30%, ΔADF 20%, speed 20%; the MD task
+  page lets a viewer change them. The site computes it from the stored components and never stores
+  it.
 domains:
   - chemistry-materials/force-fields-potentials
 pitfalls: >
-  Three things move it besides the model. The weights are viewer-adjustable, so a number is this metric
-  only at the defaults. The speed subscore is wall time on each submitter's own GPU, not normalised across
-  hardware, and a model without recorded timings has no CMDS unless the speed weight is zeroed. And the
-  formula has changed (ΔRDF was dropped, and ΔvDOS moved from an L1 overlap to a W1 distance), so a value
-  should carry the date it was read. The maintainers find the pressure error alone explains about R² 0.9
-  of the ranking. It scores fidelity to ab-initio dynamics, not whether a trajectory stays stable.
+  Three things move it besides the model. The weights are viewer-adjustable, so a number is this
+  metric only at the defaults. The speed subscore is wall time not normalised across hardware: since
+  December 2026 it comes from the maintainers' reruns on four GPU types, 11 of 57 of them estimates,
+  and at the default weights it explains 65% of CMDS's variance across the 54 active models, the
+  pressure subscore 9%; a model without timings has no CMDS unless the speed weight is zeroed. And
+  the formula keeps changing (ΔRDF was dropped, ΔvDOS moved from an L1 overlap to a W1 distance, and
+  in December 2026 pressure moved from histogram overlap to W1, which alone moved 50 of 54 ranks, 17
+  systems became 8 and the speed bounds changed), so a value should carry the date it was read.
+  Among the fidelity components, pressure carries 88% of the average loss. It scores fidelity to
+  ab-initio dynamics, not whether a trajectory stays stable.
 sources:
   - src-github-matbench-discovery-labels-6d587c1
   - src-github-matbench-discovery-combined-scores-6d587c1
   - src-github-matbench-discovery-md-metrics-design-6d587c1
+  - src-github-matbench-discovery-labels-1f25494
+  - src-github-matbench-discovery-combined-scores-1f25494
+  - src-github-matbench-discovery-md-metrics-design-1f25494
+  - src-github-matbench-discovery-changelog-1f25494

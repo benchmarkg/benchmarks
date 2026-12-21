@@ -38,6 +38,13 @@
 # issue 427 and its fix, commit 9eefe68 (2026-12-02), both withheld because they carry contributors' accounts, show
 # the discovery task's regression metrics paired by position until then (refresh_note, review_checks).
 #
+# 2026-12-21: a sweep of commits since the last check found pull request #431 (merged 2026-12-12), whose scoring
+# fixes change published numbers for every task. The changelog, labels, combined-score code and MD design note were
+# read at commit 1f25494 (2026-12-17, the latest on main): discovery labels are no longer rounded and each subset's
+# DAF uses its own prevalence; MD is scored on 8 of DynaMat's 17 systems, rerun by the maintainers, with pressure
+# scored by Wasserstein distance and a new speed scale; the CDS baselines were recalibrated. The md subset, the
+# refresh and ceiling notes, the CMDS and CDS Metric records, their anchors and the hardware review check say so.
+#
 # Premises in 02 S12.6 that did not survive the sources, each recorded where it bites:
 #   1. "six metrics ... rather than one composite". The leaderboard ranks by a composite, CPS, with
 #      viewer-adjustable weights. The components are separate Metric references and CPS is recorded
@@ -230,15 +237,18 @@ data:
   refresh: rolling-live
   refresh_note: >
     Kept from 02 S12.6, with a caveat. The WBM structures are fixed; what moves is the leaderboard
-    around them -- tasks added (the diatomics page was still unranked in 2025, molecular dynamics came
-    later), the composite's make-up, and the evaluation code. v1.4.0 (2026-11-30) is the first tagged
-    release since v1.3.1, and it also changed the labels: the WBM reference energies were recomputed
-    with current MP2020 corrections, flipping 605 stability labels and moving each model's F1 by at
-    most 0.006. Between tags the live leaderboard runs ahead of any labelled version, so a claim should
-    name the release or the date it was read. Two days after v1.4.0 a fix (2026-12-02) made the
-    discovery task's regression metrics (MAE, RMSE, R2) pair predictions with references by material
-    ID, not by position, and refreshed two models' discovery metrics; F1 was not affected
-    (review_checks). Reviewer check.
+    around them -- tasks added (the diatomics page was still unranked in 2025, molecular dynamics
+    came later), the composite's make-up, and the evaluation code. v1.4.0 (2026-11-30) is the first
+    tagged release since v1.3.1, and it also changed the labels: the WBM reference energies were
+    recomputed with current MP2020 corrections, flipping 605 stability labels and moving each
+    model's F1 by at most 0.006. Between tags the live leaderboard runs ahead of any labelled
+    version, so a claim should name the release or the date it was read. Two days after v1.4.0 a fix
+    (2026-12-02) made the discovery task's regression metrics (MAE, RMSE, R2) pair predictions with
+    references by material ID, not by position, and refreshed two models' discovery metrics; F1 was
+    not affected (review_checks). On 2026-12-12 untagged scoring fixes recomputed discovery scores
+    for 82 models, diatomics for 59 and phonons for 71, and the maintainers reran MD for 57 models
+    on 8 of the 17 DynaMat systems; the changelog says published scores and rankings change.
+    Reviewer check.
   data_provenance:
     - simulation-generated
     - synthetic-procedural
@@ -265,7 +275,12 @@ data:
     Each component has its own bound (F1 at most 1, κSRME and RMSD at least 0, and RMSD AUC, the
     geometry score since v1.4.0, at most 1), and DAF's maximum is a property of the test set,
     1/prevalence (ceiling_by_category). The reference is PBE DFT, so a perfect score means
-    reproducing DFT, not experiment.
+    reproducing DFT, not experiment. The recorded DAF maxima are the paper's and the 2026 capture's.
+    Since the December 2026 scoring fixes (src-github-matbench-discovery-changelog-1f25494) the
+    labels are no longer rounded (rounding had counted 1,269 materials with 0 < E_hull <= 0.5
+    meV/atom as stable, 437 of them unique prototypes), and each subset's DAF divides by that
+    subset's own prevalence. The full set's prevalence fell from 0.171 to 0.166, so the live board's
+    maxima differ from these figures.
   ceiling_by_category:
     - category: discovery, unique-prototype test set
       value: 6.5
@@ -411,8 +426,9 @@ comparability:
   # scientific-surrogate-model); eligibility_track is named here so that it stays material whatever the facets
   # resolve to. It holds the leaderboard view a number was read from (all models, or the Compliant models
   # preset), and training_data_eligibility the tier the model's training data puts it in. Not added: hardware,
-  # although the CMDS and CDS speed parts are wall time on each submitter's own GPU, and the κ displacement
-  # distance, which EvalConditions has no field for (review_checks).
+  # although the CDS speed part is wall time on each submitter's own GPU and the CMDS one, since December 2026,
+  # wall time from the maintainers' reruns on four GPU types or an estimate, and the κ displacement distance,
+  # which EvalConditions has no field for (review_checks).
   material_extra:
     - eligibility_track
 
@@ -427,10 +443,10 @@ headline_metric: matbench-cps
 no_legitimate_aggregate: false
 
 liveness:
-  repo_last_commit: 2026-12-04
-  leaderboard_last_updated: 2026-10-31
+  repo_last_commit: 2026-12-17
+  leaderboard_last_updated: 2026-12-12
   reproduction_script_present: true
-  last_checked: 2026-12-10
+  last_checked: 2026-12-21
 
 homepage: https://matbench-discovery.materialsproject.org/
 repository: https://github.com/janosh/matbench-discovery
@@ -500,19 +516,26 @@ subsets:
       6d587c1 the site ranks it by CDS over 87 scored elements.
   - id: matbench-discovery#md
     label: Molecular dynamics (DynaMat v1.0)
-    items: 17
+    items: 8
     scored_separately: true
     domain_override:
       primary: chemistry-materials/force-fields-potentials
     metric_override: matbench-cmds
     evidence:
+      - source: src-github-matbench-discovery-md-metrics-design-1f25494
+        quote: The December 2026 benchmark scores the same 8 of 17 DynaMat v1.0 systems for every
+          model.
       - source: src-github-matbench-discovery-md-metrics-design-6d587c1
         quote: (DynaMat v1.0, 17 systems, 293–1500 K)
-      - source: src-github-matbench-discovery-md-metrics-design-6d587c1
+      - source: src-github-matbench-discovery-md-metrics-design-1f25494
         quote: The public reference artifact intentionally omits energies and forces
     notes: >
-      NVT trajectories on 17 systems, scored against ab-initio MD by CMDS. The public reference omits
-      energies and forces, so the energy and force errors are maintainer-only diagnostics outside CMDS.
+      NVT trajectories, 20 ps each, scored against ab-initio MD by CMDS. Since the December 2026
+      rerun the task scores 8 of DynaMat v1.0's 17 systems for every model; until then it scored all
+      17, and the design note gives the reason for each of the nine exclusions (different DFT
+      settings, spliced or too short trajectories, no equilibrium). The public reference omits
+      energies and forces, so the energy and force errors are maintainer-only diagnostics outside
+      CMDS.
 subsets_note: >
   The tasks are subsets, as the `composite` term asks, and the discovery views are subsets of the
   discovery task. The diatomics disclaimer: "Take the results on this page with a grain of salt."
@@ -545,7 +568,7 @@ tags:
 curation:
   added_by: agent (P0-S8-T02)
   added_on: 2026-09-26
-  last_verified: 2026-12-10
+  last_verified: 2026-12-21
   verification_status: ai-drafted-unverified
   sources:
     - src-matbench-discovery-nature
@@ -567,17 +590,41 @@ curation:
     - src-github-matbench-discovery-changelog-87ca86b
     - src-github-api-matbench-discovery-issue-427
     - src-github-api-matbench-discovery-commit-9eefe68
+    - src-github-matbench-discovery-changelog-1f25494
+    - src-github-matbench-discovery-labels-1f25494
+    - src-github-matbench-discovery-combined-scores-1f25494
+    - src-github-matbench-discovery-md-metrics-design-1f25494
   sources_note: >
-    The six web sources are Wayback captures (2025-04 to 2026-06), each extract built from the capture
-    and its SHA-1 checked against the CDX digest; the leaderboard has changed since several of them.
-    The three papers carry DOIs and are not archived. The seven repository files (P3-S6-T01) are read
-    at commit 6d587c1 from raw.githubusercontent.com; six are pending archive and the dataset registry
-    is withheld for the personal data it lists. The changelog was read at the v1.4.0 tag (87ca86b) on
-    2026-12-08, withheld because older sections name a contributor's account. On 2026-12-10 GitHub's
-    API records of issue 427 and of commit 9eefe68, which fixes it, were read (both withheld: they carry
-    contributors' accounts).
+    The six web sources are Wayback captures (2025-04 to 2026-06), each extract built from the
+    capture and its SHA-1 checked against the CDX digest; the leaderboard has changed since several
+    of them. The three papers carry DOIs and are not archived. The seven repository files
+    (P3-S6-T01) are read at commit 6d587c1 from raw.githubusercontent.com; six are pending archive
+    and the dataset registry is withheld for the personal data it lists. The changelog was read at
+    the v1.4.0 tag (87ca86b) on 2026-12-08, withheld because older sections name a contributor's
+    account. On 2026-12-10 GitHub's API records of issue 427 and of commit 9eefe68, which fixes it,
+    were read (both withheld: they carry contributors' accounts). On 2026-12-21 the changelog
+    (withheld, as before), labels, combined-score code and MD design note were read at commit
+    1f25494, the latest on main, after pull request #431 (merged 2026-12-12, GitHub's API) changed
+    every task's scoring; the live MD page served the new 8-system wording and speed scale that day,
+    hence leaderboard_last_updated 2026-12-12. The same day the nine earlier repository Sources
+    pinned to a commit or tag matched byte for byte, the arXiv listing too; GitHub's API record of
+    issue 427 and the Nature and kappa papers' HTML differed in bytes, but every window and quote
+    was still found. The six web Sources are captures, and the live pages have moved (the old
+    /tasks/ paths answer 404), so they were not re-read against the live site.
   confidence: medium
   review_checks:
+    - check: >
+        Every task's published numbers moved on 2026-12-12: discovery labels are no longer rounded
+        and ties at the threshold are computed exactly (unique-prototype F1 moved by at most 0.003,
+        full-set DAF rose by 0.10 on average), the diatomics window and CDS baselines changed, the
+        phonon imaginary-mode rate changed its denominator, and MD was rerun on 8 systems with a new
+        pressure term (the pressure change alone moved 50 of 54 CMDS ranks). The ten F1 claims in
+        data/claims/matbench-discovery quote the 6d587c1 table and predate the fixes; they stand as
+        dated readings, but a claim read off today's board differs from them.
+      field: data.refresh_note
+      source: src-github-matbench-discovery-changelog-1f25494
+      quote: Discovery scores were recomputed for 82 models, diatomic scores for 59 and phonon
+        scores for 71.
     - check: The discovery task's regression metrics were mispaired before 2026-12-02.
         stable_metrics paired predictions with references by position, so a model whose predictions
         were ordered differently from the reference got wrong MAE, RMSE and R2 while F1 stayed
@@ -628,23 +675,28 @@ curation:
       field: metrics
       specialist: true
     - check: >
-        CMDS and CDS are recorded as headroom-computable at their default weights, unlike CPS, which is
-        not. The difference rests on the sources: both have a stated [0, 1] range and frozen
-        normalisation scales, while CPS is declared unstable. Their weights are still viewer-adjustable
-        and their speed parts are wall time on each submitter's GPU, so a reviewer may prefer
-        headroom_computable false; P3-S9-T04 would then see metric-not-headroom-computable, which is not
-        one of 12 S3.4's six reasons.
+        CMDS and CDS are recorded as headroom-computable at their default weights, unlike CPS, which
+        is not. The difference rests on the sources: both have a stated [0, 1] range and frozen
+        normalisation scales, while CPS is declared unstable. Their weights are still
+        viewer-adjustable and their speed parts are wall time not normalised across hardware, and
+        the December 2026 fixes changed both formulas' scales (CMDS pressure and speed, the CDS
+        baselines), so a reviewer may prefer headroom_computable false; P3-S9-T04 would then see
+        metric-not-headroom-computable, which is not one of 12 S3.4's six reasons.
       field: metrics_note
       source: src-github-matbench-discovery-labels-6d587c1
       quote: 'Warning: This is not a stable metric.'
     - check: >
-        Hardware is not material here although CMDS and CDS include wall time measured on each
-        submitter's own GPU, and the κ finite-difference displacement (0.03 Å against 0.01 Å), which the
-        site says makes κSRME not strictly comparable, has no EvalConditions field. Both bear on
-        comparability.material_extra.
+        Hardware is not material here although CMDS and CDS include wall time. CDS's is measured on
+        each submitter's own GPU. CMDS's, since the December 2026 rerun, comes from the maintainers'
+        own runs on four GPU types (A100 in three forms and AMD MI300A), 11 of 57 of them estimates,
+        and at the default weights the speed subscore explains 65% of CMDS's variance across the 54
+        active models, pressure 9%. The κ finite-difference displacement (0.03 Å against 0.01 Å),
+        which the site says makes κSRME not strictly comparable, has no EvalConditions field. Both
+        bear on comparability.material_extra.
       field: comparability.material_extra
-      source: src-github-matbench-discovery-labels-6d587c1
-      quote: measured on each model's own GPU, shown on hover, and not normalized across hardware
+      source: src-github-matbench-discovery-md-metrics-design-1f25494
+      quote: With default weights, the speed subscore explains 65% of the variance in CMDS and the
+        pressure subscore explains 9% in separate linear fits.
     - check: >
         The dummy floors (F1 0.185, MAE 0.124) are quoted from the v1 paper's table PDF, which gives the
         numbers but not how the dummy was made. The arXiv v3 Table 1 caption says it ("The dummy classifier
@@ -666,16 +718,21 @@ curation:
       field: subsets
       source: src-github-matbench-discovery-md-metrics-design-6d587c1
       quote: '`adf_error` and `combined_score` (CMDS) are Matbench *additions* not in the paper.'
-    - check: v1.4.0 made RMSD AUC the geometry-optimisation headline and CPS's RMSD term. No Metric
-        record defines it, so the geo-opt subset still points at structure-rmsd, whose anchors and
-        the CPS weights quote (a 2026 capture of the home page) describe the earlier scoring. Adding
-        a Metric for RMSD AUC, with its range and anchors, and moving metric_override to it is a
-        curator's call; so is dropping the 10k-most-stable subset, which v1.4.0 lists as removed.
+    - check: v1.4.0 made RMSD AUC the geometry-optimisation headline and CPS's RMSD term, and the
+        site's column definitions at 1f25494 give it a range of 0 to 1, higher better
+        (src-github-matbench-discovery-labels-1f25494). No Metric record defines it, so the geo-opt
+        subset still points at structure-rmsd, whose anchors and the CPS weights quote (a 2026
+        capture of the home page) describe the earlier scoring. Adding a Metric for RMSD AUC, with
+        its range and anchors, and moving metric_override to it is a curator's call; so is dropping
+        the 10k-most-stable subset, which v1.4.0 lists as removed.
       field: metrics
       source: src-github-matbench-discovery-changelog-87ca86b
       quote: the mean over all 256,963 WBM structures of `max(1 - rmsd/0.05, 0)`, where missing or
         unmatched structures score 0
   personal_data_excluded:
+    - source: src-github-matbench-discovery-changelog-1f25494
+      what: Older sections of the changelog name a contributor's personal GitHub account; the
+        windows hold the quotes alone.
     - source: src-github-matbench-discovery-changelog-87ca86b
       what: Older sections of the changelog name a contributor's personal GitHub account; the
         windows hold the quotes alone.

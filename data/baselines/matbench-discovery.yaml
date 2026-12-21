@@ -161,8 +161,11 @@
         quote: Combined MD score in [0,1] (higher is better)
       - source: src-github-matbench-discovery-labels-6d587c1
         quote: Higher = closer to ab-initio dynamics.
-    notes: 1 needs zero ΔvDOS, ΔADF and ΔP error and a rollout of at most 9,000 s, so the ceiling is
-      partly a cost ceiling as well as a fidelity one.
+      - source: src-github-matbench-discovery-labels-1f25494
+        quote: Combined MD score in [0,1] (higher is better).
+    notes: 1 needs zero ΔvDOS and ΔADF error, a pressure W1 of zero and a rollout of at most 800 s
+      (9,000 s before December 2026), so the ceiling is partly a cost ceiling as well as a fidelity
+      one.
   - id: base-matbench-discovery-cmds-floor
     benchmark_version: matbench-discovery
     kind: classical-algorithm
@@ -170,12 +173,13 @@
     value_absent_reason: no-published-comparator
     subset: matbench-discovery#md
     evidence:
-      - source: src-github-matbench-discovery-combined-scores-6d587c1
-        quote: Error components are [0,100] % errors (lower=better) with subscore 1 - error/100
+      - source: src-github-matbench-discovery-md-metrics-design-1f25494
+        quote: Linear in log runtime, clamped to 1 at 800 s and 0 at 55,000 s
     notes: >
-      0 is where every subscore bottoms out (each error at 100%, wall time at or above 300,000 s), a clamp
-      of the scale rather than a measured comparator. No source read runs a classical force field or other
-      non-learned reference on DynaMat.
+      0 is where every subscore bottoms out (ΔvDOS and ΔADF at 100%, wall time at or above 55,000 s
+      since December 2026, and the pressure subscore s / (s + W1), which only approaches 0 as W1
+      grows), a clamp of the scale rather than a measured comparator. No source read runs a
+      classical force field or other non-learned reference on DynaMat.
 
 # --- diatomics (CDS) ------------------------------------------------------------------------------------------
 
@@ -202,9 +206,14 @@
     value_absent_reason: no-published-comparator
     subset: matbench-discovery#diatomics
     evidence:
-      - source: src-github-matbench-discovery-combined-scores-6d587c1
-        quote: '{ key: `pbe_energy_mae`, weight: 5 / 9, baseline: 4, floor: 0, log: false }'
+      - source: src-github-matbench-discovery-combined-scores-1f25494
+        quote: '{ key: `pbe_energy_mae`, weight: 5 / 9, baseline: 0.8, floor: 0, log: false }'
+      - source: src-github-matbench-discovery-combined-scores-1f25494
+        quote: Baselines of the PBE errors are those of a guess that ignores the elements
     notes: >
-      The component "baselines" in the CDS code (energy MAE 4 eV, wall time 5,000 s and so on) are the
-      points where a subscore reaches 0, frozen scale ends rather than measured comparators. No source
-      read runs a non-learned potential on the diatomic curves.
+      The component "baselines" in the CDS code are the points where a subscore reaches 0. Since
+      December 2026 the PBE-error ones (energy MAE 0.8 eV, force MAE 2 eV/Å and so on) are the
+      errors of a guess that ignores the elements, a comparator for the Accuracy and Geometry
+      pillars only; the Physicality and Speed ones (wall time 5,000 s) stay frozen scale ends, so no
+      source gives a CDS value for a non-learned comparator. No source read runs a non-learned
+      potential on the diatomic curves.
