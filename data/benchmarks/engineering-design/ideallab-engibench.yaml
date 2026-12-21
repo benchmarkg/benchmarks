@@ -27,6 +27,13 @@
 # EngiBench commit the specs record (0a028c0) and the v0.3.0 tag (the definitions and the comparison are
 # withheld: they name a paper's authors and commit authors). The README there differs from 7a98ba5 in one
 # paragraph, on the integrity metrics (GitHub's API). The leaderboard dataset still answered 401.
+#
+# Re-read on 2026-12-21, after a sweep of commits since the last check found two changes on main, neither released
+# yet: MTO3D, an eleventh problem (pull request #286, 2026-12-18), and a fix by which Thermoelastic2D's optimiser
+# reads its rmin condition (pull request #290, 2026-12-16). Until then the solver used a hard-coded filter radius,
+# 1.5 since a change of 2026-05-13 that v0.3.0 and EngiOpt's pinned build both include, while the dataset's designs
+# were made with 1.1 (versions errata, harness_gotcha_note). The problem file at the v0.3.0 tag shows the release
+# reads the thermoelastic_2d_v2 dataset, not v1 as recorded before. EngiOpt has no commits since 9cc4bfa.
 
 id: ideallab-engibench
 name: EngiBench
@@ -44,28 +51,30 @@ aliases_note: >
 tagline: Simulator-backed engineering design problems, from beam topology to airfoils and photonics,
   for generative models.
 description: >
-  An open-source Python library and set of datasets for data-driven engineering design from the IDEAL
-  Lab at ETH Zurich, whose problem implementations were developed at the University of Maryland. Each
-  problem pairs a simulator with a Hugging Face dataset of optimised designs and the conditions they were
-  optimised for, behind one API: the design space, objectives and conditions, a constraint check, simulate,
-  and for most problems an adjoint optimiser that polishes a design. The paper's release (v0.0.1, May
-  2025) has seven problems: Airfoil (shape optimisation with RANS in MachAero, matching a lift coefficient
-  at least drag), HeatConduction2D and 3D (placing conductive material for least thermal compliance),
-  ThermoElastic2D (structural and thermal compliance), Beams2D (an MBB beam's compliance, after the 88-line
-  topology optimisation code), Photonics2D (a wavelength demultiplexer in the ceviche FDFD solver) and
-  PowerElectronics (sizing a DC-DC converter simulated in NgSpice). Thermoelastic3D followed in v0.2.0
-  (March 2026), and Beams3D and MTO2D (thermofluid topology optimisation in OpenFOAM) in v0.3.0
-  (November 2026), ten problems in all. The paper scores generated designs per problem on five
-  measures: MMD to the dataset's designs, DPP diversity, the cumulative optimality gap (COG) of a
-  generated design refined by the problem's optimiser against the best known objective, the ratio of
-  designs violating a constraint (RVC) and the ratio of failed simulations (RF). Its baselines, from
-  the companion library EngiOpt, are GANs and diffusion models for inverse design and MLP surrogates
-  with NSGA-II, ten seeds each, with 50 test conditions sampled per run; the authors present them as
-  a proof of concept, not a comprehensive benchmark. No aggregate is defined. EngiOpt has since
-  added a leaderboard that re-scores each checkpoint before ranking it within one problem and
-  evaluation spec, but only the lab can submit, and the board could not be read. Its v2 specs (September
-  2026) score eighteen metrics, and their DPP is on a scale not comparable with v1's. Problems are versioned
-  on their own: Photonics2D v1 (2026) fixes a v0 bug by which re-simulated designs did not reproduce their
+  An open-source Python library and set of datasets for data-driven engineering design from the
+  IDEAL Lab at ETH Zurich, whose problem implementations were developed at the University of
+  Maryland. Each problem pairs a simulator with a Hugging Face dataset of optimised designs and the
+  conditions they were optimised for, behind one API: the design space, objectives and conditions, a
+  constraint check, simulate, and for most problems an adjoint optimiser that polishes a design. The
+  paper's release (v0.0.1, May 2025) has seven problems: Airfoil (shape optimisation with RANS in
+  MachAero, matching a lift coefficient at least drag), HeatConduction2D and 3D (placing conductive
+  material for least thermal compliance), ThermoElastic2D (structural and thermal compliance),
+  Beams2D (an MBB beam's compliance, after the 88-line topology optimisation code), Photonics2D (a
+  wavelength demultiplexer in the ceviche FDFD solver) and PowerElectronics (sizing a DC-DC
+  converter simulated in NgSpice). Thermoelastic3D followed in v0.2.0 (March 2026), and Beams3D and
+  MTO2D (thermofluid topology optimisation in OpenFOAM) in v0.3.0 (November 2026), ten problems in
+  all; an eleventh, MTO3D (the 3D heat sink), has been on main since 2026-12-18, in no release yet.
+  The paper scores generated designs per problem on five measures: MMD to the dataset's designs, DPP
+  diversity, the cumulative optimality gap (COG) of a generated design refined by the problem's
+  optimiser against the best known objective, the ratio of designs violating a constraint (RVC) and
+  the ratio of failed simulations (RF). Its baselines, from the companion library EngiOpt, are GANs
+  and diffusion models for inverse design and MLP surrogates with NSGA-II, ten seeds each, with 50
+  test conditions sampled per run; the authors present them as a proof of concept, not a
+  comprehensive benchmark. No aggregate is defined. EngiOpt has since added a leaderboard that
+  re-scores each checkpoint before ranking it within one problem and evaluation spec, but only the
+  lab can submit, and the board could not be read. Its v2 specs (September 2026) score eighteen
+  metrics, and their DPP is on a scale not comparable with v1's. Problems are versioned on their
+  own: Photonics2D v1 (2026) fixes a v0 bug by which re-simulated designs did not reproduce their
   stored objectives.
 self_description:
   source: src-arxiv-2508-00831
@@ -102,14 +111,16 @@ domain:
     - physics/optics-photonics
 domain_basis:
   reason: >
-    Every problem's scored artifact is a design (a material layout, an airfoil shape, a photonic device,
-    a set of circuit parameters) that the problem's simulator evaluates against engineering objectives
-    and constraints, which is the family's inclusion test. No engineering-design leaf takes most problems
-    and the paper's claim is breadth across domains. The structural problems are the largest group a leaf
-    names: Beams2D and ThermoElastic2D of the paper's seven, with Beams3D and Thermoelastic3D added, four
-    of ten. PowerElectronics sizes a converter circuit (circuit-eda) and Photonics2D designs an optical
-    demultiplexer (optics-photonics: "designing optical and photonic systems"). The two heat-conduction
-    problems, Airfoil and MTO2D have no leaf (logged as taxonomy/_failures/2026-11-18-ideallab-engibench-001).
+    Every problem's scored artifact is a design (a material layout, an airfoil shape, a photonic
+    device, a set of circuit parameters) that the problem's simulator evaluates against engineering
+    objectives and constraints, which is the family's inclusion test. No engineering-design leaf
+    takes most problems and the paper's claim is breadth across domains. The structural problems are
+    the largest group a leaf names: Beams2D and ThermoElastic2D of the paper's seven, with Beams3D
+    and Thermoelastic3D added, four of the ten released. PowerElectronics sizes a converter circuit
+    (circuit-eda) and Photonics2D designs an optical demultiplexer (optics-photonics: "designing
+    optical and photonic systems"). The two heat-conduction problems, Airfoil and MTO2D (and MTO3D,
+    on main since 2026-12-18) have no leaf (logged as
+    taxonomy/_failures/2026-11-18-ideallab-engibench-001).
   source: src-arxiv-2508-00831-v2
   quote: as well as in physics domain, including aerodynamics, structural elasticity, thermal
     diffusion, and power electronics
@@ -523,7 +534,10 @@ execution:
     that v0.3.0 follows by 98 commits, which change the shared core and the heatconduction2d,
     photonics2d and thermoelastic2d problems; and heatconduction2d's specs pin its v0 dataset, while
     the problem reads a v1 dataset since v0.3.0. A score computed with v0.2.0 or v0.3.0 installed
-    may therefore differ from the board's; that was not run.
+    may therefore differ from the board's; that was not run. 0a028c0 also includes the change of
+    2026-05-13 by which Thermoelastic2D's optimiser ignored its rmin condition and used a filter
+    radius of 1.5 (versions errata), so the board's thermoelastic2d optimality gaps were computed
+    that way; whether they move under the fix of 2026-12-16 was not run.
   submission_channel_note: No channel is open to outsiders; EngiOpt's board takes rows only from
     accounts with write access to its Hugging Face repository (see activity).
   code_licence: GPL-3.0
@@ -558,9 +572,9 @@ aggregation_policy_basis:
   quote: Ranks restart at 1 within each `(problem_id, spec_version)`
 
 liveness:
-  repo_last_commit: 2026-12-09
+  repo_last_commit: 2026-12-18
   reproduction_script_present: true
-  last_checked: 2026-12-10
+  last_checked: 2026-12-21
 
 homepage: https://engibench.ethz.ch/
 repository: https://github.com/IDEALLab/EngiBench
@@ -622,13 +636,25 @@ versions:
     released: 2026-11-26
     changes: >
       Adds Beams3D and MTO2D, and Photonics2D v1 with a regenerated dataset (July 2026);
-      Thermoelastic2D, HeatConduction2D and 3D and PowerElectronics read v1 datasets; a verbose
-      variant of simulate() is a breaking change to the problem API. The release tags the main
-      branch the entry was first read from (commit 01f46d1, 2026-11-13) with only the version number
-      changed. EngiOpt's evaluation specs record an earlier commit of that branch (0a028c0,
+      HeatConduction2D and 3D and PowerElectronics read v1 datasets and Thermoelastic2D a v2 one; a
+      verbose variant of simulate() is a breaking change to the problem API. The release tags the
+      main branch the entry was first read from (commit 01f46d1, 2026-11-13) with only the version
+      number changed. EngiOpt's evaluation specs record an earlier commit of that branch (0a028c0,
       2026-07-22), 98 commits before the tag, not v0.2.0 or v0.3.0 (harness_gotcha_note).
     breaking: true
     supersedes_version: 0.2.0
+    errata:
+      - date: 2026-12-16
+        scope: Thermoelastic2D v0
+        description: >
+          The optimiser ignored the problem's rmin condition and used a hard-coded filter radius of
+          1.5, set by a change of 2026-05-13 that this release includes, while the dataset's designs
+          were made with 1.1 (its rmin column said 1.5). Runs from a uniform plate ended a median
+          12% worse than the stored designs, so optimiser-refined scores on Thermoelastic2D under
+          v0.3.0, COG among them, were computed with the wrong radius. Main reads rmin since
+          2026-12-16 and points at a v3 dataset that corrects only the column; no release carries
+          the fix yet.
+        source: src-github-api-engibench-pull-290
     frozen: true
     sources:
       - src-github-api-engibench-release-v0-3-0
@@ -639,6 +665,8 @@ versions:
       - src-github-engiopt-readme-7a98ba5
       - src-github-engiopt-spec-beams2d-v2-9cc4bfa
       - src-github-api-engibench-compare-0a028c0-v0-3-0
+      - src-github-engibench-thermoelastic2d-v0-a0c235f
+      - src-github-api-engibench-pull-290
 
 subsets:
   - id: ideallab-engibench#airfoil
@@ -688,6 +716,19 @@ subsets:
       - source: src-hf-api-ideallab-mto-2d-v0
         quote: It contains 5,666 converged (400, 200)
     notes: Released in v0.3.0; v0, its dataset created 2026-07-29 and tagged MIT.
+  - id: ideallab-engibench#mto3d
+    label: MTO3D (3D thermofluid heat-sink topology optimisation in OpenFOAM)
+    scored_separately: true
+    evidence:
+      - source: src-github-api-engibench-pull-286
+        quote: This PR adds `MTO3D`, a three-dimensional thermofluid topology-optimization problem
+          for heat-sink design and the 3D counterpart of `MTO2D` (#270).
+      - source: src-hf-api-ideallab-mto-3d-v0
+        quote: It contains 4,977 optimized (20, 100, 100)
+    notes: >
+      On main since 2026-12-18 (commit 2231092) and in no release yet; v0. Two objectives, mean
+      temperature and fluid power dissipation, both minimised. Its dataset, mto_3d_v0, holds 4,977
+      designs from an earlier 3D heat-sink study, split 3,733/249/995, and is tagged MIT.
   - id: ideallab-engibench#photonics2d
     label: Photonics2D (wavelength demultiplexer inverse design)
     scored_separately: true
@@ -717,8 +758,15 @@ subsets:
     evidence:
       - source: src-arxiv-2508-00831-v2
         quote: contains a set of 1000 optimized thermoelastic designs in a 64x64 domain
-    notes: In the paper's release as ThermoElasticBeams2D; v1 and v2 datasets exist, and EngiOpt's
-      specs read v1.
+      - source: src-github-engibench-thermoelastic2d-v0-a0c235f
+        quote: dataset_id = "IDEALLab/thermoelastic_2d_v2"
+      - source: src-github-engibench-thermoelastic2d-v0-2231092
+        quote: dataset_id = "IDEALLab/thermoelastic_2d_v3"
+    notes: >
+      In the paper's release as ThermoElasticBeams2D. v0.3.0 reads the v2 dataset and main, since
+      2026-12-16, a v3 that only sets the rmin column to 1.1; EngiOpt's specs read v1. From a change
+      of 2026-05-13 until 2026-12-16 the optimiser ignored rmin and used 1.5, so optimiser-refined
+      scores from v0.3.0 or EngiOpt's pinned build were computed with that radius (versions errata).
   - id: ideallab-engibench#thermoelastic3d
     label: Thermoelastic3D (3D thermoelastic topology optimisation)
     scored_separately: true
@@ -753,7 +801,7 @@ tags:
 curation:
   added_by: agent (P1-S8-T04)
   added_on: 2026-11-18
-  last_verified: 2026-12-10
+  last_verified: 2026-12-21
   verification_status: ai-drafted-unverified
   sources:
     - src-arxiv-2508-00831-v2
@@ -778,23 +826,38 @@ curation:
     - src-github-engiopt-spec-beams2d-v2-9cc4bfa
     - src-github-engiopt-metrics-builtin-9cc4bfa
     - src-github-api-engibench-compare-0a028c0-v0-3-0
+    - src-github-api-engibench-pull-290
+    - src-github-api-engibench-pull-286
+    - src-github-engibench-thermoelastic2d-v0-2231092
+    - src-github-engibench-thermoelastic2d-v0-a0c235f
+    - src-hf-api-ideallab-mto-3d-v0
   sources_note: >
-    The paper's v2 PDF and abstract page and the two 2026 abstract pages have DOIs. The EngiBench README
-    and release feed, five documentation pages, the EngiOpt README and LEADERBOARD.md, and three Hugging
-    Face API records do not; the release feed and the two problem pages name people (handles, problem
-    leads) and are withheld from archiving, and the rest are pending. The documentation's v0.1.0 home,
-    PowerElectronics, MTO2D, Beams3D and Thermoelastic3D pages, the PhysicsBench and constrained-generation
-    abstract pages (arXiv 2608.24056, 2512.01242), and Semantic Scholar's citation list were read and
-    not cited. On 2026-12-10, after a sweep of GitHub releases, GitHub's API records of the v0.3.0
-    release and of the comparison between 01f46d1 and the tag were read unauthenticated (both withheld:
-    they name contributors and commit authors); the commit histories of EngiBench and EngiOpt were read
-    from GitHub's API for dates; PyPI's project page answered with a JavaScript challenge and was not
-    read further. The same day EngiOpt was re-read at commit 9cc4bfa: LEADERBOARD.md and the Beams2D
-    v2 spec (both pending), the built-in metric definitions (withheld: a docstring names a paper's
-    authors), and GitHub's API comparison of EngiBench commit 0a028c0 with the v0.3.0 tag (withheld:
-    it names commit authors). The beams2d v1 spec and the other three v2 specs were read and not
-    cited (their hashes are in the Beams2D v2 Source's notes), and the leaderboard dataset again
-    answered 401.
+    The paper's v2 PDF and abstract page and the two 2026 abstract pages have DOIs. The EngiBench
+    README and release feed, five documentation pages, the EngiOpt README and LEADERBOARD.md, and
+    three Hugging Face API records do not; the release feed and the two problem pages name people
+    (handles, problem leads) and are withheld from archiving, and the rest are pending. The
+    documentation's v0.1.0 home, PowerElectronics, MTO2D, Beams3D and Thermoelastic3D pages, the
+    PhysicsBench and constrained-generation abstract pages (arXiv 2608.24056, 2512.01242), and
+    Semantic Scholar's citation list were read and not cited. On 2026-12-10, after a sweep of GitHub
+    releases, GitHub's API records of the v0.3.0 release and of the comparison between 01f46d1 and
+    the tag were read unauthenticated (both withheld: they name contributors and commit authors);
+    the commit histories of EngiBench and EngiOpt were read from GitHub's API for dates; PyPI's
+    project page answered with a JavaScript challenge and was not read further. The same day EngiOpt
+    was re-read at commit 9cc4bfa: LEADERBOARD.md and the Beams2D v2 spec (both pending), the
+    built-in metric definitions (withheld: a docstring names a paper's authors), and GitHub's API
+    comparison of EngiBench commit 0a028c0 with the v0.3.0 tag (withheld: it names commit authors).
+    The beams2d v1 spec and the other three v2 specs were read and not cited (their hashes are in
+    the Beams2D v2 Source's notes), and the leaderboard dataset again answered 401. On 2026-12-21,
+    after a sweep of commits since the last check, GitHub's API records of pull requests #290 and
+    #286 were read (both withheld: they name their authors and assignees), with Thermoelastic2D's
+    problem file at main's head 2231092 and at the v0.3.0 tag and Hugging Face's API record of
+    mto_3d_v0 (all three archived). EngiOpt had no commits since 9cc4bfa. The same day every earlier
+    Source was fetched again: those pinned to a commit or tag, the v0.0.1 and v0.2.0 documentation
+    homes and the EngiAI abstract matched byte for byte, and the rest differed in bytes with every
+    quote still found, except two on the documentation home: its problem list now includes MTO3D, so
+    those quotes and its committed windows no longer match the live page (read, not recorded again).
+    And the three earlier Hugging Face records keep their datasets' last-modified dates but their
+    API responses gained fields, which breaks two trailing windows.
   confidence: medium
   review_checks:
     - check: >
@@ -811,13 +874,14 @@ curation:
     - check: >
         Versions. The library's releases are versions (0.0.1 and 0.1.0 revisions, 0.2.0 and 0.3.0
         track-sets that add Thermoelastic3D, then Beams3D and MTO2D). The main branch first read
-        (01f46d1) was recorded as an unfrozen version because EngiOpt's README says its specs are frozen
-        against the current EngiBench; v0.3.0 has since released it unchanged but for the version number,
-        and the specs, read on 2026-12-10, in fact record an earlier commit, 0a028c0 of 2026-07-22
-        (harness_gotcha_note). Problems are also
-        versioned on their own (Beams2D v1, Photonics2D v1, several v1 and v2 datasets), recorded in
-        the subsets' notes and the errata. A reviewer may prefer per-problem versions, since a score
-        is defined by problem version, dataset version and spec version, not by library release.
+        (01f46d1) was recorded as an unfrozen version because EngiOpt's README says its specs are
+        frozen against the current EngiBench; v0.3.0 has since released it unchanged but for the
+        version number, and the specs, read on 2026-12-10, in fact record an earlier commit, 0a028c0
+        of 2026-07-22 (harness_gotcha_note). Problems are also versioned on their own (Beams2D v1,
+        Photonics2D v1, several v1 and v2 datasets, Thermoelastic2D's v3 dataset on main), recorded
+        in the subsets' notes and the errata. A reviewer may prefer per-problem versions, since a
+        score is defined by problem version, dataset version and spec version, not by library
+        release.
       field: versions
       source: src-github-api-engibench-compare-01f46d1-v0-3-0
       quote: '# Bump this version when you make a new release'
@@ -875,16 +939,17 @@ curation:
         use is independent of the maintainers is open, and is a reviewer's call.
       field: governance.independence_flags
     - check: >
-        Domain. structural-mechanical-design is primary as the largest group a leaf names (two of the
-        paper's seven problems, four of ten now), not a majority: the heat-conduction problems, Airfoil
-        and MTO2D have no leaf (taxonomy/_failures/2026-11-18-ideallab-engibench-001). physics/simulation-surrogates
-        is rejected, though surrogate modelling is a supported paradigm and the paper's PowerElectronics
-        experiment scores surrogate Pareto fronts against NgSpice.
+        Domain. structural-mechanical-design is primary as the largest group a leaf names (two of
+        the paper's seven problems, four of the ten released), not a majority: the heat-conduction
+        problems, Airfoil, MTO2D and MTO3D have no leaf
+        (taxonomy/_failures/2026-11-18-ideallab-engibench-001). physics/simulation-surrogates is
+        rejected, though surrogate modelling is a supported paradigm and the paper's
+        PowerElectronics experiment scores surrogate Pareto fronts against NgSpice.
       field: domain
     - check: >
-        Dataset licence. The README and the paper say CC-BY-NC-SA for all datasets, but the Hugging Face
-        records tag mto_2d_v0 as MIT and give photonics_2d_120_120_v1 no licence tag, and the newer v1
-        and v2 records were not all read.
+        Dataset licence. The README and the paper say CC-BY-NC-SA for all datasets, but the Hugging
+        Face records tag mto_2d_v0 and mto_3d_v0 as MIT and give photonics_2d_120_120_v1 no licence
+        tag, and the newer v1 and v2 records were not all read.
       field: data.dataset_licence
       source: src-hf-api-ideallab-mto-2d-v0
       quote: '"tags":["license:mit"'
@@ -967,3 +1032,8 @@ curation:
       what: the names of a metric paper's authors, cited in a docstring
     - source: src-github-api-engibench-compare-0a028c0-v0-3-0
       what: the commits' author and committer names and e-mail addresses
+    - source: src-github-api-engibench-pull-290
+      what: the GitHub accounts of the pull request's author, assignees and reviewers
+    - source: src-github-api-engibench-pull-286
+      what: the GitHub accounts of the pull request's author and assignees, and the cited study's
+        author
