@@ -9,6 +9,11 @@
 # 2610.27375, October 2026). Every quote below is checked by the quote-substring validator against those Sources'
 # committed extracts.
 #
+# Follow-up of 2026-12-21: a sweep of GitHub releases found v0.7.0 (2026-12-18, commit f098bff), the harness's
+# first release since v0.6.0 (8042bb3, which the README Source pins). Read from the CHANGELOG and the autointerp
+# README at f098bff: the judge's model and endpoint became config values, core's explained variance is computed
+# from global moments, and absorption is reproducible from its seed. Every earlier Source was re-read the same day.
+#
 # The entrant is an interpretability method, not a model: a sparse autoencoder (or any encode/decode dictionary)
 # trained on a fixed layer of a fixed host model. No subject term names that, so attack-or-intervention-method is
 # the nearest and the miss is logged (taxonomy/_failures). Neuronpedia's results browser (sae-bench) renders by
@@ -23,18 +28,18 @@ tagline: Eight metrics for sparse autoencoders on language-model activations, fr
   to feature disentanglement.
 description: >
   A benchmark for sparse autoencoders (SAEs) and other dictionary-learning methods used to interpret
-  language-model activations. An entrant is an SAE trained on one layer of a host model, scored by eight
-  metrics in four groups: concept detection (sparse probing and feature absorption), interpretability
-  (automated interpretability, judged by gpt-4o-mini), reconstruction (L0 and loss recovered), and
-  feature disentanglement (unlearning on WMDP-bio, spurious correlation removal, targeted probe
-  perturbation and RAVEL). The metrics are reported separately, and the paper says they cannot be
-  combined into one score. The maintainers trained and released over 200 SAEs of seven architectures
-  (ReLU, TopK, BatchTopK, JumpReLU, Gated, P-anneal and Matryoshka BatchTopK) at three widths and six
-  sparsities, on layer 12 of Gemma-2-2B and layer 8 of Pythia-160M, as the reference suite; the paper
-  also scores Gemma Scope SAEs. A beta came out on 2024-12-10 and version 1.0 with the paper in March
-  2025 (ICML 2025). The open-source harness has since added a ninth evaluation, the SAE Probes version
-  of sparse probing. A 2026 audit finds two of the metrics, TPP and SCR, unreliable at their default
-  settings.
+  language-model activations. An entrant is an SAE trained on one layer of a host model, scored by
+  eight metrics in four groups: concept detection (sparse probing and feature absorption),
+  interpretability (automated interpretability, judged by an LLM, gpt-4o-mini by default),
+  reconstruction (L0 and loss recovered), and feature disentanglement (unlearning on WMDP-bio,
+  spurious correlation removal, targeted probe perturbation and RAVEL). The metrics are reported
+  separately, and the paper says they cannot be combined into one score. The maintainers trained and
+  released over 200 SAEs of seven architectures (ReLU, TopK, BatchTopK, JumpReLU, Gated, P-anneal and
+  Matryoshka BatchTopK) at three widths and six sparsities, on layer 12 of Gemma-2-2B and layer 8 of
+  Pythia-160M, as the reference suite; the paper also scores Gemma Scope SAEs. A beta came out on
+  2024-12-10 and version 1.0 with the paper in March 2025 (ICML 2025). The open-source harness has
+  since added a ninth evaluation, the SAE Probes version of sparse probing. A 2026 audit finds two of
+  the metrics, TPP and SCR, unreliable at their default settings.
 self_description:
   source: src-arxiv-2503-09532-v4
   quote: We introduce SAEBench, a comprehensive evaluation suite that measures SAE performance
@@ -102,7 +107,8 @@ evaluation_method_basis:
   reason: Seven metrics are interpretability-specific formulas with no meaning outside SAE
     evaluation (loss recovered, absorption fraction, the SCR and TPP probe-ablation scores, RAVEL's
     cause and isolation average, sparse-probe accuracy on SAE latents, the unlearning minimum). The
-    automated interpretability metric is a verdict from a prompted LLM judge, gpt-4o-mini.
+    automated interpretability metric is a verdict from a prompted LLM judge, gpt-4o-mini in the
+    paper and by default in the harness.
   source: src-arxiv-2503-09532-v4
   quote: we use gpt4o-mini as an LLM judge to quantify the interpretability of SAE latents at scale
 evaluation_method_considered_and_rejected:
@@ -159,7 +165,7 @@ as_used:
 lifecycle: active
 lifecycle_basis:
   reason: SAE papers still report SAEBench results in 2026, for example Shaped SAEs in October. The
-    repository's last push is 2026-05-01 (GitHub API), which is maintenance evidence, not use.
+    repository released v0.7.0 on 2026-12-18 (GitHub API), which is maintenance evidence, not use.
   source: src-arxiv-2610-27375
   quote: The promise of shaping is demonstrated via evaluations against dense activations and
     state-of-the-art SAEs on benchmarks including SAEBench and SAE Probes.
@@ -204,8 +210,9 @@ ground_truth_source_note: The supervised metrics (sparse probing, absorption, SC
 reproducible_by_third_party: true
 reproducible_by_third_party_basis:
   reason: The harness, its default configurations and the baseline SAEs are public, and a pinned
-    branch reproduces the paper's environment. Autointerp needs a paid OpenAI key and unlearning a
-    WMDP-bio access request (execution.harness_gotcha).
+    branch reproduces the paper's environment. Autointerp needs an API key for its judge (OpenAI's,
+    for the default gpt-4o-mini) and unlearning a WMDP-bio access request
+    (execution.harness_gotcha).
   source: src-github-saebench-readme
   quote: To exactly reproduce SAE Bench results from the paper, each evaluation comes with a default
     `eval_config.py` file containing the recommended configuration values.
@@ -354,20 +361,24 @@ execution:
   reproducibility_blockers: []
   harness_availability: official-harness
   harness: sae_bench (the SAEBench repository, also on PyPI as sae-bench), read at commit 8042bb3
-    (2026-05-01); the stable_paper_version branch pins the paper's dependencies
+    (v0.6.0, 2026-05-01) and its v0.7.0 changes at f098bff (2026-12-18); the stable_paper_version
+    branch pins the paper's dependencies
   harness_note: The README warns that main tracks upstream libraries such as SAE Lens and points to
     the stable_paper_version branch, with a lockfile, to reproduce the paper's results. It also
     advises a constant batch size across the SAEs compared, since some steps (a trained binary mask)
-    vary with it.
+    vary with it. v0.7.0 (2026-12-18) makes the autointerp judge's model and endpoint config values,
+    computes core's explained variance from global moments, and makes absorption reproducible from
+    its random seed, so a main-branch result names its release (review_checks).
   harness_source: src-github-saebench-readme
   harness_quote: pip install sae-bench
   harness_gotcha:
     source: src-github-saebench-readme
     quote: Autointerp requires the creation of `openai_api_key.txt`. Unlearning requires requesting
       access to the WMDP bio dataset (refer to `unlearning/README.md`).
-  harness_gotcha_note: Automated interpretability needs a paid OpenAI key for its gpt-4o-mini judge,
-    and the unlearning metric needs the gated WMDP-bio corpus, released on request. No terms were
-    accepted for this entry.
+  harness_gotcha_note: Automated interpretability needs an API key for its judge, a paid OpenAI key
+    for the default gpt-4o-mini; since v0.7.0 the judge can be any OpenAI-compatible endpoint, a
+    local server included, whose key the same file holds. The unlearning metric needs the gated
+    WMDP-bio corpus, released on request. No terms were accepted for this entry.
   code_licence: null
   code_licence_note: GitHub's API reports no licence for the SAEBench repository, and the repository
     root at 8042bb3 holds no LICENSE file (read 2026-11-08; not a quoted Source).
@@ -377,7 +388,9 @@ execution:
 
 comparability:
   # Beyond the fallback profile: the judge for automated interpretability (gpt-4o-mini in the paper) and the harness
-  # version or branch, since main moves with SAE Lens while stable_paper_version is pinned. What matters most has no
+  # version or branch, since main moves with SAE Lens while stable_paper_version is pinned. Since v0.7.0 the judge is
+  # a config value saved in each result's eval_config, and the autointerp README says score comparability depends on
+  # it; v0.7.0 also changed core's explained variance and absorption's seeding. What matters most has no
   # condition field: the host model and layer, the SAE's width and its L0. The paper and the write-up say the metrics
   # are meant to compare SAEs on the same host model, and the README says most correlate with sparsity. bench tag-gap
   # does not take comparability fields, so this is a review check.
@@ -393,9 +406,9 @@ aggregation_policy_basis:
   quote: Metrics cannot be meaningfully combined into a single score.
 
 liveness:
-  repo_last_commit: 2026-05-01
+  repo_last_commit: 2026-12-18
   reproduction_script_present: true
-  last_checked: 2026-11-17
+  last_checked: 2026-12-21
 
 homepage: https://www.neuronpedia.org/sae-bench/info
 repository: https://github.com/adamkarvonen/SAEBench
@@ -451,9 +464,15 @@ subsets:
       - source: src-arxiv-2503-09532-v4
         quote: we use gpt4o-mini as an LLM judge to quantify the interpretability of SAE latents at
           scale
+      - source: src-github-saebench-autointerp-readme-f098bff
+        quote: Both phases use the selected judge, and its configuration is saved in each result's
+          `eval_config`.
+      - source: src-github-saebench-autointerp-readme-f098bff
+        quote: judge quality and score comparability depend on the chosen model.
     notes: An LLM writes a description of each sampled latent from its activating examples, then
       predicts which held-out sequences activate it; the score is that prediction's accuracy. The
-      judge is gpt-4o-mini.
+      paper's judge is gpt-4o-mini, still the default; since v0.7.0 (2026-12-18) the judge's model
+      and endpoint are config values, saved with each result.
   - id: saebench#sparse-probing
     label: Sparse probing
     scored_separately: true
@@ -472,9 +491,11 @@ subsets:
       - source: src-arxiv-2503-09532-v4
         quote: we present our results using the complement of the absorption score (1 - absorption
           score)
+      - source: src-github-saebench-changelog-f098bff
+        quote: 'fix(absorption, meta_structure): make results reproducible from random_seed (#106)'
     notes: On a first-letter classification task over the host model's vocabulary, the share of a
       feature's representation carried by absorbing latents instead of the main ones, reported as
-      its complement.
+      its complement. v0.7.0 made its results reproducible from the random seed.
   - id: saebench#ravel
     label: RAVEL
     scored_separately: true
@@ -549,7 +570,7 @@ tags:
 curation:
   added_by: agent (P1-S9-T04)
   added_on: 2026-11-08
-  last_verified: 2026-11-08
+  last_verified: 2026-12-21
   verification_status: ai-drafted-unverified
   sources:
     - src-arxiv-2503-09532-v4
@@ -560,13 +581,19 @@ curation:
     - src-arxiv-2505-18441
     - src-arxiv-2605-18229
     - src-arxiv-2610-27375
+    - src-github-saebench-changelog-f098bff
+    - src-github-saebench-autointerp-readme-f098bff
   sources_note: >
     The paper's v4 PDF (a DOI, not archived) read as text, and its abstract page for the dates and the
     ICML comment; the README pinned at commit 8042bb3828c6340da8d12062324e92b2077c571c; Neuronpedia's
     write-up with scripts and styles stripped; Hugging Face's API record of the results dataset; and
     three abstract pages (DOIs) for current use and the audit. The Neuronpedia browser renders by
-    script, its /api path is disallowed by robots.txt, and it is not cited. The CHANGELOG was looked at
-    for the evaluations added after the paper but is not a cited Source.
+    script, its /api path is disallowed by robots.txt, and it is not cited. The follow-up of
+    2026-12-21 added the CHANGELOG and the autointerp README, both pinned at the v0.7.0 release
+    commit f098bff496781f43b5a72e7d6bc79a61b6a4f0f8, and re-read the eight earlier Sources: every
+    window and quote is still found. The README, the v4 PDF and three abstract pages are unchanged;
+    Neuronpedia's write-up and the Shaped SAEs abstract page (still v1) changed outside the windows,
+    and the results dataset's record only in its download count (same sha and lastModified).
   confidence: medium
   review_checks:
     - check: Family fit. safety-alignment's inclusion test names refusal, robustness, honesty, bias
@@ -603,6 +630,15 @@ curation:
       source: src-neuronpedia-sae-bench-info
       quote: We made minor changes to the training code for ReLU SAEs, added Matryoshka SAEs, and
         standardized the training hyperparameters across SAEs.
+    - check: Harness releases. The repository's releases (v0.1.0, 2025-01-09, to v0.7.0, 2026-12-18)
+        are package releases of the harness, not benchmark versions, so versions keeps beta and 1.0
+        and the harness condition (comparability.material_extra) carries the release. v0.7.0 changes
+        what metrics report on main (core's explained variance, absorption's seeding) and makes the
+        autointerp judge configurable; earlier releases were not read for such changes. Whether
+        v0.7.0 should be a version, as Meta-World models its package releases.
+      field: versions
+      source: src-github-saebench-changelog-f098bff
+      quote: 'fix(core): compute explained variance from global moments'
     - check: The abstract page says eight architectures where the v4 PDF says seven; the README and
         write-up list seven. size uses the PDF.
       field: data.size
