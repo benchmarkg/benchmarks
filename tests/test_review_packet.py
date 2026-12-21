@@ -275,6 +275,13 @@ def test_urls_under_a_personal_account_are_not_linked(people):
     assert people.url_ok('https://arxiv.org/abs/0000.00000')
 
 
+def test_a_raw_wiki_url_names_its_owner_not_wiki():
+    """A project wiki read raw is served at raw.githubusercontent.com/wiki/<owner>/<repo>/<page>. Read as an
+    account, "wiki" withheld every packet line with the word in it (found 2026-12-21)."""
+    assert rp.account('https://raw.githubusercontent.com/wiki/openai/widgetbench/Changelog.md') == ('github', 'openai')
+    assert rp.account('https://raw.githubusercontent.com/wiki/yquarr/widgetbench/Home.md') == ('github', 'yquarr')
+
+
 def test_an_organisation_in_a_maintainer_is_no_person_and_withholds_no_host():
     """conic's maintainer names a university's Tissue Image Analytics (TIA) Centre. Read as a person's name, its
     "image" made every image-net.org and imageclef.org URL a personal page (found 2026-11-27)."""
