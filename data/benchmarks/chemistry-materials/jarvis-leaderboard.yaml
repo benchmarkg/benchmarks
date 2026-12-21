@@ -24,6 +24,11 @@
 # universal force fields and force fields trained on the benchmark's own split sit in one table; the paper names the
 # distinction but no rule or view separates them. No training_data_eligibility_tiers are recorded; the difference is
 # carried per claim by training_data_policy, which the surrogate-fit profile makes material.
+#
+# 2026-12-21 follow-up: a sweep of commits since the last check (2026-11-17) found the CharacterizationBench tasks,
+# added to AtomGen on 2026-12-16 and re-split on 2026-12-20. The home page was read again (428 tasks, 3,039
+# contributions) with one of the new task pages; the guide, ScoreHour, NIST and arXiv pages were fetched again and
+# hold every quoted window. The per-category task counts were re-read from the repository tree (GitHub API).
 
 id: jarvis-leaderboard
 name: JARVIS-Leaderboard
@@ -34,7 +39,7 @@ aliases:
 aliases_note: jarvis_leaderboard is the repository's and the Python package's name; the current
   site's title is "AtomGPTLab's JARVIS-Leaderboard". Not the same thing as JARVIS-DFT, the
   maintainers' DFT database, from which most of the leaderboard's tasks are drawn.
-tagline: 'NIST-born leaderboard of 372 materials-design tasks: AI, electronic structure, force fields,
+tagline: 'NIST-born leaderboard of 428 materials-design tasks: AI, electronic structure, force fields,
   QC, experiments.'
 description: >
   An open leaderboard for comparing materials-design methods, begun at NIST as part of the JARVIS infrastructure.
@@ -42,15 +47,17 @@ description: >
   is one method's predictions for one task, submitted by pull request with a metadata file and, where
   possible, a run script. Tasks fall into five categories: artificial intelligence (AI; property prediction
   and classification from crystal structures, molecules, spectra, images and text, machine-learned force
-  fields, and crystal generation), electronic structure (ES; DFT functionals, GW, quantum Monte Carlo
+  fields, and crystal generation, since December 2026 also from simulated spectra, diffraction
+  patterns and microscope images), electronic structure (ES; DFT functionals, GW, quantum Monte Carlo
   and tight-binding codes scored against experimental values for named materials), classical force fields
   (FF), quantum computation (QC; variational eigensolvers on a tight-binding Hamiltonian) and experiments
   (EXP; inter-laboratory round-robin measurements). AI tasks carry fixed train, validation and test splits
   and are scored on the test split only; the others have a test set only. Scores are MAE for single properties,
-  accuracy for classes, a multi-dimensional MAE for spectra, forces and eigenvalues, and ROUGE for generated
-  text; every task is ranked on its own and no cross-task score is published. The paper reported 274 tasks
+  accuracy for classes, a multi-dimensional MAE for spectra, forces and eigenvalues, ROUGE for generated
+  text and the RMSE of matched bond lengths for generated crystals; every task is ranked on its
+  own and no cross-task score is published. The paper reported 274 tasks
   and 1,281 contributions; the live site, which moved from NIST's GitHub organisation to atomgptlab in
-  2025, listed 372 tasks and 2,575 contributions on 2026-11-18. Weaknesses the sources name: MAE values
+  2025, listed 428 tasks and 3,039 contributions on 2026-12-21. Weaknesses the sources name: MAE values
   cannot be compared across tasks, and the reference for most AI tasks is DFT, not experiment.
 self_description:
   source: src-arxiv-2306-11688
@@ -144,9 +151,9 @@ capability_considered_and_rejected:
     reason: The text tasks (arXiv and PubChem category classification; MMLU, GPQA-diamond and AIME
       2024 quiz sets, the last two added on 2026-09-06; the ScoreHour page of GPQA Diamond runs,
       added on 2026-11-16) and the one agent task re-hosting Terminal-Bench core 0.1.1 results are a
-      handful of 372 and are not what the leaderboard claims to measure. The quizzes are general LLM
+      handful of 428 and are not what the leaderboard claims to measure. The quizzes are general LLM
       question sets, not materials tasks.
-    source: src-atomgptlab-jarvis-leaderboard-home-2026-11-18
+    source: src-atomgptlab-jarvis-leaderboard-home-2026-12-21
     quote: Model for AIME 2024 quiz Model for arXiv text class Model for GPQA-diamond quiz Model for
       MMLU quiz
 
@@ -155,9 +162,10 @@ evaluation_method:
   - exact-match
   - reference-metric
 evaluation_method_note: statistical-fit for MAE on single properties and for MULTIMAE, the L1 norm
-  over spectra, forces, stresses and eigenvalues; exact-match for classification accuracy (each
-  item's class is right or wrong and the score is their mean); reference-metric for ROUGE on the
-  TextGen and TextSummary tasks.
+  over spectra, forces, stresses and eigenvalues, and for the AtomGen tasks' bond-length RMSE and
+  lattice-parameter MAE; exact-match for classification accuracy (each item's class is right or
+  wrong and the score is their mean); reference-metric for ROUGE on the TextGen and TextSummary
+  tasks.
 evaluation_method_basis:
   reason: The paper names one metric per sub-category, and the site's example rows use MAE, ACC and
     MULTIMAE.
@@ -219,7 +227,7 @@ lifecycle: active
 lifecycle_basis:
   reason: Results are still being produced and added; ALIGNN 2.0 reports new results on the
     leaderboard in September 2026, and the atomgptlab repository merged new contributions the same
-    month (GitHub API).
+    month and was still merging them on 2026-12-21 (GitHub API).
   source: src-arxiv-2609-19487
   quote: On the JARVIS-Leaderboard, ALIGNN 2.0 leads on 26 of 30 single-property benchmarks against
     the original ALIGNN
@@ -275,8 +283,9 @@ task:
     semicolon-separated array for spectra, forces and eigenvalues), with a metadata.json and, where
     possible, a run.sh.
   scoring: Per task, on the test split only, MAE (single properties), ACC (classes), MULTIMAE
-    (multi-valued outputs) or ROUGE (text generation and summary); each task's table is sorted by
-    its metric.
+    (multi-valued outputs) or ROUGE (text generation and summary); AtomGen structure tasks by the
+    RMSE of bond lengths over generated structures StructureMatcher matches to the reference, and
+    their lattice-parameter tasks by MAE. Each task's table is sorted by its metric.
   tests_hidden_from_system: false
   tests_hidden_from_system_note: The test targets are in the public json.zip files, so an entrant
     can compute its own score before submitting.
@@ -295,15 +304,17 @@ data:
       JARVIS-Tools and are stored in the Figshare repository with specific DOIs and version numbers.
   refresh: rolling-live
   refresh_note: Tasks and contributions are added continuously without a labelled leaderboard
-    version (274 tasks at the paper, 322 on the frozen NIST copy, 365 on 2026-11-04 and 372 on
-    2026-11-18). Each underlying dataset has a Figshare DOI and version, so a task's data can be
-    pinned even though the board cannot. A claim should name the task and the date it was read.
+    version (274 tasks at the paper, 322 on the frozen NIST copy, 365 on 2026-11-04, 372 on
+    2026-11-18 and 428 on 2026-12-21). A task can also be re-split in place, as six
+    CharacterizationBench families' test sets were four days after they were added (subsets). Each
+    underlying dataset has a Figshare DOI and version, so a task's data can be pinned even though
+    the board cannot. A claim should name the task and the date it was read.
   refresh_basis:
     reason: The paper describes the board as growing, and the counts have changed since without a
       version label, from 365 tasks and 2,491 contributions on 2026-11-04 to 372 and 2,575 two weeks
-      later.
-    source: src-atomgptlab-jarvis-leaderboard-home-2026-11-18
-    quote: 'Number of benchmarks: 372 Number of contributions: 2575 Number of datapoints: 10617713'
+      later and 428 and 3,039 on 2026-12-21.
+    source: src-atomgptlab-jarvis-leaderboard-home-2026-12-21
+    quote: 'Number of benchmarks: 428 Number of contributions: 3039 Number of datapoints: 11161249'
   data_provenance:
     - simulation-generated
     - experimental-measurement
@@ -331,16 +342,17 @@ data:
   dataset_licence_note: The repository's NIST notice covers the software; the licences of the
     Figshare datasets and of the re-hosted third-party datasets were not read.
   size:
-    - count: 372
+    - count: 428
       unit: tasks ("benchmarks"), each a reference dataset
-      subset: whole leaderboard, live site (read 2026-11-18; 365 on 2026-11-04)
-      source: src-atomgptlab-jarvis-leaderboard-home-2026-11-18
-      quote: 'Number of benchmarks: 372 Number of contributions: 2575 Number of datapoints: 10617713'
-    - count: 2575
+      subset: whole leaderboard, live site (read 2026-12-21; 372 on 2026-11-18, 365 on 2026-11-04)
+      source: src-atomgptlab-jarvis-leaderboard-home-2026-12-21
+      quote: 'Number of benchmarks: 428 Number of contributions: 3039 Number of datapoints: 11161249'
+    - count: 3039
       unit: contributions (one method's predictions for one task)
-      subset: whole leaderboard, live site (read 2026-11-18; 2,491 on 2026-11-04)
-      source: src-atomgptlab-jarvis-leaderboard-home-2026-11-18
-      quote: 'Number of benchmarks: 372 Number of contributions: 2575 Number of datapoints: 10617713'
+      subset: whole leaderboard, live site (read 2026-12-21; 2,575 on 2026-11-18, 2,491 on
+        2026-11-04)
+      source: src-atomgptlab-jarvis-leaderboard-home-2026-12-21
+      quote: 'Number of benchmarks: 428 Number of contributions: 3039 Number of datapoints: 11161249'
     - count: 322
       unit: tasks
       subset: the NIST copy, not updated since 2025
@@ -360,7 +372,10 @@ data:
   size_note: Per-category task counts from the atomgptlab repository's file tree (GitHub API,
     2026-11-04, not a Source) are AI 195 (single-property prediction 100, MLFF 42, single-property
     classification 23, AtomGen 16, text 6, spectra 3, image 1, agent 1), ES 163, FF 7, QC 1 and EXP
-    10, which sum to 376 reference files against the site's 365.
+    10, which sum to 376 reference files against the site's 365. On 2026-12-21 the tree holds AI 255
+    (single-property prediction 105, AtomGen 72, MLFF 42, single-property classification 23, text 8,
+    spectra 3, image 1, agent 1), ES 163, FF 7, QC 1 and EXP 10, 436 reference files against the
+    site's 428.
 
 # --- Governance ------------------------------------------------------------------------------
 
@@ -470,10 +485,10 @@ aggregation_policy_basis:
 headline_metric: null
 
 liveness:
-  repo_last_commit: 2026-11-16
-  leaderboard_last_updated: 2026-11-16
+  repo_last_commit: 2026-12-21
+  leaderboard_last_updated: 2026-12-21
   reproduction_script_present: true
-  last_checked: 2026-11-17
+  last_checked: 2026-12-21
 
 homepage: https://atomgptlab.github.io/jarvis_leaderboard/
 repository: https://github.com/atomgptlab/jarvis_leaderboard
@@ -483,9 +498,9 @@ subsets:
   - id: jarvis-leaderboard#ai
     label: Artificial intelligence (AI)
     scored_separately: true
-    notes: About 195 tasks across single-property prediction, single-property classification, MLFF,
-      AtomGen, spectra, image, text and agent sub-categories, and 1,437 contributions on today's
-      site.
+    notes: About 255 tasks across single-property prediction, single-property classification, MLFF,
+      AtomGen, spectra, image, text and agent sub-categories by the repository tree on 2026-12-21
+      (195 on 2026-11-04), and 1,963 contributions on 2026-12-21 (1,437 on 2026-11-04).
   - id: jarvis-leaderboard#ai-single-property-prediction
     label: AI single-property prediction
     parent: jarvis-leaderboard#ai
@@ -533,8 +548,26 @@ subsets:
     label: AI crystal generation (AtomGen)
     parent: jarvis-leaderboard#ai
     scored_separately: true
-    notes: Reconstruction of superconductor, carbon and perovskite crystal structures; added after
-      the paper.
+    evidence:
+      - source: src-atomgptlab-jarvis-leaderboard-atomgen-xrd
+        quote: The model is given the chemical formula and the characterization signal, as text or
+          as an image, and generates the lattice parameters, angles, atom types and fractional
+          coordinates.
+      - source: src-atomgptlab-jarvis-leaderboard-home-2026-12-21
+        quote: Structure generation from powder XRD patterns (dft_3d) Structure generation from
+          powder XRD patterns (dft_3d, lattice a)
+    notes: Crystal-structure generation, added after the paper. First the reconstruction of
+      superconductor, carbon and perovskite structures (16 tasks by the 2026-11-04 tree, 42
+      contributions on 2026-11-18); since 2026-12-16 also CharacterizationBench, a structure
+      generated from its formula and a simulated characterization signal (STEM images of C2DB 2D
+      materials; powder XRD patterns, electronic DOS and INS, IR, NQR and UV-vis spectra of
+      JARVIS-DFT materials; Raman spectra of RamanDB's), eight families, each a structure task
+      scored by bond-length RMSE over matched structures and six lattice-parameter tasks scored by
+      MAE. On 2026-12-20 the six JARVIS-DFT families' splits were replaced with
+      CharacterizationBench's EXP1 splits, the Raman family was re-keyed to RamanDB, and the
+      contributions on the earlier splits were removed (commit c9f9b1c, GitHub API), so results on
+      those tasks read before 2026-12-20 are not comparable with later ones. 72 tasks and 504
+      contributions on 2026-12-21.
   - id: jarvis-leaderboard#ai-other
     label: AI spectra, image, text and agent tasks
     parent: jarvis-leaderboard#ai
@@ -544,11 +577,11 @@ subsets:
         quote: Each row is also a regular contribution to the AI / TextClass / gpqa_diamond
           benchmark.
     notes: Spectra (DOS, IR, dielectric), STEM image classification, arXiv and PubChem text
-      classification and generation, MMLU, GPQA-diamond and AIME 2024 quiz sets (TextClass, 87
-      contributions on 2026-11-18, against 29 on 2026-11-04), and one AgentTask page re-hosting
-      Terminal-Bench core 0.1.1 results. The Special ScoreHour page (added 2026-11-16) reports GPQA
-      Diamond accuracy and accuracy per hour for open-weight models served locally; each of its rows
-      is also a gpqa_diamond contribution.
+      classification and generation, MMLU, GPQA-diamond and AIME 2024 quiz sets (TextClass, 88
+      contributions on 2026-12-21, 87 on 2026-11-18 and 29 on 2026-11-04), and one AgentTask page
+      re-hosting Terminal-Bench core 0.1.1 results. The Special ScoreHour page (added 2026-11-16)
+      reports GPQA Diamond accuracy and accuracy per hour for open-weight models served locally;
+      each of its rows is also a gpqa_diamond contribution.
   - id: jarvis-leaderboard#es
     label: Electronic structure (ES)
     scored_separately: true
@@ -584,12 +617,14 @@ subsets:
     notes: Inter-laboratory measurements (CO2 adsorption on ZSM-5, XRD of MgB2, Kevlar
       stress-strain, superconducting Tc of seven materials), scored against other laboratories' or
       reference measurements.
-subsets_note: The five categories and their sub-categories, not the 372 tasks; a claim names its
+subsets_note: The five categories and their sub-categories, not the 428 tasks; a claim names its
   task in subset_used. The per-category contribution counts are from the site's summary table as
   read on 2026-11-04 (src-atomgptlab-jarvis-leaderboard-home); the table read on 2026-11-18
   (src-atomgptlab-jarvis-leaderboard-home-2026-11-18) has AI single-property prediction at 953 and
-  text classification at 87, and the other cells unchanged. The task counts are from the repository
-  tree (data.size_note).
+  text classification at 87, and the other cells unchanged; the table read on 2026-12-21
+  (src-atomgptlab-jarvis-leaderboard-home-2026-12-21) has AtomGen at 504 and text classification at
+  88, and the other cells as on 2026-11-18. The task counts are from the repository tree
+  (data.size_note).
 
 lineage:
   role: root
@@ -632,7 +667,7 @@ tags:
 curation:
   added_by: agent (P1-S6-T02)
   added_on: 2026-11-04
-  last_verified: 2026-11-18
+  last_verified: 2026-12-21
   verification_status: ai-drafted-unverified
   sources:
     - src-arxiv-2306-11688-v2
@@ -646,13 +681,18 @@ curation:
     - src-arxiv-2609-19487
     - src-atomgptlab-jarvis-leaderboard-home-2026-11-18
     - src-atomgptlab-jarvis-leaderboard-scorehour
+    - src-atomgptlab-jarvis-leaderboard-home-2026-12-21
+    - src-atomgptlab-jarvis-leaderboard-atomgen-xrd
   sources_note: >
     The paper's v2 PDF (a DOI, not archived) read as text, and its abstract page; both home pages and
     the contribution guide, static HTML built from the repositories; two READMEs and the licence pinned
     to commits; ALIGNN 2.0's abstract page as evidence of current use. The npj Computational Materials
     article itself was not read; the arXiv v2 is cited for it. The six web Sources are pending archival.
     Leaderboard rows name teams and methods only; no contributor's name is quoted. For the 2026-11
-    sweep follow-up the home page was read again on 2026-11-18, with the new ScoreHour page.
+    sweep follow-up the home page was read again on 2026-11-18, with the new ScoreHour page. On
+    2026-12-21 the home page was read a third time, with the AtomGen XRD task page for the
+    CharacterizationBench tasks; the STEM task's page links contributors' personal repositories and
+    names a contributor, and was not used.
   confidence: medium
   review_checks:
     - check: One benchmark with subsets, or a hub? The entry treats the 365 tasks as subsets of one
@@ -679,6 +719,35 @@ curation:
       source: src-atomgptlab-jarvis-leaderboard-home
       quote: AI 927 101 303 29 - 1 1 3 42 2 7 - ES 731 - - - - - - - - - 10 - FF 282 - - - - - - - -
         - - - QC - - - - - - - - - - - 6 EXP 7 - - - - - - - - - 18 -
+    - check: On 2026-12-21 the summary table counts 3,039 contributions, of which MLFF and FF hold
+        585, AI property prediction and classification 1,054, ES 741 and AtomGen 504, up from 42
+        with the CharacterizationBench tasks; the domain.primary weighing above used the 2026-11-04
+        table.
+      field: domain.primary
+      specialist: true
+      source: src-atomgptlab-jarvis-leaderboard-home-2026-12-21
+      quote: AI 953 101 303 88 - 1 1 3 504 2 7 -
+    - check: The CharacterizationBench tasks (AtomGen, since 2026-12-16) infer a crystal structure
+        from its formula and a simulated spectrum, diffraction pattern or STEM image. That reads as
+        spectroscopy-interpretation, whose definition names molecular structure, or as
+        crystal-structure-prediction, which takes a composition alone; jarvis-leaderboard#ai-atomgen
+        carries no domain_override. A reviewer may add one, or split the eight families into a
+        subset of their own.
+      field: subsets
+      specialist: true
+      source: src-atomgptlab-jarvis-leaderboard-atomgen-xrd
+      quote: The model is given the chemical formula and the characterization signal, as text or as
+        an image, and generates the lattice parameters, angles, atom types and fractional
+        coordinates.
+    - check: The AtomGen structure tasks rank by bond-length RMSE over the structures
+        StructureMatcher matches, and a material with no valid generation counts as unmatched. No
+        source read says whether unmatched materials raise the RMSE or are left out of it, or
+        whether a match rate is shown beside it; if they are left out, a model that matches fewer
+        materials can rank higher. An AtomGen claim may need its match rate recorded.
+      field: task.scoring
+      source: src-atomgptlab-jarvis-leaderboard-atomgen-xrd
+      quote: it counts as unmatched for the structure RMSE and as the train-set mean for the
+        lattice-parameter MAEs.
     - check: maintainer_type is null. The board was NIST's (government-agency); since June 2025 its
         live repository is the atomgptlab organisation's, which no Source identifies
         institutionally, while its pages still call the project part of NIST-JARVIS. A reviewer who
@@ -710,5 +779,7 @@ curation:
       field: data.contamination_risk
     - check: Current use is evidenced only by the maintainers' own ALIGNN 2.0 paper; no independent
         2025-2026 paper reporting results on the leaderboard was read. Contributions from other
-        groups appear in the repository's recent history (GitHub API), not in a quoted Source.
+        groups appear in the repository's recent history (GitHub API), not in a quoted Source;
+        between 2026-12-18 and 2026-12-21 four pull requests from outside the maintainers added
+        contributions to the new STEM structure-generation task.
       field: as_used
