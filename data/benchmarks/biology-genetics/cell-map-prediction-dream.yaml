@@ -22,6 +22,11 @@
 # changed: Synapse's API records of round 596, whose end had moved from 2026-12-02 00:59 to 2026-12-10 20:00 UTC, and
 # of round 618, open from 2026-12-10 20:01 UTC to 2027-01-06 07:59 UTC. The wiki pages are unchanged since
 # 2026-11-18 and name neither change.
+#
+# Re-read on 2026-12-21, after a sweep of commits since the last check found release 0.2.2 of the participant package
+# (2026-12-14). Four wiki pages changed that day: Evaluation Resources now calls the benchmark module of older releases
+# a legacy tool that does not compute the current official score, the package no longer carries it, and the compute
+# environment moved from one L4 to one A100 GPU. The participant team has 129 members.
 
 id: cell-map-prediction-dream
 name: CM4AI/AnVIL Cell Map Prediction DREAM Challenge
@@ -34,24 +39,27 @@ aliases:
 tagline: Generate a protein's immunofluorescence channel in iPSCs from its sequence and three
   reference stains (2026-27).
 description: >
-  A DREAM Challenge from the NIH Bridge2AI Cell Maps for AI (CM4AI) project and NHGRI's AnVIL cloud platform,
-  on Synapse. For each cell, a submitted model receives three reference stains (nucleus, microtubules
-  and endoplasmic reticulum) as 512 x 512 8-bit images and the amino-acid sequence of a target protein,
-  and must generate the protein's immunofluorescence channel, showing where in that cell the protein localises.
-  Entrants submit the model itself (a WDL task, a public container image and a weights file), which the
-  organisers run offline on one L4 GPU against a hidden test set of unpublished CM4AI images of KOLF2.1J
-  induced pluripotent stem cells; no test image leaves them. The home page gives the test set as 50,000
-  cells for 500 disclosed proteins and 50,000 cells for 400 undisclosed ones (the Data page says about
-  500 proteins and 50,000 cells). Training data are open: 1,245,396 single-cell crops from the Human Protein
-  Atlas (v25, 39 cell lines) and 104,352 KOLF2.1J cells for 495 antibodies, both CC BY 4.0. The benchmark
-  module the organisers use scores pixel agreement (MAE, RMSE, maximum error and cosine similarity, each
-  mapped to 0-1 and averaged); the announced final evaluation instead asks four questions, location, arrangement,
-  realism and cell-to-cell variability over several seeded runs, each scaled between simple guesses (0)
-  and another real cell of the same protein (1), with the metrics still undecided. The challenge launched
-  on 2026-10-19; a Phase 1 round taking up to three submissions per entrant ran to 2026-12-10 (the
-  timeline's deadline was 1 December), a second round of three runs to 2027-01-06, the challenge ends
-  on 2027-02-01, and the top three win cash prizes and Google Cloud credits, credited to
-  NIH support. Organiser-affiliated labs may enter as labelled judge's entries.
+  A DREAM Challenge from the NIH Bridge2AI Cell Maps for AI (CM4AI) project and NHGRI's AnVIL cloud
+  platform, on Synapse. For each cell, a submitted model receives three reference stains (nucleus,
+  microtubules and endoplasmic reticulum) as 512 x 512 8-bit images and the amino-acid sequence of a
+  target protein, and must generate the protein's immunofluorescence channel, showing where in that
+  cell the protein localises. Entrants submit the model itself (a WDL task, a public container image
+  and a weights file), which the organisers run offline, one A100 GPU per prediction worker, against
+  a hidden test set of unpublished CM4AI images of KOLF2.1J induced pluripotent stem cells; no test
+  image leaves them. The home page gives the test set as 50,000 cells for 500 disclosed proteins and
+  50,000 cells for 400 undisclosed ones (the Data page says about 500 proteins and 50,000 cells).
+  Training data are open: 1,245,396 single-cell crops from the Human Protein Atlas (v25, 39 cell
+  lines) and 104,352 KOLF2.1J cells for 495 antibodies, both CC BY 4.0. The official evaluation asks
+  four questions, location, arrangement, realism and cell-to-cell variability over several seeded
+  runs, each scaled between simple guesses (0) and another real cell of the same protein (1), with
+  the metrics not yet published. A benchmark module in the participant package's earlier releases
+  scored pixel agreement (MAE, RMSE, maximum error and cosine similarity, each mapped to 0-1 and
+  averaged); since 2026-12-14 the organisers call it a legacy tool that does not compute the current
+  official score. The challenge launched on 2026-10-19; a Phase 1 round taking up to three
+  submissions per entrant ran to 2026-12-10 (the timeline's deadline was 1 December), a second round
+  of three runs to 2027-01-06, the challenge ends on 2027-02-01, and the top three win cash prizes
+  and Google Cloud credits, credited to NIH support. Organiser-affiliated labs may enter as labelled
+  judge's entries.
 self_description:
   source: src-synapse-cm4ai-dream-home
   quote: Participating teams will be asked to generate IF microscopy images of target proteins given
@@ -107,8 +115,9 @@ domain_considered_and_rejected:
       with the measured image of the same cell, inside one modality; the correspondence with the
       sequence is not what is scored, which the multimodal family's exclusion sends to vision.
   - term: vision/image-restoration-enhancement
-    reason: The interim score is pixel error against a reference image, as restoration is scored,
-      but no degraded image is recovered; the protein channel is absent from the input altogether.
+    reason: The legacy benchmark module scored pixel error against a reference image, as restoration
+      is scored, but no degraded image is recovered; the protein channel is absent from the input
+      altogether.
 capability:
   - scientific-prediction
 capability_basis:
@@ -147,20 +156,23 @@ evaluation_method:
   - composite
 evaluation_method_basis:
   reason: >
-    The benchmark module the organisers run scores pixel agreement between the predicted and the real
-    protein channel over the test images: mean absolute error, RMSE and maximum absolute error, each turned
-    into 1/(1 + error/target RMS), and cosine similarity, turned into (1 + cosine)/2 (statistical-fit);
-    the score is their unweighted mean (composite). The tags follow that implemented score. The announced
-    final evaluation, four calibrated questions with SubCell features among the planned measures, is not
-    yet defined (review_checks).
-  source: src-synapse-cm4ai-dream-evaluation-resources
-  quote: The score equally averages four components.
+    The official evaluation combines four calibrated questions, location, arrangement, realism and
+    variability, with fixed weights into one score (composite). Its measures are not yet published,
+    with SubCell features among those planned. statistical-fit rests on the benchmark module of
+    participant releases up to 0.2.1, which scored pixel agreement between the predicted and the
+    real protein channel: mean absolute error, RMSE and maximum absolute error, each turned into
+    1/(1 + error/target RMS), and cosine similarity, turned into (1 + cosine)/2, in an unweighted
+    mean (src-synapse-cm4ai-dream-evaluation-resources). On 2026-12-14 the organisers called that
+    module a legacy tool that does not compute the current official score; the tag stands until the
+    official measures are published (review_checks).
+  source: src-synapse-cm4ai-dream-evaluation
+  quote: The four questions are combined with fixed weights into one score.
 evaluation_method_considered_and_rejected:
   - term: model-derived-metric
     reason: The organisers plan to compare features of SubCell, a vision foundation model trained on
       HPA images, between generated and real images, and the draft local scorer carries SubCell
-      panel metrics, but none is in the implemented score and the evaluation team has not chosen its
-      metrics. Tag it when the final metrics are published.
+      panel metrics, but the evaluation team has not chosen its metrics. Tag it when the final
+      metrics are published.
     source: src-github-cm4ai-evaluate-readme
     quote: None of the metrics is final; the evaluation team is still deciding which metrics the
       challenge will use and how to combine them.
@@ -198,18 +210,17 @@ lifecycle: active
 lifecycle_basis:
   reason: The challenge is running. Its Phase 1 round closed on 2026-12-10, a second round is open
     to 2027-01-06, the final submission deadline is 2027-02-01, and the participant team, which
-    registering joins, had 97 members on 2026-11-28 (116 on 2026-12-11, read, not cited); the
-    Results page is built to list scored submissions, though its table could not be read
-    anonymously.
-  source: src-synapse-api-cm4ai-dream-participant-count
-  quote: '{"count":97}'
+    registering joins, had 129 members on 2026-12-21 (97 on 2026-11-28); the Results page is built
+    to list scored submissions, though its table could not be read anonymously.
+  source: src-synapse-api-cm4ai-dream-participant-count-2026-12-21
+  quote: '{"count":129}'
 activity: accepting-submissions
 activity_note: The submission queue (evaluation 9620108) opened its Phase 1 round (596) on
   2026-10-20 at 16:00 UTC with three submissions per entrant. It closed at 00:59 UTC on 2026-12-02,
   the timeline's 1 December deadline, and the entry read results-pending from then; by 2026-12-11
   the round's end had been moved to 2026-12-10 20:00 UTC, and a second round (618) opened a minute
-  later, running to 2027-01-06 07:59 UTC with three submissions per entrant. The wiki pages,
-  unchanged since 2026-11-18, name neither change, so whether round 618 is Phase 2 or the final
+  later, running to 2027-01-06 07:59 UTC with three submissions per entrant. The wiki pages, four of
+  them updated on 2026-12-14, name neither change, so whether round 618 is Phase 2 or the final
   round is not stated; the challenge ends, and final submissions are due, on 2027-02-01. The Results
   table still refuses an anonymous read, and no interim results are posted (review_checks).
 activity_basis:
@@ -261,11 +272,11 @@ ground_truth_source_basis:
     Protein Atlas style" images acquired in induced pluripotent stem cells
 reproducible_by_third_party: false
 reproducible_by_third_party_basis:
-  reason: The target images are private, and the organisers grade every prediction themselves; the
-    public benchmark module only aggregates per-image rows that the organisers' grader produces.
-  source: src-synapse-cm4ai-dream-evaluation-resources
-  quote: Participants can benchmark a supplied JSONL file, but cannot recreate the official rows
-    from predictions alone without the targets.
+  reason: The target images are private, and the organisers score every prediction themselves; the
+    public tools give diagnostic metrics against an entrant's own ground truth, not the official
+    score.
+  source: src-synapse-cm4ai-dream-evaluation-resources-2026-12-21
+  quote: Official challenge scoring runs on held-out data in the organizer environment.
 
 task:
   exists: true
@@ -278,12 +289,13 @@ task:
       metadata
   output: One 512 x 512 single-channel 8-bit PNG per input record, the predicted protein channel for
     the whole image, of which only the pixels inside the cell mask are scored.
-  scoring: "Implemented (the organisers' benchmark module): over all test images, MAE, RMSE and maximum
-    absolute error, each mapped to 1/(1 + error/target RMS), and cosine similarity, mapped to (1 + cosine)/2,
-    averaged with equal weights into a score from 0 to 1. Announced for the final ranking: four questions
-    (location, arrangement, realism and variability over several seeded runs per cell), each averaged
-    within and then across proteins and scaled so that simple guesses score 0 and another real cell of
-    the same protein scores 1, combined with fixed weights; the metrics are not yet published."
+  scoring: 'Official (the Evaluation page): four questions (location, arrangement, realism and variability
+    over several seeded runs per cell), each averaged within and then across proteins and scaled so that
+    simple guesses score 0 and another real cell of the same protein scores 1, combined with fixed weights;
+    the metrics are not yet published. Legacy (the benchmark module of participant releases up to 0.2.1):
+    over all test images, MAE, RMSE and maximum absolute error, each mapped to 1/(1 + error/target RMS),
+    and cosine similarity, mapped to (1 + cosine)/2, averaged with equal weights into a score from 0 to
+    1; since 2026-12-14 the organisers say it does not compute the current official score.'
   tests_hidden_from_system: true
   source: src-synapse-cm4ai-dream-submission-format
   quote: No cell line or other metadata is supplied.
@@ -354,14 +366,15 @@ data:
       quote: All current models train on the Human Protein Atlas and/or OpenCell, so any held-out
         benchmark must exclude not only our own training data but also those corpora, preventing
         leakage that inflates sequence-based models.
-  ceiling_anchor_type: theoretical-maximum
-  ceiling_anchor_type_note: The implemented score is bounded by 1, a perfect pixel match. The
-    announced final scale puts 1 at another real cell of the same protein, an experimental reference
-    that scores can pass, which would make experimental-replicate the anchor once it is defined
-    (review_checks).
-  ceiling_anchor_type_source: src-synapse-cm4ai-dream-evaluation-resources
-  ceiling_anchor_type_quote: The overall score is the arithmetic mean of those four values, ranges
-    from 0 to 1, and higher is better.
+  ceiling_anchor_type: experimental-replicate
+  ceiling_anchor_type_note: The official scale puts 1 at what another real cell of the same protein
+    achieves, an experimental reference that scores can pass. The legacy pixel score was bounded by
+    1, a perfect pixel match, and theoretical-maximum was recorded here until this re-read; the
+    metrics behind the official scale are not yet published (review_checks).
+  ceiling_anchor_type_source: src-synapse-cm4ai-dream-evaluation
+  ceiling_anchor_type_quote: Each question is scaled so that 0 is what simple guesses achieve (for
+    example, painting the expected compartment) and 1 is what another real cell of the same protein
+    achieves.
   dataset_licence: CC-BY-4.0
   dataset_licence_note: The licence of both released training sets, HPA-train (with credit to the
     Human Protein Atlas) and KOLF-train (with CM4AI attribution). The test set is not released.
@@ -439,8 +452,8 @@ governance:
   submission_process_quote: Participants submit their model (code and weights), not images.
   independence_flags:
     - flag: single-evaluator-private-test-set
-      source: src-synapse-cm4ai-dream-evaluation-resources
-      quote: The current target TIFFs are private.
+      source: src-synapse-cm4ai-dream-evaluation-resources-2026-12-21
+      quote: Official challenge scoring runs on held-out data in the organizer environment.
     - flag: maintainer-competes-on-own-benchmark
       source: src-synapse-cm4ai-dream-motivation
       quote: Submissions from organizing labs are evaluated and shown on the leaderboard as judge's
@@ -460,11 +473,12 @@ governance:
     quote: The NHGRI supported this DREAM Challenge through a one-time budget modification to the
       CM4AI award
   participation:
-    source: src-synapse-api-cm4ai-dream-participant-count
-    quote: '{"count":97}'
-  participation_note: 97 members of the challenge's participant team, which registration joins, on
-    2026-11-28. Synapse also listed nine registered submission teams that day; that list names teams
-    and people and was not recorded. Submission counts are in the Results table, which was not read.
+    source: src-synapse-api-cm4ai-dream-participant-count-2026-12-21
+    quote: '{"count":129}'
+  participation_note: 129 members of the challenge's participant team, which registration joins, on
+    2026-12-21, up from 97 on 2026-11-28 (src-synapse-api-cm4ai-dream-participant-count). Synapse
+    also listed nine registered submission teams on 2026-11-28; that list names teams and people and
+    was not recorded. Submission counts are in the Results table, which was not read.
   independence_policy:
     source: src-synapse-cm4ai-dream-rules
     quote: Organizer-affiliated teams may still submit methods which will be evaluated and labeled
@@ -481,29 +495,35 @@ execution:
   compute_tier: provided-allocation
   compute_tier_basis:
     reason: Official scores come from the organisers running each submission on compute they supply,
-      one GCP g2-standard-8 machine with an NVIDIA L4 GPU, under their timeout; training is the
-      entrant's own.
-    source: src-synapse-cm4ai-dream-submission-format
-    quote: machine with 8 CPUs, 32 GB of memory, a 75 GB SSD, and one NVIDIA L4 GPU
+      one NVIDIA A100 with 40 GB per prediction worker under CPU, memory, disk and time limits they
+      set (one GCP g2-standard-8 machine with an L4 GPU until 2026-12-14); training is the entrant's
+      own.
+    source: src-synapse-cm4ai-dream-submission-format-2026-12-21
+    quote: Plan for one NVIDIA A100 with 40 GB of GPU memory per prediction worker.
   reproducibility_tier: not-independently-reproducible
   reproducibility_tier_basis:
-    reason: The test images and their targets stay with the organisers, who alone grade predictions;
-      others can score only their own splits of the training data.
-    source: src-synapse-cm4ai-dream-evaluation-resources
-    quote: The current target TIFFs are private.
+    reason: The test images and their targets stay with the organisers, who alone score predictions;
+      others can compute diagnostic metrics only against their own ground truth, such as splits of
+      the training data.
+    source: src-synapse-cm4ai-dream-evaluation-resources-2026-12-21
+    quote: It reports diagnostic metrics. Official challenge scoring runs on held-out data in the
+      organizer environment.
   reproducibility_blockers:
     - private-test-set
-  harness_availability: official-harness
+  harness_availability: reference-implementation-only
   harness: 'anvil-dream-participant (PyPI; cm4ai-anvil-dream-challenge/anvil-dream-participant): the participant
-    CLI, the WDL contract checks and the benchmark module that aggregates graded per-image rows into the
-    score; the raw grading stays with the organisers'
-  harness_note: The Synapse pages give the module as dream_participant.benchmarking.evaluation and
-    the README at 90c8baf as anvil_dream_participant.benchmarking.evaluation. cm4ai-evaluate, from
-    the same organisation, is a local scorer for the candidate metrics and says it is not the
-    official grading. The Quickstart pins release 0.1.2.
-  harness_source: src-synapse-cm4ai-dream-cli
-  harness_quote: The standalone participant package includes the exact benchmark implementation used
-    by the organizer.
+    CLI, a submission client with WDL contract checks, packaging and status reporting; scoring stays with
+    the organisers'
+  harness_note: Releases up to 0.2.1 also carried the organisers' benchmark module, which aggregated
+    graded per-image rows into the pixel-agreement score, and official-harness was recorded here on
+    the Command Line Tool page's word that the package held the exact benchmark implementation the
+    organisers use (src-synapse-cm4ai-dream-cli). Release 0.2.2 (2026-12-14) dropped the module, and
+    the Evaluation Resources page now calls it a legacy tool that does not compute the current
+    official score. cm4ai-evaluate, from the same organisation, computes diagnostic metrics against
+    an entrant's own ground truth. The Quickstart now installs the latest release instead of pinning
+    0.1.2 (src-synapse-cm4ai-dream-quickstart-2026-12-21).
+  harness_source: src-synapse-cm4ai-dream-evaluation-resources-2026-12-21
+  harness_quote: The participant CLI is used to submit models and check submission status.
   code_licence: Apache-2.0
   code_licence_note: The licence of anvil-dream-participant. GitHub reports MIT for the
     preprocessing repository and no licence for cm4ai-evaluate (read 2026-11-28, not cited).
@@ -514,23 +534,23 @@ execution:
   maintainer_rerun_policy: unstated
 
 comparability:
-  # Beyond the profile: which scorer produced the number, the interim pixel-agreement score of the Phase 1
-  # board or the announced four-question final score, which are not on one scale.
+  # Beyond the profile: which scorer produced the number, the legacy pixel-agreement score of the participant
+  # package or the official four-question score, which are not on one scale.
   material_extra:
     - harness
 
 aggregation_policy: official-aggregate
 aggregation_policy_basis:
-  reason: The implemented score is one figure, the mean of four components, and the announced final
-    score combines its four questions with fixed weights into one, with the per-question scores
-    shown beside it.
+  reason: The official score combines its four questions with fixed weights into one, with the
+    per-question scores shown beside it; the legacy pixel score was one figure too, the mean of four
+    components.
   source: src-synapse-cm4ai-dream-evaluation
   quote: The four questions are combined with fixed weights into one score.
 
 liveness:
-  repo_last_commit: 2026-11-13
+  repo_last_commit: 2026-12-14
   reproduction_script_present: true
-  last_checked: 2026-12-11
+  last_checked: 2026-12-21
 
 homepage: https://www.synapse.org/Synapse:syn77349038/wiki/643745
 repository: https://github.com/cm4ai-anvil-dream-challenge/anvil-dream-participant
@@ -567,7 +587,7 @@ tags:
 curation:
   added_by: agent (P1-S12 sweep follow-up)
   added_on: 2026-11-28
-  last_verified: 2026-12-11
+  last_verified: 2026-12-21
   verification_status: ai-drafted-unverified
   sources:
     - src-synapse-cm4ai-dream-home
@@ -583,28 +603,39 @@ curation:
     - src-synapse-cm4ai-dream-proticelli-example
     - src-synapse-cm4ai-dream-cli
     - src-synapse-cm4ai-dream-quickstart
+    - src-synapse-cm4ai-dream-evaluation-resources-2026-12-21
+    - src-synapse-cm4ai-dream-submission-format-2026-12-21
+    - src-synapse-cm4ai-dream-cli-2026-12-21
+    - src-synapse-cm4ai-dream-quickstart-2026-12-21
     - src-synapse-api-cm4ai-dream-round-596
     - src-synapse-api-cm4ai-dream-round-596-2026-12-11
     - src-synapse-api-cm4ai-dream-round-618
     - src-synapse-api-cm4ai-dream-participant-count
+    - src-synapse-api-cm4ai-dream-participant-count-2026-12-21
     - src-dreamchallenges-cm4ai-anvil-cell-map-prediction
     - src-github-anvil-dream-participant-readme
     - src-github-anvil-dream-participant-license
     - src-github-cm4ai-evaluate-readme
     - src-biorxiv-2024-05-21-589311
   sources_note: >
-    Thirteen of the project's nineteen wiki pages, read as the markdown Synapse's public REST API returns
-    for them (the portal renders by script); the home, Data, Challenge Rules and Motivation pages are
-    withheld from archiving because they name the organisers or cited authors, and their windows leave
-    the names out. The Talks, Reading List, Participants & Teams, AnVIL Compute, Container Images and
-    Results pages were read and not cited (the first three name people; the Results page's draft table
-    names a submitter). Synapse's API records of round 596 of queue 9620108 and of the participant team's
-    member count. The DREAM Challenges post, withheld because its byline is an account name. The participant
-    repository's README and LICENSE and the cm4ai-evaluate README at pinned commits. Europe PMC's record
-    of the CM4AI preprint (a DOI), read there because bioRxiv answered its robots.txt with 429. No paper
-    reports results yet, and the rules embargo overall results until the organisers' overview paper; the
-    97 registered participants are the evidence of current use. On 2026-12-11 the API records of rounds
-    596 (its end moved to 2026-12-10) and 618 (open to 2027-01-06) were read; both are pending archive.
+    Thirteen of the project's nineteen wiki pages, read as the markdown Synapse's public REST API
+    returns for them (the portal renders by script); the home, Data, Challenge Rules and Motivation
+    pages are withheld from archiving because they name the organisers or cited authors, and their
+    windows leave the names out. The Talks, Reading List, Participants & Teams, AnVIL Compute,
+    Container Images and Results pages were read and not cited (the first three name people; the
+    Results page's draft table names a submitter). Synapse's API records of round 596 of queue
+    9620108 and of the participant team's member count. The DREAM Challenges post, withheld because
+    its byline is an account name. The participant repository's README and LICENSE and the
+    cm4ai-evaluate README at pinned commits. Europe PMC's record of the CM4AI preprint (a DOI), read
+    there because bioRxiv answered its robots.txt with 429. No paper reports results yet, and the
+    rules embargo overall results until the organisers' overview paper; the registered participants
+    (129 on 2026-12-21) are the evidence of current use. On 2026-12-11 the API records of rounds 596
+    (its end moved to 2026-12-10) and 618 (open to 2027-01-06) were read; both are archived since.
+    On 2026-12-21, after release 0.2.2 of the participant package, the Evaluation Resources,
+    Submission Format, Command Line Tool and Quickstart pages, all changed on 2026-12-14, and the
+    member count were read again as new Sources. The other nine wiki pages, the round records of
+    2026-12-11, the DREAM post, the three pinned GitHub files and the Europe PMC record match their
+    stored hashes; round 596's record of 2026-11-28 differs, as recorded on 2026-12-11.
   confidence: medium
   review_checks:
     - check: "Re-checked on 2026-12-02, after round 596 closed at 00:59 UTC: no later round on queue 9620108,
@@ -613,12 +644,13 @@ curation:
         members (read, not cited). Re-checked on 2026-12-11: round 596's end had moved to 2026-12-10 20:00
         UTC and round 618 is open from 2026-12-10 20:01 UTC to 2027-01-06 07:59 UTC, so activity is accepting-submissions
         again; the wiki pages and the participant repository are unchanged, and the team has 116 members
-        (read, not cited). Whether round 618 is Phase 2 or the final round is not stated. Re-check after
-        2027-01-06 (results-pending, or a later round) and when interim results are posted: whether the
-        Results table becomes readable without an account and what it shows, whether the final metrics
-        are published (then add model-derived-metric for SubCell features and move ceiling_anchor_type
-        to experimental-replicate), and whether the undisclosed half is reported separately. Also re-check
-        after 2027-02-01."
+        (read, not cited). Re-checked on 2026-12-21: round 618 is unchanged, the Results table still refuses
+        an anonymous read, the team has 129 members, and the four wiki pages changed on 2026-12-14 do
+        not mention the rounds. Whether round 618 is Phase 2 or the final round is not stated. Re-check
+        after 2027-01-06 (results-pending, or a later round) and when interim results are posted: whether
+        the Results table becomes readable without an account and what it shows, whether the final metrics
+        are published (then add model-derived-metric for SubCell features and revisit statistical-fit),
+        and whether the undisclosed half is reported separately. Also re-check after 2027-02-01."
       field: activity
       source: src-synapse-cm4ai-dream-timeline
       quote: 'December 1st, 2026: Phase 1 deadline'
@@ -628,19 +660,32 @@ curation:
         biology-genetics/subcellular-localization). single-cell-analysis is taken through its
         modality-prediction arm, although the leaf is written for omics measurements;
         protein-function-prediction is the other near call. vision/image-generation as secondary
-        rests on the announced realism and variability questions, since the implemented score is
-        pixel error against a reference.
+        rests on the official realism and variability questions; the legacy score was pixel error
+        against a reference.
       field: domain
       specialist: true
-    - check: Two scoring designs. The Evaluation page describes four calibrated questions combined
-        with fixed weights, while the Evaluation Resources page and the participant package give the
-        benchmark the organisers run as an equal mean of four pixel-agreement components, and
-        cm4ai-evaluate says no metric is final. evaluation_method, ceiling_anchor_type and the
-        task's scoring follow the implemented score; which one produced the Results page's score
-        column was not read.
+    - check: Two scoring designs, one now legacy. The Evaluation page describes four calibrated
+        questions combined with fixed weights. Until 2026-12-14 the Evaluation Resources page and
+        the participant package gave the benchmark the organisers ran as an equal mean of four
+        pixel-agreement components; that day the page called it a legacy tool that does not compute
+        the current official score, and cm4ai-evaluate says no metric is final. The task's scoring
+        and ceiling_anchor_type (experimental-replicate, from theoretical-maximum) now follow the
+        official design. statistical-fit still rests on the legacy components, since the official
+        measures are unpublished; drop it if they turn out not to be goodness-of-fit statistics.
+        Which design produced Phase 1's scores and the Results page's score column was not read.
       field: evaluation_method
-      source: src-synapse-cm4ai-dream-challenge
-      quote: Additional metrics may be introduced as evaluation design is finalized.
+      source: src-synapse-cm4ai-dream-evaluation-resources-2026-12-21
+      quote: The benchmark included in older CLI releases is a legacy tool and does not calculate
+        the current official challenge score.
+    - check: harness_availability moved from official-harness to reference-implementation-only on
+        2026-12-21. The participant package is now a submission client without the benchmark module,
+        and official scoring runs only in the organisers' environment, which the term's exclusion
+        test sends to reference-implementation-only. liveness.reproduction_script_present stays true
+        for the packaged ProtiCelli example adapter; false is the other reading now that no scoring
+        code is published.
+      field: execution.harness_availability
+      source: src-synapse-cm4ai-dream-cli-2026-12-21
+      quote: Official challenge scoring runs on held-out data in the organizer environment.
     - check: The sizes disagree. The home page gives a 100,000-cell test set (50,000 for 500
         disclosed and 50,000 for 400 undisclosed proteins) and calls the public KOLF2.1J training
         set 50,000 cells for 500 proteins; the Data page gives the test set as about 500 proteins
