@@ -319,6 +319,8 @@ def account(url: str) -> tuple[str, str] | None:
         if len(seg) > 1 and seg[0] in ('orgs', 'users'):
             return ('github', seg[1])
         return ('github', seg[0]) if seg and seg[0] not in GH_RESERVED else None
+    if host == 'raw.githubusercontent.com' and len(seg) > 1 and seg[0] == 'wiki':   # wiki/<owner>/<repo>/<page>
+        return ('github', seg[1])
     if host in ('raw.githubusercontent.com', 'codeload.github.com', 'gist.githubusercontent.com'):
         return ('github', seg[0]) if seg else None
     if host == 'media.githubusercontent.com':
