@@ -2,7 +2,7 @@
 
 # Review packet: Earth and climate
 
-`earth-climate` · 19 published entries · Core family · 8 subdomains · data as of 2026-12-18 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`earth-climate` · 19 published entries · Core family · 8 subdomains · data as of 2026-12-21 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
@@ -56,7 +56,7 @@ Not in this packet (9): `buildingsbench`, `chaosbench`, `climatebench`, `digital
 | 2.6 | [WildfireSpreadTS](#26-wildfirespreadts-wildfirespreadts) | `hazard-prediction` | 37 | 10 |
 | 2.7 | [LifeCLEF](#27-lifeclef-lifeclef) | `ecology-biodiversity` | 49 | 11 |
 | 2.8 | [CY-Bench](#28-cy-bench-cy-bench) | `agriculture` | 39 | 9 |
-| 2.9 | [Learning to Run a Power Network (L2RPN)](#29-learning-to-run-a-power-network-l2rpn-l2rpn) | `energy-systems` | 50 | 9 |
+| 2.9 | [Learning to Run a Power Network (L2RPN)](#29-learning-to-run-a-power-network-l2rpn-l2rpn) | `energy-systems` | 50 | 10 |
 | 2.10 | [Smart Buildings Challenge](#210-smart-buildings-challenge-smart-buildings-challenge) | `energy-systems` | 50 | 13 |
 
 ### 2.1 S2S AI Challenge (s2s-ai-challenge)
@@ -1794,7 +1794,7 @@ Considered and rejected:
 
 ### 2.9 Learning to Run a Power Network (L2RPN) (l2rpn)
 
-`data/benchmarks/earth-climate/l2rpn.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-04 · last verified 2026-11-04
+`data/benchmarks/earth-climate/l2rpn.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-04 · last verified 2026-12-21
 
 *RTE's competition series since 2019 in which agents operate a simulated power grid through weekly Grid2Op scenarios.*
 
@@ -1834,7 +1834,8 @@ A series of competitions run since 2019 by RTE, the French transmission system o
 | S11 | `src-arxiv-2503-23101-v2` | preprint · arXiv | [arxiv.org/pdf/2503.23101v2](https://arxiv.org/pdf/2503.23101v2) | none (not-required) |
 | S12 | `src-github-grid2op-readme` | repository · GitHub | [raw.githubusercontent.com/Grid2op/grid2op/07012c4f19cac81662df1df5412...](https://raw.githubusercontent.com/Grid2op/grid2op/07012c4f19cac81662df1df54122568c64d8fe09/README.md) | [capture 2026-11-04](https://web.archive.org/web/20261104105236/https://raw.githubusercontent.com/Grid2op/grid2op/07012c4f19cac81662df1df54122568c64d8fe09/README.md) |
 | S13 | `src-codalab-lisn-l2rpn-2022` | leaderboard-page · CodaLab (LISN, Universite Paris-Saclay) | [codalab.lisn.upsaclay.fr/competitions/5410](https://codalab.lisn.upsaclay.fr/competitions/5410) | [capture 2026-10-13](https://web.archive.org/web/20261013094820/https://codalab.lisn.upsaclay.fr/competitions/5410) |
-| S14 | `src-l2rpn-chalearn-site` | documentation · L2RPN organisers (RTE, ChaLearn) | [l2rpn.chalearn.org/](https://l2rpn.chalearn.org/) | [capture 2026-11-04](https://web.archive.org/web/20261104113833/https://l2rpn.chalearn.org/) |
+| S14 | `src-github-grid2op-changelog-f086acf` | repository · GitHub | [raw.githubusercontent.com/Grid2op/grid2op/f086acf07672329624c0e1e89f6...](https://raw.githubusercontent.com/Grid2op/grid2op/f086acf07672329624c0e1e89f67c3263d7302e8/CHANGELOG.rst) | [capture 2026-12-21](https://web.archive.org/web/20261221031731/https://raw.githubusercontent.com/Grid2op/grid2op/f086acf07672329624c0e1e89f67c3263d7302e8/CHANGELOG.rst) |
+| S15 | `src-l2rpn-chalearn-site` | documentation · L2RPN organisers (RTE, ChaLearn) | [l2rpn.chalearn.org/](https://l2rpn.chalearn.org/) | [capture 2026-11-04](https://web.archive.org/web/20261104113833/https://l2rpn.chalearn.org/) |
 
 **Evidence** (50 quoted fields), by checklist area:
 
@@ -1965,7 +1966,7 @@ Considered and rejected:
 #### l2rpn · Lifecycle and activity
 
 - `lifecycle` = active · [S5][l2rpn-s5]
-  - why: Results are still produced on its environments and score. A 2025 ECML paper reports the L2RPN 2022 score on the 2022 test environment, a 2025 survey compares methods across the editions, and RL2Grid (2025) builds its tasks on the same Grid2Op environments. The Grid2Op repository was last pushed on 2026-11-01 (GitHub API), which is maintenance evidence, not lifecycle.
+  - why: Results are still produced on its environments and score. A 2025 ECML paper reports the L2RPN 2022 score on the 2022 test environment, a 2025 survey compares methods across the editions, and RL2Grid (2025) builds its tasks on the same Grid2Op environments. Grid2Op released 1.13.0 on 2026-12-16 (GitHub API), which is maintenance evidence, not lifecycle.
   > In this work, we utilize the L2RPN WCCI 2022 environment
 - `activity` = between-rounds · [S6][l2rpn-s6]
   - why: The series runs in editions, the latest results read are out, no phase is open, and no standing leaderboard takes entries now that CodaLab is gone.
@@ -1979,7 +1980,7 @@ Considered and rejected:
 - `history` = date 2025-12; event channel-closed; field execution.submission\_channel; from CodaLab Competitions, which hosted every edition and the NeurIPS 2020 tracks kept open as benchmarks after the competition · [S6][l2rpn-s6]
   > CodaLab Competitions and its main servers were finally phased out at end of 2025
 
-**Open review checks** (9):
+**Open review checks** (10):
 
 1. (field `domain`) Domain. earth-climate/energy-systems rests on the subdomain's "grid operation" and the family's smart-buildings-challenge example. games-planning's inclusion test (episodes against a responding environment) also fits literally, and the engineering-design scoping survey listed L2RPN as a boundary case with process-control-optimization. Confirm the home.
 2. (field `versions`) Identity. The entry is the series, with editions as versions, the NeurIPS 2020 tracks as subsets and Delft 2023 as an event. Grid2Op could be argued a separate benchmark (RL2Grid and others build on it), and the editions differ enough (grid, actions, score) to be entries of their own.
@@ -1990,8 +1991,10 @@ Considered and rejected:
 6. (field `data.access`) data.access is private-test-server for the editions' blind rankings, but RTE now provides the 2022 test environment and later papers score on it; whether other editions' test scenarios are public was not established. reproducible\_by\_third\_party false follows the editions, not the post-competition protocol.
 7. (field `data.ceiling_anchor_type`) ceiling\_anchor\_type theoretical-maximum takes the normalised score's top of 100; no entrant has come near it (the 20 cost-optimisation points went unclaimed in 2020), and some scenarios may be infeasible. · [S1][l2rpn-s1]
    > But none won those points
-8. (field `governance.maintainer_type`) maintainer\_type industry-lab for RTE, a state-owned company; ChaLearn (a nonprofit) co-organises and hosts the site, and Grid2Op has moved to its own GitHub organisation, possibly under another holder.
-9. (field `task.scoring`) The 2019 edition scored line margins with a different function and on pypownet; the entry's task and evaluation describe the 2020-on cost-based score. Whether 2019 belongs in the series entry as an edition, rather than as a predecessor, is a judgement.
+8. (field `execution.harness`) Grid2Op's L2RPN scores before 1.13.0. Until 2026-12-16 the 100-point anchor of ScoreL2RPN2020 and the 2021 to 2023 scores built on it read the load for the production, so its losses were always 0, and cached reference statistics could come from another score function or seeds. Self-run scores, such as the ECML paper's mean of 44.43 on the 2022 test environment (as\_used), name no Grid2Op version in what was read, so whether they moved is not known; and whether the editions' own leaderboards used the same code was not read. · [S14][l2rpn-s14]
+   > the 100 points anchor of \`ScoreL2RPN2020\` (and of \`ScoreICAPS2021\`, \`ScoreL2RPN2022\` and \`ScoreL2RPN2023\`, which reuse it) read the load where it should read the production, so the losses it is built on were always 0. Scores near the top of the range change.
+9. (field `governance.maintainer_type`) maintainer\_type industry-lab for RTE, a state-owned company; ChaLearn (a nonprofit) co-organises and hosts the site, and Grid2Op has moved to its own GitHub organisation, possibly under another holder.
+10. (field `task.scoring`) The 2019 edition scored line margins with a different function and on pypownet; the entry's task and evaluation describe the 2020-on cost-based score. Whether 2019 belongs in the series entry as an edition, rather than as a predecessor, is a judgement.
 
 **Reviewer checklist** for `l2rpn`:
 
@@ -2017,7 +2020,8 @@ Considered and rejected:
 [l2rpn-s11]: https://arxiv.org/pdf/2503.23101v2
 [l2rpn-s12]: https://raw.githubusercontent.com/Grid2op/grid2op/07012c4f19cac81662df1df54122568c64d8fe09/README.md
 [l2rpn-s13]: https://codalab.lisn.upsaclay.fr/competitions/5410
-[l2rpn-s14]: https://l2rpn.chalearn.org/
+[l2rpn-s14]: https://raw.githubusercontent.com/Grid2op/grid2op/f086acf07672329624c0e1e89f67c3263d7302e8/CHANGELOG.rst
+[l2rpn-s15]: https://l2rpn.chalearn.org/
 
 ### 2.10 Smart Buildings Challenge (smart-buildings-challenge)
 
