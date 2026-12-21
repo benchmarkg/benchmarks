@@ -16,30 +16,40 @@
 # facets on their own entries (02 S11 rule 5). The Stage-3 record (taxonomy/_corpus/classifications/
 # epoch-capabilities-index.yaml, re-run against 0.9.0) is followed facet by facet; where it abstained, so does
 # this entry, and the review_checks say why.
+#
+# 2026-12-21: a sweep of commits since the last check found the eci-public code fitting a Bayesian model by
+# default and censoring scores near 0 and 1. Epoch's documentation changelog dates the switch from ridge-penalised
+# least squares to a Bayesian fit, with credible intervals and a new inclusion rule, to 2026-11-04, before the
+# 2026-11-17 sweep that last checked this entry. The changelog, the Methodology and Included benchmarks pages, the
+# ECI page, the model-scores CSV of that day's refit, the README at 9c990f0 and Epoch's report on the switch were
+# read; the facets that described the old fit now describe the new one and date the change.
 
 id: epoch-capabilities-index
 name: Epoch Capabilities Index
 aliases:
   - ECI
-tagline: Epoch AI's index fitting one capability scale to model scores on 61 benchmarks;
+tagline: Epoch AI's index fitting one capability scale to model scores on 60 benchmarks;
   pool-relative, refitted as data arrive.
 description: >
   Epoch AI's composite capability index for language models. It authors no tasks: it fits an
   item-response-style logistic model, performance = sigmoid(slope x (capability - difficulty)),
-  jointly to a table of models' scores on 61 existing benchmarks from Epoch's Benchmarking Hub,
-  estimating one capability per model and one difficulty and one slope per benchmark by regularised
-  non-linear least squares. Each benchmark's scores are rescaled so that chance is zero and, where
-  the benchmark's error rate is known, the attainable maximum is one; a model takes its best score
-  across evaluation settings, needs at least four benchmarks, and must be released in 2023 or
-  later. The scale is anchored at Claude 3.5 Sonnet = 130 and GPT-5 = 150 and has no maximum, and
-  values shift as models and benchmarks are added. Scores come by three routes: Epoch's own runs (14
-  benchmarks, among them GPQA Diamond, FrontierMath and SWE-bench Verified), the benchmark creators'
-  results (33, among them ARC-AGI-2, OSWorld and Terminal-Bench 2.0) and model developers' reports
-  (14 older benchmarks such as MMLU and HellaSwag). Epoch publishes 90% bootstrap intervals, the
-  score table under CC BY, MIT-licensed fitting code, and views restricted to software-engineering or
-  mathematics benchmarks; a separate Cyber ECI adds cyber benchmarks outside the general fit. The
-  method is from A Rosetta Stone for AI Benchmarks (2025), a paper funded by Google DeepMind. On
-  2026-10-14 the fit covered 274 models.
+  jointly to a table of models' scores on 60 existing benchmarks from Epoch's Benchmarking Hub,
+  estimating one capability per model and one difficulty and one slope per benchmark with a Bayesian
+  model since 2026-11-04 (by regularised non-linear least squares before). Each benchmark's scores
+  are rescaled so that chance is zero and, where the benchmark's error rate is known, the attainable
+  maximum is one; a model takes its best score across evaluation settings, needs at least four
+  scores between 0.1 and 0.9 after rescaling (four scores of any value before 2026-11-04), and must
+  be released in 2023 or later. The scale is anchored at Claude 3.5 Sonnet = 130 and GPT-5 = 150 and
+  has no maximum, and values shift as models and benchmarks are added. Scores come by three routes:
+  Epoch's own runs (14 benchmarks, among them GPQA Diamond and FrontierMath), the benchmark
+  creators' results (33, among them ARC-AGI-2, OSWorld and Terminal-Bench 2.0) and model developers'
+  reports (13 older benchmarks such as MMLU and HellaSwag). Epoch publishes 90% credible intervals
+  (bootstrap intervals before the switch), the score table under CC BY, MIT-licensed fitting code,
+  and views restricted to software-engineering or mathematics benchmarks, not yet refitted with the
+  Bayesian model; a separate Cyber ECI adds cyber benchmarks outside the general fit. The method is
+  from A Rosetta Stone for AI Benchmarks (2025), a paper funded by Google DeepMind. Epoch reports
+  that the switch moved models at ECI 125 and above by about one point and lowered the 76 below by
+  13.7 points on average. On 2026-12-21 the fit covered 289 models.
 self_description:
   source: src-epoch-eci-site
   quote: The general ECI is a composite metric which uses scores from over 50 distinct benchmarks to
@@ -82,7 +92,7 @@ capability: []
 capability_note: Left empty, as Stage 3 left it (taxonomy/_failures
   2026-09-28-epoch-capabilities-index-001). The index's own claim is one broad underlying
   capability, and ADR-0020 rejects a general-capability-factor term (03 S5 bans general terms); the
-  composite shape is carried by the domain. The competences the 61 inputs score are claimed in their
+  composite shape is carried by the domain. The competences the 60 inputs score are claimed in their
   own sources and recorded on their own entries.
 
 evaluation_method:
@@ -92,21 +102,22 @@ evaluation_method_basis:
     and slope to the whole model-by-benchmark table, then rescaled so that two models sit at 130 and
     150. Adding a model or a benchmark moves other models' values with no change to their own
     scores, the term's scale fitted jointly across entrants. The pool at this reading is the fit of
-    2026-10-14, 274 models on 61 benchmarks.
+    2026-12-21, 289 models on 60 benchmarks.
   source: src-epoch-eci-site
   quote: As new models and new benchmark evaluations are obtained, values may shift slightly even
     for models whose data have not changed.
   caveat: The term's test also asks for the methods behind the underlying scores to be tagged. They
-    are the 61 inputs' own (multiple choice, test execution, judged writing, agent environments and
+    are the 60 inputs' own (multiple choice, test execution, judged writing, agent environments and
     more), which ECI's sources name but do not describe, so none is tagged here (review_checks).
 evaluation_method_considered_and_rejected:
   - term: composite
-    reason: Epoch calls ECI a composite metric, but the headline is a latent parameter fitted by
-      non-linear least squares, not a weighted or averaged combination of sub-scores, and the
-      Stage-3 re-run dropped the term for that reason (review_checks).
-    source: src-epoch-eci-methodology
-    quote: We fit the model via non-linear least-squares estimation, using a ridge regularization
-      penalty to discourage overfitting.
+    reason: Epoch calls ECI a composite metric, but the headline is a latent parameter fitted by a
+      Bayesian model (by non-linear least squares until 2026-11-04), not a weighted or averaged
+      combination of sub-scores, and the Stage-3 re-run dropped the term for that reason
+      (review_checks).
+    source: src-epoch-eci-changelog-2026-12-21
+    quote: Model capabilities, benchmark difficulties and slopes are now fit jointly with a Bayesian
+      model, replacing non-linear least squares with a ridge penalty.
   - term: statistical-fit
     reason: The index is produced by fitting a statistical model, but the term is a goodness-of-fit
       statistic (RMSE, correlation) against ground-truth measurements; an ECI value is a fitted
@@ -137,7 +148,8 @@ as_used:
   - protocol: ECI values copied from Epoch's published table on one date and used as each model's
       capability covariate in an outside study (rank correlations against forecast scores), not
       refitted. Values read on another date can differ, because the scale is refitted as models and
-      benchmarks are added.
+      benchmarks are added and, since 2026-11-04, by a different model
+      (src-epoch-eci-changelog-2026-12-21).
     source: src-arxiv-2605-22672-v2
     quote: 'Table 1: Models evaluated, ordered by ECI score (Epoch AI, accessed 2026-04-30).'
     note: Is Capability a Liability? (Merrill, Lee and Karger, May 2026), 29 models spanning ECI 114
@@ -147,8 +159,8 @@ lifecycle: active
 lifecycle_basis:
   reason: Epoch refitted the index and updated its downloads on the day this entry was read, and
     outside papers use it as their capability measure (as_used).
-  source: src-epoch-eci-site
-  quote: ECI model scores CSV , Updated Oct. 14, 2026
+  source: src-epoch-eci-site-2026-12-21
+  quote: ECI model scores CSV , Updated Dec. 21, 2026
 activity: no-submission-channel
 activity_basis:
   reason: Epoch chooses the models and benchmarks, obtains the scores and refits the index; no route
@@ -182,19 +194,25 @@ task:
   input:
     - a model's scores on at least four constituent benchmarks, taken from Epoch's runs, the
       benchmark creators' results or the developer's own reports
-  output: One ECI value per model, with a 90% bootstrap confidence interval.
-  scoring: Capability, difficulty and slope are fitted jointly to every model's scores by ridge-
-    regularised non-linear least squares, rescaled so that Claude 3.5 Sonnet = 130 and GPT-5 = 150;
-    intervals come from 500 bootstrap refits that resample each model's results.
+  output: One ECI value per model, its posterior mean, with a 90% credible interval (until
+    2026-11-04 a least-squares estimate with a 90% bootstrap confidence interval).
+  scoring: Capability, difficulty and slope are fitted jointly to every model's scores by a Bayesian
+    model with a beta likelihood, sampled with NUTS in PyMC, and each posterior draw is rescaled so
+    that Claude 3.5 Sonnet = 130 and GPT-5 = 150. Until 2026-11-04 the fit was ridge-regularised
+    non-linear least squares, with intervals from 500 bootstrap refits that resampled each model's
+    results.
   item_definition: >
-    One model's scores on those of the 61 constituent benchmarks it has results for (at least four),
-    each its best score across evaluation settings, rescaled so that chance is zero and, where a
-    benchmark's error rate is known, the attainable maximum is one.
+    One model's scores on those of the 60 constituent benchmarks it has results for (at least four
+    of them between 0.1 and 0.9 after rescaling), each its best score across evaluation settings,
+    rescaled so that chance is zero and, where a benchmark's error rate is known, the attainable
+    maximum is one.
   task_distribution_drifts: true
   task_distribution_drifts_note: Benchmarks enter and leave the fit (FrontierSWE was flagged out of
-    ECI in Epoch's 2026-09-17 export and is in the 2026-10-14 fit), so the item set moves.
-  source: src-epoch-eci-included-benchmarks
-  quote: We drop any models with fewer than 4 benchmark scores from our model fit
+    ECI in Epoch's 2026-09-17 export and is in the 2026-10-14 fit; SWE-bench Verified, in the
+    2026-10-14 fit, is not in the 2026-12-21 one), so the item set moves.
+  source: src-epoch-eci-included-benchmarks-2026-12-21
+  quote: We include a model only if at least 4 of its benchmark scores fall between 0.1 and 0.9
+    after normalization
 
 # --- Data ------------------------------------------------------------------------------------
 
@@ -210,10 +228,10 @@ data:
     source: src-epoch-benchmark-data
     quote: benchmark,in_eci,source_file,score_column
   records_access: fully-open
-  records_access_source: src-epoch-eci-scores
+  records_access_source: src-epoch-eci-scores-2026-12-21
   records_access_quote: Model,Display name,eci,eci_ci_low,eci_ci_high,date,Organization
   records_licence: CC-BY-4.0
-  records_snapshot: 2026-10-14
+  records_snapshot: 2026-12-21
   refresh: continuously-reexecuted
   refresh_basis:
     reason: The index is refitted on Epoch's continuously updated data, so a value without its fit
@@ -223,12 +241,13 @@ data:
       continuously updated data, using a rescaled normalization scheme for interpretability.
   data_provenance:
     - inherited-from-constituents
-  data_provenance_note: ECI authors no items; its data is scores on 61 existing benchmarks. Epoch
-    runs 14 itself, takes 33 from the benchmark creators and 14 from model developers' reports, and
+  data_provenance_note: ECI authors no items; its data is scores on 60 existing benchmarks. Epoch
+    runs 14 itself, takes 33 from the benchmark creators and 13 from model developers' reports, and
     each constituent's own sources document its provenance. Membership changes between fits; the
-    2026-09-17 export flags 59 of its 81 benchmarks into ECI, and the 2026-10-14 fit has 61.
-  data_provenance_source: src-epoch-eci-included-benchmarks
-  data_provenance_quote: We fit the model to benchmark scores covering 61 benchmarks
+    2026-09-17 export flags 59 of its 81 benchmarks into ECI, the 2026-10-14 fit had 61 and the
+    2026-12-21 fit has 60.
+  data_provenance_source: src-epoch-eci-included-benchmarks-2026-12-21
+  data_provenance_quote: We fit the model to benchmark scores covering 60 benchmarks
   contamination_risk: medium
   contamination_risk_note: The risk is inherited. Many inputs are public static sets of some age
     (MMLU, GSM8K, HellaSwag, TriviaQA), and ECI assesses leakage into none of them. Epoch names
@@ -252,17 +271,17 @@ data:
   upstream_licences: Each constituent benchmark's items are under its own terms; ECI publishes
     scores only.
   size:
-    - count: 61
-      unit: benchmarks in the general fit (14 run by Epoch, 33 from the benchmark creators, 14 from
+    - count: 60
+      unit: benchmarks in the general fit (14 run by Epoch, 33 from the benchmark creators, 13 from
         model developers' reports)
-      subset: the fit of 2026-10-14
-      source: src-epoch-eci-included-benchmarks
-      quote: We fit the model to benchmark scores covering 61 benchmarks
-    - count: 274
+      subset: the fit of 2026-12-21
+      source: src-epoch-eci-included-benchmarks-2026-12-21
+      quote: We fit the model to benchmark scores covering 60 benchmarks
+    - count: 289
       unit: models with an ECI score
-      subset: the fit of 2026-10-14
-      source: src-epoch-eci-included-benchmarks
-      quote: currently report ECI scores for 274 models
+      subset: the fit of 2026-12-21
+      source: src-epoch-eci-included-benchmarks-2026-12-21
+      quote: currently report ECI scores for 289 models
     - count: 38
       unit: benchmarks (179 models, 1,324 scores)
       subset: the method paper's fit (2025)
@@ -322,8 +341,9 @@ governance:
 
 execution:
   compute_tier: api-credits-only
-  compute_tier_note: Refitting the published table is a small least-squares fit that takes seconds
-    (the method paper), which is not what the tier describes.
+  compute_tier_note: Refitting the published table is an MCMC run (four NUTS chains in PyMC) since
+    2026-11-04, and was a least-squares fit of seconds before (the method paper); neither is what
+    the tier describes.
   compute_tier_basis:
     reason: For an index, one score for a new model means obtaining its results on at least four
       constituents (0.9.0's index clause), which for most of them is inference spend through a
@@ -340,13 +360,14 @@ execution:
   reproducibility_blockers: []
   harness_availability: official-harness
   harness: eci-public (github.com/epoch-research/eci-public), scripts/fit_eci.py, which downloads
-    benchmark_data.zip and refits the index with bootstrap intervals
-  harness_source: src-github-eci-public-readme
+    benchmark_data.zip and fits the Bayesian model by default; the least-squares fit, with bootstrap
+    intervals, remains as a deprecated option
+  harness_source: src-github-eci-public-readme-9c990f0
   harness_quote: This package fits the ECI model,
   code_licence: MIT
   code_licence_note: GitHub's licence metadata for epoch-research/eci-public also reports MIT (read
     2026-10-14; last pushed 2026-09-07).
-  code_licence_source: src-github-eci-public-readme
+  code_licence_source: src-github-eci-public-readme-9c990f0
   code_licence_quote: '## License MIT'
   runnable_via:
     - custom
@@ -369,10 +390,10 @@ aggregation_policy_note: The index is itself Epoch's official aggregate. The sof
   difficulties and slopes held (lineage), and the explorer also offers a Custom benchmark selection.
 
 liveness:
-  repo_last_commit: 2026-11-03
-  leaderboard_last_updated: 2026-11-17
+  repo_last_commit: 2026-12-21
+  leaderboard_last_updated: 2026-12-21
   reproduction_script_present: true
-  last_checked: 2026-11-17
+  last_checked: 2026-12-21
 
 homepage: https://epoch.ai/eci
 repository: https://github.com/epoch-research/eci-public
@@ -411,7 +432,7 @@ tags:
 curation:
   added_by: agent (P1-S11-T05)
   added_on: 2026-10-14
-  last_verified: 2026-11-18
+  last_verified: 2026-12-21
   verification_status: ai-drafted-unverified
   sources:
     - src-epoch-eci-site
@@ -424,6 +445,13 @@ curation:
     - src-github-eci-public-readme
     - src-epoch-benchmark-data
     - src-arxiv-2605-22672-v2
+    - src-epoch-eci-changelog-2026-12-21
+    - src-epoch-eci-methodology-2026-12-21
+    - src-epoch-eci-included-benchmarks-2026-12-21
+    - src-epoch-eci-site-2026-12-21
+    - src-epoch-eci-scores-2026-12-21
+    - src-github-eci-public-readme-9c990f0
+    - src-epoch-eci-bayesian-update-report
   sources_note: >
     The ECI page, its Methodology and Included benchmarks documentation pages and Epoch's transparency
     page, each with scripts and styles stripped; the ECI model-scores CSV as downloaded on 2026-10-14;
@@ -433,6 +461,15 @@ curation:
     GitHub's API (licence, pushed_at) was read as metadata. The documentation's overview, FAQ and
     acknowledgements pages repeat the ECI page and were not cited; the benchmark-results and
     difficulty CSVs were read but not cited.
+    On 2026-12-21, after a sweep of commits since the last check, the documentation's changelog,
+    Methodology and Included benchmarks pages, the ECI page and the model-scores CSV were read live
+    and archived, with the README pinned at 9c990f0; Epoch's report on the Bayesian switch was read
+    and withheld, its byline naming the authors. The earlier Sources were re-read that day: the
+    methodology and included-benchmarks pages and the scores CSV changed as described (between the
+    two readings the fit lost SWE-bench Verified, DeepSWE v1.1 and ScienceQA and gained SpireClimb,
+    among others); the ECI page's quotes still read apart from its download date; the transparency
+    page's quotes still read; both papers are at the versions read (2512.00193 v1, 2605.22672 v2);
+    the README at main is the pinned one. The benchmark_data.zip export was not re-read.
   confidence: medium
   review_checks:
     - check: Identity. ECI is a derived index with no items of its own, fitted to other benchmarks'
@@ -480,6 +517,21 @@ curation:
       field: lineage
       source: src-epoch-eci-site
       quote: the Cyber ECI incorporates cyber benchmarks that are not part of the general ECI
+    - check: The switch to a Bayesian fit (2026-11-04) changed every value, by about a point at ECI
+        125 and above and by 13.7 points on average below. The entry has no versions; whether the
+        switch opens one (least squares to 2026-11-03, Bayesian from 2026-11-04), or the
+        comparability profile's date_evaluated is enough to keep values apart, is the reviewer's
+        call.
+      field: versions
+      source: src-epoch-eci-bayesian-update-report
+      quote: The 76 models below ECI 125 all move down, by 13.7 points on average
+    - check: The Methodology page (read 2026-12-21) says observed scores are clipped to [0.001,
+        0.999] before fitting, while the eci-public README at 9c990f0, merged the same day, censors
+        scores below 5% or above 95% by default. Which treatment produced the 2026-12-21 fit is not
+        stated; the entry describes neither.
+      field: task.scoring
+      source: src-github-eci-public-readme-9c990f0
+      quote: Scores below 5% or above 95% are **censored** by default.
     - check: released is null. Epoch's citation dates the index to October 2025 without a day, and
         the method paper's first version is dated 2025-11-28; an Epoch announcement, not found in
         the sitemap, would give the launch date.
