@@ -8,6 +8,11 @@
 # GEO-Bench is used. Every quote below is checked by the quote-substring validator against those Sources' committed
 # extracts.
 #
+# 2026-12-21: a sweep of commits since the last check found four GEO-Bench-2 loader fixes merged on 2026-12-04
+# (BigEarthNet V2's Sentinel-1 band names, TreeSatAI's aerial band order, CloudSEN12's normalisation, time-series
+# resizing) and the leaderboard taking its first outside result sets on 2026-12-07. The four commits' diffs and three
+# result sets' notes were read; the fixes are recorded as errata of GEO-Bench-2.
+#
 # One entry, two editions: GEO-Bench (2023, ServiceNow Research) and GEO-Bench-2 (2025, the AI Alliance with IBM,
 # ServiceNow and TUM), which the first one's README calls its successor. The stress corpus classified GEO-Bench-2 on
 # its own as `geo-bench-2`; the identity call is the first review check.
@@ -168,20 +173,24 @@ as_used:
 lifecycle: active
 lifecycle_basis:
   reason: Results are still produced on both editions. GEO-Bench-2's paper was revised in February
-    2026 and its repository last pushed on 2026-09-04 (GitHub API); a 2026 audit finds several
+    2026 and its repository last pushed on 2026-12-04 (GitHub API); a 2026 audit finds several
     papers reporting on GEO-Bench's tasks under its probing pipeline. GEO-Bench itself is superseded
     by GEO-Bench-2 (see versions), which is the family's standing, not the entry's.
   source: src-arxiv-2605-12678-v3
   quote: GEO-Bench probing pipeline; the same three reproducing papers disagree on a
 activity: accepting-submissions
-activity_note: The three result sets on the leaderboard are the maintainers' own release experiments
-  (their additional_info.json files, read on GitHub 2026-10-14, say so); the leaderboard repository
-  was last pushed on 2026-01-19 and the Hugging Face Space last modified on 2025-11-20 (APIs).
-  GEO-Bench had no leaderboard; its paper asked authors to publish all seeds as CSV files.
+activity_note: The leaderboard's first three result sets are the maintainers' own release
+  experiments (their additional_info.json files, read on GitHub 2026-10-14, say so). On 2026-12-07
+  it merged its first outside ones, two result sets from Satlyst (MS-ConvNeXt-L on the
+  Classification capability, MS-ConvNeXt-XL on Core), each by pull request; a third pull request
+  from Satlyst, covering all 19 datasets, was open on 2026-12-21 (GitHub API). GEO-Bench had no
+  leaderboard; its paper asked authors to publish all seeds as CSV files.
 activity_basis:
-  reason: GEO-Bench-2 has never run in rounds, and its leaderboard takes results by pull request.
+  reason: GEO-Bench-2 has never run in rounds, and its leaderboard takes results by pull request, as
+    the two outside result sets merged on 2026-12-07 show.
   source: src-github-geo-bench-2-leaderboard-readme
   quote: Create a pull request to main
+  newest_submission: 2026-12-07
 
 # --- Admissibility (04 S5; 00 S6 A5) ---------------------------------------------------------
 
@@ -367,7 +376,9 @@ execution:
   harness_note: The 2026 audit counts the GEO-Bench probing and fine-tuning pipeline as an unpinned
     choice behind cross-paper disagreements (as_used), and GEO-Bench's README points users to
     torchgeo-bench, an independent harness, for GEO-Bench datasets. A claim should name its
-    pipeline.
+    pipeline. GEO-Bench-2's loaders changed on 2026-12-04 (errata under versions), and every result
+    set on the board read the data with earlier ones; both outside sets name loader commit d7ae6aa
+    (2026-08-29), so a claim should also name the loaders' commit.
   harness_source: src-github-geo-bench-2-leaderboard-readme
   harness_quote: It includes functionality to easily perform both hyperparameter tuning and
     re-repeated experiments in the manner prescribed by the GEO-Bench protocol.
@@ -412,9 +423,10 @@ aggregation_policy_basis:
   quote: All users should reuse these factors for consistency.
 
 liveness:
-  repo_last_commit: 2026-08-29
+  repo_last_commit: 2026-12-04
+  leaderboard_last_updated: 2026-12-07
   reproduction_script_present: true
-  last_checked: 2026-11-17
+  last_checked: 2026-12-21
 
 homepage: https://the-ai-alliance.github.io/GEO-Bench-2/
 repository: https://github.com/The-AI-Alliance/GEO-Bench-2
@@ -454,6 +466,29 @@ versions:
       nine capability groups, with at least 5 seeds instead of 10, and a Hugging Face leaderboard.
     breaking: true
     supersedes_version: v1.0
+    errata:
+      - date: 2026-12-04
+        scope: BigEarthNet V2 (Sentinel-1)
+        description: The geobench_v2 loader named the Sentinel-1 channels VV, VH, but the files hold
+          VH, VV, so a run that selected a band by name got the other polarisation. Fixed in the
+          loader; the data did not change.
+        source: src-github-geo-bench-2-commit-fa8d0d8-diff
+      - date: 2026-12-04
+        scope: TreeSatAI (aerial images)
+        description: The loader took the aerial images as red, green, blue, NIR, but the files hold
+          NIR, green, blue, red. Fixed in the loader.
+        source: src-github-geo-bench-2-commit-08d345f-diff
+      - date: 2026-12-04
+        scope: CloudSEN12
+        description: The loader computed the normalised image but returned the raw one. Fixed in the
+          loader.
+        source: src-github-geo-bench-2-commit-df7a53f-diff
+      - date: 2026-12-04
+        scope: time-series samples
+        description: The data modules' resize treated a time series as a batch of images and could
+          broadcast a sample's static target over its time steps; images and target are now resized
+          together.
+        source: src-github-geo-bench-2-commit-e99b129-diff
     frozen: false
     sources:
       - src-arxiv-2511-15658
@@ -569,11 +604,11 @@ subsets:
   - id: geo-bench#v2-benv2
     label: BigEarthNet V2 (multi-label land cover)
     parent: geo-bench#v2-datasets
-    notes: Sentinel-1 and Sentinel-2, 10 m.
+    notes: Sentinel-1 and Sentinel-2, 10 m. Loader erratum (versions).
   - id: geo-bench#v2-treesatai
     label: TreeSatAI (multi-label tree species)
     parent: geo-bench#v2-datasets
-    notes: Sentinel-2 time series, 10 m.
+    notes: Sentinel-2 time series, 10 m. Loader erratum for its aerial images (versions).
   - id: geo-bench#v2-so2sat
     label: So2Sat (local climate zones)
     parent: geo-bench#v2-datasets
@@ -593,7 +628,7 @@ subsets:
   - id: geo-bench#v2-cloudsen12
     label: CloudSEN12 (cloud and shadow)
     parent: geo-bench#v2-datasets
-    notes: Sentinel-1 and Sentinel-2, 10 m.
+    notes: Sentinel-1 and Sentinel-2, 10 m. Loader erratum (versions).
   - id: geo-bench#v2-burn-scars
     label: NASA Burn Scars
     parent: geo-bench#v2-datasets
@@ -769,7 +804,7 @@ tags:
 curation:
   added_by: agent (P1-S7-T01)
   added_on: 2026-10-14
-  last_verified: 2026-11-18
+  last_verified: 2026-12-21
   verification_status: ai-drafted-unverified
   sources:
     - src-arxiv-2306-03831-v2
@@ -781,6 +816,13 @@ curation:
     - src-github-geo-bench-2-leaderboard-readme
     - src-arxiv-2605-12678-v3
     - src-hf-api-aialliance-datasets
+    - src-github-geo-bench-2-commit-fa8d0d8-diff
+    - src-github-geo-bench-2-commit-08d345f-diff
+    - src-github-geo-bench-2-commit-df7a53f-diff
+    - src-github-geo-bench-2-commit-e99b129-diff
+    - src-github-geo-bench-2-leaderboard-satlyst-core-4455b46
+    - src-github-geo-bench-2-leaderboard-satlyst-classification-4455b46
+    - src-github-geo-bench-2-leaderboard-sar-set-4455b46
   sources_note: >
     Both papers' latest PDFs (DOIs, not archived) read as text, and their abstract pages for dates; the
     three READMEs at main; and the audit's v3 PDF as evidence of current use. GitHub's and Hugging Face's
@@ -788,6 +830,9 @@ curation:
     in notes, not as Sources. The Hugging Face leaderboard Space is a Docker app and was not scraped.
     For the 2026-11 sweep follow-up, Hugging Face's API listing of the aialliance datasets was read as
     a Source on 2026-11-18, when the GEO-Bench-2 collection the README links answered 401.
+    Re-read on 2026-12-21 after a sweep of commits since the last check: GitHub's diff views of the four
+    loader fixes of 2026-12-04, and the additional_info.json notes, pinned at 4455b46, of the two outside
+    result sets merged on 2026-12-07 and of the maintainers' SAR result set.
   confidence: medium
   review_checks:
     - check: The entry is GEO-Bench with GEO-Bench-2 as its second edition, as GEO-Bench's README
@@ -822,12 +867,21 @@ curation:
         GEO-Bench was held by ServiceNow (industry-lab), and the AI Alliance's legal form was not
         looked up.
       field: governance.maintainer_type
-    - check: accepting-submissions rests on the stated pull-request route, but the leaderboard's
-        only result sets are the maintainers' own release runs, its repository was last pushed on
-        2026-01-19, and no outside submission was seen.
+    - check: accepting-submissions rests on the stated pull-request route, which took its first
+        outside result sets on 2026-12-07 (Satlyst's two, merged by the maintainers); until then the
+        only rows were the maintainers' release runs.
       field: activity
       source: src-github-geo-bench-2-leaderboard-readme
       quote: Create a pull request to main
+    - check: Every result set on the board read the data with the loaders as they were before
+        2026-12-04 (errata under versions). The maintainers' SAR result set adds the Sentinel-1
+        bands for backbones that take them, so its BigEarthNet V2 numbers may rest on swapped
+        polarisations; Satlyst's Classification set says the TreeSatAI aerial issue only changes
+        which pretrained kernel initialises which band. Whether the existing rows stand or need a
+        flag, and whether the fixes call for a version label, is for a reviewer.
+      field: execution.harness
+      source: src-github-geo-bench-2-leaderboard-sar-set-4455b46
+      quote: they use SAR input bands (vv and vh) for backbones with those bands
     - check: GEO-Bench-2 is marked not frozen and refresh versioned-releases, but several of its
         Hugging Face datasets were modified in December 2025 and January 2026 (API lastModified),
         after the paper, with no version label stated for the change.
