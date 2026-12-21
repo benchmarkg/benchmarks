@@ -51,7 +51,7 @@ Not in this packet (9): `buildingsbench`, `chaosbench`, `climatebench`, `digital
 | 2.1 | [S2S AI Challenge](#21-s2s-ai-challenge-s2s-ai-challenge) | `weather-forecasting` | 47 | 12 |
 | 2.2 | [ClimSim](#22-climsim-climsim) | `climate-projection` | 50 | 11 |
 | 2.3 | [CropHarvest](#23-cropharvest-cropharvest) | `remote-sensing` | 54 | 10 |
-| 2.4 | [GEO-Bench](#24-geo-bench-geo-bench) | `remote-sensing` | 55 | 10 |
+| 2.4 | [GEO-Bench](#24-geo-bench-geo-bench) | `remote-sensing` | 55 | 11 |
 | 2.5 | [MapEval](#25-mapeval-mapeval) | `geospatial-reasoning` | 48 | 11 |
 | 2.6 | [WildfireSpreadTS](#26-wildfirespreadts-wildfirespreadts) | `hazard-prediction` | 37 | 10 |
 | 2.7 | [LifeCLEF](#27-lifeclef-lifeclef) | `ecology-biodiversity` | 49 | 11 |
@@ -724,7 +724,7 @@ Considered and rejected:
 
 ### 2.4 GEO-Bench (geo-bench)
 
-`data/benchmarks/earth-climate/geo-bench.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-11-18
+`data/benchmarks/earth-climate/geo-bench.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-21
 
 *Pretrained Earth-observation models fine-tuned on satellite and aerial tasks: 12 in GEO-Bench, 19 in GEO-Bench-2.*
 
@@ -759,7 +759,14 @@ A benchmark for pretrained models on Earth observation, built from public remote
 | S6 | `src-github-geo-bench-2-leaderboard-readme` | repository · GitHub | [raw.githubusercontent.com/The-AI-Alliance/GEO-Bench-2-Leaderboard/mai...](https://raw.githubusercontent.com/The-AI-Alliance/GEO-Bench-2-Leaderboard/main/README.md) | [capture 2026-10-14](https://web.archive.org/web/20261014063351/https://raw.githubusercontent.com/The-AI-Alliance/GEO-Bench-2-Leaderboard/main/README.md) |
 | S7 | `src-github-geo-bench-2-readme` | repository · GitHub | [raw.githubusercontent.com/The-AI-Alliance/GEO-Bench-2/main/README.md](https://raw.githubusercontent.com/The-AI-Alliance/GEO-Bench-2/main/README.md) | [capture 2026-10-14](https://web.archive.org/web/20261014063414/https://raw.githubusercontent.com/The-AI-Alliance/GEO-Bench-2/main/README.md) |
 | S8 | `src-github-geo-bench-readme` | repository · GitHub | [raw.githubusercontent.com/ServiceNow/geo-bench/main/README.md](https://raw.githubusercontent.com/ServiceNow/geo-bench/main/README.md) | [capture 2026-10-14](https://web.archive.org/web/20261014063438/https://raw.githubusercontent.com/ServiceNow/geo-bench/main/README.md) |
-| S9 | `src-hf-api-aialliance-datasets` | dataset-card · Hugging Face | [huggingface.co/api/datasets?author=aialliance&limit=100](https://huggingface.co/api/datasets?author=aialliance&limit=100) | [capture 2026-11-24](https://web.archive.org/web/20261124164818/https://huggingface.co/api/datasets?author=aialliance&limit=100) |
+| S9 | `src-github-geo-bench-2-leaderboard-sar-set-4455b46` | repository · GitHub | [raw.githubusercontent.com/The-AI-Alliance/GEO-Bench-2-Leaderboard/445...](https://raw.githubusercontent.com/The-AI-Alliance/GEO-Bench-2-Leaderboard/4455b464dcce2b887bb7caec6c2c2d36df0cdae1/results/2ce4a907-7ae3-45d3-a07a-558f8d0d758b/additional_info.json) | [capture 2026-12-21](https://web.archive.org/web/20261221220203/https://raw.githubusercontent.com/The-AI-Alliance/GEO-Bench-2-Leaderboard/4455b464dcce2b887bb7caec6c2c2d36df0cdae1/results/2ce4a907-7ae3-45d3-a07a-558f8d0d758b/additional_info.json) |
+| S10 | `src-hf-api-aialliance-datasets` | dataset-card · Hugging Face | [huggingface.co/api/datasets?author=aialliance&limit=100](https://huggingface.co/api/datasets?author=aialliance&limit=100) | [capture 2026-11-24](https://web.archive.org/web/20261124164818/https://huggingface.co/api/datasets?author=aialliance&limit=100) |
+| S11 | `src-github-geo-bench-2-commit-fa8d0d8-diff` | repository · GitHub | [github.com/The-AI-Alliance/GEO-Bench-2/commit/fa8d0d8ecd2d8e17d86674f...](https://github.com/The-AI-Alliance/GEO-Bench-2/commit/fa8d0d8ecd2d8e17d86674ff4d504e4033a03caf.diff) | [capture 2026-12-21](https://web.archive.org/web/20261221220108/https://github.com/The-AI-Alliance/GEO-Bench-2/commit/fa8d0d8ecd2d8e17d86674ff4d504e4033a03caf.diff) |
+| S12 | `src-github-geo-bench-2-commit-08d345f-diff` | repository · GitHub | [github.com/The-AI-Alliance/GEO-Bench-2/commit/08d345f0ea754301e6b25fe...](https://github.com/The-AI-Alliance/GEO-Bench-2/commit/08d345f0ea754301e6b25fe6b2c1e6498b9e4a92.diff) | [capture 2026-12-21](https://web.archive.org/web/20261221220119/https://github.com/The-AI-Alliance/GEO-Bench-2/commit/08d345f0ea754301e6b25fe6b2c1e6498b9e4a92.diff) |
+| S13 | `src-github-geo-bench-2-commit-df7a53f-diff` | repository · GitHub | [github.com/The-AI-Alliance/GEO-Bench-2/commit/df7a53f31f0f347db43c0a0...](https://github.com/The-AI-Alliance/GEO-Bench-2/commit/df7a53f31f0f347db43c0a0fdceb6c98effa9adf.diff) | [capture 2026-12-21](https://web.archive.org/web/20261221220130/https://github.com/The-AI-Alliance/GEO-Bench-2/commit/df7a53f31f0f347db43c0a0fdceb6c98effa9adf.diff) |
+| S14 | `src-github-geo-bench-2-commit-e99b129-diff` | repository · GitHub | [github.com/The-AI-Alliance/GEO-Bench-2/commit/e99b129564de70ec572ab08...](https://github.com/The-AI-Alliance/GEO-Bench-2/commit/e99b129564de70ec572ab0806c2886278501476b.diff) | [capture 2026-12-21](https://web.archive.org/web/20261221220353/https://github.com/The-AI-Alliance/GEO-Bench-2/commit/e99b129564de70ec572ab0806c2886278501476b.diff) |
+| S15 | `src-github-geo-bench-2-leaderboard-satlyst-core-4455b46` | repository · GitHub | [raw.githubusercontent.com/The-AI-Alliance/GEO-Bench-2-Leaderboard/445...](https://raw.githubusercontent.com/The-AI-Alliance/GEO-Bench-2-Leaderboard/4455b464dcce2b887bb7caec6c2c2d36df0cdae1/results/cc6f0fce-5665-4a71-a29b-ee6a5307095a/additional_info.json) | [capture 2026-12-21](https://web.archive.org/web/20261221220412/https://raw.githubusercontent.com/The-AI-Alliance/GEO-Bench-2-Leaderboard/4455b464dcce2b887bb7caec6c2c2d36df0cdae1/results/cc6f0fce-5665-4a71-a29b-ee6a5307095a/additional_info.json) |
+| S16 | `src-github-geo-bench-2-leaderboard-satlyst-classification-4455b46` | repository · GitHub | [raw.githubusercontent.com/The-AI-Alliance/GEO-Bench-2-Leaderboard/445...](https://raw.githubusercontent.com/The-AI-Alliance/GEO-Bench-2-Leaderboard/4455b464dcce2b887bb7caec6c2c2d36df0cdae1/results/8e9ad785-8eac-4968-b5b2-dbe3e8067d93/additional_info.json) | [capture 2026-12-21](https://web.archive.org/web/20261221220533/https://raw.githubusercontent.com/The-AI-Alliance/GEO-Bench-2-Leaderboard/4455b464dcce2b887bb7caec6c2c2d36df0cdae1/results/8e9ad785-8eac-4968-b5b2-dbe3e8067d93/additional_info.json) |
 
 **Evidence** (55 quoted fields), by checklist area:
 
@@ -898,10 +905,10 @@ Considered and rejected:
 #### geo-bench · Lifecycle and activity
 
 - `lifecycle` = active · [S5][geo-bench-s5]
-  - why: Results are still produced on both editions. GEO-Bench-2's paper was revised in February 2026 and its repository last pushed on 2026-09-04 (GitHub API); a 2026 audit finds several papers reporting on GEO-Bench's tasks under its probing pipeline. GEO-Bench itself is superseded by GEO-Bench-2 (see versions), which is the family's standing, not the entry's.
+  - why: Results are still produced on both editions. GEO-Bench-2's paper was revised in February 2026 and its repository last pushed on 2026-12-04 (GitHub API); a 2026 audit finds several papers reporting on GEO-Bench's tasks under its probing pipeline. GEO-Bench itself is superseded by GEO-Bench-2 (see versions), which is the family's standing, not the entry's.
   > GEO-Bench probing pipeline; the same three reproducing papers disagree on a
 - `activity` = accepting-submissions · [S6][geo-bench-s6]
-  - why: GEO-Bench-2 has never run in rounds, and its leaderboard takes results by pull request.
+  - why: GEO-Bench-2 has never run in rounds, and its leaderboard takes results by pull request, as the two outside result sets merged on 2026-12-07 show.
   > Create a pull request to main
 - `history` = date 2025-11-19; event maintainer-changed; field governance.maintainer; from ServiceNow Research (GEO-Bench); to The AI Alliance, with IBM, ServiceNow and TUM (GEO-Bench-2) · [S8][geo-bench-s8]
   > GEO-Bench-2 is the successor to GEO-Bench, published by the AI Alliance
@@ -910,7 +917,7 @@ Considered and rejected:
 - `history` = date 2025-11-19; event channel-opened; field governance.submission\_process; from none (GEO-Bench asked authors to publish per-seed CSV files with their papers); to maintainer-verified · [S4][geo-bench-s4]
   > an interactive leaderboard on Hugging Face for community engagement
 
-**Open review checks** (10):
+**Open review checks** (11):
 
 1. (field `versions`) The entry is GEO-Bench with GEO-Bench-2 as its second edition, as GEO-Bench's README calls it the successor and one ServiceNow researcher is the corresponding author of both. But the holder changed (ServiceNow to the AI Alliance), only three datasets carried over, and the stress corpus and taxonomy examples treat geo-bench-2 as its own id. It could instead be its own entry with lineage.supersedes. · [S8][geo-bench-s8]
    > GEO-Bench-2 is the successor to GEO-Bench, published by the AI Alliance
@@ -919,13 +926,15 @@ Considered and rejected:
 3. (field `subsets`) Every per-task ground sample distance and sensor in subsets was read from the text layer of the two papers' tables, matched by row order to the name column. Check each against Table 1 (GEO-Bench) and Table 2 (GEO-Bench-2) in the PDFs. GEO-Bench gives the RGB bands' resolution only, and GEO-Bench-2 one value per dataset.
 4. (field `data.dataset_licence`) Dataset licences are mixed and the sources disagree. Read in row order, GEO-Bench-2's Table 2 gives DynamicEarthNet CC-BY-4.0, PASTIS CC-BY-4.0, KuroSiwo MIT and SpaceNet2 CC-BY-SA-4.0, while the Hugging Face tags (API, 2026-10-14) give cc-by-sa-4.0, etalab-2.0, cc and cc-by-4.0. GEO-Bench's bundle is tagged cc-by-sa-4.0 as a whole against Table 1's per-task licences.
 5. (field `governance.maintainer_type`) maintainer\_type community-collective follows the stress corpus for the current edition; GEO-Bench was held by ServiceNow (industry-lab), and the AI Alliance's legal form was not looked up.
-6. (field `activity`) accepting-submissions rests on the stated pull-request route, but the leaderboard's only result sets are the maintainers' own release runs, its repository was last pushed on 2026-01-19, and no outside submission was seen. · [S6][geo-bench-s6]
+6. (field `activity`) accepting-submissions rests on the stated pull-request route, which took its first outside result sets on 2026-12-07 (Satlyst's two, merged by the maintainers); until then the only rows were the maintainers' release runs. · [S6][geo-bench-s6]
    > Create a pull request to main
-7. (field `data.refresh`) GEO-Bench-2 is marked not frozen and refresh versioned-releases, but several of its Hugging Face datasets were modified in December 2025 and January 2026 (API lastModified), after the paper, with no version label stated for the change.
-8. (field `governance.independence_flags`) The independence flag rests on IBM authors of TerraMind and Prithvi-EO-2.0 being GEO-Bench-2 authors (and, for GEO-Bench, ServiceNow's SeCo among the baselines); the rows are the paper's baselines, not models built for the board. · [S4][geo-bench-s4]
+7. (field `execution.harness`) Every result set on the board read the data with the loaders as they were before 2026-12-04 (errata under versions). The maintainers' SAR result set adds the Sentinel-1 bands for backbones that take them, so its BigEarthNet V2 numbers may rest on swapped polarisations; Satlyst's Classification set says the TreeSatAI aerial issue only changes which pretrained kernel initialises which band. Whether the existing rows stand or need a flag, and whether the fixes call for a version label, is for a reviewer. · [S9][geo-bench-s9]
+   > they use SAR input bands (vv and vh) for backbones with those bands
+8. (field `data.refresh`) GEO-Bench-2 is marked not frozen and refresh versioned-releases, but several of its Hugging Face datasets were modified in December 2025 and January 2026 (API lastModified), after the paper, with no version label stated for the change.
+9. (field `governance.independence_flags`) The independence flag rests on IBM authors of TerraMind and Prithvi-EO-2.0 being GEO-Bench-2 authors (and, for GEO-Bench, ServiceNow's SeCo among the baselines); the rows are the paper's baselines, not models built for the board. · [S4][geo-bench-s4]
    > Some examples include TerraMind-V1-Large for its multi-spectral and Multi-Temporal capabilities
-9. (field `capability`) sample-efficiency was rejected although GEO-Bench ships official training subsets (1% to 100%) and the paper reports results along them.
-10. (field `dataset_url`) dataset\_url is the aialliance organisation page because the GEO-Bench-2 collection answers 401; the organisation also holds GEOBench-VLM, a different benchmark. Re-check whether the maintainers restore or rename the collection, and point dataset\_url back to it if they do. · [S9][geo-bench-s9]
+10. (field `capability`) sample-efficiency was rejected although GEO-Bench ships official training subsets (1% to 100%) and the paper reports results along them.
+11. (field `dataset_url`) dataset\_url is the aialliance organisation page because the GEO-Bench-2 collection answers 401; the organisation also holds GEOBench-VLM, a different benchmark. Re-check whether the maintainers restore or rename the collection, and point dataset\_url back to it if they do. · [S10][geo-bench-s10]
    > "id":"aialliance/benv2","author":"aialliance","disabled":false,"gated":false,"lastModified":"2025-11-17T18:19:23.000Z"
 
 **Reviewer checklist** for `geo-bench`:
@@ -947,7 +956,14 @@ Considered and rejected:
 [geo-bench-s6]: https://raw.githubusercontent.com/The-AI-Alliance/GEO-Bench-2-Leaderboard/main/README.md
 [geo-bench-s7]: https://raw.githubusercontent.com/The-AI-Alliance/GEO-Bench-2/main/README.md
 [geo-bench-s8]: https://raw.githubusercontent.com/ServiceNow/geo-bench/main/README.md
-[geo-bench-s9]: https://huggingface.co/api/datasets?author=aialliance&limit=100
+[geo-bench-s9]: https://raw.githubusercontent.com/The-AI-Alliance/GEO-Bench-2-Leaderboard/4455b464dcce2b887bb7caec6c2c2d36df0cdae1/results/2ce4a907-7ae3-45d3-a07a-558f8d0d758b/additional_info.json
+[geo-bench-s10]: https://huggingface.co/api/datasets?author=aialliance&limit=100
+[geo-bench-s11]: https://github.com/The-AI-Alliance/GEO-Bench-2/commit/fa8d0d8ecd2d8e17d86674ff4d504e4033a03caf.diff
+[geo-bench-s12]: https://github.com/The-AI-Alliance/GEO-Bench-2/commit/08d345f0ea754301e6b25fe6b2c1e6498b9e4a92.diff
+[geo-bench-s13]: https://github.com/The-AI-Alliance/GEO-Bench-2/commit/df7a53f31f0f347db43c0a0fdceb6c98effa9adf.diff
+[geo-bench-s14]: https://github.com/The-AI-Alliance/GEO-Bench-2/commit/e99b129564de70ec572ab0806c2886278501476b.diff
+[geo-bench-s15]: https://raw.githubusercontent.com/The-AI-Alliance/GEO-Bench-2-Leaderboard/4455b464dcce2b887bb7caec6c2c2d36df0cdae1/results/cc6f0fce-5665-4a71-a29b-ee6a5307095a/additional_info.json
+[geo-bench-s16]: https://raw.githubusercontent.com/The-AI-Alliance/GEO-Bench-2-Leaderboard/4455b464dcce2b887bb7caec6c2c2d36df0cdae1/results/8e9ad785-8eac-4968-b5b2-dbe3e8067d93/additional_info.json
 
 ### 2.5 MapEval (mapeval)
 
