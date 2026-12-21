@@ -2,7 +2,7 @@
 
 # Review packet: Code
 
-`code` · 18 published entries · 9 subdomains · data as of 2026-12-08 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`code` · 18 published entries · 9 subdomains · data as of 2026-12-21 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
@@ -55,7 +55,7 @@ Not in this packet (8): `bigcodebench`, `defects4j`, `humaneval`, `livecodebench
 | 2.4 | [CRUXEval](#24-cruxeval-cruxeval) | `code-understanding` | 33 | 7 |
 | 2.5 | [DafnyBench](#25-dafnybench-dafnybench) | `program-verification` | 40 | 11 |
 | 2.6 | [τ^τ-bench](#26-ττ-bench-hyper-tau-bench) | `ml-engineering` | 37 | 12 |
-| 2.7 | [MLE-bench](#27-mle-bench-mle-bench) | `ml-engineering` | 43 | 10 |
+| 2.7 | [MLE-bench](#27-mle-bench-mle-bench) | `ml-engineering` | 43 | 11 |
 | 2.8 | [DABstep](#28-dabstep-dabstep) | `data-science-workflows` | 50 | 11 |
 | 2.9 | [AlgoTune](#29-algotune-algotune) | `code-performance-optimization` | 38 | 10 |
 | 2.10 | [GSO](#210-gso-gso) | `code-performance-optimization` | 44 | 11 |
@@ -1303,7 +1303,7 @@ Considered and rejected:
 
 ### 2.7 MLE-bench (mle-bench)
 
-`data/benchmarks/code/mle-bench.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-02
+`data/benchmarks/code/mle-bench.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-21
 
 *75 Kaggle competitions run offline by an AI agent, scored by the Kaggle medal its submission would have won.*
 
@@ -1338,6 +1338,7 @@ OpenAI's benchmark of machine-learning engineering by AI agents: 75 finished Kag
 | S6 | `src-github-inspect-evals-mle-bench-readme` | repository · GitHub | [raw.githubusercontent.com/UKGovernmentBEIS/inspect\_evals/main/src/ins...](https://raw.githubusercontent.com/UKGovernmentBEIS/inspect_evals/main/src/inspect_evals/mle_bench/README.md) | [capture 2026-10-14](https://web.archive.org/web/20261014114248/https://raw.githubusercontent.com/UKGovernmentBEIS/inspect_evals/main/src/inspect_evals/mle_bench/README.md) |
 | S7 | `src-arxiv-2512-17838-v1` | preprint · arXiv | [arxiv.org/pdf/2512.17838v1](https://arxiv.org/pdf/2512.17838v1) | none (not-required) |
 | S8 | `src-github-frontier-evals-readme` | repository · GitHub | [raw.githubusercontent.com/openai/frontier-evals/main/README.md](https://raw.githubusercontent.com/openai/frontier-evals/main/README.md) | [capture 2026-10-14](https://web.archive.org/web/20261014113419/https://raw.githubusercontent.com/openai/frontier-evals/main/README.md) |
+| S9 | `src-github-mle-bench-agents-readme-3f3a50b` | repository · GitHub | [raw.githubusercontent.com/openai/mle-bench/3f3a50b15ed3a7362562dd3153...](https://raw.githubusercontent.com/openai/mle-bench/3f3a50b15ed3a7362562dd3153bae373dde8f4d5/agents/README.md) | none (withheld) |
 
 **Evidence** (43 quoted fields), by checklist area:
 
@@ -1461,7 +1462,7 @@ Considered and rejected:
 - `history` = date 2026-04-24; event channel-closed; field execution.submission\_channel; from the README leaderboard (grading reports with the mean and SEM per split) · [S3][mle-bench-s3]
   > (04-24-2026): We are currently not taking any new submissions to the leaderboard
 
-**Open review checks** (10):
+**Open review checks** (11):
 
 1. (field `lifecycle`) lifecycle under-revision rests on an undated announcement of a v2. On 2026-10-14 the frontier-evals README lists no MLE-bench and the repository was last pushed on 2026-04-24, while v1 results are still produced (README rows to 2026-03-06, MARS in May 2026). If the v2 work has stopped, active is the alternative. · [S8][mle-bench-s8]
    > ├── evmbench/ # EVMBench eval ├── paperbench/ # PaperBench eval └── swelancer/ # SWE-Lancer eval
@@ -1471,13 +1472,15 @@ Considered and rejected:
 4. (field `execution.reproducibility_blockers`) reproducibility\_blockers is empty although the cost of a canonical run is the compute-scale case, because 02 S11 blocks any blocker but licence-restriction beside fully-automatable; the conflict is logged as taxonomy/\_failures/2026-09-28-mle-bench-006 and is still open.
 5. (field `reproducible_by_third_party`) Two Lite competitions can no longer be joined on Kaggle, according to inspect\_evals, so a newcomer cannot rebuild all 75 (or all 22 Lite) competitions. Whether reproducible\_by\_third\_party should be false, or licence-restriction recorded, or the access note is enough. · [S6][mle-bench-s6]
    > their rules can no longer be accepted on Kaggle
-6. (field `governance.submission_process`) submission\_process self-reported rather than maintainer-verified. The maintainers set two submissions apart as not directly comparable, so some review happened, but no source states a check before listing. · [S3][mle-bench-s3]
+6. (field `execution.harness`) Leaderboard rows come from submitters' own runs, and none states that its agent could not read /private, where the runner mounts the held-out answers (agents README, 2026-12-09). Whether that bears on the board's rows or calls for a flag is for a reviewer. · [S9][mle-bench-s9]
+   > An agent that can read the answers can submit them as predictions and earn a perfect score without solving the task.
+7. (field `governance.submission_process`) submission\_process self-reported rather than maintainer-verified. The maintainers set two submissions apart as not directly comparable, so some review happened, but no source states a check before listing. · [S3][mle-bench-s3]
    > Additional submissions that are not directly comparable to the main leaderboard
-7. (field `execution.compute_tier`) compute\_tier single-gpu follows the taxonomy's own MLE-bench example, but the README calls its A10 machine a recommendation rather than a requirement. · [S3][mle-bench-s3]
+8. (field `execution.compute_tier`) compute\_tier single-gpu follows the taxonomy's own MLE-bench example, but the README calls its A10 machine a recommendation rather than a requirement. · [S3][mle-bench-s3]
    > not a strict requirement of the benchmark but please report if you stray from these defaults
-8. (field `comparability`) comparability resolves to the fallback profile, because (human-distribution-percentile, agent-scaffold) is in no profile; nine fields are added by hand, and wall\_clock\_hours and hardware, which EvalConditions files under the run's cost and provenance, stand for the time limit and the machine. A profile for the pair, or the agentic profile set explicitly, may be better.
-9. (field `data.ceiling_anchor_type`) ceiling\_anchor\_type expert-best follows the paper's framing, but the nine Kagglers' medals were won across many competitions, not on these 75; theoretical-maximum (every attempt medals) is the alternative.
-10. (field `capability`) long-horizon-execution is rejected because failures within an attempt can be repaired; the paper's finding that agents struggle to recover from missteps could be read the other way. · [S2][mle-bench-s2]
+9. (field `comparability`) comparability resolves to the fallback profile, because (human-distribution-percentile, agent-scaffold) is in no profile; nine fields are added by hand, and wall\_clock\_hours and hardware, which EvalConditions files under the run's cost and provenance, stand for the time limit and the machine. A profile for the pair, or the agentic profile set explicitly, may be better.
+10. (field `data.ceiling_anchor_type`) ceiling\_anchor\_type expert-best follows the paper's framing, but the nine Kagglers' medals were won across many competitions, not on these 75; theoretical-maximum (every attempt medals) is the alternative.
+11. (field `capability`) long-horizon-execution is rejected because failures within an attempt can be repaired; the paper's finding that agents struggle to recover from missteps could be read the other way. · [S2][mle-bench-s2]
    > struggle to debug issues and recover from missteps
 
 **Reviewer checklist** for `mle-bench`:
@@ -1499,6 +1502,7 @@ Considered and rejected:
 [mle-bench-s6]: https://raw.githubusercontent.com/UKGovernmentBEIS/inspect_evals/main/src/inspect_evals/mle_bench/README.md
 [mle-bench-s7]: https://arxiv.org/pdf/2512.17838v1
 [mle-bench-s8]: https://raw.githubusercontent.com/openai/frontier-evals/main/README.md
+[mle-bench-s9]: https://raw.githubusercontent.com/openai/mle-bench/3f3a50b15ed3a7362562dd3153bae373dde8f4d5/agents/README.md
 
 ### 2.8 DABstep (dabstep)
 
