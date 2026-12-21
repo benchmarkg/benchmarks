@@ -2,7 +2,7 @@
 
 # Review packet: Engineering and design
 
-`engineering-design` · 13 published entries · 6 subdomains · data as of 2026-12-10 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`engineering-design` · 13 published entries · 6 subdomains · data as of 2026-12-21 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
@@ -1700,11 +1700,11 @@ Considered and rejected:
 
 ### 2.8 ISPD Contest (ispd-contest)
 
-`data/benchmarks/engineering-design/ispd-contest.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-18 · last verified 2026-12-10
+`data/benchmarks/engineering-design/ispd-contest.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-18 · last verified 2026-12-21
 
 *The physical-design symposium's yearly contest: a new chip-layout problem each year, scored on hidden testcases.*
 
-The annual contest of the International Symposium on Physical Design (ISPD), held since 2005. Each year an organising team sets one physical-design problem for integrated circuits, releases public testcases and an evaluator, and ranks the submitted tools on testcases held back until the end. The problems have been placement (2005, 2006, 2011, 2014, 2015), global routing (2007, 2008, 2024, 2025), clock-network synthesis (2009, 2010), discrete gate sizing (2012, 2013), FPGA placement (2016, 2017), initial detailed routing (2018, 2019), wafer-scale accelerator placement and physics modelling (2020, 2021), security closure of layouts (2022, 2023) and buffering and sizing (2026, 2027). Entrants submit a tool, not a result: the organisers run it in a fixed environment on the testcases. In ISPD 2026 and 2027 the tool takes a legal placement and netlist in the open ASAP7 library, inserts, removes or resizes buffers, inverters and gates, and must return a legal, logically equivalent design; the OpenROAD-based evaluator routes it and scores post-routing setup timing (TNS, and from 2027 WNS) and power against the unoptimised input, less penalties for hold and electrical-rule violations, runtime, cell displacement and routing overflow. ISPD 2026 had 8 public and 4 hidden testcases and 13 final submissions; ISPD 2027 moves to post-clock-tree designs under multi-corner, multi-mode timing and ranks only on its 8 hidden testcases, with results on 31 March 2027. Past editions' testcases remain standard suites for papers on learned and classical placers and routers.
+The annual contest of the International Symposium on Physical Design (ISPD), held since 2005. Each year an organising team sets one physical-design problem for integrated circuits, releases public testcases and an evaluator, and ranks the submitted tools on testcases held back until the end. The problems have been placement (2005, 2006, 2011, 2014, 2015), global routing (2007, 2008, 2024, 2025), clock-network synthesis (2009, 2010), discrete gate sizing (2012, 2013), FPGA placement (2016, 2017), initial detailed routing (2018, 2019), wafer-scale accelerator placement and physics modelling (2020, 2021), security closure of layouts (2022, 2023) and buffering and sizing (2026, 2027). Entrants submit a tool, not a result: the organisers run it in a fixed environment on the testcases. In ISPD 2026 and 2027 the tool takes a legal placement and netlist in the open ASAP7 library, inserts, removes or resizes buffers, inverters and gates, and must return a legal, logically equivalent design; the OpenROAD-based evaluator routes it and scores post-routing setup timing (TNS, and from 2027 WNS) and power against the unoptimised input, less penalties for hold and electrical-rule violations, runtime, cell displacement and routing overflow. ISPD 2026 had 8 public and 4 hidden testcases and 13 final submissions; ISPD 2027 moves to post-clock-tree designs under multi-corner, multi-mode timing and ranks only on its 8 hidden testcases, with results on 2 April 2027. Past editions' testcases remain standard suites for papers on learned and classical placers and routers.
 
 | Classification | |
 | --- | --- |
@@ -1735,15 +1735,16 @@ The annual contest of the International Symposium on Physical Design (ISPD), hel
 | S6 | `src-arxiv-2610-06316` | preprint · arXiv | [arxiv.org/abs/2610.06316](https://arxiv.org/abs/2610.06316) | none (not-required) |
 | S7 | `src-arxiv-2607-19768` | preprint · arXiv | [arxiv.org/abs/2607.19768](https://arxiv.org/abs/2607.19768) | none (not-required) |
 | S8 | `src-github-ispd27-contest-readme` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/ISPD27-Contest/39a13eb68d7fc3f6c68f0e93e3a82e0f02fc8e10/README.md (not linked: a personal account) | none (withheld) |
-| S9 | `src-arxiv-2511-17665` | preprint · arXiv | [arxiv.org/abs/2511.17665](https://arxiv.org/abs/2511.17665) | none (not-required) |
-| S10 | `src-ispd-contest-2026` | leaderboard-page · International Symposium on Physical Design | [www.ispd.cc/contests/26/index.html](https://www.ispd.cc/contests/26/index.html) | none (withheld) |
-| S11 | `src-github-ispd27-contest-benchmarks-readme` | documentation · GitHub | raw.githubusercontent.com/\[personal account\]/ISPD27-Contest/39a13eb68d7fc3f6c68f0e93e3a82e0f02fc8e10/benchmarks/README.md (not linked: a personal account) | capture 2026-11-24 (not linked: the page is under a personal account) |
-| S12 | `src-github-ispd26-contest-description` | documentation · GitHub | raw.githubusercontent.com/\[personal account\]/ISPD26-Contest/f7b29d242fc7d441f3b4eadc556f40099ccca067/ISPD26\_contest\_description.pdf (not linked: a personal account) | none (withheld) |
-| S13 | `src-github-ispd26-contest-readme` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/ISPD26-Contest/f7b29d242fc7d441f3b4eadc556f40099ccca067/README.md (not linked: a personal account) | none (withheld) |
-| S14 | `src-github-ispd27-contest-license` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/ISPD27-Contest/39a13eb68d7fc3f6c68f0e93e3a82e0f02fc8e10/LICENSE (not linked: a personal account) | capture 2026-11-24 (not linked: the page is under a personal account) |
-| S15 | `src-github-ispd27-contest-readme-d8c5a39` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/ISPD27-Contest/d8c5a39b0ca15f7b7cd516db3e1ab536946695d0/README.md (not linked: a personal account) | none (withheld) |
+| S9 | `src-github-ispd27-contest-readme-18ef447` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/ISPD27-Contest/18ef4478ee634419672158ca2b848cf6133cca28/README.md (not linked: a personal account) | none (withheld) |
+| S10 | `src-arxiv-2511-17665` | preprint · arXiv | [arxiv.org/abs/2511.17665](https://arxiv.org/abs/2511.17665) | none (not-required) |
+| S11 | `src-ispd-contest-2026` | leaderboard-page · International Symposium on Physical Design | [www.ispd.cc/contests/26/index.html](https://www.ispd.cc/contests/26/index.html) | none (withheld) |
+| S12 | `src-github-ispd27-contest-benchmarks-readme` | documentation · GitHub | raw.githubusercontent.com/\[personal account\]/ISPD27-Contest/39a13eb68d7fc3f6c68f0e93e3a82e0f02fc8e10/benchmarks/README.md (not linked: a personal account) | capture 2026-11-24 (not linked: the page is under a personal account) |
+| S13 | `src-github-ispd26-contest-description` | documentation · GitHub | raw.githubusercontent.com/\[personal account\]/ISPD26-Contest/f7b29d242fc7d441f3b4eadc556f40099ccca067/ISPD26\_contest\_description.pdf (not linked: a personal account) | none (withheld) |
+| S14 | `src-github-ispd26-contest-readme` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/ISPD26-Contest/f7b29d242fc7d441f3b4eadc556f40099ccca067/README.md (not linked: a personal account) | none (withheld) |
+| S15 | `src-github-ispd27-contest-license` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/ISPD27-Contest/39a13eb68d7fc3f6c68f0e93e3a82e0f02fc8e10/LICENSE (not linked: a personal account) | capture 2026-11-24 (not linked: the page is under a personal account) |
 | S16 | `src-ispd-contest-2025` | leaderboard-page · International Symposium on Physical Design | [www.ispd.cc/contests/25/index.html](https://www.ispd.cc/contests/25/index.html) | none (withheld) |
 | S17 | `src-ispd-contest-2024` | leaderboard-page · International Symposium on Physical Design | [www.ispd.cc/contests/24/index.html](https://www.ispd.cc/contests/24/index.html) | none (withheld) |
+| S18 | `src-github-ispd27-contest-readme-d8c5a39` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/ISPD27-Contest/d8c5a39b0ca15f7b7cd516db3e1ab536946695d0/README.md (not linked: a personal account) | none (withheld) |
 
 **Evidence** (48 quoted fields), by checklist area:
 
@@ -1781,7 +1782,7 @@ Considered and rejected:
 
 - `learned_entrant_evidence` = system AlphaRoute (a global router whose rip-up-and-reroute penalties are adjusted by large language models) · [S7][ispd-contest-s7]
   > Crucially, AlphaRoute employs Large Language Models (LLMs) as semantic policy optimizers.
-- `learned_entrant_evidence` = system GANGR (net batching for a parallel global router, generated by Wasserstein GANs) · [S9][ispd-contest-s9]
+- `learned_entrant_evidence` = system GANGR (net batching for a parallel global router, generated by Wasserstein GANs) · [S10][ispd-contest-s10]
   > a novel batching algorithm enhanced with Wasserstein generative adversarial networks (WGANs) is introduced in this paper
 - `reproducible_by_third_party` = true · S4
   - why: The evaluators, the public testcases and the Docker setup are released, and the hidden testcases of a finished edition are published (ISPD 2026's on its contest page, ISPD 2024's on 2024-03-26), so anyone can run a tool and score it. The entrants' tools are not released, and runtime is normalised on the organisers' machine, so a contest's own numbers cannot be regenerated.
@@ -1801,7 +1802,7 @@ Considered and rejected:
   > Compute the score from evaluation results and runtime.
 - `execution.submission_channel` · S1
   > submitted through the official submission link
-- `aggregation_policy` = official-aggregate · S12
+- `aggregation_policy` = official-aggregate · S13
   - why: The organisers combine the per-design scores into one total that ranks the teams.
   > A design multiplier is applied (1.2 for ariane and 1.5 for bsg\_chip)
 
@@ -1811,7 +1812,7 @@ Considered and rejected:
   > Extensive experiments on the ISPD 2005 benchmark demonstrate that RollPlace outperforms state-of-the-art methods.
 - `as_used` = protocol The ISPD 2025 global-routing testcases, a year after the contest, scored by the paper's own runs of its router and compared with the published state of the art.; split ISPD 2025 · [S7][ispd-contest-s7]
   > Evaluated on ISPD 2025 benchmarks, AlphaRoute reduces overflow by 98.6% on MEMPOOL.
-- `data.access` = fully-open · [S10][ispd-contest-s10]
+- `data.access` = fully-open · [S11][ispd-contest-s11]
   - why: The ISPD 2026 page links the public and the hidden testcases for download.
   > ISPD 2026 Contest Resources: Github Description (Backup if the Github stops working) Benchmark Public Cases (Backup if the Github stops working) Benchmark Hidden Cases
 - `data.access_by_phase.during_edition` = private-test-server. Public testcases are released for development, while the testcases that rank the teams stay with the organisers, who run each submitted tool on them. · S1
@@ -1828,23 +1829,23 @@ Considered and rejected:
   > All design-quality metrics are normalized against the corresponding metrics of the baseline.
 - `data.size` = count 8; unit hidden testcases, the only ones ranked (announced; 15 thousand to 1.5 million instances); subset ISPD 2027 · S1
   > We will provide a diverse set of 6 public benchmarks\* and 8 hidden benchmarks in the ASAP7 technology node with 7.5T cell library.
-- `data.size` = count 6; unit public testcases (AES, AES scan, JPEG, JPEG scan, Coral NPU, NyuziProcessor), for development only; subset ISPD 2027 · S11
+- `data.size` = count 6; unit public testcases (AES, AES scan, JPEG, JPEG scan, Coral NPU, NyuziProcessor), for development only; subset ISPD 2027 · S12
   > This directory contains the six public benchmarks for the ISPD 2027 Contest on \*\*MCMM Post-CTS Buffering and Sizing\*\*.
-- `data.size` = count 12; unit testcases, 8 public and 4 hidden, all counted in the final score; subset ISPD 2026 · S12
+- `data.size` = count 12; unit testcases, 8 public and 4 hidden, all counted in the final score; subset ISPD 2026 · S13
   > We will release a diverse set of 8 public benchmarks and 4 hidden benchmarks in the ASAP7 technology node with 7.5T multi-VT cell library.
 - `data.size` = count 6; unit contest benchmarks (adaptec2, adaptec4, bigblue1 to bigblue4), after two sample benchmarks; subset ISPD 2005 · [S2][ispd-contest-s2]
   > 03/20/2005: Six contest benchmarks are posted.
-- `execution.code_licence` = BSD-3-Clause · S14
+- `execution.code_licence` = BSD-3-Clause · S15
   > \[withheld: it may name a person; see the entry file\]
-- `subsets` = id ispd-contest#2027-hidden; label ISPD 2027 hidden testcases (the ranked set); items 8; scored_separately true · S11
+- `subsets` = id ispd-contest#2027-hidden; label ISPD 2027 hidden testcases (the ranked set); items 8; scored_separately true · S12
   > Final contest scores and rankings will be determined solely by performance on the hidden benchmarks.
 - `subsets` = id ispd-contest#2027-hidden; label ISPD 2027 hidden testcases (the ranked set); items 8; scored_separately true · S1
   > The eight hidden benchmarks will not be released to contestants until the contest concludes.
-- `subsets` = id ispd-contest#2027-public; label ISPD 2027 public testcases; items 6; scored_separately false · S11
+- `subsets` = id ispd-contest#2027-public; label ISPD 2027 public testcases; items 6; scored_separately false · S12
   > The public benchmarks are used only for tool development, debugging, and testing.
-- `subsets` = id ispd-contest#2026-public; label ISPD 2026 public testcases; items 8; scored_separately false · S12
+- `subsets` = id ispd-contest#2026-public; label ISPD 2026 public testcases; items 8; scored_separately false · S13
   > We will release a diverse set of 8 public benchmarks and 4 hidden benchmarks in the ASAP7 technology node with 7.5T multi-VT cell library.
-- `subsets` = id ispd-contest#2026-hidden; label ISPD 2026 hidden testcases; items 4; scored_separately false · S13
+- `subsets` = id ispd-contest#2026-hidden; label ISPD 2026 hidden testcases; items 4; scored_separately false · S14
   > \|ariane\_h1\|Team6\| hidden testcase\|
 - `subsets` = id ispd-contest#2024-main; label ISPD 2024 Main track; scored_separately true · S5
   > Scores of #1 team (Main track) on hidden benchmarks (final submission, updated on March 19, 2024)
@@ -1853,32 +1854,32 @@ Considered and rejected:
 
 #### ispd-contest · Governance and independence
 
-- `governance.maintainer` = The ISPD contest organisers, a team that changes by edition (2026 UCSD, Fudan University and POSTECH; 2027 a UCSD group), at the International Symposium on Physical Design · S13
+- `governance.maintainer` = The ISPD contest organisers, a team that changes by edition (2026 UCSD, Fudan University and POSTECH; 2027 a UCSD group), at the International Symposium on Physical Design · S14
   - why: Each edition names its own organising team; the ISPD 2026 repository names three institutions, the 2027 repository sits in a UCSD group's GitHub organisation, and the 2024 and 2025 contest pages were kept in a personal GitHub account. The symposium's site holds the archive of every edition.
   > UCSD, Fudan University, POSTECH
 - `governance.submission_process` = sandboxed-rerun, containerized-algorithm-submission · S1
   > Each participant must submit a ZIP file containing setup.sh, run.sh and any additional data or code not already retrievable in setup.sh.
 - `governance.independence_flags` = flag prize-sponsored-by-industry · S8
   > \[withheld: it may name a person; see the entry file\]
-- `governance.independence_flags` = flag single-evaluator-private-test-set · S11
+- `governance.independence_flags` = flag single-evaluator-private-test-set · S12
   > Final contest scores and rankings will be determined solely by performance on the hidden benchmarks.
 - `governance.funding` · S8
   > \[withheld: it may name a person; see the entry file\]
-- `governance.participation` · S13
+- `governance.participation` · S14
   > 13 final submissions were made. One team subsequently withdrew their submission.
-- `governance.known_limitation` · S13
+- `governance.known_limitation` · S14
   > we will use more rigorous evaluations (e.g., only on hidden testcases)
 
 #### ispd-contest · Lifecycle and activity
 
 - `lifecycle` = active · [S6][ispd-contest-s6]
-  - why: The ISPD 2027 contest is running (all six public testcases released on 2026-11-07, results on 2027-03-31), and past editions' testcases are still used in 2026 papers, such as RollPlace on ISPD 2005 (October 2026).
+  - why: The ISPD 2027 contest is running (all six public testcases released on 2026-11-07, results on 2027-04-02), and past editions' testcases are still used in 2026 papers, such as RollPlace on ISPD 2005 (October 2026).
   > Extensive experiments on the ISPD 2005 benchmark demonstrate that RollPlace outperforms state-of-the-art methods.
 - `activity` = accepting-submissions · S8
   - why: The 2027 round has opened, with registration and public testcases out and dated submission deadlines.
   > Registration Open: October 5, 2026 - First set of public benchmarks released: October 5, 2026 - All public benchmarks released: November 7, 2026 - Registration Close: December 5, 2026 - Alpha Submission Deadline: January 11, 2027 - Beta Submission Deadline: February 15, 2027 - Final Submission Deadline: March 20, 2027
-- `events` = name ISPD 2027 results announcement, at the symposium (Taipei, 31 March to 2 April 2027); kind conference · S8
-  > Results Announcement: March 31, 2027
+- `events` = name ISPD 2027 results announcement, on the symposium's last day (Taipei, 2 April 2027); kind conference · S9
+  > Results Announcement: April 2, 2027
 
 **Open review checks** (10):
 
@@ -1888,15 +1889,15 @@ Considered and rejected:
    > contestants may (but are not required to) leverage GPU-accelerated solutions or modern ML infrastructure such as PyTorch \[3\]
 3. (field `versions`) Seventeen editions (2006 to 2023) are modelled from the Previous Contests page's titles alone; their pages, testcase counts, scoring and winners were not read, nor were the contest papers in the ISPD proceedings or the 2025 description. The ISPD 2021 title, "Wafer-Scale Physics Modeling Contest", may not be a circuit-design problem at all; if not, that edition sits outside circuit-eda. · [S3][ispd-contest-s3]
    > ISPD 2021: Wafer-Scale Physics Modeling Contest
-4. (field `activity`) activity accepting-submissions: the 2027 round is open, but registration closed on 2026-12-06, so only the 174 registered teams can submit, and the first submission is the alpha on 2027-01-11. round-scheduled is the other reading if the round counts as open only once submissions are taken; no term marks a round open to registered entrants only. · S15
+4. (field `activity`) activity accepting-submissions: the 2027 round is open, but registration closed on 2026-12-06, so only the 174 registered teams can submit, and the first submission is the alpha on 2027-01-11. round-scheduled is the other reading if the round counts as open only once submissions are taken; no term marks a round open to registered entrants only. · S9
    > The team list below was updated on December 6. Registration is now closed, and no new registrations will be accepted.
 5. (field `task.scoring`) The current scoring is not final: the 2027 weights are placeholders until the alpha round, the description says the metric may change, and the flow-runtime limit is still to be set. The task's scoring line and the 2027 version (frozen false) should be re-read after 2027-01-11. · S4
    > Current scores use dummy weights. Final weights will be announced after the Alpha submission.
-6. (field `governance.independence_flags`) \[withheld: it may name a person; see the entry file\] · S13
+6. (field `governance.independence_flags`) \[withheld: it may name a person; see the entry file\] · S14
    > \[withheld: it may name a person; see the entry file\]
 7. (field `evaluation_method`) evaluation\_method domain-metric with constraint-check. composite is rejected because the sub-scores all come from one evaluation flow (timing, power, ERC, overflow and displacement, plus the flow's runtime); a reviewer who counts runtime as a different method would add composite. entrant-relative-ranking is rejected though a failing design is valued at 1% worse than the worst team. · S1
    > All design-quality metrics are normalized against the corresponding metrics of the baseline.
-8. (field `data.access`) data.access fully-open is a finished edition's state (ISPD 2026's hidden testcases are on its page); ISPD 2027 is private-test-server until it concludes. ISPD 2026 also ranked on its public testcases, which its organisers called a weakness after a withdrawn submission. · S13
+8. (field `data.access`) data.access fully-open is a finished edition's state (ISPD 2026's hidden testcases are on its page); ISPD 2027 is private-test-server until it concludes. ISPD 2026 also ranked on its public testcases, which its organisers called a weakness after a withdrawn submission. · S14
    > we will use more rigorous evaluations (e.g., only on hidden testcases)
 9. (field `execution.reproducibility_tier`) reproducibility\_tier automatable-with-simulator with specific-simulator-build, and data\_provenance simulation-generated, both treat the OpenROAD flow (routing, extraction, static timing) as the simulator, as circuitnet treats its EDA tools. If an EDA flow is not a simulator in these terms' sense, the tier is fully-automatable and the provenance needs a term for tool-generated design data.
 10. (field `designed_for_subjects`) designed\_for\_subjects domain-specialist-model rests on the ISPD 2024 contest's stated aim and on ML being invited in 2026 and 2027; classical-algorithm alone is the reading if the contest is taken as designed for heuristic tools, which the winners' team names and the 2026 rules (rank only teams that implement their own methods) neither confirm nor rule out. · S5
@@ -1917,8 +1918,8 @@ Considered and rejected:
 [ispd-contest-s3]: https://ispd.cc/ispd2027/index.php?page=contests
 [ispd-contest-s6]: https://arxiv.org/abs/2610.06316
 [ispd-contest-s7]: https://arxiv.org/abs/2607.19768
-[ispd-contest-s9]: https://arxiv.org/abs/2511.17665
-[ispd-contest-s10]: https://www.ispd.cc/contests/26/index.html
+[ispd-contest-s10]: https://arxiv.org/abs/2511.17665
+[ispd-contest-s11]: https://www.ispd.cc/contests/26/index.html
 [ispd-contest-s16]: https://www.ispd.cc/contests/25/index.html
 [ispd-contest-s17]: https://www.ispd.cc/contests/24/index.html
 
