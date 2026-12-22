@@ -51,7 +51,7 @@ Not in this packet (8): `bigcodebench`, `defects4j`, `humaneval`, `livecodebench
 | ---: | --- | --- | ---: | ---: |
 | 2.1 | [Aider polyglot benchmark](#21-aider-polyglot-benchmark-aider-polyglot) | `function-synthesis` | 38 | 12 |
 | 2.2 | [SWE-Bench Pro](#22-swe-bench-pro-swe-bench-pro) | `repository-scale-se` | 53 | 12 |
-| 2.3 | [ALE-Bench](#23-ale-bench-ale-bench) | `competitive-programming` | 44 | 12 |
+| 2.3 | [ALE-Bench](#23-ale-bench-ale-bench) | `competitive-programming` | 45 | 13 |
 | 2.4 | [CRUXEval](#24-cruxeval-cruxeval) | `code-understanding` | 33 | 7 |
 | 2.5 | [DafnyBench](#25-dafnybench-dafnybench) | `program-verification` | 40 | 11 |
 | 2.6 | [τ^τ-bench](#26-ττ-bench-hyper-tau-bench) | `ml-engineering` | 37 | 12 |
@@ -519,11 +519,11 @@ Considered and rejected:
 
 ### 2.3 ALE-Bench (ale-bench)
 
-`data/benchmarks/code/ale-bench.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-09 · last verified 2026-11-09
+`data/benchmarks/code/ale-bench.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-09 · last verified 2026-12-21
 
 *40 AtCoder Heuristic Contest optimisation problems; programs are scored and ranked against the contest's human field.*
 
-Sakana AI's benchmark of algorithm engineering, built with AtCoder from 40 past AtCoder Heuristic Contest (AHC) problems held from March 2021 to April 2025: hard optimisation tasks such as routing, scheduling, packing and planning whose true optima are out of reach, so a solution is never right or wrong, only better or worse. Each problem ships with its statement (English and Japanese), a Rust scorer, the contest's input generator and visualisers, and the original contest's ranking data. The entrant writes a program (C++, Python or Rust in the mandated AtCoder 202301 judge environment) inside a timed session that mirrors the contest's length, about four hours for a short contest and one to two weeks for a long one; it may run test cases and visualise behaviour as often as it likes, and then submits once. The submission is run under the contest's execution limits on the original private test cases, its total score is placed in the contest's final human ranking, and the rank is converted into AtCoder's Elo-like performance. The headline is the average performance over the problems, with the share of problems above performance thresholds and an AtCoder rating beside it. A lite set of 10 problems is scored against rankings rebuilt on fewer private cases. The paper ran 22 models one-shot, four with four hours of self-refinement and two scaffolds; Sakana's own ALE-Agent reached the best lite result. The maintainers' live leaderboard (updated 2026-11-02) runs 151 models with its own sampling and self-refinement harness on the full set.
+Sakana AI's benchmark of algorithm engineering, built with AtCoder from 40 past AtCoder Heuristic Contest (AHC) problems held from March 2021 to April 2025: hard optimisation tasks such as routing, scheduling, packing and planning whose true optima are out of reach, so a solution is never right or wrong, only better or worse. Each problem ships with its statement (English and Japanese), a Rust scorer, the contest's input generator and visualisers, and the original contest's ranking data. The entrant writes a program (C++, Python or Rust in the mandated AtCoder 202301 judge environment) inside a timed session that mirrors the contest's length, about four hours for a short contest and one to two weeks for a long one; it may run test cases and visualise behaviour as often as it likes, and then submits once. The submission is run under the contest's execution limits on the original private test cases, its total score is placed in the contest's final human ranking, and the rank is converted into AtCoder's Elo-like performance. The headline is the average performance over the problems, with the share of problems above performance thresholds and an AtCoder rating beside it. A lite set of 10 problems is scored against rankings rebuilt on fewer private cases. The paper ran 22 models one-shot, four with four hours of self-refinement and two scaffolds; Sakana's own ALE-Agent reached the best lite result. The maintainers' live leaderboard (updated 2026-12-19) runs 167 models with its own sampling and self-refinement harness on the full set; its best model, gpt-6.3-astra-max, places first in the contest's final ranking on 32 of the 40 problems at one self-refine step.
 
 | Classification | |
 | --- | --- |
@@ -550,13 +550,15 @@ Sakana AI's benchmark of algorithm engineering, built with AtCoder from 40 past 
 | S2 | `src-arxiv-2506-09050-v2` | preprint · arXiv | [arxiv.org/pdf/2506.09050v2](https://arxiv.org/pdf/2506.09050v2) | none (not-required) |
 | S3 | `src-ale-bench-leaderboard` | leaderboard-page · Sakana AI | [sakanaai.github.io/ALE-Bench-Leaderboard/](https://sakanaai.github.io/ALE-Bench-Leaderboard/) | [capture 2026-11-09](https://web.archive.org/web/20261109072846/https://sakanaai.github.io/ALE-Bench-Leaderboard/) |
 | S4 | `src-arxiv-2610-02361-v1` | preprint · arXiv | [arxiv.org/pdf/2610.02361v1](https://arxiv.org/pdf/2610.02361v1) | none (not-required) |
-| S5 | `src-ale-bench-leaderboard-data` | dataset-export · Sakana AI | [sakanaai.github.io/ALE-Bench-Leaderboard/data/results\_summary.json](https://sakanaai.github.io/ALE-Bench-Leaderboard/data/results_summary.json) | [capture 2026-11-09](https://web.archive.org/web/20261109072909/https://sakanaai.github.io/ALE-Bench-Leaderboard/data/results_summary.json) |
-| S6 | `src-hf-api-sakanaai-ale-bench` | dataset-card · Hugging Face | [huggingface.co/api/datasets/SakanaAI/ALE-Bench](https://huggingface.co/api/datasets/SakanaAI/ALE-Bench) | [capture 2026-11-09](https://web.archive.org/web/20261109073342/https://huggingface.co/api/datasets/SakanaAI/ALE-Bench) |
-| S7 | `src-github-ale-bench-readme` | repository · GitHub | [raw.githubusercontent.com/SakanaAI/ALE-Bench/8ba16e6baf743aa8736516c4...](https://raw.githubusercontent.com/SakanaAI/ALE-Bench/8ba16e6baf743aa8736516c45d1c52afdbd4de99/README.md) | [capture 2026-11-09](https://web.archive.org/web/20261109072955/https://raw.githubusercontent.com/SakanaAI/ALE-Bench/8ba16e6baf743aa8736516c45d1c52afdbd4de99/README.md) |
-| S8 | `src-github-ale-bench-evaluation-doc` | documentation · GitHub | [raw.githubusercontent.com/SakanaAI/ALE-Bench/8ba16e6baf743aa8736516c4...](https://raw.githubusercontent.com/SakanaAI/ALE-Bench/8ba16e6baf743aa8736516c45d1c52afdbd4de99/docs/evaluation.md) | [capture 2026-11-09](https://web.archive.org/web/20261109072943/https://raw.githubusercontent.com/SakanaAI/ALE-Bench/8ba16e6baf743aa8736516c45d1c52afdbd4de99/docs/evaluation.md) |
-| S9 | `src-epoch-benchmark-data` | dataset-export · Epoch AI | [epoch.ai/data/benchmark\_data.zip](https://epoch.ai/data/benchmark_data.zip) | [capture 2026-09-17](https://web.archive.org/web/20260917172847/https://epoch.ai/data/benchmark_data.zip) |
+| S5 | `src-ale-bench-leaderboard-2026-12-21` | leaderboard-page · Sakana AI | [sakanaai.github.io/ALE-Bench-Leaderboard/](https://sakanaai.github.io/ALE-Bench-Leaderboard/) | [capture 2026-12-22](https://web.archive.org/web/20261222064104/https://sakanaai.github.io/ALE-Bench-Leaderboard/) |
+| S6 | `src-ale-bench-leaderboard-data` | dataset-export · Sakana AI | [sakanaai.github.io/ALE-Bench-Leaderboard/data/results\_summary.json](https://sakanaai.github.io/ALE-Bench-Leaderboard/data/results_summary.json) | [capture 2026-11-09](https://web.archive.org/web/20261109072909/https://sakanaai.github.io/ALE-Bench-Leaderboard/data/results_summary.json) |
+| S7 | `src-ale-bench-leaderboard-data-2026-12-21` | dataset-export · Sakana AI | [sakanaai.github.io/ALE-Bench-Leaderboard/data/results\_summary.json](https://sakanaai.github.io/ALE-Bench-Leaderboard/data/results_summary.json) | [capture 2026-12-20](https://web.archive.org/web/20261220182435/https://sakanaai.github.io/ALE-Bench-Leaderboard/data/results_summary.json) |
+| S8 | `src-hf-api-sakanaai-ale-bench` | dataset-card · Hugging Face | [huggingface.co/api/datasets/SakanaAI/ALE-Bench](https://huggingface.co/api/datasets/SakanaAI/ALE-Bench) | [capture 2026-11-09](https://web.archive.org/web/20261109073342/https://huggingface.co/api/datasets/SakanaAI/ALE-Bench) |
+| S9 | `src-github-ale-bench-readme` | repository · GitHub | [raw.githubusercontent.com/SakanaAI/ALE-Bench/8ba16e6baf743aa8736516c4...](https://raw.githubusercontent.com/SakanaAI/ALE-Bench/8ba16e6baf743aa8736516c45d1c52afdbd4de99/README.md) | [capture 2026-11-09](https://web.archive.org/web/20261109072955/https://raw.githubusercontent.com/SakanaAI/ALE-Bench/8ba16e6baf743aa8736516c45d1c52afdbd4de99/README.md) |
+| S10 | `src-github-ale-bench-evaluation-doc` | documentation · GitHub | [raw.githubusercontent.com/SakanaAI/ALE-Bench/8ba16e6baf743aa8736516c4...](https://raw.githubusercontent.com/SakanaAI/ALE-Bench/8ba16e6baf743aa8736516c45d1c52afdbd4de99/docs/evaluation.md) | [capture 2026-11-09](https://web.archive.org/web/20261109072943/https://raw.githubusercontent.com/SakanaAI/ALE-Bench/8ba16e6baf743aa8736516c45d1c52afdbd4de99/docs/evaluation.md) |
+| S11 | `src-epoch-benchmark-data` | dataset-export · Epoch AI | [epoch.ai/data/benchmark\_data.zip](https://epoch.ai/data/benchmark_data.zip) | [capture 2026-09-17](https://web.archive.org/web/20260917172847/https://epoch.ai/data/benchmark_data.zip) |
 
-**Evidence** (44 quoted fields), by checklist area:
+**Evidence** (45 quoted fields), by checklist area:
 
 #### ale-bench · Identity and id
 
@@ -602,14 +604,16 @@ Considered and rejected:
 
 #### ale-bench · Task and evaluation
 
-- `learned_entrant_evidence` = system gpt-6-astra-max · [S5][ale-bench-s5]
+- `learned_entrant_evidence` = system gpt-6-astra-max · [S6][ale-bench-s6]
   > "model\_name":"gpt-6-astra-max"
+- `learned_entrant_evidence` = system gpt-6.3-astra-max · [S7][ale-bench-s7]
+  > "model\_name":"gpt-6.3-astra-max"
 - `learned_entrant_evidence` = system o4-mini-high, in the paper's self-refinement setting · [S2][ale-bench-s2]
   > Table 3 shows that o4-mini-high performed best, achieving an average performance of 1520 and a rating of 2104 (top 11.8% of humans).
-- `reproducible_by_third_party` = true · [S6][ale-bench-s6]
+- `reproducible_by_third_party` = true · [S8][ale-bench-s8]
   - why: The problems, scorers, generators and ranking data are in an ungated Hugging Face dataset, and the toolkit and its Docker images are public, so anyone can produce a performance.
   > "gated":false
-- `task.tests_hidden_from_system` = true · [S7][ale-bench-s7]
+- `task.tests_hidden_from_system` = true · [S9][ale-bench-s9]
   > MUST NOT be accessed
 - `task` = exists true; input a problem statement in Markdown, in English and Japanese, with its images and sample cases, the problem's input generator and Rust and web visualisers, as human contestants get them, a timed session offering test runs on 50 public cases (5 for lite) or on generated inputs, with the scorer's verdicts and scores; output One program in C++17, 20 or 23, Python or Rust (AtCoder's 202301 judge environment), submitted once for private evaluation before the contest's time limit.; scoring The program runs on the original contest's private test cases (for lite, the first 10% of them on long contests) under the problem's execution limits; the scorer's scores are summed (or normalised per case on some problems), ranked within the contest's final human ranking (for lite, a ranking rebuilt on its cases) and converted into AtCoder's performance. The headline is the average performance over the problems, reported with the share of problems at or above 400, 1600, 2000 and 2400 and an AtCoder rating.; tests_hidden_from_system true · [S2][ale-bench-s2]
   > Performance is a score derived from a set of participants and the rank within a problem, using an Elo-rating-like method \[18\].
@@ -619,9 +623,9 @@ Considered and rejected:
 - `execution.reproducibility_tier` = fully-automatable · [S2][ale-bench-s2]
   - why: The problems, scorers and ranking data are public, and the toolkit runs a session, scores the submission and computes rank and performance with no human or maintainer step.
   > These scripts configure Amazon EC2 C6i Instances \[17\] to mirror the original AtCoder CPU environment.
-- `execution.harness` = ale\_bench, the SakanaAI/ALE-Bench toolkit (ale\_bench.start sessions with public\_eval and private\_eval, Docker judge images per judge version), with ale\_bench\_eval for the leaderboard's repeated sampling and self-refinement (v1.2.1 linked from the leaderboard; v1.7.0 current) · [S7][ale-bench-s7]
+- `execution.harness` = ale\_bench, the SakanaAI/ALE-Bench toolkit (ale\_bench.start sessions with public\_eval and private\_eval, Docker judge images per judge version), with ale\_bench\_eval for the leaderboard's repeated sampling and self-refinement (v1.2.1 linked from the leaderboard; v1.7.0 current) · [S9][ale-bench-s9]
   > We also provide a comprehensive framework for evaluating Large Language Models (LLMs) for ALE-Bench
-- `execution.harness_gotcha` · [S8][ale-bench-s8]
+- `execution.harness_gotcha` · [S10][ale-bench-s10]
   > Judge toolchain version (\`201907\`, \`202301\`, \`202510\`)
 - `aggregation_policy` = official-aggregate · [S2][ale-bench-s2]
   - why: The headline is the average performance over the problems, which the paper recommends over the AtCoder rating; the rating and the threshold shares are reported beside it.
@@ -631,10 +635,10 @@ Considered and rejected:
 
 - `as_used` = protocol ALE-Bench Lite under evolutionary search (OpenEvolve and ShinkaEvolve, with and without SEDIMA's memory), 100 evolution steps with one evaluated candidate each, public cases as fitness and private evaluation for the result, five mutation models, one run per model and harness; no contest time limit is stated.; split lite (10 problems) · [S4][ale-bench-s4]
   > Each run is limited to 100 evolution steps with one evaluated child per step.
-- `data.access` = fully-open · [S6][ale-bench-s6]
+- `data.access` = fully-open · [S8][ale-bench-s8]
   - why: The whole dataset, scorers, generators and ranking data included, is on Hugging Face without a gate, and the toolkit computes the private evaluation locally, so anyone can compute a performance.
   > "gated":false
-- `data.refresh` = static · [S6][ale-bench-s6]
+- `data.refresh` = static · [S8][ale-bench-s8]
   - why: The problem set released with the paper is the one still in use; no dated revision of the items or of the performance calculation is announced.
   > "lastModified":"2025-06-17T05:58:33.000Z"
 - `data.data_provenance` = exam-derived · [S2][ale-bench-s2]
@@ -646,7 +650,7 @@ Considered and rejected:
 - `data.ceiling_anchor_type` = expert-average · [S2][ale-bench-s2]
   - why: The paper reads every model's average performance, threshold shares and rating against a Human Average row computed from AtCoder's actual contestants (users with at least five contests, Table A4), practising competitive programmers scored under the same protocol.
   > Human Average 1252 1257 1260 95.7 23.8 8.5 1414
-- `data.dataset_licence` = CC-BY-ND-4.0 · [S7][ale-bench-s7]
+- `data.dataset_licence` = CC-BY-ND-4.0 · [S9][ale-bench-s9]
   > Creative Commons Attribution-NoDerivatives 4.0 International License (CC BY-ND 4.0)
 - `data.upstream_licences` = The problems, scorers, visualisers and rankings are AtCoder's contest material, released for the benchmark by AtCoder, which co-developed it, under the dataset's licence. · [S2][ale-bench-s2]
   > ALE-Bench is co-developed with AtCoder, which guarantees that all data are fully licensed
@@ -656,7 +660,7 @@ Considered and rejected:
   > We call the entire set of problems the full version, while we also prepared the lite (subset) version that contains 10 representative problems.
 - `data.size` = count 50; unit public test cases per problem for local evaluation (5 for lite); subset public evaluation · [S2][ale-bench-s2]
   > (1) Public Evaluation: execution against a predefined set of test cases (50 for the full version, 5 for the lite version).
-- `execution.code_licence` = Apache-2.0 · [S7][ale-bench-s7]
+- `execution.code_licence` = Apache-2.0 · [S9][ale-bench-s9]
   > The code in this GitHub repository is licensed under the Apache License 2.0.
 - `subsets` = id ale-bench#lite; label ALE-Bench Lite; items 10; scored_separately true · [S2][ale-bench-s2]
   > These problems were selected to have relatively high difficulty and cover a diverse range of genres
@@ -669,7 +673,7 @@ Considered and rejected:
 
 #### ale-bench · Governance and independence
 
-- `governance.maintainer` = Sakana AI, with AtCoder · [S6][ale-bench-s6]
+- `governance.maintainer` = Sakana AI, with AtCoder · [S8][ale-bench-s8]
   - why: The repository, the Hugging Face dataset and the leaderboard sit in Sakana AI's accounts; AtCoder co-developed the benchmark and supplied the data, and three authors are at AtCoder. The README adds that the repository is not an official, supported product of either company (review\_checks).
   > "author":"SakanaAI"
 - `governance.submission_process` = maintainer-run · [S3][ale-bench-s3]
@@ -679,14 +683,14 @@ Considered and rejected:
 
 #### ale-bench · Lifecycle and activity
 
-- `lifecycle` = active · [S4][ale-bench-s4]
-  - why: Results are still produced. The maintainers' leaderboard was last updated on 2026-11-02 with new models, and papers report ALE-Bench results in October 2026, for example SEDIMA on the lite set.
-  > SEDIMA improves average final performance by 5.5% on AlgoTune and 6.6% on ALE-Bench LITE under a fixed budget of 100 evaluated candidates.
-- `activity` = no-submission-channel · [S3][ale-bench-s3]
+- `lifecycle` = active · [S5][ale-bench-s5]
+  - why: Results are still produced. The maintainers' leaderboard was last updated on 2026-12-19 with new models (167, against 151 on 2026-11-02), and papers report ALE-Bench results in October 2026, for example SEDIMA on the lite set (src-arxiv-2610-02361-v1).
+  > Current version is updated as of 2026-12-19.
+- `activity` = no-submission-channel · [S5][ale-bench-s5]
   - why: Every leaderboard row comes from the maintainers' own setup, repeated sampling with self-refinement, which the page describes, and the README and the page name no submission route.
   > Self-refine x1 involved 15 sampling iterations, from which the response getting the median score across 50 local cases was selected.
 
-**Open review checks** (12):
+**Open review checks** (13):
 
 1. (field `domain`) Leaf: competitive-programming over code-performance-optimization. The deciding facts are that the problems are contest problems kept under their original execution limits and ranked against the contest's field (the paper calls ALE-Bench a competitive programming benchmark), and that the score is each problem's objective, with no given code to speed up and no speedup measured. But the leaf's definition speaks of correctness limits, and ALE-Bench is score-based with no correct answer, which the paper sets apart from the exact-solution contests the leaf was written for. Confirm, or open a heuristic-optimisation leaf. · [S2][ale-bench-s2]
    > Unlike those benchmarks, ALE-Bench tackles score-based tasks from the AtCoder Heuristic Contest (AHC) that have no single ground-truth answer.
@@ -694,19 +698,21 @@ Considered and rejected:
 3. (field `evaluation_method`) evaluation\_method carries execution-tests beside human-distribution-percentile because the program is executed and judged per case (accepted, wrong answer, time limit), and the pair resolves the agentic profile. The score is an objective value rather than pass or fail, so human-distribution-percentile alone (the fallback profile, as MLE-bench has) is the alternative.
 4. (field `data.ceiling_anchor_type`) ceiling\_anchor\_type expert-average reads AtCoder's contestants as practising specialists; they are self-selected and range from novices to professionals, so crowd-average is arguable, and none-known fits the open-ended performance scale itself. · [S2][ale-bench-s2]
    > Human Average 1252 1257 1260 95.7 23.8 8.5 1414
-5. (field `subsets`) Versions (04 S4): one revision, v1, with lite as a subset of the same release by the same maintainer. Lite is scored on fewer private cases against rankings rebuilt for it, so its performances are not comparable with full-set ones; a reviewer may prefer it as a variant or a track. Short and long formats are recorded as subsets because both the paper and the leaderboard report them separately. No concurrent line exists: the leaderboard's initial version (2025-06-17, archived on the site) and its current version are two states of one maintainer-run board, not two editions. · [S2][ale-bench-s2]
+5. (field `data.ceiling_anchor_type`) Headroom (read 2026-12-21): gpt-6.3-astra-max, added to the board updated 2026-12-19, has a per-problem rank of 1, first in the contest's final ranking, on 32 of the 40 problems at one self-refine step and on 38 at sixteen (counted from the data file); its mean performance at one step is 3372, against the paper's Human Average of 1252. The expert-average anchor still describes the human field, but the board's best model now places first on most problems. Whether headroom should be read against the field's best or against the open-ended performance scale is for the reviewer. · [S7][ale-bench-s7]
+   > "rank":{"all":{"mean":2.275,"median":1.0,"min":1,"max":30,
+6. (field `subsets`) Versions (04 S4): one revision, v1, with lite as a subset of the same release by the same maintainer. Lite is scored on fewer private cases against rankings rebuilt for it, so its performances are not comparable with full-set ones; a reviewer may prefer it as a variant or a track. Short and long formats are recorded as subsets because both the paper and the leaderboard report them separately. No concurrent line exists: the leaderboard's initial version (2025-06-17, archived on the site) and its current version are two states of one maintainer-run board, not two editions. · [S2][ale-bench-s2]
    > or a newly rebuilt laderboard with only the lite version subset of test cases (for the lite version)
-6. (field `data.refresh`) refresh static and versions frozen rest on the dataset's lastModified of 2025-06-17 and the leaderboard's unchanged 40 problems. What changed on Hugging Face a week after the paper was not read; the toolkit's v1.5.0 changed the relative-score calculation and v1.4.0 added judge 202510 (GitHub releases API, not a quoted Source). If either changes what a performance means, versioned-releases applies. · [S6][ale-bench-s6]
+7. (field `data.refresh`) refresh static and versions frozen rest on the dataset's lastModified of 2025-06-17 and the leaderboard's unchanged 40 problems. What changed on Hugging Face a week after the paper was not read; the toolkit's v1.5.0 changed the relative-score calculation and v1.4.0 added judge 202510 (GitHub releases API, not a quoted Source). If either changes what a performance means, versioned-releases applies. · [S8][ale-bench-s8]
    > "lastModified":"2025-06-17T05:58:33.000Z"
-7. (field `data.contamination_risk`) contamination\_risk medium. Every problem predates every leaderboard model's cutoff, and the paper's null result covers four models and a date-versus-cutoff plot, not a memorisation test; the private seeds and rankings reach the entrant's machine and are hidden only by the rules. High would need an evidenced route, which no source gives. · [S2][ale-bench-s2]
+8. (field `data.contamination_risk`) contamination\_risk medium. Every problem predates every leaderboard model's cutoff, and the paper's null result covers four models and a date-versus-cutoff plot, not a memorisation test; the private seeds and rankings reach the entrant's machine and are hidden only by the rules. High would need an evidenced route, which no source gives. · [S2][ale-bench-s2]
    > To investigate potential training data contamination, we analyzed performance variations based on contest dates
-8. (field `activity`) activity no-submission-channel and submission\_process maintainer-run rest on finding no submission route in the README or on the leaderboard page; the repository's issues and contributing guide were not read, and an outside request route there would make it accepting-submissions.
-9. (field `governance.maintainer`) Governance: maintainer\_type industry-lab names Sakana AI, which holds the repository, dataset and board, with AtCoder as co-developer; the README disclaims it as an official product of either company. The maintainer-competes flag rests on ALE-Agent in the paper only, not on the leaderboard. · [S7][ale-bench-s7]
+9. (field `activity`) activity no-submission-channel and submission\_process maintainer-run rest on finding no submission route in the README or on the leaderboard page; the repository's issues and contributing guide were not read, and an outside request route there would make it accepting-submissions.
+10. (field `governance.maintainer`) Governance: maintainer\_type industry-lab names Sakana AI, which holds the repository, dataset and board, with AtCoder as co-developer; the README disclaims it as an official product of either company. The maintainer-competes flag rests on ALE-Agent in the paper only, not on the leaderboard. · [S9][ale-bench-s9]
    > This repository is not an official product of SakanaAI or AtCoder and is therefore not officially supported.
-10. (field `ground_truth_source`) ground\_truth\_source repository-tests stands for the shipped scorers, private seeds and contest rankings; no enum value names an objective scorer with a human ranking. compute\_tier api-credits-only although the regulations fix the scoring CPU (Xeon 8375C or equivalent; the README recommends c6i.32xlarge, 128 vCPUs), which ordinary CPU may not meet.
-11. (field `lineage`) Epoch's one string maps to this entry with version and subset null, and its export gives no score column or data file, so which set and protocol Epoch would use is unknown. The paper's protocols (one-shot with up to five retries; four hours of self-refinement; scaffolds) and the leaderboard's (15 samples, median kept, 1 to 16 self-refine steps) give non-comparable numbers. Not read: the derivatives an arXiv search shows, ALE-CLI (arXiv 2610.00917) and FrontierSmith's training use (arXiv 2605.14445), which may need lineage forks. · [S9][ale-bench-s9]
+11. (field `ground_truth_source`) ground\_truth\_source repository-tests stands for the shipped scorers, private seeds and contest rankings; no enum value names an objective scorer with a human ranking. compute\_tier api-credits-only although the regulations fix the scoring CPU (Xeon 8375C or equivalent; the README recommends c6i.32xlarge, 128 vCPUs), which ordinary CPU may not meet.
+12. (field `lineage`) Epoch's one string maps to this entry with version and subset null, and its export gives no score column or data file, so which set and protocol Epoch would use is unknown. The paper's protocols (one-shot with up to five retries; four hours of self-refinement; scaffolds) and the leaderboard's (15 samples, median kept, 1 to 16 self-refine steps) give non-comparable numbers. Not read: the derivatives an arXiv search shows, ALE-CLI (arXiv 2610.00917) and FrontierSmith's training use (arXiv 2605.14445), which may need lineage forks. · [S11][ale-bench-s11]
    > ALE-Bench,False,,,1.0,0.0,1.0,2025-06-10,
-12. (field `data.access`) Personal data: the dataset's ranking.csv lists 6,139 AtCoder users' ranks and ratings, and the problem packages hold the contests' rankings and individual scores, which the regulations forbid entrants to read; neither was downloaded, and AtCoder's contest and ranking pages were not fetched. Whether the entry should flag the dataset as holding personal data is for the reviewer. · [S2][ale-bench-s2]
+13. (field `data.access`) Personal data: the dataset's ranking.csv lists 6,139 AtCoder users' ranks and ratings, and the problem packages hold the contests' rankings and individual scores, which the regulations forbid entrants to read; neither was downloaded, and AtCoder's contest and ranking pages were not fetched. Whether the entry should flag the dataset as holding personal data is for the reviewer. · [S2][ale-bench-s2]
    > This leaderboard lists the ranks and ratings of 6,139 active users
 
 **Reviewer checklist** for `ale-bench`:
@@ -724,11 +730,13 @@ Considered and rejected:
 [ale-bench-s2]: https://arxiv.org/pdf/2506.09050v2
 [ale-bench-s3]: https://sakanaai.github.io/ALE-Bench-Leaderboard/
 [ale-bench-s4]: https://arxiv.org/pdf/2610.02361v1
-[ale-bench-s5]: https://sakanaai.github.io/ALE-Bench-Leaderboard/data/results_summary.json
-[ale-bench-s6]: https://huggingface.co/api/datasets/SakanaAI/ALE-Bench
-[ale-bench-s7]: https://raw.githubusercontent.com/SakanaAI/ALE-Bench/8ba16e6baf743aa8736516c45d1c52afdbd4de99/README.md
-[ale-bench-s8]: https://raw.githubusercontent.com/SakanaAI/ALE-Bench/8ba16e6baf743aa8736516c45d1c52afdbd4de99/docs/evaluation.md
-[ale-bench-s9]: https://epoch.ai/data/benchmark_data.zip
+[ale-bench-s5]: https://sakanaai.github.io/ALE-Bench-Leaderboard/
+[ale-bench-s6]: https://sakanaai.github.io/ALE-Bench-Leaderboard/data/results_summary.json
+[ale-bench-s7]: https://sakanaai.github.io/ALE-Bench-Leaderboard/data/results_summary.json
+[ale-bench-s8]: https://huggingface.co/api/datasets/SakanaAI/ALE-Bench
+[ale-bench-s9]: https://raw.githubusercontent.com/SakanaAI/ALE-Bench/8ba16e6baf743aa8736516c45d1c52afdbd4de99/README.md
+[ale-bench-s10]: https://raw.githubusercontent.com/SakanaAI/ALE-Bench/8ba16e6baf743aa8736516c45d1c52afdbd4de99/docs/evaluation.md
+[ale-bench-s11]: https://epoch.ai/data/benchmark_data.zip
 
 ### 2.4 CRUXEval (cruxeval)
 
