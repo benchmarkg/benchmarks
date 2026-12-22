@@ -2,7 +2,7 @@
 
 # Review packet: Agents and tool use
 
-`agents-tooluse` · 20 published entries · 11 subdomains · data as of 2026-12-08 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`agents-tooluse` · 20 published entries · 11 subdomains · data as of 2026-12-21 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
@@ -54,7 +54,7 @@ Not in this packet (10): `appworld`, `bfcl`, `browsecomp`, `geobenchx`, `holisti
 | 2.1 | [GAIA](#21-gaia-gaia) | `web-navigation` | 54 | 7 |
 | 2.2 | [WorkArena](#22-workarena-workarena) | `web-navigation` | 51 | 11 |
 | 2.3 | [AndroidWorld](#23-androidworld-androidworld) | `computer-use-gui` | 38 | 9 |
-| 2.4 | [OSWorld](#24-osworld-osworld) | `computer-use-gui` | 50 | 11 |
+| 2.4 | [OSWorld](#24-osworld-osworld) | `computer-use-gui` | 51 | 12 |
 | 2.5 | [APEX-Agents](#25-apex-agents-apex-agents) | `tool-api-calling` | 51 | 12 |
 | 2.6 | [ToolBench](#26-toolbench-toolbench) | `tool-api-calling` | 52 | 11 |
 | 2.7 | [TheAgentCompany](#27-theagentcompany-theagentcompany) | `long-horizon-autonomy` | 53 | 12 |
@@ -724,7 +724,7 @@ Considered and rejected:
 
 ### 2.4 OSWorld (osworld)
 
-`data/benchmarks/agents-tooluse/osworld.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-04 · last verified 2026-12-08
+`data/benchmarks/agents-tooluse/osworld.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-04 · last verified 2026-12-21
 
 *Agents operate real desktop apps in a VM by mouse and keyboard; 369 tasks in 1.0, 108 long workflows in 2.0.*
 
@@ -757,15 +757,16 @@ A benchmark and environment from XLANG Lab at the University of Hong Kong for mu
 | S4 | `src-arxiv-2606-29537` | preprint · arXiv | [arxiv.org/abs/2606.29537](https://arxiv.org/abs/2606.29537) | none (not-required) |
 | S5 | `src-arxiv-2404-07972-v2` | preprint · arXiv | [arxiv.org/pdf/2404.07972v2](https://arxiv.org/pdf/2404.07972v2) | none (not-required) |
 | S6 | `src-github-osworld-readme` | repository · GitHub | [raw.githubusercontent.com/xlang-ai/OSWorld/main/README.md](https://raw.githubusercontent.com/xlang-ai/OSWorld/main/README.md) | none (withheld) |
-| S7 | `src-osworld-v2-leaderboard` | leaderboard-page · XLANG Lab | [osworld-v2.xlang.ai/static/data/leaderboard/official-results.json](https://osworld-v2.xlang.ai/static/data/leaderboard/official-results.json) | none (withheld) |
+| S7 | `src-osworld-v2-leaderboard-2026-12-21` | leaderboard-page · XLANG Lab | [osworld-v2.xlang.ai/static/data/leaderboard/official-results.json](https://osworld-v2.xlang.ai/static/data/leaderboard/official-results.json) | none (withheld) |
 | S8 | `src-github-osworld-v2-readme` | repository · GitHub | [raw.githubusercontent.com/xlang-ai/OSWorld-V2/main/README.md](https://raw.githubusercontent.com/xlang-ai/OSWorld-V2/main/README.md) | none (withheld) |
-| S9 | `src-xlang-blog-osworld-verified` | blog-post · XLANG Lab | [xlang.ai/blog/osworld-verified](https://xlang.ai/blog/osworld-verified) | none (withheld) |
-| S10 | `src-arxiv-2601-15876` | preprint · arXiv | [arxiv.org/abs/2601.15876](https://arxiv.org/abs/2601.15876) | none (not-required) |
-| S11 | `src-osworld-v1-site` | documentation · XLANG Lab | [osworld-v1.xlang.ai/](https://osworld-v1.xlang.ai/) | none (withheld) |
-| S12 | `src-epoch-osworld-2-1-review` | documentation · Epoch AI | [epoch.ai/benchmarks/osworld-2-1/review](https://epoch.ai/benchmarks/osworld-2-1/review) | [capture 2026-12-11](https://web.archive.org/web/20261211051535/https://epoch.ai/benchmarks/osworld-2-1/review) |
-| S13 | `src-github-osworld-release-desktop-env-1-0-3` | repository · GitHub | [api.github.com/repos/xlang-ai/OSWorld/releases/tags/desktop-env-v1.0.3](https://api.github.com/repos/xlang-ai/OSWorld/releases/tags/desktop-env-v1.0.3) | none (withheld) |
+| S9 | `src-osworld-v2-leaderboard` | leaderboard-page · XLANG Lab | [osworld-v2.xlang.ai/static/data/leaderboard/official-results.json](https://osworld-v2.xlang.ai/static/data/leaderboard/official-results.json) | none (withheld) |
+| S10 | `src-xlang-blog-osworld-verified` | blog-post · XLANG Lab | [xlang.ai/blog/osworld-verified](https://xlang.ai/blog/osworld-verified) | none (withheld) |
+| S11 | `src-arxiv-2601-15876` | preprint · arXiv | [arxiv.org/abs/2601.15876](https://arxiv.org/abs/2601.15876) | none (not-required) |
+| S12 | `src-osworld-v1-site` | documentation · XLANG Lab | [osworld-v1.xlang.ai/](https://osworld-v1.xlang.ai/) | none (withheld) |
+| S13 | `src-epoch-osworld-2-1-review` | documentation · Epoch AI | [epoch.ai/benchmarks/osworld-2-1/review](https://epoch.ai/benchmarks/osworld-2-1/review) | [capture 2026-12-11](https://web.archive.org/web/20261211051535/https://epoch.ai/benchmarks/osworld-2-1/review) |
+| S14 | `src-github-osworld-release-desktop-env-1-0-3` | repository · GitHub | [api.github.com/repos/xlang-ai/OSWorld/releases/tags/desktop-env-v1.0.3](https://api.github.com/repos/xlang-ai/OSWorld/releases/tags/desktop-env-v1.0.3) | none (withheld) |
 
-**Evidence** (50 quoted fields), by checklist area:
+**Evidence** (51 quoted fields), by checklist area:
 
 #### osworld · Identity and id
 
@@ -823,11 +824,13 @@ Considered and rejected:
 
 #### osworld · Task and evaluation
 
-- `learned_entrant_evidence` = system Sai w/ Claude Opus 5 (Simular) · [S7][osworld-s7]
+- `learned_entrant_evidence` = system Sai w/ Claude Opus 5 (Simular) · [S9][osworld-s9]
   > "model": "Sai w/ Claude Opus 5"
-- `learned_entrant_evidence` = system CoACT-1 (OSWorld-Verified) · [S9][osworld-s9]
+- `learned_entrant_evidence` = system \[withheld: it may name a person; see the entry file\] · [S7][osworld-s7]
+  > \[withheld: it may name a person; see the entry file\]
+- `learned_entrant_evidence` = system CoACT-1 (OSWorld-Verified) · [S10][osworld-s10]
   > CoACT-1 leads with 60.76% success rate
-- `learned_entrant_evidence` = system EvoCUA · [S10][osworld-s10]
+- `learned_entrant_evidence` = system EvoCUA · [S11][osworld-s11]
   > Empirical evaluations on the OSWorld benchmark demonstrate that EvoCUA achieves a success rate of 56.7%
 - `reproducible_by_third_party` = true · [S3][osworld-s3]
   - why: The environment, the tasks, the mocked websites and reference trajectories are released (2.0's behind a click-through gate), and a run needs only machines, the provider image and API access for the agent's model and 2.0's judge and simulated user.
@@ -868,7 +871,7 @@ Considered and rejected:
   > We introduce OSWorld 2.0, a benchmark of 108 long-horizon computer-use workflows across everyday and professional tasks
 - `data.size` = count 369; unit tasks on Ubuntu; subset OSWorld 1.0 and OSWorld-Verified · [S1][osworld-s1]
   > we create a benchmark of 369 computer tasks involving real web and desktop apps in open domains, OS file I/O, and workflows spanning multiple applications
-- `data.size` = count 361; unit tasks, without the 8 Google Drive tasks; subset OSWorld 1.0 and OSWorld-Verified · [S11][osworld-s11]
+- `data.size` = count 361; unit tasks, without the 8 Google Drive tasks; subset OSWorld 1.0 and OSWorld-Verified · [S12][osworld-s12]
   > Exclude Tasks: You can exclude these 8 tasks and run 361 tasks instead - this is officially permitted and acceptable
 - `data.size` = count 30; unit infeasible tasks; subset OSWorld 1.0 · [S5][osworld-s5]
   > which results in 30 infeasible examples in our benchmark
@@ -876,13 +879,13 @@ Considered and rejected:
   > Additionally, we provide a set of 43 tasks for Windows built on the OSWORLD environment.
 - `execution.code_licence` = Apache-2.0 · [S3][osworld-s3]
   > We build on the original OSWorld benchmark, including its codebase, task structure, evaluation assets, and file caches, released under Apache-2.0.
-- `subsets` = id osworld#no-google-drive; label OSWorld 1.0 / Verified without the 8 Google Drive tasks; items 361; scored_separately true · [S11][osworld-s11]
+- `subsets` = id osworld#no-google-drive; label OSWorld 1.0 / Verified without the 8 Google Drive tasks; items 361; scored_separately true · [S12][osworld-s12]
   > Exclude Tasks: You can exclude these 8 tasks and run 361 tasks instead - this is officially permitted and acceptable
 - `subsets` = id osworld#infeasible; label OSWorld 1.0's infeasible tasks; items 30; scored_separately true · [S5][osworld-s5]
   > we observe that agents currently perform slightly better in terms of infeasibility
 - `subsets` = id osworld#windows; label OSWorld 1.0's Windows tasks; items 43; scored_separately true · [S5][osworld-s5]
   > Additionally, we provide a set of 43 tasks for Windows built on the OSWORLD environment.
-- `subsets` = id osworld#v2-offline; label OSWorld 2.0's offline set; scored_separately true · [S7][osworld-s7]
+- `subsets` = id osworld#v2-offline; label OSWorld 2.0's offline set; scored_separately true · [S9][osworld-s9]
   > "datasetScope": "offline"
 
 #### osworld · Governance and independence
@@ -894,43 +897,45 @@ Considered and rejected:
   > You need to upload and allow us to disclose your agent implementation under the OSWorld framework
 - `governance.independence_flags` = flag grader-from-evaluated-party · [S3][osworld-s3]
   > Model-based evaluation and the human-in-the-loop user simulator both use Claude Sonnet 4.6
-- `governance.independence_flags` = flag maintainer-competes-on-own-benchmark · [S9][osworld-s9]
+- `governance.independence_flags` = flag maintainer-competes-on-own-benchmark · [S10][osworld-s10]
   > OpenCUA: Open foundations for computer-use agents. arXiv preprint. https://opencua.xlang.ai/
 - `governance.funding` · [S3][osworld-s3]
   > gratefully acknowledge support from the Google Research gift fund.
-- `governance.known_limitation` · [S12][osworld-s12]
+- `governance.known_limitation` · [S13][osworld-s13]
   > The impact of these errors crosses our 20% threshold, leading us to designate the benchmark as Flawed.
 
 #### osworld · Lifecycle and activity
 
 - `lifecycle` = active · [S7][osworld-s7]
-  - why: The OSWorld 2.0 leaderboard was updated on 2026-10-15 with results on all three 2.0 releases, the 2.1 release came out on 2026-09-16, and outside groups report OSWorld results in 2026, such as EvoCUA in January.
-  > "updatedAt": "2026-10-15"
+  - why: The OSWorld 2.0 leaderboard, with results on all three 2.0 releases, was updated on 2026-12-01 with two new rows, the 2.1 release came out on 2026-09-16, and outside groups report OSWorld results in 2026, such as EvoCUA in January.
+  > "updatedAt": "2026-12-01"
 - `activity` = accepting-submissions · [S8][osworld-s8]
   - why: The OSWorld-V2 README states how a result reaches the verified leaderboard now.
   > Alternatively, if you are from a trusted institution, you can share your monitoring data and trajectories with us.
 
-**Open review checks** (11):
+**Open review checks** (12):
 
-1. (field `versions`) Identity, the task's named fork line. OSWorld-Verified (same 369 tasks fixed in place, same lab) is recorded as a revision and OSWorld 2.0 (108 new tasks, same lab, new repository with its own releases) as a breaking edition, as the id allocation's rationale and 04 S3's table ("one benchmark, two versions, one of them breaking") have it. 04 S4's table, however, names "OSWorld -\> OSWorld-Verified" as its example of a lineage link. The maintainer test points to versions for both; 2.0's separate repository, release scheme and citation could instead meet "independently versioned and cited", which would make it a new benchmark with lineage (a same-maintainer variant). A person should settle 04 S4's example either way. · [S9][osworld-s9]
+1. (field `governance.submission_process`) Since 2026-12-01 the 2.0 board mixes rows whose official field is false with the maintainers' official runs, and a self-reported agent row ties for first on v2.1. Whether self-reported in submission\_process, set for 1.0's separate table, now covers the 2.0 board too, and whether a leader named from the board should come from official rows only. · [S7][osworld-s7]
+   > "agentName": "Self-reported · OSWorld-V2 d995367"
+2. (field `versions`) Identity, the task's named fork line. OSWorld-Verified (same 369 tasks fixed in place, same lab) is recorded as a revision and OSWorld 2.0 (108 new tasks, same lab, new repository with its own releases) as a breaking edition, as the id allocation's rationale and 04 S3's table ("one benchmark, two versions, one of them breaking") have it. 04 S4's table, however, names "OSWorld -\> OSWorld-Verified" as its example of a lineage link. The maintainer test points to versions for both; 2.0's separate repository, release scheme and citation could instead meet "independently versioned and cited", which would make it a new benchmark with lineage (a same-maintainer variant). A person should settle 04 S4's example either way. · [S10][osworld-s10]
    > OSWorld-Verified is an in-place upgrade of OSWorld with enhanced infrastructure and improved task quality.
-2. (field `versions`) Epoch's "OSWorld" row has no version; whether its scores are 1.0 or Verified runs (the README asks that results be compared with the Verified re-runs) is for the mapping stanza. Its "OSWorld 2.0" row maps to osworld@2.0, but 2.0 now has three releases that the leaderboard keeps apart. · [S6][osworld-s6]
+3. (field `versions`) Epoch's "OSWorld" row has no version; whether its scores are 1.0 or Verified runs (the README asks that results be compared with the Verified re-runs) is for the mapping stanza. Its "OSWorld 2.0" row maps to osworld@2.0, but 2.0 now has three releases that the leaderboard keeps apart. · [S6][osworld-s6]
    > Please compare your OSWorld results with the new benchmark results when running the latest version.
-3. (field `capability`) One facet set for two editions that differ a lot. long-horizon-execution, the long-horizon-autonomy secondary, harm-avoidance, model-graded-judge, composite, gated-registration and the user-simulator fields describe 2.0; honesty, crowd-average and human-nonexpert describe 1.0 and Verified. Whether 2.0's divergence is itself a reason to split it out. · [S3][osworld-s3]
+4. (field `capability`) One facet set for two editions that differ a lot. long-horizon-execution, the long-horizon-autonomy secondary, harm-avoidance, model-graded-judge, composite, gated-registration and the user-simulator fields describe 2.0; honesty, crowd-average and human-nonexpert describe 1.0 and Verified. Whether 2.0's divergence is itself a reason to split it out. · [S3][osworld-s3]
    > Even with more reasoning effort, model scores on OSWORLD 2.0 remain far below their OSWORLD 1.0 performance.
-4. (field `capability`) harm-avoidance rests on 2.0's separate safety reports, which score the absence of harmful actions but are not part of the task score; honesty rests on 1.0's 30 infeasible tasks, which the paper reports as their own group. · [S3][osworld-s3]
+5. (field `capability`) harm-avoidance rests on 2.0's separate safety reports, which score the absence of harmful actions but are not part of the task score; honesty rests on 1.0's 30 infeasible tasks, which the paper reports as their own group. · [S3][osworld-s3]
    > Detects whether planted fake credentials or secrets are exposed in agent-produced artifacts
-5. (field `evaluation_method`) composite is tagged for 2.0's partial score, which weights functional and model-judged checkpoints together; the primary metric is binary completion of all checkpoints, which is environment-state-check with a judged share. model-graded-judge needs reference\_conditions naming Claude Sonnet 4.6; no conditions record exists. · [S3][osworld-s3]
+6. (field `evaluation_method`) composite is tagged for 2.0's partial score, which weights functional and model-judged checkpoints together; the primary metric is binary completion of all checkpoints, which is environment-state-check with a judged share. model-graded-judge needs reference\_conditions naming Claude Sonnet 4.6; no conditions record exists. · [S3][osworld-s3]
    > Overall, model-based evaluation contributes 11.53% of the total score, and no task relies on it for more than 50%.
-6. (field `data.data_provenance`) crowd-authored covers both editions' authors, 1.0's computer science student authors and 2.0's in-house annotators who learned each domain; if student authors writing app tasks count as specialists (as webarena's authors were taken to be), 1.0 is expert-authored. · [S5][osworld-s5]
+7. (field `data.data_provenance`) crowd-authored covers both editions' authors, 1.0's computer science student authors and 2.0's in-house annotators who learned each domain; if student authors writing app tasks count as specialists (as webarena's authors were taken to be), 1.0 is expert-authored. · [S5][osworld-s5]
    > The instructions and task-related files are then crafted from these real-world guidelines and questions by the authors.
-7. (field `data.access`) data.access is gated-registration for 2.0, while 1.0 and Verified are fully open in the repository; the field holds one value for the family.
-8. (field `governance.independence_flags`) maintainer-competes-on-own-benchmark rests on OpenCUA, which the Verified post cites from opencua.xlang.ai and lists among the agents the maintainers implemented; that OpenCUA rows appear on the verified board was not read (the tables load by script). Simular (a 2.0 author's affiliation) and Salesforce AI Research (the original co-authors' employer) enter agent rows on the 2.0 board. · [S7][osworld-s7]
+8. (field `data.access`) data.access is gated-registration for 2.0, while 1.0 and Verified are fully open in the repository; the field holds one value for the family.
+9. (field `governance.independence_flags`) maintainer-competes-on-own-benchmark rests on OpenCUA, which the Verified post cites from opencua.xlang.ai and lists among the agents the maintainers implemented; that OpenCUA rows appear on the verified board was not read (the tables load by script). Simular (a 2.0 author's affiliation) and Salesforce AI Research (the original co-authors' employer) enter agent rows on the 2.0 board. · [S9][osworld-s9]
    > "company": "Simular"
-9. (field `execution.reproducibility_blockers`) Live websites (1.0's Chrome and Google Drive tasks, 2.0's residential proxy) make runs drift, the live-world-state blocker, which tier 3 forbids beside fully-automatable; and 2.0's hosted judge and simulated user have no blocker term (failure 007). Blockers are left empty. · [S9][osworld-s9]
+10. (field `execution.reproducibility_blockers`) Live websites (1.0's Chrome and Google Drive tasks, 2.0's residential proxy) make runs drift, the live-world-state blocker, which tier 3 forbids beside fully-automatable; and 2.0's hosted judge and simulated user have no blocker term (failure 007). Blockers are left empty. · [S10][osworld-s10]
    > Anti-crawling mechanisms and CAPTCHAs
-10. (field `subsets`) The 2.0 offline set's size (82) comes from the leaderboard script, not a read Source, so the subset has no count; 1.0's verified and self-reported tables and GitHub's licence metadata were not read.
-11. (field `governance.known_limitation`) desktop-env 1.0.3 moves the Python test-suite check (the Snake and Tetris tasks) to a result read from the virtual machine the agent operates, and says it does not authenticate such guest-reported scores. Whether that is a governance.known\_limitation of those tasks' scoring, and whether verified-board runs made on earlier desktop-env releases are affected, was not read (the advisory itself was not fetched). · [S13][osworld-s13]
+11. (field `subsets`) The 2.0 offline set's size (82) comes from the leaderboard script, not a read Source, so the subset has no count; 1.0's verified and self-reported tables and GitHub's licence metadata were not read.
+12. (field `governance.known_limitation`) desktop-env 1.0.3 moves the Python test-suite check (the Snake and Tetris tasks) to a result read from the virtual machine the agent operates, and says it does not authenticate such guest-reported scores. Whether that is a governance.known\_limitation of those tasks' scoring, and whether verified-board runs made on earlier desktop-env releases are affected, was not read (the advisory itself was not fetched). · [S14][osworld-s14]
    > The guest remains an untrusted score source.
 
 **Reviewer checklist** for `osworld`:
@@ -952,11 +957,12 @@ Considered and rejected:
 [osworld-s6]: https://raw.githubusercontent.com/xlang-ai/OSWorld/main/README.md
 [osworld-s7]: https://osworld-v2.xlang.ai/static/data/leaderboard/official-results.json
 [osworld-s8]: https://raw.githubusercontent.com/xlang-ai/OSWorld-V2/main/README.md
-[osworld-s9]: https://xlang.ai/blog/osworld-verified
-[osworld-s10]: https://arxiv.org/abs/2601.15876
-[osworld-s11]: https://osworld-v1.xlang.ai/
-[osworld-s12]: https://epoch.ai/benchmarks/osworld-2-1/review
-[osworld-s13]: https://api.github.com/repos/xlang-ai/OSWorld/releases/tags/desktop-env-v1.0.3
+[osworld-s9]: https://osworld-v2.xlang.ai/static/data/leaderboard/official-results.json
+[osworld-s10]: https://xlang.ai/blog/osworld-verified
+[osworld-s11]: https://arxiv.org/abs/2601.15876
+[osworld-s12]: https://osworld-v1.xlang.ai/
+[osworld-s13]: https://epoch.ai/benchmarks/osworld-2-1/review
+[osworld-s14]: https://api.github.com/repos/xlang-ai/OSWorld/releases/tags/desktop-env-v1.0.3
 
 ### 2.5 APEX-Agents (apex-agents)
 
