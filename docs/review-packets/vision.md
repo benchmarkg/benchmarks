@@ -59,7 +59,7 @@ Not in this packet (22): `cityscapes`, `coco`, `davis-vos`, `dl3dv`, `iam-handwr
 | 2.1 | [BOP (Benchmark for 6D Object Pose Estimation)](#21-bop-benchmark-for-6d-object-pose-estimation-bop) | `detection` | 50 | 10 |
 | 2.2 | [ADE20K](#22-ade20k-ade20k) | `segmentation` | 49 | 11 |
 | 2.3 | [AI City Challenge](#23-ai-city-challenge-ai-city-challenge) | `video-understanding` | 61 | 11 |
-| 2.4 | [ScanNet++](#24-scannet-scannetpp) | `novel-view-synthesis` | 51 | 9 |
+| 2.4 | [ScanNet++](#24-scannet-scannetpp) | `novel-view-synthesis` | 52 | 9 |
 | 2.5 | [ETH3D](#25-eth3d-eth3d) | `multi-view-stereo` | 51 | 10 |
 | 2.6 | [NTIRE Challenges](#26-ntire-challenges-ntire) | `image-restoration-enhancement` | 91 | 11 |
 | 2.7 | [KITTI Vision Benchmark Suite](#27-kitti-vision-benchmark-suite-kitti) | `depth-geometry` | 61 | 10 |
@@ -799,7 +799,7 @@ Considered and rejected:
 
 ### 2.4 ScanNet++ (scannetpp)
 
-`data/benchmarks/vision/scannetpp.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-28 · last verified 2026-11-28
+`data/benchmarks/vision/scannetpp.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-28 · last verified 2026-12-21
 
 *Laser-scanned rooms with DSLR and iPhone captures, for novel view synthesis and 3D semantic and instance labels.*
 
@@ -835,17 +835,22 @@ A dataset of indoor scenes, each captured with a Faro laser scanner at sub-milli
 | S7 | `src-github-scannetpp-readme` | repository · ScanNet++ (GitHub) | [raw.githubusercontent.com/scannetpp/scannetpp/21ba1dc724/README.md](https://raw.githubusercontent.com/scannetpp/scannetpp/21ba1dc724/README.md) | none (withheld) |
 | S8 | `src-arxiv-2610-38951-v1` | preprint · arXiv | [arxiv.org/pdf/2610.38951v1](https://arxiv.org/pdf/2610.38951v1) | none (not-required) |
 | S9 | `src-arxiv-2604-19609-v2` | preprint · arXiv | [arxiv.org/pdf/2604.19609v2](https://arxiv.org/pdf/2604.19609v2) | none (not-required) |
-| S10 | `src-scannetpp-benchmark-docs` | documentation · ScanNet++ (Technical University of Munich) | [scannetpp.mlsg.cit.tum.de/scannetpp/benchmark/docs](https://scannetpp.mlsg.cit.tum.de/scannetpp/benchmark/docs) | [capture 2026-11-28](https://web.archive.org/web/20261128062956/https://scannetpp.mlsg.cit.tum.de/scannetpp/benchmark/docs) |
+| S10 | `src-scannetpp-submission-255-2026-12-21` | leaderboard-page · ScanNet++ (Technical University of Munich) | [scannetpp.mlsg.cit.tum.de/scannetpp/benchmark/submission/view/255](https://scannetpp.mlsg.cit.tum.de/scannetpp/benchmark/submission/view/255) | none (withheld) |
 | S11 | `src-scannetpp-cvpr2024` | documentation · ScanNet++ (Technical University of Munich) | [scannetpp.mlsg.cit.tum.de/scannetpp/cvpr2024](https://scannetpp.mlsg.cit.tum.de/scannetpp/cvpr2024) | none (withheld) |
 | S12 | `src-scannetpp-cvpr2025` | documentation · ScanNet++ (Technical University of Munich) | [scannetpp.mlsg.cit.tum.de/scannetpp/cvpr2025](https://scannetpp.mlsg.cit.tum.de/scannetpp/cvpr2025) | none (withheld) |
 | S13 | `src-scannetpp-cvpr2026` | documentation · ScanNet++ (Technical University of Munich) | [scannetpp.mlsg.cit.tum.de/scannetpp/cvpr2026](https://scannetpp.mlsg.cit.tum.de/scannetpp/cvpr2026) | none (withheld) |
-| S14 | `src-scannetpp-documentation` | documentation · ScanNet++ (Technical University of Munich) | [scannetpp.mlsg.cit.tum.de/scannetpp/documentation](https://scannetpp.mlsg.cit.tum.de/scannetpp/documentation) | [capture 2026-11-28](https://web.archive.org/web/20261128063058/https://scannetpp.mlsg.cit.tum.de/scannetpp/documentation) |
-| S15 | `src-scannetpp-changelog` | documentation · ScanNet++ (Technical University of Munich) | [scannetpp.mlsg.cit.tum.de/scannetpp/changelog](https://scannetpp.mlsg.cit.tum.de/scannetpp/changelog) | [capture 2026-11-28](https://web.archive.org/web/20261128063023/https://scannetpp.mlsg.cit.tum.de/scannetpp/changelog) |
-| S16 | `src-scannetpp-terms-of-use` | documentation · Technical University of Munich | [scannetpp.mlsg.cit.tum.de/scannetpp/static/scannetpp-terms-of-use.pdf](https://scannetpp.mlsg.cit.tum.de/scannetpp/static/scannetpp-terms-of-use.pdf) | [capture 2026-11-28](https://web.archive.org/web/20261128063124/https://scannetpp.mlsg.cit.tum.de/scannetpp/static/scannetpp-terms-of-use.pdf) |
-| S17 | `src-scannetpp-benchmark-insseg` | leaderboard-page · ScanNet++ (Technical University of Munich) | [scannetpp.mlsg.cit.tum.de/scannetpp/benchmark/insseg](https://scannetpp.mlsg.cit.tum.de/scannetpp/benchmark/insseg) | none (withheld) |
-| S18 | `src-scannetpp-home` | documentation · ScanNet++ (Technical University of Munich) | [scannetpp.mlsg.cit.tum.de/scannetpp/](https://scannetpp.mlsg.cit.tum.de/scannetpp/) | none (withheld) |
+| S14 | `src-scannetpp-benchmark-nvs-2026-12-21` | leaderboard-page · ScanNet++ (Technical University of Munich) | [scannetpp.mlsg.cit.tum.de/scannetpp/benchmark/nvs](https://scannetpp.mlsg.cit.tum.de/scannetpp/benchmark/nvs) | none (withheld) |
+| S15 | `src-scannetpp-benchmark-nvs-iphone-2026-12-21` | leaderboard-page · ScanNet++ (Technical University of Munich) | [scannetpp.mlsg.cit.tum.de/scannetpp/benchmark/nvs\_iphone](https://scannetpp.mlsg.cit.tum.de/scannetpp/benchmark/nvs_iphone) | none (withheld) |
+| S16 | `src-scannetpp-benchmark-insseg-2026-12-21` | leaderboard-page · ScanNet++ (Technical University of Munich) | [scannetpp.mlsg.cit.tum.de/scannetpp/benchmark/insseg](https://scannetpp.mlsg.cit.tum.de/scannetpp/benchmark/insseg) | none (withheld) |
+| S17 | `src-scannetpp-benchmark-docs` | documentation · ScanNet++ (Technical University of Munich) | [scannetpp.mlsg.cit.tum.de/scannetpp/benchmark/docs](https://scannetpp.mlsg.cit.tum.de/scannetpp/benchmark/docs) | [capture 2026-11-28](https://web.archive.org/web/20261128062956/https://scannetpp.mlsg.cit.tum.de/scannetpp/benchmark/docs) |
+| S18 | `src-scannetpp-documentation` | documentation · ScanNet++ (Technical University of Munich) | [scannetpp.mlsg.cit.tum.de/scannetpp/documentation](https://scannetpp.mlsg.cit.tum.de/scannetpp/documentation) | [capture 2026-11-28](https://web.archive.org/web/20261128063058/https://scannetpp.mlsg.cit.tum.de/scannetpp/documentation) |
+| S19 | `src-scannetpp-changelog` | documentation · ScanNet++ (Technical University of Munich) | [scannetpp.mlsg.cit.tum.de/scannetpp/changelog](https://scannetpp.mlsg.cit.tum.de/scannetpp/changelog) | [capture 2026-11-28](https://web.archive.org/web/20261128063023/https://scannetpp.mlsg.cit.tum.de/scannetpp/changelog) |
+| S20 | `src-scannetpp-terms-of-use` | documentation · Technical University of Munich | [scannetpp.mlsg.cit.tum.de/scannetpp/static/scannetpp-terms-of-use.pdf](https://scannetpp.mlsg.cit.tum.de/scannetpp/static/scannetpp-terms-of-use.pdf) | [capture 2026-11-28](https://web.archive.org/web/20261128063124/https://scannetpp.mlsg.cit.tum.de/scannetpp/static/scannetpp-terms-of-use.pdf) |
+| S21 | `src-scannetpp-benchmark-insseg` | leaderboard-page · ScanNet++ (Technical University of Munich) | [scannetpp.mlsg.cit.tum.de/scannetpp/benchmark/insseg](https://scannetpp.mlsg.cit.tum.de/scannetpp/benchmark/insseg) | none (withheld) |
+| S22 | `src-scannetpp-submission-251-2026-12-21` | leaderboard-page · ScanNet++ (Technical University of Munich) | [scannetpp.mlsg.cit.tum.de/scannetpp/benchmark/submission/view/251](https://scannetpp.mlsg.cit.tum.de/scannetpp/benchmark/submission/view/251) | none (withheld) |
+| S23 | `src-scannetpp-home` | documentation · ScanNet++ (Technical University of Munich) | [scannetpp.mlsg.cit.tum.de/scannetpp/](https://scannetpp.mlsg.cit.tum.de/scannetpp/) | none (withheld) |
 
-**Evidence** (51 quoted fields), by checklist area:
+**Evidence** (52 quoted fields), by checklist area:
 
 #### scannetpp · Identity and id
 
@@ -885,52 +890,54 @@ Considered and rejected:
 
 #### scannetpp · Task and evaluation
 
-- `learned_entrant_evidence` = system Zip-NeRF · [S4][scannetpp-s4]
+- `learned_entrant_evidence` = system Zip-NeRF · [S14][scannetpp-s14]
   > Zip-NeRF 25.041 0.880 0.325
 - `learned_entrant_evidence` = system Volt · [S9][scannetpp-s9]
   > with test-set scores of 80.5 mIoU on ScanNet, 41.6 mIoU on ScanNet200, and 49.5 mIoU on ScanNet++.
-- `learned_entrant_evidence` = system DVSM-480p · [S3][scannetpp-s3]
+- `learned_entrant_evidence` = system DVSM-480p · [S15][scannetpp-s15]
   > DVSM-480p 19.150 0.870 0.321 22.716 0.879 0.275
+- `learned_entrant_evidence` = system Chord-SPFormer · [S16][scannetpp-s16]
+  > Chord-SPFormer 0.626
 - `reproducible_by_third_party` = true · [S7][scannetpp-s7]
   - why: The toolkit's evaluation scripts are the ones the server runs, so an approved user can score the validation split locally and submit test results; only the maintainers can score the test sets.
   > The evaluation script here is the same that runs on the benchmark server.
-- `task` = exists true; input for DSLR view synthesis, a scene's DSLR training images (fisheye, or undistorted) with COLMAP poses, and the poses of the test views, for iPhone view synthesis, the scene's iPhone RGB-D video with poses for a subset of frames, depth, ARKit poses and IMU data, and the test poses, for the 3D tasks, the scene's laser-scan mesh with its DSLR and iPhone captures; output Rendered images at the test poses (view synthesis); a label per mesh vertex, or three, out of the top 100 classes (semantics); vertex masks with a class and a confidence (instances).; scoring PSNR, SSIM and LPIPS against the held-out DSLR images at 1752 by 1168 (DSLR) or 1920 by 1440 (iPhone, raw and colour-corrected), averaged over all test images, with anonymised pixels excluded; Top-1 and Top-3 IoU per vertex of the decimated mesh against multilabel ground truth; AP25, AP50 and AP over countable classes.; tests_hidden_from_system true · [S10][scannetpp-s10]
+- `task` = exists true; input for DSLR view synthesis, a scene's DSLR training images (fisheye, or undistorted) with COLMAP poses, and the poses of the test views, for iPhone view synthesis, the scene's iPhone RGB-D video with poses for a subset of frames, depth, ARKit poses and IMU data, and the test poses, for the 3D tasks, the scene's laser-scan mesh with its DSLR and iPhone captures; output Rendered images at the test poses (view synthesis); a label per mesh vertex, or three, out of the top 100 classes (semantics); vertex masks with a class and a confidence (instances).; scoring PSNR, SSIM and LPIPS against the held-out DSLR images at 1752 by 1168 (DSLR) or 1920 by 1440 (iPhone, raw and colour-corrected), averaged over all test images, with anonymised pixels excluded; Top-1 and Top-3 IoU per vertex of the decimated mesh against multilabel ground truth; AP25, AP50 and AP over countable classes.; tests_hidden_from_system true · [S17][scannetpp-s17]
   > Benchmark results are evaluated on the hidden test sets, which are not publicly available.
-- `execution.reproducibility_tier` = not-independently-reproducible · [S10][scannetpp-s10]
+- `execution.reproducibility_tier` = not-independently-reproducible · [S17][scannetpp-s17]
   - why: The headline scores are test-set results, which only the maintainers' server can produce; validation scores can be computed with the released scripts once the data has been granted.
   > Benchmark results are evaluated on the hidden test sets, which are not publicly available.
 - `execution.harness` = The scannetpp toolkit's evaluation scripts (eval.nvs for view synthesis, and the semantic and instance evaluation), the same the server runs · [S7][scannetpp-s7]
   > The evaluation script here is the same that runs on the benchmark server.
-- `execution.submission_channel` · [S10][scannetpp-s10]
+- `execution.submission_channel` · [S17][scannetpp-s17]
   > The .zip file should be uploaded to the submission system.
 
 #### scannetpp · Data and licence
 
 - `as_used` = protocol Feed-forward sparse-view synthesis on the validation scenes. A model trained on other data (RealEstate10K) renders three target views from six input views per scene, scored by PSNR, SSIM and LPIPS, with no submission to the server.; split validation · [S8][scannetpp-s8]
   > On ScanNet++ \[51\] it is measured on the validation set, with six input views and three target views per scene.
-- `data.access` = train-open-test-held-out · [S14][scannetpp-s14]
+- `data.access` = train-open-test-held-out · [S18][scannetpp-s18]
   - why: Training and validation data come with images and labels, the NVS test scenes ship without their test photographs or 3D data, and the semantic test labels are withheld; test scores come only from the server.
   > To ensure fair comparison, the scenes in nvs\_test split do not contain 3D information like meshes and iphone depth maps.
-- `data.refresh` = versioned-releases · [S15][scannetpp-s15]
+- `data.refresh` = versioned-releases · [S19][scannetpp-s19]
   - why: The content changed in dated releases. v1 (2023-11-23) released 380 scenes with the NVS and semantic benchmarks; v2 (2024-12-20) added over 600 training scenes, improved poses and annotations across all splits and added the NVS small set; the iPhone NVS board followed on 2025-10-13. The boards score v2 and keep v1's results apart.
   > The benchmark is currently evaluated on the v2 version of the dataset.
 - `data.data_provenance` = real-world-instrument · [S6][scannetpp-s6]
   > each scene captured by a Faro Focus Premium laser scanner at sub-millimeter resolution
-- `data.contamination_risk` = low · [S10][scannetpp-s10]
+- `data.contamination_risk` = low · [S17][scannetpp-s17]
   > The hidden test sets (and hence the submission system) must not be used for ablation studies.
-- `data.dataset_licence` = ScanNet++ Terms of Use (non-commercial research and educational use only) · [S16][scannetpp-s16]
+- `data.dataset_licence` = ScanNet++ Terms of Use (non-commercial research and educational use only) · [S20][scannetpp-s20]
   > Researcher shall use the Database only for non-commercial research and educational purposes.
-- `data.size` = count 50; unit test scenes for DSLR view synthesis (the full set; a 12-scene small set is a subset); subset NVS test set (v2) · [S10][scannetpp-s10]
+- `data.size` = count 50; unit test scenes for DSLR view synthesis (the full set; a 12-scene small set is a subset); subset NVS test set (v2) · [S17][scannetpp-s17]
   > The complete testing set for NVS consists of 50 scenes (full set).
-- `data.size` = count 50; unit test scenes for the semantic and instance tasks; subset semantic test set (v2) · [S14][scannetpp-s14]
+- `data.size` = count 50; unit test scenes for the semantic and instance tasks; subset semantic test set (v2) · [S18][scannetpp-s18]
   > sem\_test.txt: Test set for semantic tasks with 50 scenes
-- `data.size` = count 12; unit test scenes for iPhone view synthesis; subset iPhone NVS test set · [S14][scannetpp-s14]
+- `data.size` = count 12; unit test scenes for iPhone view synthesis; subset iPhone NVS test set · [S18][scannetpp-s18]
   > nvs\_test\_iphone.txt: Test set for NVS with iPhone data with 12 scenes (no scan data)
-- `data.size` = count 1006; unit scenes; subset v2 release · [S14][scannetpp-s14]
+- `data.size` = count 1006; unit scenes; subset v2 release · [S18][scannetpp-s18]
   > The ScanNet++ dataset currently consists of 1006 scenes.
-- `data.size` = count 856; unit training scenes for the NVS and semantic tasks (50 more for validation); subset v2 release · [S14][scannetpp-s14]
+- `data.size` = count 856; unit training scenes for the NVS and semantic tasks (50 more for validation); subset v2 release · [S18][scannetpp-s18]
   > nvs\_sem\_train.txt: Training set for NVS and semantic tasks with 856 scenes
-- `data.size` = count 380; unit scenes; subset v1 release · [S15][scannetpp-s15]
+- `data.size` = count 380; unit scenes; subset v1 release · [S19][scannetpp-s19]
   > Statistic v1 v2 Scenes 380 1006
 - `data.size` = count 460; unit scenes (360 training, 50 validation, 50 test); subset the paper's dataset · [S6][scannetpp-s6]
   > For evaluation, we split the dataset into 360, 50 and 50 training, validation and test scenes respectively following the same scene type distribution.
@@ -938,9 +945,9 @@ Considered and rejected:
   > Our evaluation metrics are peak signal-to-noise ratio (PSNR), structural similarity index measure (SSIM), and learned perceptual image patch similarity (LPIPS).
 - `subsets` = id scannetpp#nvs-dslr; label Novel View Synthesis (DSLR); scored_separately true; capability_override generation-fidelity · [S4][scannetpp-s4]
   > The small set is identical across versions v1 and v2 of the dataset.
-- `subsets` = id scannetpp#nvs-dslr-fisheye; label Novel View Synthesis (DSLR), fisheye track; parent scannetpp#nvs-dslr; scored_separately true; capability_override generation-fidelity · [S10][scannetpp-s10]
+- `subsets` = id scannetpp#nvs-dslr-fisheye; label Novel View Synthesis (DSLR), fisheye track; parent scannetpp#nvs-dslr; scored_separately true; capability_override generation-fidelity · [S17][scannetpp-s17]
   > The NVS benchmark has 2 tracks: fisheye and undistorted.
-- `subsets` = id scannetpp#nvs-dslr-undistorted; label Novel View Synthesis (DSLR), undistorted track; parent scannetpp#nvs-dslr; scored_separately true; capability_override generation-fidelity · [S10][scannetpp-s10]
+- `subsets` = id scannetpp#nvs-dslr-undistorted; label Novel View Synthesis (DSLR), undistorted track; parent scannetpp#nvs-dslr; scored_separately true; capability_override generation-fidelity · [S17][scannetpp-s17]
   > The NVS benchmark has 2 tracks: fisheye and undistorted.
 - `subsets` = id scannetpp#nvs-iphone; label Novel View Synthesis (iPhone); items 12; scored_separately true; capability_override generation-fidelity · [S3][scannetpp-s3]
   > The iPhone NVS test set consists of 12 scenes.
@@ -950,17 +957,17 @@ Considered and rejected:
   > The mesh surface is manually annotated with long-tail labels, of which we pick the top 100 classes.
 - `subsets` = id scannetpp#semantic-segmentation-3d; label 3D Semantic Segmentation; scored_separately true; capability_override perception · [S5][scannetpp-s5]
   > Hence, we evaluate the Top-1 and Top-3 performance of methods.
-- `subsets` = id scannetpp#instance-segmentation-3d; label 3D Instance Segmentation; scored_separately true; capability_override perception · [S17][scannetpp-s17]
+- `subsets` = id scannetpp#instance-segmentation-3d; label 3D Instance Segmentation; scored_separately true; capability_override perception · [S21][scannetpp-s21]
   > We report the mean average precision AP at overlap 0.25 (AP 25%), overlap 0.5 (AP 50%), and over overlaps in the range \[0.5:0.95:0.05\] (AP).
-- `subsets` = id scannetpp#instance-segmentation-3d; label 3D Instance Segmentation; scored_separately true; capability_override perception · [S17][scannetpp-s17]
+- `subsets` = id scannetpp#instance-segmentation-3d; label 3D Instance Segmentation; scored_separately true; capability_override perception · [S21][scannetpp-s21]
   > The set of instance classes is a subset of the 100 semantic classes that includes only the object classes that are countable.
 
 #### scannetpp · Governance and independence
 
-- `governance.maintainer` = The ScanNet++ authors at the Technical University of Munich · [S16][scannetpp-s16]
+- `governance.maintainer` = The ScanNet++ authors at the Technical University of Munich · [S20][scannetpp-s20]
   - why: The terms of use grant access to the database at the Technical University of Munich, the site runs on a TUM host, and all four paper authors list TUM; the repository sits in the scannetpp organisation account. The 2024 to 2026 challenge pages add a co-organiser from Meta, and the 2025 page one from World Labs.
   > receive permission to use the ScanNet++ database (the "Database") at the Technical University of Munich.
-- `governance.submission_process` = held-out-server · [S10][scannetpp-s10]
+- `governance.submission_process` = held-out-server · [S17][scannetpp-s17]
   > A user may create upto 4 submissions for each task.
 - `governance.independence_flags` = flag single-evaluator-private-test-set · [S1][scannetpp-s1]
   > Following ScanNet \[9\], labels of the test set will remain hidden.
@@ -973,8 +980,8 @@ Considered and rejected:
   - why: Results are still produced against the hidden test sets. Volt, a 2026 paper, reports new best test-set semantic scores on ScanNet++ beside ScanNet and ScanNet200, the CVPR 2026 challenge presented winners in June 2026, and the iPhone board was added in October 2025.
   > with test-set scores of 80.5 mIoU on ScanNet, 41.6 mIoU on ScanNet200, and 49.5 mIoU on ScanNet++.
 - `activity` = leaderboard-live-no-round · [S10][scannetpp-s10]
-  - why: The benchmark runs a yearly CVPR workshop challenge, none is open, and the standing server keeps its submission policy and public leaderboards.
-  > It may take upto 24 hours after a valid submission for the results to appear on the public leaderboard.
+  - why: The benchmark runs a yearly CVPR workshop challenge, none is open, and the standing server still posts results after the 2026 round. The DSLR board's new first row, added after 2026-11-28, was last edited on 2026-12-10, the newest date on the submission pages read (they give no creation date).
+  > Last edited 10 December, 2026
 - `events` = name ScanNet++ Novel View Synthesis and 3D Semantic Understanding Challenge, CVPR 2024 workshop (Seattle, 18 June 2024); kind workshop-challenge-on-the-benchmark · [S11][scannetpp-s11]
   > ScanNet++ Novel View Synthesis and 3D Semantic Understanding Challenge CVPR 2024 Workshop, Seattle, USA June 18, 2024
 - `events` = name ScanNet++ Novel View Synthesis and 3D Semantic Understanding Challenge, CVPR 2025 workshop (Nashville, 12 June 2025), the first round on v2; kind workshop-challenge-on-the-benchmark · [S12][scannetpp-s12]
@@ -989,19 +996,19 @@ Considered and rejected:
 1. (field `id`) Identity. This entry is ScanNet++, separate from scannet (the 2017 ScanNet), as that entry's identity check proposed. The stress corpus's scannet record, its Stage 3 classification (taxonomy/\_corpus/classifications/scannet.yaml) and failures 2026-09-28-scannet-001 to -007, the dedup fixture's corpus:scannet record and the vision family example ref scannet in domains.yaml all describe ScanNet++ and should be re-pointed to scannetpp; capabilities.yaml's two scannetpp refs now resolve here. · [S1][scannetpp-s1]
    > Following ScanNet \[9\], labels of the test set will remain hidden.
 2. (field `domain`) domain.primary is vision/novel-view-synthesis on two of the four boards (three of five tables, counting the DSLR tracks); with the iPhone board the count is two to two by board, and a reviewer counting boards could prefer vision/segmentation. The 3D labels' leaves are defined on images (taxonomy/\_failures/2026-11-28-scannetpp-001; Stage 3 abstained on the secondary, scannet-007).
-3. (field `versions`) v2 is a revision, breaking, because the test splits were kept with improved annotations and poses while the boards show v1 and v2 results apart; it could be read as an edition (600 new scenes). The iPhone board is a track-set version with new test scenes; it could equally be only a subset. · [S15][scannetpp-s15]
+3. (field `versions`) v2 is a revision, breaking, because the test splits were kept with improved annotations and poses while the boards show v1 and v2 results apart; it could be read as an edition (600 new scenes). The iPhone board is a track-set version with new test scenes; it could equally be only a subset. · [S19][scannetpp-s19]
    > New scenes are added to the train set. The other splits remain the same, while annotations/poses are improved across all splits.
-4. (field `data.contamination_risk`) contamination\_risk low follows Stage 3 for the view-synthesis boards, whose targets are never released; the 3D boards' test scans are released without labels, which scannet reads as medium. If the 3D boards are weighted equally, medium. · [S14][scannetpp-s14]
+4. (field `data.contamination_risk`) contamination\_risk low follows Stage 3 for the view-synthesis boards, whose targets are never released; the 3D boards' test scans are released without labels, which scannet reads as medium. If the 3D boards are weighted equally, medium. · [S18][scannetpp-s18]
    > To ensure fair comparison, the scenes in nvs\_test split do not contain 3D information like meshes and iphone depth maps.
-5. (field `governance.independence_flags`) Independence. Industry entrants rank high (Horizon Robotics' GLS rows; the leading DSLR rows carry an HW\_GTS prefix, not resolved to a company here), and the 2024 to 2026 organiser lists include a Meta researcher (and a World Labs one in 2025). The boards give author names, not affiliations, so no row was tied to an organiser's company; a reviewer may check. · [S4][scannetpp-s4]
+5. (field `governance.independence_flags`) Independence. Industry entrants rank high (Horizon Robotics' GLS rows; since December 2026 a new entrant leads the DSLR board, its label unquoted here, ahead of rows with an HW\_GTS prefix, neither resolved to a company), and the 2024 to 2026 organiser lists include a Meta researcher (and a World Labs one in 2025). The boards give author names, not affiliations, so no row was tied to an organiser's company; a reviewer may check. · [S4][scannetpp-s4]
    > Horizon-GLS 24.020 0.888 0.295 Horizon Robotic.
-6. (field `activity`) activity leaderboard-live-no-round rests on the policy page and live boards; the boards carry no dates, so whether results still arrive after the CVPR 2026 round could not be read from them (the sweep reported a row edited on 2026-08-26, from a field these pages do not show). Re-check in March 2027 for a CVPR 2027 round. · [S13][scannetpp-s13]
-   > submit your result before May 22 to be considered for the challenge
+6. (field `activity`) activity leaderboard-live-no-round rests on the policy page and live boards. The boards carry no dates, but the submission pages they link give a last-edited date, and results still arrive after the CVPR 2026 round (an instance row edited on 2026-08-26, the date the sweep reported, and new first rows on the DSLR and instance boards edited on 2026-12-10). The pages give no creation date, so newest\_submission is a last-edited date. Re-check in March 2027 for a CVPR 2027 round. · [S22][scannetpp-s22]
+   > Last edited 10 December, 2026
 7. (field `data.size`) The paper describes 460 scenes (360, 50, 50), v1 released 380 and v2 1,006 (856 training, 50 validation, 50 NVS test, 50 semantic test); the paper's split is not the release's, and the NVS and semantic test sets are disjoint. size lists all three. · [S6][scannetpp-s6]
    > For evaluation, we split the dataset into 360, 50 and 50 training, validation and test scenes respectively following the same scene type distribution.
-8. (field `data.access`) data.access train-open-test-held-out with a heavier gate than gated-registration (account, application, approval, hand-signed terms); the access precedence decides, as Stage 3 found (scannet-004). · [S16][scannetpp-s16]
+8. (field `data.access`) data.access train-open-test-held-out with a heavier gate than gated-registration (account, application, approval, hand-signed terms); the access precedence decides, as Stage 3 found (scannet-004). · [S20][scannetpp-s20]
    > Signatures must be handwritten. Digital signatures cannot be accepted.
-9. (field `execution.code_licence`) code\_licence is null. The repository has no licence file, and the site's licence statement covers the data only; the toolkit's terms are unknown. · [S18][scannetpp-s18]
+9. (field `execution.code_licence`) code\_licence is null. The repository has no licence file, and the site's licence statement covers the data only; the toolkit's terms are unknown. · [S23][scannetpp-s23]
    > The ScanNet++ data is released under the ScanNet++ Terms of Use, which you can agree to after signing up.
 
 **Reviewer checklist** for `scannetpp`:
@@ -1024,15 +1031,20 @@ Considered and rejected:
 [scannetpp-s7]: https://raw.githubusercontent.com/scannetpp/scannetpp/21ba1dc724/README.md
 [scannetpp-s8]: https://arxiv.org/pdf/2610.38951v1
 [scannetpp-s9]: https://arxiv.org/pdf/2604.19609v2
-[scannetpp-s10]: https://scannetpp.mlsg.cit.tum.de/scannetpp/benchmark/docs
+[scannetpp-s10]: https://scannetpp.mlsg.cit.tum.de/scannetpp/benchmark/submission/view/255
 [scannetpp-s11]: https://scannetpp.mlsg.cit.tum.de/scannetpp/cvpr2024
 [scannetpp-s12]: https://scannetpp.mlsg.cit.tum.de/scannetpp/cvpr2025
 [scannetpp-s13]: https://scannetpp.mlsg.cit.tum.de/scannetpp/cvpr2026
-[scannetpp-s14]: https://scannetpp.mlsg.cit.tum.de/scannetpp/documentation
-[scannetpp-s15]: https://scannetpp.mlsg.cit.tum.de/scannetpp/changelog
-[scannetpp-s16]: https://scannetpp.mlsg.cit.tum.de/scannetpp/static/scannetpp-terms-of-use.pdf
-[scannetpp-s17]: https://scannetpp.mlsg.cit.tum.de/scannetpp/benchmark/insseg
-[scannetpp-s18]: https://scannetpp.mlsg.cit.tum.de/scannetpp/
+[scannetpp-s14]: https://scannetpp.mlsg.cit.tum.de/scannetpp/benchmark/nvs
+[scannetpp-s15]: https://scannetpp.mlsg.cit.tum.de/scannetpp/benchmark/nvs_iphone
+[scannetpp-s16]: https://scannetpp.mlsg.cit.tum.de/scannetpp/benchmark/insseg
+[scannetpp-s17]: https://scannetpp.mlsg.cit.tum.de/scannetpp/benchmark/docs
+[scannetpp-s18]: https://scannetpp.mlsg.cit.tum.de/scannetpp/documentation
+[scannetpp-s19]: https://scannetpp.mlsg.cit.tum.de/scannetpp/changelog
+[scannetpp-s20]: https://scannetpp.mlsg.cit.tum.de/scannetpp/static/scannetpp-terms-of-use.pdf
+[scannetpp-s21]: https://scannetpp.mlsg.cit.tum.de/scannetpp/benchmark/insseg
+[scannetpp-s22]: https://scannetpp.mlsg.cit.tum.de/scannetpp/benchmark/submission/view/251
+[scannetpp-s23]: https://scannetpp.mlsg.cit.tum.de/scannetpp/
 
 ### 2.5 ETH3D (eth3d)
 
