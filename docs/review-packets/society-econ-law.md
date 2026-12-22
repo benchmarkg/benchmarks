@@ -2,7 +2,7 @@
 
 # Review packet: Society, economics and law
 
-`society-econ-law` · 19 published entries · 11 subdomains · data as of 2026-12-21 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`society-econ-law` · 19 published entries · 11 subdomains · data as of 2026-12-22 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
@@ -59,7 +59,7 @@ Not in this packet (9): `access-to-justice-benchmark`, `biglaw-bench`, `financeb
 | 2.6 | [GLEE](#26-glee-glee) | `economics-simulation` | 42 | 9 |
 | 2.7 | [MathTutorBench](#27-mathtutorbench-mathtutorbench) | `education-tutoring` | 46 | 9 |
 | 2.8 | [ObliQA](#28-obliqa-obliqa) | `policy-analysis` | 41 | 11 |
-| 2.9 | [SimulacraBench](#29-simulacrabench-simulacrabench) | `social-simulation` | 38 | 10 |
+| 2.9 | [SimulacraBench](#29-simulacrabench-simulacrabench) | `social-simulation` | 38 | 12 |
 | 2.10 | [FutureEval](#210-futureeval-futureeval) | `forecasting-prediction-markets` | 44 | 12 |
 
 ### 2.1 Remote Labor Index (remote-labor-index)
@@ -1851,11 +1851,11 @@ Considered and rejected:
 
 ### 2.9 SimulacraBench (simulacrabench)
 
-`data/benchmarks/society-econ-law/simulacrabench.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-11-18
+`data/benchmarks/society-econ-law/simulacrabench.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-22
 
 *A NeurIPS 2026 competition: predict held-out survey answers on unreleased UNHCR, UNICEF and World Bank microdata.*
 
-A NeurIPS 2026 competition that tests how well submitted systems stand in for hard-to-reach populations in behavioural surveys. Three unpublished instruments supply the data: UNHCR's ERPIS household survey of Syrian refugees in four countries of asylum, UNICEF's Faith & Immunisation survey of adults in ten countries, and the World Bank's Skills Assessment of job seekers, mostly in South Africa; together about 40,000 respondents in 14 countries. Each instrument is a respondent-by-question grid. Some respondents are visible in full; for the held-out ones only a few always-visible items are shown, and the system returns a probability distribution over every remaining item's options, including the option that the question was never asked under the survey's skip logic. Entrants upload code, not predictions, and the organisers run it with no network on one H100 against data that never leaves them. Each blank cell is scored by the log score, normalised per instrument so that a uniform guess scores 0 and perfection 1, and the Grand Prize ranks the plain mean of the three instruments' skills. Development-phase scores come back Laplace-noised and rounded to 0.01; the final phase scores one submission per team exactly, on respondents the development phase never touched. The public starter kit holds the schemas (question wording and options only), a generator of invented practice data, the grader and two baselines, a crowd marginal and an LLM prior.
+A NeurIPS 2026 competition that tests how well submitted systems stand in for hard-to-reach populations in behavioural surveys. Three unpublished instruments supply the data: UNHCR's ERPIS household survey of Syrian refugees in four countries of asylum, UNICEF's Faith & Immunisation survey of adults in ten countries, and the World Bank's Skills Assessment of job seekers, mostly in South Africa; together about 40,000 respondents in 14 countries. Each instrument is a respondent-by-question grid. Some respondents are visible in full; for the held-out ones only a few always-visible items are shown, and the system returns a probability distribution over every remaining item's options, including the option that the question was never asked under the survey's skip logic. Entrants upload code, not predictions, and the organisers run it with no network on one H100 against data that never leaves them. Each blank cell is scored by the log score, normalised per instrument so that the crowd marginal (the baseline to beat) scores 0 and perfection 1 (a uniform guess scored 0 until the organisers rescored every submission on 2026-10-26), and the Grand Prize ranks the plain mean of the three instruments' skills. Development-phase scores come back Laplace-noised and rounded to 0.01; the final phase scores one submission per team exactly, on respondents the development phase never touched. The public starter kit holds the schemas (question wording and options only), a generator of invented practice data, the grader and two baselines, a crowd marginal and an LLM prior.
 
 | Classification | |
 | --- | --- |
@@ -1865,7 +1865,7 @@ A NeurIPS 2026 competition that tests how well submitted systems stand in for ha
 | Evaluation methods | uncertainty-calibration-score |
 | Designed for | task-specific-supervised-model, classical-algorithm |
 | Evaluation target · execution mode · ground truth | learned-system · automated · held-out-labels |
-| Lifecycle · activity | active · closed |
+| Lifecycle · activity | mature · closed |
 | Data access · refresh · contamination risk | private-test-server · static · low |
 | Reproducibility tier · harness | not-independently-reproducible · official-harness |
 | Maintainer type · submission process | academic-lab · sandboxed-rerun, publication-gated |
@@ -1881,10 +1881,13 @@ A NeurIPS 2026 competition that tests how well submitted systems stand in for ha
 | S1 | `src-simulacrabench-site` | documentation · SimulacraBench (Stanford Digital Economy Lab) | [simulacrabench.org/](https://simulacrabench.org/) | [capture 2026-10-13](https://web.archive.org/web/20261013235523/https://simulacrabench.org/) |
 | S2 | `src-neurips-2026-competitions-blog` | blog-post · NeurIPS Blog | [blog.neurips.cc/2026/07/28/neurips-2026-competitions-announced/](https://blog.neurips.cc/2026/07/28/neurips-2026-competitions-announced/) | [capture 2026-10-03](https://web.archive.org/web/20261003033649/https://blog.neurips.cc/2026/07/28/neurips-2026-competitions-announced/) |
 | S3 | `src-github-situatedevals-public-readme` | repository · GitHub | [raw.githubusercontent.com/SituatedEvals/public/main/README.md](https://raw.githubusercontent.com/SituatedEvals/public/main/README.md) | [capture 2026-10-14](https://web.archive.org/web/20261014125657/https://raw.githubusercontent.com/SituatedEvals/public/main/README.md) |
-| S4 | `src-simulacrabench-site-2026-12-04` | documentation · SimulacraBench (Stanford Digital Economy Lab) | [simulacrabench.org/](https://simulacrabench.org/) | none (withheld) |
+| S4 | `src-simulacrabench-site-2026-12-22` | documentation · SimulacraBench (Stanford Digital Economy Lab) | [simulacrabench.org/](https://simulacrabench.org/) | none (withheld) |
 | S5 | `src-codabench-simulacrabench` | leaderboard-page · Codabench | [www.codabench.org/api/competitions/17822/](https://www.codabench.org/api/competitions/17822/) | [capture 2026-11-04](https://web.archive.org/web/20261104100429/https://www.codabench.org/api/competitions/17822/) |
-| S6 | `src-simulacrabench-site-2026-11-18` | documentation · SimulacraBench (Stanford Digital Economy Lab) | [simulacrabench.org/](https://simulacrabench.org/) | [capture 2026-11-24](https://web.archive.org/web/20261124170738/https://simulacrabench.org/) |
-| S7 | `src-github-situatedevals-public-config-aa03186` | repository · GitHub | [raw.githubusercontent.com/SituatedEvals/public/aa03186f8f083c7785a1a5...](https://raw.githubusercontent.com/SituatedEvals/public/aa03186f8f083c7785a1a566c802c2077925e265/config.yml) | [capture 2026-11-24](https://web.archive.org/web/20261124164557/https://raw.githubusercontent.com/SituatedEvals/public/aa03186f8f083c7785a1a566c802c2077925e265/config.yml) |
+| S6 | `src-codabench-simulacrabench-2026-12-22` | leaderboard-page · Codabench | [www.codabench.org/api/competitions/17822/](https://www.codabench.org/api/competitions/17822/) | none (withheld) |
+| S7 | `src-simulacrabench-site-2026-12-04` | documentation · SimulacraBench (Stanford Digital Economy Lab) | [simulacrabench.org/](https://simulacrabench.org/) | none (withheld) |
+| S8 | `src-github-situatedevals-public-readme-5c69e17` | repository · GitHub | [raw.githubusercontent.com/SituatedEvals/public/5c69e17b191e82fe867eea...](https://raw.githubusercontent.com/SituatedEvals/public/5c69e17b191e82fe867eea6daf06c8ba8feaf622/README.md) | [capture 2026-12-22](https://web.archive.org/web/20261222205052/https://raw.githubusercontent.com/SituatedEvals/public/5c69e17b191e82fe867eea6daf06c8ba8feaf622/README.md) |
+| S9 | `src-simulacrabench-site-2026-11-18` | documentation · SimulacraBench (Stanford Digital Economy Lab) | [simulacrabench.org/](https://simulacrabench.org/) | [capture 2026-11-24](https://web.archive.org/web/20261124170738/https://simulacrabench.org/) |
+| S10 | `src-github-situatedevals-public-config-aa03186` | repository · GitHub | [raw.githubusercontent.com/SituatedEvals/public/aa03186f8f083c7785a1a5...](https://raw.githubusercontent.com/SituatedEvals/public/aa03186f8f083c7785a1a566c802c2077925e265/config.yml) | [capture 2026-11-24](https://web.archive.org/web/20261124164557/https://raw.githubusercontent.com/SituatedEvals/public/aa03186f8f083c7785a1a566c802c2077925e265/config.yml) |
 
 **Evidence** (38 quoted fields), by checklist area:
 
@@ -1906,7 +1909,7 @@ A NeurIPS 2026 competition that tests how well submitted systems stand in for ha
   - why: The system emits a probability distribution over each blank cell's options and the grader applies a proper log score to it, which the inclusion test names. The site calls the evaluation calibration-first.
   > Calibration-first, log-score evaluation. A proper rule that rewards truthful probabilities, not accuracy on the modal class
 - `evaluation_method` = uncertainty-calibration-score · [S3][simulacrabench-s3]
-  - why: Each blank cell's emitted distribution is scored by the log probability it gave the true answer, a strictly proper rule, after mixing with a flat floor of 0.001; the skill rescales the mean log score by the instrument's uniform reference.
+  - why: Each blank cell's emitted distribution is scored by the log probability it gave the true answer, a strictly proper rule, after mixing with a flat floor of 0.001; the skill rescales the mean log score by the crowd marginal's on the instrument (by the uniform reference until 2026-10-26).
   > The metric is a strictly proper scoring rule, so your best expected score comes from reporting what you actually believe.
 - `designed_for_subjects` = task-specific-supervised-model, classical-algorithm · [S3][simulacrabench-s3]
   - why: The organisers point entrants to statistical and psychometric models fitted on the schema and on the visible rows, which ADR-0020 rules are task-specific-supervised-model. The baseline to beat, the crowd marginal, predicts each item's smoothed visible shares, frequencies tabulated from the data, which classical-algorithm's inclusion test admits.
@@ -1922,7 +1925,7 @@ A NeurIPS 2026 competition that tests how well submitted systems stand in for ha
 - `reproducible_by_third_party` = false · [S1][simulacrabench-s1]
   - why: The grader, schemas and baselines are public, but a score exists only on the custodians' data inside the organisers' runtime.
   > Microdata are not released.
-- `task` = exists true; input one instrument's schema (each item's wording, class, allowed answers and the earlier answer that gates it), a frame of respondents, the visible ones complete and the held-out ones showing only the always-visible (GIVEN) items, with every scored (PREDICT) cell blank; output One probability vector per blank cell, in the schema's item order, over that item's options plus a final slot for "never asked" (NA\_GATED); predict() is called once per instrument.; scoring The log of the probability given to the answer actually there, after renormalising and mixing with a flat vector at a floor of 0.001, averaged over blank cells; skill = 1 + log score / U, where U is the mean of log K over the instrument's scored items, so a uniform guess scores 0 and perfection 1. The Grand Prize is the plain mean of the three instruments' skills. Development scores are Laplace-noised and rounded to 0.01; final scores are exact, and teams not distinguishable under a pre-specified paired bootstrap are tied.; tests_hidden_from_system true · [S3][simulacrabench-s3]
+- `task` = exists true; input one instrument's schema (each item's wording, class, allowed answers and the earlier answer that gates it), a frame of respondents, the visible ones complete and the held-out ones showing only the always-visible (GIVEN) items, with every scored (PREDICT) cell blank; output One probability vector per blank cell, in the schema's item order, over that item's options plus a final slot for "never asked" (NA\_GATED); predict() is called once per instrument.; scoring The log of the probability given to the answer actually there, after renormalising and mixing with a flat vector at a floor of 0.001, averaged over blank cells; skill = 1 + log score / R, where R is the crowd marginal's surprisal on the instrument's held-out cells (its log score, sign flipped), fixed per instrument and phase, so the crowd marginal scores 0, perfection 1 and a uniform guess well below 0. Until 2026-10-26 the reference was U, the mean of log K over the scored items, so a uniform guess scored 0; the organisers then rescored every submission, and historical scoring archives keep the uniform values. The Grand Prize is the plain mean of the three instruments' skills. Development scores are the uniform-scale skill Laplace-noised and rounded to 0.01, then converted to the marginal scale; final scores are exact, and teams not distinguishable under a pre-specified paired bootstrap are tied.; tests_hidden_from_system true · [S3][simulacrabench-s3]
   > Every scored answer is categorical, drawn from that question's own options.
 - `execution.compute_tier` = provided-allocation · [S1][simulacrabench-s1]
   - why: Every official score comes from running the submission on hardware the organisers supply.
@@ -1932,8 +1935,8 @@ A NeurIPS 2026 competition that tests how well submitted systems stand in for ha
   > Microdata are not released.
 - `execution.reproducibility_blockers` = unreleasable-data, private-test-set · [S3][simulacrabench-s3]
   > The answer key is not among them and never enters the container.
-- `execution.harness` = score.py in SituatedEvals/public (Codabench's scoring programs are pinned to its revision a3e0a2a7) · [S5][simulacrabench-s5]
-  > Pinned SituatedEvals/public role-based scoring program for Development (Phase 1), revision a3e0a2a7.
+- `execution.harness` = score.py in SituatedEvals/public, marginal scoring since aa03186 (2026-10-26); on Codabench the ingestion programs stay pinned to revision a3e0a2a7, and the scoring programs are the marginal-v1 dev and test programs of 2026-10-26 · [S6][simulacrabench-s6]
+  > "name":"SimulacraBench marginal-v1 dev 2026-10-26","type":"scoring\_program"
 - `aggregation_policy` = official-aggregate · [S3][simulacrabench-s3]
   - why: The Grand Prize ranks the plain mean of the three instruments' skills, and each instrument's skill has its own column and track prize.
   > The skills across datasets are taken as a flat mean for the grand prize number.
@@ -1950,9 +1953,9 @@ A NeurIPS 2026 competition that tests how well submitted systems stand in for ha
   > under separate confidentiality agreements
 - `data.contamination_evidence` = stance against · [S1][simulacrabench-s1]
   > Three unpublished datasets from UNHCR, UNICEF, and World Bank programs, not in any pretraining corpus.
-- `data.ceiling_anchor_type` = theoretical-maximum · [S1][simulacrabench-s1]
+- `data.ceiling_anchor_type` = theoretical-maximum · [S4][simulacrabench-s4]
   - why: The skill is bounded at 1 by construction. Perfect prediction of individual answers is not attainable, and no source reports a measured ceiling such as test-retest agreement.
-  > normalised so a uniform guess scores 0 and perfection scores 1
+  > normalised so the crowd marginal scores 0 and perfection scores 1.
 - `data.size` = count 40000; unit respondents, approximately, across 14 countries (all three instruments) · [S1][simulacrabench-s1]
   > \~40,000 respondents across 14 countries
 - `data.size` = count 10300; unit respondents (two waves, four countries); subset simulacrabench#unhcr-erpis · [S1][simulacrabench-s1]
@@ -1987,32 +1990,38 @@ A NeurIPS 2026 competition that tests how well submitted systems stand in for ha
 
 #### simulacrabench · Lifecycle and activity
 
-- `lifecycle` = active · [S4][simulacrabench-s4]
-  - why: Results are still being produced. The competition closed on 2026-11-20 with its winners announced, and the winning teams will present their work at the NeurIPS 2026 session, still to come when read on 2026-12-04, which active's inclusion test covers. mature, whose definition covers a competition its maintainer has ended with a settled record, is the other reading (see review\_checks).
-  > present their work at NeurIPS and have the opportunity to discuss their approaches directly with the teams responsible for the datasets.
+- `lifecycle` = mature · [S4][simulacrabench-s4]
+  - why: The organisers have ended the competition and its record is settled. Submissions closed on 2026-11-20, the winners were announced, and by 2026-12-22 the NeurIPS 2026 session, the last step the site announced, had taken place. The starter kit, the grader and the final leaderboard stay public, while the held-out microdata stay with their custodians, so no new score can be produced. mature's definition covers an instrument whose maintainer has ended its competition; active was the reading while the session was still to come (see review\_checks).
+  > At NeurIPS The NeurIPS 2026 session featured a panel discussion, presentations by winning teams, an award ceremony and a poster exhibition.
 - `activity` = closed · [S4][simulacrabench-s4]
-  - why: Submissions closed on 2026-11-20 and the winners are announced, with no later edition announced (read 2026-12-04). closed's inclusion test decides (a submission route existed and none is open now); results-pending's exclusion test rules that term out once the results are published and no further round is expected.
+  - why: Submissions closed on 2026-11-20 and the winners are announced, with no later edition announced (read 2026-12-04 and 2026-12-22). closed's inclusion test decides (a submission route existed and none is open now); results-pending's exclusion test rules that term out once the results are published and no further round is expected.
   > The competition has concluded and the winners are announced.
-- `history` = date 2026-08-17; event channel-opened; field governance.submission\_process; to sandboxed-rerun · [S5][simulacrabench-s5]
-  > "start":"2026-08-17T00:00:00Z","end":"2026-11-14T07:55:00Z","name":"Development"
-- `history` = date 2026-11-20; event channel-closed; field governance.submission\_process; from sandboxed-rerun · [S4][simulacrabench-s4]
+- `history` = date 2026-08-17; event channel-opened; field governance.submission\_process; to sandboxed-rerun · [S6][simulacrabench-s6]
+  > "start":"2026-08-17T00:00:00Z","end":"2026-11-14T12:00:00Z","name":"Development"
+- `history` = date 2026-11-20; event channel-closed; field governance.submission\_process; from sandboxed-rerun · [S7][simulacrabench-s7]
   > Submissions closed November 20, 2026, 7:00 AM EST.
 
-**Open review checks** (10):
+**Open review checks** (12):
 
 1. (field `capability`) calibration-uncertainty is the only capability, assigned on its inclusion test (a scored distribution). Its definition, a system's confidence in its own output, fits a distribution over another person's answer loosely, and the benchmark's central claim, faithful simulation of a population, has no term (taxonomy/\_failures/2026-09-28-simulacrabench-001 proposes population-response-modelling).
-2. (field `governance.submission_process`) publication-gated rests on Codabench's Terms (rule 7). The site says only winning teams supply a method description and everyone else submits code alone; if the site's reading holds, the requirement is for prizes only and the term goes. · [S5][simulacrabench-s5]
-   > Each Test submission must be accompanied by a 4-page method description.
+2. (field `governance.submission_process`) publication-gated rests on Codabench's Terms (rule 7), which on 2026-12-22 send each Test submission's 4-page method description to OpenReview. The site, which on 2026-12-04 said only winning teams supplied one, now keeps its rules "as they stood during the competition" and says all teams had to submit a writeup with their source code, so the term holds. · [S6][simulacrabench-s6]
+   > Each Test submission must be accompanied by a 4-page method description to be submitted on OpenReview
 3. (field `governance.independence_flags`) taxonomy/governance.yaml gives simulacrabench as no-known-conflict's qualifying example, but that term's inclusion test needs every other flag not to apply, and single-evaluator-private-test-set does (the organisers hold the data and run every submission, as for habitat-challenge and virtual-cell-challenge). The example or this entry needs to change.
 4. (field `designed_for_subjects`) designed\_for\_subjects leaves out instruction-tuned-model although the site frames the task as LLMs as simulacra and one baseline is an LLM prior. Adding it would resolve the \[uncertainty-calibration-score, instruction-tuned-model\] pair to the forecasting profile, making lead\_time and resolution\_window material for a benchmark that forecasts nothing; the profile rule would need the fix, not a waiver. · [S1][simulacrabench-s1]
    > using LLMs as simulacra of specific populations to pre-test instruments, impute non-response, and run subgroup what-ifs
 5. (field `learned_entrant_evidence`) learned\_entrant\_evidence is the organisers' LLM-prior baseline, whose score on the real data no source shows. The development board (127 rows on 2026-10-14) names users, not systems, and is not cited because its rows carry participants' names and affiliations.
 6. (field `data.size`) The headline size is the site's "\~40,000 respondents"; the per-instrument totals it tabulates sum to 37,000. · [S1][simulacrabench-s1]
    > N total 10,300 19,800 6,900
-7. (field `lifecycle`) lifecycle reads active while the NeurIPS session, where the winning teams present, is still to come. The competition has ended with its winners announced, no paper and no later edition announced, so mature may fit after the session.
+7. (field `lifecycle`) lifecycle moved from active to mature on 2026-12-22, once the NeurIPS session had taken place, as this check foresaw on 2026-12-04. mature's inclusion test also asks that the instrument stay in use; the starter kit and grader are public but the held-out microdata are not, so no new score can be produced. If no one reports on it, dormant will follow in time. · [S4][simulacrabench-s4]
+   > The rules are kept here as they stood during the competition.
 8. (field `activity`) activity reads closed because SimulacraBench ran as one NeurIPS 2026 competition and no later edition is announced; if one is, between-rounds is the reading until its round opens.
-9. (field `execution.harness`) Codabench's record, re-read on 2026-12-04, no longer carries three of the four quotes taken from it. The scoring program has a new revision; the development phase now ends at 12:00 UTC, not 07:55 UTC, on 2026-11-14; and rule 7 now says where the method description is submitted (OpenReview). These facts stand on the 2026-10-14 reading; a new Source for the record would bring them up to date.
-10. (field `data.submission_limit`) The development phase's daily quota is three on today's site and in config.yml from 2026-10-26, where the site read on 2026-10-14 said one. Whether Codabench's phase allowed one a day until late October and three after, or three throughout, is not settled; Codabench's record, read again on 2026-12-04, gives three a day for the development phase, but it shows only the current setting. · [S1][simulacrabench-s1]
+9. (field `execution.harness`) Codabench's record, read again on 2026-12-22 as a new Source, carries the facts that the 2026-12-04 reading found changed. The scoring programs are the marginal-v1 programs of 2026-10-26; the development phase ends at 12:00 UTC, not 07:55 UTC, on 2026-11-14; and rule 7 sends the method description to OpenReview. execution.harness, history and the publication-gated check now cite it. · [S6][simulacrabench-s6]
+   > Scores now use the marginal-count baseline, with separate DEV and TEST references.
+10. (field `task.scoring`) Scores before and after 2026-10-26 sit on different scales. The organisers rescored every submission against the crowd marginal, so a skill from the 2026-10-14 development board (the header's top of 0.65) or from a scoring archive downloaded before the update is uniform-scale, and the leaderboard's and the winners' are marginal-scale. A claim quoting a SimulacraBench skill needs to say which. The per-instrument marginal references are not published; the subsets' notes keep the uniform ones. · [S8][simulacrabench-s8]
+   > Historical scoring ZIPs from before the October 26, 2026 update retain their original uniform-baseline values for reproducibility.
+11. (field `subsets`) The World Bank instrument's scored items. The site's datasets table gives 76 on 2026-12-22, where its Results section beside it, the 2026-10-14 table and this entry give 73; the schema in the starter kit was not recounted. items stays 73. · [S4][simulacrabench-s4]
+   > Always visible (GIVEN) 17 7 9 Scored (PREDICT) 213 12 76
+12. (field `data.submission_limit`) The development phase's daily quota is three on today's site and in config.yml from 2026-10-26, where the site read on 2026-10-14 said one. Whether Codabench's phase allowed one a day until late October and three after, or three throughout, is not settled; Codabench's record, read again on 2026-12-04, gives three a day for the development phase, but it shows only the current setting. · [S1][simulacrabench-s1]
    > one leaderboard submission
 
 **Reviewer checklist** for `simulacrabench`:
@@ -2031,8 +2040,11 @@ A NeurIPS 2026 competition that tests how well submitted systems stand in for ha
 [simulacrabench-s3]: https://raw.githubusercontent.com/SituatedEvals/public/main/README.md
 [simulacrabench-s4]: https://simulacrabench.org/
 [simulacrabench-s5]: https://www.codabench.org/api/competitions/17822/
-[simulacrabench-s6]: https://simulacrabench.org/
-[simulacrabench-s7]: https://raw.githubusercontent.com/SituatedEvals/public/aa03186f8f083c7785a1a566c802c2077925e265/config.yml
+[simulacrabench-s6]: https://www.codabench.org/api/competitions/17822/
+[simulacrabench-s7]: https://simulacrabench.org/
+[simulacrabench-s8]: https://raw.githubusercontent.com/SituatedEvals/public/5c69e17b191e82fe867eea6daf06c8ba8feaf622/README.md
+[simulacrabench-s9]: https://simulacrabench.org/
+[simulacrabench-s10]: https://raw.githubusercontent.com/SituatedEvals/public/aa03186f8f083c7785a1a566c802c2077925e265/config.yml
 
 ### 2.10 FutureEval (futureeval)
 
