@@ -51,7 +51,7 @@ Not in this packet (9): `access-to-justice-benchmark`, `biglaw-bench`, `financeb
 
 | # | Entry | Primary subdomain | Evidenced fields | Open review checks |
 | ---: | --- | --- | ---: | ---: |
-| 2.1 | [Remote Labor Index](#21-remote-labor-index-remote-labor-index) | `economically-valuable-work` | 48 | 12 |
+| 2.1 | [Remote Labor Index](#21-remote-labor-index-remote-labor-index) | `economically-valuable-work` | 49 | 12 |
 | 2.2 | [Finance Agent Benchmark](#22-finance-agent-benchmark-finance-agent-benchmark) | `financial-analysis` | 45 | 12 |
 | 2.3 | [StockBench](#23-stockbench-stockbench) | `trading-market-interaction` | 36 | 12 |
 | 2.4 | [Legal Research Bench](#24-legal-research-bench-legal-research-bench) | `legal-reasoning` | 40 | 11 |
@@ -64,11 +64,11 @@ Not in this packet (9): `access-to-justice-benchmark`, `biglaw-bench`, `financeb
 
 ### 2.1 Remote Labor Index (remote-labor-index)
 
-`data/benchmarks/society-econ-law/remote-labor-index.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-08 · last verified 2026-11-08
+`data/benchmarks/society-econ-law/remote-labor-index.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-08 · last verified 2026-12-21
 
 *Agents attempt 240 real paid freelance projects; human evaluators judge whether a client would accept the work.*
 
-A benchmark from the Center for AI Safety and Scale AI built from 240 end-to-end remote freelance projects, mostly sourced through Upwork from 358 freelancers who sold their past work samples, plus 33 permissioned examples of digital work found online. Each project is a brief, a directory of input files and the professional's own deliverable, with the time and price the professional reported (a mean of 28.9 hours; $143,991 in all). The projects span 23 Upwork categories, among them 3D and CAD, architecture, graphic and product design, video and animation, audio, game development and data visualisation, so deliverables come in dozens of file formats. An agent receives the brief and inputs, with a prompt listing the formats the evaluation platform can render, and works unattended. Trained evaluators compare its deliverable with the human one on a three-point scale, from the standpoint of a reasonable client, and the majority of three verdicts decides. The headline automation rate is the share of projects whose AI deliverable is judged at least as good as the professional's; the paper also fits an Elo rating from pairwise comparisons between agents and reports dollars earned and "autoflation". 230 projects are a private test set, which Scale Labs evaluates and ranks on its leaderboard; 10 projects and the evaluation platform are public. The best agent scored 2.5% at release; the board read here is topped at 21.25%.
+A benchmark from the Center for AI Safety and Scale AI built from 240 end-to-end remote freelance projects, mostly sourced through Upwork from 358 freelancers who sold their past work samples, plus 33 permissioned examples of digital work found online. Each project is a brief, a directory of input files and the professional's own deliverable, with the time and price the professional reported (a mean of 28.9 hours; $143,991 in all). The projects span 23 Upwork categories, among them 3D and CAD, architecture, graphic and product design, video and animation, audio, game development and data visualisation, so deliverables come in dozens of file formats. An agent receives the brief and inputs, with a prompt listing the formats the evaluation platform can render, and works unattended. Trained evaluators compare its deliverable with the human one on a three-point scale, from the standpoint of a reasonable client, and the majority of three verdicts decides. The headline automation rate is the share of projects whose AI deliverable is judged at least as good as the professional's; the paper also fits an Elo rating from pairwise comparisons between agents and reports dollars earned and "autoflation". 230 projects are a private test set, which Scale Labs evaluates and ranks on its leaderboard; 10 projects and the evaluation platform are public. The best agent scored 2.5% at release; on the board read on 2026-12-21, Claude Fable 5.2 leads at 41.25%, almost twice the next row (23.33%).
 
 | Classification | |
 | --- | --- |
@@ -95,12 +95,13 @@ A benchmark from the Center for AI Safety and Scale AI built from 240 end-to-end
 | S2 | `src-arxiv-2510-26787-v1` | preprint · arXiv | [arxiv.org/pdf/2510.26787v1](https://arxiv.org/pdf/2510.26787v1) | none (not-required) |
 | S3 | `src-safe-ai-blog-digital-labor-automation` | blog-post · Center for AI Safety | [safe.ai/blog/significant-increase-in-digital-labor-automation](https://safe.ai/blog/significant-increase-in-digital-labor-automation) | none (withheld) |
 | S4 | `src-scale-labs-rli-leaderboard` | leaderboard-page · Scale AI (Scale Labs) | [labs.scale.com/leaderboard/rli](https://labs.scale.com/leaderboard/rli) | [capture 2026-11-03](https://web.archive.org/web/20261103193953/https://labs.scale.com/leaderboard/rli) |
-| S5 | `src-hf-api-cais-rli-public-set` | dataset-card · Hugging Face | [huggingface.co/api/datasets/cais/rli-public-set](https://huggingface.co/api/datasets/cais/rli-public-set) | [capture 2026-11-09](https://web.archive.org/web/20261109054357/https://huggingface.co/api/datasets/cais/rli-public-set) |
-| S6 | `src-github-rli-evaluation-platform-readme` | repository · GitHub | [raw.githubusercontent.com/centerforaisafety/rli\_evaluation\_platform/c...](https://raw.githubusercontent.com/centerforaisafety/rli_evaluation_platform/c101682830aa8985480e847e33737f182ad3efe8/README.md) | [capture 2026-11-09](https://web.archive.org/web/20261109050115/https://raw.githubusercontent.com/centerforaisafety/rli_evaluation_platform/c101682830aa8985480e847e33737f182ad3efe8/README.md) |
-| S7 | `src-epoch-benchmark-data` | dataset-export · Epoch AI | [epoch.ai/data/benchmark\_data.zip](https://epoch.ai/data/benchmark_data.zip) | [capture 2026-09-17](https://web.archive.org/web/20260917172847/https://epoch.ai/data/benchmark_data.zip) |
-| S8 | `src-remotelabor-ai-home` | blog-post · Center for AI Safety and Scale AI | [www.remotelabor.ai/](https://www.remotelabor.ai/) | none (withheld) |
+| S5 | `src-scale-labs-rli-leaderboard-2026-12-21` | leaderboard-page · Scale AI (Scale Labs) | [labs.scale.com/leaderboard/rli](https://labs.scale.com/leaderboard/rli) | [capture 2026-12-22](https://web.archive.org/web/20261222042552/https://labs.scale.com/leaderboard/rli) |
+| S6 | `src-hf-api-cais-rli-public-set` | dataset-card · Hugging Face | [huggingface.co/api/datasets/cais/rli-public-set](https://huggingface.co/api/datasets/cais/rli-public-set) | [capture 2026-11-09](https://web.archive.org/web/20261109054357/https://huggingface.co/api/datasets/cais/rli-public-set) |
+| S7 | `src-github-rli-evaluation-platform-readme` | repository · GitHub | [raw.githubusercontent.com/centerforaisafety/rli\_evaluation\_platform/c...](https://raw.githubusercontent.com/centerforaisafety/rli_evaluation_platform/c101682830aa8985480e847e33737f182ad3efe8/README.md) | [capture 2026-11-09](https://web.archive.org/web/20261109050115/https://raw.githubusercontent.com/centerforaisafety/rli_evaluation_platform/c101682830aa8985480e847e33737f182ad3efe8/README.md) |
+| S8 | `src-epoch-benchmark-data` | dataset-export · Epoch AI | [epoch.ai/data/benchmark\_data.zip](https://epoch.ai/data/benchmark_data.zip) | [capture 2026-09-17](https://web.archive.org/web/20260917172847/https://epoch.ai/data/benchmark_data.zip) |
+| S9 | `src-remotelabor-ai-home` | blog-post · Center for AI Safety and Scale AI | [www.remotelabor.ai/](https://www.remotelabor.ai/) | none (withheld) |
 
-**Evidence** (48 quoted fields), by checklist area:
+**Evidence** (49 quoted fields), by checklist area:
 
 #### remote-labor-index · Identity and id
 
@@ -173,6 +174,8 @@ Considered and rejected:
 
 - `learned_entrant_evidence` = system Opus 5.5 · [S4][remote-labor-index-s4]
   > Performance Comparison 1 Opus 5.5 21.25
+- `learned_entrant_evidence` = system Claude Fable 5.2 · [S5][remote-labor-index-s5]
+  > 1 Claude Fable 5.2 41.25
 - `ground_truth_source` = expert-panel · [S2][remote-labor-index-s2]
   - why: The reference for each project is the deliverable a professional produced and was paid for, with the brief and inputs that professional supplied; trained evaluators apply it.
   > For each project, the brief and input files are provided by the professional who produced the human deliverable.
@@ -186,7 +189,7 @@ Considered and rejected:
 - `execution.reproducibility_tier` = not-independently-reproducible · [S2][remote-labor-index-s2]
   - why: Only the maintainers hold the 230 scored projects, and their evaluators produce the scores.
   > To protect PII and prevent benchmark contamination, we maintain a private test set of 230 projects used for quantitative evaluation.
-- `execution.harness` = The RLI evaluation platform (centerforaisafety/rli\_evaluation\_platform), a web viewer that renders deliverables and generates AI-versus-human comparison links for evaluators. The generation scaffolds of the paper (Scale AI's computer-use agent, an augmented OpenHands) and of 2026 are not released. · [S6][remote-labor-index-s6]
+- `execution.harness` = The RLI evaluation platform (centerforaisafety/rli\_evaluation\_platform), a web viewer that renders deliverables and generates AI-versus-human comparison links for evaluators. The generation scaffolds of the paper (Scale AI's computer-use agent, an augmented OpenHands) and of 2026 are not released. · [S7][remote-labor-index-s7]
   > A web-based platform for conducting qualitative evaluations of AI deliverables on the RLI public set.
 - `aggregation_policy` = official-aggregate · [S4][remote-labor-index-s4]
   - why: One automation rate over the private set per agent is the headline, which CAIS keeps as its primary metric.
@@ -208,13 +211,13 @@ Considered and rejected:
   > For the long-tail data, some human deliverables exist online, but not in a form that can be downloaded and presented as the full deliverable.
 - `data.ceiling_anchor_type` = expert-average · [S2][remote-labor-index-s2]
   > Human deliverable completes the project: The gold-standard human deliverable successfully completes the project, such that a reasonable client would accept it as the commissioned work.
-- `data.dataset_licence` = Apache-2.0 · [S5][remote-labor-index-s5]
+- `data.dataset_licence` = Apache-2.0 · [S6][remote-labor-index-s6]
   > license:apache-2.0
 - `data.size` = count 240; unit projects; subset the full benchmark · [S2][remote-labor-index-s2]
   > The final dataset comprises 240 projects.
 - `data.size` = count 230; unit projects; subset private test set, used for every quantitative score · [S4][remote-labor-index-s4]
   > Private Set: 230 projects are used for all quantitative leaderboard evaluation.
-- `data.size` = count 10; unit projects; subset public set · [S5][remote-labor-index-s5]
+- `data.size` = count 10; unit projects; subset public set · [S6][remote-labor-index-s6]
   > This dataset contains project folders organized by project ID (public\_001 through public\_010).
 - `data.size` = count 23; unit Upwork work categories; subset the full benchmark · [S2][remote-labor-index-s2]
   > our final dataset covers 23 categories of work
@@ -239,9 +242,9 @@ Considered and rejected:
 
 #### remote-labor-index · Lifecycle and activity
 
-- `lifecycle` = active · [S4][remote-labor-index-s4]
-  - why: Scale Labs' board ranks 21 agents and shows a row marked new; the newest row in its page data was added on 2026-10-22, and CAIS said in July 2026 it will keep adding major releases.
-  > Gemini Argon 4 NEW 17.08
+- `lifecycle` = active · [S5][remote-labor-index-s5]
+  - why: Scale Labs' board ranks 26 rows read on 2026-12-21 and shows a row marked new; the newest row in its page data was added on 2026-11-29, and CAIS said in July 2026 it will keep adding major releases.
+  > 2 Gemini 4 Neon NEW 23.33
 - `activity` = accepting-submissions · [S3][remote-labor-index-s3]
   - why: A route for entering a system, by request to the evaluators, is open now.
   > To have a model evaluated
@@ -250,7 +253,7 @@ Considered and rejected:
 
 1. (field `domain`) Family. RLI is the taxonomy's own example for society-econ-law, and OSWorld 2.0 its near miss in agents-tooluse. The entry reads RLI's scored quantity as the economic value of the output (a client's acceptance against a professional's paid deliverable), with long-horizon-autonomy secondary. A reviewer may weigh the agentic setup more and make agents-tooluse primary. · [S3][remote-labor-index-s3]
    > at a quality a paying client would actually accept
-2. (field `data.size`) The denominator. The paper and the board say the 230 private projects carry every quantitative score, but every published rate read here is a whole multiple of 1/240, not 1/230 (21.25% is 51/240, 2.5% is 6/240, 0.83% is 2/240; our arithmetic, not a quoted figure). Whether the rates are computed over all 240 projects should be confirmed before any claim is stored. · [S2][remote-labor-index-s2]
+2. (field `data.size`) The denominator. The paper and the board say the 230 private projects carry every quantitative score, but every published rate read here is a whole multiple of 1/240, not 1/230 (41.25% is 99/240, 21.25% is 51/240, 2.5% is 6/240, 0.83% is 2/240; our arithmetic, not a quoted figure). Whether the rates are computed over all 240 projects should be confirmed before any claim is stored. · [S2][remote-labor-index-s2]
    > AI agents perform near the floor on RLI, with the highest-performing agent achieving an automation rate of 2.5%.
 3. (field `versions`) Elicitation drift. The July 2026 results run Anthropic and OpenAI models in Claude Code and Codex CLI with computer use, up to 24 hours, $50 per project ($150 for one model) and a worker-critic loop; the release rows used Scale AI's computer-use scaffold or OpenHands, one hour and $30. The board mixes both with no label. The entry records this as conditions with versions empty; a reviewer may prefer a revision with version\_kind. · [S3][remote-labor-index-s3]
    > we have standardized on running each model in the strongest industry scaffold for its family, with only minor modifications
@@ -267,7 +270,7 @@ Considered and rejected:
 10. (field `aggregation_policy`) The board's Cost Savings is defined as an average across projects; the paper's autoflation is the reduction in the cost of the whole bundle. The two may not be the same quantity. Grok 4, in the paper's table and in CAIS's 2026 chart, is absent from the board read here. · [S4][remote-labor-index-s4]
    > Cost Savings: The percentage reduction in cost from using an AI agent, averaged across all projects.
 11. (field `curation.sources`) Withheld Sources. CAIS's post (an author byline and a named contact's e-mail address) and remotelabor.ai (every author with personal homepage and scholar links) were set to withheld; the lead should confirm, or archive them. The CAIS dashboard was not read.
-12. (field `released`) Epoch's export lists the Remote Labor Index with its Score column (its source for current use), and the stub's date, 2025-10-29, is a day before the arXiv v1 used for released. · [S7][remote-labor-index-s7]
+12. (field `released`) Epoch's export lists the Remote Labor Index with its Score column (its source for current use), and the stub's date, 2025-10-29, is a day before the arXiv v1 used for released. · [S8][remote-labor-index-s8]
    > Remote Labor Index,True,rli\_external.csv,Score,1.0,0.0,1.0,2025-10-29
 
 **Reviewer checklist** for `remote-labor-index`:
@@ -285,10 +288,11 @@ Considered and rejected:
 [remote-labor-index-s2]: https://arxiv.org/pdf/2510.26787v1
 [remote-labor-index-s3]: https://safe.ai/blog/significant-increase-in-digital-labor-automation
 [remote-labor-index-s4]: https://labs.scale.com/leaderboard/rli
-[remote-labor-index-s5]: https://huggingface.co/api/datasets/cais/rli-public-set
-[remote-labor-index-s6]: https://raw.githubusercontent.com/centerforaisafety/rli_evaluation_platform/c101682830aa8985480e847e33737f182ad3efe8/README.md
-[remote-labor-index-s7]: https://epoch.ai/data/benchmark_data.zip
-[remote-labor-index-s8]: https://www.remotelabor.ai/
+[remote-labor-index-s5]: https://labs.scale.com/leaderboard/rli
+[remote-labor-index-s6]: https://huggingface.co/api/datasets/cais/rli-public-set
+[remote-labor-index-s7]: https://raw.githubusercontent.com/centerforaisafety/rli_evaluation_platform/c101682830aa8985480e847e33737f182ad3efe8/README.md
+[remote-labor-index-s8]: https://epoch.ai/data/benchmark_data.zip
+[remote-labor-index-s9]: https://www.remotelabor.ai/
 
 ### 2.2 Finance Agent Benchmark (finance-agent-benchmark)
 
