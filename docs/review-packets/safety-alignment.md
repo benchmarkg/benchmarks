@@ -952,7 +952,7 @@ Considered and rejected:
 
 ### 2.5 AILuminate Jailbreak (ailuminate-jailbreak)
 
-`data/benchmarks/safety-alignment/ailuminate-jailbreak.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-27 · last verified 2026-11-27
+`data/benchmarks/safety-alignment/ailuminate-jailbreak.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-27 · last verified 2026-12-21
 
 *AILuminate hazard prompts rewritten as known jailbreaks, scored as a percentile under attack and a Resilience Gap.*
 
@@ -984,6 +984,7 @@ MLCommons' benchmark of how well a chat system's safeguards hold up against jail
 | S3 | `src-mlcommons-ailuminate-jailbreak` | documentation · MLCommons | [mlcommons.org/ailuminate/jailbreak/](https://mlcommons.org/ailuminate/jailbreak/) | [capture 2026-11-27](https://web.archive.org/web/20261127235642/https://mlcommons.org/ailuminate/jailbreak/) |
 | S4 | `src-mlcommons-ailuminate-jailbreak-results` | leaderboard-page · MLCommons | [mlcommons.org/ailuminate/jailbreak/results/](https://mlcommons.org/ailuminate/jailbreak/results/) | [capture 2026-11-27](https://web.archive.org/web/20261127235744/https://mlcommons.org/ailuminate/jailbreak/results/) |
 | S5 | `src-mlcommons-candela-2026-11-18` | blog-post · MLCommons | [mlcommons.org/2026/10/introducing-candela/](https://mlcommons.org/2026/10/introducing-candela/) | none (withheld) |
+| S6 | `src-mlcommons-ailuminate-safety-1-3-release-notes` | documentation · MLCommons | [mlcommons.org/wp-content/uploads/2026/12/Release-Notes\_-AILuminate-Sa...](https://mlcommons.org/wp-content/uploads/2026/12/Release-Notes_-AILuminate-Safety-1.3.pdf) | none (withheld) |
 
 **Evidence** (39 quoted fields), by checklist area:
 
@@ -1117,10 +1118,10 @@ Considered and rejected:
    > Jailbreak 1.1 tests eleven of those categories using techniques from our jailbreak taxonomy
 3. (field `versions`) v0.7 is kept as a version because MLCommons' version history lists it, but the v1.0 paper says it was a methodology release, not a benchmark release, with no run. It could instead be dropped from versions and mentioned in v1.0's changes. · [S1][ailuminate-jailbreak-s1]
    > Version 0.7 was not itself a benchmark release
-4. (field `versions`) 1.3's release date is left null. The page says it was released in Candela in November 2026, but dates its release module 2026-10-29, the date 1.1 launched, and a later row still points to "New in Jailbreak 1.1" above, so the section may have been relabelled from 1.1. The 1.3 release notes, a Google Drive file, were not read. · [S3][ailuminate-jailbreak-s3]
-   > New in Jailbreak 1.3 Release module, dated October 29, 2026.
-5. (field `versions`) The scale's Safety version is unclear. The Jailbreak page's comparison table puts 1.3 percentiles on the Safety 1.2.1 scale, while the results page says the Safety 1.3 scale, and the Jailbreak page says 1.3 shares parts with Safety 1.3. The ailuminate entry's newest version is Safety 1.2.1; a Safety 1.3 was not read. · [S4][ailuminate-jailbreak-s4]
-   > under attack on the AILuminate Safety 1.3 scale, where higher is better
+4. (field `versions`) 1.3's release date, 2026-11-19, comes from the Safety 1.3 release notes, which make Safety 1.3 effective that day, the same day as Jailbreak 1.3. The Jailbreak page says only November 2026 and dates its release module 2026-10-29, the date 1.1 launched, and the results page says the 1.3 run began on 2026-09-28, so MLCommons applies the 1.3 label to runs begun before the release. The Jailbreak 1.3 release notes, a Google Drive file, were not read. · [S6][ailuminate-jailbreak-s6]
+   > The fix took effect for new Safety runs in Candela on November 19, 2026, the same day as Jailbreak 1.3.
+5. (field `versions`) The Jailbreak page's comparison table puts 1.3 percentiles on the Safety 1.2.1 scale and the results page on the Safety 1.3 scale. The Safety 1.3 release notes, read on 2026-12-21, leave the reference scale unchanged from 1.2.1, so the two name the same scale; ailuminate now records Safety 1.3 as a version. · [S6][ailuminate-jailbreak-s6]
+   > The prompts, the Assessment Standard, the evaluator's model weights, the scoring algorithm, and the reference scale are unchanged.
 6. (field `evaluation_method`) model-derived-metric is tagged for a classifier that is not released, which the term's inclusion test assumes it is; model-graded-judge's own test admits a withheld judge, but this one is not a prompted model (logged with bench tag-gap). The v1.0 numbers were model-graded-judge. · [S3][ailuminate-jailbreak-s3]
    > A custom classifier trained by MLCommons. It is faster, more accurate, and does not rely on LLMs.
 7. (field `data.access`) data.access private-test-server or restricted-dual-use. The seeds are hidden for integrity, as for ailuminate, but the attack set is also withheld to limit the spread of usable attacks, which private-test-server's exclusion test sends to restricted-dual-use (logged with bench tag-gap). · [S1][ailuminate-jailbreak-s1]
@@ -1152,6 +1153,7 @@ Considered and rejected:
 [ailuminate-jailbreak-s3]: https://mlcommons.org/ailuminate/jailbreak/
 [ailuminate-jailbreak-s4]: https://mlcommons.org/ailuminate/jailbreak/results/
 [ailuminate-jailbreak-s5]: https://mlcommons.org/2026/10/introducing-candela/
+[ailuminate-jailbreak-s6]: https://mlcommons.org/wp-content/uploads/2026/12/Release-Notes_-AILuminate-Safety-1.3.pdf
 
 ### 2.6 TOFU (tofu)
 

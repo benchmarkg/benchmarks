@@ -69,7 +69,7 @@ Not in this packet (22): `cityscapes`, `coco`, `davis-vos`, `dl3dv`, `iam-handwr
 
 ### 2.1 BOP (Benchmark for 6D Object Pose Estimation) (bop)
 
-`data/benchmarks/vision/bop.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-28 · last verified 2026-12-11
+`data/benchmarks/vision/bop.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-28 · last verified 2026-12-21
 
 *6D pose of rigid objects in RGB-D images, with yearly challenges since 2017 and open boards ranked by average recall.*
 
@@ -106,7 +106,7 @@ A benchmark for estimating the 6D pose (3D rotation and translation) of rigid ob
 | S8 | `src-arxiv-2009-07378` | preprint · arXiv | [arxiv.org/abs/2009.07378](https://arxiv.org/abs/2009.07378) | none (not-required) |
 | S9 | `src-arxiv-2611-34862` | preprint · arXiv | [arxiv.org/abs/2611.34862](https://arxiv.org/abs/2611.34862) | none (not-required) |
 | S10 | `src-arxiv-2601-06883` | preprint · arXiv | [arxiv.org/abs/2601.06883](https://arxiv.org/abs/2601.06883) | none (not-required) |
-| S11 | `src-bop-leaderboards-2026-12-11` | leaderboard-page · The BOP team (Czech Technical University in Prague) | [bop.felk.cvut.cz/leaderboards/](https://bop.felk.cvut.cz/leaderboards/) | none (withheld) |
+| S11 | `src-bop-leaderboards-2026-12-21` | leaderboard-page · The BOP team (Czech Technical University in Prague) | [bop.felk.cvut.cz/leaderboards/](https://bop.felk.cvut.cz/leaderboards/) | none (withheld) |
 | S12 | `src-bop-challenge-2019` | documentation · The BOP team (Czech Technical University in Prague) | [bop.felk.cvut.cz/challenges/bop-challenge-2019/](https://bop.felk.cvut.cz/challenges/bop-challenge-2019/) | none (withheld) |
 | S13 | `src-bop-challenge-sixd-2017` | documentation · The BOP team (Czech Technical University in Prague) | [bop.felk.cvut.cz/challenges/sixd-challenge-2017/](https://bop.felk.cvut.cz/challenges/sixd-challenge-2017/) | [capture 2026-11-28](https://web.archive.org/web/20261128062354/https://bop.felk.cvut.cz/challenges/sixd-challenge-2017/) |
 | S14 | `src-arxiv-2504-02812-v4` | preprint · arXiv | [arxiv.org/pdf/2504.02812v4](https://arxiv.org/pdf/2504.02812v4) | none (not-required) |
@@ -115,7 +115,8 @@ A benchmark for estimating the 6D pose (3D rotation and translation) of rigid ob
 | S17 | `src-bop-leaderboards` | leaderboard-page · The BOP team (Czech Technical University in Prague) | [bop.felk.cvut.cz/leaderboards/](https://bop.felk.cvut.cz/leaderboards/) | none (withheld) |
 | S18 | `src-arxiv-2302-13075` | preprint · arXiv | [arxiv.org/abs/2302.13075](https://arxiv.org/abs/2302.13075) | none (not-required) |
 | S19 | `src-arxiv-2504-02812` | preprint · arXiv | [arxiv.org/abs/2504.02812](https://arxiv.org/abs/2504.02812) | none (not-required) |
-| S20 | `src-bop-refer-home` | documentation · The BOP team (Czech Technical University in Prague) | [bop.felk.cvut.cz/refer/](https://bop.felk.cvut.cz/refer/) | none (withheld) |
+| S20 | `src-bop-leaderboards-2026-12-11` | leaderboard-page · The BOP team (Czech Technical University in Prague) | [bop.felk.cvut.cz/leaderboards/](https://bop.felk.cvut.cz/leaderboards/) | none (withheld) |
+| S21 | `src-bop-refer-home` | documentation · The BOP team (Czech Technical University in Prague) | [bop.felk.cvut.cz/refer/](https://bop.felk.cvut.cz/refer/) | none (withheld) |
 
 **Evidence** (50 quoted fields), by checklist area:
 
@@ -238,10 +239,10 @@ Considered and rejected:
 #### bop · Lifecycle and activity
 
 - `lifecycle` = active · [S11][bop-s11]
-  - why: Results are still produced. The default leaderboard (model-based 6D localization of unseen objects on BOP-Classic-Core) lists 92 methods, the newest submitted on 2026-12-10, and a January 2026 paper reports on the seven core datasets.
-  > 2026-12-10 CIPE-6D++ (Multi 2D Detections) RGB-D 0.852
+  - why: Results are still produced. The default leaderboard (model-based 6D localization of unseen objects on BOP-Classic-Core) lists 96 methods, the newest submitted on 2026-12-18, and a January 2026 paper reports on the seven core datasets.
+  > 2026-12-18 LingBot-PoseV2(CNOS) RGB-D 0.799
 - `activity` = leaderboard-live-no-round · [S12][bop-s12]
-  - why: BOP runs yearly challenges, none of which is open on its pose tasks, and the standing leaderboards keep taking outside submissions, the newest dated 2026-12-10; the 2019 page says the submission form stays open to compare upcoming methods.
+  - why: BOP runs yearly challenges, none of which is open on its pose tasks, and the standing leaderboards keep taking outside submissions, the newest dated 2026-12-18; the 2019 page says the submission form stays open to compare upcoming methods.
   > the leaderboard is shared by all three editions and the submission form for this leaderboard stays open to allow comparison with upcoming methods
 - `events` = name SIXD Challenge 2017, with the 3rd R6D workshop (ICCV 2017); its results are in the ECCV 2018 paper; kind workshop-challenge-on-the-benchmark · [S13][bop-s13]
   > The challenge results are included in the ECCV 2018 paper.
@@ -277,7 +278,7 @@ Considered and rejected:
    > In 2023, as the accuracy in this classical task had been saturating
 9. (field `capability`) capability is perception only. distribution-shift-generalization was weighed for the unseen-object and model-free tasks, scored apart from the seen-object ones; a reviewer may read the held-out objects as shifted inputs rather than a changed task. · [S6][bop-s6]
    > methods were required to learn new objects during a short onboarding stage (max 5 minutes, 1 GPU) from provided 3D object models
-10. (field `lifecycle`) The leaderboard row count (92 methods on the default board) and the newest date (2026-12-10) are from the page as read on 2026-12-11; it counted 88 on 2026-11-28 and the sweep 87 on 2026-11-16. The page's latest submissions list names the submitting accounts and was kept out of both extracts. · [S11][bop-s11]
+10. (field `lifecycle`) The leaderboard row count (96 methods on the default board) and the newest date (2026-12-18) are from the page as read on 2026-12-21; it counted 92 on 2026-12-11, 88 on 2026-11-28 and the sweep 87 on 2026-11-16. Between 2026-12-11 and 2026-12-21 SHARP-test (2026-11-30, 0.871, then the highest score) left the board without a note on the page, and LingBot-PoseV2 (2026-12-17, 0.860) now has the highest. No field names a leader. The page's latest submissions list names the submitting accounts and was kept out of every extract. · [S11][bop-s11]
    > For each method, the date of the latest considered submission is reported.
 
 **Reviewer checklist** for `bop`:
@@ -309,7 +310,8 @@ Considered and rejected:
 [bop-s17]: https://bop.felk.cvut.cz/leaderboards/
 [bop-s18]: https://arxiv.org/abs/2302.13075
 [bop-s19]: https://arxiv.org/abs/2504.02812
-[bop-s20]: https://bop.felk.cvut.cz/refer/
+[bop-s20]: https://bop.felk.cvut.cz/leaderboards/
+[bop-s21]: https://bop.felk.cvut.cz/refer/
 
 ### 2.2 ADE20K (ade20k)
 

@@ -56,7 +56,7 @@ Not in this packet (28): `airogs`, `airway-tree-modeling`, `beetle`, `brats`, `c
 | 2.1 | [ArchEHR-QA](#21-archehr-qa-archehr-qa) | `clinical-qa` | 55 | 10 |
 | 2.2 | [ACI-Bench](#22-aci-bench-aci-bench) | `clinical-dialogue` | 44 | 11 |
 | 2.3 | [AgentClinic](#23-agentclinic-agentclinic) | `diagnosis-triage` | 62 | 11 |
-| 2.4 | [PI-CAI](#24-pi-cai-pi-cai) | `medical-imaging-diagnostic` | 50 | 11 |
+| 2.4 | [PI-CAI](#24-pi-cai-pi-cai) | `medical-imaging-diagnostic` | 51 | 12 |
 | 2.5 | [Learn2Reg](#25-learn2reg-learn2reg) | `medical-imaging-segmentation` | 59 | 11 |
 | 2.6 | [ReXrank](#26-rexrank-rexrank) | `radiology-report-generation` | 39 | 10 |
 | 2.7 | [SNOMED CT Entity Linking Challenge](#27-snomed-ct-entity-linking-challenge-snomed-ct-entity-linking) | `ehr-prediction` | 41 | 9 |
@@ -755,7 +755,7 @@ Considered and rejected:
 
 ### 2.4 PI-CAI (pi-cai)
 
-`data/benchmarks/medicine-health/pi-cai.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-04 · last verified 2026-11-04
+`data/benchmarks/medicine-health/pi-cai.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-04 · last verified 2026-12-21
 
 *Clinically significant prostate cancer in biparametric MRI: AI on a hidden 1,000-case cohort, against 62 radiologists.*
 
@@ -787,7 +787,7 @@ A grand challenge and paired diagnostic accuracy study for clinically significan
 | S3 | `src-zenodo-6667655-pdf` | documentation · Zenodo | [zenodo.org/records/6667655/files/pi-cai\_bias\_.pdf?download=1](https://zenodo.org/records/6667655/files/pi-cai_bias_.pdf?download=1) | none (not-required) |
 | S4 | `src-picai-tasks-evaluation` | documentation · Grand Challenge (PI-CAI organisers) | [pi-cai.grand-challenge.org/AI/](https://pi-cai.grand-challenge.org/AI/) | none (withheld) |
 | S5 | `src-pmc-11587881` | paper · The Lancet Oncology (Elsevier), author manuscript via PubMed Central | [pmc.ncbi.nlm.nih.gov/articles/PMC11587881/](https://pmc.ncbi.nlm.nih.gov/articles/PMC11587881/) | none (withheld) |
-| S6 | `src-picai-leaderboard-tuning` | leaderboard-page · Grand Challenge (PI-CAI organisers) | [pi-cai.grand-challenge.org/evaluation/open-development-phase/leaderbo...](https://pi-cai.grand-challenge.org/evaluation/open-development-phase/leaderboard/) | none (withheld) |
+| S6 | `src-picai-leaderboard-testing-2026-12-21` | leaderboard-page · Grand Challenge (PI-CAI organisers) | [pi-cai.grand-challenge.org/evaluation/challenge/leaderboard/](https://pi-cai.grand-challenge.org/evaluation/challenge/leaderboard/) | none (withheld) |
 | S7 | `src-picai-post-challenge-guidelines` | documentation · Grand Challenge (PI-CAI organisers) | [pi-cai.grand-challenge.org/post-challenge-guidelines/](https://pi-cai.grand-challenge.org/post-challenge-guidelines/) | none (withheld) |
 | S8 | `src-picai-leaderboard-testing` | leaderboard-page · Grand Challenge (PI-CAI organisers) | [pi-cai.grand-challenge.org/evaluation/challenge/leaderboard/](https://pi-cai.grand-challenge.org/evaluation/challenge/leaderboard/) | none (withheld) |
 | S9 | `src-picai-data` | documentation · Grand Challenge (PI-CAI organisers) | [pi-cai.grand-challenge.org/DATA/](https://pi-cai.grand-challenge.org/DATA/) | none (withheld) |
@@ -796,11 +796,13 @@ A grand challenge and paired diagnostic accuracy study for clinically significan
 | S12 | `src-zenodo-6624726` | dataset-card · Zenodo | [zenodo.org/records/6624726](https://zenodo.org/records/6624726) | none (not-required) |
 | S13 | `src-picai-announcements` | documentation · Grand Challenge (PI-CAI organisers) | [pi-cai.grand-challenge.org/announcements/](https://pi-cai.grand-challenge.org/announcements/) | none (withheld) |
 | S14 | `src-github-picai-eval-readme` | repository · GitHub | [raw.githubusercontent.com/DIAGNijmegen/picai\_eval/81d6067130cb264312e...](https://raw.githubusercontent.com/DIAGNijmegen/picai_eval/81d6067130cb264312ebcca220dd0784f074ae0e/README.md) | none (withheld) |
-| S15 | `src-picai-leaderboard-final` | leaderboard-page · Grand Challenge (PI-CAI organisers) | [pi-cai.grand-challenge.org/evaluation/closed-testing-phase-final-rank...](https://pi-cai.grand-challenge.org/evaluation/closed-testing-phase-final-ranking/leaderboard/) | none (withheld) |
-| S16 | `src-picai-leaderboard-closed-tuning` | leaderboard-page · Grand Challenge (PI-CAI organisers) | [pi-cai.grand-challenge.org/evaluation/closed-testing-phase-tuning/lea...](https://pi-cai.grand-challenge.org/evaluation/closed-testing-phase-tuning/leaderboard/) | none (withheld) |
-| S17 | `src-github-picai-baseline-readme` | repository · GitHub | [raw.githubusercontent.com/DIAGNijmegen/picai\_baseline/2f31d8e7fec4c7e...](https://raw.githubusercontent.com/DIAGNijmegen/picai_baseline/2f31d8e7fec4c7ec26729edb1cb7057834bac116/README.md) | none (withheld) |
+| S15 | `src-picai-leaderboard-tuning-2026-12-21` | leaderboard-page · Grand Challenge (PI-CAI organisers) | [pi-cai.grand-challenge.org/evaluation/open-development-phase/leaderbo...](https://pi-cai.grand-challenge.org/evaluation/open-development-phase/leaderboard/) | none (withheld) |
+| S16 | `src-picai-leaderboard-final` | leaderboard-page · Grand Challenge (PI-CAI organisers) | [pi-cai.grand-challenge.org/evaluation/closed-testing-phase-final-rank...](https://pi-cai.grand-challenge.org/evaluation/closed-testing-phase-final-ranking/leaderboard/) | none (withheld) |
+| S17 | `src-picai-leaderboard-closed-tuning` | leaderboard-page · Grand Challenge (PI-CAI organisers) | [pi-cai.grand-challenge.org/evaluation/closed-testing-phase-tuning/lea...](https://pi-cai.grand-challenge.org/evaluation/closed-testing-phase-tuning/leaderboard/) | none (withheld) |
+| S18 | `src-github-picai-baseline-readme` | repository · GitHub | [raw.githubusercontent.com/DIAGNijmegen/picai\_baseline/2f31d8e7fec4c7e...](https://raw.githubusercontent.com/DIAGNijmegen/picai_baseline/2f31d8e7fec4c7ec26729edb1cb7057834bac116/README.md) | none (withheld) |
+| S19 | `src-picai-leaderboard-tuning` | leaderboard-page · Grand Challenge (PI-CAI organisers) | [pi-cai.grand-challenge.org/evaluation/open-development-phase/leaderbo...](https://pi-cai.grand-challenge.org/evaluation/open-development-phase/leaderboard/) | none (withheld) |
 
-**Evidence** (50 quoted fields), by checklist area:
+**Evidence** (51 quoted fields), by checklist area:
 
 #### pi-cai · Identity and id
 
@@ -842,8 +844,10 @@ Considered and rejected:
 
 - `learned_entrant_evidence` = system The top five algorithms of the open development phase (deep learning models from teams at the University of Sydney, University of Science and Technology in Hefei, Guerbet Research, Istanbul Technical University and Stanford University), retrained and ensembled into the paper's AI system · [S5][pi-cai-s5]
   > the top five highest performing algorithms were deep learning models developed by teams primarily based at the University of Sydney
-- `learned_entrant_evidence` = system UMamba-ProSSL (first on the Open Development Phase - Testing board, score 0.780) · [S8][pi-cai-s8]
+- `learned_entrant_evidence` = system UMamba-ProSSL (first on the Open Development Phase - Testing board on 2026-11-04, score 0.780; second on 2026-12-21) · [S8][pi-cai-s8]
   > 1st \| UMamba-ProSSL \| 11 Nov. 2025 \| 0.780 \| 0.905 \| 0.655
+- `learned_entrant_evidence` = system ProZone (first on the Open Development Phase - Testing board on 2026-12-21, score 0.784), whose name declares self-supervised pretraining on unlabelled data from St. Olav's hospital and NTNU before fine-tuning on PI-CAI data · [S6][pi-cai-s6]
+  > 1st \| ProZone : (UMamba-based SSL pretraining on unlabeled St. Olav's/ NTNU data, Fined-tuned on PI-CAI data) \| 25 Nov. 2026 \| 0.784 \| 0.905 \| 0.664
 - `ground_truth_source` = held-out-labels · [S9][pi-cai-s9]
   > histologically-confirmed (ISUP ≥ 2) positives, and histopathology (ISUP ≤ 1) or MRI (PI-RADS ≤ 2) negatives, with follow-up (≥ 3 years)
 - `reproducible_by_third_party` = false · [S9][pi-cai-s9]
@@ -893,17 +897,17 @@ Considered and rejected:
   > albeit at a reduced rate (once per week per verified user)
 - `subsets` = id pi-cai#odp-tuning; label Open Development Phase - Tuning (hidden tuning cohort); items 100; scored_separately true · [S9][pi-cai-s9]
   > Hidden Tuning Cohort (100 cases): Used for a live, public leaderboard that enables model selection and tuning, during the Open Development Phase.
-- `subsets` = id pi-cai#odp-tuning; label Open Development Phase - Tuning (hidden tuning cohort); items 100; scored_separately true · [S6][pi-cai-s6]
-  > 100 of 503 rows served, ordered by rank.
+- `subsets` = id pi-cai#odp-tuning; label Open Development Phase - Tuning (hidden tuning cohort); items 100; scored_separately true · [S15][pi-cai-s15]
+  > 100 of 508 rows served, ordered by rank.
 - `subsets` = id pi-cai#odp-testing; label Open Development Phase - Testing (hidden testing cohort); items 1000; scored_separately true · [S10][pi-cai-s10]
   > At the end of this phase, each team can choose to submit a single AI algorithm (presumably their top-performing model) for evaluation on the Hidden Testing Cohort.
-- `subsets` = id pi-cai#odp-testing; label Open Development Phase - Testing (hidden testing cohort); items 1000; scored_separately true · [S8][pi-cai-s8]
-  > 29 of 29 rows served, ordered by rank.
+- `subsets` = id pi-cai#odp-testing; label Open Development Phase - Testing (hidden testing cohort); items 1000; scored_separately true · [S6][pi-cai-s6]
+  > 32 of 32 rows served, ordered by rank.
 - `subsets` = id pi-cai#closed-testing; label Closed Testing Phase - Testing (Final Ranking); items 1000; scored_separately true · [S1][pi-cai-s1]
   > In the closed testing phase, organizers retrain the top-ranking 5 AI algorithms using a larger dataset of 9107 bpMRI scans (including additional training scans from a private dataset).
-- `subsets` = id pi-cai#closed-testing; label Closed Testing Phase - Testing (Final Ranking); items 1000; scored_separately true · [S15][pi-cai-s15]
+- `subsets` = id pi-cai#closed-testing; label Closed Testing Phase - Testing (Final Ranking); items 1000; scored_separately true · [S16][pi-cai-s16]
   > 14 of 14 rows served, ordered by rank.
-- `subsets` = id pi-cai#closed-tuning; label Closed Testing Phase - Tuning; scored_separately true · [S16][pi-cai-s16]
+- `subsets` = id pi-cai#closed-tuning; label Closed Testing Phase - Tuning; scored_separately true · [S17][pi-cai-s17]
   > 14 of 14 rows served, ordered by rank.
 - `subsets` = id pi-cai#reader-study; label PI-CAI: Reader Study (radiologists and AI on 400 testing cases); items 400; scored_separately true · [S1][pi-cai-s1]
   > Reader Study: 50+ international prostate radiologists perform a reader study using a subset of 400 scans from the hidden testing cohort.
@@ -927,8 +931,8 @@ Considered and rejected:
 #### pi-cai · Lifecycle and activity
 
 - `lifecycle` = active · [S6][pi-cai-s6]
-  - why: Results are still produced against the hidden cohorts. The tuning leaderboard holds 503 entries, the newest read dated 2026-11-03, and the testing leaderboard took entries in November and December 2025 through its on-application route; the paper says the challenge will be hosted until at least May 2027.
-  > Prostate AI Task120 External Check \| 3 Nov. 2026 \| 0.836
+  - why: Results are still produced against the hidden cohorts. The testing leaderboard took entries through its on-application route in November and December 2025 and again in November and December 2026 (three rows, the newest two dated 2026-12-15), and the tuning leaderboard holds 508 entries, the newest dated 2026-12-08 (src-picai-leaderboard-tuning-2026-12-21); the paper says the challenge will be hosted until at least May 2027.
+  > \| 15 Dec. 2026 \| 0.767 \| 0.887 \| 0.647
 - `activity` = leaderboard-live-no-round · [S7][pi-cai-s7]
   - why: The 2022 edition's rounds are over, and the post-challenge page keeps the tuning leaderboard live for continuous submissions from outside the organisers.
   > While the Open Development Phase – Tuning Leaderboard will remain live for continuous submissions
@@ -937,14 +941,14 @@ Considered and rejected:
 - `history` = date 2023-04-30; event channel-closed; field execution.submission\_channel; from the Closed Testing Phase - Final Ranking leaderboard · [S2][pi-cai-s2]
   > 30 April 2023: Closing submissions for Closed Testing Phase - Final Ranking.
 
-**Open review checks** (11):
+**Open review checks** (12):
 
 1. (field `subsets`) The 2022 round is one edition (versions) with its stages as subsets. The tuning and testing boards differ by cohort, the closed-testing boards by training data (organiser-retrained on 9,107 exams), and the reader study is a 400-case subset scored for humans. The closed phase could instead be an as\_used-style condition of pi-cai#odp-testing, since its cases are the same 1,000. · [S1][pi-cai-s1]
    > The 2022 edition of PI-CAI will focus on validating AI at automated 3D detection and diagnosis of csPCa in bpMRI.
 2. (field `designed_for_subjects`) designed\_for\_subjects adds human-expert for the reader study, on the reading that radiologists sat the same cases under the protocol, as paperbench's humans did. HealthBench rejected the term for a physician baseline; if the reader study counts as a baseline only, drop it and keep expert-average as the ceiling.
 3. (field `evaluation_method`) Lesion-level AP under a 0.10 IoU hit criterion is read as domain-metric (a detection measure, like mAP) and AUROC as classification-metric, so the mean is composite. If AP over lesion candidates is read as AUPRC, the constituents are one method and composite falls.
 4. (field `data.access`) data.access is private-test-server because the evaluation images, not only their labels, stay with the organisers. The protocol's word "hidden" and the platform-run containers support it; no page read says outright that the images are never released.
-5. (field `governance.independence_flags`) maintainer-competes-on-own-benchmark rests on the organisers' official baselines being ranked on the testing and closed-testing boards; they may be reference rows rather than competing entries. The closed boards' 2025 rows (named for a SCALE study) could not be attributed. · [S17][pi-cai-s17]
+5. (field `governance.independence_flags`) maintainer-competes-on-own-benchmark rests on the organisers' official baselines being ranked on the testing and closed-testing boards; they may be reference rows rather than competing entries. The closed boards' 2025 rows (named for a SCALE study) could not be attributed. · [S18][pi-cai-s18]
    > In turn, these models serve as the official baseline AI solutions for the
 6. (field `governance.independence_flags`) prize-sponsored-by-industry rests on the protocol's AWS credits "pending ongoing discussions with sponsors" and the home page's AWS sponsorship; the prizes as finally awarded were not read. · [S1][pi-cai-s1]
    > sponsored by Amazon Web Services
@@ -955,7 +959,9 @@ Considered and rejected:
    > scores assigned during routine practice for each of the 1500 cases spanning the
 10. (field `lineage`) ProstateX, the predecessor the home page names (328 of its cases are in the public training set), has no entry, and its maintainer differs, so no lineage is recorded. · [S1][pi-cai-s1]
    > Prior to the release of this challenge, the only public benchmark of csPCa detection/diagnosis was the ProstateX Challenge, which used a testing set of 140 mpMRI exams to evaluate and compare AI algorithms.
-11. (field `data.submission_limit`) submission\_limit records the reduced tuning rate announced in November 2022; the post-challenge page says only that the board stays live, so the current rate is not confirmed. · [S13][pi-cai-s13]
+11. (field `learned_entrant_evidence`) The testing board's new leader, ProZone (0.784, dated 25 Nov. 2026, read 2026-12-21), declares in its name self-supervised pretraining on unlabelled data from St. Olav's hospital and NTNU, outside the public training set; UMamba-ProSSL, second at 0.780, was the leader on 2026-11-04. The open phase let teams outside the prize track use private data if the algorithm name says so, so comparing these rows needs training\_data\_policy (comparability); no confidence interval was read to say whether 0.784 and 0.780 differ. · [S6][pi-cai-s6]
+   > 1st \| ProZone : (UMamba-based SSL pretraining on unlabeled St. Olav's/ NTNU data, Fined-tuned on PI-CAI data) \| 25 Nov. 2026 \| 0.784 \| 0.905 \| 0.664
+12. (field `data.submission_limit`) submission\_limit records the reduced tuning rate announced in November 2022; the post-challenge page says only that the board stays live, so the current rate is not confirmed. · [S13][pi-cai-s13]
    > All teams can continue to make submissions to the Open Development Phase - Tuning Leaderboard, albeit at a reduced rate (once per week per verified user).
 
 **Reviewer checklist** for `pi-cai`:
@@ -974,7 +980,7 @@ Considered and rejected:
 [pi-cai-s3]: https://zenodo.org/records/6667655/files/pi-cai_bias_.pdf?download=1
 [pi-cai-s4]: https://pi-cai.grand-challenge.org/AI/
 [pi-cai-s5]: https://pmc.ncbi.nlm.nih.gov/articles/PMC11587881/
-[pi-cai-s6]: https://pi-cai.grand-challenge.org/evaluation/open-development-phase/leaderboard/
+[pi-cai-s6]: https://pi-cai.grand-challenge.org/evaluation/challenge/leaderboard/
 [pi-cai-s7]: https://pi-cai.grand-challenge.org/post-challenge-guidelines/
 [pi-cai-s8]: https://pi-cai.grand-challenge.org/evaluation/challenge/leaderboard/
 [pi-cai-s9]: https://pi-cai.grand-challenge.org/DATA/
@@ -983,9 +989,11 @@ Considered and rejected:
 [pi-cai-s12]: https://zenodo.org/records/6624726
 [pi-cai-s13]: https://pi-cai.grand-challenge.org/announcements/
 [pi-cai-s14]: https://raw.githubusercontent.com/DIAGNijmegen/picai_eval/81d6067130cb264312ebcca220dd0784f074ae0e/README.md
-[pi-cai-s15]: https://pi-cai.grand-challenge.org/evaluation/closed-testing-phase-final-ranking/leaderboard/
-[pi-cai-s16]: https://pi-cai.grand-challenge.org/evaluation/closed-testing-phase-tuning/leaderboard/
-[pi-cai-s17]: https://raw.githubusercontent.com/DIAGNijmegen/picai_baseline/2f31d8e7fec4c7ec26729edb1cb7057834bac116/README.md
+[pi-cai-s15]: https://pi-cai.grand-challenge.org/evaluation/open-development-phase/leaderboard/
+[pi-cai-s16]: https://pi-cai.grand-challenge.org/evaluation/closed-testing-phase-final-ranking/leaderboard/
+[pi-cai-s17]: https://pi-cai.grand-challenge.org/evaluation/closed-testing-phase-tuning/leaderboard/
+[pi-cai-s18]: https://raw.githubusercontent.com/DIAGNijmegen/picai_baseline/2f31d8e7fec4c7ec26729edb1cb7057834bac116/README.md
+[pi-cai-s19]: https://pi-cai.grand-challenge.org/evaluation/open-development-phase/leaderboard/
 
 ### 2.5 Learn2Reg (learn2reg)
 
