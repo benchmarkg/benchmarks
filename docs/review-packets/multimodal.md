@@ -54,7 +54,7 @@ Not in this packet (6): `docvqa`, `figcodebench`, `mmmu`, `mmmu-pro`, `textvqa`,
 | 2.5 | [Perception Test](#25-perception-test-perception-test) | `video-language` | 47 | 11 |
 | 2.6 | [SLoMO Competition](#26-slomo-competition-slomo) | `video-language` | 52 | 10 |
 | 2.7 | [VRBench](#27-vrbench-vrbench) | `video-language` | 56 | 12 |
-| 2.8 | [MMAU](#28-mmau-mmau) | `audio-language` | 41 | 12 |
+| 2.8 | [MMAU](#28-mmau-mmau) | `audio-language` | 42 | 13 |
 | 2.9 | [GenEval](#29-geneval-geneval) | `any-to-any-generation` | 45 | 10 |
 | 2.10 | [Flickr30k](#210-flickr30k-flickr30k) | `cross-modal-retrieval` | 43 | 10 |
 
@@ -1625,7 +1625,7 @@ Considered and rejected:
 
 *10k multiple-choice questions on speech, sound and music clips, for audio-language models' expert-level reasoning.*
 
-A benchmark for large audio-language models from the University of Maryland, College Park, with Adobe: 10,000 audio clips of about ten seconds, each paired with one question and a list of answer options, spread across speech, environmental sounds and music. Domain experts wrote the questions and answers, and GPT-4 added further answer options. Questions are information extraction (3,499) or reasoning (6,501), are tagged with 27 skills, such as temporal event reasoning, chord progressions or multi-speaker role mapping, and are rated easy, medium or hard. The audio is pooled from 12 public corpora (AudioSet, VoxCeleb-1, IEMOCAP, MusicCaps and others) and 1,394 synthetic clips. There are two splits: test-mini, 1,000 questions whose answers are public and which is meant for tuning, and test, 9,000 questions whose answers the maintainers withhold. Both are scored by micro-averaged accuracy, overall and for sound, music and speech. Test predictions were scored by an EvalAI server until January 2026 and by a Hugging Face Space since then. In May 2025 the maintainers released MMAU-v05.15.25, which revised about a quarter of the questions and answers and about 5% of the audio, and asked that results cite it. The site keeps a leaderboard for each version and a table of community-reported results it has not verified. In the release paper the best audio-language model, Gemini Pro v1.5, scored 52.97% on test, against 82% for eight university students on test-mini; on the v05.15.25 board the leaders are near 75% on test.
+A benchmark for large audio-language models from the University of Maryland, College Park, with Adobe: 10,000 audio clips of about ten seconds, each paired with one question and a list of answer options, spread across speech, environmental sounds and music. Domain experts wrote the questions and answers, and GPT-4 added further answer options. Questions are information extraction (3,499) or reasoning (6,501), are tagged with 27 skills, such as temporal event reasoning, chord progressions or multi-speaker role mapping, and are rated easy, medium or hard. The audio is pooled from 12 public corpora (AudioSet, VoxCeleb-1, IEMOCAP, MusicCaps and others) and 1,394 synthetic clips. There are two splits: test-mini, 1,000 questions whose answers are public and which is meant for tuning, and test, 9,000 questions whose answers the maintainers withhold. Both are scored by micro-averaged accuracy, overall and for sound, music and speech. Test predictions were scored by an EvalAI server until January 2026 and by a Hugging Face Space since then. In May 2025 the maintainers released MMAU-v05.15.25, which revised about a quarter of the questions and answers and about 5% of the audio, and asked that results cite it. The site keeps a leaderboard for each version and a table of community-reported results it has not verified. In the release paper the best audio-language model, Gemini Pro v1.5, scored 52.97% on test, against 82% for eight university students on test-mini; on the v05.15.25 board the leaders were near 75% on test until a system added in December 2026 reached 80.41%.
 
 | Classification | |
 | --- | --- |
@@ -1654,17 +1654,19 @@ A benchmark for large audio-language models from the University of Maryland, Col
 | S4 | `src-arxiv-2610-13081` | preprint · arXiv | [arxiv.org/abs/2610.13081](https://arxiv.org/abs/2610.13081) | none (not-required) |
 | S5 | `src-hf-api-mmau-eval-space` | leaderboard-page · Hugging Face | huggingface.co/api/spaces/\[personal account\]/MMAU-Eval (not linked: a personal account) | none (withheld) |
 | S6 | `src-mmau-leaderboard-v15-parsed` | leaderboard-page · GitHub Pages | \[withheld: a personal page\] | none (withheld) |
-| S7 | `src-hf-mmau-eval-space-app` | repository · Hugging Face | huggingface.co/spaces/\[personal account\]/MMAU-Eval/raw/229b0ad8317799755bef59b183666deb492f2169/app.py (not linked: a personal account) | none (withheld) |
-| S8 | `src-github-mmau-readme` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/MMAU/110127f54c0dfba3faa5ec9feee4a7e4148679c5/README.md (not linked: a personal account) | none (withheld) |
-| S9 | `src-hf-api-mmau-test-mini` | dataset-card · Hugging Face | [huggingface.co/api/datasets/gamma-lab-umd/MMAU-test-mini](https://huggingface.co/api/datasets/gamma-lab-umd/MMAU-test-mini) | [capture 2026-11-16](https://web.archive.org/web/20261116174859/https://huggingface.co/api/datasets/gamma-lab-umd/MMAU-test-mini) |
-| S10 | `src-hf-dsserver-mmau-test-mini-info` | dataset-card · Hugging Face | [datasets-server.huggingface.co/info?dataset=gamma-lab-umd/MMAU-test-mini](https://datasets-server.huggingface.co/info?dataset=gamma-lab-umd/MMAU-test-mini) | [capture 2026-11-16](https://web.archive.org/web/20261116175022/https://datasets-server.huggingface.co/info?dataset=gamma-lab-umd/MMAU-test-mini) |
-| S11 | `src-evalai-mmau-challenge-2391` | leaderboard-page · EvalAI | [eval.ai/api/challenges/challenge/2391/](https://eval.ai/api/challenges/challenge/2391/) | none (withheld) |
-| S12 | `src-arxiv-2508-13992` | preprint · arXiv | [arxiv.org/abs/2508.13992](https://arxiv.org/abs/2508.13992) | none (not-required) |
-| S13 | `src-mmau-homepage` | documentation · GitHub Pages | \[withheld: a personal page\] | none (withheld) |
-| S14 | `src-hf-api-mmau-test` | dataset-card · Hugging Face | [huggingface.co/api/datasets/gamma-lab-umd/MMAU-test](https://huggingface.co/api/datasets/gamma-lab-umd/MMAU-test) | [capture 2026-11-16](https://web.archive.org/web/20261116174714/https://huggingface.co/api/datasets/gamma-lab-umd/MMAU-test) |
-| S15 | `src-mmau-leaderboard-v1` | leaderboard-page · GitHub Pages | \[withheld: a personal page\] | none (withheld) |
+| S7 | `src-mmau-leaderboard-v15-parsed-2026-12-21` | leaderboard-page · GitHub Pages | \[withheld: a personal page\] | none (withheld) |
+| S8 | `src-hf-mmau-eval-space-app` | repository · Hugging Face | huggingface.co/spaces/\[personal account\]/MMAU-Eval/raw/229b0ad8317799755bef59b183666deb492f2169/app.py (not linked: a personal account) | none (withheld) |
+| S9 | `src-github-mmau-readme` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/MMAU/110127f54c0dfba3faa5ec9feee4a7e4148679c5/README.md (not linked: a personal account) | none (withheld) |
+| S10 | `src-hf-api-mmau-test-mini` | dataset-card · Hugging Face | [huggingface.co/api/datasets/gamma-lab-umd/MMAU-test-mini](https://huggingface.co/api/datasets/gamma-lab-umd/MMAU-test-mini) | [capture 2026-11-16](https://web.archive.org/web/20261116174859/https://huggingface.co/api/datasets/gamma-lab-umd/MMAU-test-mini) |
+| S11 | `src-hf-dsserver-mmau-test-mini-info` | dataset-card · Hugging Face | [datasets-server.huggingface.co/info?dataset=gamma-lab-umd/MMAU-test-mini](https://datasets-server.huggingface.co/info?dataset=gamma-lab-umd/MMAU-test-mini) | [capture 2026-11-16](https://web.archive.org/web/20261116175022/https://datasets-server.huggingface.co/info?dataset=gamma-lab-umd/MMAU-test-mini) |
+| S12 | `src-evalai-mmau-challenge-2391` | leaderboard-page · EvalAI | [eval.ai/api/challenges/challenge/2391/](https://eval.ai/api/challenges/challenge/2391/) | none (withheld) |
+| S13 | `src-arxiv-2508-13992` | preprint · arXiv | [arxiv.org/abs/2508.13992](https://arxiv.org/abs/2508.13992) | none (not-required) |
+| S14 | `src-mmau-homepage` | documentation · GitHub Pages | \[withheld: a personal page\] | none (withheld) |
+| S15 | `src-github-api-mmau-homepage-commits-2026-12-21` | repository · GitHub | api.github.com/repos/\[personal account\]/mmau\_homepage/commits?per\_page=10 (not linked: a personal account) | none (withheld) |
+| S16 | `src-hf-api-mmau-test` | dataset-card · Hugging Face | [huggingface.co/api/datasets/gamma-lab-umd/MMAU-test](https://huggingface.co/api/datasets/gamma-lab-umd/MMAU-test) | [capture 2026-11-16](https://web.archive.org/web/20261116174714/https://huggingface.co/api/datasets/gamma-lab-umd/MMAU-test) |
+| S17 | `src-mmau-leaderboard-v1` | leaderboard-page · GitHub Pages | \[withheld: a personal page\] | none (withheld) |
 
-**Evidence** (41 quoted fields), by checklist area:
+**Evidence** (42 quoted fields), by checklist area:
 
 #### mmau · Identity and id
 
@@ -1705,27 +1707,29 @@ Considered and rejected:
   > Notably, even the most advanced Gemini Pro v1.5 achieves only 52.97% accuracy
 - `learned_entrant_evidence` = system Step-Audio-2 (v05.15.25 leaderboard) · S6
   > "name": "Step-Audio-2", "size": "-", "type": "closed"
-- `reproducible_by_third_party` = true · S7
+- `learned_entrant_evidence` = system AGIBOT WITA-Omni 1.0 (v05.15.25 leaderboard, first with 80.41% on test) · S7
+  > "Avg": { "Test-mini": "82.60", "Test": "80.41" }
+- `reproducible_by_third_party` = true · S8
   - why: Anyone can score test-mini locally with the released answers and evaluation script, and anyone can upload test predictions to the open Space, which returns accuracy without exposing the answers.
   > Evaluates uploaded JSON and returns ONLY aggregated metrics
 - `task` = exists true; input an audio clip of speech, environmental sound or music (10.14 s on average), a question in English and a list of answer options; output The text of one option.; scoring Micro-averaged accuracy over the split, reported overall and for sound, music and speech, on test-mini and test separately. The paper extracts the answer with regular expressions and string matching, shuffles the options five times and keeps the most frequent choice; the Space scores one prediction per question. · [S3][mmau-s3]
   > We use micro-averaged accuracy as our evaluation metric.
-- `execution.reproducibility_tier` = not-independently-reproducible · S8
+- `execution.reproducibility_tier` = not-independently-reproducible · S9
   - why: The test score, which the boards rank beside test-mini, can be computed only by the maintainers' scorer, because they hold the test answers. test-mini can be scored by anyone.
   > The answers and explanations for the test set questions are withheld.
-- `execution.harness` = evaluation.py in the repository (string matching of each prediction against the options); the Space applies the same rule to test. · S8
+- `execution.harness` = evaluation.py in the repository (string matching of each prediction against the options); the Space applies the same rule to test. · S9
   > evaluates a large audio language model's predictions for MMAU benchmark
 - `execution.harness_gotcha` · [S3][mmau-s3]
   > we randomize the order of the options five times and select the option chosen most frequently
-- `execution.submission_channel` · S8
+- `execution.submission_channel` · S9
   > MMAU test evaluation has moved from Eval.ai to HF Space
 
 #### mmau · Data and licence
 
-- `data.access` = train-open-test-held-out · S8
+- `data.access` = train-open-test-held-out · S9
   - why: The test questions and audio are released and their answers withheld, so entrants run their model and send predictions to the maintainers' scorer. test-mini, the smaller split, is fully public.
   > The 9,000 test questions are available without their answers.
-- `data.refresh` = versioned-releases · S8
+- `data.refresh` = versioned-releases · S9
   - why: The items were revised once, in May 2025, under a named version that results are asked to cite, and the board keeps the earlier version's results apart.
   > Please cite this version when reporting results going forward
 - `data.data_provenance` = expert-authored, inherited-from-constituents · [S3][mmau-s3]
@@ -1736,74 +1740,76 @@ Considered and rejected:
   > Experiments on MMAU-test-mini and MMAR show that SWEAR improves accuracy
 - `data.ceiling_anchor_type` = crowd-average · [S3][mmau-s3]
   > In comparison, human performance achieves 82%.
-- `data.dataset_licence` = CC-BY-NC-4.0 · [S9][mmau-s9]
+- `data.dataset_licence` = CC-BY-NC-4.0 · [S10][mmau-s10]
   > license:cc-by-nc-4.0
 - `data.size` = count 10000; unit audio clips, each with one multiple-choice question · [S3][mmau-s3]
   > MMAU comprises 10k carefully curated audio clips paired with humanannotated natural language questions and answers spanning speech, environmental sounds, and music
 - `data.size` = count 1000; unit questions, answers public; subset test-mini · [S3][mmau-s3]
   > For evaluation, 1,000 instances were chosen to form the test-mini set, evenly distributed across all tasks, while the remaining instances were allocated to the main test set.
-- `data.size` = count 9000; unit questions, answers withheld; subset test · S8
+- `data.size` = count 9000; unit questions, answers withheld; subset test · S9
   > The 9,000 test questions are available without their answers.
 - `data.size` = count 1394; unit synthetic audio clips, beside 8,606 from 12 public corpora; subset audio sources (paper Table 6) · [S3][mmau-s3]
   > MusicCaps GuitarSet MUSDB18 Synthetic # Audios 2788 391 405 540 633 515 1937 32 277 514 506 68 1394
 - `subsets` = id mmau#test-mini; label test-mini; items 1000; scored_separately true · [S3][mmau-s3]
   > For evaluation, 1,000 instances were chosen to form the test-mini set, evenly distributed across all tasks, while the remaining instances were allocated to the main test set.
-- `subsets` = id mmau#test-mini; label test-mini; items 1000; scored_separately true · [S10][mmau-s10]
+- `subsets` = id mmau#test-mini; label test-mini; items 1000; scored_separately true · [S11][mmau-s11]
   > "answer":{"dtype":"string","\_type":"Value"}
-- `subsets` = id mmau#test; label test; items 9000; scored_separately true · S8
+- `subsets` = id mmau#test; label test; items 9000; scored_separately true · S9
   > The 9,000 test questions are available without their answers.
-- `subsets` = id mmau#test; label test; items 9000; scored_separately true · [S11][mmau-s11]
+- `subsets` = id mmau#test; label test; items 9000; scored_separately true · [S12][mmau-s12]
   > Only the test split results are considered for the leaderboard.
-- `subsets` = id mmau#sound; label Sound; scored_separately true · [S11][mmau-s11]
+- `subsets` = id mmau#sound; label Sound; scored_separately true · [S12][mmau-s12]
   > Task-wise Accuracy: Accuracy computed separately for each task type (sound, music, speech).
-- `subsets` = id mmau#music; label Music; scored_separately true · [S11][mmau-s11]
+- `subsets` = id mmau#music; label Music; scored_separately true · [S12][mmau-s12]
   > Task-wise Accuracy: Accuracy computed separately for each task type (sound, music, speech).
-- `subsets` = id mmau#speech; label Speech; scored_separately true · [S11][mmau-s11]
+- `subsets` = id mmau#speech; label Speech; scored_separately true · [S12][mmau-s12]
   > Task-wise Accuracy: Accuracy computed separately for each task type (sound, music, speech).
 
 #### mmau · Governance and independence
 
-- `governance.maintainer` = The MMAU authors at the University of Maryland, College Park (datasets under the gamma-lab-umd organisation on Hugging Face) · [S9][mmau-s9]
+- `governance.maintainer` = The MMAU authors at the University of Maryland, College Park (datasets under the gamma-lab-umd organisation on Hugging Face) · [S10][mmau-s10]
   - why: The paper's authors are at the University of Maryland, one at Adobe. Both datasets sit under the gamma-lab-umd organisation, while the repository, the site and the scoring Space are held under authors' personal accounts.
   > "author":"gamma-lab-umd"
-- `governance.submission_process` = held-out-server, self-reported · S8
+- `governance.submission_process` = held-out-server, self-reported · S9
   > MMAU test evaluation has moved from Eval.ai to HF Space
 
 #### mmau · Lifecycle and activity
 
 - `lifecycle` = active · [S4][mmau-s4]
-  - why: Results are still produced in 2026, for example a paper first posted on 2026-10-09 that reports test-mini; the v05.15.25 board lists 2025 systems, and the scoring Space was modified on 2026-10-15.
+  - why: Results are still produced in 2026, for example a paper first posted on 2026-10-09 that reports test-mini; the v05.15.25 board took a new first row on 2026-12-14, and the scoring Space was modified on 2026-10-15.
   > Experiments on MMAU-test-mini and MMAR show that SWEAR improves accuracy while substantially reducing generated tokens
 - `activity` = accepting-submissions · S5
   - why: MMAU has never run in rounds, and a route for scoring test predictions is open now; the README sends test submissions to the Space.
   > "runtime":{"stage":"RUNNING"
-- `history` = date 2026-01-16; event channel-closed; field execution.submission\_channel; from EvalAI challenge 2391 · [S11][mmau-s11]
+- `history` = date 2026-01-16; event channel-closed; field execution.submission\_channel; from EvalAI challenge 2391 · [S12][mmau-s12]
   > "end\_date":"2026-01-16T23:59:59Z"
-- `history` = date 2026-01-30; event channel-opened; field execution.submission\_channel; to The MMAU-Eval Space on Hugging Face · S8
+- `history` = date 2026-01-30; event channel-opened; field execution.submission\_channel; to The MMAU-Eval Space on Hugging Face · S9
   > MMAU test evaluation has moved from Eval.ai to HF Space
 
-**Open review checks** (12):
+**Open review checks** (13):
 
 1. (field `domain`) Boundary. Primary multimodal/audio-language because the score is a language answer about a clip; audio-event-understanding and music-understanding were weighed as primaries and kept as secondaries for the sound and music thirds. The speech third has no audio-speech leaf that fits. · [S3][mmau-s3]
    > This experiment helps assess whether models are truly attending to the audio inputs or just respond using language-priors.
-2. (field `versions`) Versions. MMAU-v05.15.25 is modelled as a breaking revision of the same 10,000 items, not a new benchmark, since the README says about 25% of questions and answers and 5% of the audio were changed. The release date is null; the repository's commit list (read, not cited, because every record carries personal handles) shows the data files updated on 2025-05-16, and test-mini's file edited again on 2025-05-30, 2025-06-23 and 2025-08-10 under the same version name, so frozen may be wrong. · S8
+2. (field `versions`) Versions. MMAU-v05.15.25 is modelled as a breaking revision of the same 10,000 items, not a new benchmark, since the README says about 25% of questions and answers and 5% of the audio were changed. The release date is null; the repository's commit list (read, not cited, because every record carries personal handles) shows the data files updated on 2025-05-16, and test-mini's file edited again on 2025-05-30, 2025-06-23 and 2025-08-10 under the same version name, so frozen may be wrong. · S9
    > \~25% of Questions & Answers have been revised for improved clarity and quality
-3. (field `lineage`) MMAU-Pro is treated as a separate benchmark by 04 S4 (new items, 49 skills, open-ended answers, its own paper and site) and has no id, so no lineage edge is recorded. A curator allocating it should add the successor or variant edge here. · [S12][mmau-s12]
+3. (field `lineage`) MMAU-Pro is treated as a separate benchmark by 04 S4 (new items, 49 skills, open-ended answers, its own paper and site) and has no id, so no lineage edge is recorded. A curator allocating it should add the successor or variant edge here. · [S13][mmau-s13]
    > MMAU-Pro contains 5,305 instances, where each instance has one or more audios paired with human expert-generated question-answer pairs
 4. (field `lineage`) DCASE 2026 Task 5 takes part of its question sets from MMAU (dcase.yaml, data\_provenance note). The passage is on the Task 5 page, but src-dcase-challenge2026-task5's extract does not hold it, so it is not quoted here; the lead may extend that Source and add an edge or a correlates\_with note.
-5. The site and README describe MMAU as 12 information-retrieval and 15 reasoning types and quote Gemini 1.5 at 66.15% and Qwen2-Audio at 55.4%, while the arXiv v1 paper says 11 information-extraction and 16 reasoning tasks and 52.97% and 52.50%. The site's figures may come from the ICLR camera-ready or a later run; the entry follows the paper read. · S13
+5. The site and README describe MMAU as 12 information-retrieval and 15 reasoning types and quote Gemini 1.5 at 66.15% and Qwen2-Audio at 55.4%, while the arXiv v1 paper says 11 information-extraction and 16 reasoning tasks and 52.97% and 52.50%. The site's figures may come from the ICLR camera-ready or a later run; the entry follows the paper read. · S14
    > Notably, even the most advanced Gemini 1.5 achieves only 66.15% accuracy
 6. (field `governance.independence_flags`) maintainer-competes-on-own-benchmark is not set. GAMA and GAMA-IT are on the boards, and the paper's reference list suggests GAMA shares authors with MMAU, but no source read states the relation without naming people; a reviewer should confirm and set the flag.
-7. (field `governance.submission_process`) submission\_process. held-out-server for the scorer and self-reported for the community table, which the site says the maintainers have not verified. · S13
+7. (field `governance.submission_process`) submission\_process. held-out-server for the scorer and self-reported for the community table, which the site says the maintainers have not verified. · S14
    > Community reported results on the MMAU-v05.15.25 leaderboard. Unverfied by the MMAU team.
-8. (field `governance.submission_process`) maintainer-run may also apply to the main v05.15.25 table, whose rows the maintainers say they parsed and standardised for their script, but no source says who ran the models or how a developer gets a row added. · S13
+8. (field `governance.submission_process`) maintainer-run may also apply to the main v05.15.25 table, whose rows the maintainers say they parsed and standardised for their script, but no source says who ran the models or how a developer gets a row added. · S14
    > We have done our best to parse and standardize these outputs for our evaluation script.
-9. (field `data.contamination_risk`) contamination\_risk high rests on test-mini being public, meant for tuning and the split most papers report. If the headline is taken to be test alone, medium fits better.
-10. (field `data.dataset_licence`) Licences disagree. Hugging Face tags test-mini CC-BY-NC-4.0 and test MIT, and the repository is Apache-2.0; dataset\_licence records test-mini's. · [S14][mmau-s14]
+9. (field `governance.submission_process`) The site repository's commits show the path one row took in December 2026, added to the community-reported table with overall scores on 2026-12-13 and moved to the main v05.15.25 table on 2026-12-14 as verified. What the verification was (a run of the submitted predictions on the scoring Space, or a check of the reported numbers) is not stated, and it bears on whether the main table is self-reported or maintainer-run. · S15
+   > from community-reported to the main MMAU-v05.15.25 leaderboard (verified)
+10. (field `data.contamination_risk`) contamination\_risk high rests on test-mini being public, meant for tuning and the split most papers report. If the headline is taken to be test alone, medium fits better.
+11. (field `data.dataset_licence`) Licences disagree. Hugging Face tags test-mini CC-BY-NC-4.0 and test MIT, and the repository is Apache-2.0; dataset\_licence records test-mini's. · [S16][mmau-s16]
    > license:mit
-11. (field `data.ceiling_anchor_type`) ceiling\_anchor\_type crowd-average and human-nonexpert rest on "8 university students" with no domain screen stated, measured on the original test-mini only; the original board types the row human\_expert. · S15
+12. (field `data.ceiling_anchor_type`) ceiling\_anchor\_type crowd-average and human-nonexpert rest on "8 university students" with no domain screen stated, measured on the original test-mini only; the original board types the row human\_expert. · S17
    > "name": "Human (test-mini)", "size": "-", "type": "human\_expert"
-12. (field `data.submission_limit`) The scorer Space has no submission limit in its code and returns accuracy by sub-category, so repeated uploads could tune against the hidden test answers; data.submission\_limit is not recorded because no source states one. · S7
+13. (field `data.submission_limit`) The scorer Space has no submission limit in its code and returns accuracy by sub-category, so repeated uploads could tune against the hidden test answers; data.submission\_limit is not recorded because no source states one. · S8
    > cond2 = prediction\_tokens.isdisjoint(incorrect\_tokens)
 
 **Reviewer checklist** for `mmau`:
@@ -1821,11 +1827,11 @@ Considered and rejected:
 [mmau-s2]: https://api2.openreview.net/notes/search?term=MMAU%20Massive%20Multi-Task%20Audio&type=terms&content=title&source=forum&limit=5
 [mmau-s3]: https://arxiv.org/pdf/2410.19168v1
 [mmau-s4]: https://arxiv.org/abs/2610.13081
-[mmau-s9]: https://huggingface.co/api/datasets/gamma-lab-umd/MMAU-test-mini
-[mmau-s10]: https://datasets-server.huggingface.co/info?dataset=gamma-lab-umd/MMAU-test-mini
-[mmau-s11]: https://eval.ai/api/challenges/challenge/2391/
-[mmau-s12]: https://arxiv.org/abs/2508.13992
-[mmau-s14]: https://huggingface.co/api/datasets/gamma-lab-umd/MMAU-test
+[mmau-s10]: https://huggingface.co/api/datasets/gamma-lab-umd/MMAU-test-mini
+[mmau-s11]: https://datasets-server.huggingface.co/info?dataset=gamma-lab-umd/MMAU-test-mini
+[mmau-s12]: https://eval.ai/api/challenges/challenge/2391/
+[mmau-s13]: https://arxiv.org/abs/2508.13992
+[mmau-s16]: https://huggingface.co/api/datasets/gamma-lab-umd/MMAU-test
 
 ### 2.9 GenEval (geneval)
 
