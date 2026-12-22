@@ -55,7 +55,7 @@ Not in this packet (9): `access-to-justice-benchmark`, `biglaw-bench`, `financeb
 | 2.2 | [Finance Agent Benchmark](#22-finance-agent-benchmark-finance-agent-benchmark) | `financial-analysis` | 44 | 12 |
 | 2.3 | [StockBench](#23-stockbench-stockbench) | `trading-market-interaction` | 36 | 12 |
 | 2.4 | [Legal Research Bench](#24-legal-research-bench-legal-research-bench) | `legal-reasoning` | 39 | 10 |
-| 2.5 | [Harvey LAB](#25-harvey-lab-harvey-lab) | `legal-document` | 68 | 13 |
+| 2.5 | [Harvey LAB](#25-harvey-lab-harvey-lab) | `legal-document` | 68 | 14 |
 | 2.6 | [GLEE](#26-glee-glee) | `economics-simulation` | 42 | 9 |
 | 2.7 | [MathTutorBench](#27-mathtutorbench-mathtutorbench) | `education-tutoring` | 46 | 9 |
 | 2.8 | [ObliQA](#28-obliqa-obliqa) | `policy-analysis` | 41 | 11 |
@@ -912,7 +912,7 @@ Considered and rejected:
 
 ### 2.5 Harvey LAB (harvey-lab)
 
-`data/benchmarks/society-econ-law/harvey-lab.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-28 · last verified 2026-12-10
+`data/benchmarks/society-econ-law/harvey-lab.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-28 · last verified 2026-12-21
 
 *Agents do law-firm work in a sandboxed client matter; LLM judges pass a task only if every expert criterion is met.*
 
@@ -950,13 +950,15 @@ Harvey's open-source benchmark of agents on legal work. Each task gives the agen
 | S9 | `src-artificialanalysis-harvey-lab-aa` | leaderboard-page · Artificial Analysis | [artificialanalysis.ai/evaluations/harvey-lab-aa](https://artificialanalysis.ai/evaluations/harvey-lab-aa) | [capture 2026-11-28](https://web.archive.org/web/20261128005626/https://artificialanalysis.ai/evaluations/harvey-lab-aa) |
 | S10 | `src-arxiv-2607-25891-v2` | preprint · arXiv | [arxiv.org/pdf/2607.25891v2](https://arxiv.org/pdf/2607.25891v2) | none (not-required) |
 | S11 | `src-arxiv-2611-18856-v1` | preprint · arXiv | [arxiv.org/pdf/2611.18856v1](https://arxiv.org/pdf/2611.18856v1) | none (not-required) |
-| S12 | `src-github-harveyai-harvey-labs-license` | repository · GitHub | [raw.githubusercontent.com/harveyai/harvey-labs/7f9b1ee19f9224576a5a51...](https://raw.githubusercontent.com/harveyai/harvey-labs/7f9b1ee19f9224576a5a5143c4e6f75842ac7020/LICENSE) | [capture 2026-11-28](https://web.archive.org/web/20261128014025/https://raw.githubusercontent.com/harveyai/harvey-labs/7f9b1ee19f9224576a5a5143c4e6f75842ac7020/LICENSE) |
-| S13 | `src-harvey-blog-legal-agent-benchmark-in-house-contracting` | blog-post · Harvey | [www.harvey.ai/blog/legal-agent-benchmark-in-house-contracting](https://www.harvey.ai/blog/legal-agent-benchmark-in-house-contracting) | none (withheld) |
-| S14 | `src-github-harveyai-harvey-labs-changelog` | documentation · GitHub | [raw.githubusercontent.com/harveyai/harvey-labs/7f9b1ee19f9224576a5a51...](https://raw.githubusercontent.com/harveyai/harvey-labs/7f9b1ee19f9224576a5a5143c4e6f75842ac7020/CHANGELOG.md) | [capture 2026-11-28](https://web.archive.org/web/20261128012530/https://raw.githubusercontent.com/harveyai/harvey-labs/7f9b1ee19f9224576a5a5143c4e6f75842ac7020/CHANGELOG.md) |
-| S15 | `src-vals-ai-hlab-v1` | leaderboard-page · Vals AI | [www.vals.ai/benchmarks/hlab-v1](https://www.vals.ai/benchmarks/hlab-v1) | [capture 2026-11-28](https://web.archive.org/web/20261128024955/https://www.vals.ai/benchmarks/hlab-v1) |
-| S16 | `src-github-harveyai-harvey-labs-changelog-e92ecd4` | repository · GitHub | [raw.githubusercontent.com/harveyai/harvey-labs/e92ecd4f7ad9bca5af1dd3...](https://raw.githubusercontent.com/harveyai/harvey-labs/e92ecd4f7ad9bca5af1dd3ee84880938e0184df9/CHANGELOG.md) | [capture 2026-12-11](https://web.archive.org/web/20261211142126/https://raw.githubusercontent.com/harveyai/harvey-labs/e92ecd4f7ad9bca5af1dd3ee84880938e0184df9/CHANGELOG.md) |
-| S17 | `src-github-api-harvey-labs-pull-236` | repository · GitHub | [api.github.com/repos/harveyai/harvey-labs/pulls/236](https://api.github.com/repos/harveyai/harvey-labs/pulls/236) | none (withheld) |
-| S18 | `src-github-api-harvey-labs-pull-235` | repository · GitHub | [api.github.com/repos/harveyai/harvey-labs/pulls/235](https://api.github.com/repos/harveyai/harvey-labs/pulls/235) | none (withheld) |
+| S12 | `src-vals-ai-hlab-2026-12-21` | leaderboard-page · Vals AI | [www.vals.ai/benchmarks/hlab](https://www.vals.ai/benchmarks/hlab) | [capture 2026-12-21](https://web.archive.org/web/20261221231242/https://www.vals.ai/benchmarks/hlab) |
+| S13 | `src-github-harveyai-harvey-labs-license` | repository · GitHub | [raw.githubusercontent.com/harveyai/harvey-labs/7f9b1ee19f9224576a5a51...](https://raw.githubusercontent.com/harveyai/harvey-labs/7f9b1ee19f9224576a5a5143c4e6f75842ac7020/LICENSE) | [capture 2026-11-28](https://web.archive.org/web/20261128014025/https://raw.githubusercontent.com/harveyai/harvey-labs/7f9b1ee19f9224576a5a5143c4e6f75842ac7020/LICENSE) |
+| S14 | `src-harvey-blog-legal-agent-benchmark-in-house-contracting` | blog-post · Harvey | [www.harvey.ai/blog/legal-agent-benchmark-in-house-contracting](https://www.harvey.ai/blog/legal-agent-benchmark-in-house-contracting) | none (withheld) |
+| S15 | `src-github-harveyai-harvey-labs-changelog` | documentation · GitHub | [raw.githubusercontent.com/harveyai/harvey-labs/7f9b1ee19f9224576a5a51...](https://raw.githubusercontent.com/harveyai/harvey-labs/7f9b1ee19f9224576a5a5143c4e6f75842ac7020/CHANGELOG.md) | [capture 2026-11-28](https://web.archive.org/web/20261128012530/https://raw.githubusercontent.com/harveyai/harvey-labs/7f9b1ee19f9224576a5a5143c4e6f75842ac7020/CHANGELOG.md) |
+| S16 | `src-vals-ai-hlab-v1` | leaderboard-page · Vals AI | [www.vals.ai/benchmarks/hlab-v1](https://www.vals.ai/benchmarks/hlab-v1) | [capture 2026-11-28](https://web.archive.org/web/20261128024955/https://www.vals.ai/benchmarks/hlab-v1) |
+| S17 | `src-github-harveyai-harvey-labs-changelog-e92ecd4` | repository · GitHub | [raw.githubusercontent.com/harveyai/harvey-labs/e92ecd4f7ad9bca5af1dd3...](https://raw.githubusercontent.com/harveyai/harvey-labs/e92ecd4f7ad9bca5af1dd3ee84880938e0184df9/CHANGELOG.md) | [capture 2026-12-11](https://web.archive.org/web/20261211142126/https://raw.githubusercontent.com/harveyai/harvey-labs/e92ecd4f7ad9bca5af1dd3ee84880938e0184df9/CHANGELOG.md) |
+| S18 | `src-github-harveyai-harvey-labs-changelog-v1-5-0` | repository · GitHub | [raw.githubusercontent.com/harveyai/harvey-labs/5f5ff55d1cf8d90bed61d2...](https://raw.githubusercontent.com/harveyai/harvey-labs/5f5ff55d1cf8d90bed61d290561912efa453da44/CHANGELOG.md) | [capture 2026-12-21](https://web.archive.org/web/20261221231217/https://raw.githubusercontent.com/harveyai/harvey-labs/5f5ff55d1cf8d90bed61d290561912efa453da44/CHANGELOG.md) |
+| S19 | `src-github-api-harvey-labs-pull-236` | repository · GitHub | [api.github.com/repos/harveyai/harvey-labs/pulls/236](https://api.github.com/repos/harveyai/harvey-labs/pulls/236) | none (withheld) |
+| S20 | `src-github-api-harvey-labs-pull-235` | repository · GitHub | [api.github.com/repos/harveyai/harvey-labs/pulls/235](https://api.github.com/repos/harveyai/harvey-labs/pulls/235) | none (withheld) |
 
 **Evidence** (68 quoted fields), by checklist area:
 
@@ -1049,7 +1051,7 @@ Considered and rejected:
 - `execution.reproducibility_tier` = not-independently-reproducible · [S8][harvey-lab-s8]
   - why: The published scores are on a holdout only Harvey and its two board partners hold, which the tier's inclusion covers; the public set runs fully automatically with the released harness.
   > The results here are from the held-out set.
-- `execution.harness` = lab-core, the harvey-labs repository's agent harness and grader (tagged releases v1.1.0 to v1.4.0, the last published on 2026-12-04, by GitHub's API) · [S1][harvey-lab-s1]
+- `execution.harness` = lab-core, the harvey-labs repository's agent harness and grader (tagged releases v1.1.0 to v1.5.0, the last published on 2026-12-21, by GitHub's API) · [S1][harvey-lab-s1]
   > The harness and grader ship as the \`lab-core\` Python package
 - `execution.harness_gotcha` · [S1][harvey-lab-s1]
   > Scores from different releases are not always comparable
@@ -1080,7 +1082,7 @@ Considered and rejected:
   > The same criteria can be applied by an LLM judge, used to compare models and harness changes, and fed back into agent training loops as per-criterion reward signals.
 - `data.ceiling_anchor_type` = theoretical-maximum · [S3][harvey-lab-s3]
   > A task is only marked pass if every rubric criterion passes
-- `data.dataset_licence` = MIT · [S12][harvey-lab-s12]
+- `data.dataset_licence` = MIT · [S13][harvey-lab-s13]
   > MIT License Copyright (c) 2026 Harvey AI
 - `data.size` = count 120; unit tasks; subset the private holdout behind every published board (v1.1) · [S8][harvey-lab-s8]
   > Harvey fixed the private holdout: 17 unsolvable criteria were removed and one mismatched source document was replaced. Still 120 tasks.
@@ -1092,11 +1094,11 @@ Considered and rejected:
   > The change-of-control task is one of 1,250 tasks in LAB, spanning 24 legal practice areas.
 - `data.size` = count 75000; unit expert-written rubric criteria (over); subset the first release (May 2026) · [S2][harvey-lab-s2]
   > The first version of LAB includes more than 1,200 agent tasks across 24 legal practice areas, and is evaluated by over 75,000 expert-written rubric criteria.
-- `data.size` = count 500; unit tasks; subset the in-house contracting extension (June 2026) · [S13][harvey-lab-s13]
+- `data.size` = count 500; unit tasks; subset the in-house contracting extension (June 2026) · [S14][harvey-lab-s14]
   > introducing 500 new tasks to LAB focused on contracting
 - `data.size` = count 100; unit brief-writing environments; subset LAB: USCL (October 2026), unreleased · [S7][harvey-lab-s7]
   > Through human review and manual correction, we expanded that to a final set of 100.
-- `execution.code_licence` = MIT · [S12][harvey-lab-s12]
+- `execution.code_licence` = MIT · [S13][harvey-lab-s13]
   > MIT License Copyright (c) 2026 Harvey AI
 - `subsets` = id harvey-lab#holdout; label Private holdout; items 120; scored_separately true · [S5][harvey-lab-s5]
   > To evaluate agents in a standardized way, we created a hold-out set of legal tasks that mirror the practice areas and task distribution from the public LAB set.
@@ -1106,7 +1108,7 @@ Considered and rejected:
   > Five tasks per practice area
 - `subsets` = id harvey-lab#public; label Public task set; items 2010; scored_separately true · [S3][harvey-lab-s3]
   > The benchmark contains 2,010 tasks across 27 practice areas, with \~114,000 rubric criteria.
-- `subsets` = id harvey-lab#public; label Public task set; items 2010; scored_separately true · [S15][harvey-lab-s15]
+- `subsets` = id harvey-lab#public; label Public task set; items 2010; scored_separately true · [S16][harvey-lab-s16]
   > There are two datasets as of today: the public set and the held-out test set.
 - `subsets` = id harvey-lab#public; label Public task set; items 2010; scored_separately true · [S10][harvey-lab-s10]
   > we contribute new evaluations on six benchmarks: HarveyAI-Lab
@@ -1125,7 +1127,7 @@ Considered and rejected:
 
 #### harvey-lab · Governance and independence
 
-- `governance.maintainer` = Harvey (Harvey AI Corporation) · [S12][harvey-lab-s12]
+- `governance.maintainer` = Harvey (Harvey AI Corporation) · [S13][harvey-lab-s13]
   - why: Harvey built the tasks, holds the repository (harveyai on GitHub, an organisation account) and the private holdout, publishes the posts and releases lab-core.
   > MIT License Copyright (c) 2026 Harvey AI
 - `governance.maintainer_type` = industry-lab · [S2][harvey-lab-s2]
@@ -1134,43 +1136,45 @@ Considered and rejected:
   > Since launch, we have been baselining frontier models from prominent AI providers on an evaluation set that mirrors the task distribution of LAB.
 - `governance.independence_flags` = flag grader-from-evaluated-party · [S4][harvey-lab-s4]
   > By default, grades independently with Sonnet 4.6 and GPT-5.5
-- `governance.known_limitation` · [S14][harvey-lab-s14]
+- `governance.known_limitation` · [S15][harvey-lab-s15]
   > could pass criteria that check for the absence of something, such as distractors.
 
 #### harvey-lab · Lifecycle and activity
 
-- `lifecycle` = active · [S8][harvey-lab-s8]
-  - why: Two boards run on the holdout and add models as they are released (Vals' updated on 2026-11-19 with 44 models, Artificial Analysis's with rows for November 2026 models), Harvey extended the benchmark in June, July and October 2026, and 2026 papers run it.
-  > Benchmarks / Legal Industry Partner HLAB-Vals-1.1 Updated 11/19/2026 Version 1.1
+- `lifecycle` = active · [S12][harvey-lab-s12]
+  - why: Two boards run on the holdout and add models as they are released (Vals' updated on 2026-12-21 with 56 models, against 44 on 2026-11-19; Artificial Analysis's with rows for November 2026 models), Harvey extended the benchmark in June, July and October 2026, and 2026 papers run it.
+  > Benchmarks / Legal Industry Partner HLAB-Vals-1.1 Updated 12/21/2026 Version 1.1
 - `activity` = no-submission-channel · [S2][harvey-lab-s2]
   - why: The only boards are run by their operators, and Harvey's own results are its own runs.
   > We're intentionally launching LAB without a leaderboard because we expect the dataset to evolve over time
 
-**Open review checks** (13):
+**Open review checks** (14):
 
-1. (field `execution.harness_gotcha`) The changelog's grading entry of 2026-12-07 (pull request 240, merged 2026-12-09, after the latest release, v1.4.0) says a fresh install resolved anthropic 2.0 or later from 2026-10-21, with which every Claude judge call returned an error, so the Claude judge scored every task 0 and a dual-judge task at most 0.5. Any rerun of the published harness from a fresh install in that window is too low, by up to half the score, and v1.4.0 still carries the bug. Whether the boards' runs were affected was not read; they run modified harnesses with their own pins. · [S16][harvey-lab-s16]
+1. (field `execution.harness_gotcha`) The changelog's grading entry of 2026-12-07 (pull request 240, merged 2026-12-09, after the latest release, v1.4.0) says a fresh install resolved anthropic 2.0 or later from 2026-10-21, with which every Claude judge call returned an error, so the Claude judge scored every task 0 and a dual-judge task at most 0.5. Any rerun of the published harness from a fresh install in that window is too low, by up to half the score. v1.4.0 carries the bug, and v1.5.0 (2026-12-21) is the first release with the fix. Whether the boards' runs were affected was not read; they run modified harnesses with their own pins. · [S17][harvey-lab-s17]
    > the Claude judge scored every task 0 (so a dual-judge task scored at most 0.5)
-2. (field `id`) Id. harvey-lab is proposed from the repository (harvey-labs), the README's and the boards' name (Harvey LAB, Harvey LAB-AA) and the acronym; Messier calls it HarveyAI-Lab and Vals HLAB. Id allocation is a human act.
-3. (field `domain`) Family. society-econ-law/legal-document is primary because the rubric scores the legal content of the deliverables. APEX-Agents, also rubric-graded professional work in a tool environment (including corporate law), went to agents-tooluse/tool-api-calling; the difference relied on here is that LAB is legal work only, with generic workspace tools, and claims to measure legal work. Among agents-tooluse leaves, long-horizon-autonomy is the secondary; operating-system-tasks is the alternative, since bash and file reads are most calls. · [S8][harvey-lab-s8]
+2. (field `execution.harness_gotcha`) Until the changelog's adapter entry of 2026-12-07 (pull request 242, merged 2026-12-10, first released in v1.5.0), lab-core's Gemini adapter never sent the --reasoning level, so every Gemini run used the model's default thinking level. Gemini results with --reasoning from v1.4.0 or earlier are therefore one configuration whatever level they name. Whether the boards' Gemini rows (Gemini 4 Argon is second on Vals' board of 2026-12-21) went through the same adapter was not read; both boards run modified harnesses. · [S18][harvey-lab-s18]
+   > so every Gemini run used the model's default thinking level, whatever \`--reasoning\` said.
+3. (field `id`) Id. harvey-lab is proposed from the repository (harvey-labs), the README's and the boards' name (Harvey LAB, Harvey LAB-AA) and the acronym; Messier calls it HarveyAI-Lab and Vals HLAB. Id allocation is a human act.
+4. (field `domain`) Family. society-econ-law/legal-document is primary because the rubric scores the legal content of the deliverables. APEX-Agents, also rubric-graded professional work in a tool environment (including corporate law), went to agents-tooluse/tool-api-calling; the difference relied on here is that LAB is legal work only, with generic workspace tools, and claims to measure legal work. Among agents-tooluse leaves, long-horizon-autonomy is the secondary; operating-system-tasks is the alternative, since bash and file reads are most calls. · [S8][harvey-lab-s8]
    > Tests an agent's ability to complete legal work using documents, spreadsheets, presentations, and file-system tools.
-4. (field `domain`) economically-valuable-work is rejected by its definition (expert comparison against human work product), while biglaw-bench, Harvey's other benchmark, takes it as a secondary on the same kind of evidence; one of the two should change so the family reads consistently. · [S2][harvey-lab-s2]
+5. (field `domain`) economically-valuable-work is rejected by its definition (expert comparison against human work product), while biglaw-bench, Harvey's other benchmark, takes it as a secondary on the same kind of evidence; one of the two should change so the family reads consistently. · [S2][harvey-lab-s2]
    > To scale the benchmark, we started with real client matters handled by practicing lawyers in each practice area.
-5. (field `lineage`) Lineage. HLAB-Vals and Harvey LAB-AA are recorded as forks (other maintainers, their own version labels, harness changes; Artificial Analysis also its own judges and a hallucination gate). Vals runs Harvey's own harness and grading on Harvey's holdout with Harvey as partner, and Harvey announced the Artificial Analysis board as its leaderboard, so either could instead be read as this benchmark's board (leaderboard\_url) on the holdout subset. Neither fork has a record; their ids are proposals. · [S5][harvey-lab-s5]
+6. (field `lineage`) Lineage. HLAB-Vals and Harvey LAB-AA are recorded as forks (other maintainers, their own version labels, harness changes; Artificial Analysis also its own judges and a hallucination gate). Vals runs Harvey's own harness and grading on Harvey's holdout with Harvey as partner, and Harvey announced the Artificial Analysis board as its leaderboard, so either could instead be read as this benchmark's board (leaderboard\_url) on the holdout subset. Neither fork has a record; their ids are proposals. · [S5][harvey-lab-s5]
    > We are partnering with Artificial Analysis to scale up LAB evaluation and publish a regularly-updated leaderboard as new model launches arrive.
-6. (field `versions`) Versions. holdout-1-1 is undated and known only from the boards. The 2026-09 revision is a grading and harness change, not new items, taken as breaking because the changelog says so; lab-core's releases (v1.1.0 2026-09-18, v1.2.0 2026-10-01, v1.3.0 2026-10-21 and v1.4.0 2026-12-04, by GitHub's API) could instead each be a version, as the README asks claims to name one. v1.4.0 carries the tracked-changes grading line (2026-11-05) and the firm-knowledge fixes (2026-11-30), both of which break comparability on the tasks they touch. Whether the in-house contracting and diligence additions are editions (new items, same task) rather than track-sets is not clear-cut under 04 S4. · [S14][harvey-lab-s14]
+7. (field `versions`) Versions. holdout-1-1 is undated and known only from the boards. The 2026-09 revision is a grading and harness change, not new items, taken as breaking because the changelog says so; lab-core's releases (v1.1.0 2026-09-18, v1.2.0 2026-10-01, v1.3.0 2026-10-21 and v1.4.0 2026-12-04, by GitHub's API) could instead each be a version, as the README asks claims to name one. v1.4.0 carries the tracked-changes grading line (2026-11-05) and the firm-knowledge fixes (2026-11-30), both of which break comparability on the tasks they touch. Whether the in-house contracting and diligence additions are editions (new items, same task) rather than track-sets is not clear-cut under 04 S4. · [S15][harvey-lab-s15]
    > Single-judge results before this line are not comparable to dual results after it.
-7. (field `data.refresh`) refresh versioned-releases follows the holdout behind the boards. On the public set, dataset fixes made before 2026-09-03 are recorded only in git history, not in the changelog, so a claim on the public set needs its commit; rolling-live is the alternative if the public set is taken as what claims use. · [S14][harvey-lab-s14]
+8. (field `data.refresh`) refresh versioned-releases follows the holdout behind the boards. On the public set, dataset fixes made before 2026-09-03 are recorded only in git history, not in the changelog, so a claim on the public set needs its commit; rolling-live is the alternative if the public set is taken as what claims use. · [S15][harvey-lab-s15]
    > Dataset fixes from that period are not backfilled
-8. (field `data.refresh`) The public firm-knowledge track changed on 2026-11-30 in two pull requests released in v1.4.0. One replaced the criteria of 35 tasks with corrected internal ones and reworded three questions, and says their scores will shift; the other replaced 815 document files after 160 documents in 14 matters were found printing another matter's number, and says scores before and after are not comparable. Neither added a changelog entry, although the changelog's rules ask for one for any dataset change. A claim on that track needs its commit or release; whether the holdout's firm-knowledge tasks had the same corrections is not stated. · [S17][harvey-lab-s17]
+9. (field `data.refresh`) The public firm-knowledge track changed on 2026-11-30 in two pull requests released in v1.4.0. One replaced the criteria of 35 tasks with corrected internal ones and reworded three questions, and says their scores will shift; the other replaced 815 document files after 160 documents in 14 matters were found printing another matter's number, and says scores before and after are not comparable. Neither added a changelog entry, although the changelog's rules ask for one for any dataset change. A claim on that track needs its commit or release; whether the holdout's firm-knowledge tasks had the same corrections is not stated. · [S19][harvey-lab-s19]
    > Scores on these 35 tasks will shift, mostly upward, since several required matters become optional.
-9. (field `data.access`) data.access private-test-server rests on every published score being on the holdout. The 2,010-task public set is fully open (MIT, no gate) and is what third-party papers run; if it is read as the headline set, fully-open applies, and reproducible\_by\_third\_party and reproducibility\_tier change with it.
-10. (field `governance.independence_flags`) maintainer-competes-on-own-benchmark is not set. Harvey sells legal agents, says it is building diligence agents and uses LAB for internal product evaluation, but no source read publishes a score for a Harvey system. Set the flag if Harvey or a board ranks one. · [S6][harvey-lab-s6]
+10. (field `data.access`) data.access private-test-server rests on every published score being on the holdout. The 2,010-task public set is fully open (MIT, no gate) and is what third-party papers run; if it is read as the headline set, fully-open applies, and reproducible\_by\_third\_party and reproducibility\_tier change with it.
+11. (field `governance.independence_flags`) maintainer-competes-on-own-benchmark is not set. Harvey sells legal agents, says it is building diligence agents and uses LAB for internal product evaluation, but no source read publishes a score for a Harvey system. Set the flag if Harvey or a board ranks one. · [S6][harvey-lab-s6]
    > how we are building specialized agents to help conduct diligence
-11. (field `governance.independence_flags`) grader-from-evaluated-party rests on the default judges, Claude Sonnet 4.6 and GPT-5.5, being ranked in Harvey's results and on Vals' v1 board. On HLAB-Vals-1.1 only later models of the same two labs are ranked, and Artificial Analysis says it found minimal self-preference among its three judges. · [S15][harvey-lab-s15]
+12. (field `governance.independence_flags`) grader-from-evaluated-party rests on the default judges, Claude Sonnet 4.6 and GPT-5.5, being ranked in Harvey's results and on Vals' v1 board. On HLAB-Vals-1.1 only later models of the same two labs are ranked, and Artificial Analysis says it found minimal self-preference among its three judges. · [S16][harvey-lab-s16]
    > 38 Claude Sonnet 4.6 5.00%
-12. (field `data.data_provenance`) data\_provenance. The matter documents are synthetic, and the announcement's acknowledgements credit a document and scenario generation pipeline without saying whether a model writes the documents (the passage names a person, so it is not quoted). If a model does, add model-generated. · [S4][harvey-lab-s4]
+13. (field `data.data_provenance`) data\_provenance. The matter documents are synthetic, and the announcement's acknowledgements credit a document and scenario generation pipeline without saying whether a model writes the documents (the passage names a person, so it is not quoted). If a model does, add model-generated. · [S4][harvey-lab-s4]
    > an agent reads a synthetic matter file and writes deliverables
-13. (field `activity`) activity no-submission-channel. Harvey promised standards for normalised submissions in May 2026; none was found in the posts or repository read, and the boards' operators pick the models. If a submission route exists, activity and submission\_process change. · [S2][harvey-lab-s2]
+14. (field `activity`) activity no-submission-channel. Harvey promised standards for normalised submissions in May 2026; none was found in the posts or repository read, and the boards' operators pick the models. If a submission route exists, activity and submission\_process change. · [S2][harvey-lab-s2]
    > We're intentionally launching LAB without a leaderboard because we expect the dataset to evolve over time
 
 **Reviewer checklist** for `harvey-lab`:
@@ -1195,13 +1199,15 @@ Considered and rejected:
 [harvey-lab-s9]: https://artificialanalysis.ai/evaluations/harvey-lab-aa
 [harvey-lab-s10]: https://arxiv.org/pdf/2607.25891v2
 [harvey-lab-s11]: https://arxiv.org/pdf/2611.18856v1
-[harvey-lab-s12]: https://raw.githubusercontent.com/harveyai/harvey-labs/7f9b1ee19f9224576a5a5143c4e6f75842ac7020/LICENSE
-[harvey-lab-s13]: https://www.harvey.ai/blog/legal-agent-benchmark-in-house-contracting
-[harvey-lab-s14]: https://raw.githubusercontent.com/harveyai/harvey-labs/7f9b1ee19f9224576a5a5143c4e6f75842ac7020/CHANGELOG.md
-[harvey-lab-s15]: https://www.vals.ai/benchmarks/hlab-v1
-[harvey-lab-s16]: https://raw.githubusercontent.com/harveyai/harvey-labs/e92ecd4f7ad9bca5af1dd3ee84880938e0184df9/CHANGELOG.md
-[harvey-lab-s17]: https://api.github.com/repos/harveyai/harvey-labs/pulls/236
-[harvey-lab-s18]: https://api.github.com/repos/harveyai/harvey-labs/pulls/235
+[harvey-lab-s12]: https://www.vals.ai/benchmarks/hlab
+[harvey-lab-s13]: https://raw.githubusercontent.com/harveyai/harvey-labs/7f9b1ee19f9224576a5a5143c4e6f75842ac7020/LICENSE
+[harvey-lab-s14]: https://www.harvey.ai/blog/legal-agent-benchmark-in-house-contracting
+[harvey-lab-s15]: https://raw.githubusercontent.com/harveyai/harvey-labs/7f9b1ee19f9224576a5a5143c4e6f75842ac7020/CHANGELOG.md
+[harvey-lab-s16]: https://www.vals.ai/benchmarks/hlab-v1
+[harvey-lab-s17]: https://raw.githubusercontent.com/harveyai/harvey-labs/e92ecd4f7ad9bca5af1dd3ee84880938e0184df9/CHANGELOG.md
+[harvey-lab-s18]: https://raw.githubusercontent.com/harveyai/harvey-labs/5f5ff55d1cf8d90bed61d290561912efa453da44/CHANGELOG.md
+[harvey-lab-s19]: https://api.github.com/repos/harveyai/harvey-labs/pulls/236
+[harvey-lab-s20]: https://api.github.com/repos/harveyai/harvey-labs/pulls/235
 
 ### 2.6 GLEE (glee)
 
