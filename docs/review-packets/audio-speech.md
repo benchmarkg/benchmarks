@@ -2,7 +2,7 @@
 
 # Review packet: Audio and speech
 
-`audio-speech` · 20 published entries · Core family · 10 subdomains · data as of 2026-12-21 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`audio-speech` · 20 published entries · Core family · 10 subdomains · data as of 2026-12-22 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
@@ -542,11 +542,11 @@ Considered and rejected:
 
 ### 2.3 Open TTS Leaderboard (open-tts-leaderboard)
 
-`data/benchmarks/audio-speech/open-tts-leaderboard.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-28 · last verified 2026-12-17
+`data/benchmarks/audio-speech/open-tts-leaderboard.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-28 · last verified 2026-12-22
 
 *Hugging Face's text-to-speech leaderboard: open models ranked by an ASR model's WER on their speech, with RTFx.*
 
-Hugging Face's leaderboard for open-source text-to-speech models, opened on 8 September 2026 as the Space hf-audio/open\_tts\_leaderboard, with its evaluation code in huggingface/open-tts-leaderboard. Every model synthesises the same texts from six public multilingual test sets that other groups maintain (Seed-TTS eval, CV3-Eval, MiniMax's TTS-Multilingual-Test-Set, Neyshekar, the clean panel of ZTTS2-Eval Mini and Gradium's hard sentences, a text-only set of structured prompts in five languages), in up to 36 languages, once in its own default voice and, where it can clone a voice and the set has reference audio, once conditioned on each item's reference clip. Intelligibility is the word error rate of a reference ASR model's transcript of the generated audio against the input text (Qwen3-ASR-1.7B, or Whisper-large-v3 for Polish and twelve other languages; character error rate for Chinese, Cantonese, Japanese, Korean, Thai and Persian), after a normaliser like the Open ASR Leaderboard's. Beside it the board reports RTFx at batch size 32 on one H200, predicted naturalness (UTMOS22 for English, KOMOS for Korean) and, in cloning mode, WavLM speaker similarity to the reference clip; a Streaming tab ranks time to first audio at batch size 1 on CV3-Eval's English split. Per-language scores are averaged over the selected datasets and the headline over the selected languages, and only models with results for every selected language and dataset are ranked; the default view is English, every dataset, no cloning. Every change of datasets, normaliser, scoring or metrics is a dated semantic version pinned to a revision of the private results dataset, ten MINOR versions after the initial release to 17 December 2026. New models arrive by pull request with an evaluation backend, or by request, and the maintainers publish the results.
+Hugging Face's leaderboard for open-source text-to-speech models, opened on 8 September 2026 as the Space hf-audio/open\_tts\_leaderboard, with its evaluation code in huggingface/open-tts-leaderboard. Every model synthesises the same texts from six public multilingual test sets that other groups maintain (Seed-TTS eval, CV3-Eval, MiniMax's TTS-Multilingual-Test-Set, Neyshekar, the clean panel of ZTTS2-Eval Mini and Gradium's hard sentences, a text-only set of structured prompts in five languages), in up to 36 languages, once in its own default voice and, where it can clone a voice and the set has reference audio, once conditioned on each item's reference clip. Intelligibility is the word error rate of a reference ASR model's transcript of the generated audio against the input text (Qwen3-ASR-1.7B, or Whisper-large-v3 for Polish and twelve other languages; character error rate for Chinese, Cantonese, Japanese, Korean, Thai and Persian), after a normaliser like the Open ASR Leaderboard's. Beside it the board reports RTFx at batch size 32 on one H200, predicted naturalness (UTMOS22 for English, KOMOS for Korean) and, in cloning mode, WavLM speaker similarity to the reference clip; a Streaming tab ranks time to first audio at batch size 1 on CV3-Eval's English split. Per-language scores are averaged over the selected datasets and the headline over the selected languages, and only models with results for every selected language and dataset are ranked; the default view is English, every dataset, no cloning. Every change of datasets, normaliser, scoring or metrics is a dated semantic version pinned to a revision of the private results dataset, eleven MINOR versions after the initial release to 22 December 2026. New models arrive by pull request with an evaluation backend, or by request, and the maintainers publish the results.
 
 | Classification | |
 | --- | --- |
@@ -573,11 +573,12 @@ Hugging Face's leaderboard for open-source text-to-speech models, opened on 8 Se
 | S2 | `src-hf-open-tts-leaderboard-data` | leaderboard-page · Hugging Face (hf-audio/open\_tts\_leaderboard) | [huggingface.co/spaces/hf-audio/open\_tts\_leaderboard/raw/81cf09a33ead1...](https://huggingface.co/spaces/hf-audio/open_tts_leaderboard/raw/81cf09a33ead1c53f70f1351b9c0434b570b4a9a/leaderboard_data.py) | none (withheld) |
 | S3 | `src-github-open-tts-leaderboard-readme` | repository · GitHub | [raw.githubusercontent.com/huggingface/open-tts-leaderboard/6965876157...](https://raw.githubusercontent.com/huggingface/open-tts-leaderboard/69658761575e6748c7f8974b857aee14b88ae1db/README.md) | none (withheld) |
 | S4 | `src-hf-reverb-tts-card` | documentation · Software Mansion (Hugging Face model repository) | [huggingface.co/software-mansion/Reverb-TTS/raw/d0dd065f2a7147ba650900...](https://huggingface.co/software-mansion/Reverb-TTS/raw/d0dd065f2a7147ba6509007409200c802fe720b3/README.md) | none (withheld) |
-| S5 | `src-hf-open-tts-leaderboard-constants-0741ed3` | leaderboard-page · Hugging Face (hf-audio/open\_tts\_leaderboard) | [huggingface.co/spaces/hf-audio/open\_tts\_leaderboard/raw/0741ed38dd3b1...](https://huggingface.co/spaces/hf-audio/open_tts_leaderboard/raw/0741ed38dd3b1f462d48a9f3384c146ed861de2e/constants.py) | none (withheld) |
-| S6 | `src-hf-open-tts-leaderboard-app` | leaderboard-page · Hugging Face (hf-audio/open\_tts\_leaderboard) | [huggingface.co/spaces/hf-audio/open\_tts\_leaderboard/raw/81cf09a33ead1...](https://huggingface.co/spaces/hf-audio/open_tts_leaderboard/raw/81cf09a33ead1c53f70f1351b9c0434b570b4a9a/app.py) | none (withheld) |
-| S7 | `src-hf-open-tts-leaderboard-data-0741ed3` | leaderboard-page · Hugging Face (hf-audio/open\_tts\_leaderboard) | [huggingface.co/spaces/hf-audio/open\_tts\_leaderboard/raw/0741ed38dd3b1...](https://huggingface.co/spaces/hf-audio/open_tts_leaderboard/raw/0741ed38dd3b1f462d48a9f3384c146ed861de2e/leaderboard_data.py) | none (withheld) |
-| S8 | `src-hf-api-open-tts-leaderboard` | documentation · Hugging Face | [huggingface.co/api/spaces/hf-audio/open\_tts\_leaderboard](https://huggingface.co/api/spaces/hf-audio/open_tts_leaderboard) | none (withheld) |
-| S9 | `src-hf-open-tts-leaderboard-data-703dc23` | leaderboard-page · Hugging Face (hf-audio/open\_tts\_leaderboard) | [huggingface.co/spaces/hf-audio/open\_tts\_leaderboard/raw/703dc23663e8b...](https://huggingface.co/spaces/hf-audio/open_tts_leaderboard/raw/703dc23663e8babf56097b7fedddb665735398d0/leaderboard_data.py) | none (withheld) |
+| S5 | `src-hf-open-tts-leaderboard-data-e91762c` | leaderboard-page · Hugging Face (hf-audio/open\_tts\_leaderboard) | [huggingface.co/spaces/hf-audio/open\_tts\_leaderboard/raw/e91762c7c65ad...](https://huggingface.co/spaces/hf-audio/open_tts_leaderboard/raw/e91762c7c65ad7b6f6fce8584c8eedf32c6d8ce4/leaderboard_data.py) | none (withheld) |
+| S6 | `src-hf-open-tts-leaderboard-constants-0741ed3` | leaderboard-page · Hugging Face (hf-audio/open\_tts\_leaderboard) | [huggingface.co/spaces/hf-audio/open\_tts\_leaderboard/raw/0741ed38dd3b1...](https://huggingface.co/spaces/hf-audio/open_tts_leaderboard/raw/0741ed38dd3b1f462d48a9f3384c146ed861de2e/constants.py) | none (withheld) |
+| S7 | `src-hf-open-tts-leaderboard-app` | leaderboard-page · Hugging Face (hf-audio/open\_tts\_leaderboard) | [huggingface.co/spaces/hf-audio/open\_tts\_leaderboard/raw/81cf09a33ead1...](https://huggingface.co/spaces/hf-audio/open_tts_leaderboard/raw/81cf09a33ead1c53f70f1351b9c0434b570b4a9a/app.py) | none (withheld) |
+| S8 | `src-hf-open-tts-leaderboard-data-0741ed3` | leaderboard-page · Hugging Face (hf-audio/open\_tts\_leaderboard) | [huggingface.co/spaces/hf-audio/open\_tts\_leaderboard/raw/0741ed38dd3b1...](https://huggingface.co/spaces/hf-audio/open_tts_leaderboard/raw/0741ed38dd3b1f462d48a9f3384c146ed861de2e/leaderboard_data.py) | none (withheld) |
+| S9 | `src-hf-api-open-tts-leaderboard` | documentation · Hugging Face | [huggingface.co/api/spaces/hf-audio/open\_tts\_leaderboard](https://huggingface.co/api/spaces/hf-audio/open_tts_leaderboard) | none (withheld) |
+| S10 | `src-hf-open-tts-leaderboard-data-703dc23` | leaderboard-page · Hugging Face (hf-audio/open\_tts\_leaderboard) | [huggingface.co/spaces/hf-audio/open\_tts\_leaderboard/raw/703dc23663e8b...](https://huggingface.co/spaces/hf-audio/open_tts_leaderboard/raw/703dc23663e8babf56097b7fedddb665735398d0/leaderboard_data.py) | none (withheld) |
 
 **Evidence** (44 quoted fields), by checklist area:
 
@@ -651,13 +652,13 @@ Considered and rejected:
 - `data.refresh` = versioned-releases · [S2][open-tts-leaderboard-s2]
   - why: Every change of datasets, normaliser, scoring or metrics carries a dated changelog entry with a semantic version, and each version pins the results to a revision of the results dataset and can be selected on the board; model-only additions are PATCH versions.
   > so a past snapshot of the leaderboard can be reproduced by pinning revisions.
-- `data.data_provenance` = inherited-from-constituents, real-world-instrument · [S5][open-tts-leaderboard-s5]
+- `data.data_provenance` = inherited-from-constituents, real-world-instrument · [S6][open-tts-leaderboard-s6]
   > Models are scored across six multilingual eval sets
 - `data.contamination_risk` = medium · [S1][open-tts-leaderboard-s1]
   > but the benchmark data carries no separate license; its audio is drawn from Common Voice, FLEURS, EmoBox and web-crawled sources.
 - `data.upstream_licences` = Per test set, as the About tab lists them, Seed-TTS eval and CV3-Eval not specified for the data (Seed-TTS eval's repository marked other, CV3-Eval's code Apache-2.0; the README says their licences do not allow Hugging Face to redistribute them), MiniMax's TTS-Multilingual-Test-Set CC-BY-SA-4.0, Neyshekar CC0-1.0, ZTTS2-Mini-clean CC-BY-4.0 and Gradium's hard sentences CC-BY-4.0, while ZTTS2-Eval Mini's In-The-Wild panel, not on the board, is CC-BY-NC-SA-4.0. · [S1][open-tts-leaderboard-s1]
   > but the benchmark data carries no separate license; its audio is drawn from Common Voice (English) and DiDiSpeech (Chinese).
-- `data.size` = count 6; unit public test sets (eval sets); subset the board at version 1.9.0 (9 December 2026) · [S5][open-tts-leaderboard-s5]
+- `data.size` = count 6; unit public test sets (eval sets); subset the board at version 1.9.0 (9 December 2026) · [S6][open-tts-leaderboard-s6]
   > Models are scored across six multilingual eval sets
 - `data.size` = count 1088; unit English prompts, beside 2,020 Chinese ones; subset Seed-TTS eval · [S1][open-tts-leaderboard-s1]
   > \| English, Chinese \| 1,088 (en), 2,020 (zh) \| Read speech (Common Voice en, DiDiSpeech zh) \|
@@ -669,7 +670,7 @@ Considered and rejected:
   > from its predefined test split (2,098 samples), scored with CER
 - `data.size` = count 3500; unit items in 35 languages; subset ZTTS2-Eval Mini, clean panel · [S3][open-tts-leaderboard-s3]
   > \`clean\` (\`ztts2\_mini\_clean\`: FLEURS-R, 35 languages, 3,500 items)
-- `data.size` = count 500; unit text-only prompts per language, in English, French, Spanish, Portuguese and German; subset Gradium hard sentences · [S5][open-tts-leaderboard-s5]
+- `data.size` = count 500; unit text-only prompts per language, in English, French, Spanish, Portuguese and German; subset Gradium hard sentences · [S6][open-tts-leaderboard-s6]
   > \| English, French, Spanish, Portuguese, German \| 500 \| Hard, structured text (slash dates, numbers, units, abbreviations) \| CC-BY-4.0 \|
 - `data.size` = count 497; unit timed samples per streaming probe, after 3 warm-up samples; subset Streaming tab (CV3-Eval English) · [S1][open-tts-leaderboard-s1]
   > with a warmup of 3 samples then timed on the remaining 497 samples from CV3-Eval's English split.
@@ -679,13 +680,13 @@ Considered and rejected:
   > The two modes are separate evaluations: a model's WER in cloning mode is generally \*not\* the same as its WER without cloning.
 - `subsets` = id open-tts-leaderboard#streaming; label Streaming tab, batch size 1 · [S1][open-tts-leaderboard-s1]
   > Time-to-first-audio, 95th percentile — the slow-tail case, which the ranking is sorted by where available.
-- `subsets` = id open-tts-leaderboard#seed-tts-eval; label Seed-TTS eval (English, Chinese) · [S6][open-tts-leaderboard-s6]
+- `subsets` = id open-tts-leaderboard#seed-tts-eval; label Seed-TTS eval (English, Chinese) · [S7][open-tts-leaderboard-s7]
   > datasets = gr.CheckboxGroup( choices=DATASET\_CHOICES, value=DATASET\_LABELS, label="Datasets",
 - `subsets` = id open-tts-leaderboard#minimax-multilingual; label MiniMax TTS-Multilingual-Test-Set (23 languages scored) · [S4][open-tts-leaderboard-s4]
   > on the Open TTS Leaderboard's MiniMax test set (0.96%)
 - `subsets` = id open-tts-leaderboard#ztts2-mini-clean; label ZTTS2-Eval Mini, clean panel (FLEURS-R, 35 languages); items 3500 · [S3][open-tts-leaderboard-s3]
   > In-The-Wild is wired in but opt-in, as it is not on the leaderboard yet.
-- `subsets` = id open-tts-leaderboard#gradium-hard-sentences; label Gradium hard sentences (English, French, Spanish, Portuguese, German; default voice only); items 2500 · [S5][open-tts-leaderboard-s5]
+- `subsets` = id open-tts-leaderboard#gradium-hard-sentences; label Gradium hard sentences (English, French, Spanish, Portuguese, German; default voice only); items 2500 · [S6][open-tts-leaderboard-s6]
   > There is no reference audio, so it is evaluated \*\*fixed-voice only\*\* (no voice-cloning mode).
 
 #### open-tts-leaderboard · Governance and independence
@@ -698,9 +699,9 @@ Considered and rejected:
 
 #### open-tts-leaderboard · Lifecycle and activity
 
-- `lifecycle` = active · [S2][open-tts-leaderboard-s2]
-  - why: The board takes a new dated version every few days; the newest, 1.8.0 of 27 November 2026, rescored every WER with an updated normaliser, and the Space was last modified that day (its API record). A model developer reports its ranks there (as\_used).
-  > "27-11-2026": \_version( label="Rescore WER with the updated normalizer:
+- `lifecycle` = active · [S5][open-tts-leaderboard-s5]
+  - why: The board takes a new dated version every few days; the newest, 1.11.0 of 22 December 2026, rescored five languages' WER with an improved normaliser, and the Space was last modified that day (its API record). A model developer reports its ranks there (as\_used).
+  > Rescore English, French, Spanish, Portuguese and German with improved normalization for dates, amounts, codes and times
 - `activity` = accepting-submissions · [S1][open-tts-leaderboard-s1]
   - why: A continuously open leaderboard with no rounds; models, datasets and metrics are requested by pull request or issue on the evaluation repository.
   > TO REQUEST A MODEL/DATASET/METRIC: open a pull request or issue on the
@@ -719,7 +720,7 @@ Considered and rejected:
    > label="Add Photon engine for streaming (Qwen3TTS and Kokoro)."
 6. (field `governance.independence_flags`) ZTTS2-Eval, one of the six test sets, is held by the Zyphra account, whose ZONOS3-Mini is ranked, and CV3-Eval by the QwenAudio account. No flag names a test-set author that competes; logged as taxonomy/\_failures/2026-11-27-open-tts-leaderboard-001. · [S2][open-tts-leaderboard-s2]
    > Update Zyphra/ZONOS3-Mini: speaker-embedding voice cloning via the runtime server, expanded to 22 languages
-7. (field `governance.independence_flags`) Since 1.9.0 a second test-set holder competes. Gradium's hard sentences come from the gradium account, whose Phonon models are on the board (1.9.1 added ten more languages of them), and its phonon-voices supply the fixed voice in which models needing a reference clip speak that set. The same unnamed condition as ZTTS2-Eval's (taxonomy/\_failures/2026-11-27-open-tts-leaderboard-001); whether Gradium's models do unusually well on its own set could not be read from the private rows. · [S7][open-tts-leaderboard-s7]
+7. (field `governance.independence_flags`) Since 1.9.0 a second test-set holder competes. Gradium's hard sentences come from the gradium account, whose Phonon models are on the board (1.9.1 added ten more languages of them), and its phonon-voices supply the fixed voice in which models needing a reference clip speak that set. The same unnamed condition as ZTTS2-Eval's (taxonomy/\_failures/2026-11-27-open-tts-leaderboard-001); whether Gradium's models do unusually well on its own set could not be read from the private rows. · [S8][open-tts-leaderboard-s8]
    > Reference-required models (tencent/AuK, IndexTeam/IndexTTS-2.5, FunAudioLLM/Fun-CosyVoice3-0.5B-2512) are conditioned on a per-language fixed reference voice from gradium/phonon-voices.
 8. (field `execution.harness_availability`) Three texts are out of date. The About tab says the evaluation scripts plan to be open-sourced, though the repository is public with every backend; the Space's README card still says two eval sets; and the Reverb-TTS card's four eval sets leave out Neyshekar, which has no language that model speaks. Re-read the About tab when it changes. · [S1][open-tts-leaderboard-s1]
    > Like the Open ASR Leaderboard, the evaluation scripts plan to be open-sourced so you can run the results yourself
@@ -746,11 +747,12 @@ Considered and rejected:
 [open-tts-leaderboard-s2]: https://huggingface.co/spaces/hf-audio/open_tts_leaderboard/raw/81cf09a33ead1c53f70f1351b9c0434b570b4a9a/leaderboard_data.py
 [open-tts-leaderboard-s3]: https://raw.githubusercontent.com/huggingface/open-tts-leaderboard/69658761575e6748c7f8974b857aee14b88ae1db/README.md
 [open-tts-leaderboard-s4]: https://huggingface.co/software-mansion/Reverb-TTS/raw/d0dd065f2a7147ba6509007409200c802fe720b3/README.md
-[open-tts-leaderboard-s5]: https://huggingface.co/spaces/hf-audio/open_tts_leaderboard/raw/0741ed38dd3b1f462d48a9f3384c146ed861de2e/constants.py
-[open-tts-leaderboard-s6]: https://huggingface.co/spaces/hf-audio/open_tts_leaderboard/raw/81cf09a33ead1c53f70f1351b9c0434b570b4a9a/app.py
-[open-tts-leaderboard-s7]: https://huggingface.co/spaces/hf-audio/open_tts_leaderboard/raw/0741ed38dd3b1f462d48a9f3384c146ed861de2e/leaderboard_data.py
-[open-tts-leaderboard-s8]: https://huggingface.co/api/spaces/hf-audio/open_tts_leaderboard
-[open-tts-leaderboard-s9]: https://huggingface.co/spaces/hf-audio/open_tts_leaderboard/raw/703dc23663e8babf56097b7fedddb665735398d0/leaderboard_data.py
+[open-tts-leaderboard-s5]: https://huggingface.co/spaces/hf-audio/open_tts_leaderboard/raw/e91762c7c65ad7b6f6fce8584c8eedf32c6d8ce4/leaderboard_data.py
+[open-tts-leaderboard-s6]: https://huggingface.co/spaces/hf-audio/open_tts_leaderboard/raw/0741ed38dd3b1f462d48a9f3384c146ed861de2e/constants.py
+[open-tts-leaderboard-s7]: https://huggingface.co/spaces/hf-audio/open_tts_leaderboard/raw/81cf09a33ead1c53f70f1351b9c0434b570b4a9a/app.py
+[open-tts-leaderboard-s8]: https://huggingface.co/spaces/hf-audio/open_tts_leaderboard/raw/0741ed38dd3b1f462d48a9f3384c146ed861de2e/leaderboard_data.py
+[open-tts-leaderboard-s9]: https://huggingface.co/api/spaces/hf-audio/open_tts_leaderboard
+[open-tts-leaderboard-s10]: https://huggingface.co/spaces/hf-audio/open_tts_leaderboard/raw/703dc23663e8babf56097b7fedddb665735398d0/leaderboard_data.py
 
 ### 2.4 Deep Noise Suppression Challenge (dns-challenge)
 
