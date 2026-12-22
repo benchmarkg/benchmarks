@@ -1890,7 +1890,7 @@ A benchmark of hard, realistic tasks that an agent completes in a computer termi
 | Evaluation methods | environment-state-check, execution-tests |
 | Designed for | agent-scaffold, model-in-benchmark-harness, full-product-pipeline |
 | Evaluation target · execution mode · ground truth | learned-system · automated · repository-tests |
-| Lifecycle · activity | active · unknown |
+| Lifecycle · activity | active · closed |
 | Data access · refresh · contamination risk | fully-open · versioned-releases · medium |
 | Reproducibility tier · harness | fully-automatable · official-harness |
 | Maintainer type · submission process | community-collective · maintainer-verified, maintainer-run |
@@ -1912,21 +1912,22 @@ A benchmark of hard, realistic tasks that an agent completes in a computer termi
 | S7 | `src-tbench-ai-news-announcement` | blog-post · Terminal-Bench (tbench.ai) | [www.tbench.ai/news/announcement](https://www.tbench.ai/news/announcement) | [capture 2026-11-04](https://web.archive.org/web/20261104164305/https://www.tbench.ai/news/announcement) |
 | S8 | `src-arxiv-2602-15763-v2` | preprint · arXiv | [arxiv.org/pdf/2602.15763v2](https://arxiv.org/pdf/2602.15763v2) | none (not-required) |
 | S9 | `src-github-terminal-bench-releases` | repository · GitHub | [api.github.com/repos/harbor-framework/terminal-bench/releases?per\_pag...](https://api.github.com/repos/harbor-framework/terminal-bench/releases?per_page=20) | [capture 2026-11-04](https://web.archive.org/web/20261104151323/https://api.github.com/repos/harbor-framework/terminal-bench/releases?per_page=20) |
-| S10 | `src-github-terminal-bench-2-1-readme` | repository · GitHub | [raw.githubusercontent.com/harbor-framework/terminal-bench-2-1/main/RE...](https://raw.githubusercontent.com/harbor-framework/terminal-bench-2-1/main/README.md) | [capture 2026-11-04](https://web.archive.org/web/20261104151115/https://raw.githubusercontent.com/harbor-framework/terminal-bench-2-1/main/README.md) |
+| S10 | `src-github-terminal-bench-submit-3bfa2d1` | repository · GitHub | [raw.githubusercontent.com/harbor-framework/terminal-bench/3bfa2d17161...](https://raw.githubusercontent.com/harbor-framework/terminal-bench/3bfa2d17161485ac92f5c40abc1a585e2b8460a7/leaderboard/SUBMIT.md) | [capture 2026-12-22](https://web.archive.org/web/20261222005829/https://raw.githubusercontent.com/harbor-framework/terminal-bench/3bfa2d17161485ac92f5c40abc1a585e2b8460a7/leaderboard/SUBMIT.md) |
 | S11 | `src-tbench-ai-news-terminal-bench-2-1` | blog-post · Terminal-Bench (tbench.ai) | [www.tbench.ai/news/terminal-bench-2-1](https://www.tbench.ai/news/terminal-bench-2-1) | [capture 2026-10-20](https://web.archive.org/web/20261020004253/https://www.tbench.ai/news/terminal-bench-2-1) |
 | S12 | `src-arxiv-2601-11868` | preprint · arXiv | [arxiv.org/abs/2601.11868](https://arxiv.org/abs/2601.11868) | none (not-required) |
 | S13 | `src-tbench-ai-news-terminal-bench-4-0` | blog-post · Terminal-Bench (tbench.ai) | [www.tbench.ai/news/terminal-bench-4-0](https://www.tbench.ai/news/terminal-bench-4-0) | [capture 2026-10-25](https://web.archive.org/web/20261025025507/https://www.tbench.ai/news/terminal-bench-4-0) |
-| S14 | `src-github-terminal-bench-readme` | repository · GitHub | [raw.githubusercontent.com/harbor-framework/terminal-bench/main/README.md](https://raw.githubusercontent.com/harbor-framework/terminal-bench/main/README.md) | [capture 2026-10-13](https://web.archive.org/web/20261013110305/https://raw.githubusercontent.com/harbor-framework/terminal-bench/main/README.md) |
-| S15 | `src-epoch-terminal-bench-4-review` | documentation · Epoch AI | [epoch.ai/benchmarks/terminal-bench-4/review](https://epoch.ai/benchmarks/terminal-bench-4/review) | none (withheld) |
-| S16 | `src-tbench-ai-home-2026-11-18` | leaderboard-page · Terminal-Bench (Stanford, Harbor and Laude Institute) | [www.tbench.ai/](https://www.tbench.ai/) | [capture 2026-11-24](https://web.archive.org/web/20261124170828/https://www.tbench.ai/) |
-| S17 | `src-github-terminal-bench-science-readme` | repository · GitHub | [raw.githubusercontent.com/harbor-framework/terminal-bench-science/mai...](https://raw.githubusercontent.com/harbor-framework/terminal-bench-science/main/README.md) | [capture 2026-11-04](https://web.archive.org/web/20261104151328/https://raw.githubusercontent.com/harbor-framework/terminal-bench-science/main/README.md) |
-| S18 | `src-tbench-ai-news` | documentation · Terminal-Bench (tbench.ai) | [www.tbench.ai/news](https://www.tbench.ai/news) | [capture 2026-11-04](https://web.archive.org/web/20261104164244/https://www.tbench.ai/news) |
-| S19 | `src-hf-api-zai-terminal-bench-2-verified` | dataset-card · Hugging Face | [huggingface.co/api/datasets/zai-org/terminal-bench-2-verified](https://huggingface.co/api/datasets/zai-org/terminal-bench-2-verified) | [capture 2026-11-04](https://web.archive.org/web/20261104161810/https://huggingface.co/api/datasets/zai-org/terminal-bench-2-verified) |
-| S20 | `src-arxiv-2608-22103-v1` | preprint · arXiv | [arxiv.org/pdf/2608.22103v1](https://arxiv.org/pdf/2608.22103v1) | none (not-required) |
-| S21 | `src-tbench-ai-news-continuous-benchmarks` | blog-post · Terminal-Bench (tbench.ai) | [www.tbench.ai/news/continuous-benchmarks](https://www.tbench.ai/news/continuous-benchmarks) | [capture 2026-11-04](https://web.archive.org/web/20261104164324/https://www.tbench.ai/news/continuous-benchmarks) |
-| S22 | `src-github-terminal-bench-1-registry` | repository · GitHub | [raw.githubusercontent.com/harbor-framework/terminal-bench-1/main/regi...](https://raw.githubusercontent.com/harbor-framework/terminal-bench-1/main/registry.json) | [capture 2026-11-04](https://web.archive.org/web/20261104151111/https://raw.githubusercontent.com/harbor-framework/terminal-bench-1/main/registry.json) |
-| S23 | `src-tbench-ai-news-announcement-2-0` | blog-post · Terminal-Bench (tbench.ai) | [www.tbench.ai/news/announcement-2-0](https://www.tbench.ai/news/announcement-2-0) | [capture 2026-10-10](https://web.archive.org/web/20261010022356/https://www.tbench.ai/news/announcement-2-0) |
-| S24 | `src-tbench-ai-leaderboard-terminal-bench-2-0` | leaderboard-page | [www.tbench.ai/leaderboard/terminal-bench/2.0](https://www.tbench.ai/leaderboard/terminal-bench/2.0) | [capture 2026-08-26](https://web.archive.org/web/20260826113700/https://www.tbench.ai/leaderboard/terminal-bench/2.0) |
+| S14 | `src-github-terminal-bench-2-1-readme` | repository · GitHub | [raw.githubusercontent.com/harbor-framework/terminal-bench-2-1/main/RE...](https://raw.githubusercontent.com/harbor-framework/terminal-bench-2-1/main/README.md) | [capture 2026-11-04](https://web.archive.org/web/20261104151115/https://raw.githubusercontent.com/harbor-framework/terminal-bench-2-1/main/README.md) |
+| S15 | `src-github-terminal-bench-readme` | repository · GitHub | [raw.githubusercontent.com/harbor-framework/terminal-bench/main/README.md](https://raw.githubusercontent.com/harbor-framework/terminal-bench/main/README.md) | [capture 2026-10-13](https://web.archive.org/web/20261013110305/https://raw.githubusercontent.com/harbor-framework/terminal-bench/main/README.md) |
+| S16 | `src-epoch-terminal-bench-4-review` | documentation · Epoch AI | [epoch.ai/benchmarks/terminal-bench-4/review](https://epoch.ai/benchmarks/terminal-bench-4/review) | none (withheld) |
+| S17 | `src-tbench-ai-home-2026-11-18` | leaderboard-page · Terminal-Bench (Stanford, Harbor and Laude Institute) | [www.tbench.ai/](https://www.tbench.ai/) | [capture 2026-11-24](https://web.archive.org/web/20261124170828/https://www.tbench.ai/) |
+| S18 | `src-github-terminal-bench-science-readme` | repository · GitHub | [raw.githubusercontent.com/harbor-framework/terminal-bench-science/mai...](https://raw.githubusercontent.com/harbor-framework/terminal-bench-science/main/README.md) | [capture 2026-11-04](https://web.archive.org/web/20261104151328/https://raw.githubusercontent.com/harbor-framework/terminal-bench-science/main/README.md) |
+| S19 | `src-tbench-ai-news` | documentation · Terminal-Bench (tbench.ai) | [www.tbench.ai/news](https://www.tbench.ai/news) | [capture 2026-11-04](https://web.archive.org/web/20261104164244/https://www.tbench.ai/news) |
+| S20 | `src-hf-api-zai-terminal-bench-2-verified` | dataset-card · Hugging Face | [huggingface.co/api/datasets/zai-org/terminal-bench-2-verified](https://huggingface.co/api/datasets/zai-org/terminal-bench-2-verified) | [capture 2026-11-04](https://web.archive.org/web/20261104161810/https://huggingface.co/api/datasets/zai-org/terminal-bench-2-verified) |
+| S21 | `src-arxiv-2608-22103-v1` | preprint · arXiv | [arxiv.org/pdf/2608.22103v1](https://arxiv.org/pdf/2608.22103v1) | none (not-required) |
+| S22 | `src-tbench-ai-news-continuous-benchmarks` | blog-post · Terminal-Bench (tbench.ai) | [www.tbench.ai/news/continuous-benchmarks](https://www.tbench.ai/news/continuous-benchmarks) | [capture 2026-11-04](https://web.archive.org/web/20261104164324/https://www.tbench.ai/news/continuous-benchmarks) |
+| S23 | `src-github-terminal-bench-1-registry` | repository · GitHub | [raw.githubusercontent.com/harbor-framework/terminal-bench-1/main/regi...](https://raw.githubusercontent.com/harbor-framework/terminal-bench-1/main/registry.json) | [capture 2026-11-04](https://web.archive.org/web/20261104151111/https://raw.githubusercontent.com/harbor-framework/terminal-bench-1/main/registry.json) |
+| S24 | `src-tbench-ai-news-announcement-2-0` | blog-post · Terminal-Bench (tbench.ai) | [www.tbench.ai/news/announcement-2-0](https://www.tbench.ai/news/announcement-2-0) | [capture 2026-10-10](https://web.archive.org/web/20261010022356/https://www.tbench.ai/news/announcement-2-0) |
+| S25 | `src-tbench-ai-leaderboard-terminal-bench-2-0` | leaderboard-page | [www.tbench.ai/leaderboard/terminal-bench/2.0](https://www.tbench.ai/leaderboard/terminal-bench/2.0) | [capture 2026-08-26](https://web.archive.org/web/20260826113700/https://www.tbench.ai/leaderboard/terminal-bench/2.0) |
 
 **Evidence** (54 quoted fields), by checklist area:
 
@@ -1938,15 +1939,15 @@ A benchmark of hard, realistic tasks that an agent completes in a computer termi
   > Terminal-Bench 1.0 Mon May 19 2025
 - `release_venue` = ICLR 2026 · [S3][terminal-bench-s3]
   > The Fourteenth International Conference on Learning Representations}, year={2026}
-- `leaderboard_url` = [hub.harborframework.com/datasets/terminal-bench/terminal-bench/latest...](https://hub.harborframework.com/datasets/terminal-bench/terminal-bench/latest?tab=leaderboard&leaderboard=4-1-0) · [S16][terminal-bench-s16]
+- `leaderboard_url` = [hub.harborframework.com/datasets/terminal-bench/terminal-bench/latest...](https://hub.harborframework.com/datasets/terminal-bench/terminal-bench/latest?tab=leaderboard&leaderboard=4-1-0) · [S17][terminal-bench-s17]
   > The official leaderboard for Terminal-Bench 4.1.
-- `lineage.variants` = id terminal-bench-science; relation sibling benchmark of scientific research workflows, versioned separately by the same team; n_items 82 · [S17][terminal-bench-s17]
+- `lineage.variants` = id terminal-bench-science; relation sibling benchmark of scientific research workflows, versioned separately by the same team; n_items 82 · [S18][terminal-bench-s18]
   > Terminal-Bench-Science currently contains \*\*82\*\* expert-curated tasks across five broad scientific domains
-- `lineage.variants` = id terminal-bench-challenges; relation sibling set of long-horizon, single-task benchmarks by the same team · [S18][terminal-bench-s18]
+- `lineage.variants` = id terminal-bench-challenges; relation sibling set of long-horizon, single-task benchmarks by the same team · [S19][terminal-bench-s19]
   > Long-horizon, token-intensive, single-task benchmarks
-- `lineage.forks` = id terminal-bench-2-verified; maintainer Z.ai (zai-org) · [S19][terminal-bench-s19]
+- `lineage.forks` = id terminal-bench-2-verified; maintainer Z.ai (zai-org) · [S20][terminal-bench-s20]
   > Terminal-Bench 2.0 Verified: Instruction & Environment Fix Version
-- `lineage.forks` = id hvtb; maintainer The HVTB authors, at Tel Aviv University and the University of California, Santa Barbara · [S20][terminal-bench-s20]
+- `lineage.forks` = id hvtb; maintainer The HVTB authors, at Tel Aviv University and the University of California, Santa Barbara · [S21][terminal-bench-s21]
   > We use terminal-bench/terminal-bench-2-1, a suite of 89 tasks, as the base environments.
 
 #### terminal-bench · Domain and capabilities
@@ -2059,15 +2060,15 @@ Considered and rejected:
 - `governance.maintainer` = The Terminal-Bench team (Stanford University, Laude Institute and Harbor) · [S2][terminal-bench-s2]
   - why: The site names three hosts; the paper's corresponding authors are at Stanford and the Laude Institute, and the repositories sit in the harbor-framework organisation (earlier laude-institute).
   > Hosted by Stanford / Harbor / Laude Institute
-- `governance.submission_process` = maintainer-verified, maintainer-run · [S10][terminal-bench-s10]
+- `governance.submission_process` = maintainer-verified, maintainer-run · [S14][terminal-bench-s14]
   > CI validates your submission and maintainers review the trajectories
 - `governance.independence_flags` = flag maintainer-competes-on-own-benchmark · [S4][terminal-bench-s4]
   > as well as our own agent, Terminus 2, which we developed as a neutral testbed for comparing model performance
-- `governance.independence_flags` = flag funded-by-evaluated-party · [S14][terminal-bench-s14]
+- `governance.independence_flags` = flag funded-by-evaluated-party · [S15][terminal-bench-s15]
   > Compute sponsors: \[Modal\](https://modal.com/), \[Anthropic\](https://www.anthropic.com/), \[OpenAI\](https://openai.com/), \[Google\](https://ai.google/)
 - `governance.funding` · [S13][terminal-bench-s13]
   > The leaderboard experiments are supported with grants from OpenAI, Anthropic, Z.ai, SpaceX AI, and Laude Institute.
-- `governance.known_limitation` · [S15][terminal-bench-s15]
+- `governance.known_limitation` · [S16][terminal-bench-s16]
   > However, 30 out of 66 tasks (45.5%) contain publicly noted scoring defects, leading us to designate the benchmark as Flawed.
 
 #### terminal-bench · Lifecycle and activity
@@ -2075,23 +2076,23 @@ Considered and rejected:
 - `lifecycle` = active · [S9][terminal-bench-s9]
   - why: The maintainers released 4.1 on 2026-11-03, after 3.0 and 4.0 in July and August 2026; the current repository was last pushed on 2026-11-04 (GitHub API), and a February 2026 model report runs 2.0.
   > Terminal-Bench 4.1 implements verifier fixes, reproducibility improvements, hardening against reward hacking.
-- `activity` = unknown · [S10][terminal-bench-s10]
-  - why: The one statement about submissions now is the 2.1 README's, and it is a pause on that board.
-  > Community submissions are currently closed for Terminal-Bench 2.1. Only submissions run by the maintainers will be added to the leaderboard at this time.
-- `history` = event repository-moved; field repository; from [github.com/laude-institute/terminal-bench](https://github.com/laude-institute/terminal-bench); to [github.com/harbor-framework/terminal-bench](https://github.com/harbor-framework/terminal-bench) · [S14][terminal-bench-s14]
+- `activity` = closed · [S10][terminal-bench-s10]
+  - why: A route for outside results existed (the 2.0 board's, and the pull-request route in the guide) and none is open now; the guide calls it a pause with no date, which the vocabulary records as closed, with the pause in the note.
+  > Community submissions are currently closed. Only submissions run by the maintainers will be added to the leaderboard at this time.
+- `history` = event repository-moved; field repository; from [github.com/laude-institute/terminal-bench](https://github.com/laude-institute/terminal-bench); to [github.com/harbor-framework/terminal-bench](https://github.com/harbor-framework/terminal-bench) · [S15][terminal-bench-s15]
   > \[tagged releases\](https://github.com/harbor-framework/terminal-bench/releases)
 
 **Open review checks** (12):
 
-1. (field `governance.known_limitation`) known\_limitation is Epoch AI's Flawed verdict on 4.0.0. The entry's 4.1 changed verifiers and some of the defective tasks had fixes pending when Epoch reviewed, so how many of the 30 defects remain in 4.1 is unknown; the verdict is recorded for 4.0, not 4.1. · [S15][terminal-bench-s15]
+1. (field `governance.known_limitation`) known\_limitation is Epoch AI's Flawed verdict on 4.0.0. The entry's 4.1 changed verifiers and some of the defective tasks had fixes pending when Epoch reviewed, so how many of the 30 defects remain in 4.1 is unknown; the verdict is recorded for 4.0, not 4.1. · [S16][terminal-bench-s16]
    > hence our Flawed designation for version 4.0.0
-2. (field `versions`) Identity of 3.0. Recorded as an edition of this benchmark because the maintainer, name, site, task format and harness carry over, but it is a new task set in a new repository (its pull requests sit in harbor-framework/frontier-bench), and the Continuous Benchmarks post calls Frontier-Bench the successor to Terminal-Bench. If Frontier-Bench is a distinct benchmark rather than 3.0's working name, 3.0 to 4.1 may need an entry of their own. · [S21][terminal-bench-s21]
+2. (field `versions`) Identity of 3.0. Recorded as an edition of this benchmark because the maintainer, name, site, task format and harness carry over, but it is a new task set in a new repository (its pull requests sit in harbor-framework/frontier-bench), and the Continuous Benchmarks post calls Frontier-Bench the successor to Terminal-Bench. If Frontier-Bench is a distinct benchmark rather than 3.0's working name, 3.0 to 4.1 may need an entry of their own. · [S22][terminal-bench-s22]
    > We developed these features while building Frontier-Bench, the successor to Terminal-Bench
-3. (field `versions`) Concurrent boards. The versions form one superseded\_by chain, but 2.0 and 2.1 ran separate leaderboards at the same time, and the 3.0 post still reports 2.1 numbers. Which version Epoch's "Terminal Bench" rows score is for the mapping stanza; the stub's date (2025-05-19) is 1.0's, while its Source link is the 2.0 board. · [S10][terminal-bench-s10]
+3. (field `versions`) Concurrent boards. The versions form one superseded\_by chain, but 2.0 and 2.1 ran separate leaderboards at the same time, and the 3.0 post still reports 2.1 numbers. Which version Epoch's "Terminal Bench" rows score is for the mapping stanza; the stub's date (2025-05-19) is 1.0's, while its Source link is the 2.0 board. · [S14][terminal-bench-s14]
    > Terminal-Bench 2.1 is a more verified iteration of Terminal-Bench 2.0.
-4. (field `data.size`) Counts disagree. 2.1 fixes 28 tasks by its post and 26 by its README; 1.0 launched with 80 tasks by the post, while the registry lists 71 ids for core 0.1.0 and 80 for 0.1.1, and the 1.0 README says about 100. 4.x's size (66) is inferred from 3.0's 74 less 8 removed and the 4.1 release's 66 modified tasks; no source states it. · [S10][terminal-bench-s10]
+4. (field `data.size`) Counts disagree. 2.1 fixes 28 tasks by its post and 26 by its README; 1.0 launched with 80 tasks by the post, while the registry lists 71 ids for core 0.1.0 and 80 for 0.1.1, and the 1.0 README says about 100. 4.x's size (66) is inferred from 3.0's 74 less 8 removed and the 4.1 release's 66 modified tasks; no source states it. · [S14][terminal-bench-s14]
    > 26 tasks were modified to fix bugs, modify timeouts or resources, or improve robustness to reward hacking.
-5. (field `versions`) Breaking flags are judgement calls. core-0.1.1 is marked breaking because it adds difficulty variants to the scored set; 4.1 because its verifier fixes change verdicts, though the maintainers' scheme treats a minor bump as re-gradable from saved trials. Release dates use the site's (3.0 and 4.0 GitHub releases are two to seven days earlier); 4.1's is the GitHub release's. · [S21][terminal-bench-s21]
+5. (field `versions`) Breaking flags are judgement calls. core-0.1.1 is marked breaking because it adds difficulty variants to the scored set; 4.1 because its verifier fixes change verdicts, though the maintainers' scheme treats a minor bump as re-gradable from saved trials. Release dates use the site's (3.0 and 4.0 GitHub releases are two to seven days earlier); 4.1's is the GitHub release's. · [S22][terminal-bench-s22]
    > Changes that significantly change the agent environment are considered
 6. (field `lineage`) Lineage. Terminal-Bench-Science and Challenges are recorded as same-maintainer variants because the site lists them in the family and they are versioned apart; the plan's "third generation on a different domain" is probably Terminal-Bench-Science, but no source read calls it a generation. Z.ai's Verified is a fork (another maintainer), whose fixes 2.1 took up. · [S2][terminal-bench-s2]
    > The Terminal-Bench family of benchmarks
@@ -2101,7 +2102,8 @@ Considered and rejected:
    > We identified nine tasks where external dependencies changed after the benchmark was built.
 9. (field `execution.compute_tier`) compute\_tier api-credits-only rests on 2.0's cost; from 3.0 some tasks need GPUs (4.1's CPU-only set implies the other tasks do), which could make the current version single-gpu or more. · [S5][terminal-bench-s5]
    > has expanded to richer environments, multi-container networks, and GPUs
-10. (field `activity`) activity unknown. 2.1 is closed to community submissions for now, and no source read says how the 4.0 board takes entries; the Harbor Hub leaderboard page was not read.
+10. (field `activity`) activity closed rests on the submission guide's note, made general on 2026-12-15. Rows still arrive on the 4.1 board as pull requests a maintainer promotes, so a reader could take the board as maintainer-run (no-submission-channel) rather than closed; closed is kept because a community route existed and is paused. submission\_process keeps maintainer-verified for that route. The Harbor Hub leaderboard page was not read. · [S10][terminal-bench-s10]
+   > Community submissions are currently closed.
 11. (field `capability`) Capabilities. self-correction follows the capability's terminal-bench example and the launch post's failure case; the protocol scores only the end state, not the recovery. autonomy rests on the board's rule against task-specific help to the agent, a prohibition on submitters rather than a measured absence of human intervention. · [S6][terminal-bench-s6]
    > ATIF trajectories are required for all passing trials
 12. (field `governance.independence_flags`) funded-by-evaluated-party rests on compute sponsorship (Anthropic, OpenAI, Google) and leaderboard grants (OpenAI, Anthropic, Z.ai); maintainer-verified rests on 2.1's pull-request review and the agent judge. The paper's authors include Anthropic researchers; whether that is a maintaining role is not stated. · [S13][terminal-bench-s13]
@@ -2127,21 +2129,22 @@ Considered and rejected:
 [terminal-bench-s7]: https://www.tbench.ai/news/announcement
 [terminal-bench-s8]: https://arxiv.org/pdf/2602.15763v2
 [terminal-bench-s9]: https://api.github.com/repos/harbor-framework/terminal-bench/releases?per_page=20
-[terminal-bench-s10]: https://raw.githubusercontent.com/harbor-framework/terminal-bench-2-1/main/README.md
+[terminal-bench-s10]: https://raw.githubusercontent.com/harbor-framework/terminal-bench/3bfa2d17161485ac92f5c40abc1a585e2b8460a7/leaderboard/SUBMIT.md
 [terminal-bench-s11]: https://www.tbench.ai/news/terminal-bench-2-1
 [terminal-bench-s12]: https://arxiv.org/abs/2601.11868
 [terminal-bench-s13]: https://www.tbench.ai/news/terminal-bench-4-0
-[terminal-bench-s14]: https://raw.githubusercontent.com/harbor-framework/terminal-bench/main/README.md
-[terminal-bench-s15]: https://epoch.ai/benchmarks/terminal-bench-4/review
-[terminal-bench-s16]: https://www.tbench.ai/
-[terminal-bench-s17]: https://raw.githubusercontent.com/harbor-framework/terminal-bench-science/main/README.md
-[terminal-bench-s18]: https://www.tbench.ai/news
-[terminal-bench-s19]: https://huggingface.co/api/datasets/zai-org/terminal-bench-2-verified
-[terminal-bench-s20]: https://arxiv.org/pdf/2608.22103v1
-[terminal-bench-s21]: https://www.tbench.ai/news/continuous-benchmarks
-[terminal-bench-s22]: https://raw.githubusercontent.com/harbor-framework/terminal-bench-1/main/registry.json
-[terminal-bench-s23]: https://www.tbench.ai/news/announcement-2-0
-[terminal-bench-s24]: https://www.tbench.ai/leaderboard/terminal-bench/2.0
+[terminal-bench-s14]: https://raw.githubusercontent.com/harbor-framework/terminal-bench-2-1/main/README.md
+[terminal-bench-s15]: https://raw.githubusercontent.com/harbor-framework/terminal-bench/main/README.md
+[terminal-bench-s16]: https://epoch.ai/benchmarks/terminal-bench-4/review
+[terminal-bench-s17]: https://www.tbench.ai/
+[terminal-bench-s18]: https://raw.githubusercontent.com/harbor-framework/terminal-bench-science/main/README.md
+[terminal-bench-s19]: https://www.tbench.ai/news
+[terminal-bench-s20]: https://huggingface.co/api/datasets/zai-org/terminal-bench-2-verified
+[terminal-bench-s21]: https://arxiv.org/pdf/2608.22103v1
+[terminal-bench-s22]: https://www.tbench.ai/news/continuous-benchmarks
+[terminal-bench-s23]: https://raw.githubusercontent.com/harbor-framework/terminal-bench-1/main/registry.json
+[terminal-bench-s24]: https://www.tbench.ai/news/announcement-2-0
+[terminal-bench-s25]: https://www.tbench.ai/leaderboard/terminal-bench/2.0
 
 ### 2.10 AgentBench (agentbench)
 
