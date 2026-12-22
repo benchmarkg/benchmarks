@@ -2,7 +2,7 @@
 
 # Review packet: Agents and tool use
 
-`agents-tooluse` · 20 published entries · 11 subdomains · data as of 2026-12-21 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`agents-tooluse` · 20 published entries · 11 subdomains · data as of 2026-12-22 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
@@ -55,7 +55,7 @@ Not in this packet (10): `appworld`, `bfcl`, `browsecomp`, `geobenchx`, `holisti
 | 2.2 | [WorkArena](#22-workarena-workarena) | `web-navigation` | 51 | 11 |
 | 2.3 | [AndroidWorld](#23-androidworld-androidworld) | `computer-use-gui` | 38 | 9 |
 | 2.4 | [OSWorld](#24-osworld-osworld) | `computer-use-gui` | 51 | 12 |
-| 2.5 | [APEX-Agents](#25-apex-agents-apex-agents) | `tool-api-calling` | 51 | 12 |
+| 2.5 | [APEX-Agents](#25-apex-agents-apex-agents) | `tool-api-calling` | 52 | 12 |
 | 2.6 | [ToolBench](#26-toolbench-toolbench) | `tool-api-calling` | 52 | 11 |
 | 2.7 | [TheAgentCompany](#27-theagentcompany-theagentcompany) | `long-horizon-autonomy` | 53 | 12 |
 | 2.8 | [Vending-Bench 2](#28-vending-bench-2-vending-bench-2) | `long-horizon-autonomy` | 39 | 16 |
@@ -966,11 +966,11 @@ Considered and rejected:
 
 ### 2.5 APEX-Agents (apex-agents)
 
-`data/benchmarks/agents-tooluse/apex-agents.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-04 · last verified 2026-11-04
+`data/benchmarks/agents-tooluse/apex-agents.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-04 · last verified 2026-12-22
 
 *Agents do 1-2 hour banking, consulting and legal tasks through nine workplace apps; an LM judge applies expert rubrics.*
 
-Mercor's agentic member of its AI Productivity Index (APEX). Investment banking analysts, management consultants and corporate lawyers built 33 "worlds", each a project scenario played out over 5-10 days in role, leaving an average of 166 files, and then wrote 480 tasks against them (160 per job) that professionals estimate take one to two hours. An agent receives one single-turn prompt and works in the world through nine applications exposed as 63 MCP tools (calendar, chat, code execution, documents, file system, mail, PDFs, spreadsheets, presentations; two banking worlds add market-data apps), with web search off. Most tasks ask for a message to the console; 58 ask for a created or edited spreadsheet, document or presentation. Each task has 1 to 10 expert-written pass/fail criteria, and a judge model grades each against the output and a log of the changes the agent made, without the trajectory. Pass@1, the leaderboard metric in the paper, is the share of tasks whose every criterion is met, averaged over eight runs; the mean share of criteria met is also reported. Mercor runs every model itself in its own agent loop. APEX-Agents 1.1 (September 2026) cut the set to 240 refined tasks in 31 worlds, changed the judge and penalises hedged "scattergun" answers; the leaderboard now reports 1.1. The data is on Hugging Face under CC-BY-4.0 behind a click-through gate, and the Archipelago harness is open source.
+Mercor's agentic member of its AI Productivity Index (APEX). Investment banking analysts, management consultants and corporate lawyers built 33 "worlds", each a project scenario played out over 5-10 days in role, leaving an average of 166 files, and then wrote 480 tasks against them (160 per job) that professionals estimate take one to two hours. An agent receives one single-turn prompt and works in the world through nine applications exposed as 63 MCP tools (calendar, chat, code execution, documents, file system, mail, PDFs, spreadsheets, presentations; two banking worlds add market-data apps), with web search off. Most tasks ask for a message to the console; 58 ask for a created or edited spreadsheet, document or presentation. Each task has 1 to 10 expert-written pass/fail criteria, and a judge model grades each against the output and a log of the changes the agent made, without the trajectory. Pass@1, the leaderboard metric in the paper, is the share of tasks whose every criterion is met, averaged over eight runs; the mean share of criteria met is also reported. Mercor runs every model itself in its own agent loop. APEX-Agents 1.1 (September 2026) cut the set to 240 refined tasks in 31 worlds, changed the judge and penalises hedged "scattergun" answers; the leaderboard now reports 1.1. The 1.0 data is on Hugging Face under CC-BY-4.0 behind a click-through gate; the 1.1 copy there no longer answers anonymous reads, and Harbor Hub lists a public 240-task copy. The Archipelago harness is open source.
 
 | Classification | |
 | --- | --- |
@@ -998,14 +998,16 @@ Mercor's agentic member of its AI Productivity Index (APEX). Investment banking 
 | S3 | `src-github-archipelago-readme` | repository · GitHub | [raw.githubusercontent.com/Mercor-Intelligence/archipelago/f8e41cbb6f6...](https://raw.githubusercontent.com/Mercor-Intelligence/archipelago/f8e41cbb6f6158a0f3fbe81a74ecfdcf70fbfcc3/README.md) | [capture 2026-11-04](https://web.archive.org/web/20261104150841/https://raw.githubusercontent.com/Mercor-Intelligence/archipelago/f8e41cbb6f6158a0f3fbe81a74ecfdcf70fbfcc3/README.md) |
 | S4 | `src-mercor-blog-apex-agents-1-1` | blog-post · Mercor | [www.mercor.com/blog/introducing-apex-agents-1-1/](https://www.mercor.com/blog/introducing-apex-agents-1-1/) | [capture 2026-10-21](https://web.archive.org/web/20261021010019/https://www.mercor.com/blog/introducing-apex-agents-1-1/) |
 | S5 | `src-mercor-apex-agents-leaderboard` | leaderboard-page · Mercor | [www.mercor.com/apex/apex-agents-leaderboard/](https://www.mercor.com/apex/apex-agents-leaderboard/) | [capture 2026-11-04](https://web.archive.org/web/20261104164047/https://www.mercor.com/apex/apex-agents-leaderboard/) |
-| S6 | `src-hf-api-mercor-apex-agents-v1-1` | dataset-card · Hugging Face | [huggingface.co/api/datasets/mercor/apex-agents-v1.1](https://huggingface.co/api/datasets/mercor/apex-agents-v1.1) | [capture 2026-11-04](https://web.archive.org/web/20261104155728/https://huggingface.co/api/datasets/mercor/apex-agents-v1.1) |
-| S7 | `src-github-apex-loop-agent-readme` | repository · GitHub | [raw.githubusercontent.com/Mercor-Intelligence/apex\_loop\_truncated\_too...](https://raw.githubusercontent.com/Mercor-Intelligence/apex_loop_truncated_tools_agent/9d99c6f11b40f31364e789f214c92b480f8b1c61/README.md) | [capture 2026-11-04](https://web.archive.org/web/20261104150830/https://raw.githubusercontent.com/Mercor-Intelligence/apex_loop_truncated_tools_agent/9d99c6f11b40f31364e789f214c92b480f8b1c61/README.md) |
-| S8 | `src-epoch-benchmark-data` | dataset-export · Epoch AI | [epoch.ai/data/benchmark\_data.zip](https://epoch.ai/data/benchmark_data.zip) | [capture 2026-09-17](https://web.archive.org/web/20260917172847/https://epoch.ai/data/benchmark_data.zip) |
-| S9 | `src-mercor-blog-apex-agents` | blog-post · Mercor | [www.mercor.com/blog/introducing-apex-agents/](https://www.mercor.com/blog/introducing-apex-agents/) | [capture 2026-10-20](https://web.archive.org/web/20261020004253/https://www.mercor.com/blog/introducing-apex-agents/) |
-| S10 | `src-hf-api-mercor-apex-agents` | dataset-card · Hugging Face | [huggingface.co/api/datasets/mercor/apex-agents](https://huggingface.co/api/datasets/mercor/apex-agents) | [capture 2026-11-04](https://web.archive.org/web/20261104155722/https://huggingface.co/api/datasets/mercor/apex-agents) |
-| S11 | `src-epoch-eci-included-benchmarks` | documentation · Epoch AI | [epoch.ai/data/eci-documentation/data](https://epoch.ai/data/eci-documentation/data) | [capture 2026-10-14](https://web.archive.org/web/20261014134713/https://epoch.ai/data/eci-documentation/data) |
+| S6 | `src-mercor-apex-agents-leaderboard-2026-12-22` | leaderboard-page · Mercor | [www.mercor.com/apex/apex-agents-leaderboard/](https://www.mercor.com/apex/apex-agents-leaderboard/) | [capture 2026-12-22](https://web.archive.org/web/20261222193607/https://www.mercor.com/apex/apex-agents-leaderboard/) |
+| S7 | `src-hf-api-mercor-apex-agents` | dataset-card · Hugging Face | [huggingface.co/api/datasets/mercor/apex-agents](https://huggingface.co/api/datasets/mercor/apex-agents) | [capture 2026-11-04](https://web.archive.org/web/20261104155722/https://huggingface.co/api/datasets/mercor/apex-agents) |
+| S8 | `src-hf-api-mercor-apex-agents-v1-1` | dataset-card · Hugging Face | [huggingface.co/api/datasets/mercor/apex-agents-v1.1](https://huggingface.co/api/datasets/mercor/apex-agents-v1.1) | [capture 2026-11-04](https://web.archive.org/web/20261104155728/https://huggingface.co/api/datasets/mercor/apex-agents-v1.1) |
+| S9 | `src-github-apex-loop-agent-readme` | repository · GitHub | [raw.githubusercontent.com/Mercor-Intelligence/apex\_loop\_truncated\_too...](https://raw.githubusercontent.com/Mercor-Intelligence/apex_loop_truncated_tools_agent/9d99c6f11b40f31364e789f214c92b480f8b1c61/README.md) | [capture 2026-11-04](https://web.archive.org/web/20261104150830/https://raw.githubusercontent.com/Mercor-Intelligence/apex_loop_truncated_tools_agent/9d99c6f11b40f31364e789f214c92b480f8b1c61/README.md) |
+| S10 | `src-epoch-benchmark-data` | dataset-export · Epoch AI | [epoch.ai/data/benchmark\_data.zip](https://epoch.ai/data/benchmark_data.zip) | [capture 2026-09-17](https://web.archive.org/web/20260917172847/https://epoch.ai/data/benchmark_data.zip) |
+| S11 | `src-mercor-blog-apex-agents` | blog-post · Mercor | [www.mercor.com/blog/introducing-apex-agents/](https://www.mercor.com/blog/introducing-apex-agents/) | [capture 2026-10-20](https://web.archive.org/web/20261020004253/https://www.mercor.com/blog/introducing-apex-agents/) |
+| S12 | `src-harbor-hub-mercor-apex-agents-1-1` | dataset-card · Harbor Hub | [hub.harborframework.com/orgs/mercor/datasets/apex-agents-1-1](https://hub.harborframework.com/orgs/mercor/datasets/apex-agents-1-1) | none (withheld) |
+| S13 | `src-epoch-eci-included-benchmarks` | documentation · Epoch AI | [epoch.ai/data/eci-documentation/data](https://epoch.ai/data/eci-documentation/data) | [capture 2026-10-14](https://web.archive.org/web/20261014134713/https://epoch.ai/data/eci-documentation/data) |
 
-**Evidence** (51 quoted fields), by checklist area:
+**Evidence** (52 quoted fields), by checklist area:
 
 #### apex-agents · Identity and id
 
@@ -1081,6 +1083,8 @@ Considered and rejected:
 
 - `learned_entrant_evidence` = system Fable 5.1 (max effort) · [S5][apex-agents-s5]
   > "modelId":"claude-fable-5.1","modelName":"Fable 5.1"
+- `learned_entrant_evidence` = system Gemini 4 Carbon (high effort) · [S6][apex-agents-s6]
+  > "model\_name":"Gemini 4 Carbon","model\_id":"gemini-4-carbon"
 - `ground_truth_source` = expert-panel · [S2][apex-agents-s2]
   - why: The rubrics and gold outputs are written and checked by professionals; the judge applies the criteria, it does not define them.
   > Experts manually graded gold outputs against the rubric when creating them, ensuring prompt–rubric alignment.
@@ -1094,9 +1098,9 @@ Considered and rejected:
 - `execution.reproducibility_tier` = fully-automatable · [S1][apex-agents-s1]
   - why: The data and Archipelago are open, and a task runs end to end (environment, agent, snapshot, grading) without a human step.
   > We also open source Archipelago, our infrastructure for agent execution and evaluation.
-- `execution.harness` = Archipelago (environment, agent runner and grading); for 1.1, the apex\_loop\_truncated\_tools\_agent run with Harbor 0.20.0 · [S7][apex-agents-s7]
+- `execution.harness` = Archipelago (environment, agent runner and grading); for 1.1, the apex\_loop\_truncated\_tools\_agent run with Harbor 0.20.0 · [S9][apex-agents-s9]
   > This repository contains the reference agent implementation for APEX-Agents 1.1.
-- `execution.harness_gotcha` · [S7][apex-agents-s7]
+- `execution.harness_gotcha` · [S9][apex-agents-s9]
   > When it is unset, the model runs with provider defaults (for Claude, without extended thinking).
 - `aggregation_policy` = official-aggregate · [S2][apex-agents-s2]
   - why: One headline over all tasks, with per-job breakdowns published beside it.
@@ -1104,8 +1108,8 @@ Considered and rejected:
 
 #### apex-agents · Data and licence
 
-- `data.access` = gated-registration · [S6][apex-agents-s6]
-  - why: The current edition's only official copy read is gated by click-through acceptance, and the leaderboard's 240 tasks are the 240 the card lists.
+- `data.access` = gated-registration · [S7][apex-agents-s7]
+  - why: The official copy whose terms could be read on 2026-12-22, 1.0's on Hugging Face, is gated by click-through acceptance; the 1.1 copy was gated the same way on 2026-11-04.
   > "gated":"auto"
 - `data.refresh` = versioned-releases · [S4][apex-agents-s4]
   - why: The tasks, worlds, judge and tools were revised under a new version, 1.1, in September 2026, and its dataset revision is tagged 1.1.1.
@@ -1119,7 +1123,7 @@ Considered and rejected:
   > The full task set stays private so that models can't be trained on it.
 - `data.ceiling_anchor_type` = measured-ceiling · [S2][apex-agents-s2]
   > After the benchmark was finalized, we ran the judge model over the n = 480 gold outputs and it graded all of the associated criteria correctly.
-- `data.dataset_licence` = CC-BY-4.0 · [S6][apex-agents-s6]
+- `data.dataset_licence` = CC-BY-4.0 · [S8][apex-agents-s8]
   > license:cc-by-4.0
 - `data.size` = count 480; unit tasks; subset APEX-Agents 1.0 (33 worlds) · [S2][apex-agents-s2]
   > APEX–Agents contains 480 tasks, split across 33 worlds.
@@ -1127,7 +1131,7 @@ Considered and rejected:
   > There are 31 worlds in APEX-agents, comprising 240 tasks and grading rubrics.
 - `data.size` = count 160; unit tasks per job; subset 1.0, each of investment banking, management consulting and corporate law · [S2][apex-agents-s2]
   > Tasks are split evenly across the three jobs (n = 160 each).
-- `data.size` = count 80; unit tasks per job; subset APEX-Agents 1.1, each job · [S6][apex-agents-s6]
+- `data.size` = count 80; unit tasks per job; subset APEX-Agents 1.1, each job · [S8][apex-agents-s8]
   > Tasks: 240 total (80 per job category)
 - `data.size` = count 63; unit MCP tools across nine applications; subset each world (two banking worlds add market-data applications) · [S2][apex-agents-s2]
   > Each world has nine applications, comprising 63 tools: Calendar, Chat, Code Execution, Documents, File system, Mail, PDFs, Spreadsheets, and Presentations.
@@ -1152,23 +1156,23 @@ Considered and rejected:
 
 #### apex-agents · Lifecycle and activity
 
-- `lifecycle` = active · [S4][apex-agents-s4]
-  - why: Mercor re-issued the benchmark as 1.1 in September 2026 and keeps a leaderboard on it, which lists models released up to September 2026; the 1.1 dataset was last modified on 2026-10-06 and Archipelago was last pushed on 2026-11-01 (GitHub API).
-  > Claude Fable 5.1 remains on top of the leaderboard with 68.6% on Pass@1
-- `activity` = no-submission-channel · [S5][apex-agents-s5]
-  - why: New models are added by the maintainer when they ship.
-  > New models are evaluated on APEX-Agents, APEX-SWE, APEX-Accounting and APEX-1 when they ship.
+- `lifecycle` = active · [S6][apex-agents-s6]
+  - why: Mercor re-issued the benchmark as 1.1 in September 2026 and keeps adding models to its leaderboard. On 2026-12-22 the board held 87 rows (68 on 2026-11-04) for models released up to 2026-12-18, led by Gemini 4 Carbon at 84.2% Pass@1. Archipelago's last commit is dated 2026-11-29 and the 1.1 reference agent's 2026-12-17 (GitHub API).
+  > "release\_date":"2026-12-18","n\_samples":960}
+- `activity` = no-submission-channel · [S6][apex-agents-s6]
+  - why: New models are added by the maintainer when they ship; the FAQ said so on 2026-11-04 and, reworded, on 2026-12-22.
+  > New models are evaluated on benchmarks like APEX-Agents, AccountingBench, CoworkerBench, and OWE-Bench when they ship.
 
 **Open review checks** (12):
 
 1. (field `domain`) Family. society-econ-law/economically-valuable-work was weighed as primary, because the tasks come from paid occupations and Mercor frames the index as measuring economically valuable work (the Remote Labor Index, an agentic benchmark, is that family's example). The entry follows the leaf's definition (expert comparison against human work product) and the family's exclusion for autonomous operation, and keeps it secondary. A reviewer may read "the quality of completed work" the other way. · [S4][apex-agents-s4]
    > The Mercor Research team is confident that this revised benchmark better measures how models can conduct economically valuable work.
 2. (field `domain`) Subdomain. tool-api-calling is primary because the MCP tools are the only interface; but its inclusion test speaks of selecting and invoking APIs correctly, while the score is the output's quality. long-horizon-autonomy as primary (PaperBench's reading, and the Epoch recon's for The Agent Company) is the alternative.
-3. (field `data.access`) data.access gated-registration rests on the 1.1 dataset's click-through gate. The leaderboard's FAQ says the full task set stays private and results are reproducible only on the open subset, which would make it private-test-server, but the 1.1 announcement and card give the same 240 tasks as the board. Harbor Hub's copy was not read. · [S5][apex-agents-s5]
+3. (field `data.access`) data.access gated-registration now rests on 1.0's click-through gate. On 2026-12-22 the 1.1 Hugging Face dataset answered 401 to anonymous reads and was gone from Mercor's public list, while Harbor Hub lists a public 240-task copy whose download was not tried. If that copy downloads without an account, open-download may fit the current edition; if the 1.1 data is now private, the FAQ (full task set private, results reproducible only on the open subset) would point to private-test-server. A reviewer should settle which. · [S5][apex-agents-s5]
    > Yes, on the open subset.
 4. (field `aggregation_policy`) The headline metric. The paper and the 1.1 announcement rank by Pass@1, which Epoch also records; the leaderboard's FAQ calls Mean Score the primary ranking metric. No headline\_metric or Metric record is written here. · [S5][apex-agents-s5]
    > It is the primary metric used to rank the APEX-Agents leaderboard.
-5. (field `versions`) Epoch's single string maps to the family with version null. Its apex\_agents\_external.csv rows (65, Pass@1 up to 0.474) look like 1.0 scores, while the board now shows 1.1 scores up to 68.6%; the rows should be mapped to versions 1.0 and 1.1 before they are compared. · [S8][apex-agents-s8]
+5. (field `versions`) Epoch's single string maps to the family with version null. Its apex\_agents\_external.csv rows (65, Pass@1 up to 0.474) look like 1.0 scores, while the board showed 1.1 scores up to 68.6% on 2026-11-04 and up to 84.2% on 2026-12-22; the rows should be mapped to versions 1.0 and 1.1 before they are compared. · [S10][apex-agents-s10]
    > APEX-Agents,True,apex\_agents\_external.csv,Pass@1 score,1.0,0.0,1.0,2026-01-21
 6. (field `versions`) 1.1 is modelled as a breaking revision under the same id (same maintainer, refined tasks, updated worlds, a new judge). No source says whether its 240 tasks are a subset of the 480 (31 worlds against 33), so the 04 S4 call between revision and edition is not clear-cut. Whether 1.1 is frozen is left unset, since its dataset revision is already 1.1.1. · [S4][apex-agents-s4]
    > selected 80 tasks per domain as our refined benchmark.
@@ -1179,7 +1183,7 @@ Considered and rejected:
 9. (field `capability`) reliability-consistency is tagged on the reported Pass^8 (1.0) and Pass^4 (1.1), although the headline averages runs, which the term's exclusion says destroys the quantity; long-horizon-execution is rejected for want of evidence that intermediate errors are unrecoverable.
 10. (field `reference_conditions`) model-graded-judge needs reference\_conditions naming the judge and its version (Gemini 3 Flash with thinking low; DeepSeek-v4-Flash-0731 at temperature 0.1); no conditions record exists, and writing one was outside this task's write scope. · [S2][apex-agents-s2]
    > we use Gemini 3 Flash, with thinking set to low, as the judge.
-11. (field `lineage`) Lineage. APEX (tool-free) and ACE are Mercor's sibling indexes, which the announcement states; neither has a record, so neither is linked. If APEX gets one, decide whether a shared maintainer and name make APEX-Agents a variant of it or a separate root, as here. · [S9][apex-agents-s9]
+11. (field `lineage`) Lineage. APEX (tool-free) and ACE are Mercor's sibling indexes, which the announcement states; neither has a record, so neither is linked. If APEX gets one, decide whether a shared maintainer and name make APEX-Agents a variant of it or a separate root, as here. · [S11][apex-agents-s11]
    > family of benchmarks that measure economically valuable capabilities, joining APEX for tool-free evals and ACE for consumer applications.
 12. (field `released`) released is the arXiv v1 date (2026-01-20); the stub, Epoch's export and Mercor's announcement carry 2026-01-21.
 
@@ -1199,12 +1203,14 @@ Considered and rejected:
 [apex-agents-s3]: https://raw.githubusercontent.com/Mercor-Intelligence/archipelago/f8e41cbb6f6158a0f3fbe81a74ecfdcf70fbfcc3/README.md
 [apex-agents-s4]: https://www.mercor.com/blog/introducing-apex-agents-1-1/
 [apex-agents-s5]: https://www.mercor.com/apex/apex-agents-leaderboard/
-[apex-agents-s6]: https://huggingface.co/api/datasets/mercor/apex-agents-v1.1
-[apex-agents-s7]: https://raw.githubusercontent.com/Mercor-Intelligence/apex_loop_truncated_tools_agent/9d99c6f11b40f31364e789f214c92b480f8b1c61/README.md
-[apex-agents-s8]: https://epoch.ai/data/benchmark_data.zip
-[apex-agents-s9]: https://www.mercor.com/blog/introducing-apex-agents/
-[apex-agents-s10]: https://huggingface.co/api/datasets/mercor/apex-agents
-[apex-agents-s11]: https://epoch.ai/data/eci-documentation/data
+[apex-agents-s6]: https://www.mercor.com/apex/apex-agents-leaderboard/
+[apex-agents-s7]: https://huggingface.co/api/datasets/mercor/apex-agents
+[apex-agents-s8]: https://huggingface.co/api/datasets/mercor/apex-agents-v1.1
+[apex-agents-s9]: https://raw.githubusercontent.com/Mercor-Intelligence/apex_loop_truncated_tools_agent/9d99c6f11b40f31364e789f214c92b480f8b1c61/README.md
+[apex-agents-s10]: https://epoch.ai/data/benchmark_data.zip
+[apex-agents-s11]: https://www.mercor.com/blog/introducing-apex-agents/
+[apex-agents-s12]: https://hub.harborframework.com/orgs/mercor/datasets/apex-agents-1-1
+[apex-agents-s13]: https://epoch.ai/data/eci-documentation/data
 
 ### 2.6 ToolBench (toolbench)
 
