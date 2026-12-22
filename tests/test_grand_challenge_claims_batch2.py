@@ -451,10 +451,11 @@ def test_a_grand_challenge_page_a_leaderboard_or_a_borrowed_report_is_refused(en
 
 def test_the_leaderboards_are_personal_data_withheld_never_archived(entries):
     """The ledger's "Archive each leaderboard" cannot be met: every grand-challenge.org page the four entries cite,
-    the six leaderboards among them, names people, so it is withheld with a reason and has no archive."""
+    the six leaderboards among them, names people, so it is withheld with a reason and has no archive. A board read
+    again is a dated Source of the same page (PI-CAI's two of 2026-12-21), so the six are counted by URL."""
     pages = {s for bid in BATCH for s in entries[bid]['curation']['sources'] if GC_HOST in source(s).url}
     boards = {s for s in pages if source(s).type == 'leaderboard-page'}
-    assert len(boards) == 6
+    assert len({source(s).url for s in boards}) == 6
     for sid in pages:
         s = source(sid)
         assert s.archive_status == 'withheld' and s.contains_personal_data is True and s.failure_reason, sid
