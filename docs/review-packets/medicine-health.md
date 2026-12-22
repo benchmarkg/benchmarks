@@ -58,7 +58,7 @@ Not in this packet (28): `airogs`, `airway-tree-modeling`, `beetle`, `brats`, `c
 | 2.3 | [AgentClinic](#23-agentclinic-agentclinic) | `diagnosis-triage` | 62 | 11 |
 | 2.4 | [PI-CAI](#24-pi-cai-pi-cai) | `medical-imaging-diagnostic` | 50 | 11 |
 | 2.5 | [Learn2Reg](#25-learn2reg-learn2reg) | `medical-imaging-segmentation` | 59 | 11 |
-| 2.6 | [ReXrank](#26-rexrank-rexrank) | `radiology-report-generation` | 38 | 10 |
+| 2.6 | [ReXrank](#26-rexrank-rexrank) | `radiology-report-generation` | 39 | 10 |
 | 2.7 | [SNOMED CT Entity Linking Challenge](#27-snomed-ct-entity-linking-challenge-snomed-ct-entity-linking) | `ehr-prediction` | 41 | 9 |
 | 2.8 | [SynthRAD](#28-synthrad-synthrad) | `treatment-planning` | 37 | 11 |
 | 2.9 | [HealthBench](#29-healthbench-healthbench) | `medical-safety` | 41 | 8 |
@@ -1246,7 +1246,7 @@ Considered and rejected:
 
 ### 2.6 ReXrank (rexrank)
 
-`data/benchmarks/medicine-health/rexrank.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-11-18
+`data/benchmarks/medicine-health/rexrank.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-21
 
 *Leaderboard for AI-written chest X-ray reports, scored on a private 10,000-study set and three public test sets.*
 
@@ -1278,13 +1278,15 @@ A public leaderboard from a Harvard Medical School lab for AI models that write 
 | S3 | `src-arxiv-2608-03890-v1` | preprint · arXiv | [arxiv.org/pdf/2608.03890v1](https://arxiv.org/pdf/2608.03890v1) | none (not-required) |
 | S4 | `src-arxiv-2411-15122-v2` | preprint · arXiv | [arxiv.org/pdf/2411.15122v2](https://arxiv.org/pdf/2411.15122v2) | none (not-required) |
 | S5 | `src-arxiv-2603-06183` | preprint · arXiv | [arxiv.org/abs/2603.06183](https://arxiv.org/abs/2603.06183) | none (not-required) |
-| S6 | `src-rexrank-leaderboard-2026-11` | leaderboard-page · \[withheld: it may name a person; see the entry file\] | [rexrank.ai/](https://rexrank.ai/) | [capture 2026-11-24](https://web.archive.org/web/20261124170717/https://rexrank.ai/) |
+| S6 | `src-rexrank-leaderboard-2026-12-21` | leaderboard-page · \[withheld: it may name a person; see the entry file\] | [rexrank.ai/](https://rexrank.ai/) | none (withheld) |
 | S7 | `src-rexrank-submission-guideline` | documentation · \[withheld: it may name a person; see the entry file\] | [rexrank.ai/explore/submission\_guideline.html](https://rexrank.ai/explore/submission_guideline.html) | none (withheld) |
 | S8 | `src-github-rexrank-data-readme` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/ReXrank/main/data/READMD.md (not linked: a personal account) | capture 2026-10-14 (not linked: the page is under a personal account) |
 | S9 | `src-github-cxr-report-metric-readme` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/CXR-Report-Metric/main/README.md (not linked: a personal account) | capture 2026-10-14 (not linked: the page is under a personal account) |
 | S10 | `src-github-api-rexrank-gh-pages-commits` | repository · GitHub | api.github.com/repos/\[personal account\]/ReXrank/commits?sha=gh-pages&per\_page=30 (not linked: a personal account) | none (withheld) |
+| S11 | `src-rexrank-leaderboard-2026-11` | leaderboard-page · \[withheld: it may name a person; see the entry file\] | [rexrank.ai/](https://rexrank.ai/) | [capture 2026-11-24](https://web.archive.org/web/20261124170717/https://rexrank.ai/) |
+| S12 | `src-github-api-rexrank-gh-pages-commits-2026-12-21` | repository · GitHub | api.github.com/repos/\[personal account\]/ReXrank/commits?sha=gh-pages&per\_page=30 (not linked: a personal account) | none (withheld) |
 
-**Evidence** (38 quoted fields), by checklist area:
+**Evidence** (39 quoted fields), by checklist area:
 
 #### rexrank · Identity and id
 
@@ -1329,6 +1331,8 @@ Considered and rejected:
 
 - `learned_entrant_evidence` = system Deepwise-RG (Deepwise) · [S1][rexrank-s1]
   > 30 2026 Deepwise-RG Deepwise 0.442 2.021
+- `learned_entrant_evidence` = system XONE (Xunfei Healthcare) · [S6][rexrank-s6]
+  > 1 XONE Xunfei Healthcare 0.9579
 - `learned_entrant_evidence` = system MedVersa · [S4][rexrank-s4]
   > MedVersa emerges as one of the top-performing models
 - `reproducible_by_third_party` = false · [S1][rexrank-s1]
@@ -1393,8 +1397,8 @@ Considered and rejected:
 #### rexrank · Lifecycle and activity
 
 - `lifecycle` = active · [S6][rexrank-s6]
-  - why: The board carries rows dated 2026 (CARE-X, Deepwise-RG, MedGemma 1.5 4B, and CXR-Agent, added to the Findings + Impression board on 2026-11-09), and a paper of August 2026 reports submitting to it.
-  > 10 2026 CXR-Agent Individual 1.569 0.301 0.535 0.553 0.304 0.628 0.523
+  - why: The board carries rows dated 2026 (XONE, CARE-X, Deepwise-RG, MedGemma 1.5 4B, and CXR-Agent, added to the Findings + Impression board on 2026-11-09). XONE was added to the Findings board on 2026-11-28 and to the VQA board on 2026-12-07 (src-github-api-rexrank-gh-pages-commits-2026-12-21), and a paper of August 2026 reports submitting to the board.
+  > 31 2026 XONE Xunfei Healthcare 0.485 1.14
 - `activity` = accepting-submissions · [S7][rexrank-s7]
   - why: The submission route is open with no deadline or round stated. "Challenge V1.0" and "V2.0" name the report and VQA tasks, not dated rounds.
   > Once your model has been evaluated, your scores will be added to the leaderboard.
@@ -1438,6 +1442,7 @@ Considered and rejected:
 [rexrank-s5]: https://arxiv.org/abs/2603.06183
 [rexrank-s6]: https://rexrank.ai/
 [rexrank-s7]: https://rexrank.ai/explore/submission_guideline.html
+[rexrank-s11]: https://rexrank.ai/
 
 ### 2.7 SNOMED CT Entity Linking Challenge (snomed-ct-entity-linking)
 
