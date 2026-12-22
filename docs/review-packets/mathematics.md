@@ -49,7 +49,7 @@ Not in this packet (2): `minif2f`, `omni-math`. `python scripts/review_packet.py
 | ---: | --- | --- | ---: | ---: |
 | 2.1 | [MATH](#21-math-math) | `competition-math` | 55 | 11 |
 | 2.2 | [MathArena](#22-matharena-matharena) | `competition-math` | 123 | 13 |
-| 2.3 | [ProofBench](#23-proofbench-proofbench) | `formal-theorem-proving` | 47 | 11 |
+| 2.3 | [ProofBench](#23-proofbench-proofbench) | `formal-theorem-proving` | 48 | 11 |
 | 2.4 | [ProofNet](#24-proofnet-proofnet) | `formal-theorem-proving` | 43 | 9 |
 | 2.5 | [PutnamBench](#25-putnambench-putnambench) | `formal-theorem-proving` | 51 | 11 |
 | 2.6 | [ASyMOB](#26-asymob-asymob) | `symbolic-manipulation` | 48 | 11 |
@@ -685,11 +685,11 @@ Considered and rejected:
 
 ### 2.3 ProofBench (proofbench)
 
-`data/benchmarks/mathematics/proofbench.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-09 · last verified 2026-11-09
+`data/benchmarks/mathematics/proofbench.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-09 · last verified 2026-12-21
 
 *Graduate-level theorems with vetted Lean 4 statements; a model in Vals' tool harness must write a proof Lean accepts.*
 
-A Vals AI benchmark of formal theorem proving at the advanced undergraduate and graduate level, described in the paper as FormalProofBench. Each problem pairs a natural-language theorem statement with a Lean 4 formalisation that a team of experienced Lean users (PhD students and domain experts) wrote and a second reviewer checked, drawn from qualifying exams and standard textbooks in real and functional analysis, probability and stochastic analysis, measure theory, algebra and commutative algebra, algebraic geometry, number theory, linear algebra, and logic and model theory. No informal proof is given. The model works inside Vals' own agent harness for up to 40 turns, with a Mathlib search tool (Loogle), a Lean execution tool and a submit tool, and a problem counts only if the submitted proof compiles in the pinned Lean 4.25.2 and Mathlib environment without sorry, admit or added axioms; scoring is binary with no partial credit. There are 200 problems in two splits of 100; the board scores the private test split, and only two sample problems and the harness are public. Vals runs every model itself, plus two outside formal-maths systems (Harmonic's Aristotle and Logical Intelligence's AlephProver) in their own harnesses. v1 (from January 2026) was superseded by v1.1, which corrected formalisation defects and hardened the grader, and whose scores are not comparable with v1's. The paper's best model scored 33.5% on all 200 problems; the v1 board's top score was 78% in August 2026, and on v1.1 four entries reach 100% (October 2026).
+A Vals AI benchmark of formal theorem proving at the advanced undergraduate and graduate level, described in the paper as FormalProofBench. Each problem pairs a natural-language theorem statement with a Lean 4 formalisation that a team of experienced Lean users (PhD students and domain experts) wrote and a second reviewer checked, drawn from qualifying exams and standard textbooks in real and functional analysis, probability and stochastic analysis, measure theory, algebra and commutative algebra, algebraic geometry, number theory, linear algebra, and logic and model theory. No informal proof is given. The model works inside Vals' own agent harness for up to 40 turns, with a Mathlib search tool (Loogle), a Lean execution tool and a submit tool, and a problem counts only if the submitted proof compiles in the pinned Lean 4.25.2 and Mathlib environment without sorry, admit or added axioms; scoring is binary with no partial credit. There are 200 problems in two splits of 100; the board scores the private test split, and only two sample problems and the harness are public. Vals runs every model itself, plus two outside formal-maths systems (Harmonic's Aristotle and Logical Intelligence's AlephProver) in their own harnesses. v1 (from January 2026) was superseded by v1.1, which corrected formalisation defects and hardened the grader, and whose scores are not comparable with v1's. The paper's best model scored 33.5% on all 200 problems; the v1 board's top score was 78% in August 2026, and on v1.1 five entries reach 100%. Vals archived the benchmark in December 2026 and no longer runs new models.
 
 | Classification | |
 | --- | --- |
@@ -699,7 +699,7 @@ A Vals AI benchmark of formal theorem proving at the advanced undergraduate and 
 | Evaluation methods | formal-proof-check |
 | Designed for | model-in-benchmark-harness, agent-scaffold |
 | Evaluation target · execution mode · ground truth | learned-system · automated · formal-verifier |
-| Lifecycle · activity | active · no-submission-channel |
+| Lifecycle · activity | mature · closed |
 | Data access · refresh · contamination risk | private-test-server · versioned-releases · medium |
 | Reproducibility tier · harness | not-independently-reproducible · official-harness |
 | Maintainer type · submission process | industry-lab · maintainer-run |
@@ -718,10 +718,11 @@ A Vals AI benchmark of formal theorem proving at the advanced undergraduate and 
 | S4 | `src-vals-ai-proof-bench` | leaderboard-page · Vals AI | [www.vals.ai/benchmarks/proof\_bench](https://www.vals.ai/benchmarks/proof_bench) | none (withheld) |
 | S5 | `src-arxiv-2603-26996-v1` | preprint · arXiv | [arxiv.org/pdf/2603.26996v1](https://arxiv.org/pdf/2603.26996v1) | none (not-required) |
 | S6 | `src-vals-ai-methodology` | documentation · Vals AI | [www.vals.ai/methodology](https://www.vals.ai/methodology) | [capture 2026-10-28](https://web.archive.org/web/20261028150551/https://www.vals.ai/methodology) |
-| S7 | `src-vals-ai-proof-bench-v1` | leaderboard-page · Vals AI | [www.vals.ai/benchmarks/proof\_bench\_v1](https://www.vals.ai/benchmarks/proof_bench_v1) | none (withheld) |
-| S8 | `src-github-vals-proof-bench-readme` | repository · GitHub | [raw.githubusercontent.com/vals-ai/proof-bench/01cc29637dfa574efcac614...](https://raw.githubusercontent.com/vals-ai/proof-bench/01cc29637dfa574efcac614263be6c6cc674d70a/README.md) | [capture 2026-11-09](https://web.archive.org/web/20261109120553/https://raw.githubusercontent.com/vals-ai/proof-bench/01cc29637dfa574efcac614263be6c6cc674d70a/README.md) |
+| S7 | `src-vals-ai-proof-bench-2026-12-21` | leaderboard-page · Vals AI | [www.vals.ai/benchmarks/proof\_bench](https://www.vals.ai/benchmarks/proof_bench) | none (withheld) |
+| S8 | `src-vals-ai-proof-bench-v1` | leaderboard-page · Vals AI | [www.vals.ai/benchmarks/proof\_bench\_v1](https://www.vals.ai/benchmarks/proof_bench_v1) | none (withheld) |
+| S9 | `src-github-vals-proof-bench-readme` | repository · GitHub | [raw.githubusercontent.com/vals-ai/proof-bench/01cc29637dfa574efcac614...](https://raw.githubusercontent.com/vals-ai/proof-bench/01cc29637dfa574efcac614263be6c6cc674d70a/README.md) | [capture 2026-11-09](https://web.archive.org/web/20261109120553/https://raw.githubusercontent.com/vals-ai/proof-bench/01cc29637dfa574efcac614263be6c6cc674d70a/README.md) |
 
-**Evidence** (47 quoted fields), by checklist area:
+**Evidence** (48 quoted fields), by checklist area:
 
 #### proofbench · Identity and id
 
@@ -788,9 +789,11 @@ Considered and rejected:
   > 1 Claude Sonnet 5.5 100.00%
 - `learned_entrant_evidence` = system Aristotle (Harmonic) · [S4][proofbench-s4]
   > 14 Aristotle 86.00%
-- `learned_entrant_evidence` = system Claude Opus 5 · [S7][proofbench-s7]
+- `learned_entrant_evidence` = system Claude Fable 5.2 · [S7][proofbench-s7]
+  > 1 Claude Fable 5.2 100.00%
+- `learned_entrant_evidence` = system Claude Opus 5 · [S8][proofbench-s8]
   > As of August 5, 2026, Claude Opus 5 ranks first on ProofBench v1 with 78.00%
-- `reproducible_by_third_party` = false · [S8][proofbench-s8]
+- `reproducible_by_third_party` = false · [S9][proofbench-s9]
   - why: The harness is public and Lean is open, but every published score is on a split only Vals holds; anyone can run the harness on the two sample problems, which gives no comparable number.
   > The folder only has sample problems; the rest of the benchmark is private.
 - `task` = exists true; input a natural-language theorem statement (no informal proof) and its Lean 4 formal statement with the necessary imports and context, Vals' system prompt and tools for Mathlib search (lean\_loogle), Lean execution with feedback (lean\_run\_code) and one final submission (submit\_proof), over up to 40 turns; output A Lean 4 proof (the part starting with 'by') submitted once through submit\_proof; the outside systems return a whole Lean file with the sorry filled.; scoring Binary per problem. A proof counts if it passes the Lean kernel in the pinned environment and the axiom check (#print axioms) shows nothing disallowed (sorry, admit, added axioms; the paper also rejects axiom and local\_instance). The board reports accuracy over the 100 private problems, with cost, tokens and duration per test beside it; a model that never submits scores zero on the problem.; metric_range 0, 100 · [S4][proofbench-s4]
@@ -798,7 +801,7 @@ Considered and rejected:
 - `execution.compute_tier` = api-credits-only · [S5][proofbench-s5]
   - why: A run is calls to the model's API plus Lean compilation in a sandbox on ordinary CPU; the paper puts a problem's evaluation at minutes to hours.
   > practical evaluation costs, with per-problem evaluation completing in minutes to hours rather than days
-- `execution.reproducibility_tier` = not-independently-reproducible · [S8][proofbench-s8]
+- `execution.reproducibility_tier` = not-independently-reproducible · [S9][proofbench-s9]
   - why: The headline scores are on a split only Vals holds, which the tier's inclusion test covers.
   > The folder only has sample problems; the rest of the benchmark is private.
 - `execution.harness` = vals-ai/proof-bench (Lean 4.25.2, Mathlib at c98ae54 in the paper; the board's sandbox pins the same toolchain) · [S5][proofbench-s5]
@@ -830,9 +833,9 @@ Considered and rejected:
   > contamination resistance, as the specific Lean formalizations we created are unlikely to appear in training data
 - `data.contamination_evidence` = stance supports · [S4][proofbench-s4]
   > We verified that Aristotle searched the web on 60 of 100 problems.
-- `data.ceiling_anchor_type` = theoretical-maximum · [S4][proofbench-s4]
-  - why: The headline is the share of 100 problems proved, bounded at 100%, which four entries reached on v1.1; no human baseline is published.
-  > As of October 29, 2026, 4 models tie for first on ProofBench with 100.00%
+- `data.ceiling_anchor_type` = theoretical-maximum · [S7][proofbench-s7]
+  - why: The headline is the share of 100 problems proved, bounded at 100%, which five entries reached on v1.1 by its archiving; no human baseline is published.
+  > As of December 3, 2026, 5 models tie for first on ProofBench with 100.00%
 - `data.size` = count 100; unit problems; subset private test split, on which every board score is computed · [S4][proofbench-s4]
   > The benchmark consists of two splits: a public split and a private test split, each containing 100 problems.
 - `data.size` = count 100; unit problems; subset public split (not released beyond two samples) · [S4][proofbench-s4]
@@ -856,12 +859,12 @@ Considered and rejected:
 
 #### proofbench · Lifecycle and activity
 
-- `lifecycle` = active · [S4][proofbench-s4]
-  - why: Vals keeps running new models on v1.1 and updated the board on 2026-10-29; Epoch's export carries the benchmark in its capabilities index. v1 is archived, which is version standing within an active benchmark.
-  > As of October 29, 2026, 4 models tie for first on ProofBench with 100.00%
-- `activity` = no-submission-channel · [S4][proofbench-s4]
-  - why: Every published score is Vals' own run on its private split, including the two outside systems, which Vals drove itself.
-  > Logical Intelligence provided access for this evaluation
+- `lifecycle` = mature · [S7][proofbench-s7]
+  - why: Vals archived ProofBench with its 2026-12-03 update; it no longer runs new models and keeps the v1.1 results on the board for reference, so the result record is settled (five entries at 100%, four at 99%) and nothing announced will change it. Epoch's benchmark page still carries it and sources its results from the board. A maintainer that stops adding results while it keeps hosting them is mature, not active (ADR-0019; the HELM entries).
+  > We no longer run ProofBench on new model releases. The v1.1 results are preserved here for reference.
+- `activity` = closed · [S7][proofbench-s7]
+  - why: Every published score is Vals' own run on its private split, and Vals has now formally stopped adding results; under ADR-0019 a formal stop is closed rather than no-submission-channel, as for HealthBench.
+  > We no longer run ProofBench on new model releases.
 
 **Open review checks** (11):
 
@@ -869,11 +872,11 @@ Considered and rejected:
    > ProofBench, created by Vals AI with a team of Lean 4 experts, measures formal theorem proving
 2. (field `external_ids.epoch`) Epoch's one string (version null) maps to both Vals versions. Its page describes the current board, but its export carries no version column and the September 2026 export may predate v1.1's board; v1 and v1.1 scores are not comparable, so Epoch's rows should be split by version before use. · [S4][proofbench-s4]
    > Published results are from version 1.1 of the benchmark. Scores are not comparable with results published against earlier revisions.
-3. (field `lifecycle`) Saturation. On v1.1 four entries score 100% and four more 99%; saturated is derived and needs claims. v1's top was 78% in August 2026, so most of the jump may be the corrected items and grader rather than the models. · [S4][proofbench-s4]
-   > As of October 29, 2026, 4 models tie for first on ProofBench with 100.00%
-4. (field `data.access`) The 100-problem public split the pages describe is not public in any source read; the README and the paper say only samples are released. Whether it was ever released, or is the paper's other half kept private, decides whether access\_note's "not released" stands. · [S8][proofbench-s8]
+3. (field `lifecycle`) Saturation and lifecycle. On the archived v1.1 board five entries score 100% and four 99%; saturated is derived and needs claims, and would replace mature once they are recorded. v1's top was 78% in August 2026, so most of the jump may be the corrected items and grader rather than the models. mature rests on the board staying up and Epoch's page carrying it; the scored split is private, so nobody else can produce new results, and a reviewer may weigh that against mature's "available and in use". · [S7][proofbench-s7]
+   > As of December 3, 2026, 5 models tie for first on ProofBench with 100.00%
+4. (field `data.access`) The 100-problem public split the pages describe is not public in any source read; the README and the paper say only samples are released. Whether it was ever released, or is the paper's other half kept private, decides whether access\_note's "not released" stands. · [S9][proofbench-s9]
    > The folder only has sample problems; the rest of the benchmark is private.
-5. (field `versions`) released is Epoch's 2026-01-30, which no Vals source states; the v1 page's launch date was not found. Whether v1's grader rejected native\_decide (the erratum's "earlier revision of the grader") is not stated. Both versions are kept as revisions of one benchmark (same maintainer, name, page family and private split); v1.1 corrected items, so it may be read as breaking with changed items rather than a grader fix. · [S7][proofbench-s7]
+5. (field `versions`) released is Epoch's 2026-01-30, which no Vals source states; the v1 page's launch date was not found. Whether v1's grader rejected native\_decide (the erratum's "earlier revision of the grader") is not stated. Both versions are kept as revisions of one benchmark (same maintainer, name, page family and private split); v1.1 corrected items, so it may be read as breaking with changed items rather than a grader fix. · [S8][proofbench-s8]
    > They have been superseded by v1.1, which corrects formalization defects in the dataset and hardens the grader.
 6. (field `capability`) tool-use is tagged on the paper's stated design (problems needing a Mathlib lookup) and on the submit tool's gating of every score; the score is still only whether the proof compiles, so a reviewer may hold tools incidental, as PutnamBench's entry does. · [S5][proofbench-s5]
    > we include these problems to test a crucial capability for real-world formalization: reliably looking up relevant theorems
@@ -904,8 +907,9 @@ Considered and rejected:
 [proofbench-s4]: https://www.vals.ai/benchmarks/proof_bench
 [proofbench-s5]: https://arxiv.org/pdf/2603.26996v1
 [proofbench-s6]: https://www.vals.ai/methodology
-[proofbench-s7]: https://www.vals.ai/benchmarks/proof_bench_v1
-[proofbench-s8]: https://raw.githubusercontent.com/vals-ai/proof-bench/01cc29637dfa574efcac614263be6c6cc674d70a/README.md
+[proofbench-s7]: https://www.vals.ai/benchmarks/proof_bench
+[proofbench-s8]: https://www.vals.ai/benchmarks/proof_bench_v1
+[proofbench-s9]: https://raw.githubusercontent.com/vals-ai/proof-bench/01cc29637dfa574efcac614263be6c6cc674d70a/README.md
 
 ### 2.4 ProofNet (proofnet)
 

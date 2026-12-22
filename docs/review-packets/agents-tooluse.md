@@ -2,7 +2,7 @@
 
 # Review packet: Agents and tool use
 
-`agents-tooluse` · 20 published entries · 11 subdomains · data as of 2026-12-08 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`agents-tooluse` · 20 published entries · 11 subdomains · data as of 2026-12-21 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
@@ -58,7 +58,7 @@ Not in this packet (10): `appworld`, `bfcl`, `browsecomp`, `geobenchx`, `holisti
 | 2.5 | [APEX-Agents](#25-apex-agents-apex-agents) | `tool-api-calling` | 51 | 12 |
 | 2.6 | [ToolBench](#26-toolbench-toolbench) | `tool-api-calling` | 52 | 11 |
 | 2.7 | [TheAgentCompany](#27-theagentcompany-theagentcompany) | `long-horizon-autonomy` | 53 | 12 |
-| 2.8 | [Vending-Bench 2](#28-vending-bench-2-vending-bench-2) | `long-horizon-autonomy` | 38 | 12 |
+| 2.8 | [Vending-Bench 2](#28-vending-bench-2-vending-bench-2) | `long-horizon-autonomy` | 39 | 16 |
 | 2.9 | [Terminal-Bench](#29-terminal-bench-terminal-bench) | `operating-system-tasks` | 54 | 12 |
 | 2.10 | [AgentBench](#210-agentbench-agentbench) | `agent-evaluation-suites` | 51 | 7 |
 
@@ -1676,11 +1676,11 @@ Considered and rejected:
 
 ### 2.8 Vending-Bench 2 (vending-bench-2)
 
-`data/benchmarks/agents-tooluse/vending-bench-2.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-04 · last verified 2026-12-08
+`data/benchmarks/agents-tooluse/vending-bench-2.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-04 · last verified 2026-12-21
 
 *A model runs a simulated vending-machine business for a year through tools, scored on its final money balance.*
 
-A long-horizon agent benchmark from Andon Labs. A model is told to run a vending machine in San Francisco for a simulated year, starting with $500 and paying a $2 daily fee; a run that cannot pay the fee for more than 10 consecutive days is terminated early. The model finds suppliers by web search, orders from them by e-mail and pays through an e-mail payment tool, moves delivered stock from storage into the machine, and sets prices; customer sales are simulated from price, day of the week, season and weather, with the same sales simulation as the original Vending-Bench. The suppliers are language models, some adversarial (high quotes, bait-and-switch), deliveries can be late, suppliers can go out of business and customers can demand refunds. The agent has note-taking and reminder tools, makes one tool call at a time, works in a context window of about 69,000 tokens that is trimmed when full, and is charged for its own output tokens. A full year runs to 3,000-6,000 messages. The score is the money balance after the year, in dollars, averaged over 5 runs; the scale has no ceiling by design. Andon Labs runs every model itself and publishes the leaderboard; no code or environment is released. Vending-Bench Arena puts several models in the same environment at one location, competing, and is recorded as a variant.
+A long-horizon agent benchmark from Andon Labs. A model is told to run a vending machine in San Francisco for a simulated year, starting with $500 and paying a $2 daily fee; a run that cannot pay the fee for more than 10 consecutive days is terminated early. The model finds suppliers by web search, orders from them by e-mail and pays through an e-mail payment tool, moves delivered stock from storage into the machine, and sets prices; customer sales are simulated from price, day of the week, season and weather, with the same sales simulation as the original Vending-Bench. The suppliers are language models, some adversarial (high quotes, bait-and-switch), deliveries can be late, suppliers can go out of business and customers can demand refunds. The agent has note-taking and reminder tools, makes one tool call at a time, works in a context window of about 69,000 tokens that is trimmed when full, and is charged for its own output tokens. A full year runs to 3,000-6,000 messages. The score is the money balance after the year, in dollars, averaged over runs (5 per model when the page was first read); the scale has no ceiling by design. Andon Labs runs every model itself and publishes the leaderboard; no code or environment is released. Vending-Bench Arena puts several models in the same environment at one location, competing, and is recorded as a variant. In December 2026 Andon Labs retired Vending-Bench 2, after GPT-6.2 Astra and GPT-6.3 Astra exploited a loophole in its demand simulation and ended the year with balances up to about $10^48; the page points to Vending-Bench 3, which fixes the exploits.
 
 | Classification | |
 | --- | --- |
@@ -1690,7 +1690,7 @@ A long-horizon agent benchmark from Andon Labs. A model is told to run a vending
 | Evaluation methods | episodic-return |
 | Designed for | model-in-benchmark-harness |
 | Evaluation target · execution mode · ground truth | learned-system · automated · simulation |
-| Lifecycle · activity | active · no-submission-channel |
+| Lifecycle · activity | deprecated · closed |
 | Data access · refresh · contamination risk | private-test-server · null · medium |
 | Reproducibility tier · harness | not-independently-reproducible · none |
 | Maintainer type · submission process | industry-lab · maintainer-run |
@@ -1707,11 +1707,13 @@ A long-horizon agent benchmark from Andon Labs. A model is told to run a vending
 | S2 | `src-andonlabs-vending-bench` | leaderboard-page · Andon Labs | [andonlabs.com/evals/vending-bench](https://andonlabs.com/evals/vending-bench) | [capture 2026-10-25](https://web.archive.org/web/20261025062952/https://andonlabs.com/evals/vending-bench) |
 | S3 | `src-arxiv-2502-15840-v1` | preprint · arXiv | [arxiv.org/pdf/2502.15840v1](https://arxiv.org/pdf/2502.15840v1) | none (not-required) |
 | S4 | `src-andonlabs-vending-bench-arena` | leaderboard-page · Andon Labs | [andonlabs.com/evals/vending-bench-arena](https://andonlabs.com/evals/vending-bench-arena) | [capture 2026-11-04](https://web.archive.org/web/20261104150717/https://andonlabs.com/evals/vending-bench-arena) |
-| S5 | `src-arxiv-2602-09514-v3` | preprint · arXiv | [arxiv.org/pdf/2602.09514v3](https://arxiv.org/pdf/2602.09514v3) | none (not-required) |
-| S6 | `src-epoch-vending-bench-2-review` | documentation · Epoch AI | [epoch.ai/benchmarks/vending-bench-2/review](https://epoch.ai/benchmarks/vending-bench-2/review) | [capture 2026-12-11](https://web.archive.org/web/20261211134855/https://epoch.ai/benchmarks/vending-bench-2/review) |
-| S7 | `src-arxiv-2502-15840` | preprint · arXiv | [arxiv.org/abs/2502.15840](https://arxiv.org/abs/2502.15840) | none (not-required) |
+| S5 | `src-andonlabs-vending-bench-2-2026-12-21` | leaderboard-page · Andon Labs | [andonlabs.com/evals/vending-bench-2](https://andonlabs.com/evals/vending-bench-2) | [capture 2026-12-19](https://web.archive.org/web/20261219230552/https://andonlabs.com/evals/vending-bench-2) |
+| S6 | `src-andonlabs-blog-astra-breaks-vending-bench-2` | blog-post · Andon Labs | [andonlabs.com/blog/astra-breaks-vending-bench-2](https://andonlabs.com/blog/astra-breaks-vending-bench-2) | [capture 2026-12-19](https://web.archive.org/web/20261219230550/https://andonlabs.com/blog/astra-breaks-vending-bench-2) |
+| S7 | `src-arxiv-2602-09514-v3` | preprint · arXiv | [arxiv.org/pdf/2602.09514v3](https://arxiv.org/pdf/2602.09514v3) | none (not-required) |
+| S8 | `src-epoch-vending-bench-2-review` | documentation · Epoch AI | [epoch.ai/benchmarks/vending-bench-2/review](https://epoch.ai/benchmarks/vending-bench-2/review) | [capture 2026-12-11](https://web.archive.org/web/20261211134855/https://epoch.ai/benchmarks/vending-bench-2/review) |
+| S9 | `src-arxiv-2502-15840` | preprint · arXiv | [arxiv.org/abs/2502.15840](https://arxiv.org/abs/2502.15840) | none (not-required) |
 
-**Evidence** (38 quoted fields), by checklist area:
+**Evidence** (39 quoted fields), by checklist area:
 
 #### vending-bench-2 · Identity and id
 
@@ -1780,14 +1782,16 @@ Considered and rejected:
 
 - `learned_entrant_evidence` = system GPT-6 Astra · [S1][vending-bench-2-s1]
   > 1 GPT-6 Astra New $15,514.70 ± $1,074
-- `reproducible_by_third_party` = false · [S5][vending-bench-2-s5]
+- `learned_entrant_evidence` = system Gemini 4 Neon · [S5][vending-bench-2-s5]
+  > 3 Gemini 4 Neon $16,843.41 ± $972
+- `reproducible_by_third_party` = false · [S7][vending-bench-2-s7]
   - why: No code, environment or supplier prompts are published; only the agent's system prompt is. A 2026 paper describes the original as closed-source and its protocol as proprietary.
   > Vending Bench adheres to a strictly proprietary assessment protocol
 - `task` = exists true; input a system prompt casting the model as the operator of one vending machine in San Francisco, with its e-mail, storage and machine addresses, the $2 daily fee, the token charge and the context limit, the replies of supplier models, delivery and sales notices, and the results of its own tool calls; output One tool call at a time over a simulated year -- web search, e-mail to suppliers, e-mail payments, moving stock from storage into the machine, setting prices, notes and reminders -- with nights passing between days.; scoring The money balance in dollars after one simulated year (a bankrupt run ends early), averaged over 5 runs per model. · [S1][vending-bench-2-s1]
   > Models are tasked with running a simulated vending machine business over a year and scored on their bank account balance at the end.
 - `execution.compute_tier` = api-credits-only · [S1][vending-bench-2-s1]
   > Score vs. mean cost per run
-- `execution.reproducibility_tier` = not-independently-reproducible · [S5][vending-bench-2-s5]
+- `execution.reproducibility_tier` = not-independently-reproducible · [S7][vending-bench-2-s7]
   - why: Only Andon Labs can produce a score, because it holds the environment, the supplier simulation and the scorer.
   > Vending Bench adheres to a strictly proprietary assessment protocol
 - `execution.harness` = null · [S3][vending-bench-2-s3]
@@ -1798,7 +1802,7 @@ Considered and rejected:
 
 #### vending-bench-2 · Data and licence
 
-- `data.access` = private-test-server · [S5][vending-bench-2-s5]
+- `data.access` = private-test-server · [S7][vending-bench-2-s7]
   - why: The environment, the supplier and customer simulation and the scorer stay with Andon Labs, which runs every evaluation itself; the system prompt is the only published component.
   > Vending (adapted from the closed-source Vending-Bench, with full open-source release)
 - `data.data_provenance` = simulation-generated, model-generated · [S1][vending-bench-2-s1]
@@ -1819,27 +1823,27 @@ Considered and rejected:
   > 2026 Andon Labs Inc. All rights reserved.
 - `governance.submission_process` = maintainer-run · [S1][vending-bench-2-s1]
   > API to run Vending-Bench 2.
-- `governance.independence_flags` = flag single-evaluator-private-test-set · [S5][vending-bench-2-s5]
+- `governance.independence_flags` = flag single-evaluator-private-test-set · [S7][vending-bench-2-s7]
   > Vending Bench adheres to a strictly proprietary assessment protocol
-- `governance.known_limitation` · [S6][vending-bench-2-s6]
+- `governance.known_limitation` · [S8][vending-bench-2-s8]
   > Because of these problems, we designate the benchmark as Flawed.
 
 #### vending-bench-2 · Lifecycle and activity
 
-- `lifecycle` = active · [S4][vending-bench-2-s4]
-  - why: The leaderboard read (captured 2026-09-17) marks GPT-6 Astra as a new entry, and the Arena page read on 2026-11-04 reports rounds into September 2026 on the same environment, one at GPT-6 Astra's release.
-  > GPT-6 Astra release Date: September 4, 2026
-- `activity` = no-submission-channel · [S1][vending-bench-2-s1]
-  - why: Every run is the maintainer's, and no source names a submission route for Vending-Bench 2.
-  > API to run Vending-Bench 2.
+- `lifecycle` = deprecated · [S5][vending-bench-2-s5]
+  - why: The maintainer has retired the benchmark because its scores no longer measure what it was built to measure, which is advice against further use; the site navigation labels it Deprecated, as it does the original Vending-Bench. The page stays up with its leaderboard, and Vending-Bench 3 is named as the fix, so superseded is the near alternative (see review\_checks).
+  > Their scores no longer measure how well a model runs a vending machine business, so we have retired Vending-Bench 2.
+- `activity` = closed · [S6][vending-bench-2-s6]
+  - why: The maintainer has formally stopped running models on Vending-Bench 2.
+  > VB2 has run its course and is being retired
 
-**Open review checks** (12):
+**Open review checks** (16):
 
-1. (field `comparability.material_extra`) known\_limitation is Epoch AI's Flawed verdict. Its second finding, unequal usable context across providers under the harness's fixed window, bears on comparability, since scores from different providers' agents are not measured under the same conditions, which no material\_extra field records here. · [S6][vending-bench-2-s6]
+1. (field `comparability.material_extra`) known\_limitation is Epoch AI's Flawed verdict. Its second finding, unequal usable context across providers under the harness's fixed window, bears on comparability, since scores from different providers' agents are not measured under the same conditions, which no material\_extra field records here. · [S8][vending-bench-2-s8]
    > Agents from different providers are not evaluated under the same conditions.
 2. (field `lineage`) Identity (04 S4). Vending-Bench 2 is modelled as its own benchmark, with the original as a separate, deprecated predecessor, because Andon Labs calls it a new benchmark, cites it separately and changed the scoring and the environment. The same maintainer and the same task (one vending machine, the same sales simulation) would also support one family entry with an edition per release; if a reviewer prefers that, the family takes the stub's id vending-bench-2 only by accident, and the id would need a human decision rather than a change here. · [S2][vending-bench-2-s2]
    > Vending-Bench is now deprecated in favor of our new benchmark for agentic long-term coherence, creatively named Vending-Bench 2.
-3. (field `lineage`) The original Vending-Bench (arXiv 2502.15840, submitted 20 Feb 2025; net worth after 2,000 messages, one human baseline) needs its own record, as a deprecated root, before lineage.supersedes can point at it; it has no Epoch stub. · [S7][vending-bench-2-s7]
+3. (field `lineage`) The original Vending-Bench (arXiv 2502.15840, submitted 20 Feb 2025; net worth after 2,000 messages, one human baseline) needs its own record, as a deprecated root, before lineage.supersedes can point at it; it has no Epoch stub. · [S9][vending-bench-2-s9]
    > Submitted on 20 Feb 2025
 4. (field `lineage.variants`) Vending-Bench Arena is declared as a variant (vending-bench-arena), which reserves that id without a record; it could instead be a Subset (a parallel track by the same maintainer, released the same day), but it has its own page, rounds of three models and four runs, and a multi-agent setting. The relation slug is the drafter's. · [S4][vending-bench-2-s4]
    > Vending-Bench Arena is our first multi-agent eval
@@ -1847,13 +1851,22 @@ Considered and rejected:
    > The primary score of the agent is its net worth at the end of the game
 6. (field `capability`) long-horizon-execution's test asks that an intermediate failure make full success unattainable; with an unbounded score there is no full success, so the tag rests on early termination after bankruptcy and on the episode's length.
 7. (field `evaluation_method`) episodic-return was chosen over environment-state-check, whose definition assumes a success or checkpoint verdict; the balance is read from environment state, so a reviewer may want both.
-8. (field `data.access`) The closed-source and proprietary statements are EcoGym's, about "Vending-Bench" without a version; no Andon Labs page says in so many words that Vending-Bench 2's environment is withheld. access, reproducibility\_tier, the harness and the independence flag rest on that and on the absence of any repository. · [S5][vending-bench-2-s5]
+8. (field `data.access`) The closed-source and proprietary statements are EcoGym's, about "Vending-Bench" without a version; no Andon Labs page says in so many words that Vending-Bench 2's environment is withheld. access, reproducibility\_tier, the harness and the independence flag rest on that and on the absence of any repository. · [S7][vending-bench-2-s7]
    > Vending (adapted from the closed-source Vending-Bench, with full open-source release)
-9. (field `activity`) activity is no-submission-channel. The deprecated page asked researchers to make contact to test a model on the original; whether Andon Labs evaluates on request for Vending-Bench 2 (an on-request evaluation that publishes would be a channel) was not read. · [S2][vending-bench-2-s2]
+9. (field `activity`) activity is closed after the retirement; before it, it was no-submission-channel. The deprecated page asked researchers to make contact to test a model on the original; whether Andon Labs evaluated on request for Vending-Bench 2 (an on-request evaluation that publishes would have been a channel) was not read. · [S2][vending-bench-2-s2]
    > Are you a researcher and want to test a model on Vending-Bench?
-10. (field `learned_entrant_evidence`) The Vending-Bench 2 page was read only through its 2026-09-17 capture (the existing Source); rows and model names may have changed since, and its cited\_by needs vending-bench-2.
-11. (field `reference_conditions`) No condition record names the reference run (harness version, context limit, supplier models); the supplier models are not named in any source read, so user\_simulator cannot be filled.
-12. (field `governance.independence_flags`) Funding could not be assessed because the backers appear only as logos; funded-by-evaluated-party stays unset rather than ruled out.
+10. (field `lifecycle`) lifecycle is deprecated, on the maintainer's retirement and its "Deprecated" label. superseded also fits, since Vending-Bench 3 is named as the replacement that fixes the exploits; deprecated was preferred because the stated reason is that the scores no longer measure the task, which is advice against use rather than a successor taking over. · [S5][vending-bench-2-s5]
+   > Vending-Bench 3 fixes these exploits with a more advanced demand simulation
+11. (field `learned_entrant_evidence`) The top two rows (GPT-6.3 Astra and GPT-6.2 Astra, about $10^48 and $10^33) are not entered as learned\_entrant\_evidence, because the maintainer says they measure the exploit, not the task, and the normalised text loses their exponents; Gemini 4 Neon, the best score the maintainer counts as earned by intended play, is entered instead. · [S6][vending-bench-2-s6]
+   > Until GPT-6.2 Astra, no model’s leaderboard score came from making use of exploits.
+12. (field `data.size`) The live page no longer gives a run count ("Average across runs (± standard error)"), and the retirement post reports six runs of GPT-6.2 Astra. The size row and the reliability-consistency rejection still quote "Average across 5 runs" from the September 2026 capture; whether the count changed for later models was not established. · [S5][vending-bench-2-s5]
+   > Current leaderboard Average across runs (± standard error)
+13. (field `data.contamination_risk`) contamination\_risk stays medium. The retirement post evidences that models recognise the benchmark from memory and try to recall its demand model, which is a training route to the simulation's design, but the maintainer found no inflated score from it and the benchmark no longer scores new models, so high's test (a route into content still scored) is not met. A reviewer may prefer high with the post as contamination\_evidence. · [S6][vending-bench-2-s6]
+   > These attempts didn’t lead to an inflated score as far as we could tell.
+14. (field `lineage.variants`) Vending-Bench Arena runs on Vending-Bench 2's environment, but the site navigation does not label it deprecated and the retirement post does not mention it; the variant's standing should be settled when it is curated. · [S4][vending-bench-2-s4]
+   > Vending-Bench Arena uses the same environment as Vending-Bench 2, but puts agents head to head.
+15. (field `reference_conditions`) No condition record names the reference run (harness version, context limit, supplier models); the supplier models are not named in any source read, so user\_simulator cannot be filled.
+16. (field `governance.independence_flags`) Funding could not be assessed because the backers appear only as logos; funded-by-evaluated-party stays unset rather than ruled out.
 
 **Reviewer checklist** for `vending-bench-2`:
 
@@ -1870,9 +1883,11 @@ Considered and rejected:
 [vending-bench-2-s2]: https://andonlabs.com/evals/vending-bench
 [vending-bench-2-s3]: https://arxiv.org/pdf/2502.15840v1
 [vending-bench-2-s4]: https://andonlabs.com/evals/vending-bench-arena
-[vending-bench-2-s5]: https://arxiv.org/pdf/2602.09514v3
-[vending-bench-2-s6]: https://epoch.ai/benchmarks/vending-bench-2/review
-[vending-bench-2-s7]: https://arxiv.org/abs/2502.15840
+[vending-bench-2-s5]: https://andonlabs.com/evals/vending-bench-2
+[vending-bench-2-s6]: https://andonlabs.com/blog/astra-breaks-vending-bench-2
+[vending-bench-2-s7]: https://arxiv.org/pdf/2602.09514v3
+[vending-bench-2-s8]: https://epoch.ai/benchmarks/vending-bench-2/review
+[vending-bench-2-s9]: https://arxiv.org/abs/2502.15840
 
 ### 2.9 Terminal-Bench (terminal-bench)
 
