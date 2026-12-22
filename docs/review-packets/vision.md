@@ -63,7 +63,7 @@ Not in this packet (22): `cityscapes`, `coco`, `davis-vos`, `dl3dv`, `iam-handwr
 | 2.5 | [ETH3D](#25-eth3d-eth3d) | `multi-view-stereo` | 51 | 10 |
 | 2.6 | [NTIRE Challenges](#26-ntire-challenges-ntire) | `image-restoration-enhancement` | 91 | 11 |
 | 2.7 | [KITTI Vision Benchmark Suite](#27-kitti-vision-benchmark-suite-kitti) | `depth-geometry` | 61 | 10 |
-| 2.8 | [nuScenes](#28-nuscenes-nuscenes) | `driving-perception-3d` | 57 | 7 |
+| 2.8 | [nuScenes](#28-nuscenes-nuscenes) | `driving-perception-3d` | 57 | 8 |
 | 2.9 | [MapText](#29-maptext-maptext) | `ocr-handwriting` | 51 | 10 |
 | 2.10 | [MedMNIST](#210-medmnist-medmnist) | `medical-imaging-cv` | 84 | 10 |
 
@@ -1839,7 +1839,7 @@ Considered and rejected:
 
 ### 2.8 nuScenes (nuscenes)
 
-`data/benchmarks/vision/nuscenes.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-02
+`data/benchmarks/vision/nuscenes.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-21
 
 *1,000 Boston and Singapore drives with camera, lidar and radar: 3D detection by NDS and more, on hidden test labels.*
 
@@ -1874,13 +1874,14 @@ A driving dataset from Motional (formerly nuTonomy): 1,000 scenes of 20 seconds,
 | S6 | `src-nuscenes-leaderboard-tracking` | leaderboard-page · Motional (nuscenes.org) | [www.nuscenes.org/tracking.json](https://www.nuscenes.org/tracking.json) | [capture 2026-10-14](https://web.archive.org/web/20261014094232/https://www.nuscenes.org/tracking.json) |
 | S7 | `src-nuscenes-leaderboard-detection` | leaderboard-page · Motional (nuscenes.org) | [www.nuscenes.org/detection.json](https://www.nuscenes.org/detection.json) | none (withheld) |
 | S8 | `src-arxiv-2609-32163-v1` | preprint · arXiv | [arxiv.org/pdf/2609.32163v1](https://arxiv.org/pdf/2609.32163v1) | none (not-required) |
-| S9 | `src-github-nuscenes-devkit-tracking-readme` | repository · GitHub | [raw.githubusercontent.com/nutonomy/nuscenes-devkit/master/python-sdk/...](https://raw.githubusercontent.com/nutonomy/nuscenes-devkit/master/python-sdk/nuscenes/eval/tracking/README.md) | [capture 2026-10-14](https://web.archive.org/web/20261014082619/https://raw.githubusercontent.com/nutonomy/nuscenes-devkit/master/python-sdk/nuscenes/eval/tracking/README.md) |
-| S10 | `src-github-nuscenes-devkit-panoptic-readme` | repository · GitHub | [raw.githubusercontent.com/nutonomy/nuscenes-devkit/master/python-sdk/...](https://raw.githubusercontent.com/nutonomy/nuscenes-devkit/master/python-sdk/nuscenes/eval/panoptic/README.md) | [capture 2026-10-14](https://web.archive.org/web/20261014082344/https://raw.githubusercontent.com/nutonomy/nuscenes-devkit/master/python-sdk/nuscenes/eval/panoptic/README.md) |
-| S11 | `src-github-nuscenes-devkit-readme` | repository · GitHub | [raw.githubusercontent.com/nutonomy/nuscenes-devkit/master/README.md](https://raw.githubusercontent.com/nutonomy/nuscenes-devkit/master/README.md) | [capture 2026-10-14](https://web.archive.org/web/20261014082418/https://raw.githubusercontent.com/nutonomy/nuscenes-devkit/master/README.md) |
-| S12 | `src-nuscenes-terms-of-use` | documentation · Motional (nuscenes.org) | [www.nuscenes.org/static/js/TermsOfUseNonCommercial.d9d49b0c.chunk.js](https://www.nuscenes.org/static/js/TermsOfUseNonCommercial.d9d49b0c.chunk.js) | [capture 2026-10-14](https://web.archive.org/web/20261014102244/https://www.nuscenes.org/static/js/TermsOfUseNonCommercial.d9d49b0c.chunk.js) |
-| S13 | `src-huggingface-space-nuscenes-detection-challenge` | leaderboard-page · Hugging Face | [huggingface.co/api/spaces/nuscenes/nuscenes-detection-challenge](https://huggingface.co/api/spaces/nuscenes/nuscenes-detection-challenge) | [capture 2026-10-14](https://web.archive.org/web/20261014093249/https://huggingface.co/api/spaces/nuscenes/nuscenes-detection-challenge) |
-| S14 | `src-github-nuscenes-devkit-lidarseg-readme` | repository · GitHub | [raw.githubusercontent.com/nutonomy/nuscenes-devkit/master/python-sdk/...](https://raw.githubusercontent.com/nutonomy/nuscenes-devkit/master/python-sdk/nuscenes/eval/lidarseg/README.md) | [capture 2026-10-14](https://web.archive.org/web/20261014082252/https://raw.githubusercontent.com/nutonomy/nuscenes-devkit/master/python-sdk/nuscenes/eval/lidarseg/README.md) |
-| S15 | `src-github-nuscenes-devkit-pr-1209` | repository · GitHub | [api.github.com/repos/nutonomy/nuscenes-devkit/pulls/1209](https://api.github.com/repos/nutonomy/nuscenes-devkit/pulls/1209) | [capture 2026-10-14](https://web.archive.org/web/20261014082350/https://api.github.com/repos/nutonomy/nuscenes-devkit/pulls/1209) |
+| S9 | `src-nuscenes-leaderboard-tracking-2026-12-21` | leaderboard-page · Motional (nuscenes.org) | [www.nuscenes.org/tracking.json](https://www.nuscenes.org/tracking.json) | none (withheld) |
+| S10 | `src-github-nuscenes-devkit-tracking-readme` | repository · GitHub | [raw.githubusercontent.com/nutonomy/nuscenes-devkit/master/python-sdk/...](https://raw.githubusercontent.com/nutonomy/nuscenes-devkit/master/python-sdk/nuscenes/eval/tracking/README.md) | [capture 2026-10-14](https://web.archive.org/web/20261014082619/https://raw.githubusercontent.com/nutonomy/nuscenes-devkit/master/python-sdk/nuscenes/eval/tracking/README.md) |
+| S11 | `src-github-nuscenes-devkit-panoptic-readme` | repository · GitHub | [raw.githubusercontent.com/nutonomy/nuscenes-devkit/master/python-sdk/...](https://raw.githubusercontent.com/nutonomy/nuscenes-devkit/master/python-sdk/nuscenes/eval/panoptic/README.md) | [capture 2026-10-14](https://web.archive.org/web/20261014082344/https://raw.githubusercontent.com/nutonomy/nuscenes-devkit/master/python-sdk/nuscenes/eval/panoptic/README.md) |
+| S12 | `src-github-nuscenes-devkit-readme` | repository · GitHub | [raw.githubusercontent.com/nutonomy/nuscenes-devkit/master/README.md](https://raw.githubusercontent.com/nutonomy/nuscenes-devkit/master/README.md) | [capture 2026-10-14](https://web.archive.org/web/20261014082418/https://raw.githubusercontent.com/nutonomy/nuscenes-devkit/master/README.md) |
+| S13 | `src-nuscenes-terms-of-use` | documentation · Motional (nuscenes.org) | [www.nuscenes.org/static/js/TermsOfUseNonCommercial.d9d49b0c.chunk.js](https://www.nuscenes.org/static/js/TermsOfUseNonCommercial.d9d49b0c.chunk.js) | [capture 2026-10-14](https://web.archive.org/web/20261014102244/https://www.nuscenes.org/static/js/TermsOfUseNonCommercial.d9d49b0c.chunk.js) |
+| S14 | `src-huggingface-space-nuscenes-detection-challenge` | leaderboard-page · Hugging Face | [huggingface.co/api/spaces/nuscenes/nuscenes-detection-challenge](https://huggingface.co/api/spaces/nuscenes/nuscenes-detection-challenge) | [capture 2026-10-14](https://web.archive.org/web/20261014093249/https://huggingface.co/api/spaces/nuscenes/nuscenes-detection-challenge) |
+| S15 | `src-github-nuscenes-devkit-lidarseg-readme` | repository · GitHub | [raw.githubusercontent.com/nutonomy/nuscenes-devkit/master/python-sdk/...](https://raw.githubusercontent.com/nutonomy/nuscenes-devkit/master/python-sdk/nuscenes/eval/lidarseg/README.md) | [capture 2026-10-14](https://web.archive.org/web/20261014082252/https://raw.githubusercontent.com/nutonomy/nuscenes-devkit/master/python-sdk/nuscenes/eval/lidarseg/README.md) |
+| S16 | `src-github-nuscenes-devkit-pr-1209` | repository · GitHub | [api.github.com/repos/nutonomy/nuscenes-devkit/pulls/1209](https://api.github.com/repos/nutonomy/nuscenes-devkit/pulls/1209) | [capture 2026-10-14](https://web.archive.org/web/20261014082350/https://api.github.com/repos/nutonomy/nuscenes-devkit/pulls/1209) |
 
 **Evidence** (57 quoted fields), by checklist area:
 
@@ -1942,7 +1943,7 @@ Considered and rejected:
   > This is the only way to benchmark your method against the test dataset.
 - `execution.harness` = nuscenes-devkit (pip install nuscenes-devkit; the detection, tracking, prediction, lidarseg and panoptic evaluation code under python-sdk/nuscenes/eval) · [S3][nuscenes-s3]
   > For the train and val sets the evaluation can be performed by the user on their local machine.
-- `execution.submission_channel` · [S13][nuscenes-s13]
+- `execution.submission_channel` · [S14][nuscenes-s14]
   > "id":"nuscenes/nuscenes-detection-challenge"
 
 #### nuscenes · Data and licence
@@ -1952,7 +1953,7 @@ Considered and rejected:
 - `data.access` = train-open-test-held-out · [S3][nuscenes-s3]
   - why: Sensor data is released for the train, validation and test splits, with annotations for train and validation only; test scores come only from the evaluation servers.
   > We release annotations for the train and val set, but not for the test set.
-- `data.refresh` = versioned-releases · [S11][nuscenes-s11]
+- `data.refresh` = versioned-releases · [S12][nuscenes-s12]
   - why: The scenes and splits have stood since v1.0 (2019-03-26). Tasks and scoring changed in dated devkit releases -- tracking (November 2019), the AMOTA reweighting (December 2019), prediction (March 2020), lidar segmentation (August 2020), Panoptic nuScenes (July 2021) and its PAT metric (September 2021) -- so a claim can name the state it was measured on.
   > Dec. 11, 2019: Devkit v1.0.5: Remove weight factor from AMOTA tracking metrics.
 - `data.data_provenance` = real-world-instrument · [S5][nuscenes-s5]
@@ -1961,7 +1962,7 @@ Considered and rejected:
   > We release sensor data for train, val and test set.
 - `data.ceiling_anchor_type` = theoretical-maximum · [S5][nuscenes-s5]
   > Since mAVE, mAOE and mATE can be larger than 1, we bound each metric between 0 and 1 in (3).
-- `data.dataset_licence` = CC-BY-NC-SA-4.0 · [S12][nuscenes-s12]
+- `data.dataset_licence` = CC-BY-NC-SA-4.0 · [S13][nuscenes-s13]
   > these Datasets are provided to You under a Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International Public License
 - `data.size` = count 150; unit test scenes with withheld annotations (850 for training and validation); subset the test split, shared by every task · [S2][nuscenes-s2]
   > 850 scenes for training and validation, and 150 scenes for testing
@@ -1981,7 +1982,7 @@ Considered and rejected:
   > Only camera input allowed.
 - `subsets` = id nuscenes#detection-open; label Detection, open track; parent nuscenes#detection; scored_separately true · [S3][nuscenes-s3]
   > External data and map data allowed.
-- `subsets` = id nuscenes#tracking; label Tracking; scored_separately true · [S9][nuscenes-s9]
+- `subsets` = id nuscenes#tracking; label Tracking; scored_separately true · [S10][nuscenes-s10]
   > The challenge winner will be determined based on AMOTA.
 - `subsets` = id nuscenes#prediction; label Prediction; scored_separately true · [S4][nuscenes-s4]
   > The goal of the nuScenes prediction task is to predict the future trajectories of objects in the nuScenes dataset.
@@ -1991,18 +1992,18 @@ Considered and rejected:
   > the top 5 submissions on the leaderboard will be asked to send us their code and we will run their model on the test set.
 - `subsets` = id nuscenes#prediction; label Prediction; scored_separately true · [S4][nuscenes-s4]
   > Every submission to the challenge must be accompanied by a brief technical report
-- `subsets` = id nuscenes#lidarseg; label Lidar segmentation (nuScenes-lidarseg); scored_separately true · [S14][nuscenes-s14]
+- `subsets` = id nuscenes#lidarseg; label Lidar segmentation (nuScenes-lidarseg); scored_separately true · [S15][nuscenes-s15]
   > The challenge winners and leaderboard ranking will be determined by the mean intersection-over-union (mIOU) score.
-- `subsets` = id nuscenes#lidarseg; label Lidar segmentation (nuScenes-lidarseg); scored_separately true · [S14][nuscenes-s14]
+- `subsets` = id nuscenes#lidarseg; label Lidar segmentation (nuScenes-lidarseg); scored_separately true · [S15][nuscenes-s15]
   > There are 16 categories (10 foreground classes and 6 background classes).
-- `subsets` = id nuscenes#panoptic; label Panoptic nuScenes (panoptic segmentation and tracking); scored_separately true · [S10][nuscenes-s10]
+- `subsets` = id nuscenes#panoptic; label Panoptic nuScenes (panoptic segmentation and tracking); scored_separately true · [S11][nuscenes-s11]
   > as the primary ranking metric for panoptic segmentation tasks, and Panoptic Tracking (PAT) metric as the primary
-- `subsets` = id nuscenes#panoptic; label Panoptic nuScenes (panoptic segmentation and tracking); scored_separately true · [S10][nuscenes-s10]
+- `subsets` = id nuscenes#panoptic; label Panoptic nuScenes (panoptic segmentation and tracking); scored_separately true · [S11][nuscenes-s11]
   > collaboration between Motional and the Robot Learning Lab of Prof. Valada at the University of Freiburg.
 
 #### nuscenes · Governance and independence
 
-- `governance.maintainer` = Motional (formerly nuTonomy) · [S12][nuscenes-s12]
+- `governance.maintainer` = Motional (formerly nuTonomy) · [S13][nuscenes-s13]
   - why: Motional AD Inc. publishes the datasets under its own terms, runs nuscenes.org and the Hugging Face servers under the nuscenes organisation, and holds the devkit repository in the nutonomy organisation, whose licence file names Motional as copyright holder.
   > The Datasets are collections of data, managed by Motional and provided in a number of machine-readable formats.
 - `governance.submission_process` = held-out-server · [S3][nuscenes-s3]
@@ -2015,14 +2016,14 @@ Considered and rejected:
 #### nuscenes · Lifecycle and activity
 
 - `lifecycle` = active · [S8][nuscenes-s8]
-  - why: Results are still produced against the test server. A September 2026 paper reports a new test result, and the leaderboard data holds rows submitted in 2026, the newest on 2026-10-12.
+  - why: Results are still produced against the test server. A September 2026 paper reports a new test result, and the leaderboard data holds rows submitted in 2026, the newest on 2026-12-08.
   > With a ViT-L backbone, PQR3D sets a new state of the art on the nuScenes test set, achieving 71.6 NDS and 64.9 mAP.
-- `activity` = leaderboard-live-no-round · [S6][nuscenes-s6]
-  - why: The benchmark has run rounds, workshop challenges from CVPR 2019 to NeurIPS 2021, and none is open. The standing leaderboards still take results from outside Motional; the newest row read, on the tracking board, was submitted on 2026-10-12.
-  > "submitted\_at":"2026-10-12T11:12:29"},"leaderboard":"tracking"
+- `activity` = leaderboard-live-no-round · [S9][nuscenes-s9]
+  - why: The benchmark has run rounds, workshop challenges from CVPR 2019 to NeurIPS 2021, and none is open. The standing leaderboards still take results from outside Motional; the newest row read, on the tracking board, was submitted on 2026-12-08 and has the board's highest AMOTA (0.792).
+  > "submitted\_at":"2026-12-08T04:37:23"},"leaderboard":"tracking"
 - `events` = name nuScenes detection challenge, Workshop on Autonomous Driving, CVPR 2019; kind workshop-challenge-on-the-benchmark · [S3][nuscenes-s3]
   > The first nuScenes detection challenge was held at CVPR 2019.
-- `events` = name nuScenes tracking challenge, AI Driving Olympics, NeurIPS 2019; kind workshop-challenge-on-the-benchmark · [S9][nuscenes-s9]
+- `events` = name nuScenes tracking challenge, AI Driving Olympics, NeurIPS 2019; kind workshop-challenge-on-the-benchmark · [S10][nuscenes-s10]
   > AI Driving Olympics (AIDO), NIPS 2019
 - `events` = name Detection and prediction challenges, Workshop on Benchmarking Progress in Autonomous Driving, ICRA 2020; kind workshop-challenge-on-the-benchmark · [S3][nuscenes-s3]
   > Workshop on Benchmarking Progress in Autonomous Driving, ICRA 2020
@@ -2030,12 +2031,12 @@ Considered and rejected:
   > 5th AI Driving Olympics, NeurIPS 2020
 - `events` = name Detection, tracking, prediction and lidar segmentation challenges, 6th AI Driving Olympics, ICRA 2021; kind workshop-challenge-on-the-benchmark · [S3][nuscenes-s3]
   > 6th AI Driving Olympics, ICRA 2021
-- `events` = name Panoptic nuScenes challenge, 7th AI Driving Olympics, NeurIPS 2021; kind workshop-challenge-on-the-benchmark · [S10][nuscenes-s10]
+- `events` = name Panoptic nuScenes challenge, 7th AI Driving Olympics, NeurIPS 2021; kind workshop-challenge-on-the-benchmark · [S11][nuscenes-s11]
   > 7th AI Driving Olympics, NeurIPS 2021
-- `history` = date 2026-08-06; event channel-moved; field execution.submission\_channel; from EvalAI; to Hugging Face Spaces (the nuscenes organisation, one Space per task) · [S15][nuscenes-s15]
+- `history` = date 2026-08-06; event channel-moved; field execution.submission\_channel; from EvalAI; to Hugging Face Spaces (the nuscenes organisation, one Space per task) · [S16][nuscenes-s16]
   > "title":"docs: replace EvalAI links with Hugging Face challenge platforms"
 
-**Open review checks** (7):
+**Open review checks** (8):
 
 1. (field `evaluation_method`) evaluation\_method tags NDS's constituents as composite asks. The translation, orientation and velocity errors are read as statistical-fit (mean errors on continuous values) and the attribute error as classification-metric (macro-averaged accuracy). All five TP errors could instead be read as nuScenes-defined detection measures (domain-metric), which would leave composite combining a single method. · [S3][nuscenes-s3]
    > Our final score is a weighted sum of mean Average Precision (mAP) and several True Positive (TP) metrics.
@@ -2046,10 +2047,11 @@ Considered and rejected:
 4. (field `data.data_provenance`) data\_provenance has real-world-instrument only. The labels come from Scale's "expert annotators", but no source describes the annotators' prior skill or training. That would decide between expert-authored and crowd-authored. · [S5][nuscenes-s5]
    > Using expert annotators and multiple validation steps, we achieve highly accurate annotations.
 5. (field `activity`) activity leaderboard-live-no-round rests on the 2019-2021 workshop challenges being rounds. If they count as events beside a leaderboard that never ran in rounds, it is accepting-submissions.
-6. (field `subsets`) Identity. nuScenes-lidarseg and Panoptic nuScenes are filed as subsets because they share the scenes, splits, devkit and site, though Panoptic nuScenes has its own paper (arXiv 2109.03805, not read). nuImages (2D images, no leaderboard) and nuPlan (planning, its own benchmark) are left out. · [S11][nuscenes-s11]
+6. (field `subsets`) Identity. nuScenes-lidarseg and Panoptic nuScenes are filed as subsets because they share the scenes, splits, devkit and site, though Panoptic nuScenes has its own paper (arXiv 2109.03805, not read). nuImages (2D images, no leaderboard) and nuPlan (planning, its own benchmark) are left out. · [S12][nuscenes-s12]
    > Jul. 29, 2021: Devkit v1.1.6: Panoptic nuScenes v1.0 code, NeurIPS challenge announcement.
 7. (field `governance.independence_flags`) maintainer-competes-on-own-benchmark rests on Motional's own rows, one of them marked as a baseline outside the challenge. contamination\_risk medium follows COCO's and ScanNet's reading of released test inputs with withheld labels. · [S7][nuscenes-s7]
    > PointPillars is a baseline that does not participate in the nuScenes detection challenge.
+8. (field `curation.sources`) Personal data. The tracking data names the authors of every row, and since 2026-12-08 one row also gives a personal Hugging Face account, so the 2026-12-21 reading is withheld from archiving and its windows leave both fields out. The 2026-10-14 reading (src-nuscenes-leaderboard-tracking) was archived with contains\_personal\_data false; that capture already names the authors of all 128 rows, though its only Hugging Face account is an organisation's. Whether to mark it as personal data, or ask for the capture to be excluded, is for the lead.
 
 **Reviewer checklist** for `nuscenes`:
 
@@ -2070,13 +2072,14 @@ Considered and rejected:
 [nuscenes-s6]: https://www.nuscenes.org/tracking.json
 [nuscenes-s7]: https://www.nuscenes.org/detection.json
 [nuscenes-s8]: https://arxiv.org/pdf/2609.32163v1
-[nuscenes-s9]: https://raw.githubusercontent.com/nutonomy/nuscenes-devkit/master/python-sdk/nuscenes/eval/tracking/README.md
-[nuscenes-s10]: https://raw.githubusercontent.com/nutonomy/nuscenes-devkit/master/python-sdk/nuscenes/eval/panoptic/README.md
-[nuscenes-s11]: https://raw.githubusercontent.com/nutonomy/nuscenes-devkit/master/README.md
-[nuscenes-s12]: https://www.nuscenes.org/static/js/TermsOfUseNonCommercial.d9d49b0c.chunk.js
-[nuscenes-s13]: https://huggingface.co/api/spaces/nuscenes/nuscenes-detection-challenge
-[nuscenes-s14]: https://raw.githubusercontent.com/nutonomy/nuscenes-devkit/master/python-sdk/nuscenes/eval/lidarseg/README.md
-[nuscenes-s15]: https://api.github.com/repos/nutonomy/nuscenes-devkit/pulls/1209
+[nuscenes-s9]: https://www.nuscenes.org/tracking.json
+[nuscenes-s10]: https://raw.githubusercontent.com/nutonomy/nuscenes-devkit/master/python-sdk/nuscenes/eval/tracking/README.md
+[nuscenes-s11]: https://raw.githubusercontent.com/nutonomy/nuscenes-devkit/master/python-sdk/nuscenes/eval/panoptic/README.md
+[nuscenes-s12]: https://raw.githubusercontent.com/nutonomy/nuscenes-devkit/master/README.md
+[nuscenes-s13]: https://www.nuscenes.org/static/js/TermsOfUseNonCommercial.d9d49b0c.chunk.js
+[nuscenes-s14]: https://huggingface.co/api/spaces/nuscenes/nuscenes-detection-challenge
+[nuscenes-s15]: https://raw.githubusercontent.com/nutonomy/nuscenes-devkit/master/python-sdk/nuscenes/eval/lidarseg/README.md
+[nuscenes-s16]: https://api.github.com/repos/nutonomy/nuscenes-devkit/pulls/1209
 
 ### 2.9 MapText (maptext)
 
