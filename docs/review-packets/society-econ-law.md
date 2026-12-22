@@ -52,7 +52,7 @@ Not in this packet (9): `access-to-justice-benchmark`, `biglaw-bench`, `financeb
 | # | Entry | Primary subdomain | Evidenced fields | Open review checks |
 | ---: | --- | --- | ---: | ---: |
 | 2.1 | [Remote Labor Index](#21-remote-labor-index-remote-labor-index) | `economically-valuable-work` | 48 | 12 |
-| 2.2 | [Finance Agent Benchmark](#22-finance-agent-benchmark-finance-agent-benchmark) | `financial-analysis` | 44 | 12 |
+| 2.2 | [Finance Agent Benchmark](#22-finance-agent-benchmark-finance-agent-benchmark) | `financial-analysis` | 45 | 12 |
 | 2.3 | [StockBench](#23-stockbench-stockbench) | `trading-market-interaction` | 36 | 12 |
 | 2.4 | [Legal Research Bench](#24-legal-research-bench-legal-research-bench) | `legal-reasoning` | 39 | 10 |
 | 2.5 | [Harvey LAB](#25-harvey-lab-harvey-lab) | `legal-document` | 68 | 14 |
@@ -292,11 +292,11 @@ Considered and rejected:
 
 ### 2.2 Finance Agent Benchmark (finance-agent-benchmark)
 
-`data/benchmarks/society-econ-law/finance-agent-benchmark.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-08 · last verified 2026-12-08
+`data/benchmarks/society-econ-law/finance-agent-benchmark.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-08 · last verified 2026-12-21
 
 *Analyst questions over SEC filings, answered by a model with tools and judged against expert rubrics; private test set.*
 
-A benchmark from Vals AI of the research an entry-level financial analyst does on public companies' SEC filings. Experts from banks, hedge funds and private equity wrote each question with a reference answer, the documents needed and the steps to the answer, and a second expert reviewed it. A model answers inside Vals' own agent harness, which gives it tools to search EDGAR and the web, fetch and parse pages and query what it stored (v2 adds a calculator and price history), and its final answer is graded by an LLM judge against rubric checks drawn from the expert's answer, with a check that nothing contradicts it. v1 (May 2025) has 537 questions in nine categories, from quantitative retrieval to market analysis; 50 are public under CC BY 4.0, 150 form a private validation set Vals licenses, and 337 are a test set that never leaves Vals. v1.1 (early 2026) re-dated questions, moved search to Tavily and judged by the mode of three GPT-5.2 calls. v2 replaced the questions and taxonomy (27 public, 450 private validation, 450 test), added dealbreaker-gated partial credit and a three-model jury, and runs each model three times; v2.1 (November 2026) fixed questions and rubrics, changed the jury and fails hedged answers, on 449 test questions. Every published score is on the private test set, run by Vals on its leaderboard. The paper's best model, o3, scored 46.8%; on v2.1 the top score is 67.85%.
+A benchmark from Vals AI of the research an entry-level financial analyst does on public companies' SEC filings. Experts from banks, hedge funds and private equity wrote each question with a reference answer, the documents needed and the steps to the answer, and a second expert reviewed it. A model answers inside Vals' own agent harness, which gives it tools to search EDGAR and the web, fetch and parse pages and query what it stored (v2 adds a calculator and price history), and its final answer is graded by an LLM judge against rubric checks drawn from the expert's answer, with a check that nothing contradicts it. v1 (May 2025) has 537 questions in nine categories, from quantitative retrieval to market analysis; 50 are public under CC BY 4.0, 150 form a private validation set Vals licenses, and 337 are a test set that never leaves Vals. v1.1 (early 2026) re-dated questions, moved search to Tavily and judged by the mode of three GPT-5.2 calls. v2 replaced the questions and taxonomy (27 public, 450 private validation, 450 test), added dealbreaker-gated partial credit and a three-model jury, and runs each model three times; v2.1 (November 2026) fixed questions and rubrics, changed the jury and fails hedged answers, on 449 test questions. Every published score is on the private test set, run by Vals on its leaderboard. The paper's best model, o3, scored 46.8%; on v2.1 the top score is 69.47% (December 2026).
 
 | Classification | |
 | --- | --- |
@@ -325,16 +325,18 @@ A benchmark from Vals AI of the research an entry-level financial analyst does o
 | S4 | `src-vals-ai-fabv2-1` | leaderboard-page · Vals AI | [www.vals.ai/benchmarks/fabv2-1](https://www.vals.ai/benchmarks/fabv2-1) | none (withheld) |
 | S5 | `src-vals-ai-methodology` | documentation · Vals AI | [www.vals.ai/methodology](https://www.vals.ai/methodology) | [capture 2026-10-28](https://web.archive.org/web/20261028150551/https://www.vals.ai/methodology) |
 | S6 | `src-arxiv-2608-16386-v2` | preprint · arXiv | [arxiv.org/pdf/2608.16386v2](https://arxiv.org/pdf/2608.16386v2) | none (not-required) |
-| S7 | `src-vals-ai-fabv2` | leaderboard-page · Vals AI | [www.vals.ai/benchmarks/fabv2](https://www.vals.ai/benchmarks/fabv2) | none (withheld) |
-| S8 | `src-vals-ai-about` | documentation · Vals AI | [www.vals.ai/about](https://www.vals.ai/about) | [capture 2026-11-06](https://web.archive.org/web/20261106225410/https://www.vals.ai/about) |
-| S9 | `src-vals-ai-finance-agent-v1` | leaderboard-page · Vals AI | [www.vals.ai/benchmarks/finance\_agent\_v1](https://www.vals.ai/benchmarks/finance_agent_v1) | none (withheld) |
-| S10 | `src-github-vals-finance-agent-v2-readme` | repository · GitHub | [raw.githubusercontent.com/vals-ai/finance-agent-v2/cb0fc56f4bfadd1b23...](https://raw.githubusercontent.com/vals-ai/finance-agent-v2/cb0fc56f4bfadd1b23d5af0de04e927dc7794568/README.md) | [capture 2026-11-09](https://web.archive.org/web/20261109054206/https://raw.githubusercontent.com/vals-ai/finance-agent-v2/cb0fc56f4bfadd1b23d5af0de04e927dc7794568/README.md) |
-| S11 | `src-hf-vals-finance-agent-benchmark-card-9af00c2` | dataset-card · Hugging Face | [huggingface.co/datasets/vals-ai/finance\_agent\_benchmark/raw/9af00c23b...](https://huggingface.co/datasets/vals-ai/finance_agent_benchmark/raw/9af00c23bb9450d29ba6c87b2a1b30364b7c9d52/README.md) | [capture 2026-12-11](https://web.archive.org/web/20261211142050/https://huggingface.co/datasets/vals-ai/finance_agent_benchmark/raw/9af00c23bb9450d29ba6c87b2a1b30364b7c9d52/README.md) |
-| S12 | `src-vals-ai-finance-agent` | leaderboard-page · Vals AI | [www.vals.ai/benchmarks/finance\_agent](https://www.vals.ai/benchmarks/finance_agent) | none (withheld) |
-| S13 | `src-github-vals-finance-agent-readme` | repository · GitHub | [raw.githubusercontent.com/vals-ai/finance-agent/cd06ce750070c0b3311c1...](https://raw.githubusercontent.com/vals-ai/finance-agent/cd06ce750070c0b3311c132c9ef67a673fbf85d0/README.md) | [capture 2026-11-09](https://web.archive.org/web/20261109052147/https://raw.githubusercontent.com/vals-ai/finance-agent/cd06ce750070c0b3311c132c9ef67a673fbf85d0/README.md) |
-| S14 | `src-hf-api-vals-finance-agent` | dataset-card · Hugging Face | [huggingface.co/api/datasets/vals-ai/finance\_agent](https://huggingface.co/api/datasets/vals-ai/finance_agent) | [capture 2026-12-11](https://web.archive.org/web/20261211142035/https://huggingface.co/api/datasets/vals-ai/finance_agent) |
+| S7 | `src-vals-ai-fabv2-1-2026-12-21` | leaderboard-page · Vals AI | [www.vals.ai/benchmarks/fabv2-1](https://www.vals.ai/benchmarks/fabv2-1) | none (withheld) |
+| S8 | `src-vals-ai-fabv2` | leaderboard-page · Vals AI | [www.vals.ai/benchmarks/fabv2](https://www.vals.ai/benchmarks/fabv2) | none (withheld) |
+| S9 | `src-vals-ai-about` | documentation · Vals AI | [www.vals.ai/about](https://www.vals.ai/about) | [capture 2026-11-06](https://web.archive.org/web/20261106225410/https://www.vals.ai/about) |
+| S10 | `src-vals-ai-finance-agent-v1-2026-12-21` | leaderboard-page · Vals AI | [www.vals.ai/benchmarks/finance\_agent\_v1](https://www.vals.ai/benchmarks/finance_agent_v1) | none (withheld) |
+| S11 | `src-github-vals-finance-agent-v2-readme` | repository · GitHub | [raw.githubusercontent.com/vals-ai/finance-agent-v2/cb0fc56f4bfadd1b23...](https://raw.githubusercontent.com/vals-ai/finance-agent-v2/cb0fc56f4bfadd1b23d5af0de04e927dc7794568/README.md) | [capture 2026-11-09](https://web.archive.org/web/20261109054206/https://raw.githubusercontent.com/vals-ai/finance-agent-v2/cb0fc56f4bfadd1b23d5af0de04e927dc7794568/README.md) |
+| S12 | `src-hf-vals-finance-agent-benchmark-card-9af00c2` | dataset-card · Hugging Face | [huggingface.co/datasets/vals-ai/finance\_agent\_benchmark/raw/9af00c23b...](https://huggingface.co/datasets/vals-ai/finance_agent_benchmark/raw/9af00c23bb9450d29ba6c87b2a1b30364b7c9d52/README.md) | [capture 2026-12-11](https://web.archive.org/web/20261211142050/https://huggingface.co/datasets/vals-ai/finance_agent_benchmark/raw/9af00c23bb9450d29ba6c87b2a1b30364b7c9d52/README.md) |
+| S13 | `src-vals-ai-finance-agent` | leaderboard-page · Vals AI | [www.vals.ai/benchmarks/finance\_agent](https://www.vals.ai/benchmarks/finance_agent) | none (withheld) |
+| S14 | `src-github-vals-finance-agent-readme` | repository · GitHub | [raw.githubusercontent.com/vals-ai/finance-agent/cd06ce750070c0b3311c1...](https://raw.githubusercontent.com/vals-ai/finance-agent/cd06ce750070c0b3311c132c9ef67a673fbf85d0/README.md) | [capture 2026-11-09](https://web.archive.org/web/20261109052147/https://raw.githubusercontent.com/vals-ai/finance-agent/cd06ce750070c0b3311c132c9ef67a673fbf85d0/README.md) |
+| S15 | `src-vals-ai-finance-agent-v1` | leaderboard-page · Vals AI | [www.vals.ai/benchmarks/finance\_agent\_v1](https://www.vals.ai/benchmarks/finance_agent_v1) | none (withheld) |
+| S16 | `src-hf-api-vals-finance-agent` | dataset-card · Hugging Face | [huggingface.co/api/datasets/vals-ai/finance\_agent](https://huggingface.co/api/datasets/vals-ai/finance_agent) | [capture 2026-12-11](https://web.archive.org/web/20261211142035/https://huggingface.co/api/datasets/vals-ai/finance_agent) |
 
-**Evidence** (44 quoted fields), by checklist area:
+**Evidence** (45 quoted fields), by checklist area:
 
 #### finance-agent-benchmark · Identity and id
 
@@ -386,6 +388,8 @@ Considered and rejected:
 
 - `learned_entrant_evidence` = system Claude Opus 5.5 · [S4][finance-agent-benchmark-s4]
   > As of November 5, 2026, Claude Opus 5.5 ranks first on Finance Agent with 67.85%
+- `learned_entrant_evidence` = system Claude Fable 5.2 · [S7][finance-agent-benchmark-s7]
+  > As of December 21, 2026, Claude Fable 5.2 ranks first on Finance Agent with 69.47%
 - `ground_truth_source` = expert-panel · [S3][finance-agent-benchmark-s3]
   - why: The reference answers, documents and solution steps are the experts' own, peer-reviewed by a second expert; the judge applies rubrics drawn from them.
   > Each entry includes the question, ground-truth answer, necessary source documents, and a step-by-step solution approach.
@@ -397,12 +401,12 @@ Considered and rejected:
 - `execution.compute_tier` = api-credits-only · [S3][finance-agent-benchmark-s3]
   - why: A run is calls to the model's API, the judge models and the paid tool services (SEC-API, Tavily or SerpAPI, and a price-data API in v2) on an ordinary machine.
   > All experiments were lightweight in terms of memory and compute, as they primarily involved API calls.
-- `execution.reproducibility_tier` = not-independently-reproducible · [S8][finance-agent-benchmark-s8]
+- `execution.reproducibility_tier` = not-independently-reproducible · [S9][finance-agent-benchmark-s9]
   - why: The headline scores are on a test set only Vals holds, which the tier's inclusion test covers.
   > Scores are based on our privately held test sets to preserve the integrity and signal of our results.
 - `execution.reproducibility_blockers` = private-test-set, live-world-state · [S3][finance-agent-benchmark-s3]
   > Our proposed FinanceAgent Benchmark addresses this gap with live EDGAR access, expert-written contemporary tasks, and strict grounding in evidence.
-- `execution.harness` = vals-ai/finance-agent for v1 and v1.1, vals-ai/finance-agent-v2 for v2 and v2.1 (the agent, built on Vals' model library) · [S10][finance-agent-benchmark-s10]
+- `execution.harness` = vals-ai/finance-agent for v1 and v1.1, vals-ai/finance-agent-v2 for v2 and v2.1 (the agent, built on Vals' model library) · [S11][finance-agent-benchmark-s11]
   > The default configuration is the one we used to run the benchmark.
 - `aggregation_policy` = official-aggregate · [S4][finance-agent-benchmark-s4]
   - why: One headline over the test set per version, with category breakdowns published beside it.
@@ -433,7 +437,7 @@ Considered and rejected:
   > Public (27 open-source samples), Private Validation (450 samples available for license), and Test (449 samples)
 - `data.size` = count 450; unit questions; subset v2 and v2.1 private validation set (licensed) · [S4][finance-agent-benchmark-s4]
   > Public (27 open-source samples), Private Validation (450 samples available for license), and Test (449 samples)
-- `data.size` = count 450; unit questions; subset v2 test set (private) · [S7][finance-agent-benchmark-s7]
+- `data.size` = count 450; unit questions; subset v2 test set (private) · [S8][finance-agent-benchmark-s8]
   > Private Validation (450 samples available for license), and Test (450 samples)
 - `data.size` = count 537; unit expert-authored questions in nine categories; subset v1 and v1.1, all splits · [S3][finance-agent-benchmark-s3]
   > The experts then crafted 537 questions across nine task categories
@@ -448,11 +452,11 @@ Considered and rejected:
 
 #### finance-agent-benchmark · Governance and independence
 
-- `governance.maintainer` = Vals AI, Inc. · [S8][finance-agent-benchmark-s8]
+- `governance.maintainer` = Vals AI, Inc. · [S9][finance-agent-benchmark-s9]
   - why: Vals wrote and funded the paper, holds the datasets, the two harness repositories (vals-ai on GitHub and Hugging Face) and the test sets, and runs the only leaderboard.
   > These benchmarks, including Finance Agent, have rapidly become industry standards.
-- `governance.submission_process` = maintainer-run · [S9][finance-agent-benchmark-s9]
-  > Since performance on this benchmark has saturated, we no longer run this benchmark on new model releases.
+- `governance.submission_process` = maintainer-run · [S10][finance-agent-benchmark-s10]
+  > Finance Agent v1 has been superseded by Finance Agent v2.1. We no longer run this benchmark on new model releases.
 - `governance.independence_flags` = flag single-evaluator-private-test-set · [S5][finance-agent-benchmark-s5]
   > Test Set: This dataset remains private at all times, and is the only dataset used for the proprietary benchmark results we publish.
 - `governance.independence_flags` = flag grader-from-evaluated-party · [S4][finance-agent-benchmark-s4]
@@ -460,34 +464,34 @@ Considered and rejected:
 
 #### finance-agent-benchmark · Lifecycle and activity
 
-- `lifecycle` = active · [S4][finance-agent-benchmark-s4]
-  - why: Vals runs new models on v2.1 and updated its board on 2026-11-05; v1 and v2 are archived and no longer run, which is version standing within an active family.
-  > As of November 5, 2026, Claude Opus 5.5 ranks first on Finance Agent with 67.85%
+- `lifecycle` = active · [S7][finance-agent-benchmark-s7]
+  - why: Vals runs new models on v2.1 and updated its board on 2026-12-21; v1 and v2 are archived and no longer run, which is version standing within an active family.
+  > As of December 21, 2026, Claude Fable 5.2 ranks first on Finance Agent with 69.47%
 - `activity` = no-submission-channel · [S5][finance-agent-benchmark-s5]
   - why: Every published score is Vals' own run on its private test set.
   > Test Set: This dataset remains private at all times, and is the only dataset used for the proprietary benchmark results we publish.
 
 **Open review checks** (12):
 
-1. (field `external_ids`) external\_ids.huggingface still names vals-ai/finance\_agent\_benchmark, the v1 set, whose card now calls itself legacy and points to vals-ai/finance\_agent, where each release is a tag (v1, v2.1); dataset\_url has moved there. Whether the external id should follow is a curator's call, as the id also keys identity matching. · [S11][finance-agent-benchmark-s11]
+1. (field `external_ids`) external\_ids.huggingface still names vals-ai/finance\_agent\_benchmark, the v1 set, whose card now calls itself legacy and points to vals-ai/finance\_agent, where each release is a tag (v1, v2.1); dataset\_url has moved there. Whether the external id should follow is a curator's call, as the id also keys identity matching. · [S12][finance-agent-benchmark-s12]
    > with each release as a tag (v1, v2.1)
 2. (field `domain.primary`) Family. The entry is placed in society-econ-law/financial-analysis with agents-tooluse/tool-api-calling secondary, although APEX-Agents, also expert-rubric grading of what a tool-using agent returned on finance work, was placed in agents-tooluse. The difference drawn here is that the scored quantity is the financial answer's correctness against an expert's, the loop is Vals' fixed harness, and no environment state or tool use is graded. A reviewer may rule that the agents-tooluse inclusion test ("the result it returned") takes it. · [S5][finance-agent-benchmark-s5]
    > Models are called through a fixed harness that we control, so that differences in scores reflect the model rather than the scaffold.
 3. (field `versions`) Identity. v2 has new questions, a new taxonomy, new grading and its own repository, so it could be a separate benchmark linked by lineage; it is kept a version (edition) because the maintainer, the name, the page family and the citation are the same and v2.1 calls itself a revision built on v1.1. The id is proposed from the paper's title; Vals' pages say "Finance Agent". · [S4][finance-agent-benchmark-s4]
    > Finance Agent v2.1 is a revision of Finance Agent v2, which built on Finance Agent v1.1, with question and rubric fixes from expert reviews.
-4. (field `versions`) v1.1 is recorded as a revision of v1's 537 questions on the page's split counts, but the page says quality control changed the data; whether any items were replaced is not stated. · [S12][finance-agent-benchmark-s12]
+4. (field `versions`) v1.1 is recorded as a revision of v1's 537 questions on the page's split counts, but the page says quality control changed the data; whether any items were replaced is not stated. · [S13][finance-agent-benchmark-s13]
    > AfterQuery ran quality control on the benchmark data using finance experts
 5. (field `governance.independence_flags`) evaluator-sells-evaluations is not set. Vals licenses the private validation sets to companies for internal validation and runs a gated evaluation platform, which is close to selling evaluation; no page read says it sells evaluations of the ranked systems. · [S5][finance-agent-benchmark-s5]
    > Private Validation Set: A larger, privately held dataset, which we license to companies for their own internal validation.
-6. (field `governance.independence_flags`) grader-from-evaluated-party rests on the v2.1 jurors appearing on the same board. The v1 judge is not named in the paper, so v1 cannot be checked. · [S4][finance-agent-benchmark-s4]
-   > 5 Claude Sonnet 5.5 67.28%
+6. (field `governance.independence_flags`) grader-from-evaluated-party rests on the v2.1 jurors appearing on the same board. The v1 judge is not named in the paper, so v1 cannot be checked. · [S7][finance-agent-benchmark-s7]
+   > 8 Claude Sonnet 5.5 67.28%
 7. (field `data.access`) The paper says the private validation set is available to researchers upon request; the pages and the methodology say it is licensed to companies. The access note records both; a reviewer may want a dated history entry. · [S3][finance-agent-benchmark-s3]
    > a private validation set (150 samples available to researchers upon request)
-8. (field `execution.harness_availability`) harness\_availability is reference-implementation-only because neither repository holds a grader and both READMEs require the gated Vals platform. The paper's appendix describes evaluation scripts in the repository; if they were there once, the history is unrecorded. · [S13][finance-agent-benchmark-s13]
+8. (field `execution.harness_availability`) harness\_availability is reference-implementation-only because neither repository holds a grader and both READMEs require the gated Vals platform. The paper's appendix describes evaluation scripts in the repository; if they were there once, the history is unrecorded. · [S14][finance-agent-benchmark-s14]
    > Access to the Vals platform is gated and requires approval.
 9. (field `data.contamination_risk`) contamination\_risk low rests on the test set never being released. The test questions go to every provider's API on each run, and their answers are in public filings; no source weighs either, and medium is arguable.
 10. (field `activity`) activity no-submission-channel. Vals' methodology mentions custom scaffolds from teams it works with and evaluating products, and its contact form invites builders; none is a stated route for entering a result.
-11. (field `reference_conditions`) model-graded-judge needs reference\_conditions naming the judge and its version (v2.1's jury of GPT-6.1 Sol, Gemini 3.8 Flash and Claude Sonnet 5.5; GPT-5.2 for v1.1); no conditions record exists, and writing one was outside this task's write scope. · [S12][finance-agent-benchmark-s12]
+11. (field `reference_conditions`) model-graded-judge needs reference\_conditions naming the judge and its version (v2.1's jury of GPT-6.1 Sol, Gemini 3.8 Flash and Claude Sonnet 5.5; GPT-5.2 for v1.1); no conditions record exists, and writing one was outside this task's write scope. · [S13][finance-agent-benchmark-s13]
    > The evaluator model was upgraded to GPT-5.2.
 12. (field `lineage`) Lineage. An IPO Finance Agent benchmark "beyond Finance Agent v2" (arXiv 2606.23032) was found by search and not read; if it is another maintainer's derivative, it is a fork to record.
 
@@ -508,14 +512,16 @@ Considered and rejected:
 [finance-agent-benchmark-s4]: https://www.vals.ai/benchmarks/fabv2-1
 [finance-agent-benchmark-s5]: https://www.vals.ai/methodology
 [finance-agent-benchmark-s6]: https://arxiv.org/pdf/2608.16386v2
-[finance-agent-benchmark-s7]: https://www.vals.ai/benchmarks/fabv2
-[finance-agent-benchmark-s8]: https://www.vals.ai/about
-[finance-agent-benchmark-s9]: https://www.vals.ai/benchmarks/finance_agent_v1
-[finance-agent-benchmark-s10]: https://raw.githubusercontent.com/vals-ai/finance-agent-v2/cb0fc56f4bfadd1b23d5af0de04e927dc7794568/README.md
-[finance-agent-benchmark-s11]: https://huggingface.co/datasets/vals-ai/finance_agent_benchmark/raw/9af00c23bb9450d29ba6c87b2a1b30364b7c9d52/README.md
-[finance-agent-benchmark-s12]: https://www.vals.ai/benchmarks/finance_agent
-[finance-agent-benchmark-s13]: https://raw.githubusercontent.com/vals-ai/finance-agent/cd06ce750070c0b3311c132c9ef67a673fbf85d0/README.md
-[finance-agent-benchmark-s14]: https://huggingface.co/api/datasets/vals-ai/finance_agent
+[finance-agent-benchmark-s7]: https://www.vals.ai/benchmarks/fabv2-1
+[finance-agent-benchmark-s8]: https://www.vals.ai/benchmarks/fabv2
+[finance-agent-benchmark-s9]: https://www.vals.ai/about
+[finance-agent-benchmark-s10]: https://www.vals.ai/benchmarks/finance_agent_v1
+[finance-agent-benchmark-s11]: https://raw.githubusercontent.com/vals-ai/finance-agent-v2/cb0fc56f4bfadd1b23d5af0de04e927dc7794568/README.md
+[finance-agent-benchmark-s12]: https://huggingface.co/datasets/vals-ai/finance_agent_benchmark/raw/9af00c23bb9450d29ba6c87b2a1b30364b7c9d52/README.md
+[finance-agent-benchmark-s13]: https://www.vals.ai/benchmarks/finance_agent
+[finance-agent-benchmark-s14]: https://raw.githubusercontent.com/vals-ai/finance-agent/cd06ce750070c0b3311c132c9ef67a673fbf85d0/README.md
+[finance-agent-benchmark-s15]: https://www.vals.ai/benchmarks/finance_agent_v1
+[finance-agent-benchmark-s16]: https://huggingface.co/api/datasets/vals-ai/finance_agent
 
 ### 2.3 StockBench (stockbench)
 
