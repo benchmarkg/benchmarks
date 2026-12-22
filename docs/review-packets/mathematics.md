@@ -2,7 +2,7 @@
 
 # Review packet: Mathematics
 
-`mathematics` · 12 published entries · 7 subdomains · data as of 2026-12-08 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`mathematics` · 12 published entries · 7 subdomains · data as of 2026-12-21 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
@@ -51,7 +51,7 @@ Not in this packet (2): `minif2f`, `omni-math`. `python scripts/review_packet.py
 | 2.2 | [MathArena](#22-matharena-matharena) | `competition-math` | 113 | 12 |
 | 2.3 | [ProofBench](#23-proofbench-proofbench) | `formal-theorem-proving` | 47 | 11 |
 | 2.4 | [ProofNet](#24-proofnet-proofnet) | `formal-theorem-proving` | 43 | 9 |
-| 2.5 | [PutnamBench](#25-putnambench-putnambench) | `formal-theorem-proving` | 50 | 11 |
+| 2.5 | [PutnamBench](#25-putnambench-putnambench) | `formal-theorem-proving` | 51 | 11 |
 | 2.6 | [ASyMOB](#26-asymob-asymob) | `symbolic-manipulation` | 48 | 11 |
 | 2.7 | [GSM8K](#27-gsm8k-gsm8k) | `applied-modeling` | 50 | 12 |
 | 2.8 | [Mamo](#28-mamo-mamo) | `applied-modeling` | 42 | 11 |
@@ -1088,7 +1088,7 @@ Considered and rejected:
 
 ### 2.5 PutnamBench (putnambench)
 
-`data/benchmarks/mathematics/putnambench.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-02
+`data/benchmarks/mathematics/putnambench.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-21
 
 *Putnam competition problems (1962-2025) formalised in Lean 4, Isabelle and Coq, scored by how many a prover proves.*
 
@@ -1120,12 +1120,13 @@ Considered and rejected:
 | S3 | `src-putnambench-site` | documentation · The PutnamBench team (UT Austin) | [trishullab.github.io/PutnamBench/](https://trishullab.github.io/PutnamBench/) | [capture 2026-10-14](https://web.archive.org/web/20261014123814/https://trishullab.github.io/PutnamBench/) |
 | S4 | `src-putnambench-leaderboard` | leaderboard-page · The PutnamBench team (UT Austin) | [trishullab.github.io/PutnamBench/leaderboard.html](https://trishullab.github.io/PutnamBench/leaderboard.html) | [capture 2026-10-14](https://web.archive.org/web/20261014123644/https://trishullab.github.io/PutnamBench/leaderboard.html) |
 | S5 | `src-putnambench-leaderboard-data` | dataset-export · The PutnamBench team (UT Austin) | [trishullab.github.io/PutnamBench/results.json](https://trishullab.github.io/PutnamBench/results.json) | [capture 2026-10-14](https://web.archive.org/web/20261014123701/https://trishullab.github.io/PutnamBench/results.json) |
-| S6 | `src-github-putnambench-readme` | repository · GitHub | [raw.githubusercontent.com/trishullab/PutnamBench/main/README.md](https://raw.githubusercontent.com/trishullab/PutnamBench/main/README.md) | none (withheld) |
-| S7 | `src-arxiv-2504-21801` | preprint · arXiv | [arxiv.org/abs/2504.21801](https://arxiv.org/abs/2504.21801) | none (not-required) |
-| S8 | `src-arxiv-2606-06468-v1` | preprint · arXiv | [arxiv.org/pdf/2606.06468v1](https://arxiv.org/pdf/2606.06468v1) | none (not-required) |
-| S9 | `src-github-putnambench-lean-toolchain` | repository · GitHub | [raw.githubusercontent.com/trishullab/PutnamBench/main/lean4/lean-tool...](https://raw.githubusercontent.com/trishullab/PutnamBench/main/lean4/lean-toolchain) | [capture 2026-10-14](https://web.archive.org/web/20261014125612/https://raw.githubusercontent.com/trishullab/PutnamBench/main/lean4/lean-toolchain) |
+| S6 | `src-putnambench-leaderboard-data-2026-12-21` | dataset-export · The PutnamBench team (UT Austin) | [trishullab.github.io/PutnamBench/results.json](https://trishullab.github.io/PutnamBench/results.json) | none (withheld) |
+| S7 | `src-github-putnambench-readme` | repository · GitHub | [raw.githubusercontent.com/trishullab/PutnamBench/main/README.md](https://raw.githubusercontent.com/trishullab/PutnamBench/main/README.md) | none (withheld) |
+| S8 | `src-arxiv-2504-21801` | preprint · arXiv | [arxiv.org/abs/2504.21801](https://arxiv.org/abs/2504.21801) | none (not-required) |
+| S9 | `src-arxiv-2606-06468-v1` | preprint · arXiv | [arxiv.org/pdf/2606.06468v1](https://arxiv.org/pdf/2606.06468v1) | none (not-required) |
+| S10 | `src-github-putnambench-lean-toolchain` | repository · GitHub | [raw.githubusercontent.com/trishullab/PutnamBench/main/lean4/lean-tool...](https://raw.githubusercontent.com/trishullab/PutnamBench/main/lean4/lean-toolchain) | [capture 2026-10-14](https://web.archive.org/web/20261014125612/https://raw.githubusercontent.com/trishullab/PutnamBench/main/lean4/lean-toolchain) |
 
-**Evidence** (50 quoted fields), by checklist area:
+**Evidence** (51 quoted fields), by checklist area:
 
 #### putnambench · Identity and id
 
@@ -1172,11 +1173,13 @@ Considered and rejected:
 
 - `learned_entrant_evidence` = system Goedel-Prover-V2 · [S5][putnambench-s5]
   > pass@184, version 4.9.0, commit 0a59dcd
-- `learned_entrant_evidence` = system DeepSeek-Prover-V2-671B · [S7][putnambench-s7]
+- `learned_entrant_evidence` = system DeepSeek-Prover-V2-671B · [S8][putnambench-s8]
   > solving 49 out of 658 problems from PutnamBench
-- `learned_entrant_evidence` = system Goedel-Architect (DeepSeek-V4-Flash backbone) · [S8][putnambench-s8]
+- `learned_entrant_evidence` = system Goedel-Architect (DeepSeek-V4-Flash backbone) · [S9][putnambench-s9]
   > At pass@4 with this NL guidance, GOEDEL-ARCHITECT closes 597/672 problems (88.8%)
-- `reproducible_by_third_party` = true · [S6][putnambench-s6]
+- `learned_entrant_evidence` = system Goedel-Prover-V3 · [S6][putnambench-s6]
+  > Reported 665/672 Lean problems solved with answers supplied where applicable
+- `reproducible_by_third_party` = true · [S7][putnambench-s7]
   - why: The statements are public under Apache 2.0 and MIT, and anyone can check a proof with the open proof assistants. Many leaderboard rows keep their proofs private, which limits re-checking those rows, not the benchmark.
   > It is released under permissive licenses (Apache 2.0 for Lean 4 and Isabelle, MIT for Coq)
 - `task.reference_solution` = false · [S2][putnambench-s2]
@@ -1186,7 +1189,7 @@ Considered and rejected:
 - `execution.reproducibility_tier` = fully-automatable · [S3][putnambench-s3]
   - why: The statements are public and the proof assistant checks each proof with no human step.
   > The correctness of a proof is automatically checked by the compiler
-- `execution.harness` = The proof assistants' own checkers on the repository's projects; for Lean, the lean4 project with its pinned toolchain and Mathlib · [S9][putnambench-s9]
+- `execution.harness` = The proof assistants' own checkers on the repository's projects; for Lean, the lean4 project with its pinned toolchain and Mathlib · [S10][putnambench-s10]
   > leanprover/lean4:v4.33.1
 - `execution.submission_channel` · [S5][putnambench-s5]
   > the solution bundle was shared privately for independent verification
@@ -1197,7 +1200,7 @@ Considered and rejected:
   > Ground-truth informal proofs were supplied as context.
 - `as_used` = protocol Problems proved against corrected statements rather than the repository's at the cited commit. · [S5][putnambench-s5]
   > Two problems were submitted against fixed formalizations
-- `data.access` = fully-open · [S6][putnambench-s6]
+- `data.access` = fully-open · [S7][putnambench-s7]
   - why: All formal statements are public, under Apache 2.0 (Lean 4, Isabelle) and MIT (Coq), and the informal statements are included with the MAA's permission.
   > It is released under permissive licenses (Apache 2.0 for Lean 4 and Isabelle, MIT for Coq)
 - `data.refresh` = rolling-live · [S4][putnambench-s4]
@@ -1211,14 +1214,14 @@ Considered and rejected:
   > Indirect contamination can occur through transfer from training on the informal proofs
 - `data.contamination_evidence` = stance against · [S3][putnambench-s3]
   > since no formal proofs have been written for any of our problems, direct contamination is not possible
-- `data.contamination_evidence` = stance against · [S6][putnambench-s6]
+- `data.contamination_evidence` = stance against · [S7][putnambench-s7]
   > We kindly ask that you do not write formal proofs for any of the problems in an effort to reduce contamination
 - `data.ceiling_anchor_type` = theoretical-maximum · [S4][putnambench-s4]
   - why: The headline is the number of problems proved out of a fixed count per board, bounded by that count; no human or measured ceiling is published.
   > Lean with answer — answer placeholders pre-filled (out of 672)
-- `data.dataset_licence` = Apache-2.0 (Lean 4 and Isabelle formalisations); MIT (Coq formalisations) · [S6][putnambench-s6]
+- `data.dataset_licence` = Apache-2.0 (Lean 4 and Isabelle formalisations); MIT (Coq formalisations) · [S7][putnambench-s7]
   > It is released under permissive licenses (Apache 2.0 for Lean 4 and Isabelle, MIT for Coq)
-- `data.upstream_licences` = The informal problem statements are the MAA's, included with its permission. · [S6][putnambench-s6]
+- `data.upstream_licences` = The informal problem statements are the MAA's, included with its permission. · [S7][putnambench-s7]
   > are also available with permission from the MAA
 - `data.size` = count 672; unit problems formalised in Lean 4; subset Lean 4 (main, 2026-10) · [S3][putnambench-s3]
   > There are 672 problems formalized in Lean 4, 640 formalized in Isabelle, and 412 formalized in Coq
@@ -1226,13 +1229,13 @@ Considered and rejected:
   > There are 672 problems formalized in Lean 4, 640 formalized in Isabelle, and 412 formalized in Coq
 - `data.size` = count 412; unit problems formalised in Coq; subset Coq (Rocq) · [S3][putnambench-s3]
   > There are 672 problems formalized in Lean 4, 640 formalized in Isabelle, and 412 formalized in Coq
-- `data.size` = count 1724; unit formalisations across the three languages; subset all languages (main, 2026-10) · [S6][putnambench-s6]
+- `data.size` = count 1724; unit formalisations across the three languages; subset all languages (main, 2026-10) · [S7][putnambench-s7]
   > PutnamBench comprises of 1724 manually-crafted formalizations, aggregated over all languages
 - `data.size` = count 346; unit Lean problems with an answer placeholder; subset Lean no answer · [S4][putnambench-s4]
   > 346 of the 672 problems contain an answer placeholder that the prover must infer
 - `data.size` = count 1692; unit formalisations (640 Lean 4, 640 Isabelle, 412 Coq); subset the 2024 release · [S2][putnambench-s2]
   > In aggregate, PUTNAMBENCH contains 1692 formalizations of Putnam competition problems
-- `subsets` = id putnambench#lean4; label Lean 4; items 672; scored_separately true · [S6][putnambench-s6]
+- `subsets` = id putnambench#lean4; label Lean 4; items 672; scored_separately true · [S7][putnambench-s7]
   > Lean 4 \| 672
 - `subsets` = id putnambench#lean4-with-answer; label Lean 4, answers written into the statements; parent putnambench#lean4; items 672; scored_separately true · [S4][putnambench-s4]
   > Lean with answer — answer placeholders pre-filled (out of 672)
@@ -1257,16 +1260,16 @@ Considered and rejected:
 
 #### putnambench · Lifecycle and activity
 
-- `lifecycle` = active · [S5][putnambench-s5]
-  - why: Results keep being added. The leaderboard has rows dated through September and October 2026, the newest on 2026-10-05, and a June 2026 paper reports 597 of the 672 Lean problems.
-  > "date-added": "2026-10-05"
-- `activity` = accepting-submissions · [S6][putnambench-s6]
-  - why: A continuously open leaderboard with no rounds, which takes results sent with a preprint or publication; outside rows were added in September and October 2026.
+- `lifecycle` = active · [S6][putnambench-s6]
+  - why: Results keep being added. The leaderboard has rows dated from September to December 2026, the newest on 2026-12-08, and a June 2026 paper reports 597 of the 672 Lean problems.
+  > "date-added": "2026-12-08"
+- `activity` = accepting-submissions · [S7][putnambench-s7]
+  - why: A continuously open leaderboard with no rounds, which takes results sent with a preprint or publication; outside rows were added from September to December 2026.
   > will readily receive evaluation results which are accompanied by a preprint or publication
 
 **Open review checks** (11):
 
-1. (field `lifecycle`) Saturation. Several systems report all 672 Lean problems (Aleph Prover, Humanfia, NEAR AI, Forall) and one all 640 Isabelle problems, and the featured board now orders full solvers by cost. saturated is derived and needs claims; most of these rows rest on privately shared proofs. · [S5][putnambench-s5]
+1. (field `lifecycle`) Saturation. Several systems report all 672 Lean problems (Aleph Prover, Humanfia, NEAR AI, Forall and, since 2026-12-08, Ensemble Prover) and one all 640 Isabelle problems, and the featured board now orders full solvers by cost. saturated is derived and needs claims; most of these rows rest on privately shared proofs. · [S5][putnambench-s5]
    > 672/672 Lean solutions reported
 2. (field `designed_for_subjects`) classical-algorithm is tagged on the paper's symbolic baselines (Sledgehammer, CoqHammer), still on the board. It brings the eligibility-gated profile, two of whose fields are waived; miniF2F's entry leaves the term out and resolves to the fallback.
 3. (field `data.contamination_risk`) contamination\_risk high rests on one submission's public Rocq proofs (eight problems) and the public informal solutions the paper names; medium is arguable, since the Lean and Isabelle proofs on the board are shared privately. · [S5][putnambench-s5]
@@ -1301,10 +1304,11 @@ Considered and rejected:
 [putnambench-s3]: https://trishullab.github.io/PutnamBench/
 [putnambench-s4]: https://trishullab.github.io/PutnamBench/leaderboard.html
 [putnambench-s5]: https://trishullab.github.io/PutnamBench/results.json
-[putnambench-s6]: https://raw.githubusercontent.com/trishullab/PutnamBench/main/README.md
-[putnambench-s7]: https://arxiv.org/abs/2504.21801
-[putnambench-s8]: https://arxiv.org/pdf/2606.06468v1
-[putnambench-s9]: https://raw.githubusercontent.com/trishullab/PutnamBench/main/lean4/lean-toolchain
+[putnambench-s6]: https://trishullab.github.io/PutnamBench/results.json
+[putnambench-s7]: https://raw.githubusercontent.com/trishullab/PutnamBench/main/README.md
+[putnambench-s8]: https://arxiv.org/abs/2504.21801
+[putnambench-s9]: https://arxiv.org/pdf/2606.06468v1
+[putnambench-s10]: https://raw.githubusercontent.com/trishullab/PutnamBench/main/lean4/lean-toolchain
 
 ### 2.6 ASyMOB (asymob)
 
