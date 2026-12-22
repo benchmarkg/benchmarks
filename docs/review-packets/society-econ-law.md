@@ -2036,7 +2036,7 @@ A NeurIPS 2026 competition that tests how well submitted systems stand in for ha
 
 ### 2.10 FutureEval (futureeval)
 
-`data/benchmarks/society-econ-law/futureeval.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-28 · last verified 2026-11-28
+`data/benchmarks/society-econ-law/futureeval.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-28 · last verified 2026-12-21
 
 *AI models and forecasting bots predict live Metaculus questions, scored as they resolve and set against Pro Forecasters.*
 
