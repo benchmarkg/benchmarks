@@ -2,7 +2,7 @@
 
 # Review packet: Physics
 
-`physics` · 20 published entries · Core family · 10 subdomains · data as of 2026-12-08 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`physics` · 20 published entries · Core family · 10 subdomains · data as of 2026-12-21 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
@@ -848,7 +848,7 @@ Considered and rejected:
 
 ### 2.5 FAIR Universe Weak Lensing ML Uncertainty Challenge (fair-universe-weak-lensing)
 
-`data/benchmarks/physics/fair-universe-weak-lensing.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-27 · last verified 2026-11-27
+`data/benchmarks/physics/fair-universe-weak-lensing.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-27 · last verified 2026-12-21
 
 *Simulated HSC-like weak-lensing maps: cosmological parameters with uncertainties (2025), then OoD detection (2026).*
 
@@ -887,11 +887,12 @@ A two-phase NeurIPS competition and dataset from the FAIR Universe project, led 
 | S10 | `src-github-cosmology-challenge-phase1-overview` | documentation · GitHub | [raw.githubusercontent.com/FAIR-Universe/Cosmology\_Challenge/5ed6c02b8...](https://raw.githubusercontent.com/FAIR-Universe/Cosmology_Challenge/5ed6c02b86303704bff06d2b5b30940588548f7e/pages/Phase1/overview.md) | none (withheld) |
 | S11 | `src-fair-universe-weak-lensing-phase1-site` | leaderboard-page · FAIR Universe (Lawrence Berkeley National Laboratory) | [fair-universe.lbl.gov/WeakLensing-Uncertainty-Challenge.html](https://fair-universe.lbl.gov/WeakLensing-Uncertainty-Challenge.html) | none (withheld) |
 | S12 | `src-fair-universe-weak-lensing-phase1-guidelines` | documentation · FAIR Universe (Lawrence Berkeley National Laboratory) | [fair-universe.lbl.gov/WeakLensing-Uncertainty-Challenge-Phase1-Guidel...](https://fair-universe.lbl.gov/WeakLensing-Uncertainty-Challenge-Phase1-Guidelines.html) | [capture 2026-11-27](https://web.archive.org/web/20261127204632/https://fair-universe.lbl.gov/WeakLensing-Uncertainty-Challenge-Phase1-Guidelines.html) |
-| S13 | `src-arxiv-2604-14451` | preprint · arXiv | [arxiv.org/abs/2604.14451](https://arxiv.org/abs/2604.14451) | none (not-required) |
-| S14 | `src-arxiv-2611-10228` | preprint · arXiv | [arxiv.org/abs/2611.10228](https://arxiv.org/abs/2611.10228) | none (not-required) |
-| S15 | `src-github-cosmology-challenge-readme` | repository · GitHub | [raw.githubusercontent.com/FAIR-Universe/Cosmology\_Challenge/5ed6c02b8...](https://raw.githubusercontent.com/FAIR-Universe/Cosmology_Challenge/5ed6c02b86303704bff06d2b5b30940588548f7e/README.md) | [capture 2026-11-27](https://web.archive.org/web/20261127211342/https://raw.githubusercontent.com/FAIR-Universe/Cosmology_Challenge/5ed6c02b86303704bff06d2b5b30940588548f7e/README.md) |
-| S16 | `src-codabench-fair-universe-wl-8934` | leaderboard-page · Codabench | [www.codabench.org/api/competitions/8934/](https://www.codabench.org/api/competitions/8934/) | none (withheld) |
-| S17 | `src-codabench-fair-universe-wl-10902` | leaderboard-page · Codabench | [www.codabench.org/api/competitions/10902/](https://www.codabench.org/api/competitions/10902/) | none (withheld) |
+| S13 | `src-fair-universe-weak-lensing-phase2-site-2026-12-21` | leaderboard-page · FAIR Universe (Lawrence Berkeley National Laboratory) | [fair-universe.lbl.gov/WeakLensing-Uncertainty-Challenge-Phase2.html](https://fair-universe.lbl.gov/WeakLensing-Uncertainty-Challenge-Phase2.html) | none (withheld) |
+| S14 | `src-arxiv-2604-14451` | preprint · arXiv | [arxiv.org/abs/2604.14451](https://arxiv.org/abs/2604.14451) | none (not-required) |
+| S15 | `src-arxiv-2611-10228` | preprint · arXiv | [arxiv.org/abs/2611.10228](https://arxiv.org/abs/2611.10228) | none (not-required) |
+| S16 | `src-github-cosmology-challenge-readme` | repository · GitHub | [raw.githubusercontent.com/FAIR-Universe/Cosmology\_Challenge/5ed6c02b8...](https://raw.githubusercontent.com/FAIR-Universe/Cosmology_Challenge/5ed6c02b86303704bff06d2b5b30940588548f7e/README.md) | [capture 2026-11-27](https://web.archive.org/web/20261127211342/https://raw.githubusercontent.com/FAIR-Universe/Cosmology_Challenge/5ed6c02b86303704bff06d2b5b30940588548f7e/README.md) |
+| S17 | `src-codabench-fair-universe-wl-8934` | leaderboard-page · Codabench | [www.codabench.org/api/competitions/8934/](https://www.codabench.org/api/competitions/8934/) | none (withheld) |
+| S18 | `src-codabench-fair-universe-wl-10902` | leaderboard-page · Codabench | [www.codabench.org/api/competitions/10902/](https://www.codabench.org/api/competitions/10902/) | none (withheld) |
 
 **Evidence** (51 quoted fields), by checklist area:
 
@@ -1053,8 +1054,8 @@ Considered and rejected:
 6. (field `activity`) activity closed. Codabench's API answered with a bot check, so whether either competition still scores late submissions was not read; between-rounds would fit if a third phase is announced.
 7. (field `lineage`) This entry and fair-universe-higgsml share a maintainer and a programme, and the white paper builds on the Higgs challenge. 04 S4 gives no lineage edge, since this is another task on other data rather than a derivative or successor of its items, so none is recorded. fair-universe-higgsml says the weak-lensing challenges are other benchmarks and should name this id. · [S1][fair-universe-weak-lensing-s1]
    > These include the FAIR Universe HiggsML uncertainties challenge \[17\]
-8. (field `versions`) Dates disagree across the sources. Phase 2 launched on 2026-04-22 (site news) or 2026-04-28 (its Codabench overview, used here), and its final ranking is dated 2026-10-25, 2026-10-26 or 2026-10-30. The Phase 2 winners page calls it Phase 2 of the NeurIPS 2025 challenge, though it ran as a NeurIPS 2026 competition. Codabench's record, read on 2026-12-04, gives a third start date, running its Phase 2 phase from 2026-04-15 to 23:59 UTC on 2026-10-11. · [S8][fair-universe-weak-lensing-s8]
-   > Phase 2 of the NeurIPS 2025 Weak Lensing ML Uncertainty Challenge has come to an end.
+8. (field `versions`) Dates disagree across the sources. Phase 2 launched on 2026-04-22 (site news) or 2026-04-28 (its Codabench overview, used here), and its final ranking is dated 2026-10-25, 2026-10-26 or 2026-10-30. The Phase 2 winners page called it Phase 2 of the NeurIPS 2025 challenge on 2026-11-27, though it ran as a NeurIPS 2026 competition; by 2026-12-21 it reads the NeurIPS 2026 challenge (Phase 2), so that slip is fixed. Codabench's record, read on 2026-12-04, gives a third start date, running its Phase 2 phase from 2026-04-15 to 23:59 UTC on 2026-10-11. · [S13][fair-universe-weak-lensing-s13]
+   > The NeurIPS 2026 Weak Lensing ML Uncertainty Challenge (Phase 2) has come to an end.
 9. (field `versions`) Phase 2's design changed between the 2025 pages, which announced a log-loss on each map's in-distribution probability, and the 2026 run, scored by the mean TPR at low FPR. The 2026-08-12 test-set regeneration is recorded as an erratum of phase-2, since the leaderboard was reset. · [S4][fair-universe-weak-lensing-s4]
    > Participants' models should determine the probability $p\_i$ that the given dataset is consistent with the training data.
 10. (field `governance.independence_flags`) maintainer-competes-on-own-benchmark is not set, since no affiliation in the sources read shows an organising group among the ranked entrants. A Phase 2 jury-prize winner lists the University of California, Berkeley, where organisers also are, which the 2026-11-18 rule does not count. The method paper of a Phase 1 prize team (arXiv 2604.09621, the Phase 1 paper's reference 39) and the paper the white paper's OoD figure is adapted from (arXiv 2505.00632, its reference 43) were not read for their affiliations; a reviewer may check them, since only an affiliation can set the flag. Who paid the prizes is unstated.
@@ -1084,11 +1085,12 @@ Considered and rejected:
 [fair-universe-weak-lensing-s10]: https://raw.githubusercontent.com/FAIR-Universe/Cosmology_Challenge/5ed6c02b86303704bff06d2b5b30940588548f7e/pages/Phase1/overview.md
 [fair-universe-weak-lensing-s11]: https://fair-universe.lbl.gov/WeakLensing-Uncertainty-Challenge.html
 [fair-universe-weak-lensing-s12]: https://fair-universe.lbl.gov/WeakLensing-Uncertainty-Challenge-Phase1-Guidelines.html
-[fair-universe-weak-lensing-s13]: https://arxiv.org/abs/2604.14451
-[fair-universe-weak-lensing-s14]: https://arxiv.org/abs/2611.10228
-[fair-universe-weak-lensing-s15]: https://raw.githubusercontent.com/FAIR-Universe/Cosmology_Challenge/5ed6c02b86303704bff06d2b5b30940588548f7e/README.md
-[fair-universe-weak-lensing-s16]: https://www.codabench.org/api/competitions/8934/
-[fair-universe-weak-lensing-s17]: https://www.codabench.org/api/competitions/10902/
+[fair-universe-weak-lensing-s13]: https://fair-universe.lbl.gov/WeakLensing-Uncertainty-Challenge-Phase2.html
+[fair-universe-weak-lensing-s14]: https://arxiv.org/abs/2604.14451
+[fair-universe-weak-lensing-s15]: https://arxiv.org/abs/2611.10228
+[fair-universe-weak-lensing-s16]: https://raw.githubusercontent.com/FAIR-Universe/Cosmology_Challenge/5ed6c02b86303704bff06d2b5b30940588548f7e/README.md
+[fair-universe-weak-lensing-s17]: https://www.codabench.org/api/competitions/8934/
+[fair-universe-weak-lensing-s18]: https://www.codabench.org/api/competitions/10902/
 
 ### 2.6 CMT-Benchmark (cmt-benchmark)
 
