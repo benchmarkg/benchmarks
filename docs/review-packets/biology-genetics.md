@@ -61,10 +61,10 @@ Not in this packet (18): `bend`, `bixbench`, `brain-score`, `cafa`, `cagi`, `cam
 | 2.1 | [CAID](#21-caid-caid) | `protein-function-prediction` | 46 | 11 |
 | 2.2 | [FLIP](#22-flip-flip) | `protein-fitness-prediction` | 56 | 13 |
 | 2.3 | [Protein Engineering Tournament](#23-protein-engineering-tournament-protein-engineering-tournament) | `protein-design` | 43 | 14 |
-| 2.4 | [Runs N' Poses](#24-runs-n-poses-runs-n-poses) | `protein-ligand-cofolding` | 53 | 11 |
+| 2.4 | [Runs N' Poses](#24-runs-n-poses-runs-n-poses) | `protein-ligand-cofolding` | 53 | 12 |
 | 2.5 | [GUE](#25-gue-gue) | `regulatory-genomics` | 51 | 13 |
 | 2.6 | [CM4AI/AnVIL Cell Map Prediction DREAM Challenge](#26-cm4aianvil-cell-map-prediction-dream-challenge-cell-map-prediction-dream) | `single-cell-analysis` | 51 | 12 |
-| 2.7 | [ASAP Discovery x OpenADMET Antiviral Competition](#27-asap-discovery-x-openadmet-antiviral-competition-asap-antiviral-competition) | `drug-target-interaction` | 58 | 12 |
+| 2.7 | [ASAP Discovery x OpenADMET Antiviral Competition](#27-asap-discovery-x-openadmet-antiviral-competition-asap-antiviral-competition) | `drug-target-interaction` | 58 | 13 |
 | 2.8 | [BEELINE](#28-beeline-beeline) | `systems-biology` | 45 | 12 |
 | 2.9 | [BixBench3](#29-bixbench3-bixbench3) | `bioinformatics-analysis` | 45 | 12 |
 | 2.10 | [Neural Latents Benchmark](#210-neural-latents-benchmark-neural-latents-benchmark) | `neuroscience-decoding` | 49 | 11 |
@@ -743,7 +743,7 @@ Considered and rejected:
 
 ### 2.4 Runs N' Poses (runs-n-poses)
 
-`data/benchmarks/biology-genetics/runs-n-poses.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-04 · last verified 2026-11-04
+`data/benchmarks/biology-genetics/runs-n-poses.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-04 · last verified 2026-12-21
 
 *Protein-ligand co-folding on 2,600 post-cutoff PDB systems, scored per bin of similarity to the training set.*
 
@@ -778,7 +778,9 @@ A benchmark dataset for protein-ligand co-folding from a lab at the University o
 | S6 | `src-polaris-runs-n-poses` | leaderboard-page · Polaris Hub | [polarishub.io/benchmarks/plinder-org/runs-n-poses](https://polarishub.io/benchmarks/plinder-org/runs-n-poses) | [capture 2026-11-04](https://web.archive.org/web/20261104203153/https://polarishub.io/benchmarks/plinder-org/runs-n-poses) |
 | S7 | `src-zenodo-18366081` | dataset-card · Zenodo | [zenodo.org/api/records/18366081](https://zenodo.org/api/records/18366081) | none (not-required) |
 | S8 | `src-github-runs-n-poses-license` | repository · GitHub | [raw.githubusercontent.com/plinder-org/runs-n-poses/197fafc60a5cef3a9e...](https://raw.githubusercontent.com/plinder-org/runs-n-poses/197fafc60a5cef3a9e7f8a4b0dac7c965eed3839/LICENSE) | [capture 2026-11-04](https://web.archive.org/web/20261104203035/https://raw.githubusercontent.com/plinder-org/runs-n-poses/197fafc60a5cef3a9e7f8a4b0dac7c965eed3839/LICENSE) |
-| S9 | `src-zenodo-16754298` | dataset-card · Zenodo | [zenodo.org/api/records/16754298](https://zenodo.org/api/records/16754298) | none (not-required) |
+| S9 | `src-cameo-site-2026-12-02` | leaderboard-page · SIB Swiss Institute of Bioinformatics | [cameo3d.org/](https://cameo3d.org/) | [capture 2026-12-02](https://web.archive.org/web/20261202173805/https://cameo3d.org/) |
+| S10 | `src-zenodo-16754298` | dataset-card · Zenodo | [zenodo.org/api/records/16754298](https://zenodo.org/api/records/16754298) | none (not-required) |
+| S11 | `src-polaris-sunset-2026-12-21` | documentation · Polaris | [polarishub.io/](https://polarishub.io/) | [capture 2026-12-17](https://web.archive.org/web/20261217143006/https://polarishub.io/) |
 
 **Evidence** (53 quoted fields), by checklist area:
 
@@ -922,10 +924,10 @@ Considered and rejected:
   - why: Results are still produced on it. An October 2025 co-folding paper reports success rates on the benchmark and reuses its released predictions (as\_used), the paper was published in May 2026, and DeCAF (arXiv 2606.08375, June 2026) names it in its abstract. The repository was last pushed on 2025-08-13 and the dataset re-deposited on 2026-01-25.
   > RnP provides publicly released metrics for all baselines in which we are interested; we report results for all these baselines based on this data.
 - `activity` = no-submission-channel · [S6][runs-n-poses-s6]
-  - why: The Polaris benchmark is a preview that its client cannot submit to, and its board lists only the release paper's four methods. The repository offers data and scripts, with no submission route.
+  - why: The Polaris benchmark was a preview that its client could not submit to, and its board listed only the release paper's four methods; Polaris was sunset in December 2026. The repository offers data and scripts, with no submission route. CAMEO, from the same group, hosts Runs N' Poses versions that take uploads, which may contradict this (see review\_checks).
   > Interacting with it through the Polaris client is currently not possible.
 
-**Open review checks** (11):
+**Open review checks** (12):
 
 1. (field `versions`) The versions are a judgement under 04 S4. Six Zenodo deposits share one ground-truth checksum; the entry makes three revisions (first deposit, August 2025 annotations, January 2026 PoseBusters re-run) and leaves the MSA and prediction-file additions out. Whether the August and January changes are benchmark revisions or results-file updates, and whether either is breaking, is not clear-cut. The new PoseBusters file first appears in the 2026-01-05 deposit (same checksum as 2026-01-25's), but only the later record carries the change note. · [S7][runs-n-poses-s7]
    > mode, which added additional checks and thus changed overall PB valid counts
@@ -943,6 +945,8 @@ Considered and rejected:
 10. (field `released`) released is the first Zenodo deposit (2025-02-03), not the preprint's first version (2025-02-07); the preprint's three versions were not read in full.
 11. (field `as_used`) Pearl's as\_used protocol scores RMSD with PB-validity, best of 5, over a 702-structure post-2023 subset, not the benchmark's LDDT-PLI criterion per similarity bin. · [S5][runs-n-poses-s5]
    > We report the main results for the best@5 protocol
+12. (field `activity`) With the Polaris preview gone, the only boards for Runs N' Poses are CAMEO's, run by the same Basel group, which take uploads of predictions for version 2025.01 (the original release) and 2026.01 and score them. activity stays no-submission-channel because those boards are recorded on the cameo entry, whose own review check asks whether they belong here instead; if they do, activity becomes accepting-submissions. · [S9][runs-n-poses-s9]
+   > Download the inputs, predict the structures with your method, and upload the models through the API to see them scored on the leaderboard.
 
 **Reviewer checklist** for `runs-n-poses`:
 
@@ -963,7 +967,9 @@ Considered and rejected:
 [runs-n-poses-s6]: https://polarishub.io/benchmarks/plinder-org/runs-n-poses
 [runs-n-poses-s7]: https://zenodo.org/api/records/18366081
 [runs-n-poses-s8]: https://raw.githubusercontent.com/plinder-org/runs-n-poses/197fafc60a5cef3a9e7f8a4b0dac7c965eed3839/LICENSE
-[runs-n-poses-s9]: https://zenodo.org/api/records/16754298
+[runs-n-poses-s9]: https://cameo3d.org/
+[runs-n-poses-s10]: https://zenodo.org/api/records/16754298
+[runs-n-poses-s11]: https://polarishub.io/
 
 ### 2.5 GUE (gue)
 
@@ -1462,11 +1468,11 @@ Considered and rejected:
 
 ### 2.7 ASAP Discovery x OpenADMET Antiviral Competition (asap-antiviral-competition)
 
-`data/benchmarks/biology-genetics/asap-antiviral-competition.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-05 · last verified 2026-11-05
+`data/benchmarks/biology-genetics/asap-antiviral-competition.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-05 · last verified 2026-12-21
 
 *Blind prediction of potency, ligand poses and ADMET on withheld coronavirus Mpro lead-optimisation data.*
 
-A two-month blind challenge run in early 2025 by the ASAP Discovery Consortium with Polaris and the OpenADMET project, on data from ASAP's pan-coronavirus main-protease (Mpro) programme that was withheld from publication while a patent application was pending. Three subchallenges, each its own Polaris competition, were scored: biochemical potency (pIC50 against SARS-CoV-2 Mpro and MERS-CoV Mpro, 297 test molecules), crystallographic ligand poses (195 test structures, 98 SARS-CoV-2 and 97 MERS-CoV, trained on 770 COVID Moonshot SARS-CoV-2 structures only) and five ADMET endpoints (mouse and human liver microsomal clearance, kinetic solubility, LogD and MDR1-MDCKII permeability, 126 test molecules). Participants downloaded the training half through the Polaris Python API and submitted predictions to it; the test labels stayed with the organisers, scores were revealed only at three staged leaderboard checkpoints, and only a participant's last submission counted. The potency and ADMET splits are date-biased rather than random, to imitate prospective lead optimisation, and the pose track holds out a second target altogether. Ranking is by mean absolute error, macro-averaged over a subchallenge's endpoints, for potency and ADMET, and by the share of poses within 2 angstroms symmetry-corrected RMSD for poses, each with bootstrapped confidence intervals and a Tukey HSD compact-letter display beside it. The challenge drew 381 submissions from 66 participants, 93 of them on the final leaderboard. It closed on 2025-03-10, the data was unblinded at the preclinical-candidate disclosure on 2025-03-25 and is now public on Polaris and Zenodo, and the organisers report that deep-learning methods came first in all three tracks while physics-based docking and solubility ranking fared worst. Known weaknesses the sources name: about 70 compounds leak from the ADMET training set into the potency test set, the pose track's ligand-only, pre-aligned submission format produced large errors for participants whose alignment or chain choice was wrong, and one test structure's reference was misaligned during preparation.
+A two-month blind challenge run in early 2025 by the ASAP Discovery Consortium with Polaris and the OpenADMET project, on data from ASAP's pan-coronavirus main-protease (Mpro) programme that was withheld from publication while a patent application was pending. Three subchallenges, each its own Polaris competition, were scored: biochemical potency (pIC50 against SARS-CoV-2 Mpro and MERS-CoV Mpro, 297 test molecules), crystallographic ligand poses (195 test structures, 98 SARS-CoV-2 and 97 MERS-CoV, trained on 770 COVID Moonshot SARS-CoV-2 structures only) and five ADMET endpoints (mouse and human liver microsomal clearance, kinetic solubility, LogD and MDR1-MDCKII permeability, 126 test molecules). Participants downloaded the training half through the Polaris Python API and submitted predictions to it; the test labels stayed with the organisers, scores were revealed only at three staged leaderboard checkpoints, and only a participant's last submission counted. The potency and ADMET splits are date-biased rather than random, to imitate prospective lead optimisation, and the pose track holds out a second target altogether. Ranking is by mean absolute error, macro-averaged over a subchallenge's endpoints, for potency and ADMET, and by the share of poses within 2 angstroms symmetry-corrected RMSD for poses, each with bootstrapped confidence intervals and a Tukey HSD compact-letter display beside it. The challenge drew 381 submissions from 66 participants, 93 of them on the final leaderboard. It closed on 2025-03-10, the data was unblinded at the preclinical-candidate disclosure on 2025-03-25 and is public on Zenodo and Hugging Face (Polaris, which hosted the competitions and a copy of the data, was sunset in December 2026), and the organisers report that deep-learning methods came first in all three tracks while physics-based docking and solubility ranking fared worst. Known weaknesses the sources name: about 70 compounds leak from the ADMET training set into the potency test set, the pose track's ligand-only, pre-aligned submission format produced large errors for participants whose alignment or chain choice was wrong, and one test structure's reference was misaligned during preparation.
 
 | Classification | |
 | --- | --- |
@@ -1500,6 +1506,7 @@ A two-month blind challenge run in early 2025 by the ASAP Discovery Consortium w
 | S9 | `src-github-asap-polaris-challenge-readme` | repository · GitHub | [raw.githubusercontent.com/asapdiscovery/asap-polaris-blind-challenge-...](https://raw.githubusercontent.com/asapdiscovery/asap-polaris-blind-challenge-examples/56fcb82739721616a1ed6690f826e12befcb42d6/README.md) | [capture 2026-11-05](https://web.archive.org/web/20261105110841/https://raw.githubusercontent.com/asapdiscovery/asap-polaris-blind-challenge-examples/56fcb82739721616a1ed6690f826e12befcb42d6/README.md) |
 | S10 | `src-github-asap-polaris-challenge-license` | repository · GitHub | [raw.githubusercontent.com/asapdiscovery/asap-polaris-blind-challenge-...](https://raw.githubusercontent.com/asapdiscovery/asap-polaris-blind-challenge-examples/56fcb82739721616a1ed6690f826e12befcb42d6/LICENSE) | [capture 2026-11-05](https://web.archive.org/web/20261105110716/https://raw.githubusercontent.com/asapdiscovery/asap-polaris-blind-challenge-examples/56fcb82739721616a1ed6690f826e12befcb42d6/LICENSE) |
 | S11 | `src-openadmet-blind-challenges` | documentation · OpenADMET | [openadmet.org/blindchallenges/](https://openadmet.org/blindchallenges/) | [capture 2026-11-05](https://web.archive.org/web/20261105111948/https://openadmet.org/blindchallenges/) |
+| S12 | `src-polaris-sunset-2026-12-21` | documentation · Polaris | [polarishub.io/](https://polarishub.io/) | [capture 2026-12-17](https://web.archive.org/web/20261217143006/https://polarishub.io/) |
 
 **Evidence** (58 quoted fields), by checklist area:
 
@@ -1572,7 +1579,7 @@ Considered and rejected:
   > we openly posted the participant-facing challenge dataset on both the Polaris platform and Zenodo
 - `data.access_by_phase.during_edition` = train-open-test-held-out. Participants pulled the training half through the Polaris API and received test inputs without labels, submitting predictions for the organisers to score; a Polaris account was needed to submit. · [S2][asap-antiviral-competition-s2]
   > At test time, we will only provide the CXSMILES.
-- `data.access_by_phase.after_edition` = fully-open. The test data was published at the preclinical-candidate disclosure on 2025-03-25, and the datasets are on Polaris, Zenodo (CC BY 4.0) and Hugging Face. · [S1][asap-antiviral-competition-s1]
+- `data.access_by_phase.after_edition` = fully-open. The test data was published at the preclinical-candidate disclosure on 2025-03-25, and the datasets are on Zenodo (CC BY 4.0) and Hugging Face; the copy on Polaris went with the platform's sunset in December 2026. · [S1][asap-antiviral-competition-s1]
   > after this date all test set data was published
 - `data.refresh` = static · [S7][asap-antiviral-competition-s7]
   - why: One round, one dataset, now fixed and deposited. The organisers' later challenges use other donors' data and other endpoints rather than re-running this one (lineage\_note).
@@ -1657,7 +1664,7 @@ Considered and rejected:
   - why: The submission route existed and shut. All three Polaris competition pages read "Ended over 1 year ago", the final leaderboard closed on 2025-03-10 and the winners were announced on 2025-03-25. No standing board takes entries on this data, and the challenges that followed are OpenADMET's own on new datasets rather than a further round of this one (lineage\_note).
   > Ended over 1 year ago
 
-**Open review checks** (12):
+**Open review checks** (13):
 
 1. (field `domain`, needs a specialist) The primary domain is the potency track's leaf, chosen because that track holds the most test items (297 of 618) and because the chemistry family's exclusion test sends a compound scored for how it binds a protein here. A reviewer who weighs the pose track's 195 structures, or the paper's structure-first framing, might prefer protein-ligand-cofolding as primary.
 2. (field `data.contamination_risk`) contamination\_risk is high on the organisers' own statement that about 70 compounds leak from the ADMET training set into the potency test set. They argue the leak conveys little because the leaked subset cannot be identified in advance, and the rest of the design is blind, so a reviewer may read medium. The duplicate and stereochemistry fixes were made before the final leaderboards. · [S1][asap-antiviral-competition-s1]
@@ -1673,6 +1680,8 @@ Considered and rejected:
 10. (field `governance.maintainer_type`) maintainer\_type consortium for a challenge run by three partners (a consortium, a platform and a second consortium). The paper names all three and describes ASAP as an NIH-funded consortium and OpenADMET as an ARPA-H-funded one; no source states a legal form for the platform.
 11. (field `governance.independence_flags`) The competing-interests statement discloses one author's commercial roles, including with the vendor of the docking software used for the organisers' own pose baseline. It is not quoted or flagged because it cannot be stated without naming an individual; a reviewer should decide whether a further independence flag belongs.
 12. (field `execution.compute_tier`) compute\_tier is null. The challenge mandates no hardware, and the paper's remark that the scale discouraged free-energy methods is about entrants' choices.
+13. (field `homepage`) homepage and leaderboard\_url still name the Polaris competition page, which now redirects to the platform's sunset notice. They were kept as the canonical addresses, with notes, because the challenge has no other home page; the examples repository or the overview paper could stand in. Every Polaris quote stands on its 2026-11-05 capture. · [S12][asap-antiviral-competition-s12]
+   > Polaris is being sunset Polaris is being sunset.
 
 **Reviewer checklist** for `asap-antiviral-competition`:
 
@@ -1696,6 +1705,7 @@ Considered and rejected:
 [asap-antiviral-competition-s9]: https://raw.githubusercontent.com/asapdiscovery/asap-polaris-blind-challenge-examples/56fcb82739721616a1ed6690f826e12befcb42d6/README.md
 [asap-antiviral-competition-s10]: https://raw.githubusercontent.com/asapdiscovery/asap-polaris-blind-challenge-examples/56fcb82739721616a1ed6690f826e12befcb42d6/LICENSE
 [asap-antiviral-competition-s11]: https://openadmet.org/blindchallenges/
+[asap-antiviral-competition-s12]: https://polarishub.io/
 
 ### 2.8 BEELINE (beeline)
 

@@ -51,10 +51,10 @@ Not in this packet (9): `access-to-justice-benchmark`, `biglaw-bench`, `financeb
 
 | # | Entry | Primary subdomain | Evidenced fields | Open review checks |
 | ---: | --- | --- | ---: | ---: |
-| 2.1 | [Remote Labor Index](#21-remote-labor-index-remote-labor-index) | `economically-valuable-work` | 48 | 12 |
-| 2.2 | [Finance Agent Benchmark](#22-finance-agent-benchmark-finance-agent-benchmark) | `financial-analysis` | 44 | 12 |
+| 2.1 | [Remote Labor Index](#21-remote-labor-index-remote-labor-index) | `economically-valuable-work` | 49 | 12 |
+| 2.2 | [Finance Agent Benchmark](#22-finance-agent-benchmark-finance-agent-benchmark) | `financial-analysis` | 45 | 12 |
 | 2.3 | [StockBench](#23-stockbench-stockbench) | `trading-market-interaction` | 36 | 12 |
-| 2.4 | [Legal Research Bench](#24-legal-research-bench-legal-research-bench) | `legal-reasoning` | 39 | 10 |
+| 2.4 | [Legal Research Bench](#24-legal-research-bench-legal-research-bench) | `legal-reasoning` | 40 | 11 |
 | 2.5 | [Harvey LAB](#25-harvey-lab-harvey-lab) | `legal-document` | 68 | 14 |
 | 2.6 | [GLEE](#26-glee-glee) | `economics-simulation` | 42 | 9 |
 | 2.7 | [MathTutorBench](#27-mathtutorbench-mathtutorbench) | `education-tutoring` | 46 | 9 |
@@ -64,11 +64,11 @@ Not in this packet (9): `access-to-justice-benchmark`, `biglaw-bench`, `financeb
 
 ### 2.1 Remote Labor Index (remote-labor-index)
 
-`data/benchmarks/society-econ-law/remote-labor-index.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-08 · last verified 2026-11-08
+`data/benchmarks/society-econ-law/remote-labor-index.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-08 · last verified 2026-12-21
 
 *Agents attempt 240 real paid freelance projects; human evaluators judge whether a client would accept the work.*
 
-A benchmark from the Center for AI Safety and Scale AI built from 240 end-to-end remote freelance projects, mostly sourced through Upwork from 358 freelancers who sold their past work samples, plus 33 permissioned examples of digital work found online. Each project is a brief, a directory of input files and the professional's own deliverable, with the time and price the professional reported (a mean of 28.9 hours; $143,991 in all). The projects span 23 Upwork categories, among them 3D and CAD, architecture, graphic and product design, video and animation, audio, game development and data visualisation, so deliverables come in dozens of file formats. An agent receives the brief and inputs, with a prompt listing the formats the evaluation platform can render, and works unattended. Trained evaluators compare its deliverable with the human one on a three-point scale, from the standpoint of a reasonable client, and the majority of three verdicts decides. The headline automation rate is the share of projects whose AI deliverable is judged at least as good as the professional's; the paper also fits an Elo rating from pairwise comparisons between agents and reports dollars earned and "autoflation". 230 projects are a private test set, which Scale Labs evaluates and ranks on its leaderboard; 10 projects and the evaluation platform are public. The best agent scored 2.5% at release; the board read here is topped at 21.25%.
+A benchmark from the Center for AI Safety and Scale AI built from 240 end-to-end remote freelance projects, mostly sourced through Upwork from 358 freelancers who sold their past work samples, plus 33 permissioned examples of digital work found online. Each project is a brief, a directory of input files and the professional's own deliverable, with the time and price the professional reported (a mean of 28.9 hours; $143,991 in all). The projects span 23 Upwork categories, among them 3D and CAD, architecture, graphic and product design, video and animation, audio, game development and data visualisation, so deliverables come in dozens of file formats. An agent receives the brief and inputs, with a prompt listing the formats the evaluation platform can render, and works unattended. Trained evaluators compare its deliverable with the human one on a three-point scale, from the standpoint of a reasonable client, and the majority of three verdicts decides. The headline automation rate is the share of projects whose AI deliverable is judged at least as good as the professional's; the paper also fits an Elo rating from pairwise comparisons between agents and reports dollars earned and "autoflation". 230 projects are a private test set, which Scale Labs evaluates and ranks on its leaderboard; 10 projects and the evaluation platform are public. The best agent scored 2.5% at release; on the board read on 2026-12-21, Claude Fable 5.2 leads at 41.25%, almost twice the next row (23.33%).
 
 | Classification | |
 | --- | --- |
@@ -95,12 +95,13 @@ A benchmark from the Center for AI Safety and Scale AI built from 240 end-to-end
 | S2 | `src-arxiv-2510-26787-v1` | preprint · arXiv | [arxiv.org/pdf/2510.26787v1](https://arxiv.org/pdf/2510.26787v1) | none (not-required) |
 | S3 | `src-safe-ai-blog-digital-labor-automation` | blog-post · Center for AI Safety | [safe.ai/blog/significant-increase-in-digital-labor-automation](https://safe.ai/blog/significant-increase-in-digital-labor-automation) | none (withheld) |
 | S4 | `src-scale-labs-rli-leaderboard` | leaderboard-page · Scale AI (Scale Labs) | [labs.scale.com/leaderboard/rli](https://labs.scale.com/leaderboard/rli) | [capture 2026-11-03](https://web.archive.org/web/20261103193953/https://labs.scale.com/leaderboard/rli) |
-| S5 | `src-hf-api-cais-rli-public-set` | dataset-card · Hugging Face | [huggingface.co/api/datasets/cais/rli-public-set](https://huggingface.co/api/datasets/cais/rli-public-set) | [capture 2026-11-09](https://web.archive.org/web/20261109054357/https://huggingface.co/api/datasets/cais/rli-public-set) |
-| S6 | `src-github-rli-evaluation-platform-readme` | repository · GitHub | [raw.githubusercontent.com/centerforaisafety/rli\_evaluation\_platform/c...](https://raw.githubusercontent.com/centerforaisafety/rli_evaluation_platform/c101682830aa8985480e847e33737f182ad3efe8/README.md) | [capture 2026-11-09](https://web.archive.org/web/20261109050115/https://raw.githubusercontent.com/centerforaisafety/rli_evaluation_platform/c101682830aa8985480e847e33737f182ad3efe8/README.md) |
-| S7 | `src-epoch-benchmark-data` | dataset-export · Epoch AI | [epoch.ai/data/benchmark\_data.zip](https://epoch.ai/data/benchmark_data.zip) | [capture 2026-09-17](https://web.archive.org/web/20260917172847/https://epoch.ai/data/benchmark_data.zip) |
-| S8 | `src-remotelabor-ai-home` | blog-post · Center for AI Safety and Scale AI | [www.remotelabor.ai/](https://www.remotelabor.ai/) | none (withheld) |
+| S5 | `src-scale-labs-rli-leaderboard-2026-12-21` | leaderboard-page · Scale AI (Scale Labs) | [labs.scale.com/leaderboard/rli](https://labs.scale.com/leaderboard/rli) | [capture 2026-12-22](https://web.archive.org/web/20261222042552/https://labs.scale.com/leaderboard/rli) |
+| S6 | `src-hf-api-cais-rli-public-set` | dataset-card · Hugging Face | [huggingface.co/api/datasets/cais/rli-public-set](https://huggingface.co/api/datasets/cais/rli-public-set) | [capture 2026-11-09](https://web.archive.org/web/20261109054357/https://huggingface.co/api/datasets/cais/rli-public-set) |
+| S7 | `src-github-rli-evaluation-platform-readme` | repository · GitHub | [raw.githubusercontent.com/centerforaisafety/rli\_evaluation\_platform/c...](https://raw.githubusercontent.com/centerforaisafety/rli_evaluation_platform/c101682830aa8985480e847e33737f182ad3efe8/README.md) | [capture 2026-11-09](https://web.archive.org/web/20261109050115/https://raw.githubusercontent.com/centerforaisafety/rli_evaluation_platform/c101682830aa8985480e847e33737f182ad3efe8/README.md) |
+| S8 | `src-epoch-benchmark-data` | dataset-export · Epoch AI | [epoch.ai/data/benchmark\_data.zip](https://epoch.ai/data/benchmark_data.zip) | [capture 2026-09-17](https://web.archive.org/web/20260917172847/https://epoch.ai/data/benchmark_data.zip) |
+| S9 | `src-remotelabor-ai-home` | blog-post · Center for AI Safety and Scale AI | [www.remotelabor.ai/](https://www.remotelabor.ai/) | none (withheld) |
 
-**Evidence** (48 quoted fields), by checklist area:
+**Evidence** (49 quoted fields), by checklist area:
 
 #### remote-labor-index · Identity and id
 
@@ -173,6 +174,8 @@ Considered and rejected:
 
 - `learned_entrant_evidence` = system Opus 5.5 · [S4][remote-labor-index-s4]
   > Performance Comparison 1 Opus 5.5 21.25
+- `learned_entrant_evidence` = system Claude Fable 5.2 · [S5][remote-labor-index-s5]
+  > 1 Claude Fable 5.2 41.25
 - `ground_truth_source` = expert-panel · [S2][remote-labor-index-s2]
   - why: The reference for each project is the deliverable a professional produced and was paid for, with the brief and inputs that professional supplied; trained evaluators apply it.
   > For each project, the brief and input files are provided by the professional who produced the human deliverable.
@@ -186,7 +189,7 @@ Considered and rejected:
 - `execution.reproducibility_tier` = not-independently-reproducible · [S2][remote-labor-index-s2]
   - why: Only the maintainers hold the 230 scored projects, and their evaluators produce the scores.
   > To protect PII and prevent benchmark contamination, we maintain a private test set of 230 projects used for quantitative evaluation.
-- `execution.harness` = The RLI evaluation platform (centerforaisafety/rli\_evaluation\_platform), a web viewer that renders deliverables and generates AI-versus-human comparison links for evaluators. The generation scaffolds of the paper (Scale AI's computer-use agent, an augmented OpenHands) and of 2026 are not released. · [S6][remote-labor-index-s6]
+- `execution.harness` = The RLI evaluation platform (centerforaisafety/rli\_evaluation\_platform), a web viewer that renders deliverables and generates AI-versus-human comparison links for evaluators. The generation scaffolds of the paper (Scale AI's computer-use agent, an augmented OpenHands) and of 2026 are not released. · [S7][remote-labor-index-s7]
   > A web-based platform for conducting qualitative evaluations of AI deliverables on the RLI public set.
 - `aggregation_policy` = official-aggregate · [S4][remote-labor-index-s4]
   - why: One automation rate over the private set per agent is the headline, which CAIS keeps as its primary metric.
@@ -208,13 +211,13 @@ Considered and rejected:
   > For the long-tail data, some human deliverables exist online, but not in a form that can be downloaded and presented as the full deliverable.
 - `data.ceiling_anchor_type` = expert-average · [S2][remote-labor-index-s2]
   > Human deliverable completes the project: The gold-standard human deliverable successfully completes the project, such that a reasonable client would accept it as the commissioned work.
-- `data.dataset_licence` = Apache-2.0 · [S5][remote-labor-index-s5]
+- `data.dataset_licence` = Apache-2.0 · [S6][remote-labor-index-s6]
   > license:apache-2.0
 - `data.size` = count 240; unit projects; subset the full benchmark · [S2][remote-labor-index-s2]
   > The final dataset comprises 240 projects.
 - `data.size` = count 230; unit projects; subset private test set, used for every quantitative score · [S4][remote-labor-index-s4]
   > Private Set: 230 projects are used for all quantitative leaderboard evaluation.
-- `data.size` = count 10; unit projects; subset public set · [S5][remote-labor-index-s5]
+- `data.size` = count 10; unit projects; subset public set · [S6][remote-labor-index-s6]
   > This dataset contains project folders organized by project ID (public\_001 through public\_010).
 - `data.size` = count 23; unit Upwork work categories; subset the full benchmark · [S2][remote-labor-index-s2]
   > our final dataset covers 23 categories of work
@@ -239,9 +242,9 @@ Considered and rejected:
 
 #### remote-labor-index · Lifecycle and activity
 
-- `lifecycle` = active · [S4][remote-labor-index-s4]
-  - why: Scale Labs' board ranks 21 agents and shows a row marked new; the newest row in its page data was added on 2026-10-22, and CAIS said in July 2026 it will keep adding major releases.
-  > Gemini Argon 4 NEW 17.08
+- `lifecycle` = active · [S5][remote-labor-index-s5]
+  - why: Scale Labs' board ranks 26 rows read on 2026-12-21 and shows a row marked new; the newest row in its page data was added on 2026-11-29, and CAIS said in July 2026 it will keep adding major releases.
+  > 2 Gemini 4 Neon NEW 23.33
 - `activity` = accepting-submissions · [S3][remote-labor-index-s3]
   - why: A route for entering a system, by request to the evaluators, is open now.
   > To have a model evaluated
@@ -250,7 +253,7 @@ Considered and rejected:
 
 1. (field `domain`) Family. RLI is the taxonomy's own example for society-econ-law, and OSWorld 2.0 its near miss in agents-tooluse. The entry reads RLI's scored quantity as the economic value of the output (a client's acceptance against a professional's paid deliverable), with long-horizon-autonomy secondary. A reviewer may weigh the agentic setup more and make agents-tooluse primary. · [S3][remote-labor-index-s3]
    > at a quality a paying client would actually accept
-2. (field `data.size`) The denominator. The paper and the board say the 230 private projects carry every quantitative score, but every published rate read here is a whole multiple of 1/240, not 1/230 (21.25% is 51/240, 2.5% is 6/240, 0.83% is 2/240; our arithmetic, not a quoted figure). Whether the rates are computed over all 240 projects should be confirmed before any claim is stored. · [S2][remote-labor-index-s2]
+2. (field `data.size`) The denominator. The paper and the board say the 230 private projects carry every quantitative score, but every published rate read here is a whole multiple of 1/240, not 1/230 (41.25% is 99/240, 21.25% is 51/240, 2.5% is 6/240, 0.83% is 2/240; our arithmetic, not a quoted figure). Whether the rates are computed over all 240 projects should be confirmed before any claim is stored. · [S2][remote-labor-index-s2]
    > AI agents perform near the floor on RLI, with the highest-performing agent achieving an automation rate of 2.5%.
 3. (field `versions`) Elicitation drift. The July 2026 results run Anthropic and OpenAI models in Claude Code and Codex CLI with computer use, up to 24 hours, $50 per project ($150 for one model) and a worker-critic loop; the release rows used Scale AI's computer-use scaffold or OpenHands, one hour and $30. The board mixes both with no label. The entry records this as conditions with versions empty; a reviewer may prefer a revision with version\_kind. · [S3][remote-labor-index-s3]
    > we have standardized on running each model in the strongest industry scaffold for its family, with only minor modifications
@@ -267,7 +270,7 @@ Considered and rejected:
 10. (field `aggregation_policy`) The board's Cost Savings is defined as an average across projects; the paper's autoflation is the reduction in the cost of the whole bundle. The two may not be the same quantity. Grok 4, in the paper's table and in CAIS's 2026 chart, is absent from the board read here. · [S4][remote-labor-index-s4]
    > Cost Savings: The percentage reduction in cost from using an AI agent, averaged across all projects.
 11. (field `curation.sources`) Withheld Sources. CAIS's post (an author byline and a named contact's e-mail address) and remotelabor.ai (every author with personal homepage and scholar links) were set to withheld; the lead should confirm, or archive them. The CAIS dashboard was not read.
-12. (field `released`) Epoch's export lists the Remote Labor Index with its Score column (its source for current use), and the stub's date, 2025-10-29, is a day before the arXiv v1 used for released. · [S7][remote-labor-index-s7]
+12. (field `released`) Epoch's export lists the Remote Labor Index with its Score column (its source for current use), and the stub's date, 2025-10-29, is a day before the arXiv v1 used for released. · [S8][remote-labor-index-s8]
    > Remote Labor Index,True,rli\_external.csv,Score,1.0,0.0,1.0,2025-10-29
 
 **Reviewer checklist** for `remote-labor-index`:
@@ -285,18 +288,19 @@ Considered and rejected:
 [remote-labor-index-s2]: https://arxiv.org/pdf/2510.26787v1
 [remote-labor-index-s3]: https://safe.ai/blog/significant-increase-in-digital-labor-automation
 [remote-labor-index-s4]: https://labs.scale.com/leaderboard/rli
-[remote-labor-index-s5]: https://huggingface.co/api/datasets/cais/rli-public-set
-[remote-labor-index-s6]: https://raw.githubusercontent.com/centerforaisafety/rli_evaluation_platform/c101682830aa8985480e847e33737f182ad3efe8/README.md
-[remote-labor-index-s7]: https://epoch.ai/data/benchmark_data.zip
-[remote-labor-index-s8]: https://www.remotelabor.ai/
+[remote-labor-index-s5]: https://labs.scale.com/leaderboard/rli
+[remote-labor-index-s6]: https://huggingface.co/api/datasets/cais/rli-public-set
+[remote-labor-index-s7]: https://raw.githubusercontent.com/centerforaisafety/rli_evaluation_platform/c101682830aa8985480e847e33737f182ad3efe8/README.md
+[remote-labor-index-s8]: https://epoch.ai/data/benchmark_data.zip
+[remote-labor-index-s9]: https://www.remotelabor.ai/
 
 ### 2.2 Finance Agent Benchmark (finance-agent-benchmark)
 
-`data/benchmarks/society-econ-law/finance-agent-benchmark.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-08 · last verified 2026-12-08
+`data/benchmarks/society-econ-law/finance-agent-benchmark.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-08 · last verified 2026-12-21
 
 *Analyst questions over SEC filings, answered by a model with tools and judged against expert rubrics; private test set.*
 
-A benchmark from Vals AI of the research an entry-level financial analyst does on public companies' SEC filings. Experts from banks, hedge funds and private equity wrote each question with a reference answer, the documents needed and the steps to the answer, and a second expert reviewed it. A model answers inside Vals' own agent harness, which gives it tools to search EDGAR and the web, fetch and parse pages and query what it stored (v2 adds a calculator and price history), and its final answer is graded by an LLM judge against rubric checks drawn from the expert's answer, with a check that nothing contradicts it. v1 (May 2025) has 537 questions in nine categories, from quantitative retrieval to market analysis; 50 are public under CC BY 4.0, 150 form a private validation set Vals licenses, and 337 are a test set that never leaves Vals. v1.1 (early 2026) re-dated questions, moved search to Tavily and judged by the mode of three GPT-5.2 calls. v2 replaced the questions and taxonomy (27 public, 450 private validation, 450 test), added dealbreaker-gated partial credit and a three-model jury, and runs each model three times; v2.1 (November 2026) fixed questions and rubrics, changed the jury and fails hedged answers, on 449 test questions. Every published score is on the private test set, run by Vals on its leaderboard. The paper's best model, o3, scored 46.8%; on v2.1 the top score is 67.85%.
+A benchmark from Vals AI of the research an entry-level financial analyst does on public companies' SEC filings. Experts from banks, hedge funds and private equity wrote each question with a reference answer, the documents needed and the steps to the answer, and a second expert reviewed it. A model answers inside Vals' own agent harness, which gives it tools to search EDGAR and the web, fetch and parse pages and query what it stored (v2 adds a calculator and price history), and its final answer is graded by an LLM judge against rubric checks drawn from the expert's answer, with a check that nothing contradicts it. v1 (May 2025) has 537 questions in nine categories, from quantitative retrieval to market analysis; 50 are public under CC BY 4.0, 150 form a private validation set Vals licenses, and 337 are a test set that never leaves Vals. v1.1 (early 2026) re-dated questions, moved search to Tavily and judged by the mode of three GPT-5.2 calls. v2 replaced the questions and taxonomy (27 public, 450 private validation, 450 test), added dealbreaker-gated partial credit and a three-model jury, and runs each model three times; v2.1 (November 2026) fixed questions and rubrics, changed the jury and fails hedged answers, on 449 test questions. Every published score is on the private test set, run by Vals on its leaderboard. The paper's best model, o3, scored 46.8%; on v2.1 the top score is 69.47% (December 2026).
 
 | Classification | |
 | --- | --- |
@@ -325,16 +329,18 @@ A benchmark from Vals AI of the research an entry-level financial analyst does o
 | S4 | `src-vals-ai-fabv2-1` | leaderboard-page · Vals AI | [www.vals.ai/benchmarks/fabv2-1](https://www.vals.ai/benchmarks/fabv2-1) | none (withheld) |
 | S5 | `src-vals-ai-methodology` | documentation · Vals AI | [www.vals.ai/methodology](https://www.vals.ai/methodology) | [capture 2026-10-28](https://web.archive.org/web/20261028150551/https://www.vals.ai/methodology) |
 | S6 | `src-arxiv-2608-16386-v2` | preprint · arXiv | [arxiv.org/pdf/2608.16386v2](https://arxiv.org/pdf/2608.16386v2) | none (not-required) |
-| S7 | `src-vals-ai-fabv2` | leaderboard-page · Vals AI | [www.vals.ai/benchmarks/fabv2](https://www.vals.ai/benchmarks/fabv2) | none (withheld) |
-| S8 | `src-vals-ai-about` | documentation · Vals AI | [www.vals.ai/about](https://www.vals.ai/about) | [capture 2026-11-06](https://web.archive.org/web/20261106225410/https://www.vals.ai/about) |
-| S9 | `src-vals-ai-finance-agent-v1` | leaderboard-page · Vals AI | [www.vals.ai/benchmarks/finance\_agent\_v1](https://www.vals.ai/benchmarks/finance_agent_v1) | none (withheld) |
-| S10 | `src-github-vals-finance-agent-v2-readme` | repository · GitHub | [raw.githubusercontent.com/vals-ai/finance-agent-v2/cb0fc56f4bfadd1b23...](https://raw.githubusercontent.com/vals-ai/finance-agent-v2/cb0fc56f4bfadd1b23d5af0de04e927dc7794568/README.md) | [capture 2026-11-09](https://web.archive.org/web/20261109054206/https://raw.githubusercontent.com/vals-ai/finance-agent-v2/cb0fc56f4bfadd1b23d5af0de04e927dc7794568/README.md) |
-| S11 | `src-hf-vals-finance-agent-benchmark-card-9af00c2` | dataset-card · Hugging Face | [huggingface.co/datasets/vals-ai/finance\_agent\_benchmark/raw/9af00c23b...](https://huggingface.co/datasets/vals-ai/finance_agent_benchmark/raw/9af00c23bb9450d29ba6c87b2a1b30364b7c9d52/README.md) | [capture 2026-12-11](https://web.archive.org/web/20261211142050/https://huggingface.co/datasets/vals-ai/finance_agent_benchmark/raw/9af00c23bb9450d29ba6c87b2a1b30364b7c9d52/README.md) |
-| S12 | `src-vals-ai-finance-agent` | leaderboard-page · Vals AI | [www.vals.ai/benchmarks/finance\_agent](https://www.vals.ai/benchmarks/finance_agent) | none (withheld) |
-| S13 | `src-github-vals-finance-agent-readme` | repository · GitHub | [raw.githubusercontent.com/vals-ai/finance-agent/cd06ce750070c0b3311c1...](https://raw.githubusercontent.com/vals-ai/finance-agent/cd06ce750070c0b3311c132c9ef67a673fbf85d0/README.md) | [capture 2026-11-09](https://web.archive.org/web/20261109052147/https://raw.githubusercontent.com/vals-ai/finance-agent/cd06ce750070c0b3311c132c9ef67a673fbf85d0/README.md) |
-| S14 | `src-hf-api-vals-finance-agent` | dataset-card · Hugging Face | [huggingface.co/api/datasets/vals-ai/finance\_agent](https://huggingface.co/api/datasets/vals-ai/finance_agent) | [capture 2026-12-11](https://web.archive.org/web/20261211142035/https://huggingface.co/api/datasets/vals-ai/finance_agent) |
+| S7 | `src-vals-ai-fabv2-1-2026-12-21` | leaderboard-page · Vals AI | [www.vals.ai/benchmarks/fabv2-1](https://www.vals.ai/benchmarks/fabv2-1) | none (withheld) |
+| S8 | `src-vals-ai-fabv2` | leaderboard-page · Vals AI | [www.vals.ai/benchmarks/fabv2](https://www.vals.ai/benchmarks/fabv2) | none (withheld) |
+| S9 | `src-vals-ai-about` | documentation · Vals AI | [www.vals.ai/about](https://www.vals.ai/about) | [capture 2026-11-06](https://web.archive.org/web/20261106225410/https://www.vals.ai/about) |
+| S10 | `src-vals-ai-finance-agent-v1-2026-12-21` | leaderboard-page · Vals AI | [www.vals.ai/benchmarks/finance\_agent\_v1](https://www.vals.ai/benchmarks/finance_agent_v1) | none (withheld) |
+| S11 | `src-github-vals-finance-agent-v2-readme` | repository · GitHub | [raw.githubusercontent.com/vals-ai/finance-agent-v2/cb0fc56f4bfadd1b23...](https://raw.githubusercontent.com/vals-ai/finance-agent-v2/cb0fc56f4bfadd1b23d5af0de04e927dc7794568/README.md) | [capture 2026-11-09](https://web.archive.org/web/20261109054206/https://raw.githubusercontent.com/vals-ai/finance-agent-v2/cb0fc56f4bfadd1b23d5af0de04e927dc7794568/README.md) |
+| S12 | `src-hf-vals-finance-agent-benchmark-card-9af00c2` | dataset-card · Hugging Face | [huggingface.co/datasets/vals-ai/finance\_agent\_benchmark/raw/9af00c23b...](https://huggingface.co/datasets/vals-ai/finance_agent_benchmark/raw/9af00c23bb9450d29ba6c87b2a1b30364b7c9d52/README.md) | [capture 2026-12-11](https://web.archive.org/web/20261211142050/https://huggingface.co/datasets/vals-ai/finance_agent_benchmark/raw/9af00c23bb9450d29ba6c87b2a1b30364b7c9d52/README.md) |
+| S13 | `src-vals-ai-finance-agent` | leaderboard-page · Vals AI | [www.vals.ai/benchmarks/finance\_agent](https://www.vals.ai/benchmarks/finance_agent) | none (withheld) |
+| S14 | `src-github-vals-finance-agent-readme` | repository · GitHub | [raw.githubusercontent.com/vals-ai/finance-agent/cd06ce750070c0b3311c1...](https://raw.githubusercontent.com/vals-ai/finance-agent/cd06ce750070c0b3311c132c9ef67a673fbf85d0/README.md) | [capture 2026-11-09](https://web.archive.org/web/20261109052147/https://raw.githubusercontent.com/vals-ai/finance-agent/cd06ce750070c0b3311c132c9ef67a673fbf85d0/README.md) |
+| S15 | `src-vals-ai-finance-agent-v1` | leaderboard-page · Vals AI | [www.vals.ai/benchmarks/finance\_agent\_v1](https://www.vals.ai/benchmarks/finance_agent_v1) | none (withheld) |
+| S16 | `src-hf-api-vals-finance-agent` | dataset-card · Hugging Face | [huggingface.co/api/datasets/vals-ai/finance\_agent](https://huggingface.co/api/datasets/vals-ai/finance_agent) | [capture 2026-12-11](https://web.archive.org/web/20261211142035/https://huggingface.co/api/datasets/vals-ai/finance_agent) |
 
-**Evidence** (44 quoted fields), by checklist area:
+**Evidence** (45 quoted fields), by checklist area:
 
 #### finance-agent-benchmark · Identity and id
 
@@ -386,6 +392,8 @@ Considered and rejected:
 
 - `learned_entrant_evidence` = system Claude Opus 5.5 · [S4][finance-agent-benchmark-s4]
   > As of November 5, 2026, Claude Opus 5.5 ranks first on Finance Agent with 67.85%
+- `learned_entrant_evidence` = system Claude Fable 5.2 · [S7][finance-agent-benchmark-s7]
+  > As of December 21, 2026, Claude Fable 5.2 ranks first on Finance Agent with 69.47%
 - `ground_truth_source` = expert-panel · [S3][finance-agent-benchmark-s3]
   - why: The reference answers, documents and solution steps are the experts' own, peer-reviewed by a second expert; the judge applies rubrics drawn from them.
   > Each entry includes the question, ground-truth answer, necessary source documents, and a step-by-step solution approach.
@@ -397,12 +405,12 @@ Considered and rejected:
 - `execution.compute_tier` = api-credits-only · [S3][finance-agent-benchmark-s3]
   - why: A run is calls to the model's API, the judge models and the paid tool services (SEC-API, Tavily or SerpAPI, and a price-data API in v2) on an ordinary machine.
   > All experiments were lightweight in terms of memory and compute, as they primarily involved API calls.
-- `execution.reproducibility_tier` = not-independently-reproducible · [S8][finance-agent-benchmark-s8]
+- `execution.reproducibility_tier` = not-independently-reproducible · [S9][finance-agent-benchmark-s9]
   - why: The headline scores are on a test set only Vals holds, which the tier's inclusion test covers.
   > Scores are based on our privately held test sets to preserve the integrity and signal of our results.
 - `execution.reproducibility_blockers` = private-test-set, live-world-state · [S3][finance-agent-benchmark-s3]
   > Our proposed FinanceAgent Benchmark addresses this gap with live EDGAR access, expert-written contemporary tasks, and strict grounding in evidence.
-- `execution.harness` = vals-ai/finance-agent for v1 and v1.1, vals-ai/finance-agent-v2 for v2 and v2.1 (the agent, built on Vals' model library) · [S10][finance-agent-benchmark-s10]
+- `execution.harness` = vals-ai/finance-agent for v1 and v1.1, vals-ai/finance-agent-v2 for v2 and v2.1 (the agent, built on Vals' model library) · [S11][finance-agent-benchmark-s11]
   > The default configuration is the one we used to run the benchmark.
 - `aggregation_policy` = official-aggregate · [S4][finance-agent-benchmark-s4]
   - why: One headline over the test set per version, with category breakdowns published beside it.
@@ -433,7 +441,7 @@ Considered and rejected:
   > Public (27 open-source samples), Private Validation (450 samples available for license), and Test (449 samples)
 - `data.size` = count 450; unit questions; subset v2 and v2.1 private validation set (licensed) · [S4][finance-agent-benchmark-s4]
   > Public (27 open-source samples), Private Validation (450 samples available for license), and Test (449 samples)
-- `data.size` = count 450; unit questions; subset v2 test set (private) · [S7][finance-agent-benchmark-s7]
+- `data.size` = count 450; unit questions; subset v2 test set (private) · [S8][finance-agent-benchmark-s8]
   > Private Validation (450 samples available for license), and Test (450 samples)
 - `data.size` = count 537; unit expert-authored questions in nine categories; subset v1 and v1.1, all splits · [S3][finance-agent-benchmark-s3]
   > The experts then crafted 537 questions across nine task categories
@@ -448,11 +456,11 @@ Considered and rejected:
 
 #### finance-agent-benchmark · Governance and independence
 
-- `governance.maintainer` = Vals AI, Inc. · [S8][finance-agent-benchmark-s8]
+- `governance.maintainer` = Vals AI, Inc. · [S9][finance-agent-benchmark-s9]
   - why: Vals wrote and funded the paper, holds the datasets, the two harness repositories (vals-ai on GitHub and Hugging Face) and the test sets, and runs the only leaderboard.
   > These benchmarks, including Finance Agent, have rapidly become industry standards.
-- `governance.submission_process` = maintainer-run · [S9][finance-agent-benchmark-s9]
-  > Since performance on this benchmark has saturated, we no longer run this benchmark on new model releases.
+- `governance.submission_process` = maintainer-run · [S10][finance-agent-benchmark-s10]
+  > Finance Agent v1 has been superseded by Finance Agent v2.1. We no longer run this benchmark on new model releases.
 - `governance.independence_flags` = flag single-evaluator-private-test-set · [S5][finance-agent-benchmark-s5]
   > Test Set: This dataset remains private at all times, and is the only dataset used for the proprietary benchmark results we publish.
 - `governance.independence_flags` = flag grader-from-evaluated-party · [S4][finance-agent-benchmark-s4]
@@ -460,34 +468,34 @@ Considered and rejected:
 
 #### finance-agent-benchmark · Lifecycle and activity
 
-- `lifecycle` = active · [S4][finance-agent-benchmark-s4]
-  - why: Vals runs new models on v2.1 and updated its board on 2026-11-05; v1 and v2 are archived and no longer run, which is version standing within an active family.
-  > As of November 5, 2026, Claude Opus 5.5 ranks first on Finance Agent with 67.85%
+- `lifecycle` = active · [S7][finance-agent-benchmark-s7]
+  - why: Vals runs new models on v2.1 and updated its board on 2026-12-21; v1 and v2 are archived and no longer run, which is version standing within an active family.
+  > As of December 21, 2026, Claude Fable 5.2 ranks first on Finance Agent with 69.47%
 - `activity` = no-submission-channel · [S5][finance-agent-benchmark-s5]
   - why: Every published score is Vals' own run on its private test set.
   > Test Set: This dataset remains private at all times, and is the only dataset used for the proprietary benchmark results we publish.
 
 **Open review checks** (12):
 
-1. (field `external_ids`) external\_ids.huggingface still names vals-ai/finance\_agent\_benchmark, the v1 set, whose card now calls itself legacy and points to vals-ai/finance\_agent, where each release is a tag (v1, v2.1); dataset\_url has moved there. Whether the external id should follow is a curator's call, as the id also keys identity matching. · [S11][finance-agent-benchmark-s11]
+1. (field `external_ids`) external\_ids.huggingface still names vals-ai/finance\_agent\_benchmark, the v1 set, whose card now calls itself legacy and points to vals-ai/finance\_agent, where each release is a tag (v1, v2.1); dataset\_url has moved there. Whether the external id should follow is a curator's call, as the id also keys identity matching. · [S12][finance-agent-benchmark-s12]
    > with each release as a tag (v1, v2.1)
 2. (field `domain.primary`) Family. The entry is placed in society-econ-law/financial-analysis with agents-tooluse/tool-api-calling secondary, although APEX-Agents, also expert-rubric grading of what a tool-using agent returned on finance work, was placed in agents-tooluse. The difference drawn here is that the scored quantity is the financial answer's correctness against an expert's, the loop is Vals' fixed harness, and no environment state or tool use is graded. A reviewer may rule that the agents-tooluse inclusion test ("the result it returned") takes it. · [S5][finance-agent-benchmark-s5]
    > Models are called through a fixed harness that we control, so that differences in scores reflect the model rather than the scaffold.
 3. (field `versions`) Identity. v2 has new questions, a new taxonomy, new grading and its own repository, so it could be a separate benchmark linked by lineage; it is kept a version (edition) because the maintainer, the name, the page family and the citation are the same and v2.1 calls itself a revision built on v1.1. The id is proposed from the paper's title; Vals' pages say "Finance Agent". · [S4][finance-agent-benchmark-s4]
    > Finance Agent v2.1 is a revision of Finance Agent v2, which built on Finance Agent v1.1, with question and rubric fixes from expert reviews.
-4. (field `versions`) v1.1 is recorded as a revision of v1's 537 questions on the page's split counts, but the page says quality control changed the data; whether any items were replaced is not stated. · [S12][finance-agent-benchmark-s12]
+4. (field `versions`) v1.1 is recorded as a revision of v1's 537 questions on the page's split counts, but the page says quality control changed the data; whether any items were replaced is not stated. · [S13][finance-agent-benchmark-s13]
    > AfterQuery ran quality control on the benchmark data using finance experts
 5. (field `governance.independence_flags`) evaluator-sells-evaluations is not set. Vals licenses the private validation sets to companies for internal validation and runs a gated evaluation platform, which is close to selling evaluation; no page read says it sells evaluations of the ranked systems. · [S5][finance-agent-benchmark-s5]
    > Private Validation Set: A larger, privately held dataset, which we license to companies for their own internal validation.
-6. (field `governance.independence_flags`) grader-from-evaluated-party rests on the v2.1 jurors appearing on the same board. The v1 judge is not named in the paper, so v1 cannot be checked. · [S4][finance-agent-benchmark-s4]
-   > 5 Claude Sonnet 5.5 67.28%
+6. (field `governance.independence_flags`) grader-from-evaluated-party rests on the v2.1 jurors appearing on the same board. The v1 judge is not named in the paper, so v1 cannot be checked. · [S7][finance-agent-benchmark-s7]
+   > 8 Claude Sonnet 5.5 67.28%
 7. (field `data.access`) The paper says the private validation set is available to researchers upon request; the pages and the methodology say it is licensed to companies. The access note records both; a reviewer may want a dated history entry. · [S3][finance-agent-benchmark-s3]
    > a private validation set (150 samples available to researchers upon request)
-8. (field `execution.harness_availability`) harness\_availability is reference-implementation-only because neither repository holds a grader and both READMEs require the gated Vals platform. The paper's appendix describes evaluation scripts in the repository; if they were there once, the history is unrecorded. · [S13][finance-agent-benchmark-s13]
+8. (field `execution.harness_availability`) harness\_availability is reference-implementation-only because neither repository holds a grader and both READMEs require the gated Vals platform. The paper's appendix describes evaluation scripts in the repository; if they were there once, the history is unrecorded. · [S14][finance-agent-benchmark-s14]
    > Access to the Vals platform is gated and requires approval.
 9. (field `data.contamination_risk`) contamination\_risk low rests on the test set never being released. The test questions go to every provider's API on each run, and their answers are in public filings; no source weighs either, and medium is arguable.
 10. (field `activity`) activity no-submission-channel. Vals' methodology mentions custom scaffolds from teams it works with and evaluating products, and its contact form invites builders; none is a stated route for entering a result.
-11. (field `reference_conditions`) model-graded-judge needs reference\_conditions naming the judge and its version (v2.1's jury of GPT-6.1 Sol, Gemini 3.8 Flash and Claude Sonnet 5.5; GPT-5.2 for v1.1); no conditions record exists, and writing one was outside this task's write scope. · [S12][finance-agent-benchmark-s12]
+11. (field `reference_conditions`) model-graded-judge needs reference\_conditions naming the judge and its version (v2.1's jury of GPT-6.1 Sol, Gemini 3.8 Flash and Claude Sonnet 5.5; GPT-5.2 for v1.1); no conditions record exists, and writing one was outside this task's write scope. · [S13][finance-agent-benchmark-s13]
    > The evaluator model was upgraded to GPT-5.2.
 12. (field `lineage`) Lineage. An IPO Finance Agent benchmark "beyond Finance Agent v2" (arXiv 2606.23032) was found by search and not read; if it is another maintainer's derivative, it is a fork to record.
 
@@ -508,14 +516,16 @@ Considered and rejected:
 [finance-agent-benchmark-s4]: https://www.vals.ai/benchmarks/fabv2-1
 [finance-agent-benchmark-s5]: https://www.vals.ai/methodology
 [finance-agent-benchmark-s6]: https://arxiv.org/pdf/2608.16386v2
-[finance-agent-benchmark-s7]: https://www.vals.ai/benchmarks/fabv2
-[finance-agent-benchmark-s8]: https://www.vals.ai/about
-[finance-agent-benchmark-s9]: https://www.vals.ai/benchmarks/finance_agent_v1
-[finance-agent-benchmark-s10]: https://raw.githubusercontent.com/vals-ai/finance-agent-v2/cb0fc56f4bfadd1b23d5af0de04e927dc7794568/README.md
-[finance-agent-benchmark-s11]: https://huggingface.co/datasets/vals-ai/finance_agent_benchmark/raw/9af00c23bb9450d29ba6c87b2a1b30364b7c9d52/README.md
-[finance-agent-benchmark-s12]: https://www.vals.ai/benchmarks/finance_agent
-[finance-agent-benchmark-s13]: https://raw.githubusercontent.com/vals-ai/finance-agent/cd06ce750070c0b3311c132c9ef67a673fbf85d0/README.md
-[finance-agent-benchmark-s14]: https://huggingface.co/api/datasets/vals-ai/finance_agent
+[finance-agent-benchmark-s7]: https://www.vals.ai/benchmarks/fabv2-1
+[finance-agent-benchmark-s8]: https://www.vals.ai/benchmarks/fabv2
+[finance-agent-benchmark-s9]: https://www.vals.ai/about
+[finance-agent-benchmark-s10]: https://www.vals.ai/benchmarks/finance_agent_v1
+[finance-agent-benchmark-s11]: https://raw.githubusercontent.com/vals-ai/finance-agent-v2/cb0fc56f4bfadd1b23d5af0de04e927dc7794568/README.md
+[finance-agent-benchmark-s12]: https://huggingface.co/datasets/vals-ai/finance_agent_benchmark/raw/9af00c23bb9450d29ba6c87b2a1b30364b7c9d52/README.md
+[finance-agent-benchmark-s13]: https://www.vals.ai/benchmarks/finance_agent
+[finance-agent-benchmark-s14]: https://raw.githubusercontent.com/vals-ai/finance-agent/cd06ce750070c0b3311c132c9ef67a673fbf85d0/README.md
+[finance-agent-benchmark-s15]: https://www.vals.ai/benchmarks/finance_agent_v1
+[finance-agent-benchmark-s16]: https://huggingface.co/api/datasets/vals-ai/finance_agent
 
 ### 2.3 StockBench (stockbench)
 
@@ -709,11 +719,11 @@ Considered and rejected:
 
 ### 2.4 Legal Research Bench (legal-research-bench)
 
-`data/benchmarks/society-econ-law/legal-research-bench.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-28 · last verified 2026-11-28
+`data/benchmarks/society-econ-law/legal-research-bench.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-28 · last verified 2026-12-21
 
 *Attorney-written US legal research questions for a tool-using agent, graded all-pass on expert rubrics.*
 
-A benchmark from Vals AI of the research a junior associate or paralegal does on US law. Practising attorneys wrote each of 413 questions around a novel fact pattern, with a gold answer, the authorities it rests on and a binary rubric, and a second attorney reviewed it; the questions span eight practice areas of federal and state law and are anchored to an answer date where the law may have changed. An agent answers inside Vals' own harness, which gives it CourtListener case-law search, Tavily web search, page parsing, retrieval over what it stored and a submit tool, with three hours per question. An LLM judge (GPT-5.4, chosen after a calibration study against three attorneys) checks every rubric criterion, and a question counts only if all of them pass and every cited authority verifies (all-pass); a weighted partial-credit score is reported beside it. The corpus is split into 5 public questions, 200 private validation questions that Vals licenses and 208 test questions that stay private. The paper's results, for thirteen models, are over all 413 questions (best 42.9%); the board's are over the test split only (101 models; 56.25% at the top on 2026-11-19). The harness is MIT-licensed on GitHub; the answers, rubrics and judge are not released.
+A benchmark from Vals AI of the research a junior associate or paralegal does on US law. Practising attorneys wrote each of 413 questions around a novel fact pattern, with a gold answer, the authorities it rests on and a binary rubric, and a second attorney reviewed it; the questions span eight practice areas of federal and state law and are anchored to an answer date where the law may have changed. An agent answers inside Vals' own harness, which gives it CourtListener case-law search, Tavily web search, page parsing, retrieval over what it stored and a submit tool, with three hours per question. An LLM judge (GPT-5.4, chosen after a calibration study against three attorneys) checks every rubric criterion, and a question counts only if all of them pass and every cited authority verifies (all-pass); a weighted partial-credit score is reported beside it. The corpus is split into 5 public questions, 200 private validation questions that Vals licenses and 208 test questions that stay private. The paper's results, for thirteen models, are over all 413 questions (best 42.9%); the board's are over the test split only. Vals moved the board to v2 on 2026-12-09, revising a subset of test questions and rubrics and letting the harness read PDFs; v1 ended at 58.17% at the top, and v2 had 52 models and 66.83% at the top on 2026-12-21. The harness is MIT-licensed on GitHub; the answers, rubrics and judge are not released.
 
 | Classification | |
 | --- | --- |
@@ -740,12 +750,15 @@ A benchmark from Vals AI of the research a junior associate or paralegal does on
 | S2 | `src-arxiv-2610-00609-v1` | preprint · arXiv | [arxiv.org/pdf/2610.00609v1](https://arxiv.org/pdf/2610.00609v1) | none (not-required) |
 | S3 | `src-vals-ai-legal-research` | leaderboard-page · Vals AI | [www.vals.ai/benchmarks/legal\_research](https://www.vals.ai/benchmarks/legal_research) | none (withheld) |
 | S4 | `src-vals-ai-methodology` | documentation · Vals AI | [www.vals.ai/methodology](https://www.vals.ai/methodology) | [capture 2026-10-28](https://web.archive.org/web/20261028150551/https://www.vals.ai/methodology) |
-| S5 | `src-vals-ai-benchmarks-index` | leaderboard-page · Vals AI | [www.vals.ai/benchmarks](https://www.vals.ai/benchmarks) | [capture 2026-11-26](https://web.archive.org/web/20261126135930/https://www.vals.ai/benchmarks) |
-| S6 | `src-github-vals-legal-research-bench-licence` | repository · GitHub | [raw.githubusercontent.com/vals-ai/legal-research-bench/ef5c3130f076e6...](https://raw.githubusercontent.com/vals-ai/legal-research-bench/ef5c3130f076e6ec9b6e76bd3133a524dbdae565/LICENSE) | [capture 2026-11-28](https://web.archive.org/web/20261128023208/https://raw.githubusercontent.com/vals-ai/legal-research-bench/ef5c3130f076e6ec9b6e76bd3133a524dbdae565/LICENSE) |
-| S7 | `src-github-vals-legal-research-bench-readme` | repository · GitHub | [raw.githubusercontent.com/vals-ai/legal-research-bench/ef5c3130f076e6...](https://raw.githubusercontent.com/vals-ai/legal-research-bench/ef5c3130f076e6ec9b6e76bd3133a524dbdae565/README.md) | [capture 2026-11-28](https://web.archive.org/web/20261128023835/https://raw.githubusercontent.com/vals-ai/legal-research-bench/ef5c3130f076e6ec9b6e76bd3133a524dbdae565/README.md) |
-| S8 | `src-vals-ai-about` | documentation · Vals AI | [www.vals.ai/about](https://www.vals.ai/about) | [capture 2026-11-06](https://web.archive.org/web/20261106225410/https://www.vals.ai/about) |
+| S5 | `src-vals-ai-benchmarks-index-2026-12-21` | leaderboard-page · Vals AI | [www.vals.ai/benchmarks](https://www.vals.ai/benchmarks) | [capture 2026-12-22](https://web.archive.org/web/20261222033827/https://www.vals.ai/benchmarks) |
+| S6 | `src-vals-ai-legal-research-2026-12-21` | leaderboard-page · Vals AI | [www.vals.ai/benchmarks/legal\_research](https://www.vals.ai/benchmarks/legal_research) | none (withheld) |
+| S7 | `src-github-vals-legal-research-bench-licence` | repository · GitHub | [raw.githubusercontent.com/vals-ai/legal-research-bench/ef5c3130f076e6...](https://raw.githubusercontent.com/vals-ai/legal-research-bench/ef5c3130f076e6ec9b6e76bd3133a524dbdae565/LICENSE) | [capture 2026-11-28](https://web.archive.org/web/20261128023208/https://raw.githubusercontent.com/vals-ai/legal-research-bench/ef5c3130f076e6ec9b6e76bd3133a524dbdae565/LICENSE) |
+| S8 | `src-github-vals-legal-research-bench-readme` | repository · GitHub | [raw.githubusercontent.com/vals-ai/legal-research-bench/ef5c3130f076e6...](https://raw.githubusercontent.com/vals-ai/legal-research-bench/ef5c3130f076e6ec9b6e76bd3133a524dbdae565/README.md) | [capture 2026-11-28](https://web.archive.org/web/20261128023835/https://raw.githubusercontent.com/vals-ai/legal-research-bench/ef5c3130f076e6ec9b6e76bd3133a524dbdae565/README.md) |
+| S9 | `src-vals-ai-about` | documentation · Vals AI | [www.vals.ai/about](https://www.vals.ai/about) | [capture 2026-11-06](https://web.archive.org/web/20261106225410/https://www.vals.ai/about) |
+| S10 | `src-vals-ai-legal-research-v1-2026-12-21` | leaderboard-page · Vals AI | [www.vals.ai/benchmarks/legal\_research\_v1](https://www.vals.ai/benchmarks/legal_research_v1) | none (withheld) |
+| S11 | `src-vals-ai-benchmarks-index` | leaderboard-page · Vals AI | [www.vals.ai/benchmarks](https://www.vals.ai/benchmarks) | [capture 2026-11-26](https://web.archive.org/web/20261126135930/https://www.vals.ai/benchmarks) |
 
-**Evidence** (39 quoted fields), by checklist area:
+**Evidence** (40 quoted fields), by checklist area:
 
 #### legal-research-bench · Identity and id
 
@@ -800,6 +813,8 @@ Considered and rejected:
 
 - `learned_entrant_evidence` = system Gemini 4 Neon · [S3][legal-research-bench-s3]
   > As of November 19, 2026, Gemini 4 Neon ranks first on Legal Research Bench with 56.25%
+- `learned_entrant_evidence` = system Astra for Law · [S6][legal-research-bench-s6]
+  > As of December 21, 2026, Astra for Law ranks first on Legal Research Bench with 66.83%
 - `ground_truth_source` = expert-panel · [S2][legal-research-bench-s2]
   - why: The gold answers, source lists and rubrics are the attorneys' own, each reviewed by at least one more attorney; the judge applies the rubrics.
   > Each LRB item is authored by practicing U.S. attorneys and consists of an open-ended legal research question, a gold answer, a curated source list, and a binary grading rubric
@@ -808,15 +823,15 @@ Considered and rejected:
   > The Test set will remain private. All results reported on this page are based solely on the Test set to prevent overfitting.
 - `task` = exists true; input an open-ended US legal research question on a novel fact pattern, such as whether a Virginia company that leases trailers under a finance lease may stop paying after the manufacturer's bankruptcy, anchored to an answer date where the law may have changed, the harness's prompt and five tools, CourtListener case-law search, Tavily web search, page parsing into a store, retrieval over the stored documents, and a final-answer submission; output Tool calls under a three-hour wall-clock limit, then a final answer with its cited authorities, submitted through the submission tool.; scoring The judge marks each binary criterion of the question's rubric met or not; a source check fails the answer if a cited URL is invalid or does not support the authority claimed. All-pass, the share of questions with every criterion met and the check passed, is the headline; weighted pass, the share of rubric weight earned, is reported beside it. · [S2][legal-research-bench-s2]
   > Criteria are weighted \[+1\], \[+2\], or \[+3\], with at least one \[+3\] item capturing the central legal conclusion.
-- `execution.compute_tier` = api-credits-only · [S7][legal-research-bench-s7]
+- `execution.compute_tier` = api-credits-only · [S8][legal-research-bench-s8]
   - why: A run is calls to the model's API, the judge and the Tavily and CourtListener APIs from an ordinary machine; the README asks only for API keys.
   > LLM API Keys (only set the ones you plan on using)
-- `execution.reproducibility_tier` = not-independently-reproducible · [S8][legal-research-bench-s8]
+- `execution.reproducibility_tier` = not-independently-reproducible · [S9][legal-research-bench-s9]
   - why: The board's scores are on a test split only Vals holds, which the tier's inclusion test covers.
   > Scores are based on our privately held test sets to preserve the integrity and signal of our results.
-- `execution.reproducibility_blockers` = private-test-set, live-world-state · [S7][legal-research-bench-s7]
+- `execution.reproducibility_blockers` = private-test-set, live-world-state · [S8][legal-research-bench-s8]
   > Search the web for information (via Tavily)
-- `execution.harness` = vals-ai/legal-research-bench (the legal\_agent package, run with the legal-research command and built on Vals' model library) · [S7][legal-research-bench-s7]
+- `execution.harness` = vals-ai/legal-research-bench (the legal\_agent package, run with the legal-research command and built on Vals' model library) · [S8][legal-research-bench-s8]
   > The default configuration is the one we used to run the benchmark.
 - `aggregation_policy` = official-aggregate · [S2][legal-research-bench-s2]
   - why: One headline per split, with partial credit and breakdowns published beside it.
@@ -842,16 +857,16 @@ Considered and rejected:
   > Public (5 open-source samples), Private Validation (200 samples available for license), and Test (208 samples)
 - `data.size` = count 5; unit questions (text only); subset public sample · [S2][legal-research-bench-s2]
   > The corpus is partitioned into a 5-question public sample, a 200-question validation set, and a 208-question test set.
-- `execution.code_licence` = MIT · [S6][legal-research-bench-s6]
+- `execution.code_licence` = MIT · [S7][legal-research-bench-s7]
   > MIT License
 
 #### legal-research-bench · Governance and independence
 
-- `governance.maintainer` = Vals AI, Inc. · [S6][legal-research-bench-s6]
+- `governance.maintainer` = Vals AI, Inc. · [S7][legal-research-bench-s7]
   - why: Vals wrote the paper, holds the harness repository (vals-ai, an organisation account on GitHub) and its copyright, holds the private splits, and runs the only board.
   > Copyright (c) 2026 Vals AI, Inc.
 - `governance.submission_process` = maintainer-run · [S5][legal-research-bench-s5]
-  > Vals AI runs 44 independent AI benchmarks across legal, finance, healthcare, coding, math, and more.
+  > Vals AI runs 47 independent AI benchmarks across legal, finance, healthcare, coding, math, and more.
 - `governance.independence_flags` = flag single-evaluator-private-test-set · [S4][legal-research-bench-s4]
   > Test Set: This dataset remains private at all times, and is the only dataset used for the proprietary benchmark results we publish.
 - `governance.independence_flags` = flag grader-from-evaluated-party · [S2][legal-research-bench-s2]
@@ -862,13 +877,13 @@ Considered and rejected:
 #### legal-research-bench · Lifecycle and activity
 
 - `lifecycle` = active · [S5][legal-research-bench-s5]
-  - why: Vals runs new models on the board, which the index dates 2026-11-19 with 101 models tested; the paper (September 2026) evaluated thirteen. No third-party use was found (review\_checks).
-  > Legal Proprietary Legal Research Bench Updated: 11/19/2026 Models Tested: 101
+  - why: Vals runs new models on the v2 board, which the index dates 2026-12-21 with 52 models tested since v2's release on 2026-12-09; the paper (September 2026) evaluated thirteen. No third-party use was found (review\_checks).
+  > Legal Proprietary Legal Research Bench v2 Updated: 12/21/2026 Models Tested: 52
 - `activity` = no-submission-channel · [S4][legal-research-bench-s4]
   - why: Every published score is Vals' own run on its private test set.
   > Test Set: This dataset remains private at all times, and is the only dataset used for the proprietary benchmark results we publish.
 
-**Open review checks** (10):
+**Open review checks** (11):
 
 1. (field `domain.primary`) Family. The entry is placed in society-econ-law/legal-reasoning with agents-tooluse/research-agents secondary, although the paper frames its subject as long-horizon legal research agents and a run lasts up to three hours. The difference drawn here, as for finance-agent-benchmark, is that the grader scores the answer's legal content against an attorney rubric and Vals fixes the loop; a reviewer may rule that the agents-tooluse inclusion test ("the result it returned") takes it. · [S2][legal-research-bench-s2]
    > LRB follows this outcome-level view, scoring the submitted answer rather than the path taken to it.
@@ -878,16 +893,18 @@ Considered and rejected:
    > lowest agreement is on models from its own provider
 4. (field `governance.independence_flags`) evaluator-sells-evaluations is not set. Vals licenses its private validation splits to companies and keeps a gated platform, which is close to selling evaluation; no page read says it sells evaluations of the systems it ranks. · [S4][legal-research-bench-s4]
    > Private Validation Set: A larger, privately held dataset, which we license to companies for their own internal validation.
-5. (field `activity`) activity no-submission-channel and designed\_for\_subjects. Some rows name systems that may be products or domain-tuned models rather than general models (Astra for Law, GLM Legal); no page says how they entered or whether they ran in the standard harness. · [S3][legal-research-bench-s3]
-   > 7 Astra for Law 53.85%
+5. (field `activity`) activity no-submission-channel and designed\_for\_subjects. Some rows name systems that may be products or domain-tuned models rather than general models (Astra for Law, which now leads both boards, and GLM Legal on v1); no page says how they entered or whether they ran in the standard harness. · [S6][legal-research-bench-s6]
+   > 1 Astra for Law 66.83%
 6. (field `execution.harness_availability`) harness\_availability is reference-implementation-only because the repository has no grader and the public sample has no answers or rubrics, so nobody outside Vals can score even the public questions; the paper calls the harness reproducible. · [S2][legal-research-bench-s2]
    > We release a reproducible agentic evaluation harness
-7. (field `lifecycle`) lifecycle active rests on the maintainer's own board. No third-party paper or model report using the benchmark was looked for beyond Vals' pages. · [S5][legal-research-bench-s5]
-   > Legal Proprietary Legal Research Bench Updated: 11/19/2026 Models Tested: 101
-8. (field `versions`) Identity. released is the paper's date, but the repository is three months older and the board's launch is undated, so the release may be earlier. Only one version is recorded, and frozen is false because the board is live; whether Vals has changed items or rubrics since the paper is not stated. · [S1][legal-research-bench-s1]
+7. (field `versions`) v2's harness change (parse\_html\_page reading PDFs) is on the repository's lrb-v2 branch, in an open pull request dated 2026-12-11, and main is still at ef5c313 (GitHub's API, not a quoted Source), so the public harness on the default branch is v1's until it merges. · [S6][legal-research-bench-s6]
+   > The agent harness’s parse\_html\_page tool now extracts text from PDF documents
+8. (field `lifecycle`) lifecycle active rests on the maintainer's own board. No third-party paper or model report using the benchmark was looked for beyond Vals' pages. · [S5][legal-research-bench-s5]
+   > Legal Proprietary Legal Research Bench v2 Updated: 12/21/2026 Models Tested: 52
+9. (field `versions`) Identity. released is the paper's date, but the repository is three months older and the board's launch is undated, so the release may be earlier. v1 and v2 are kept as revisions of one benchmark (same maintainer, name, paper and splits); v2 is breaking because a subset of test questions and rubrics changed, and which ones is not stated. · [S1][legal-research-bench-s1]
    > \[Submitted on 30 Sep 2026\]
-9. (field `data.contamination_risk`) contamination\_risk low rests on the splits being unreleased and the fact patterns novel. The test questions go to every provider's API on each run, and the answers rest on public law; medium is arguable.
-10. (field `reference_conditions`) model-graded-judge needs reference\_conditions naming the judge and its version (GPT-5.4 in the paper and on the page); no conditions record exists, and writing one was outside this task's write scope. · [S3][legal-research-bench-s3]
+10. (field `data.contamination_risk`) contamination\_risk low rests on the splits being unreleased and the fact patterns novel. The test questions go to every provider's API on each run, and the answers rest on public law; medium is arguable.
+11. (field `reference_conditions`) model-graded-judge needs reference\_conditions naming the judge and its version (GPT-5.4 in the paper and on the page); no conditions record exists, and writing one was outside this task's write scope. · [S3][legal-research-bench-s3]
    > All responses are graded by GPT 5.4 as a judge
 
 **Reviewer checklist** for `legal-research-bench`:
@@ -906,9 +923,12 @@ Considered and rejected:
 [legal-research-bench-s3]: https://www.vals.ai/benchmarks/legal_research
 [legal-research-bench-s4]: https://www.vals.ai/methodology
 [legal-research-bench-s5]: https://www.vals.ai/benchmarks
-[legal-research-bench-s6]: https://raw.githubusercontent.com/vals-ai/legal-research-bench/ef5c3130f076e6ec9b6e76bd3133a524dbdae565/LICENSE
-[legal-research-bench-s7]: https://raw.githubusercontent.com/vals-ai/legal-research-bench/ef5c3130f076e6ec9b6e76bd3133a524dbdae565/README.md
-[legal-research-bench-s8]: https://www.vals.ai/about
+[legal-research-bench-s6]: https://www.vals.ai/benchmarks/legal_research
+[legal-research-bench-s7]: https://raw.githubusercontent.com/vals-ai/legal-research-bench/ef5c3130f076e6ec9b6e76bd3133a524dbdae565/LICENSE
+[legal-research-bench-s8]: https://raw.githubusercontent.com/vals-ai/legal-research-bench/ef5c3130f076e6ec9b6e76bd3133a524dbdae565/README.md
+[legal-research-bench-s9]: https://www.vals.ai/about
+[legal-research-bench-s10]: https://www.vals.ai/benchmarks/legal_research_v1
+[legal-research-bench-s11]: https://www.vals.ai/benchmarks
 
 ### 2.5 Harvey LAB (harvey-lab)
 
