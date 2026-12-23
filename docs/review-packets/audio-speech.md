@@ -2,7 +2,7 @@
 
 # Review packet: Audio and speech
 
-`audio-speech` · 20 published entries · Core family · 10 subdomains · data as of 2026-12-22 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`audio-speech` · 20 published entries · Core family · 10 subdomains · data as of 2026-12-23 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
@@ -325,11 +325,11 @@ The CHiME challenges (Computational Hearing in Multisource Environments) and the
 
 ### 2.2 Blizzard Challenge (blizzard-challenge)
 
-`data/benchmarks/audio-speech/blizzard-challenge.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-02
+`data/benchmarks/audio-speech/blizzard-challenge.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-23
 
 *The text-to-speech challenge since 2005: every team builds a voice from the same data, and listeners judge the speech.*
 
-The speech-synthesis community's shared evaluation, run since 2005. Each edition gives every team the same voice data and a set of test texts; teams build text-to-speech systems, synthesise the texts and submit the audio, and the organisers judge a selected subset in large listening tests. Listeners rate quality or naturalness on 5-point MOS scales and speaker similarity on MOS or MUSHRA-like 0-100 scales with a hidden natural reference; in 2023 intelligibility was the word error rate of listeners' transcriptions of semantically unpredictable sentences. The target speaker's natural speech is rated in the same tests. Results are reported per measure with pairwise Wilcoxon signed-rank tests, and no overall ranking is published. Editions have covered English, Mandarin and Shanghainese, Hindi, Tamil and Telugu, Spanish, French and Bildts. The 2023 edition, the eighteenth, was French: a 51-hour hub task and a 2-hour spoke task, with 18 and 14 teams. The 2025 edition was Bildts, a low-resource variety of the northern Netherlands: a 7-hour main task and a zero-shot task with a 10-second reference, with 7 and 5 teams, judged by native Bildts listeners and by Dutch and English-speaking listeners recruited on Prolific. The challenge now runs every two years beside ISCA's Speech Synthesis Workshop. The 2027 edition, accented zero-shot synthesis of spontaneous Brazilian and European Portuguese with about 790 hours of training speech, opened registration on 1 July 2026 and takes submissions until 12 April 2027. Each edition's submitted speech and listener scores are released afterwards through the University of Edinburgh's CSTR.
+The speech-synthesis community's shared evaluation, run since 2005. Each edition gives every team the same voice data and a set of test texts; teams build text-to-speech systems, synthesise the texts and submit the audio, and the organisers judge a selected subset in large listening tests. Listeners rate quality or naturalness on 5-point MOS scales and speaker similarity on MOS or MUSHRA-like 0-100 scales with a hidden natural reference; in 2023 intelligibility was the word error rate of listeners' transcriptions of semantically unpredictable sentences. The target speaker's natural speech is rated in the same tests. Results are reported per measure with pairwise Wilcoxon signed-rank tests, and no overall ranking is published. Editions have covered English, Mandarin and Shanghainese, Hindi, Tamil and Telugu, Spanish, French and Bildts. The 2023 edition, the eighteenth, was French: a 51-hour hub task and a 2-hour spoke task, with 18 and 14 teams. The 2025 edition was Bildts, a low-resource variety of the northern Netherlands: a 7-hour main task and a zero-shot task with a 10-second reference, with 7 and 5 teams, judged by native Bildts listeners and by Dutch and English-speaking listeners recruited on Prolific. The challenge now runs every two years beside ISCA's Speech Synthesis Workshop. The 2027 edition, accented zero-shot synthesis of spontaneous Brazilian and European Portuguese with about 790 hours of training speech, opened registration on 1 July 2026 and takes submissions until 12 April 2027, in two hub tasks: one for reproducible systems with open code, model weights and training data, and one without that restriction. Each edition's submitted speech and listener scores are released afterwards through the University of Edinburgh's CSTR.
 
 | Classification | |
 | --- | --- |
@@ -361,7 +361,8 @@ The speech-synthesis community's shared evaluation, run since 2005. Each edition
 | S7 | `src-zenodo-blizzard-2025` | dataset-card · Zenodo | [zenodo.org/records/14995211](https://zenodo.org/records/14995211) | none (not-required) |
 | S8 | `src-synsig-events` | documentation · ISCA SynSIG | [isca-speech.org/SynSIG-Events](https://isca-speech.org/SynSIG-Events) | [capture 2026-10-14](https://web.archive.org/web/20261014091718/https://isca-speech.org/SynSIG-Events) |
 | S9 | `src-isca-blizzard-2023-proceedings` | documentation · ISCA | [www.isca-archive.org/blizzard\_2023/index.html](https://www.isca-archive.org/blizzard_2023/index.html) | none (not-required) |
-| S10 | `src-cstr-blizzard-data` | documentation · The University of Edinburgh (CSTR) | [www.cstr.ed.ac.uk/projects/blizzard/](https://www.cstr.ed.ac.uk/projects/blizzard/) | [capture 2026-10-14](https://web.archive.org/web/20261014081319/https://www.cstr.ed.ac.uk/projects/blizzard/) |
+| S10 | `src-blizzard-2027-site-2026-12-23` | documentation · SSW 2027 organisers | [nilc-nlp.github.io/ssw-2027/blizzard-challenge.html](https://nilc-nlp.github.io/ssw-2027/blizzard-challenge.html) | none (withheld) |
+| S11 | `src-cstr-blizzard-data` | documentation · The University of Edinburgh (CSTR) | [www.cstr.ed.ac.uk/projects/blizzard/](https://www.cstr.ed.ac.uk/projects/blizzard/) | [capture 2026-10-14](https://web.archive.org/web/20261014081319/https://www.cstr.ed.ac.uk/projects/blizzard/) |
 
 **Evidence** (45 quoted fields), by checklist area:
 
@@ -463,10 +464,10 @@ Considered and rejected:
   > a dataset of around 7 hours from one male speaker was provided
 - `subsets` = id blizzard-challenge#2025-bs1; label 2025 zero-shot task BS1 (Bildts, 10-second reference); scored_separately true · [S1][blizzard-challenge-s1]
   > This task explored whether systems could preserve both speaker identity and Bildts language characteristics with a short reference audio
-- `subsets` = id blizzard-challenge#2027-hub; label 2027 hub task (accented zero-shot Portuguese); scored_separately true · [S4][blizzard-challenge-s4]
-  > Hub Task Mandatory Accented zero-shot TTS in spontaneous Portuguese speech, restricted to publicly available datasets
-- `subsets` = id blizzard-challenge#2027-spoke; label 2027 spoke task (accented zero-shot Portuguese, unrestricted data); scored_separately true · [S4][blizzard-challenge-s4]
-  > Spoke Task Optional Accented zero-shot TTS in spontaneous Portuguese speech, with unrestricted data sources
+- `subsets` = id blizzard-challenge#2027-ph1; label 2027 hub task PH1 (accented zero-shot Portuguese, reproducible open systems); scored_separately true · [S10][blizzard-challenge-s10]
+  > Portuguese Hub Task 1 (PH1) Accented zero-shot TTS in spontaneous Portuguese speech, restricted to reproducible systems with openly accessible code, model weights, and training data
+- `subsets` = id blizzard-challenge#2027-ph2; label 2027 hub task PH2 (accented zero-shot Portuguese, unrestricted); scored_separately true · [S10][blizzard-challenge-s10]
+  > Portuguese Hub Task 2 (PH2) Accented zero-shot TTS in spontaneous Portuguese speech, unrestricted regarding reproducibility, code release, model weights, or training data availability
 
 #### blizzard-challenge · Governance and independence
 
@@ -491,13 +492,13 @@ Considered and rejected:
 - `activity` = round-scheduled · [S4][blizzard-challenge-s4]
   - why: The 2027 round is announced with dates, but its submission route opens with the test set; open registration alone is round-scheduled under the activity terms' tests.
   > April 12, 2027 Deadline for participants to submit their systems
-- `history` = event access-changed; field data.access; from Voice data for registered participants only (the 2019, 2020 and 2021 editions); to Voice data freely downloadable from Zenodo (2023, and 2025 under CC BY 4.0) · [S10][blizzard-challenge-s10]
+- `history` = event access-changed; field data.access; from Voice data for registered participants only (the 2019, 2020 and 2021 editions); to Voice data freely downloadable from Zenodo (2023, and 2025 under CC BY 4.0) · [S11][blizzard-challenge-s11]
   > 2023 - The French data for the Blizzard Challenge 2023 (freely available on Zenodo)
 
 **Open review checks** (14):
 
 1. (field `versions`) Identity. One family entry with the editions as versions and their tasks as subsets; 2006 to 2021 are not itemised, and the 2027 edition, not yet scored, is listed as an unfrozen edition. A reviewer may prefer edition entries of their own.
-2. (field `activity`) activity round-scheduled. Registration and training data for 2027 have been open since 1 July 2026, but no source read opens submissions before the test set (1 February 2027); the 2027 rules are on the Edinburgh wiki, which robots.txt closes, and were not read. · [S4][blizzard-challenge-s4]
+2. (field `activity`) activity round-scheduled. Registration and training data for 2027 have been open since 1 July 2026, but no source read opens submissions before the test set (1 March 2027); the 2027 rules are on the Edinburgh wiki, which robots.txt closes, and were not read. · [S4][blizzard-challenge-s4]
    > July 1, 2026 Challenge announcement and registration open
 3. (field `evaluation_method`) reference-metric and communication rest on 2023's SUS transcription test, which 2025 dropped for word-level issue marking. Whether a family tag should rest on one edition, and whether WER of a listener's transcription against the sentence falls under communication's exclusion for output scored against a reference text. · [S3][blizzard-challenge-s3]
    > For Test section 3.a (intelligibility on SUS), Word Error Rate (WER) was calculated for each transcription
@@ -538,7 +539,8 @@ Considered and rejected:
 [blizzard-challenge-s7]: https://zenodo.org/records/14995211
 [blizzard-challenge-s8]: https://isca-speech.org/SynSIG-Events
 [blizzard-challenge-s9]: https://www.isca-archive.org/blizzard_2023/index.html
-[blizzard-challenge-s10]: https://www.cstr.ed.ac.uk/projects/blizzard/
+[blizzard-challenge-s10]: https://nilc-nlp.github.io/ssw-2027/blizzard-challenge.html
+[blizzard-challenge-s11]: https://www.cstr.ed.ac.uk/projects/blizzard/
 
 ### 2.3 Open TTS Leaderboard (open-tts-leaderboard)
 
