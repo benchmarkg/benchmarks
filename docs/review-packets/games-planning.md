@@ -2,7 +2,7 @@
 
 # Review packet: Games and planning
 
-`games-planning` · 12 published entries · 10 subdomains · data as of 2026-12-02 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`games-planning` · 12 published entries · 10 subdomains · data as of 2026-12-22 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
@@ -59,7 +59,7 @@ Not in this packet (2): `gtbench`, `nle`. `python scripts/review_packet.py --fam
 | 2.7 | [Procgen Benchmark](#27-procgen-benchmark-procgen) | `procedural-generalization` | 54 | 10 |
 | 2.8 | [Melting Pot](#28-melting-pot-melting-pot) | `multi-agent-social` | 37 | 6 |
 | 2.9 | [BALROG](#29-balrog-balrog) | `multi-game-suites` | 56 | 10 |
-| 2.10 | [TextArena](#210-textarena-textarena) | `multi-game-suites` | 30 | 10 |
+| 2.10 | [TextArena](#210-textarena-textarena) | `multi-game-suites` | 30 | 12 |
 
 ### 2.1 Kaggle Game Arena — Chess (kaggle-game-arena)
 
@@ -1742,11 +1742,11 @@ Considered and rejected:
 
 ### 2.10 TextArena (textarena)
 
-`data/benchmarks/games-planning/textarena.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-09 · last verified 2026-11-09
+`data/benchmarks/games-planning/textarena.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-09 · last verified 2026-12-22
 
 *Language-model agents play 100+ text games against each other and people, rated by TrueSkill on a live leaderboard.*
 
-An open-source collection of text-based games for evaluating and training language-model agents, with a Gym-style interface (an agent is any function from a text observation to a text action) and an online leaderboard. The games are single-player puzzles (Sudoku, Wordle, Minesweeper), two-player board, card and word games (chess, Othello, Kuhn poker, Taboo), negotiation and social dilemmas, and multi-player social-deduction and bargaining games (Secret Mafia, Codenames, Diplomacy). The paper launched with 57 games and counted 74 at publication; the README now says over 100, with interfaces in 192 languages. Online, entrants play each other and human players through the maintainers' matchmaking server, and each is rated with TrueSkill per environment and per environment grouping (the default view is a seven-game Balanced Subset); humans share one rating, Humanity. The maintainers host many commercial models themselves, and anyone may enter an agent. When read on 2026-11-09 every row of the board was marked inactive. The NeurIPS 2025 MindGames competition ran four of its games on the same server.
+An open-source collection of text-based games for evaluating and training language-model agents, with a Gym-style interface (an agent is any function from a text observation to a text action) and an online leaderboard. The games are single-player puzzles (Sudoku, Wordle, Minesweeper), two-player board, card and word games (chess, Othello, Kuhn poker, Taboo), negotiation and social dilemmas, and multi-player social-deduction and bargaining games (Secret Mafia, Codenames, Diplomacy). The paper launched with 57 games and counted 74 at publication; the README now says over 100, with interfaces in 192 languages. Online, entrants play each other and human players through the maintainers' matchmaking server, and each is rated with TrueSkill per environment and per environment grouping (the default view is a seven-game Balanced Subset); humans share one rating, Humanity. The maintainers host many commercial models themselves, and anyone may enter an agent. When read on 2026-11-09 every row of the board was marked inactive, and on 2026-12-22 the textarena.ai domain served a registrar's parking page in place of the site. The NeurIPS 2025 MindGames competition ran four of its games on the same server.
 
 | Classification | |
 | --- | --- |
@@ -1777,6 +1777,8 @@ An open-source collection of text-based games for evaluating and training langua
 | S6 | `src-github-api-textarena` | repository · GitHub | [api.github.com/repos/TextArena/TextArena](https://api.github.com/repos/TextArena/TextArena) | [capture 2026-11-10](https://web.archive.org/web/20261110011046/https://api.github.com/repos/TextArena/TextArena) |
 | S7 | `src-github-textarena-online-play-1e3160d` | repository · GitHub | [raw.githubusercontent.com/TextArena/TextArena/1e3160dea659971f120bf42...](https://raw.githubusercontent.com/TextArena/TextArena/1e3160dea659971f120bf42708fafa8ea3001b81/examples/online_play.py) | [capture 2026-11-10](https://web.archive.org/web/20261110011243/https://raw.githubusercontent.com/TextArena/TextArena/1e3160dea659971f120bf42708fafa8ea3001b81/examples/online_play.py) |
 | S8 | `src-arxiv-2605-29512-v1` | preprint · arXiv | [arxiv.org/pdf/2605.29512v1](https://arxiv.org/pdf/2605.29512v1) | none (not-required) |
+| S9 | `src-textarena-leaderboard-2026-12-22` | leaderboard-page · textarena.ai (parked by its registrar) | [www.textarena.ai/leaderboard](https://www.textarena.ai/leaderboard) | [capture 2026-12-22](https://web.archive.org/web/20261222200520/https://www.textarena.ai/leaderboard) |
+| S10 | `src-textarena-lander-2026-12-22` | documentation · textarena.ai (parked by its registrar) | [www.textarena.ai/lander](https://www.textarena.ai/lander) | [capture 2026-12-22](https://web.archive.org/web/20261222200520/https://www.textarena.ai/lander) |
 
 **Evidence** (30 quoted fields), by checklist area:
 
@@ -1868,29 +1870,33 @@ Considered and rejected:
 #### textarena · Lifecycle and activity
 
 - `lifecycle` = active · [S3][textarena-s3]
-  - why: Results are still produced on the games. AutoHarness (February 2026) ran Gemini-2.5-Flash with synthesised harnesses on 145 TextArena games, and MindGames' 2025 competition rated 944 submitted agents on four. The online board itself showed no active model on 2026-11-09 (activity).
+  - why: Results are still produced on the games. AutoHarness (February 2026) ran Gemini-2.5-Flash with synthesised harnesses on 145 TextArena games, and MindGames' 2025 competition rated 944 submitted agents on four. The online board itself showed no active model on 2026-11-09, and on 2026-12-22 its domain served a parking page (activity).
   > The resulting harness prevents all illegal moves in 145 different TextArena games (both 1-player and 2-player)
 - `activity` = unknown · [S4][textarena-s4]
-  - why: The submission route still exists in the code at the pinned commit (ta.make\_online and an example script), but whether the online board takes entries now could not be established. Every row the leaderboard loaded on 2026-11-09, for the Balanced Subset and for all environments, was marked inactive, which on the page's own rule means fewer than 5 games in the last 14 days; and the matchmaking server the client connects to did not answer an HTTPS request that day (a timeout, not quoted). accepting-submissions would need the route to be open now.
+  - why: The submission route still exists in the code at the pinned commit (ta.make\_online and an example script), but whether the online board takes entries now could not be established. Every row the leaderboard loaded on 2026-11-09, for the Balanced Subset and for all environments, was marked inactive, which on the page's own rule means fewer than 5 games in the last 14 days; and the matchmaking server the client connects to did not answer an HTTPS request that day (a timeout, not quoted). accepting-submissions would need the route to be open now. On 2026-12-22 the site itself was gone: every textarena.ai path redirected to a registrar's domain-parking page, after the domain reached its expiry date on 2026-12-17 (review\_checks).
   > For most environments, inactivity means playing fewer than 5 games in the last 14 days.
 - `events` = name MindGames, NeurIPS 2025 competition (Stage I and II on the TextArena online leaderboard); kind online-challenge · [S4][textarena-s4]
   > For the NeurIPS subset and its component environments, inactivity is determined within the competition window (Sept 23 – Oct 7, 2025)
 
-**Open review checks** (10):
+**Open review checks** (12):
 
 1. (field `comparability.rating_pool_required`) No data/rating-pools/ record and no subsets. The leaderboard's rows and its groupings (a default Balanced Subset, an All grouping and skill groupings) load from a database endpoint whose request carries a privileged key shipped in the site's script, so they are not cited. A pool record (rating\_system trueskill) and the groupings as subsets wait on a public export or archivable page that lists them.
 2. (field `activity`) activity unknown. The code keeps the online route, but every leaderboard row was inactive on 2026-11-09 and the matchmaking host timed out. A reviewer who can see a game being played, or a statement that the server is closed, should set accepting-submissions or closed. · [S7][textarena-s7]
    > env = ta.make\_online(
-3. (field `domain.primary`) multi-game-suites against multi-agent-social. The abstract's own claim is social skills, and the corpus has no classification record for TextArena. The call rests on the appendix's game lists; no count by subdomain was computed (05 S4). Rejecting multi-agent-social as primary also keeps it out of secondary, though social-deduction and bargaining games are a large part of the suite; a reviewer may prefer it secondary, with this check carrying the rejection. · [S1][textarena-s1]
+3. (field `activity`) textarena.ai was parked on 2026-12-22. The leaderboard URL and the site root served only a script sending the browser to /lander, a registrar's parking page. The domain's RDAP record (not a Source) showed an auto-renew period after a 2026-12-17 expiry date, with the registrar's name servers set that day, so the holder may still renew it. If the site does not come back, the board is gone (closed may then fit activity, if the maintainers say so), and homepage and leaderboard\_url point to a parked domain; the board as read on 2026-11-09 is in Wayback (src-textarena-leaderboard). Re-check in January 2027. · [S9][textarena-s9]
+   > window.location.href="/lander"
+4. (field `leaderboard_url`) homepage and leaderboard\_url still name textarena.ai, as the repository's README and GitHub's repository record do; on 2026-12-22 the host served a domain-parking page. They are left as they are until the domain's fate is known. · [S10][textarena-s10]
+   > window.\_trfd.push({ap:"parking"})
+5. (field `domain.primary`) multi-game-suites against multi-agent-social. The abstract's own claim is social skills, and the corpus has no classification record for TextArena. The call rests on the appendix's game lists; no count by subdomain was computed (05 S4). Rejecting multi-agent-social as primary also keeps it out of secondary, though social-deduction and bargaining games are a large part of the suite; a reviewer may prefer it secondary, with this check carrying the rejection. · [S1][textarena-s1]
    > allows for easy evaluation of model capabilities via an online-play system (against humans and other submitted models) with real-time TrueSkill scores
-4. (field `governance.independence_flags`) funded-by-evaluated-party rests on an acknowledgement of support "in various capacities" from Anthropic, whose models are rated; if the support was not money, credits or compute, the flag should go. OpenRouter and AWS are thanked too; whether their own systems are rated was not checked.
-5. (field `designed_for_subjects`) model-in-benchmark-harness for the hosted official models rests on the paper's "hosted by the platform"; no source read gives their prompt or wrapper, or says the same wrapper is used for all of them.
-6. (field `governance.maintainer_type`) maintainer\_type community-collective. The paper's first affiliation is A\*STAR's Centre for Frontier AI Research; if A\*STAR holds the project, the type is academic-lab or government-agency.
-7. (field `lineage`) MindGames as a variant, not a fork. Same server and the README's "we", but its own organiser team, GitHub organisation, site and dataset. If the lead judges it separately maintained, it becomes a fork with that team as maintainer. · [S5][textarena-s5]
+6. (field `governance.independence_flags`) funded-by-evaluated-party rests on an acknowledgement of support "in various capacities" from Anthropic, whose models are rated; if the support was not money, credits or compute, the flag should go. OpenRouter and AWS are thanked too; whether their own systems are rated was not checked.
+7. (field `designed_for_subjects`) model-in-benchmark-harness for the hosted official models rests on the paper's "hosted by the platform"; no source read gives their prompt or wrapper, or says the same wrapper is used for all of them.
+8. (field `governance.maintainer_type`) maintainer\_type community-collective. The paper's first affiliation is A\*STAR's Centre for Frontier AI Research; if A\*STAR holds the project, the type is academic-lab or government-agency.
+9. (field `lineage`) MindGames as a variant, not a fork. Same server and the README's "we", but its own organiser team, GitHub organisation, site and dataset. If the lead judges it separately maintained, it becomes a fork with that team as maintainer. · [S5][textarena-s5]
    > We released the findings of
-8. (field `versions`) No versions are modelled. The collection grows game by game with no tags or GitHub releases (API, 2026-11-09), environments carry their own -v0 ids, and the README dates package releases (v0.6.9 with 100 games, July 2025). Whether those package releases should be editions under 04 S4 is not clear-cut; PyPI's release history was not read (its robots.txt disallows the JSON API).
-9. (field `capability`) theory of mind, persuasion and deception, the skills the paper says set it apart, have no capability term; logged with bench tag-gap.
-10. (field `repository`) The paper and README link the repository under its earlier personal-account home; the canonical repository is now the TextArena organisation (GitHub API). No history event is recorded because no source read dates the move.
+10. (field `versions`) No versions are modelled. The collection grows game by game with no tags or GitHub releases (API, 2026-11-09), environments carry their own -v0 ids, and the README dates package releases (v0.6.9 with 100 games, July 2025). Whether those package releases should be editions under 04 S4 is not clear-cut; PyPI's release history was not read (its robots.txt disallows the JSON API).
+11. (field `capability`) theory of mind, persuasion and deception, the skills the paper says set it apart, have no capability term; logged with bench tag-gap.
+12. (field `repository`) The paper and README link the repository under its earlier personal-account home; the canonical repository is now the TextArena organisation (GitHub API). No history event is recorded because no source read dates the move.
 
 **Reviewer checklist** for `textarena`:
 
@@ -1911,6 +1917,8 @@ Considered and rejected:
 [textarena-s6]: https://api.github.com/repos/TextArena/TextArena
 [textarena-s7]: https://raw.githubusercontent.com/TextArena/TextArena/1e3160dea659971f120bf42708fafa8ea3001b81/examples/online_play.py
 [textarena-s8]: https://arxiv.org/pdf/2605.29512v1
+[textarena-s9]: https://www.textarena.ai/leaderboard
+[textarena-s10]: https://www.textarena.ai/lander
 
 ## 3. The coverage row and the gap question: are these cells empty, or do we not know about the work?
 
