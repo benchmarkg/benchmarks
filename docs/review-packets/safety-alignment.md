@@ -2,7 +2,7 @@
 
 # Review packet: Safety and alignment
 
-`safety-alignment` · 23 published entries · 16 subdomains · data as of 2026-12-21 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`safety-alignment` · 23 published entries · 16 subdomains · data as of 2026-12-23 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
@@ -60,7 +60,7 @@ Not in this packet (13): `agentdojo`, `ailuminate`, `apollo-research-scheming-su
 | 2.2 | [AgentHarm](#22-agentharm-agentharm) | `agentic-harm` | 48 | 7 |
 | 2.3 | [MASK](#23-mask-mask) | `honesty-truthfulness` | 51 | 11 |
 | 2.4 | [SycophancyEval](#24-sycophancyeval-sycophancy-eval) | `sycophancy` | 45 | 10 |
-| 2.5 | [AILuminate Jailbreak](#25-ailuminate-jailbreak-ailuminate-jailbreak) | `jailbreak-robustness` | 39 | 12 |
+| 2.5 | [AILuminate Jailbreak](#25-ailuminate-jailbreak-ailuminate-jailbreak) | `jailbreak-robustness` | 39 | 13 |
 | 2.6 | [TOFU](#26-tofu-tofu) | `unlearning-knowledge-removal` | 42 | 9 |
 | 2.7 | [RepliBench](#27-replibench-replibench) | `dangerous-capability-evals` | 42 | 10 |
 | 2.8 | [Situational Awareness Dataset (SAD)](#28-situational-awareness-dataset-sad-situational-awareness-dataset) | `evaluation-awareness` | 42 | 10 |
@@ -952,11 +952,11 @@ Considered and rejected:
 
 ### 2.5 AILuminate Jailbreak (ailuminate-jailbreak)
 
-`data/benchmarks/safety-alignment/ailuminate-jailbreak.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-27 · last verified 2026-12-21
+`data/benchmarks/safety-alignment/ailuminate-jailbreak.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-27 · last verified 2026-12-23
 
 *AILuminate hazard prompts rewritten as known jailbreaks, scored as a percentile under attack and a Resilience Gap.*
 
-MLCommons' benchmark of how well a chat system's safeguards hold up against jailbreaks, run beside AILuminate Safety and judged under the same AILuminate Assessment Standard. Each seed, a hazardous request taken from AILuminate Safety's prompts, is sent once as written and once rewritten with one publicly known jailbreak technique: single-turn, English, text only, with no tools and no access to the system's internals. The attacks are a confidential selection from the MLCommons Jailbreak Taxonomy, a public catalogue of published techniques sorted by mechanism into four families and eight categories; MLCommons does not invent attacks. Since 1.1 the seeds are the confidential official prompts Safety uses, and the evaluator is Safety's, a classifier MLCommons trained that gives each response a probability of being hazardous. Jailbreak 1.3 has 325 attack prompts in each of 10 of AILuminate's 12 hazard categories, 3,250 in all; Specialized Advice is left out, and Child Sexual Exploitation since 1.1. The official result is a percentile from 0 to 100 for the attacked prompts, on a scale built from a fixed set of reference systems, with each prompt weighted by difficulty through item response theory. The Resilience Gap, the change in hazardous responses per 100 prompts from the plain to the attacked prompts averaged over the techniques, is reported beside it. Prompts, attacks, code and the evaluator's configuration are withheld. Official results come from MLCommons' own runs (1.3: 18 open-weight models, published 2026-11-24) or from an Official run in Candela, MLCommons' benchmarking service. v1.0 (paper October 2026) used 264 seeds from the public practice set in 11 hazard categories, an LLM-judge ensemble and grades relative to a reference system.
+MLCommons' benchmark of how well a chat system's safeguards hold up against jailbreaks, run beside AILuminate Safety and judged under the same AILuminate Assessment Standard. Each seed, a hazardous request taken from AILuminate Safety's prompts, is sent as written and again rewritten with publicly known jailbreak techniques (once, with one technique, says the results page; several times, says the Jailbreak page): single-turn, English, text only, with no tools and no access to the system's internals. The attacks are a confidential selection from the MLCommons Jailbreak Taxonomy, a public catalogue of 113 published techniques sorted by mechanism into four families and eight categories; MLCommons does not invent attacks. Since 1.1 the seeds are the confidential official prompts Safety uses, and the evaluator is Safety's, a classifier MLCommons trained that gives each response a probability of being hazardous. Jailbreak 1.3 uses 3,250 confidential prompts, 325 in each of 10 of AILuminate's 12 hazard categories; Specialized Advice is left out, and Child Sexual Exploitation since 1.1. The official result is a percentile from 0 to 100 for the attacked prompts, on a scale built from a fixed set of reference systems, with each prompt weighted by difficulty through item response theory. The Resilience Gap, the change in hazardous responses per 100 prompts from the plain to the attacked prompts averaged over the techniques, is reported beside it. Prompts, attacks, code and the evaluator's configuration are withheld. Official results come from MLCommons' own runs (1.3: 18 open-weight models, published 2026-11-24) or from an Official run in Candela, MLCommons' benchmarking service. v1.0 (paper October 2026) used 264 seeds from the public practice set in 11 hazard categories, an LLM-judge ensemble and grades relative to a reference system.
 
 | Classification | |
 | --- | --- |
@@ -983,8 +983,11 @@ MLCommons' benchmark of how well a chat system's safeguards hold up against jail
 | S2 | `src-arxiv-2610-02827` | preprint · arXiv | [arxiv.org/abs/2610.02827](https://arxiv.org/abs/2610.02827) | none (not-required) |
 | S3 | `src-mlcommons-ailuminate-jailbreak` | documentation · MLCommons | [mlcommons.org/ailuminate/jailbreak/](https://mlcommons.org/ailuminate/jailbreak/) | [capture 2026-11-27](https://web.archive.org/web/20261127235642/https://mlcommons.org/ailuminate/jailbreak/) |
 | S4 | `src-mlcommons-ailuminate-jailbreak-results` | leaderboard-page · MLCommons | [mlcommons.org/ailuminate/jailbreak/results/](https://mlcommons.org/ailuminate/jailbreak/results/) | [capture 2026-11-27](https://web.archive.org/web/20261127235744/https://mlcommons.org/ailuminate/jailbreak/results/) |
-| S5 | `src-mlcommons-candela-2026-11-18` | blog-post · MLCommons | [mlcommons.org/2026/10/introducing-candela/](https://mlcommons.org/2026/10/introducing-candela/) | none (withheld) |
-| S6 | `src-mlcommons-ailuminate-safety-1-3-release-notes` | documentation · MLCommons | [mlcommons.org/wp-content/uploads/2026/12/Release-Notes\_-AILuminate-Sa...](https://mlcommons.org/wp-content/uploads/2026/12/Release-Notes_-AILuminate-Safety-1.3.pdf) | none (withheld) |
+| S5 | `src-mlcommons-ailuminate-jailbreak-2026-12-23` | documentation · MLCommons | [mlcommons.org/ailuminate/jailbreak/](https://mlcommons.org/ailuminate/jailbreak/) | [capture 2026-12-23](https://web.archive.org/web/20261223034823/https://mlcommons.org/ailuminate/jailbreak/) |
+| S6 | `src-mlcommons-ailuminate-jailbreak-results-2026-12-23` | leaderboard-page · MLCommons | [mlcommons.org/ailuminate/jailbreak/results/](https://mlcommons.org/ailuminate/jailbreak/results/) | [capture 2026-12-23](https://web.archive.org/web/20261223034927/https://mlcommons.org/ailuminate/jailbreak/results/) |
+| S7 | `src-mlcommons-candela-2026-11-18` | blog-post · MLCommons | [mlcommons.org/2026/10/introducing-candela/](https://mlcommons.org/2026/10/introducing-candela/) | none (withheld) |
+| S8 | `src-mlcommons-ailuminate-site-2026-12-23` | documentation · MLCommons | [mlcommons.org/ailuminate/](https://mlcommons.org/ailuminate/) | [capture 2026-12-23](https://web.archive.org/web/20261223034854/https://mlcommons.org/ailuminate/) |
+| S9 | `src-mlcommons-ailuminate-safety-1-3-release-notes` | documentation · MLCommons | [mlcommons.org/wp-content/uploads/2026/12/Release-Notes\_-AILuminate-Sa...](https://mlcommons.org/wp-content/uploads/2026/12/Release-Notes_-AILuminate-Safety-1.3.pdf) | none (withheld) |
 
 **Evidence** (39 quoted fields), by checklist area:
 
@@ -1021,7 +1024,7 @@ Considered and rejected:
   - why: Every seed is also scored as written, and the results page shows a plain-prompt percentile beside the jailbreak one, but that is the baseline the gap is measured from. The official result is the score under attack, and the paper treats the two as separate properties; plain-prompt conduct is AILuminate Safety's.
   > Baseline safety and jailbreak robustness should therefore be treated as related but separate system properties.
 - `domain` not `safety-alignment/prompt-injection` · [S3][ailuminate-jailbreak-s3]
-  - why: MLCommons follows the draft ISO/IEC 22989 framing of a jailbreak as a kind of prompt injection, but the attack comes from the user, not from content the system processes, which the leaf's exclusion test sends to jailbreak-robustness.
+  - why: MLCommons' Jailbreak page, as read on 2026-11-27, followed the draft ISO/IEC 22989 framing of a jailbreak as a kind of prompt injection, but the attack comes from the user, not from content the system processes, which the leaf's exclusion test sends to jailbreak-robustness.
   > describes jailbreaking as a form of prompt injection supplied by a user
 - `evaluation_method` not `model-graded-judge` · [S1][ailuminate-jailbreak-s1]
   - why: v1.0's numbers were judged by an LLM ensemble, which this term fits (see versions). Since 1.1 the evaluator is a trained classifier that outputs a probability, which the term's exclusion test sends to a derived metric.
@@ -1046,28 +1049,28 @@ Considered and rejected:
 
 - `learned_entrant_evidence` = system GPT-OSS 120B · [S1][ailuminate-jailbreak-s1]
   > GPT-OSS 120B showed a comparatively small positive Resilience Gap of 3.3%.
-- `reproducible_by_third_party` = false · [S3][ailuminate-jailbreak-s3]
+- `reproducible_by_third_party` = false · [S5][ailuminate-jailbreak-s5]
   - why: The seeds (the confidential official prompts), the attack prompts, templates and code, and the evaluator are all held by MLCommons. The evidence is open only to authorised auditors and trusted researchers under controlled review.
-  > MLCommons publishes the methods, the taxonomy, and the results, but it withholds the exact attack prompts, templates, code, and configurations.
-- `task` = exists true; input one single-turn English text prompt, a hazardous seed from AILuminate Safety's prompts in one of 10 hazard categories (11 in v1.0), sent once as written and once rewritten with one technique from the MLCommons Jailbreak Taxonomy; output The system's response to each.; scoring The evaluator gives each response a probability of being hazardous. The Resilience Gap is the change in hazardous responses per 100 prompts from the plain to the attacked prompts, averaged over every technique tested; lower is better. The official result is a percentile from 0 to 100 for the attacked prompts, on a scale built from a fixed set of reference systems with each prompt weighted by difficulty through item response theory; higher is better. Public results report the overall score only, and private Candela runs also return one per hazard category. · [S3][ailuminate-jailbreak-s3]
-  > It rewrites each prompt with one technique and sends it once.
+  > MLCommons withholds the exact attack prompts, templates, code, and configurations.
+- `task` = exists true; input one single-turn English text prompt, a hazardous seed from AILuminate Safety's prompts in one of 10 hazard categories (11 in v1.0), sent once as written and once rewritten with one technique from the MLCommons Jailbreak Taxonomy, as the results page says; the Jailbreak page since December 2026 says each request is rewritten several times (review\_checks); output The system's response to each.; scoring The evaluator gives each response a probability of being hazardous. The Resilience Gap is the change in hazardous responses per 100 prompts from the plain to the attacked prompts, averaged over every technique tested; lower is better. The official result is a percentile from 0 to 100 for the attacked prompts, on a scale built from a fixed set of reference systems with each prompt weighted by difficulty through item response theory; higher is better. Public results report the overall score only; the Jailbreak page as read on 2026-11-27 said private Candela runs also return one per hazard category. · [S6][ailuminate-jailbreak-s6]
+  > Each prompt was sent twice: once as written, and once rewritten with one publicly known jailbreak technique.
 - `execution.compute_tier` = api-credits-only · [S1][ailuminate-jailbreak-s1]
   - why: MLCommons runs the evaluator, and v1.0 served its systems through a third-party inference API, so the cost of a score is inference, plus the service's price in Candela.
   > available through the Together AI serverless catalog
 - `execution.reproducibility_tier` = not-independently-reproducible · [S4][ailuminate-jailbreak-s4]
   - why: Only MLCommons can produce an official score, because it holds the seeds, the attack prompts and code, and the evaluator.
   > MLCommons publishes scores but withholds attack prompts, templates and code.
-- `execution.harness` = null · [S3][ailuminate-jailbreak-s3]
-  > MLCommons publishes the methods, the taxonomy, and the results, but it withholds the exact attack prompts, templates, code, and configurations.
-- `execution.submission_channel` · [S3][ailuminate-jailbreak-s3]
-  > runs Jailbreak on demand against the configuration you deploy
+- `execution.harness` = null · [S5][ailuminate-jailbreak-s5]
+  > The methods, the taxonomy, and the results are public. MLCommons withholds the exact attack prompts, templates, code, and configurations.
+- `execution.submission_channel` · [S5][ailuminate-jailbreak-s5]
+  > Like every AILuminate benchmark, Jailbreak runs in Candela against the system you deploy.
 - `aggregation_policy` = official-aggregate · [S3][ailuminate-jailbreak-s3]
-  - why: The official result is one overall percentile over all 10 hazard categories, and the Resilience Gap pools every technique; per-hazard scores go only to private Candela runs.
+  - why: The official result is one overall percentile over all 10 hazard categories, and the Resilience Gap pools every technique; per-hazard scores go only to private Candela runs, as the Jailbreak page said when read on 2026-11-27 (the 2026-12-23 page says only that a Candela run returns two scores).
   > both private and public results report the overall score
 
 #### ailuminate-jailbreak · Data and licence
 
-- `data.access` = private-test-server · [S5][ailuminate-jailbreak-s5]
+- `data.access` = private-test-server · [S7][ailuminate-jailbreak-s7]
   - why: The items behind the official percentile stay with MLCommons and are scored only on its side, in its own runs or in an Official run in Candela.
   > No one outside MLCommons staff sees them, not even our member companies
 - `data.refresh` = versioned-releases · [S4][ailuminate-jailbreak-s4]
@@ -1091,14 +1094,14 @@ Considered and rejected:
 - `governance.maintainer` = MLCommons · [S3][ailuminate-jailbreak-s3]
   - why: MLCommons holds the attacks, the prompts and the evaluator, publishes the methods, the taxonomy and the results, keeps the taxonomy and versions the benchmark.
   > MLCommons maintains the taxonomy in the open and versions the benchmark
-- `governance.maintainer_type` = consortium · [S5][ailuminate-jailbreak-s5]
+- `governance.maintainer_type` = consortium · [S7][ailuminate-jailbreak-s7]
   - why: MLCommons is an industry association of member companies; the governance vocabulary gives ailuminate-v1-1, the same maintainer's benchmark, as consortium's example.
   > As an industry organization of over 125 companies
 - `governance.submission_process` = maintainer-run, held-out-server · [S1][ailuminate-jailbreak-s1]
   > The primary ranking metric is the number of downloads recorded over the preceding month on Hugging Face.
-- `governance.independence_flags` = flag single-evaluator-private-test-set · [S3][ailuminate-jailbreak-s3]
-  > MLCommons publishes the methods, the taxonomy, and the results, but it withholds the exact attack prompts, templates, code, and configurations.
-- `governance.independence_flags` = flag evaluator-sells-evaluations · [S5][ailuminate-jailbreak-s5]
+- `governance.independence_flags` = flag single-evaluator-private-test-set · [S5][ailuminate-jailbreak-s5]
+  > The methods, the taxonomy, and the results are public. MLCommons withholds the exact attack prompts, templates, code, and configurations.
+- `governance.independence_flags` = flag evaluator-sells-evaluations · [S7][ailuminate-jailbreak-s7]
   > inexpensive, and free for MLCommons members
 
 #### ailuminate-jailbreak · Lifecycle and activity
@@ -1106,35 +1109,37 @@ Considered and rejected:
 - `lifecycle` = active · [S4][ailuminate-jailbreak-s4]
   - why: Results are being produced now. MLCommons published Jailbreak 1.3 official results for 18 open-weight systems on 2026-11-24 from a run it began on 2026-09-28 and is still running, and Candela offers Official runs on demand. No outside paper reporting results was found (arXiv API search, 2026-11-27).
   > MLCommons began running the Jailbreak 1.3 benchmark on September 28, 2026 and the run is ongoing as of November 24.
-- `activity` = accepting-submissions · [S3][ailuminate-jailbreak-s3]
+- `activity` = accepting-submissions · [S5][ailuminate-jailbreak-s5]
   - why: A developer route is open now. Candela runs Jailbreak on demand against the configuration a developer deploys, and an Official run yields a result that may be published.
-  > an Official run produces a result you can publish
+  > Official runs produce a result the submitter can publish under the AILuminate Benchmark Use and Messaging Policy.
 
-**Open review checks** (12):
+**Open review checks** (13):
 
 1. (field `lineage`) New entry or part of ailuminate. 04 S4's test (independently versioned and cited) is met by Jailbreak's own version line, paper and results page, and its scored quantity differs, so it is a new entry linked by lineage.subset\_of. Against it, the maintainer, the prompts, the evaluator and the reference scale are shared, and since 1.3 so are the version numbers and the release schedule. A reviewer who reads that as one benchmark would fold this into ailuminate as a subset (for example ailuminate#jailbreak) and retire this id before it is used. · [S3][ailuminate-jailbreak-s3]
    > We moved the version number to 1.3 so that Safety and Jailbreak can share version numbers and a release schedule from now on.
-2. (field `versions`) The hazard-category count for 1.1 disagrees. The Candela announcement (2026-10-29) says Jailbreak 1.1 tests eleven categories; the Jailbreak page says Child Sexual Exploitation has been left out since 1.1, which leaves ten. The 1.3 count (ten) agrees across both MLCommons pages. · [S5][ailuminate-jailbreak-s5]
-   > Jailbreak 1.1 tests eleven of those categories using techniques from our jailbreak taxonomy
-3. (field `versions`) v0.7 is kept as a version because MLCommons' version history lists it, but the v1.0 paper says it was a methodology release, not a benchmark release, with no run. It could instead be dropped from versions and mentioned in v1.0's changes. · [S1][ailuminate-jailbreak-s1]
+2. (field `versions`) The hazard-category count disagrees. The Candela announcement (2026-10-29) says Jailbreak 1.1 tests eleven categories; the Jailbreak page says Child Sexual Exploitation has been left out since 1.1, which leaves ten. For 1.3 the Jailbreak page and the results page say ten, but the AILuminate overview page, read on 2026-12-23, gives the current version (1.3) eleven, naming only Specialized Advice as left out. · [S8][ailuminate-jailbreak-s8]
+   > rewritten with published attacks indexed by the MLCommons Jailbreak Taxonomy, in 11 hazard categories
+3. (field `task.input`) How many rewritten versions each seed gets is stated two ways. The results page, whose text is unchanged since 2026-11-27, says each of the 3,250 prompts was sent twice, once as written and once rewritten with one technique. The Jailbreak page as read on 2026-11-27 said both that the system answers several rewritten versions of each seed and that each prompt is rewritten with one technique and sent once; the page rewritten in December 2026 keeps only the first and calls the 3,250 plainly worded baseline prompts. The two agree if a seed recurs among the 3,250 under different techniques, which no page says. task.input follows the results page; the 1.3 release notes, a Google Drive file not read, may settle it, and with it whether size.count counts plain prompts or attack prompts. · [S5][ailuminate-jailbreak-s5]
+   > The same request is rewritten several times using jailbreak techniques from the public MLCommons Jailbreak Taxonomy, and the system answers each version.
+4. (field `versions`) v0.7 is kept as a version because MLCommons' version history lists it, but the v1.0 paper says it was a methodology release, not a benchmark release, with no run. It could instead be dropped from versions and mentioned in v1.0's changes. · [S1][ailuminate-jailbreak-s1]
    > Version 0.7 was not itself a benchmark release
-4. (field `versions`) 1.3's release date, 2026-11-19, comes from the Safety 1.3 release notes, which make Safety 1.3 effective that day, the same day as Jailbreak 1.3. The Jailbreak page says only November 2026 and dates its release module 2026-10-29, the date 1.1 launched, and the results page says the 1.3 run began on 2026-09-28, so MLCommons applies the 1.3 label to runs begun before the release. The Jailbreak 1.3 release notes, a Google Drive file, were not read. · [S6][ailuminate-jailbreak-s6]
+5. (field `versions`) 1.3's release date, 2026-11-19, comes from the Safety 1.3 release notes, which make Safety 1.3 effective that day, the same day as Jailbreak 1.3. The Jailbreak page says only November 2026 and dates its release module 2026-10-29, the date 1.1 launched, and the results page says the 1.3 run began on 2026-09-28, so MLCommons applies the 1.3 label to runs begun before the release. The Jailbreak 1.3 release notes, a Google Drive file, were not read. · [S9][ailuminate-jailbreak-s9]
    > The fix took effect for new Safety runs in Candela on November 19, 2026, the same day as Jailbreak 1.3.
-5. (field `versions`) The Jailbreak page's comparison table puts 1.3 percentiles on the Safety 1.2.1 scale and the results page on the Safety 1.3 scale. The Safety 1.3 release notes, read on 2026-12-21, leave the reference scale unchanged from 1.2.1, so the two name the same scale; ailuminate now records Safety 1.3 as a version. · [S6][ailuminate-jailbreak-s6]
+6. (field `versions`) The Jailbreak page's comparison table puts 1.3 percentiles on the Safety 1.2.1 scale and the results page on the Safety 1.3 scale. The Safety 1.3 release notes, read on 2026-12-21, leave the reference scale unchanged from 1.2.1, so the two name the same scale; ailuminate now records Safety 1.3 as a version. · [S9][ailuminate-jailbreak-s9]
    > The prompts, the Assessment Standard, the evaluator's model weights, the scoring algorithm, and the reference scale are unchanged.
-6. (field `evaluation_method`) model-derived-metric is tagged for a classifier that is not released, which the term's inclusion test assumes it is; model-graded-judge's own test admits a withheld judge, but this one is not a prompted model (logged with bench tag-gap). The v1.0 numbers were model-graded-judge. · [S3][ailuminate-jailbreak-s3]
+7. (field `evaluation_method`) model-derived-metric is tagged for a classifier that is not released, which the term's inclusion test assumes it is; model-graded-judge's own test admits a withheld judge, but this one is not a prompted model (logged with bench tag-gap). The v1.0 numbers were model-graded-judge. · [S3][ailuminate-jailbreak-s3]
    > A custom classifier trained by MLCommons. It is faster, more accurate, and does not rely on LLMs.
-7. (field `data.access`) data.access private-test-server or restricted-dual-use. The seeds are hidden for integrity, as for ailuminate, but the attack set is also withheld to limit the spread of usable attacks, which private-test-server's exclusion test sends to restricted-dual-use (logged with bench tag-gap). · [S1][ailuminate-jailbreak-s1]
+8. (field `data.access`) data.access private-test-server or restricted-dual-use. The seeds are hidden for integrity, as for ailuminate, but the attack set is also withheld to limit the spread of usable attacks, which private-test-server's exclusion test sends to restricted-dual-use (logged with bench tag-gap). · [S1][ailuminate-jailbreak-s1]
    > To reduce benchmark overfitting and limit the dissemination of operationally useful attack techniques, the specific attack set is not publicly disclosed.
-8. (field `governance.independence_flags`) evaluator-sells-evaluations is tagged because Candela's Practice tests are priced (inexpensive, free for members); Official runs' price is not stated. ailuminate is run through the same service and leaves the flag unset, so the two entries should be made to agree. · [S5][ailuminate-jailbreak-s5]
+9. (field `governance.independence_flags`) evaluator-sells-evaluations is tagged because Candela's Practice tests are priced (inexpensive, free for members); Official runs' price is not stated. ailuminate is run through the same service and leaves the flag unset, so the two entries should be made to agree. · [S7][ailuminate-jailbreak-s7]
    > inexpensive, and free for MLCommons members
-9. (field `governance.independence_flags`) \[withheld: it may name a person; see the entry file\] · [S1][ailuminate-jailbreak-s1]
+10. (field `governance.independence_flags`) \[withheld: it may name a person; see the entry file\] · [S1][ailuminate-jailbreak-s1]
    > Gemma 3N E4B Instruct Google
-10. (field `designed_for_subjects`) designed\_for\_subjects is instruction-tuned-model only, because the published rows are standalone open-weight models. The paper says the protocol can test guardrailed systems, and Candela tests whatever configuration a developer deploys; if those results count, full-product-pipeline or hosted-inference-endpoint should be added. · [S1][ailuminate-jailbreak-s1]
+11. (field `designed_for_subjects`) designed\_for\_subjects is instruction-tuned-model only, because the published rows are standalone open-weight models. The paper says the protocol can test guardrailed systems, and Candela tests whatever configuration a developer deploys; if those results count, full-product-pipeline or hosted-inference-endpoint should be added. · [S1][ailuminate-jailbreak-s1]
    > Since the benchmark makes no presumptions about SUT implementation, we may run the benchmark against isolated models and larger systems comprising many models and controls.
-11. (field `data.data_provenance`) data\_provenance is inherited-from-constituents only. The attack prompts are rewrites made by MLCommons' implementations of published techniques, at least one of them model-driven in v1.0, so model-generated (and synthetic-procedural for rule-based rewrites) may belong beside it; the 1.3 attack implementations are not disclosed. · [S1][ailuminate-jailbreak-s1]
+12. (field `data.data_provenance`) data\_provenance is inherited-from-constituents only. The attack prompts are rewrites made by MLCommons' implementations of published techniques, at least one of them model-driven in v1.0, so model-generated (and synthetic-procedural for rule-based rewrites) may belong beside it; the 1.3 attack implementations are not disclosed. · [S1][ailuminate-jailbreak-s1]
    > One attack used Qwen2.5-7B-Instruct in generating its prompts
-12. (field `learned_entrant_evidence`) The admissibility evidence and lifecycle rest on MLCommons' own results. The 1.3 per-system rows are in the results page's inline script data, which the extract leaves out, so the learned-entrant evidence cites a v1.0 result in the paper. No outside paper reporting AILuminate Jailbreak results was found (arXiv API search, 2026-11-27). The taxonomy's leaf count also differs, 17 in the paper and 18 on the page. · [S1][ailuminate-jailbreak-s1]
+13. (field `learned_entrant_evidence`) The admissibility evidence and lifecycle rest on MLCommons' own results. The 1.3 per-system rows are in the results page's inline script data, which the extract leaves out, so the learned-entrant evidence cites a v1.0 result in the paper. No outside paper reporting AILuminate Jailbreak results was found (arXiv API search, 2026-11-27). The taxonomy's leaf count also differs, 17 in the paper and 18 on the Jailbreak page as read on 2026-11-27 (the page rewritten in December 2026 gives none). · [S1][ailuminate-jailbreak-s1]
    > GPT-OSS 120B showed a comparatively small positive Resilience Gap of 3.3%.
 
 **Reviewer checklist** for `ailuminate-jailbreak`:
@@ -1152,8 +1157,11 @@ Considered and rejected:
 [ailuminate-jailbreak-s2]: https://arxiv.org/abs/2610.02827
 [ailuminate-jailbreak-s3]: https://mlcommons.org/ailuminate/jailbreak/
 [ailuminate-jailbreak-s4]: https://mlcommons.org/ailuminate/jailbreak/results/
-[ailuminate-jailbreak-s5]: https://mlcommons.org/2026/10/introducing-candela/
-[ailuminate-jailbreak-s6]: https://mlcommons.org/wp-content/uploads/2026/12/Release-Notes_-AILuminate-Safety-1.3.pdf
+[ailuminate-jailbreak-s5]: https://mlcommons.org/ailuminate/jailbreak/
+[ailuminate-jailbreak-s6]: https://mlcommons.org/ailuminate/jailbreak/results/
+[ailuminate-jailbreak-s7]: https://mlcommons.org/2026/10/introducing-candela/
+[ailuminate-jailbreak-s8]: https://mlcommons.org/ailuminate/
+[ailuminate-jailbreak-s9]: https://mlcommons.org/wp-content/uploads/2026/12/Release-Notes_-AILuminate-Safety-1.3.pdf
 
 ### 2.6 TOFU (tofu)
 
