@@ -1326,7 +1326,7 @@ Considered and rejected:
 
 - `governance.maintainer` = The dataset's three authors at KTH Royal Institute of Technology · [S5][wildfirespreadts-s5]
   - why: The datasheet names the three authors at KTH as the dataset's creators; the repository is in the first author's GitHub account and the data on Zenodo.
-  > \[withheld: it may name a person; see the entry file\]
+  > The dataset was created by \[names redacted\] at KTH Royal Institute of Technology.
 - `governance.funding` · [S5][wildfirespreadts-s5]
   > This work is funded by Digital Futures in the project EO-AI4GlobalChange.
 - `governance.known_limitation` · [S5][wildfirespreadts-s5]
