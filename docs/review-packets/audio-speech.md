@@ -56,7 +56,7 @@ Not in this packet (10): `asvspoof`, `audioset`, `birdset`, `dihard`, `hear`, `m
 | 2.4 | [Deep Noise Suppression Challenge](#24-deep-noise-suppression-challenge-dns-challenge) | `speaker-tasks` | 50 | 12 |
 | 2.5 | [IWSLT Evaluation Campaign](#25-iwslt-evaluation-campaign-iwslt) | `speech-translation` | 53 | 10 |
 | 2.6 | [MIREX](#26-mirex-mirex) | `music-understanding` | 52 | 9 |
-| 2.7 | [DCASE Challenge](#27-dcase-challenge-dcase) | `audio-event-understanding` | 111 | 15 |
+| 2.7 | [DCASE Challenge](#27-dcase-challenge-dcase) | `audio-event-understanding` | 111 | 16 |
 | 2.8 | [L3DAS Challenge](#28-l3das-challenge-l3das) | `audio-event-detection-localization` | 37 | 10 |
 | 2.9 | [BEANS](#29-beans-beans) | `bioacoustics` | 51 | 10 |
 | 2.10 | [BioDCASE Challenge](#210-biodcase-challenge-biodcase) | `bioacoustics` | 71 | 11 |
@@ -1451,7 +1451,7 @@ Considered and rejected:
 
 ### 2.7 DCASE Challenge (dcase)
 
-`data/benchmarks/audio-speech/dcase.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-11-19
+`data/benchmarks/audio-speech/dcase.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-23
 
 *Yearly IEEE AASP challenge on sound scene and event analysis since 2013; independent tasks scored by their organisers.*
 
@@ -1492,8 +1492,9 @@ The yearly challenge of the DCASE community on the automatic analysis of everyda
 | S12 | `src-github-dcase2026-task2-evaluator-readme` | repository · GitHub | [raw.githubusercontent.com/nttcslab/dcase2026\_task2\_evaluator/main/REA...](https://raw.githubusercontent.com/nttcslab/dcase2026_task2_evaluator/main/README.md) | [capture 2026-10-14](https://web.archive.org/web/20261014082104/https://raw.githubusercontent.com/nttcslab/dcase2026_task2_evaluator/main/README.md) |
 | S13 | `src-dcase-challenge2026-task4` | documentation · DCASE Community | [dcase.community/challenge2026/task-spatial-semantic-segmentation-of-s...](https://dcase.community/challenge2026/task-spatial-semantic-segmentation-of-sound-scenes) | none (withheld) |
 | S14 | `src-dcase-events-2026-11-19` | documentation · DCASE Community | [dcase.community/events](https://dcase.community/events) | [capture 2026-11-24](https://web.archive.org/web/20261124171009/https://dcase.community/events) |
-| S15 | `src-zenodo-22954971` | paper · Zenodo | [zenodo.org/api/records/22954971](https://zenodo.org/api/records/22954971) | none (not-required) |
-| S16 | `src-arxiv-2609-12484` | preprint · arXiv | [arxiv.org/abs/2609.12484](https://arxiv.org/abs/2609.12484) | none (not-required) |
+| S15 | `src-dcase-events-2026-12-23` | documentation · DCASE Community | [dcase.community/events](https://dcase.community/events) | none (withheld) |
+| S16 | `src-zenodo-22954971` | paper · Zenodo | [zenodo.org/api/records/22954971](https://zenodo.org/api/records/22954971) | none (not-required) |
+| S17 | `src-arxiv-2609-12484` | preprint · arXiv | [arxiv.org/abs/2609.12484](https://arxiv.org/abs/2609.12484) | none (not-required) |
 
 **Evidence** (111 quoted fields), by checklist area:
 
@@ -1754,31 +1755,33 @@ The yearly challenge of the DCASE community on the automatic analysis of everyda
   - why: Each edition is a new evaluation, so every edition is a breaking version and no score is compared across years. Its tasks are chosen afresh, its schedule releases an evaluation set of its own without labels two weeks before the deadline (1 June 2026 for 2026; the call for 2027 sets the same), and it ranks only its own entries. A result names one edition and one task-and-year subset of it (dcase@2025 with dcase#2025-task1), never the family, and the comparability key carries the version. The one reuse read, 2026 Task 3 scoring DCASE2024's evaluation audio with new labels, is its own ranking and is not comparable with 2024's Task 3 either.
   > 1 April 2027 Challenge opening: datasets and baseline methods published 1 June 2027 Evaluation set release
 
-**Open review checks** (15):
+**Open review checks** (16):
 
-1. (field `comparability`) The comparability profile table maps statistical-fit with instruction-tuned-model to forecasting, so Task 3's Pearson r makes lead\_time and resolution\_window material, though no DCASE task forecasts. ADR-0024 (D3) removes entry-level waivers of those two fields and puts the fix in the profile rule; whether that pair should map to forecasting is the open question.
-2. (field `versions`) Identity. The entry is the challenge as one family, with yearly editions as versions and every task of every edition as a task-and-year subset. Long-running task lines (anomalous sound detection since 2020, sound event localization and detection since 2019) could instead be entries of their own. A subset is tied to its edition only by its id (dcase#2025-task1 under version 2025), because the Subset model has no version field; the tie is held by tests/test\_dcase\_open\_asr.py, not by the schema.
-3. (field `domain`) The primary domain is audio-event-understanding because scene and sound classification is the one line in every edition, but scene classification is not strictly the leaf's case (which sound events are present), and sound event detection ran in ten of twelve editions. audio-event-detection-localization could be argued as primary. · [S3][dcase-s3]
+1. (field `description`) The 2026 participation figures disagree within the events page. Its totals table (by 2026-11-24; 135 and 421 when read on 2026-10-14) gives 138 teams and 431 entries, the sums of the per-task rows in the 2026 participation table, whose own Sum row gives 135 and 421, as the DCASE2026 Challenge page does. The entry follows 135 and 421. Counting a team once per task it entered would explain 138 against 135; the extra ten entries are not explained. · [S15][dcase-s15]
+   > Task 1 12 41 Task 2 52 173 Task 3 8 29 Task 4 10 32 Task 5 14 36 Task 6 21 59 Task 7 21 61 Sum 135 421
+2. (field `comparability`) The comparability profile table maps statistical-fit with instruction-tuned-model to forecasting, so Task 3's Pearson r makes lead\_time and resolution\_window material, though no DCASE task forecasts. ADR-0024 (D3) removes entry-level waivers of those two fields and puts the fix in the profile rule; whether that pair should map to forecasting is the open question.
+3. (field `versions`) Identity. The entry is the challenge as one family, with yearly editions as versions and every task of every edition as a task-and-year subset. Long-running task lines (anomalous sound detection since 2020, sound event localization and detection since 2019) could instead be entries of their own. A subset is tied to its edition only by its id (dcase#2025-task1 under version 2025), because the Subset model has no version field; the tie is held by tests/test\_dcase\_open\_asr.py, not by the schema.
+4. (field `domain`) The primary domain is audio-event-understanding because scene and sound classification is the one line in every edition, but scene classification is not strictly the leaf's case (which sound events are present), and sound event detection ran in ten of twelve editions. audio-event-detection-localization could be argued as primary. · [S3][dcase-s3]
    > In a way, this task replaces the former Task 1 on Acoustic Scene Classification, which ran for all 11 previous DCASE Challenge editions with different focuses every year
-4. (field `activity`) activity round-scheduled rests on the 2027 call's tentative schedule (posted 1 October 2026). governance.yaml and lifecycle.yaml cite dcase-2026 as between-rounds, written before the call; between-rounds holds if a tentative date is not an announced one. · [S1][dcase-s1]
+5. (field `activity`) activity round-scheduled rests on the 2027 call's tentative schedule (posted 1 October 2026). governance.yaml and lifecycle.yaml cite dcase-2026 as between-rounds, written before the call; between-rounds holds if a tentative date is not an announced one. · [S1][dcase-s1]
    > 1 April 2027 Challenge opening: datasets and baseline methods published
-5. (field `governance.submission_process`) publication-gated rests on the technical report being part of every submission package; no 2026 source states that a submission without one is unranked (the general rules page, challenge2026/rules, returned 404). · [S11][dcase-s11]
+6. (field `governance.submission_process`) publication-gated rests on the technical report being part of every submission package; no 2026 source states that a submission without one is unranked (the general rules page, challenge2026/rules, returned 404). · [S11][dcase-s11]
    > Challenge submission consists of a submission package (one zip package) containing system outputs, system meta information, and technical report (pdf file).
-6. (field `governance.independence_flags`) maintainer-competes-on-own-benchmark rests on organisers of one task entering another (a Task 5 organiser at CUHK, in Task 3) and on ranked organiser baselines, not on the Steering Group entering a system. Whether the industry organisers' own teams entered their tasks was not checked, and the workshop's sponsors were not read. · [S8][dcase-s8]
+7. (field `governance.independence_flags`) maintainer-competes-on-own-benchmark rests on organisers of one task entering another (a Task 5 organiser at CUHK, in Task 3) and on ranked organiser baselines, not on the Steering Group entering a system. Whether the industry organisers' own teams entered their tasks was not checked, and the workshop's sponsors were not read. · [S8][dcase-s8]
    > \[withheld: it may name a person; see the entry file\]
-7. (field `capability`) temporal-reasoning rests on Task 6's IoU-thresholded start and end times; no 2026 task scores onsets and offsets of a closed class set, which earlier sound event detection tasks did.
-8. (field `evaluation_method`) Task 7's accuracy is the mean of class-wise accuracies, tagged classification-metric as a macro-averaged accuracy; Stage 3 tagged it exact-match. · [S6][dcase-s6]
+8. (field `capability`) temporal-reasoning rests on Task 6's IoU-thresholded start and end times; no 2026 task scores onsets and offsets of a closed class set, which earlier sound event detection tasks did.
+9. (field `evaluation_method`) Task 7's accuracy is the mean of class-wise accuracies, tagged classification-metric as a macro-averaged accuracy; Stage 3 tagged it exact-match. · [S6][dcase-s6]
    > Domain-wise accuracy will be calculated as average of the class-wise accuracies.
-9. (field `designed_for_subjects`) instruction-tuned-model is tagged for Task 5 alone, whose open-source audio-language entrants are prompted with each question but often fine-tuned on its training set first.
-10. (field `data.access`) data.access and the reproducibility tier assume the 2026 evaluation labels are withheld; only Task 2's release was read. If most tasks have published theirs, fully-open and fully-automatable may fit completed editions. · [S12][dcase-s12]
+10. (field `designed_for_subjects`) instruction-tuned-model is tagged for Task 5 alone, whose open-source audio-language entrants are prompted with each question but often fine-tuned on its training set first.
+11. (field `data.access`) data.access and the reproducibility tier assume the 2026 evaluation labels are withheld; only Task 2's release was read. If most tasks have published theirs, fully-open and fully-automatable may fit completed editions. · [S12][dcase-s12]
    > Ground truth of the normal and anomaly labels
-11. (field `subsets`) Task 4 has no domain\_override; its score joins detection of which classes are present with separation, for which no audio-speech leaf exists.
-12. (field `subsets`) The 2026 subsets rest on the task pages and, for Task 6, its overview paper. The proceedings (src-zenodo-22954971) hold the description papers of Tasks 1, 2, 4, 5, 6 and 7, and arXiv carries task overviews for Tasks 2, 4, 5 and 7 (2606.01578, 2604.00776, 2607.18718, 2606.02173, per the 2026-11-17 sweep). Neither the volume's PDF nor those four papers were read; they could confirm or correct the subsets' notes and item counts. · [S15][dcase-s15]
+12. (field `subsets`) Task 4 has no domain\_override; its score joins detection of which classes are present with separation, for which no audio-speech leaf exists.
+13. (field `subsets`) The 2026 subsets rest on the task pages and, for Task 6, its overview paper. The proceedings (src-zenodo-22954971) hold the description papers of Tasks 1, 2, 4, 5, 6 and 7, and arXiv carries task overviews for Tasks 2, 4, 5 and 7 (2606.01578, 2604.00776, 2607.18718, 2606.02173, per the 2026-11-17 sweep). Neither the volume's PDF nor those four papers were read; they could confirm or correct the subsets' notes and item counts. · [S16][dcase-s16]
    > This volume is a collection of the papers presented at the Detection and Classification of Acoustic Scenes and Events 2026Workshop (DCASE 2026)
-13. (field `subsets`) The 61 subsets from 2013 to 2025 rest on the events page's task lists alone. Their leaves and capabilities come from the task names, and no task page before 2026 was read, so none records a metric, an item count or a track. Two-part task lines (2013 Task 2, 2022 and 2023 Task 6, 2023 Task 4) are not split into children; the two sound-synthesis tasks inherit the family's domain for want of a leaf, and 2024 Task 10 (traffic monitoring) gets no leaf from its name. · [S14][dcase-s14]
+14. (field `subsets`) The 61 subsets from 2013 to 2025 rest on the events page's task lists alone. Their leaves and capabilities come from the task names, and no task page before 2026 was read, so none records a metric, an item count or a track. Two-part task lines (2013 Task 2, 2022 and 2023 Task 6, 2023 Task 4) are not split into children; the two sound-synthesis tasks inherit the family's domain for want of a leaf, and 2024 Task 10 (traffic monitoring) gets no leaf from its name. · [S14][dcase-s14]
    > Task 6, Automated Audio Captioning and Language-Based Audio Retrieval Task 7, Foley Sound Synthesis
-14. (field `capability`) The earlier subsets carry perception alone where their names leave more open. The sound event detection tasks may score onsets and offsets (temporal-reasoning, which the family tags from 2026 Task 6 alone); the first-shot anomalous sound tasks of 2023 to 2025 may score shifted domains, as 2026's does; the few-shot bioacoustic tasks may fix a small support set (sample-efficiency, which is outside the family's list). None was tagged from a name alone.
-15. (field `versions`) Cross-year comparison is refused because every edition is a breaking version and the comparability key carries the version and the task-and-year subset. That each edition's evaluation set is new rests on the 2026 and 2027 schedules and on the 2026 task pages; earlier editions' pages were not read. 2026 Task 3 scores DCASE2024's evaluation audio with new labels, so whether its ranking may sit beside 2024 Task 3's is open. · [S8][dcase-s8]
+15. (field `capability`) The earlier subsets carry perception alone where their names leave more open. The sound event detection tasks may score onsets and offsets (temporal-reasoning, which the family tags from 2026 Task 6 alone); the first-shot anomalous sound tasks of 2023 to 2025 may score shifted domains, as 2026's does; the few-shot bioacoustic tasks may fix a small support set (sample-efficiency, which is outside the family's list). None was tagged from a name alone.
+16. (field `versions`) Cross-year comparison is refused because every edition is a breaking version and the comparability key carries the version and the task-and-year subset. That each edition's evaluation set is new rests on the 2026 and 2027 schedules and on the 2026 task pages; earlier editions' pages were not read. 2026 Task 3 scores DCASE2024's evaluation audio with new labels, so whether its ranking may sit beside 2024 Task 3's is open. · [S8][dcase-s8]
    > The evaluation dataset is identical to the one used in the DCASE2024 challenge.
 
 **Reviewer checklist** for `dcase`:
@@ -1806,8 +1809,9 @@ The yearly challenge of the DCASE community on the automatic analysis of everyda
 [dcase-s12]: https://raw.githubusercontent.com/nttcslab/dcase2026_task2_evaluator/main/README.md
 [dcase-s13]: https://dcase.community/challenge2026/task-spatial-semantic-segmentation-of-sound-scenes
 [dcase-s14]: https://dcase.community/events
-[dcase-s15]: https://zenodo.org/api/records/22954971
-[dcase-s16]: https://arxiv.org/abs/2609.12484
+[dcase-s15]: https://dcase.community/events
+[dcase-s16]: https://zenodo.org/api/records/22954971
+[dcase-s17]: https://arxiv.org/abs/2609.12484
 
 ### 2.8 L3DAS Challenge (l3das)
 
