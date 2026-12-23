@@ -2,7 +2,7 @@
 
 # Review packet: Medicine and health
 
-`medicine-health` · 38 published entries · Core family · 13 subdomains · data as of 2026-12-21 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
+`medicine-health` · 38 published entries · Core family · 13 subdomains · data as of 2026-12-23 · taxonomy 0.9.0 (domains 0.9.0, capability groups 0.9.0)
 
 This packet asks for one hour on one domain (03-taxonomy-build-process.md §12.2) and has three parts: [the subdomain list](#1-the-subdomain-list), [ten entries](#2-ten-entries) and [the coverage row](#3-the-coverage-row-and-the-gap-question-are-these-cells-empty-or-do-we-not-know-about-the-work), with one gap question. Comments by reply in plain text are all we need: name the entry id and the field, or the subdomain, or the capability group.
 
@@ -53,7 +53,7 @@ Not in this packet (28): `airogs`, `airway-tree-modeling`, `beetle`, `brats`, `c
 
 | # | Entry | Primary subdomain | Evidenced fields | Open review checks |
 | ---: | --- | --- | ---: | ---: |
-| 2.1 | [ArchEHR-QA](#21-archehr-qa-archehr-qa) | `clinical-qa` | 55 | 10 |
+| 2.1 | [ArchEHR-QA](#21-archehr-qa-archehr-qa) | `clinical-qa` | 55 | 11 |
 | 2.2 | [ACI-Bench](#22-aci-bench-aci-bench) | `clinical-dialogue` | 44 | 11 |
 | 2.3 | [AgentClinic](#23-agentclinic-agentclinic) | `diagnosis-triage` | 62 | 11 |
 | 2.4 | [PI-CAI](#24-pi-cai-pi-cai) | `medical-imaging-diagnostic` | 51 | 12 |
@@ -66,11 +66,11 @@ Not in this packet (28): `airogs`, `airway-tree-modeling`, `beetle`, `brats`, `c
 
 ### 2.1 ArchEHR-QA (archehr-qa)
 
-`data/benchmarks/medicine-health/archehr-qa.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-28 · last verified 2026-11-28
+`data/benchmarks/medicine-health/archehr-qa.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-11-28 · last verified 2026-12-23
 
 *Patients' hospital-stay questions answered from MIMIC note excerpts with sentence citations, scored against clinicians.*
 
-A benchmark and shared-task series for grounded question answering from electronic health records, from the U.S. National Library of Medicine. Each case pairs a patient-authored question, adapted from a public health-forum post and aligned with a real ICU or emergency-department discharge note from MIMIC-III or MIMIC-IV, with a clinician-interpreted version of the question, a note excerpt segmented into numbered sentences, a clinician's label for every sentence (essential, supplementary or not relevant) and a clinician-written answer of about 75 words that cites the sentences it rests on. The 2025 edition (BioNLP at ACL 2025) asked for an answer with sentence citations, scored on Factuality (citation F1 against the essential sentences) and Relevance (BLEU, ROUGE, SARI, BERTScore, AlignScore and MEDCON against the clinician answer), on 100 test cases; 29 teams submitted 75 systems. The 2026 edition (CL4Health at LREC 2026) split the task into four separately ranked subtasks, question interpretation, evidence identification, answer generation and answer-evidence alignment, on 47 new test cases (147 for alignment); 43 teams submitted 198 runs through Codabench. The 167 cases are on PhysioNet under credentialed access with a data use agreement, and the scoring scripts are public.
+A benchmark and shared-task series for grounded question answering from electronic health records, from the U.S. National Library of Medicine. Each case pairs a patient-authored question, adapted from a public health-forum post and aligned with a real ICU or emergency-department discharge note from MIMIC-III or MIMIC-IV, with a clinician-interpreted version of the question, a note excerpt segmented into numbered sentences, a clinician's label for every sentence (essential, supplementary or not relevant) and a clinician-written answer of about 75 words that cites the sentences it rests on. The 2025 edition (BioNLP at ACL 2025) asked for an answer with sentence citations, scored on Factuality (citation F1 against the essential sentences) and Relevance (BLEU, ROUGE, SARI, BERTScore, AlignScore and MEDCON against the clinician answer), on 100 test cases; 29 teams submitted 75 systems. The 2026 edition (CL4Health at LREC 2026) split the task into four separately ranked subtasks, question interpretation, evidence identification, answer generation and answer-evidence alignment, on 47 new test cases (147 for alignment); 43 teams submitted 198 runs through Codabench. The 167 cases are on PhysioNet under credentialed access with a data use agreement, and the scoring scripts are public. A third edition, at the BioNLP workshop at ACL 2027, was called on 2026-12-23: lay answers for patients that draw on the note and on a supplied candidate set of MedlinePlus articles, with evidence identification and alignment over both, on newly curated cases.
 
 | Classification | |
 | --- | --- |
@@ -80,7 +80,7 @@ A benchmark and shared-task series for grounded question answering from electron
 | Evaluation methods | classification-metric, reference-metric, model-derived-metric, composite |
 | Designed for | instruction-tuned-model |
 | Evaluation target · execution mode · ground truth | learned-system · automated · held-out-labels |
-| Lifecycle · activity | active · between-rounds |
+| Lifecycle · activity | active · round-scheduled |
 | Data access · refresh · contamination risk | credentialed-dua · periodic-recompetition · medium |
 | Reproducibility tier · harness | fully-automatable · official-harness |
 | Maintainer type · submission process | government-agency · held-out-server |
@@ -95,12 +95,14 @@ A benchmark and shared-task series for grounded question answering from electron
 | --- | --- | --- | --- | --- |
 | S1 | `src-physionet-archehr-qa-1-4` | dataset-card · PhysioNet (MIT Laboratory for Computational Physiology) | [physionet.org/content/archehr-qa-bionlp-task-2025/1.4/](https://physionet.org/content/archehr-qa-bionlp-task-2025/1.4/) | none (not-required) |
 | S2 | `src-acl-2025-bionlp-1-34-pdf` | paper · Association for Computational Linguistics | [aclanthology.org/2025.bionlp-1.34.pdf](https://aclanthology.org/2025.bionlp-1.34.pdf) | none (not-required) |
-| S3 | `src-archehr-qa-site` | documentation · The ArchEHR-QA organisers (GitHub Pages) | \[withheld: a personal page\] | none (withheld) |
+| S3 | `src-archehr-qa-2026-site-2026-12-23` | documentation · The ArchEHR-QA organisers (GitHub Pages) | \[withheld: a personal page\] | none (withheld) |
 | S4 | `src-acl-2026-cl4health-1-23-pdf` | paper · ELRA Language Resources Association | [aclanthology.org/2026.cl4health-1.23.pdf](https://aclanthology.org/2026.cl4health-1.23.pdf) | none (not-required) |
-| S5 | `src-arxiv-2506-04156-v1` | preprint · arXiv | [arxiv.org/pdf/2506.04156v1](https://arxiv.org/pdf/2506.04156v1) | none (not-required) |
-| S6 | `src-github-archehr-qa-2026-licence` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/archehr-qa-2026/main/LICENSE (not linked: a personal account) | none (withheld) |
-| S7 | `src-codabench-archehr-qa-12865` | leaderboard-page · Codabench | [www.codabench.org/api/competitions/12865/](https://www.codabench.org/api/competitions/12865/) | none (withheld) |
-| S8 | `src-codabench-archehr-qa-5302` | leaderboard-page · Codabench | [www.codabench.org/api/competitions/5302/](https://www.codabench.org/api/competitions/5302/) | none (withheld) |
+| S5 | `src-archehr-qa-site-2026-12-23` | documentation · The ArchEHR-QA organisers (GitHub Pages) | \[withheld: a personal page\] | none (withheld) |
+| S6 | `src-arxiv-2506-04156-v1` | preprint · arXiv | [arxiv.org/pdf/2506.04156v1](https://arxiv.org/pdf/2506.04156v1) | none (not-required) |
+| S7 | `src-github-archehr-qa-2026-licence` | repository · GitHub | raw.githubusercontent.com/\[personal account\]/archehr-qa-2026/main/LICENSE (not linked: a personal account) | none (withheld) |
+| S8 | `src-codabench-archehr-qa-12865` | leaderboard-page · Codabench | [www.codabench.org/api/competitions/12865/](https://www.codabench.org/api/competitions/12865/) | none (withheld) |
+| S9 | `src-archehr-qa-site` | documentation · The ArchEHR-QA organisers (GitHub Pages) | \[withheld: a personal page\] | none (withheld) |
+| S10 | `src-codabench-archehr-qa-5302` | leaderboard-page · Codabench | [www.codabench.org/api/competitions/5302/](https://www.codabench.org/api/competitions/5302/) | none (withheld) |
 
 **Evidence** (55 quoted fields), by checklist area:
 
@@ -155,7 +157,7 @@ Considered and rejected:
   > As a simple yet strong baseline, we prompted the LLaMa 3.3 70B model
 - `learned_entrant_evidence` = system Qwen3-4B-Instruct-2507 · [S4][archehr-qa-s4]
   > We used a zero-shot baseline based on Qwen/Qwen3-4B-Instruct-2507
-- `learned_entrant_evidence` = system Llama 4 17B 16E · [S5][archehr-qa-s5]
+- `learned_entrant_evidence` = system Llama 4 17B 16E · [S6][archehr-qa-s6]
   > Llama 4 consistently achieved superior Factuality F1 scores across approaches with the best Overall Factuality (essential-only micro F1) of 51.8%
 - `ground_truth_source` = held-out-labels · [S4][archehr-qa-s4]
   - why: Each case's sentence relevance labels, clinician-interpreted question and answer are clinician-made references that the test releases withheld.
@@ -190,7 +192,7 @@ Considered and rejected:
 - `data.refresh` = periodic-recompetition · [S4][archehr-qa-s4]
   - why: Each edition ranks systems on test cases new to it, cases 21-120 in 2025 and 121-167 in 2026 for the three subtasks the earlier cases had been used for; the new alignment subtask reused cases 21-120 beside the new ones.
   > We restricted official evaluation of Subtasks 1–3 to case IDs 121–167 because case IDs 1–120 were already publicly used in the 2025 iteration of ArchEHR-QA
-- `data.data_provenance` = patient-clinical-record, expert-authored, web-scraped · [S5][archehr-qa-s5]
+- `data.data_provenance` = patient-clinical-record, expert-authored, web-scraped · [S6][archehr-qa-s6]
   > we derive questions using public health forums (specifically, HealthCareMagic, now Ask A Doctor-24x7)
 - `data.contamination_risk` = medium · [S4][archehr-qa-s4]
   > We restricted official evaluation of Subtasks 1–3 to case IDs 121–167 because case IDs 1–120 were already publicly used in the 2025 iteration of ArchEHR-QA
@@ -210,7 +212,7 @@ Considered and rejected:
   > dev/: 20 cases (IDs 1–20)
 - `data.size` = 5 items · [S1][archehr-qa-s1]
   > Cases with IDs 1–134 correspond to those described in the accompanying Scientific Data paper
-- `execution.code_licence` = MIT · S6
+- `execution.code_licence` = MIT · S7
   > MIT License
 - `subsets` = id archehr-qa#2026-question-interpretation; label 2026 subtask 1, question interpretation; items 47; scored_separately true; capability_override generation-fidelity · [S4][archehr-qa-s4]
   > Subtask 1 frames question interpretation as a constrained reformulation task.
@@ -249,20 +251,20 @@ Considered and rejected:
 #### archehr-qa · Lifecycle and activity
 
 - `lifecycle` = active · [S4][archehr-qa-s4]
-  - why: The second edition ran from January to March 2026 with 43 teams, almost all from outside the organisers' institution, and its overview was published on 2026-05-12; PhysioNet released the 2026 test split as version 1.4 on 2026-10-05.
+  - why: The second edition ran from January to March 2026 with 43 teams, almost all from outside the organisers' institution, and its overview was published on 2026-05-12; PhysioNet released the 2026 test split as version 1.4 on 2026-10-05, and a third edition was called for 2027 on 2026-12-23.
   > The shared task received 198 submitted runs from 43 teams, and 17 teams additionally provided system descriptions for this overview.
-- `activity` = between-rounds · S3
-  - why: The benchmark runs in editions, the latest edition's results are published, no round is open and no next round has a date.
-  > May 12, 2026: The 2026 iteration of the shared task has concluded.
+- `activity` = round-scheduled · S5
+  - why: The benchmark runs in editions, the 2026 edition's results are published, and the next edition has been announced with dates but has not opened.
+  > December 23, 2026: Registration is open. Please register for ArchEHR-QA 2027.
 
-**Open review checks** (10):
+**Open review checks** (11):
 
 1. (field `domain`) Domain primary is medicine-health/clinical-qa, whose definition asks for a determinate answer; here the evidence set is determinate but the answer is free text scored against one clinician reference, and the 2026 question-interpretation subtask answers nothing. Logged as taxonomy/\_failures/2026-11-27-archehr-qa-001 with a proposed leaf for question answering over a patient's own record. language/understanding is secondary by the lexglue reading of the language family's exclusion. · [S4][archehr-qa-s4]
    > a single reference output may not capture the full range of clinically acceptable responses
 2. (field `paper`) The Scientific Data article (DOI 10.1038/s41597-026-06639-z), the dataset's version of record, was not read because www.nature.com's robots.txt disallows ClaudeBot, Claude-Web and anthropic-ai; paper cites arXiv 2506.04156 v1 (2025-06-04), the only arXiv version, which may differ from the journal text. paper.doi records the journal DOI.
-3. (field `activity`) activity reads between-rounds although each of the five Codabench boards keeps its Development phase open (status Current, no end date, at most three submissions per person; read 2026-12-04). That phase scores only the released development cases and exists to test submissions, every Test phase closed on its date, and PhysioNet calls the 2025 page an archived leaderboard. If a reviewer counts the open Development phases as a standing leaderboard, activity becomes leaderboard-live-no-round. Re-check after 2027-01-31 for a 2027 call, which would make it round-scheduled or accepting-submissions. · [S7][archehr-qa-s7]
+3. (field `activity`) activity reads between-rounds although each of the five Codabench boards keeps its Development phase open (status Current, no end date, at most three submissions per person; read 2026-12-04). That phase scores only the released development cases and exists to test submissions, every Test phase closed on its date, and PhysioNet calls the 2025 page an archived leaderboard. If a reviewer counts the open Development phases as a standing leaderboard, activity would have been leaderboard-live-no-round. Since the 2027 call of 2026-12-23 activity is round-scheduled; it becomes accepting-submissions when the Codabench competitions open, at the latest with Phase A's test release on 2027-03-26. · [S8][archehr-qa-s8]
    > This is to allow test submissions to Codabench using the development dataset.
-4. (field `versions`) The 2025 participation counts disagree. The 2025 overview reports 29 teams and 75 systems; the dataset preprint reports 76 submissions from 30 teams. The entry follows the overview. · [S5][archehr-qa-s5]
+4. (field `versions`) The 2025 participation counts disagree. The 2025 overview reports 29 teams and 75 systems; the dataset preprint reports 76 submissions from 30 teams. The entry follows the overview. · [S6][archehr-qa-s6]
    > A total of 76 successful system submissions from 30 participating teams were recorded
 5. (field `data.contamination_risk`) The 2026 alignment subtask's test split (IDs 21-167) includes the 2025 test cases, and PhysioNet's version 1.3 (2026-01-01) added clinician answers with sentence-level citations for cases 1-134 before that subtask's test release in February 2026. If those citations are its gold links, cases 21-134 of the alignment score were public to credentialed users when it ran, and contamination\_risk should be high for that subset. The files were not opened. · [S1][archehr-qa-s1]
    > and clinician\_answer field containing clinician-authored answers to the questions with sentence-level citations to clinical evidence
@@ -274,6 +276,8 @@ Considered and rejected:
    > Version 1.2: Release the test dataset with 100 patient cases.
 9. (field `subsets`) The 2026 subsets carry capability overrides read from their inputs and metrics (question interpretation uses no note; evidence identification scores no generated text); no source states capabilities per subtask.
 10. (field `governance.independence_flags`) The organisers' scoring repositories and the 2026 programme committee list name individuals; a programme-committee member's company also entered a team in 2026. The committee reviews papers and does not maintain the benchmark, so no flag is set; a reviewer may weigh it.
+11. (field `capability`) The 2027 edition supplies a candidate set of MedlinePlus articles with each case, to be used in the answer and identified as evidence, where the 2026 required run allowed only the question and the note. The knowledge-recall and language/retrieval-qa rejections rest on the 2026 rule; the articles are supplied, not retrieved, but a reviewer may revisit both once the 2027 data and scoring scripts are out. · S5
+   > For each case, all teams receive the same candidate set of articles drawn from the collection.
 
 **Reviewer checklist** for `archehr-qa`:
 
@@ -289,9 +293,9 @@ Considered and rejected:
 [archehr-qa-s1]: https://physionet.org/content/archehr-qa-bionlp-task-2025/1.4/
 [archehr-qa-s2]: https://aclanthology.org/2025.bionlp-1.34.pdf
 [archehr-qa-s4]: https://aclanthology.org/2026.cl4health-1.23.pdf
-[archehr-qa-s5]: https://arxiv.org/pdf/2506.04156v1
-[archehr-qa-s7]: https://www.codabench.org/api/competitions/12865/
-[archehr-qa-s8]: https://www.codabench.org/api/competitions/5302/
+[archehr-qa-s6]: https://arxiv.org/pdf/2506.04156v1
+[archehr-qa-s8]: https://www.codabench.org/api/competitions/12865/
+[archehr-qa-s10]: https://www.codabench.org/api/competitions/5302/
 
 ### 2.2 ACI-Bench (aci-bench)
 
