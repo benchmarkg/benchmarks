@@ -991,7 +991,7 @@ Considered and rejected:
 
 ### 2.5 IWSLT Evaluation Campaign (iwslt)
 
-`data/benchmarks/audio-speech/iwslt.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-02
+`data/benchmarks/audio-speech/iwslt.yaml` · `verification_status: ai-drafted-unverified` · curator confidence medium · added 2026-10-14 · last verified 2026-12-23
 
 *IWSLT's yearly speech-translation shared tasks since 2004: offline, simultaneous, low-resource, subtitling and more.*
 
@@ -1023,11 +1023,12 @@ The evaluation campaign of the International Conference on Spoken Language Trans
 | S3 | `src-iwslt-2026-offline` | documentation · IWSLT | [iwslt.org/2026/offline](https://iwslt.org/2026/offline) | [capture 2026-10-14](https://web.archive.org/web/20261014091032/https://iwslt.org/2026/offline) |
 | S4 | `src-acl-2026-iwslt-1-39-pdf` | paper · Association for Computational Linguistics | [aclanthology.org/2026.iwslt-1.39.pdf](https://aclanthology.org/2026.iwslt-1.39.pdf) | none (not-required) |
 | S5 | `src-iwslt-2027-site` | documentation · IWSLT | [iwslt.org/2027/](https://iwslt.org/2027/) | [capture 2026-10-14](https://web.archive.org/web/20261014091208/https://iwslt.org/2027/) |
-| S6 | `src-iwslt-2027-site-2026-12-02` | documentation · IWSLT | [iwslt.org/2027/](https://iwslt.org/2027/) | none (withheld) |
+| S6 | `src-iwslt-2027-site-2026-12-23` | documentation · IWSLT | [iwslt.org/2027/](https://iwslt.org/2027/) | none (withheld) |
 | S7 | `src-arxiv-2606-04730` | preprint · arXiv | [arxiv.org/abs/2606.04730](https://arxiv.org/abs/2606.04730) | none (not-required) |
 | S8 | `src-hf-api-iwslt-offlinetask` | dataset-card · Hugging Face | [huggingface.co/api/datasets/IWSLT/IWSLT.OfflineTask](https://huggingface.co/api/datasets/IWSLT/IWSLT.OfflineTask) | [capture 2026-10-14](https://web.archive.org/web/20261014090136/https://huggingface.co/api/datasets/IWSLT/IWSLT.OfflineTask) |
 | S9 | `src-iwslt-2026-metrics` | documentation · IWSLT | [iwslt.org/2026/metrics](https://iwslt.org/2026/metrics) | none (withheld) |
 | S10 | `src-acl-2026-iwslt-1-39` | paper · Association for Computational Linguistics | [aclanthology.org/2026.iwslt-1.39/](https://aclanthology.org/2026.iwslt-1.39/) | none (not-required) |
+| S11 | `src-iwslt-2027-site-2026-12-02` | documentation · IWSLT | [iwslt.org/2027/](https://iwslt.org/2027/) | none (withheld) |
 
 **Evidence** (53 quoted fields), by checklist area:
 
@@ -1169,7 +1170,7 @@ Considered and rejected:
   - why: The 2026 campaign drew more than 30 teams, and IWSLT 2027 keeps year-round leaderboards open for three tracks while its own round is prepared.
   > Submission for these tasks is open.
 - `activity` = leaderboard-live-no-round · [S6][iwslt-s6]
-  - why: The campaign runs in yearly rounds. The 2026 round closed (system submission deadline 15 April 2026) and its results were published in July 2026; the 2027 round has not opened, while the evaluation server's leaderboards take outputs from anyone for three tracks. That is leaderboard-live-no-round's inclusion test (a standing leaderboard open to outside results while no round of a benchmark that runs rounds is open), re-read on 2026-12-02.
+  - why: The campaign runs in yearly rounds. The 2026 round closed (system submission deadline 15 April 2026) and its results were published in July 2026; the 2027 round has not opened, while the evaluation server's leaderboards take outputs from anyone for three tracks. That is leaderboard-live-no-round's inclusion test (a standing leaderboard open to outside results while no round of a benchmark that runs rounds is open), re-read on 2026-12-23.
   > Year-round evaluation is currently available for: High Resource Translation Offline speech translation Model compression Other tasks Instruction following Submission for these tasks is open.
 - `history` = event channel-opened; field execution.submission\_channel; to year-round leaderboards on the SPEECHM evaluation server (offline, compression, instruction following) · [S5][iwslt-s5]
   > For the first time, IWSLT is not only hosting shared tasks with the usual timeline, but it is also experimenting with year-round leaderboards to keep track of the progress in the community over the whole timeframe.
@@ -1184,8 +1185,8 @@ Considered and rejected:
    > Docker Image Submission (Preferred): Under this setup, the organizers run the participants
 5. (field `governance.independence_flags`) funded-by-evaluated-party rests on AppTek's curated reference translations as in-kind support, AppTek's system being evaluated in subtitling; AppTek's sponsorship is shown only as logos. Whether test data donated by an entrant counts as funding. · [S4][iwslt-s4]
    > High-quality reference translations for German, Japanese, and Chinese were professionally curated by AppTek
-6. (field `activity`) activity leaderboard-live-no-round, against round-scheduled, re-read on 2026-12-02. The 2027 page now gives a preliminary shared-task timeline from a Jan 1 data release, still without a year, so whether the 2027 round counts as announced with a date is open. Re-check after 2027-01-01 (the data release) and on 2027-03-20 (the test set release); once a round takes submissions, accepting-submissions applies. · [S6][iwslt-s6]
-   > Jan 1 Release of shared task training and dev data Mar 20 (for metrics: Apr 21) Test set release (evaluation period) Apr 4 (for metrics: Apr 30) System submission deadline
+6. (field `activity`) activity leaderboard-live-no-round, against round-scheduled, re-read on 2026-12-23. The 2027 page gives a preliminary shared-task timeline from a Jan 1 data release, still without a year, so whether the 2027 round counts as announced with a date is open; the 2026-12-23 reading moved the system submission deadline from Apr 4 to Apr 3. Re-check after 2027-01-01 (the data release) and on 2027-03-20 (the test set release); once a round takes submissions, accepting-submissions applies. · [S6][iwslt-s6]
+   > Jan 1 Release of shared task training and dev data Mar 20 (for metrics: Apr 21) Test set release (evaluation period) Apr 3 (for metrics: Apr 30) System submission deadline
 7. (field `designed_for_subjects`) designed\_for\_subjects has three terms, each from different tracks; the instruction-tuned subject is the instruction-following track's and the generative-media subject the speech-to-speech and voice-cloning tracks'. · [S4][iwslt-s4]
    > It aims to test general-purpose multimodal models
 8. (field `data.data_provenance`) data\_provenance leaves out real-world-instrument (recorded talks, TV and broadcasts) and model-generated (the TTS-synthesised test audio); whether either applies to the source audio. · [S4][iwslt-s4]
@@ -1215,6 +1216,7 @@ Considered and rejected:
 [iwslt-s8]: https://huggingface.co/api/datasets/IWSLT/IWSLT.OfflineTask
 [iwslt-s9]: https://iwslt.org/2026/metrics
 [iwslt-s10]: https://aclanthology.org/2026.iwslt-1.39/
+[iwslt-s11]: https://iwslt.org/2027/
 
 ### 2.6 MIREX (mirex)
 
